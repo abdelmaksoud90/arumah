@@ -1,6 +1,11 @@
 #!/usr/bin/env node
 // Prep for the 289-meanings stage: select roots, pick the first priority-book
 // excerpt (لسان العرب > تاج العروس > المحكم), write a work file for summary writers.
+// ONE-TIME: scripts/meanings-work.json now contains 11 fallback resolutions
+// (2026-12-05 — quotes taken from later books in the order تاج العروس > المحكم
+// > الصحاح > أساس البلاغة > المعجم العربي for the 11 roots that were
+// «محتاج مراجعة»). Re-running this script would overwrite those 11 with the
+// first pick again — do NOT re-run it without re-applying the resolutions.
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const roots = JSON.parse(readFileSync('data/roots.json', 'utf8'));

@@ -482,6 +482,37 @@
         line-height: 1.9;
         color: var(--muted);
       }
+      /* بانر الجذر الموثّق من المعاجم: حالة موثّقة لا تحذير —
+         حدّ أخضر متصل وخلفية خضراء خفيفة، عكس بانر «بيانات
+         أساسية» ذي الحدّ المتقطع */
+      .documented-notice {
+        margin-top: 22px;
+        background: #e7f2e2;
+        border: 2px solid #9dbf93;
+        border-radius: 14px;
+        padding: 20px 18px;
+        text-align: center;
+        box-shadow: var(--shadow-sm);
+      }
+      .documented-notice[hidden] { display: none; }
+      .documented-notice-title {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.8;
+        color: #2f5d27;
+      }
+      .documented-notice-text {
+        margin: 6px 0 0;
+        font-size: 14.5px;
+        line-height: 1.9;
+        color: #3d6b34;
+      }
+      @media (prefers-color-scheme: dark) {
+        .documented-notice { background: #22331d; border-color: #4d6b43; }
+        .documented-notice-title { color: #b9ddb0; }
+        .documented-notice-text { color: #a8cfa0; }
+      }
       #formsSection[hidden], #examplesSection[hidden], #quranWordsSection[hidden], #quranVersesSection[hidden], #lexiconsSection[hidden], #derivativesSection[hidden] { display: none; }
 
       /* زر «عرض المزيد» في قوائم التصفح الطويلة */
@@ -1912,6 +1943,14 @@
           <p class="basic-notice-title">بيانات أساسية — المعاني لسه مش موثّقة</p>
           <p class="basic-notice-text">هذا الجذر مُدرج من فهرس جذور لسان العرب، ولسه ما اتوثّقتش معانيه ومشتقاته من المعاجم. لو تقدر تساعد في توثيقه أو لاحظت خطأ في حروفه أو نوعه، استخدم زر «اقترح تصحيح» فوق.</p>
         </div>
+        <!-- بانر الجذر الموثّق من المعاجم (data/meanings.json): يظهر
+             بدل بانر «بيانات أساسية» لأي جذر أساسي له مدخل في
+             المعاني — بشكل مختلف تمامًا (حدّ أخضر متصل لا متقطع)،
+             وبلا جملة «لسه مش موثّقة» إطلاقًا. -->
+        <div class="documented-notice" id="documentedNotice" hidden>
+          <p class="documented-notice-title">معاني الجذر موثّقة من المعاجم — مراجعة أولية</p>
+          <p class="documented-notice-text">لهذا الجذر معنى موثّق من المعاجم في قسم «المعاني» أدناه — نقل حرفي وملخّص بالمعنى — وهو قيد المراجعة الأولية.</p>
+        </div>
         <div class="senses-section" id="verifiedSensesSection">
           <h3 class="section-title">المعاني الموثّقة</h3>
           <div class="senses-list" id="rootSensesVerified"></div>
@@ -2899,7 +2938,14 @@
             meta.appendChild(el('span', 'meta-pill', 'ورد في القرآن ' + arabicCount(d.quranCount, COUNT_FORMS.time)));
             meta.appendChild(el('span', 'meta-pill', 'المصدر: المدوّنة القرآنية'));
           }
-          document.getElementById('basicNotice').hidden = !isBasic;
+          /* البانر: للجذر الأساسي يُحسم بعد جلب المعاني — إن كان
+             له مدخل في data/meanings.json يظهر بانر «موثّقة من
+             المعاجم» بشكل مختلف، وإلا يظهر بانر «بيانات أساسية»
+             كما كان؛ الجذر الموثّق (العشرة) لا يظهر له أي بانر.
+             يُخفى البانران هنا مؤقتًا حتى يحسم الجلب، فلا تظهر
+             جملة «لسه مش موثّقة» لجذر موثّق ولو لحظة. */
+          document.getElementById('basicNotice').hidden = true;
+          document.getElementById('documentedNotice').hidden = true;
           document.getElementById('rootVerifyWrap').style.display = isBasic ? 'none' : '';
 
           /* شارة جودة البيانات: «مراجَع ✓» لو verifiedBy معبّأ، وإلا «مراجعة أولية» + تنبيه */
@@ -2970,18 +3016,24 @@
           mnLoading.hidden = true;
           mnSection.hidden = true;
           var mnRootHyphenated = (d.letters || []).join('-');
+          var basicNoticeEl = document.getElementById('basicNotice');
+          var documentedNoticeEl = document.getElementById('documentedNotice');
           if (isBasic) {
             mnSection.hidden = false;
             mnLoading.hidden = false;
             loadMeanings().then(function (mdata) {
               if (!currentRootEntry || currentRootEntry.data !== d) return;
               mnLoading.hidden = true;
-              if (!mdata || !mdata.meanings) { mnSection.hidden = true; return; }
+              if (!mdata || !mdata.meanings) { mnSection.hidden = true; basicNoticeEl.hidden = false; documentedNoticeEl.hidden = true; return; }
               var found = null;
               for (var mi = 0; mi < mdata.meanings.length; mi++) {
                 if (mdata.meanings[mi].root === mnRootHyphenated) { found = mdata.meanings[mi]; break; }
               }
-              if (!found) { mnSection.hidden = true; return; }
+              if (!found) { mnSection.hidden = true; basicNoticeEl.hidden = false; documentedNoticeEl.hidden = true; return; }
+              /* الجذر له معنى موثّق: بانر «موثّقة من المعاجم»
+                 بدل بانر «بيانات أساسية» — بلا جملة «لسه مش موثّقة». */
+              basicNoticeEl.hidden = true;
+              documentedNoticeEl.hidden = false;
               renderMeaning(found, mnList);
             });
           }

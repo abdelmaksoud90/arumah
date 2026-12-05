@@ -4,9 +4,15 @@
 //
 // Sources:
 //   - scripts/meanings-work.json   : per root {root, letters, quranCount, quote, book, source}
-//                                     (quote = verbatim lexicon excerpt, first book in the
+//                                     (quote = verbatim lexicon excerpt — first book in the
 //                                     order لسان العرب > تاج العروس > المحكم, byte-identical
-//                                     to data/lexicons — picked by scripts/prep-meanings.mjs)
+//                                     to data/lexicons — picked by scripts/prep-meanings.mjs;
+//                                     EXCEPTION: 11 roots resolved 2026-12-05 from fallback
+//                                     entries in the order تاج العروس > المحكم > الصحاح
+//                                     > أساس البلاغة > المعجم العربي — their quote/book/
+//                                     source are the fallback entry's, never the first pick.
+//                                     Do NOT re-run prep-meanings.mjs blindly: it would
+//                                     overwrite those 11 with the first pick again.)
 //   - scripts/meanings-part-*.json: per root {root, summary, needsReview}
 //                                     (summary = 1–2 lines written ONLY from the quoted text;
 //                                     summary empty ⟺ needsReview)
@@ -69,7 +75,7 @@ const out = {
     needsReview: meanings.length - withSummary,
     withQuote,
     builtAt: new Date().toISOString(),
-    source: 'data/lexicons (first excerpt, order: لسان العرب > تاج العروس > المحكم)',
+    source: 'data/lexicons (first excerpt, order: لسان العرب > تاج العروس > المحكم; 11 roots resolved from fallback entries in order: تاج العروس > المحكم > الصحاح > أساس البلاغة > المعجم العربي)',
     note: 'الملخصات مكتوبة من نص الاقتباس فقط؛ الجذر الذي لا يوضح نصُّه معناه يُترك ملخصه فارغًا ويُوسم «محتاج مراجعة».',
   },
   meanings,
