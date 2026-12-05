@@ -217,16 +217,19 @@ check(isMostlyLatin('الكِتابُ: معروف، والجمع كُتُبٌ و
 check(isMostlyLatin('من صفات الله عز وجل العَلِيم والعالِمُ') === false, 'اقتباس ع-ل-م العربي ليس لاتينيًا');
 check(isMostlyLatin('') === false, 'نص فارغ ليس لاتينيًا');
 
-// — اختبار 5: علامات واجهة الأوزان في index.html —
-console.log('\n— اختبار 5: واجهة الأوزان في index.html —');
+// — اختبار 5: واجهة الأوزان أُزيلت مؤقتًا من index.html (إصلاح
+//   الأوزان 2026-12-05) — العلامات يجب أن تكون غائبة. ملحوظة:
+//   كلمة «الأوزان» نفسها تبقى في تعليقات نواة المحلل (لا تُفحص
+//   هنا) — المحلل القواعدي لم يُمسّ. —
+console.log('\n— اختبار 5: واجهة الأوزان غائبة من index.html (إزالة مؤقتة) —');
 for (const marker of [
   'id="weightsBtn"', 'id="weightsView"', 'function openWeights', 'function loadWeights', 'function renderWeights',
   "fetch('data/weights.json')", 'weight-card', 'weight-link-btn', 'derivative-group', 'بدون وزن',
-  'الأوزان', 'weightsList', 'weightsLoading',
+  'weightsList', 'weightsLoading',
 ]) {
-  check(html.includes(marker), `العلامة «${marker}» موجودة في index.html`);
+  check(!html.includes(marker), `العلامة «${marker}» غائبة من index.html (العرض مُزال مؤقتًا)`);
 }
-check(html.includes('openWeights(g.pattern)'), 'زر «الأوزان» جنب كل وزن يفتح صفحة الأوزان على الوزن ده');
+check(!html.includes('openWeights(g.pattern)'), 'لا زر «الأوزان» جنب وزن (العرض مُزال مؤقتًا)');
 check(!html.includes("lm.count + ' مرة'"), 'لا صياغة عدد قديمة «lm.count + مرة» في كود المشتقات');
 check(!html.includes("cd.derivCount + ' مشتقًا'"), 'لا صياغة عدد قديمة «مشتقًا» في بطاقة المقارنة');
 check(!html.includes("cd.lexCount + ' معجمًا'"), 'لا صياغة عدد قديمة «معجمًا» في بطاقة المقارنة');

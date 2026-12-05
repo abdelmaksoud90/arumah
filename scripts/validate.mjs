@@ -1351,20 +1351,21 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
     if (html.includes('lm.verseCount') || html.includes('lm.topForm')) {
       errors.push(`${dvWhere}: كود عرض المشتقات يقرأ verseCount أو topForm — كلاهما ممنوع`);
     }
-    // — تجميع المشتقات تحت وزنها في صفحة الجذر (مرحلة الأوزان):
-    //   مجموعات حسب الوزن، «بدون وزن» في الآخر، زر صغير جنب كل
-    //   وزن يفتح صفحة الأوزان على الوزن ده —
-    if (!html.includes('derivative-group')) {
-      errors.push(`${dvWhere}: تجميع المشتقات حسب الوزن مفقود من index.html (العلامة derivative-group)`);
+    // — تجميع المشتقات حسب الوزن في صفحة الجذر: أُزيل العرض
+    //   مؤقتًا بأمر المستخدم (إصلاح الأوزان 2026-12-05) لحين إعادة
+    //   بنائه بالمطابِق الصارم — هذه الفحوص تفرض الغياب الآن،
+    //   وتُعاد لفرض الوجود في خطوة الاستعادة —
+    if (html.includes('derivative-group')) {
+      errors.push(`${dvWhere}: تجميع المشتقات حسب الوزن ما زال في index.html (العلامة derivative-group) — كان يجب إزالته مؤقتًا`);
     }
-    if (!html.includes('بدون وزن')) {
-      errors.push(`${dvWhere}: مجموعة «بدون وزن» في الآخر مفقودة من index.html`);
+    if (html.includes('بدون وزن')) {
+      errors.push(`${dvWhere}: مجموعة «بدون وزن» ما زالت في index.html — كان يجب إزالتها مؤقتًا`);
     }
-    if (!html.includes('weight-link-btn')) {
-      errors.push(`${dvWhere}: زر «الأوزان» جنب كل وزن مفقود من index.html (العلامة weight-link-btn)`);
+    if (html.includes('weight-link-btn')) {
+      errors.push(`${dvWhere}: زر «الأوزان» جنب الوزن ما زال في index.html (العلامة weight-link-btn) — كان يجب إزالته مؤقتًا`);
     }
-    if (!html.includes('openWeights(g.pattern)')) {
-      errors.push(`${dvWhere}: زر الوزن لا يفتح صفحة الأوزان على الوزن ده (openWeights(g.pattern))`);
+    if (html.includes('openWeights(')) {
+      errors.push(`${dvWhere}: دالة صفحة الأوزان ما زالت في index.html (openWeights) — كان يجب إزالتها مؤقتًا`);
     }
     // — بديل البحث بالكلمة عبر المحلل: صندوق «الكلمة دي من جذر»
     //   يُخفي «مفيش نتائج» والاقتراحات عند ظهوره، بنفس دالة
@@ -1572,24 +1573,23 @@ let weightsStats = { weights: 0, with: 0, without: 0, biggest: null, biggestCoun
       }
     }
   }
-  // — واجهة صفحة الأوزان في index.html —
+  // — واجهة صفحة الأوزان في index.html: أُزيل العرض مؤقتًا بأمر
+  //   المستخدم (إصلاح الأوزان 2026-12-05) — هذه الفحوص تفرض
+  //   الغياب الآن، وتُعاد لفرض الوجود في خطوة الاستعادة —
   try {
     const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
     for (const marker of [
       ['id="weightsBtn"', 'زر «الأوزان» في القائمة الرئيسية'],
       ['id="weightsView"', 'عرض صفحة «الأوزان»'],
       ['function openWeights', 'دالة openWeights'],
-      ['function loadWeights', 'دالة loadWeights (تحميل كسول للملف المجمّع فقط)'],
+      ['function loadWeights', 'دالة loadWeights'],
       ["fetch('data/weights.json')", 'تحميل data/weights.json'],
       ['weight-card', 'بطاقة الوزن'],
       ['weight-examples', 'أمثلة الوزن'],
     ]) {
-      if (!html.includes(marker[0])) {
-        errors.push(`${wWhere}: ${marker[1]} مفقود من index.html (العلامة ${marker[0]})`);
+      if (html.includes(marker[0])) {
+        errors.push(`${wWhere}: ${marker[1]} ما زال في index.html (العلامة ${marker[0]}) — كان يجب إزالته مؤقتًا`);
       }
-    }
-    if (html.includes("fetch('data/derivatives/") && html.includes('openWeights') && html.includes('weightsList')) {
-      // لا كشف هنا — تحميل المشتقات من صفحة الجذر فقط؛ صفحة الأوزان لا تجلبها
     }
   } catch (e) {
     errors.push(`${wWhere}: تعذّر قراءة index.html (${e.message})`);
