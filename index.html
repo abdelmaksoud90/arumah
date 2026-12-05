@@ -1317,6 +1317,25 @@
         font-weight: 700;
         color: var(--brown);
       }
+      .cmp-quote {
+        margin: 18px 0 0;
+        padding: 14px 16px;
+        border-inline-start: 3px solid var(--brown);
+        background: var(--brown-soft);
+        border-radius: 12px;
+      }
+      .cmp-quote-text {
+        margin: 0;
+        font-size: 16px;
+        line-height: 2;
+        color: var(--text);
+      }
+      .cmp-quote-book {
+        margin: 8px 0 0;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--muted);
+      }
 
       /* زر تثبيت التطبيق (PWA) — لا يظهر إلا عندما يعرض المتصفح التثبيت */
       .install-wrap { margin-top: 16px; }
@@ -2529,7 +2548,7 @@
             meta.appendChild(el('span', 'meta-pill', 'الحروف: ' + d.letters.join(' - ')));
             meta.appendChild(el('span', 'meta-pill', 'النوع: ' + d.kind));
           } else {
-            meta.appendChild(el('span', 'meta-pill', d.forms.length + ' مشتقات'));
+            meta.appendChild(el('span', 'meta-pill', (d.forms || []).length + ' مشتقات'));
           }
           /* عدد الورود في القرآن — حيث وُجد — ومصدره «المدوّنة القرآنية» */
           if (typeof d.quranCount === 'number') {
@@ -2601,7 +2620,7 @@
 
           var formsEl = document.getElementById('rootForms');
           formsEl.innerHTML = '';
-          d.forms.forEach(function (f) {
+          (d.forms || []).forEach(function (f) {
             var row = el('div', 'form-row');
             row.appendChild(el('span', 'form-word', f.word));
             row.appendChild(el('span', 'form-pattern', 'الوزن: ' + f.pattern));
@@ -2926,26 +2945,101 @@
           updateCorrectMailto();
         }
 
-        /* المقارنة بين جذرين */
-        function fillCompareSelects() {
-          [compareSelectA, compareSelectB].forEach(function (sel) {
-            var prev = sel.value;
-            sel.innerHTML = '';
-            /* المقارنة تحتاج معنى ومشتقات — فتقتصر على الجذور الموثّقة */
-            (ROOTS || []).filter(function (entry) { return !isBasicData(entry.data); }).forEach(function (entry) {
-              var opt = document.createElement('option');
-              opt.value = entry.data.root;
-              opt.textContent = entry.data.letters.join(' - ') + ' — ' + entry.data.root;
-              sel.appendChild(opt);
-            });
-            if (prev) sel.value = prev;
-          });
-          if (ROOTS && ROOTS.length > 1) {
-            if (!compareSelectA.value) compareSelectA.value = ROOTS[0].data.root;
-            if (!compareSelectB.value || compareSelectB.value === compareSelectA.value) {
-              compareSelectB.value = ROOTS[1].data.root;
-            }
+        /* المقارنة بين جذرين — القائمة: كل جذر عنده أي محتوى
+           (معاجم أو مشتقات أو عدد في القرآن). الجذور بلا أي محتوى
+           فقط هي اللي تخرج — لا فلتر «الموثّقة». الفهرسان يُجلبان
+           كسولًا عند فتح المقارنة لأول مرة، والاتحاد يُحسب في
+           المتصفح من مفاتيح الفهرسين + quranCount من roots.json.
+           كل قراءة لحقول الجذر دفاعية: الجذور الأساسية بلا
+           gloss/forms/timeline/senses — فلا حقل يُفترض وجوده. */
+        var compareRootsSet = null;
+        var compareRootsPromise = null;
+        function loadCompareRoots() {
+          if (compareRootsSet) return Promise.resolve(compareRootsSet);
+          if (compareRootsPromise) return compareRootsPromise;
+          compareRootsPromise = Promise.all([loadLexiconsIndex(), loadDerivativesIndex()])
+            .then(function (results) {
+              var lx = results[0], dv = results[1];
+              if (!lx || !lx.roots || !dv || !dv.roots) throw new Error('compare indexes unavailable');
+              var set = {};
+              Object.keys(lx.roots).forEach(function (r) { set[r] = true; });
+              Object.keys(dv.roots).forEach(function (r) { set[r] = true; });
+              (ROOTS || []).forEach(function (entry) {
+                if (typeof entry.data.quranCount === 'number') set[entry.data.letters.join('-')] = true;
+              });
+              compareRootsSet = set;
+              return set;
+            })
+            .catch(function () { compareRootsPromise = null; return null; });
+          return compareRootsPromise;
+        }
+
+        /* قص الاقتباس: أول 100 حرف، رجوعًا لآخر مسافة، بلا قطع
+           في نص كلمة — نفس قاعدة بناء المعاجم
+           (scripts/build-lexicons.mjs) بحد 100 بدل 400 */
+        function truncateQuote(text) {
+          var s = String(text == null ? '' : text);
+          if (s.length <= 100) return s;
+          var head = s.slice(0, 100);
+          var cut = -1;
+          for (var i = head.length - 1; i >= 0; i--) {
+            var ch = head[i];
+            if (ch === ' ' || ch === '\n' || ch === '\t' || ch === '\r' || ch === ' ') { cut = i; break; }
           }
+          var base = cut > 0 ? head.slice(0, cut) : head;
+          base = base.replace(/[\s ]+$/, '');
+          return base + '…';
+        }
+
+        function fillCompareSelects() {
+          var prevA = compareSelectA.value, prevB = compareSelectB.value;
+          [compareSelectA, compareSelectB].forEach(function (sel) {
+            sel.innerHTML = '';
+            var opt = document.createElement('option');
+            opt.textContent = 'جارٍ تحميل الجذور…';
+            opt.disabled = true;
+            sel.appendChild(opt);
+            sel.disabled = true;
+          });
+          compareGrid.innerHTML = '';
+          compareGrid.appendChild(el('p', 'verses-loading', 'جارٍ تحميل المقارنة…'));
+          compareDiff.hidden = true;
+          compareDiff.innerHTML = '';
+          loadCompareRoots().then(function (set) {
+            if (!set) {
+              [compareSelectA, compareSelectB].forEach(function (sel) {
+                sel.innerHTML = '';
+                var opt = document.createElement('option');
+                opt.textContent = 'تعذّر تحميل قائمة الجذور';
+                opt.disabled = true;
+                sel.appendChild(opt);
+                sel.disabled = true;
+              });
+              compareGrid.innerHTML = '';
+              compareGrid.appendChild(el('p', 'verses-loading', 'تعذّر تحميل المقارنة — أعد فتحها.'));
+              return;
+            }
+            var list = (ROOTS || []).filter(function (entry) { return !!set[entry.data.letters.join('-')]; });
+            var values = {};
+            list.forEach(function (entry) { values[entry.data.root] = true; });
+            [compareSelectA, compareSelectB].forEach(function (sel) {
+              sel.innerHTML = '';
+              sel.disabled = false;
+              var frag = document.createDocumentFragment();
+              list.forEach(function (entry) {
+                var opt = document.createElement('option');
+                opt.value = entry.data.root;
+                opt.textContent = entry.data.letters.join(' - ') + ' — ' + entry.data.root;
+                frag.appendChild(opt);
+              });
+              sel.appendChild(frag);
+            });
+            /* الافتراضي: ك-ت-ب مقابل ع-ل-م — ويبقى الاختيار السابق
+               لو ما زال في القائمة */
+            compareSelectA.value = (prevA && values[prevA]) ? prevA : 'كتب';
+            compareSelectB.value = (prevB && values[prevB] && prevB !== compareSelectA.value) ? prevB : 'علم';
+            renderCompare();
+          });
         }
 
         function findEntryByRoot(rootValue) {
@@ -2956,52 +3050,109 @@
           return null;
         }
 
-        function compareCard(entry) {
+        /* بيانات بطاقة واحدة للمقارنة: عدد القرآن من roots.json،
+           وعدد المشتقات وعدد اقتباسات المعاجم وأول اقتباس من ملفات
+           الحروف الكسولة — كلها قراءات دفاعية: أي غياب يعني «غير
+           متاح» لا خطأ */
+        function loadCompareData(entry) {
           var d = entry.data;
+          var hyph = d.letters.join('-');
+          var quranCount = (typeof d.quranCount === 'number') ? d.quranCount : null;
+          var lexP = loadLexiconsIndex().then(function (idx) {
+            var file = idx && idx.roots ? idx.roots[hyph] : null;
+            if (!file) return null;
+            return loadLexiconFile(file).then(function (entries) {
+              if (!entries) return null;
+              for (var i = 0; i < entries.length; i++) {
+                if (entries[i].root === hyph) return entries[i];
+              }
+              return null;
+            });
+          });
+          var dvP = loadDerivativesIndex().then(function (idx) {
+            var file = idx && idx.roots ? idx.roots[hyph] : null;
+            if (!file) return 0;
+            return loadDerivativeFile(file).then(function (entries) {
+              if (!entries) return 0;
+              for (var i = 0; i < entries.length; i++) {
+                if (entries[i].root === hyph) return (entries[i].lemmas || []).length;
+              }
+              return 0;
+            });
+          });
+          return Promise.all([lexP, dvP]).then(function (res) {
+            var lx = res[0];
+            return {
+              entry: entry,
+              quranCount: quranCount,
+              lexCount: lx && lx.excerpts ? lx.excerpts.length : 0,
+              firstExcerpt: lx && lx.excerpts && lx.excerpts.length ? lx.excerpts[0] : null,
+              derivCount: res[1] || 0
+            };
+          });
+        }
+
+        /* بطاقة المقارنة: الجذر والحروف دائمًا، ثم الإحصاءات
+           المتاحة فعلًا فقط (بلا صفر لبيانات غائبة)، ثم المعنى
+           الموثّق للجذور العشرة فقط، ثم اقتباس حقيقي من أول
+           اقتباس معجمي للجذر وتحتَه اسم كتابه — نقل حرفي لا تلخيص.
+           المعنى يُرسم فقط لو موجود وغير فارغ، وإلا لا يُرسم
+           العنصر إطلاقًا ولا يظهر سطر فارغ (الجذور الأساسية بلا
+           gloss أصلًا). */
+        function compareCard(cd) {
+          var d = cd.entry.data;
           var card = el('div', 'compare-card');
           card.appendChild(el('p', 'cmp-root', d.root));
           card.appendChild(el('p', 'cmp-letters', 'الحروف: ' + d.letters.join(' - ')));
-          card.appendChild(el('p', 'cmp-gloss', d.gloss));
           var stats = el('ul', 'cmp-stats');
-          var rows = [
-            ['عدد المشتقات', d.forms.length + ' مشتقًا'],
-            ['وروده في القرآن', (typeof d.quranCount === 'number' ? d.quranCount : '—') + ' مرة']
-          ];
-          rows.forEach(function (r) {
+          var hasStats = false;
+          function addStat(label, value) {
             var li = el('li');
-            li.appendChild(el('span', 'stat-label', r[0]));
-            li.appendChild(el('span', 'stat-value', r[1]));
+            li.appendChild(el('span', 'stat-label', label));
+            li.appendChild(el('span', 'stat-value', value));
             stats.appendChild(li);
-          });
-          card.appendChild(stats);
+            hasStats = true;
+          }
+          if (cd.quranCount !== null) addStat('وروده في القرآن', cd.quranCount + ' مرة');
+          if (cd.derivCount > 0) addStat('عدد المشتقات', cd.derivCount + ' مشتقًا');
+          if (cd.lexCount > 0) addStat('عدد المعاجم', cd.lexCount + ' معجمًا');
+          if (hasStats) card.appendChild(stats);
+          var gloss = (typeof d.gloss === 'string') ? d.gloss.trim() : '';
+          if (gloss) card.appendChild(el('p', 'cmp-gloss', gloss));
+          if (cd.firstExcerpt) {
+            var quote = el('blockquote', 'cmp-quote');
+            quote.appendChild(el('p', 'cmp-quote-text', '«' + truncateQuote(cd.firstExcerpt.text) + '»'));
+            quote.appendChild(el('p', 'cmp-quote-book', 'المصدر: ' + (LEXICON_BOOK_SHORT[cd.firstExcerpt.book] || cd.firstExcerpt.book)));
+            card.appendChild(quote);
+          }
           return card;
         }
 
+        var compareRenderToken = 0;
         function renderCompare() {
+          var token = ++compareRenderToken;
           compareGrid.innerHTML = '';
+          compareDiff.hidden = true;
+          compareDiff.innerHTML = '';
           var a = findEntryByRoot(compareSelectA.value);
           var b = findEntryByRoot(compareSelectB.value);
-          if (!a || !b) { compareDiff.hidden = true; return; }
-          compareGrid.appendChild(compareCard(a));
-          compareGrid.appendChild(compareCard(b));
-          var da = a.data, db = b.data;
-          var text;
-          if (da.root === db.root) {
-            text = 'اخترتَ الجذر نفسه في الجانبين؛ اختر جذرًا مختلفًا لعرض الفرق الدلالي بينهما.';
-          } else {
-            text = 'يدور جذر ' + da.letters.join('-') + ' («' + da.root + '») حول معنى ' + da.gloss +
-              '، بينما يدور جذر ' + db.letters.join('-') + ' («' + db.root + '») حول معنى ' + db.gloss +
-              '؛ فلكلٍّ منهما مجال دلالي مستقل وإن اشتركا في البناء الثلاثي.';
-          }
-          compareDiff.innerHTML = '';
-          compareDiff.appendChild(el('span', 'diff-label', 'الفرق الدلالي'));
-          compareDiff.appendChild(document.createTextNode(text));
-          compareDiff.hidden = false;
+          if (!a || !b) return;
+          compareGrid.appendChild(el('p', 'verses-loading', 'جارٍ تحميل المقارنة…'));
+          Promise.all([loadCompareData(a), loadCompareData(b)]).then(function (res) {
+            if (token !== compareRenderToken) return;
+            compareGrid.innerHTML = '';
+            compareGrid.appendChild(compareCard(res[0]));
+            compareGrid.appendChild(compareCard(res[1]));
+            if (a.data.root === b.data.root) {
+              /* تنبيه حالة فقط عند اختيار الجذر نفسه — ليس فرقًا دلاليًا مولّدًا */
+              compareDiff.textContent = 'اخترتَ الجذر نفسه في الجانبين؛ اختر جذرًا مختلفًا لعرض الفرق الدلالي بينهما.';
+              compareDiff.hidden = false;
+            }
+          });
         }
 
         function openCompare() {
           fillCompareSelects();
-          renderCompare();
           showOnly(compareView);
           window.scrollTo(0, 0);
         }
@@ -3624,7 +3775,6 @@
           });
           if (input.value.trim()) renderResults(input.value);
           if (!browseView.hidden) renderBrowse();
-          fillCompareSelects();
           if (!compareView.hidden) renderCompare();
         }
 

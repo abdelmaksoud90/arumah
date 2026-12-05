@@ -1301,6 +1301,79 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
   }
 }
 
+// — واجهة المقارنة في index.html: القائمة باتحاد المحتوى (معاجم أو
+//   مشتقات أو عدد في القرآن) بلا فلتر «الموثّقة»؛ البطاقة تعرض
+//   المتاح فعلًا فقط (بلا صفر لبيانات غائبة وبلا سطر فارغ للمعنى)؛
+//   الاقتباس أول 100 حرف من أول اقتباس معجمي بلا قطع في نص كلمة؛
+//   ولا جملة «الفرق الدلالي» مولّدة إطلاقًا (تنبيه الجذر نفسه فقط)؛
+//   وكل قراءة لحقول الجذر دفاعية (الجذور الأساسية بلا gloss/forms) —
+let compareStats = { available: 0, excluded: 0 };
+{
+  const cmpWhere = 'واجهة المقارنة (index.html)';
+  // — الاتحاد من البيانات: 9,250 جذرًا، والمستبعَدون 13 بالضبط —
+  const cmpUnion = new Set();
+  if (lexiconIndex && lexiconIndex.roots) Object.keys(lexiconIndex.roots).forEach((r) => cmpUnion.add(r));
+  if (derivIndex && derivIndex.roots) Object.keys(derivIndex.roots).forEach((r) => cmpUnion.add(r));
+  const cmpHyph = (entry) => {
+    const letters = Array.isArray(entry.letters) && entry.letters.length ? entry.letters : entry.root.split('');
+    return letters.join('-');
+  };
+  roots.forEach((entry) => {
+    if (!entry || typeof entry.root !== 'string') return;
+    if (typeof entry.quranCount === 'number') cmpUnion.add(cmpHyph(entry));
+  });
+  const cmpExpectedExcluded = ['أ-ح-و', 'ت-ي-و', 'د-ك-و', 'ذ-ي-و', 'س-ه-ه', 'ش-س-و', 'ش-ش-و', 'ك-ي-و', 'ل-ن-ب', 'ن-ن-د', 'ه-ي-و', 'ي-ب-و', 'و-و-ر-غ-م'];
+  if (cmpUnion.size !== 9250) {
+    errors.push(`${cmpWhere}: اتحاد الجذور ذات المحتوى (معاجم أو مشتقات أو عدد قرآن) هو ${cmpUnion.size} — المتوقع 9,250 جذرًا`);
+  }
+  const cmpAllHyph = new Set();
+  roots.forEach((entry) => {
+    if (!entry || typeof entry.root !== 'string') return;
+    cmpAllHyph.add(cmpHyph(entry));
+  });
+  const cmpExcluded = [...cmpAllHyph].filter((r) => !cmpUnion.has(r)).sort();
+  if (JSON.stringify(cmpExcluded) !== JSON.stringify([...cmpExpectedExcluded].sort())) {
+    errors.push(`${cmpWhere}: الجذور المستبعَدة هي ${JSON.stringify(cmpExcluded)} — المتوقع ${JSON.stringify([...cmpExpectedExcluded].sort())}`);
+  }
+  compareStats = { available: cmpUnion.size, excluded: cmpExcluded.length };
+  // — فحوص نصية على index.html —
+  try {
+    const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
+    if (html.includes("filter(function (entry) { return !isBasicData(entry.data); })")) {
+      errors.push(`${cmpWhere}: فلتر «الموثّقة» ما زال في fillCompareSelects — القائمة يجب أن تشمل كل جذر عنده أي محتوى`);
+    }
+    if (!html.includes('function loadCompareRoots')) {
+      errors.push(`${cmpWhere}: دالة اتحاد المحتوى loadCompareRoots مفقودة من index.html`);
+    }
+    if (!html.includes('function truncateQuote')) {
+      errors.push(`${cmpWhere}: دالة قص الاقتباس truncateQuote مفقودة من index.html`);
+    }
+    if (!html.includes('cmp-quote')) {
+      errors.push(`${cmpWhere}: عنصر الاقتباس (cmp-quote) مفقود من بطاقة المقارنة`);
+    }
+    if (html.includes("el('span', 'diff-label', 'الفرق الدلالي')")) {
+      errors.push(`${cmpWhere}: تسمية «الفرق الدلالي» ما زالت مولّدة — حُذفت جملة الفرق الدلالي كلها`);
+    }
+    if (html.includes('يدور جذر ')) {
+      errors.push(`${cmpWhere}: قالب جملة «الفرق الدلالي» المولّدة («يدور جذر …») ما زال في index.html`);
+    }
+    if (!html.includes("compareSelectA.value = (prevA && values[prevA]) ? prevA : 'كتب'")) {
+      errors.push(`${cmpWhere}: الافتراضي ك-ت-ب مقابل ع-ل-م مفقود من fillCompareSelects`);
+    }
+    if (!html.includes("if (gloss) card.appendChild(el('p', 'cmp-gloss', gloss))")) {
+      errors.push(`${cmpWhere}: حارس المعنى الموثّق (لا سطر فارغ عند غياب gloss) مفقود من بطاقة المقارنة`);
+    }
+    if (!html.includes('(d.forms || []).forEach')) {
+      errors.push(`${cmpWhere}: قراءة forms في صفحة الجذر ليست دفاعية ((d.forms || []).forEach)`);
+    }
+    if (!html.includes("(d.forms || []).length + ' مشتقات'")) {
+      errors.push(`${cmpWhere}: قراءة عدد المشتقات في صفحة الجذر ليست دفاعية ((d.forms || []).length)`);
+    }
+  } catch (e) {
+    errors.push(`${cmpWhere}: تعذّر قراءة index.html (${e.message})`);
+  }
+}
+
 // — التقرير —
 console.log(`فحص جودة البيانات — data/roots.json`);
 console.log(`عدد الجذور المفحوصة: ${roots.length}`);
@@ -1318,6 +1391,7 @@ console.log(`  منها ${verifiedCount} جذرًا موثّقًا (verified) و
 console.log(`  فهرس الآيات: ${quran ? Object.keys(quran.verses || {}).length : 0} آية و${quran ? Object.keys(quran.byRoot || {}).length : 0} جذرًا مفهرسًا — كل مفتاح byRoot جذر موجود، وكل آية في القوائم موجودة في verses، وكل قائمة مرتبة ترتيبًا قانونيًا بلا تكرار.`);
 console.log(`  فهرس صيغ الكلمات: ${wordIndex ? Object.keys(wordIndex).length : 0} صيغة — كل صيغة تشير إلى جذر واحد موجود في roots.json.`);
 console.log(`  المعاجم: ${lexiconStats.roots} جذرًا في ${lexiconStats.files} ملف حرف — ${lexiconStats.excerpts} اقتباسًا (${lexiconStats.truncated} مقصوصًا بـ«…»، ${lexiconStats.english} إنجليزيًا) — كل اقتباس من كتاب معروف بلا تكرار، ونصه ≤400 حرف + «…»، ومصدره رابط أصلي، والكتب العربية بترتيب العرض، ولا «مراجَع» في واجهة المعاجم.`);
+console.log(`  المقارنة: ${compareStats.available} جذرًا متاحًا في القائمة (اتحاد المعاجم أو المشتقات أو عدد القرآن) — ${compareStats.excluded} جذرًا بلا أي محتوى مستبعَدًا — البطاقة تعرض المتاح فعلًا فقط بلا سطر فارغ، والاقتباس أول 100 حرف من أول اقتباس معجمي باسم كتابه، ولا جملة «الفرق الدلالي» مولّدة.`);
 console.log(`  المشتقات: ${derivStats.roots} جذرًا في ${derivStats.files} ملف حرف — ${derivStats.lemmas} كلمة مدمجة (${derivStats.over12} جذرًا بأكثر من 12 كلمة) — عدّ الهمزات (كلمات مميزة): ${derivIndex && derivIndex.meta && derivIndex.meta.hamzaWords ? Object.entries(derivIndex.meta.hamzaWords).map(([h, n]) => `${h} ${n}`).join('، ') : 'غير مسجّل'} — كل كلمة معجمية مجرّدة من تحويل lemma بباكوالتر مع حفظ الهمزات (word و pos و count و firstVerse مطابقة لإعادة الحساب المستقلة من ملفات المصدر، بلا verseCount إطلاقًا)، والكلمات الثماني المطلوبة موجودة، ولا كلمة بهمزة ممسوحة، وكل firstVerse آية موجودة في فهرس آيات جذره، والكلمات مرتبة بالعدد تنازليًا.`);
 console.log('✓ صفر أخطاء — الجذور الموثّقة مكتملة: root و gloss، و3 senses (source/text/quote/quoteType) لكل جذر، وكل form مكتمل، وtimeline من 4 محطات (era/meaning/source/quote/quoteType)، وquranCount رقم، ولا حقل فارغ، ولا معنى أو محطة منسوبة لمعجم بدون quote، وكل quoteType قيمته «حرفي» أو «بالمعنى» ولا ادّعاء حرفي بلا نصّ. والجذور الأساسية سليمة البنية (root وletters وkind) بلا أي محتوى مولّد — وquranCount فيها، حيث وُجد، رقم مستورد من «المدوّنة القرآنية».');
 process.exit(0);
