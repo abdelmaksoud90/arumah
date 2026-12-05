@@ -1859,6 +1859,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M7 7l-2.5 6a2.5 2.5 0 0 0 5 0L7 7z"></path><path d="M17 7l-2.5 6a2.5 2.5 0 0 0 5 0L17 7z"></path></svg>
             الأوزان
           </button>
+          <button type="button" class="browse-btn" id="docsBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"></path><path d="M9 8h7"></path><path d="M9 12h7"></path><path d="M9 16h4"></path></svg>
+            التوثيق
+          </button>
         </div>
 
         <div class="install-wrap">
@@ -1918,6 +1922,17 @@
           <div class="senses-list" id="rootSensesDraft"></div>
           <p class="draft-note">دي نقطة بداية ولازم تتوثّق من المعاجم قبل النشر</p>
         </div>
+        <!-- المعاني — بداية: ملخّص + نقل حرفي من المعاجم لأكثر الجذور
+             ورودًا في القرآن (data/meanings.json)، يُجلب كسولًا عند
+             فتح جذر له معنى فقط. الوسم «مراجعة أولية» هنا على البلوك
+             نفسه لأن شارة المراجعة العلوية مخفية للجذور الأساسية. -->
+        <div id="meaningsSection" hidden>
+          <h3 class="section-title">المعاني</h3>
+          <p class="lexicons-badge-wrap"><span class="verify-badge is-pending">مراجعة أولية</span></p>
+          <p class="verses-loading" id="meaningsLoading" hidden>جارٍ تحميل المعنى…</p>
+          <div class="senses-list" id="rootMeanings"></div>
+        </div>
+        <!-- المعاني — نهاية -->
         <!-- المشتقات القرآنية — بداية: كلمات ولّدها الجذر من «المدوّنة القرآنية»،
              بنوعها وعدد آياتها، والكلمة لينك يفتح أول آية وردت فيها.
              تُجلب كسولًا من data/derivatives/ عند فتح أول جذر منها فقط. -->
@@ -2096,6 +2111,20 @@
         <div class="weights-list" id="weightsList"></div>
       </section>
 
+      <section class="weights-view" id="docsView" hidden aria-labelledby="docsTitle">
+        <div class="view-head">
+          <button type="button" class="back-btn" data-go-home>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            رجوع إلى الرئيسية
+          </button>
+        </div>
+        <h2 class="view-title" id="docsTitle">التوثيق</h2>
+        <p class="view-sub" id="docsSummary"></p>
+        <p class="verses-loading" id="docsLoading" hidden>جارٍ تحميل التوثيق…</p>
+        <p class="analyzer-error" id="docsError" hidden></p>
+        <div class="weights-list" id="docsList"></div>
+      </section>
+
       <section class="text-view" id="aboutView" hidden aria-labelledby="aboutTitle">
         <div class="view-head">
           <button type="button" class="back-btn" data-go-home>
@@ -2213,6 +2242,8 @@
         var analyzerView = document.getElementById('analyzerView');
         var weightsView = document.getElementById('weightsView');
         var weightsBtn = document.getElementById('weightsBtn');
+        var docsView = document.getElementById('docsView');
+        var docsBtn = document.getElementById('docsBtn');
         var analyzerBtn = document.getElementById('analyzerBtn');
         var analyzerInput = document.getElementById('analyzerInput');
         var analyzerRunBtn = document.getElementById('analyzerRunBtn');
@@ -2513,6 +2544,7 @@
           analyzerView.hidden = view !== analyzerView;
           sentenceView.hidden = view !== sentenceView;
           weightsView.hidden = view !== weightsView;
+          docsView.hidden = view !== docsView;
           aboutView.hidden = view !== aboutView;
           sourcesView.hidden = view !== sourcesView;
         }
@@ -2923,6 +2955,36 @@
           verifiedEmpty.hidden = verifiedSenses.length !== 0;
           verifiedWrap.hidden = isBasic || sensesAll.length === 0;
           draftWrap.hidden = isBasic || draftSenses.length === 0;
+
+          /* المعاني (data/meanings.json): للجذور الأساسية فقط —
+             الجذور العشرة الموثّقة تحتفظ بعرضها كما هو ولا تُمس.
+             تُجلب كسولًا عند فتح أول جذر أساسي، وتُحفظ بعد أول
+             جلب؛ الجذر بلا معنى يبقى قسمه مخفيًا تمامًا، والفشل
+             في الجلب يخفي القسم بهدوء مثل قسمي المشتقات والمعاجم.
+             المستخدم قد يكون انتقل لجذر آخر أثناء الجلب — لا تعرض
+             معنى جذر قديم. */
+          var mnSection = document.getElementById('meaningsSection');
+          var mnList = document.getElementById('rootMeanings');
+          var mnLoading = document.getElementById('meaningsLoading');
+          mnList.innerHTML = '';
+          mnLoading.hidden = true;
+          mnSection.hidden = true;
+          var mnRootHyphenated = (d.letters || []).join('-');
+          if (isBasic) {
+            mnSection.hidden = false;
+            mnLoading.hidden = false;
+            loadMeanings().then(function (mdata) {
+              if (!currentRootEntry || currentRootEntry.data !== d) return;
+              mnLoading.hidden = true;
+              if (!mdata || !mdata.meanings) { mnSection.hidden = true; return; }
+              var found = null;
+              for (var mi = 0; mi < mdata.meanings.length; mi++) {
+                if (mdata.meanings[mi].root === mnRootHyphenated) { found = mdata.meanings[mi]; break; }
+              }
+              if (!found) { mnSection.hidden = true; return; }
+              renderMeaning(found, mnList);
+            });
+          }
           document.getElementById('formsSection').hidden = isBasic;
           document.getElementById('examplesSection').hidden = isBasic;
 
@@ -3216,7 +3278,7 @@
         }
 
         function anyViewOpen() {
-          return !rootView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !weightsView.hidden || !aboutView.hidden || !sourcesView.hidden;
+          return !rootView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden;
         }
 
         /* صفحتا عن المشروع والمصادر */
@@ -3520,6 +3582,153 @@
           fillCompareSelects();
           showOnly(compareView);
           window.scrollTo(0, 0);
+        }
+
+        /* المعاني (data/meanings.json): نفس نمط الأوزان الكسول —
+           ملف واحد عند فتح أول جذر له معنى أو صفحة التوثيق، لا
+           مع الصفحة الرئيسية، ولا يُحفَظ مسبقًا في Service
+           Worker. يُحفظ الوعد والبيانات بعد أول جلب. */
+        var meaningsData = null;
+        var meaningsPromise = null;
+        function loadMeanings() {
+          if (meaningsData) return Promise.resolve(meaningsData);
+          if (meaningsPromise) return meaningsPromise;
+          meaningsPromise = fetch('data/meanings.json')
+            .then(function (res) { if (!res.ok) throw new Error('meanings load failed'); return res.json(); })
+            .then(function (data) {
+              if (!data || !Array.isArray(data.meanings)) throw new Error('meanings invalid');
+              meaningsData = data;
+              return data;
+            })
+            .catch(function () { meaningsPromise = null; return null; });
+          return meaningsPromise;
+        }
+        /* بطاقة معنى واحد في صفحة الجذر: الملخّص أولًا بوسم
+           «ملخّص بالمعنى»، ثم النقل الحرفي مطويًا بوسم «منقول
+           حرفيًا» مع اسم الكتاب ورابط المصدر؛ والجذر بلا ملخّص
+           يظهر وسم «محتاج مراجعة» بدل الملخّص، والنقل يبقى
+           معروضًا مطويًا بإسناده كما هو. */
+        function renderMeaning(m, listEl) {
+          var card = el('div', 'sense-card');
+          if (m.needsReview || !m.summary || !String(m.summary).trim()) {
+            card.appendChild(el('p', 'sense-text', 'محتاج مراجعة'));
+          } else {
+            card.appendChild(el('span', 'quote-label', 'ملخّص بالمعنى:'));
+            card.appendChild(el('p', 'sense-text', m.summary));
+          }
+          if (m.quote && String(m.quote).trim()) {
+            var toggle = el('button', 'verses-more-btn');
+            toggle.type = 'button';
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.textContent = 'عرض النقل الحرفي';
+            var q = el('div', 'sense-quote');
+            q.hidden = true;
+            q.appendChild(el('span', 'quote-label', 'منقول حرفيًا:'));
+            var qText = el('span', null, '«' + m.quote + '»');
+            applyBidi(qText, m.quote);
+            q.appendChild(qText);
+            var src = el('p', 'sense-source');
+            src.appendChild(el('span', 'src-label', 'المصدر: '));
+            var a = el('a', null, LEXICON_BOOK_SHORT[m.book] || m.book);
+            a.href = m.source;
+            a.target = '_blank';
+            a.rel = 'noopener';
+            src.appendChild(a);
+            q.appendChild(src);
+            toggle.addEventListener('click', function () {
+              var willOpen = q.hidden;
+              q.hidden = !willOpen;
+              toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+              toggle.textContent = willOpen ? 'إخفاء النقل الحرفي' : 'عرض النقل الحرفي';
+            });
+            card.appendChild(toggle);
+            card.appendChild(q);
+          }
+          listEl.appendChild(card);
+        }
+        /* صفحة التوثيق: عدد الجذور الموثّقة من 9,263 — 10 موثّقة
+           بإيد من data/roots.json + 289 جديدة من data/meanings.json
+           — مع التفصيل الصادق (بملخص / محتاج مراجعة)، وقائمة
+           الجذور الموثّقة مقسومة على الحروف، وكل جذر لينك يفتح
+           صفحته. */
+        function renderDocs(data) {
+          var list = document.getElementById('docsList');
+          var summaryEl = document.getElementById('docsSummary');
+          list.innerHTML = '';
+          var meta = data.meta || {};
+          var total = 10 + (meta.totalRoots || 0);
+          var totalRoots = ROOTS ? ROOTS.length : 9263;
+          summaryEl.textContent = arabicCount(total, COUNT_FORMS.root) + ' موثّقًا من ' + arabicCount(totalRoots, COUNT_FORMS.root) +
+            ' — 10 موثّقة بإيد، و' + arabicCount(meta.totalRoots || 0, COUNT_FORMS.root) + ' جديدة، منها ' +
+            arabicCount(meta.withSummary || 0, COUNT_FORMS.root) + ' بملخص و' +
+            arabicCount(meta.needsReview || 0, COUNT_FORMS.root) + ' محتاج مراجعة';
+          var byLetter = {};
+          (ROOTS || []).forEach(function (entry) {
+            if (entry.data.tier === 'verified') {
+              var l = firstLetterOf(entry);
+              (byLetter[l] = byLetter[l] || []).push({ root: (entry.data.letters || []).join('-'), label: (entry.data.letters || []).join(' - ') });
+            }
+          });
+          (data.meanings || []).forEach(function (m) {
+            var l2 = (m.letters && m.letters[0]) || m.root.charAt(0);
+            var nl = normalizeArabic(l2);
+            (byLetter[nl] = byLetter[nl] || []).push({ root: m.root, label: (m.letters || []).join(' - ') });
+          });
+          buildAnalyzerRootIndex();
+          LETTERS.forEach(function (letter) {
+            var items = byLetter[letter];
+            if (!items || !items.length) return;
+            var card = el('article', 'weight-card');
+            card.appendChild(el('h3', 'weight-name', 'حرف ' + letter));
+            card.appendChild(el('p', 'weight-count', arabicCount(items.length, COUNT_FORMS.root)));
+            var exList = el('ul', 'weight-examples');
+            items.forEach(function (it) {
+              var li = document.createElement('li');
+              var a = el('a', 'weight-example', it.label);
+              a.href = '#';
+              a.addEventListener('click', function (ev) {
+                ev.preventDefault();
+                buildAnalyzerRootIndex();
+                var entry = hyphenatedToEntry && hyphenatedToEntry[it.root];
+                if (entry) openRoot(entry);
+              });
+              li.appendChild(a);
+              exList.appendChild(li);
+            });
+            card.appendChild(exList);
+            list.appendChild(card);
+          });
+        }
+        function openDocs() {
+          showOnly(docsView);
+          window.scrollTo(0, 0);
+          var list = document.getElementById('docsList');
+          var summaryEl = document.getElementById('docsSummary');
+          var loading = document.getElementById('docsLoading');
+          var err = document.getElementById('docsError');
+          err.hidden = true;
+          if (!ROOTS) {
+            err.hidden = false;
+            err.textContent = 'تعذّر تحميل بيانات الجذور — تحقق من الاتصال بالإنترنت ثم أعد فتح الصفحة.';
+            return;
+          }
+          if (meaningsData) { renderDocs(meaningsData); return; }
+          loading.hidden = false;
+          list.innerHTML = '';
+          summaryEl.textContent = '';
+          loadMeanings().then(function (data) {
+            loading.hidden = true;
+            if (!data) {
+              err.hidden = false;
+              err.textContent = 'تعذّر تحميل التوثيق — تحقق من الاتصال بالإنترنت ثم أعد فتح الصفحة.';
+              return;
+            }
+            renderDocs(data);
+          }).catch(function () {
+            loading.hidden = true;
+            err.hidden = false;
+            err.textContent = 'تعذّر تحميل التوثيق — تحقق من الاتصال بالإنترنت ثم أعد فتح الصفحة.';
+          });
         }
 
         /* ——— صفحة «الأوزان» ——— */
@@ -4423,6 +4632,7 @@
         compareBtn.addEventListener('click', openCompare);
         analyzerBtn.addEventListener('click', openAnalyzer);
         weightsBtn.addEventListener('click', function () { openWeights(); });
+        docsBtn.addEventListener('click', function () { openDocs(); });
         analyzerRunBtn.addEventListener('click', runAnalysis);
         sentenceBtn.addEventListener('click', openSentence);
         sentenceRunBtn.addEventListener('click', runSentenceSearch);

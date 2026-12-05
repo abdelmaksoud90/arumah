@@ -1803,6 +1803,181 @@ let weightsStats = { weights: 0, with: 0, without: 0, biggest: null, biggestCoun
   }
 }
 
+// — المعاني (data/meanings.json) —
+//   تُبنى بـ scripts/build-meanings.mjs من ملخصات كُتبت من نصوص
+//   المعاجم فقط: 289 جذرًا (quranCount ≥ 29 في data/roots.json،
+//   باستثناء السبعة الموثّقين بإيد). الفحص: العدد 289 بلا زيادة
+//   ولا نقصان ولا جذر مستثنى؛ الحروف وquranCount مطابقة
+//   لـ roots.json؛ الملخص فارغ ⟺ needsReview؛ الاقتباس مطابق
+//   حرفيًا (بايتًا ببايت) لاقتباس المعجم المخزَّن من أول كتاب
+//   متاح بالترتيب لسان العرب ثم تاج العروس ثم المحكم، واسم
+//   الكتاب ورابط المصدر كما في البيانات تمامًا؛ أعداد meta
+//   مطابقة للملف؛ وواجهة المعاني والتوثيق موجودة في index.html،
+//   وdata/meanings.json ليست محفوظة مسبقًا في Service Worker.
+const MEANINGS_EXCLUDED = new Set(['علم', 'رحم', 'كتب', 'حكم', 'نصر', 'شرب', 'فتح']);
+const MEANINGS_PRIORITY = [
+  (b) => b.startsWith('لسان العرب'),
+  (b) => b.startsWith('تاج العروس'),
+  (b) => b.startsWith('المحكم'),
+];
+let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0 };
+{
+  const mWhere = 'المعاني (data/meanings.json)';
+  let mRaw;
+  try {
+    mRaw = readFileSync(join(__dirname, '..', 'data', 'meanings.json'), 'utf8');
+  } catch (e) {
+    errors.push(`${mWhere}: ملف data/meanings.json مفقود — ابنِه بـ scripts/build-meanings.mjs (${e.message})`);
+  }
+  let mData = null;
+  if (mRaw !== undefined) {
+    try {
+      mData = JSON.parse(mRaw);
+    } catch (e) {
+      errors.push(`${mWhere}: ملف data/meanings.json ليس JSON صالحًا: ${e.message}`);
+    }
+  }
+  if (mData) {
+    const rootByHyph = new Map();
+    roots.forEach((r) => {
+      if (!r || !Array.isArray(r.letters)) return;
+      rootByHyph.set(r.letters.join('-'), r);
+    });
+    const expected = roots
+      .filter((r) => (r.quranCount || 0) >= 29 && !MEANINGS_EXCLUDED.has(r.root))
+      .map((r) => r.letters.join('-'));
+    const expectedSet = new Set(expected);
+    if (!Array.isArray(mData.meanings)) {
+      errors.push(`${mWhere}: الحقل «meanings» مفقود أو ليس مصفوفة`);
+    } else {
+      meaningsStats.total = mData.meanings.length;
+      if (mData.meanings.length !== 289) {
+        errors.push(`${mWhere}: عدد المعاني ${mData.meanings.length} — المتوقع 289 جذرًا`);
+      }
+      if (new Set(mData.meanings.map((m) => m.root)).size !== mData.meanings.length) {
+        errors.push(`${mWhere}: جذر مكرر في data/meanings.json`);
+      }
+      // — خريطة اقتباسات المعاجم للتحقق من مطابقة الاقتباس حرفيًا —
+      const lexByRoot = new Map();
+      try {
+        const lxIdx = JSON.parse(readFileSync(join(LEXICON_DIR, 'index.json'), 'utf8'));
+        for (const f of new Set(Object.values(lxIdx.roots || {}))) {
+          const list = JSON.parse(readFileSync(join(LEXICON_DIR, f), 'utf8'));
+          list.forEach((e) => lexByRoot.set(e.root, e));
+        }
+      } catch (e) {
+        errors.push(`${mWhere}: تعذّر قراءة اقتباسات المعاجم للتحقق من الاقتباسات (${e.message})`);
+      }
+      mData.meanings.forEach((m) => {
+        const mw = `${mWhere} — معنى «${m && m.root}»`;
+        if (!m || typeof m !== 'object') { errors.push(`${mw}: معنى غير صالح`); return; }
+        if (!expectedSet.has(m.root)) {
+          errors.push(`${mw}: الجذر ليس في اختيار الـ289 (quranCount ≥ 29 باستثناء السبعة الموثّقين بإيد)`);
+        }
+        const src = rootByHyph.get(m.root);
+        if (!src) {
+          errors.push(`${mw}: الجذر غير موجود في data/roots.json`);
+        } else {
+          if (MEANINGS_EXCLUDED.has(src.root)) {
+            errors.push(`${mw}: جذر موثّق بإيد مستثنى — ممنوع لمسه`);
+          }
+          if ((src.quranCount || 0) < 29) {
+            errors.push(`${mw}: quranCount في data/roots.json هو ${src.quranCount} — أقل من 29`);
+          }
+          if (JSON.stringify(m.letters) !== JSON.stringify(src.letters)) {
+            errors.push(`${mw}: الحروف لا تطابق data/roots.json`);
+          }
+          if (m.quranCount !== src.quranCount) {
+            errors.push(`${mw}: quranCount لا يطابق data/roots.json`);
+          }
+        }
+        const s = typeof m.summary === 'string' ? m.summary.trim() : '';
+        if (m.needsReview) {
+          meaningsStats.needsReview++;
+          if (s !== '') errors.push(`${mw}: needsReview=true لكن الملخص غير فارغ — الملخص الفارغ ⟺ «محتاج مراجعة»`);
+        } else {
+          meaningsStats.withSummary++;
+          if (s === '') errors.push(`${mw}: needsReview=false لكن الملخص فارغ — لازم ملخص أو وسم «محتاج مراجعة»`);
+        }
+        const entry = lexByRoot.get(m.root);
+        if (!entry) {
+          errors.push(`${mw}: الجذر بلا مدخل في المعاجم — لا يمكن التحقق من اقتباسه`);
+        } else {
+          let pick = null;
+          for (const test of MEANINGS_PRIORITY) { pick = entry.excerpts.find((x) => test(x.book)); if (pick) break; }
+          if (!pick) {
+            errors.push(`${mw}: لا اقتباس من لسان العرب أو تاج العروس أو المحكم في المعاجم`);
+          } else {
+            if (m.quote !== pick.text) {
+              errors.push(`${mw}: الاقتباس ليس مطابقًا حرفيًا لاقتباس المعجم المخزَّن من «${pick.book}»`);
+            }
+            if (m.book !== pick.book) {
+              errors.push(`${mw}: اسم الكتاب «${m.book}» لا يطابق البيانات («${pick.book}»)`);
+            }
+            if (m.source !== pick.source) {
+              errors.push(`${mw}: رابط المصدر لا يطابق البيانات`);
+            }
+            if (m.quote !== '') meaningsStats.withQuote++;
+          }
+        }
+      });
+      expected.forEach((r) => {
+        if (!mData.meanings.some((m) => m.root === r)) {
+          errors.push(`${mWhere}: الجذر «${r}» في اختيار الـ289 بلا معنى في الملف`);
+        }
+      });
+    }
+    const meta = mData.meta || {};
+    if (meta.totalRoots !== 289) {
+      errors.push(`${mWhere}: meta.totalRoots هو ${meta.totalRoots} — المتوقع 289`);
+    }
+    if (meta.withSummary !== meaningsStats.withSummary) {
+      errors.push(`${mWhere}: meta.withSummary هو ${meta.withSummary} لكن الملف فيه ${meaningsStats.withSummary} ملخصًا`);
+    }
+    if (meta.needsReview !== meaningsStats.needsReview) {
+      errors.push(`${mWhere}: meta.needsReview هو ${meta.needsReview} لكن الملف فيه ${meaningsStats.needsReview} «محتاج مراجعة»`);
+    }
+    if (meta.withQuote !== meaningsStats.withQuote) {
+      errors.push(`${mWhere}: meta.withQuote هو ${meta.withQuote} لكن الملف فيه ${meaningsStats.withQuote} نقلًا حرفيًا`);
+    }
+  }
+  // — واجهة المعاني والتوثيق في index.html + عدم الحفظ المسبق —
+  try {
+    const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
+    for (const marker of [
+      ['id="docsBtn"', 'زر «التوثيق» في القائمة الرئيسية'],
+      ['id="docsView"', 'عرض صفحة «التوثيق»'],
+      ['function openDocs', 'دالة openDocs'],
+      ['function loadMeanings', 'دالة loadMeanings'],
+      ["fetch('data/meanings.json')", 'تحميل data/meanings.json'],
+      ['id="meaningsSection"', 'بلوك «المعاني» في صفحة الجذر'],
+      ['function renderMeaning', 'دالة renderMeaning'],
+      ['ملخّص بالمعنى', 'وسم «ملخّص بالمعنى» على الملخص'],
+      ['منقول حرفيًا', 'وسم «منقول حرفيًا» على النقل'],
+      ['محتاج مراجعة', 'وسم «محتاج مراجعة» للجذر بلا ملخص'],
+      ['مراجعة أولية', 'وسم «مراجعة أولية» على بلوك المعاني'],
+      ['docsView.hidden = view !== docsView', 'إظهار/إخفاء صفحة التوثيق في showOnly'],
+      ['!docsView.hidden', 'صفحة التوثيق في anyViewOpen'],
+    ]) {
+      if (!html.includes(marker[0])) {
+        errors.push(`${mWhere}: ${marker[1]} مفقود من index.html (العلامة ${marker[0]})`);
+      }
+    }
+    if (html.includes("docsBtn") && !html.includes("docsBtn.addEventListener('click'")) {
+      errors.push(`${mWhere}: زر «التوثيق» بلا مستمع نقرة في index.html`);
+    }
+    const sw = readFileSync(join(__dirname, '..', 'sw.js'), 'utf8');
+    if (sw.includes('data/meanings.json')) {
+      errors.push(`${mWhere}: data/meanings.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
+    }
+    if (!sw.includes('arumah-static-v21')) {
+      errors.push(`${mWhere}: Service Worker ما زال v20 — لازم v21 بعد إضافة المعاني`);
+    }
+  } catch (e) {
+    errors.push(`${mWhere}: تعذّر فحص واجهة المعاني/التوثيق (${e.message})`);
+  }
+}
+
 // — التقرير —
 console.log(`فحص جودة البيانات — data/roots.json`);
 console.log(`عدد الجذور المفحوصة: ${roots.length}`);
@@ -1823,6 +1998,7 @@ console.log(`  المعاجم: ${lexiconStats.roots} جذرًا في ${lexiconSt
 console.log(`  المقارنة: ${compareStats.available} جذرًا متاحًا في القائمة (اتحاد المعاجم أو المشتقات أو عدد القرآن) — ${compareStats.excluded} جذرًا بلا أي محتوى مستبعَدًا — البطاقة تعرض المتاح فعلًا فقط بلا سطر فارغ، والاقتباس أول 100 حرف من أول اقتباس معجمي باسم كتابه، ولا جملة «الفرق الدلالي» مولّدة.`);
 console.log(`  المشتقات: ${derivStats.roots} جذرًا في ${derivStats.files} ملف حرف — ${derivStats.lemmas} كلمة مدمجة (${derivStats.over12} جذرًا بأكثر من 12 كلمة) — عدّ الهمزات (كلمات مميزة): ${derivIndex && derivIndex.meta && derivIndex.meta.hamzaWords ? Object.entries(derivIndex.meta.hamzaWords).map(([h, n]) => `${h} ${n}`).join('، ') : 'غير مسجّل'} — كل كلمة معجمية مجرّدة من تحويل lemma بباكوالتر مع حفظ الهمزات (word و pos و count و firstVerse مطابقة لإعادة الحساب المستقلة من ملفات المصدر، بلا verseCount إطلاقًا)، والكلمات الثماني المطلوبة موجودة، ولا كلمة بهمزة ممسوحة، وكل firstVerse آية موجودة في فهرس آيات جذره، والكلمات مرتبة بالعدد تنازليًا.`);
 console.log(`  الأوزان: ${weightsStats.weights} وزنًا مستخدمًا — ${weightsStats.with} كلمة بوزن و${weightsStats.without} كلمة بلا وزن — أكبر وزن «${weightsStats.biggest}» (${weightsStats.biggestCount} كلمة) — كل pattern مخزَّن يطابق المطابِق الصارم في scripts/strict-weights.mjs (بلا وزن مخترع وبلا وزن مفقود)، والملف المجمّع data/weights.json يطابق ملفات المشتقات عددًا وأمثلةً وترتيبًا.`);
+console.log(`  المعاني: ${meaningsStats.total} جذرًا — ${meaningsStats.withSummary} بملخص و${meaningsStats.needsReview} «محتاج مراجعة» و${meaningsStats.withQuote} بنقل حرفي — كل اقتباس مطابق حرفيًا لاقتباس المعجم المخزَّن من أول كتاب متاح (لسان العرب ثم تاج العروس ثم المحكم) باسم كتابه ورابطه كما في البيانات، والملخص فارغ ⟺ «محتاج مراجعة»، والجذور السبعة الموثّقة بإيد غير ممسوسة، وdata/meanings.json يُحمَّل كسولًا عند الحاجة فقط.`);
 console.log(`  صياغة الأعداد واتجاه النص: دالة arabicCount واحدة تحكم كل الأعداد في الموقع (1 «X واحد»، 2 «Xان»، 3–10 جمع، 11+ مفرد منصوب)، ولا صياغة قديمة خاطئة في index.html — وكل اقتباس يُمرَّر عبر applyBidi: اللاتيني الأغلب dir="ltr" ومحاذاة يسار، والعربي يبقى RTL.`);
 console.log(`  البحث بالجملة: زر «البحث بالجملة» بجانب البحث بالكلمة يفتح خانة كبيرة وتبديل «كل الكلمات» — الفهرس يُبنى مرة واحدة عند أول بحث من data/quran.json (6,236 آية) ويُحفظ في الذاكرة؛ التطبيع للمطابقة فقط في الذاكرة (تشكيل/شدة/وقف/ترقيم تُزال، همزات موحّدة) والنص المعروض والمحفوظ يبقى حرفيًا بالتشكيل؛ كل نتيجة آية بنصها الأصلي والكلمات المطابقة متظللة ومرجعها بصيغة قسم الآيات، وأول 20 آية مع «أظهر المزيد»؛ كل كلمة لها جذر قابلة للضغط عبر المحلل نفسه؛ والكلمة الواحدة تُحوَّل على البحث بالكلمة، والنتيجة الفارغة «مفيش آية فيها الجملة دي» مع اقتراح كلمات أقل.`);
 console.log('✓ صفر أخطاء — الجذور الموثّقة مكتملة: root و gloss، و3 senses (source/text/quote/quoteType) لكل جذر، وكل form مكتمل، وtimeline من 4 محطات (era/meaning/source/quote/quoteType)، وquranCount رقم، ولا حقل فارغ، ولا معنى أو محطة منسوبة لمعجم بدون quote، وكل quoteType قيمته «حرفي» أو «بالمعنى» ولا ادّعاء حرفي بلا نصّ. والجذور الأساسية سليمة البنية (root وletters وkind) بلا أي محتوى مولّد — وquranCount فيها، حيث وُجد، رقم مستورد من «المدوّنة القرآنية».');
