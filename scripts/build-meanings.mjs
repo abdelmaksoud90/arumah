@@ -16,6 +16,14 @@
 //   - scripts/meanings-part-*.json: per root {root, summary, needsReview}
 //                                     (summary = 1–2 lines written ONLY from the quoted text;
 //                                     summary empty ⟺ needsReview)
+// WARNING (review 2026-12-05): data/meanings.json now carries the
+//   Qur'anic-usage review — 94 summaries rewritten to lead with the
+//   Qur'anic meaning, 52 quotes switched to the entry covering it, 42
+//   editorial summaries tagged summaryType «editorial» (incl. س-أ-ل with
+//   the user's own verbatim text). Re-running this build would OVERWRITE
+//   all of that (it rebuilds from the pre-review work/part files and drops
+//   summaryType). Do NOT re-run it until the work/part files are updated
+//   to the reviewed content.
 // Output: data/meanings.json {meta, meanings: [{root, letters, quranCount, summary,
 //   quote, book, source, needsReview}]} — one file, lazy-loaded, never precached.
 // The 7 hand-verified roots (علم، رحم، كتب، حكم، نصر، شرب، فتح) are never
