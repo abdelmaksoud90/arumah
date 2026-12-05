@@ -1,9 +1,13 @@
 // build-quran.mjs — فهرس آيات القرآن لكل جذر
 //
 // المصادر:
-// - data/raw/quran-text.json: نص المصحف (الرسم العثماني، حفص) من
+// - data/raw/quran-text-simple.json: نص المصحف (النسخة الإملائية) من
 //   fawazahmed0/quran-api — صيغة {"quran": [{"chapter": 1, "verse": 1,
-//   "text": "..."}]} — 6,236 آية.
+//   "text": "..."}]} — 6,236 آية. النص يُنقل حرفيًا كما هو من الملف،
+//   بلا أي تعديل أو تطبيع: «ۛ» (U+06DB) علامة وقف حقيقية تُترك كما
+//   هي، ولا تُضاف شدّة ولا تُحذف، ولا يُمسّ ترتيب الحركات، ولا تُدمج
+//   فراغات ولا يُحذف أي حرف أو علامة — أي كود يعدّل نص القرآن ممنوع
+//   تمامًا في هذا المشروع.
 // - data/raw/morphology/1.json … 114.json: التحليل الصرفي من
 //   «المدوّنة القرآنية» (divinediscourses.org) — كل ملف {رقم الآية:
 //   [كلمات]}، والسورة هي رقم الملف، وكل كلمة فيها root (باكوالتر)
@@ -16,8 +20,15 @@
 //   أ إ آ ٱ ← ا،  ى ← ي،  ة ← ه،  وحذف التشكيل والتطويل.
 //
 // قواعد صارمة:
-// - ممنوع التوليد: نص كل آية يُنقل حرفيًا كما هو في quran-text.json،
-//   بلا أي حذف أو تعديل أو تخمين.
+// - ممنوع التوليد وممنوع التعديل: نص كل آية يُنقل من
+//   quran-text-simple.json حرفًا بحرف، بلا أي حذف أو إضافة أو تبديل
+//   أو تطبيع أو تخمين. الملف هو المرجع الوحيد للنص، ولا يُقاس النص
+//   أبدًا بسطر مكتوب باليد.
+// - شرط قبول وحيد قبل أي كتابة: لا يجوز أن تحتوي آية على فراغ داخل
+//   كلمة — أي لا فراغ مزدوج ولا فراغ في أول النص أو آخره. أي آية
+//   تخالف ذلك توقف البناء بصوت عالٍ وتُذكر (دون إصلاحها ودون كتابة
+//   أي مخرجات). علامات الوقف المنفصلة في المصدر (مثل «ۛ» و«ۖ») رموز
+//   مستقلة وليست فراغًا داخل كلمة، وتُترك كما هي.
 // - لكل جذر: قائمة أرقام الآيات المميزة («سورة:آية»، مثال «2:2») التي
 //   فيها كلمة واحدة على الأقل من الجذر، مرتبة ترتيبًا قانونيًا
 //   (السورة ثم رقم الآية).
@@ -45,14 +56,16 @@ import { createHash } from 'node:crypto';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const projectRoot = join(__dirname, '..');
-const textPath = join(projectRoot, 'data', 'raw', 'quran-text.json');
+const textPath = join(projectRoot, 'data', 'raw', 'quran-text-simple.json');
 const morphDir = join(projectRoot, 'data', 'raw', 'morphology');
 const rootFreqPath = join(projectRoot, 'data', 'raw', 'root-frequencies.csv');
 const dataPath = join(projectRoot, 'data', 'roots.json');
 const outPath = join(projectRoot, 'data', 'quran.json');
 const indexPath = join(projectRoot, 'index.html');
 
-// — التطبيع: توحيد صور الحروف وحذف التشكيل قبل أي مقارنة —
+// — تطبيع مفاتيح الجذور للمطابقة فقط (حروف الجذر نفسها، وليس نص
+//    الآية أبدًا): توحيد صور الألف والياء والتاء، وحذف التشكيل من
+//    مفتاح المطابقة. لا يُطبَّق على أي نص آية، ولا يمسّ أي حرف منه.
 function normalizeArabic(str) {
   return String(str || '')
     .normalize('NFC')
@@ -63,7 +76,6 @@ function normalizeArabic(str) {
     .trim();
 }
 
-// — قراءة CSV (نفس محلّل import-quran.mjs) —
 function parseCsv(text) {
   const rows = [];
   let row = [];
@@ -143,30 +155,61 @@ for (let i = 1; i < rfRows.length; i++) {
 console.log(`جدول المطابقة من root-frequencies.csv: ${buckwalterToArabic.size} جذر باكوالتر`);
 
 // — 2) نص المصحف: خريطة «سورة:آية» ← نص الآية حرفيًا —
-const quranText = readJson(textPath, 'quran-text.json');
+//    يُنقل كل نص كما هو من الملف، حرفًا بحرف، بلا أي تعديل.
+const quranText = readJson(textPath, 'quran-text-simple.json');
 if (!quranText || !Array.isArray(quranText.quran)) {
-  console.error('✗ quran-text.json يجب أن يحتوي على مصفوفة quran');
+  console.error('✗ quran-text-simple.json يجب أن يحتوي على مصفوفة quran');
   process.exit(1);
 }
 const verses = {};
 const verseKeysSeen = new Set();
+let rawVerse22 = null;
 for (const v of quranText.quran) {
   if (!v || typeof v.chapter !== 'number' || typeof v.verse !== 'number' || typeof v.text !== 'string' || v.text.trim() === '') {
-    console.error(`✗ آية غير صالحة في quran-text.json: ${JSON.stringify(v)} — توقّف`);
+    console.error(`✗ آية غير صالحة في quran-text-simple.json: ${JSON.stringify(v)} — توقّف`);
     process.exit(1);
   }
   const key = `${v.chapter}:${v.verse}`;
   if (verseKeysSeen.has(key)) {
-    console.error(`✗ آية مكررة في quran-text.json: ${key} — توقّف`);
+    console.error(`✗ آية مكررة في quran-text-simple.json: ${key} — توقّف`);
     process.exit(1);
   }
   verseKeysSeen.add(key);
-  verses[key] = v.text;
+  verses[key] = v.text; // حرفيًا من الملف — لا تعديل إطلاقًا
+  if (key === '2:2') rawVerse22 = v.text;
 }
 const verseKeysSorted = [...verseKeysSeen].sort(compareVerseKeys);
 const versesSorted = {};
 for (const k of verseKeysSorted) versesSorted[k] = verses[k];
-console.log(`آيات المصحف في quran-text.json: ${verseKeysSorted.length}`);
+console.log(`آيات المصحف في quran-text-simple.json: ${verseKeysSorted.length}`);
+
+// — 2ب) شرط القبول الوحيد — قبل كتابة أي مخرجات:
+//    لا يجوز أن تحتوي آية على فراغ داخل كلمة: لا فراغ مزدوج، ولا
+//    فراغ في أول النص أو آخره. علامات الوقف المنفصلة في المصدر
+//    (مثل «ۛ» و«ۖ») رموز مستقلة وليست فراغًا داخل كلمة، وتُترك كما
+//    هي. وأيضًا: 2:2 في المخرجات يجب أن تطابق حرفيًا (بالبايت) 2:2
+//    في الملف الخام — الملف هو المرجع الوحيد، لا سطر مكتوب باليد.
+//    أي مخالفة توقف البناء بصوت عالٍ وتُذكر، دون إصلاح ودون كتابة.
+const spaceOffenders = [];
+for (const k of verseKeysSorted) {
+  const t = versesSorted[k];
+  if (t !== t.trim() || t.includes('  ')) {
+    spaceOffenders.push(k);
+  }
+}
+if (spaceOffenders.length > 0) {
+  console.error(`✗ شرط القبول فشل: ${spaceOffenders.length} آية فيها فراغ داخل كلمة (فراغ مزدوج أو في أول النص أو آخره) — توقّف، بلا كتابة، وبلا إصلاح:`);
+  for (const k of spaceOffenders) {
+    console.error(`  - الآية ${k}: ${JSON.stringify(versesSorted[k])}`);
+  }
+  console.error('أبلغ عن هذه الآيات — لا تصلحها آليًا.');
+  process.exit(1);
+}
+if (rawVerse22 === null || versesSorted['2:2'] !== rawVerse22) {
+  console.error('✗ شرط القبول فشل: الآية 2:2 في المخرجات ليست مطابقة حرفيًا (بالبايت) للآية 2:2 في quran-text-simple.json — توقّف، بلا كتابة.');
+  process.exit(1);
+}
+console.log('✓ شرط القبول: لا فراغ داخل أي كلمة في أي آية، و2:2 مطابقة حرفيًا للملف الخام');
 
 // — 3) جذورنا: الصيغة المطبّعة ← الصيغة بشرطة —
 const roots = readJson(dataPath, 'data/roots.json');
@@ -304,7 +347,7 @@ const ktbFirst5Ok = JSON.stringify(ktbFirst5) === JSON.stringify(EXPECTED_KTB_FI
 if (!ktbFirst5Ok) ok = false;
 console.log(`${ktbFirst5Ok ? '✓' : '✗'} تحقق: أول 5 آيات لك-ت-ب = ${ktbFirst5.join(', ')} (المتوقع ${EXPECTED_KTB_FIRST5.join(', ')})`);
 if (!ok) {
-  console.error('✗ التحقق فشل: المطابقة فيها خطأ — راجع التطبيع قبل أي نشر');
+  console.error('✗ التحقق فشل: المطابقة فيها خطأ — راجع جدول المطابقة وملفات المصدر قبل أي نشر');
   process.exit(1);
 }
 console.log('✓ التحقق الإجباري ناجح');
