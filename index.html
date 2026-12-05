@@ -324,6 +324,40 @@
         gap: 10px;
       }
 
+      /* بديل البحث بالكلمة عبر المحلل: صندوق فوق «مفيش نتائج» */
+      .analyzer-fallback {
+        background: var(--surface);
+        border: 1px solid var(--line-strong);
+        border-radius: 14px;
+        padding: 16px 18px;
+        box-shadow: var(--shadow-sm);
+      }
+      .analyzer-fallback-line {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+      }
+      .analyzer-fallback-line + .analyzer-fallback-line { margin-top: 10px; }
+      .analyzer-fallback-text {
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--text-strong);
+      }
+      .analyzer-fallback-btn {
+        appearance: none;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--brown-deep);
+        background: var(--brown-soft);
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        padding: 6px 14px;
+        cursor: pointer;
+      }
+      .analyzer-fallback-btn:hover { border-color: var(--brown-deep); }
+
       /* Root detail view */
       .root-view {
         width: 100%;
@@ -2054,6 +2088,7 @@
             });
             box.appendChild(sug);
             resultsEl.appendChild(box);
+            maybeAnalyzerFallback(query, box);
             return;
           }
 
@@ -2071,6 +2106,58 @@
           syncChips();
           renderResults(value);
           input.focus({ preventScroll: true });
+        }
+
+        /* ——— بديل البحث بالكلمة عبر المحلل ———
+           يُستدعى فقط عندما لا يطابق البحث أي جذر مباشرة (المطابقة
+           المباشرة تبقى كما هي بلا أي تغيير). يُحلَّل نص الاستعلام
+           بنفس دالة «حلّل نص» (analyzeText — مصدر واحد، بلا نسخة
+           من المنطق)، وتُعرض الجذور فوق «مفيش نتائج» في صندوق
+           «الكلمة دي من جذر …» مع زر يفتح صفحة الجذر. الجذر
+           المعروض هو جذر المحلل المشتق، والزر يفتح صفحة الجذر
+           المسجل (recorded — قد يختلف في الحرف الأخير فقط، مثل
+           ق-و-ي المعروضة التي تفتح صفحة ق-و-و المسجلة — نفس قاعدة
+           واجهة المحلل). الفهرس يُجلَب كسولًا عند الحاجة عبر
+           loadWordIndex (محفوظ ومخزَّن مؤقتًا في الخدمة، فيعمل
+           دون إنترنت بعد أول زيارة). إن لم يجد المحلل شيئًا، أو
+           فشل الجلب، تبقى حالة «مفيش نتائج» كما هي بلا أي تغيير.
+           حارس ضد التقادم: لا يُدرج الصندوق إلا إن كان نص الإدخال
+           ما زال هو الاستعلام نفسه ولم يسبقه استعلام أحدث. */
+        var searchFallbackToken = 0;
+        function maybeAnalyzerFallback(query, noResultsBox) {
+          var token = ++searchFallbackToken;
+          var trimmed = query.trim();
+          if (!trimmed || !ROOTS || !ROOTS.length) return;
+          var loading = null;
+          if (!wordIndexData) {
+            loading = el('p', 'results-note', 'جارٍ تحليل الكلمة…');
+            resultsEl.insertBefore(loading, noResultsBox);
+          }
+          loadWordIndex().then(function (index) {
+            if (loading && loading.parentNode) loading.parentNode.removeChild(loading);
+            if (token !== searchFallbackToken) return;
+            if (input.value !== query) return;
+            if (noResultsBox.parentNode !== resultsEl) return;
+            buildAnalyzerRootIndex();
+            var result = analyzeText(trimmed, index, analyzerRootIndex);
+            if (!result.roots.length) return;
+            var wrap = el('div', 'analyzer-fallback');
+            result.roots.forEach(function (g) {
+              var line = el('div', 'analyzer-fallback-line');
+              line.appendChild(el('span', 'analyzer-fallback-text', 'الكلمة دي من جذر ' + g.root));
+              var btn = el('button', 'analyzer-fallback-btn', 'افتح صفحة الجذر');
+              btn.type = 'button';
+              btn.addEventListener('click', function () {
+                var entry = hyphenatedToEntry && hyphenatedToEntry[g.recorded || g.root];
+                if (entry) openRoot(entry);
+              });
+              line.appendChild(btn);
+              wrap.appendChild(line);
+            });
+            resultsEl.insertBefore(wrap, noResultsBox);
+          }).catch(function () {
+            if (loading && loading.parentNode) loading.parentNode.removeChild(loading);
+          });
         }
 
         function syncChips() {

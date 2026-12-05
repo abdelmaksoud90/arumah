@@ -669,12 +669,14 @@ const lexiconStats = { roots: 0, excerpts: 0, truncated: 0, english: 0, files: 0
 //   (lemma-frequencies.csv + root-frequencies.csv) — 28 ملف حرف
 //   + index.json { meta, roots }. الكلمة معجمية مجرّدة من عمود
 //   lemma بتحويل باكوالتر → عربي مع حفظ الهمزات حرفيًا
-//   (topForm ممنوع خالص ولا يُقرأ)؛ والمكرر مدمج (مجموع count
-//   وأقدم آية)؛ ولا حقل verseCount إطلاقًا في المخرجات. الفحص:
+//   (topForm ممنوع خالص ولا يُقرأ)؛ والـى تبقى ى في آخر الكلمة
+//   (إلغاء قاعدة ى ← ي بأمر المستخدم 2026-12-05)؛ والمكرر مدمج
+//   (مجموع count وأقدم آية)؛ ولا حقل verseCount إطلاقًا في
+//   المخرجات. الفحص:
 //   meta فيها عدد جذور المصدر (1,642) والجذور المطابَقة (1,574)
-//   وإجمالي الكلمات المدمجة (4,066) والصفوف المستبعَدة (33
+//   وإجمالي الكلمات المدمجة (4,071) والصفوف المستبعَدة (33
 //   بتفصيلها) وتاريخ البناء ورابطَي المصدر واسمَي الملفين
-//   الأصليين وعدّ الهمزات (أ 433، إ 48، ئ 103، ؤ 24، آ 57،
+//   الأصليين وعدّ الهمزات (أ 433، إ 48، ئ 103، ؤ 24، آ 58،
 //   ء 75 — كلها > 0)؛ كل مدخل جذره موجود في roots.json؛
 //   الكلمات غير فارغة وبلا تشكيل ومرتبة بالعدد تنازليًا؛ كل كلمة
 //   = تحويل صفوف lemma المصدر المدمجة حرفيًا (word و pos و
@@ -824,7 +826,6 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
     }
     out = [...out].filter((c) => !DV_STRIP11.has(c)).join('');
     out = out.replace(/ٱ/g, 'ا');
-    if (out.endsWith('ى')) out = out.slice(0, -1) + 'ي';
     return { word: out };
   }
   function dvVerseEarlier(a, b) {
@@ -961,8 +962,8 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
       if (meta.matchedRoots !== 1574) {
         errors.push(`${dvWhere}: meta.matchedRoots هو ${meta.matchedRoots} — المتوقع 1,574 جذرًا مطابَقًا`);
       }
-      if (meta.totalLemmas !== 4066) {
-        errors.push(`${dvWhere}: meta.totalLemmas هو ${meta.totalLemmas} — المتوقع 4,066 كلمة مدمجة`);
+      if (meta.totalLemmas !== 4071) {
+        errors.push(`${dvWhere}: meta.totalLemmas هو ${meta.totalLemmas} — المتوقع 4,071 كلمة مدمجة`);
       }
       if (meta.excludedRows !== 33) {
         errors.push(`${dvWhere}: meta.excludedRows هو ${meta.excludedRows} — المتوقع 33 صفًا مستبعَدًا`);
@@ -973,8 +974,8 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
         || Object.keys(meta.excludedByChar).length !== Object.keys(expByChar).length) {
         errors.push(`${dvWhere}: meta.excludedByChar هو ${JSON.stringify(meta.excludedByChar)} — المتوقع ${JSON.stringify(expByChar)}`);
       }
-      if (meta.mergedDuplicateRoots !== 256) {
-        errors.push(`${dvWhere}: meta.mergedDuplicateRoots هو ${meta.mergedDuplicateRoots} — المتوقع 256 جذرًا بها دمج`);
+      if (meta.mergedDuplicateRoots !== 253) {
+        errors.push(`${dvWhere}: meta.mergedDuplicateRoots هو ${meta.mergedDuplicateRoots} — المتوقع 253 جذرًا بها دمج`);
       }
       if (meta.rootsOver12 !== 6) {
         errors.push(`${dvWhere}: meta.rootsOver12 هو ${meta.rootsOver12} — المتوقع 6 جذور بأكثر من 12 كلمة`);
@@ -983,7 +984,7 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
         errors.push(`${dvWhere}: meta.maxLemmas هو ${meta.maxLemmas} — المتوقع 20 كلمة كحد أقصى لجذر`);
       }
       // — عدّ الهمزات في meta: كلمات مميزة تحوي الحرف، كلها > 0 —
-      const expHamza = { 'أ': 433, 'إ': 48, 'ئ': 103, 'ؤ': 24, 'آ': 57, 'ء': 75 };
+      const expHamza = { 'أ': 433, 'إ': 48, 'ئ': 103, 'ؤ': 24, 'آ': 58, 'ء': 75 };
       if (!meta.hamzaWords || typeof meta.hamzaWords !== 'object' || Array.isArray(meta.hamzaWords)) {
         errors.push(`${dvWhere}: meta.hamzaWords مفقود — لازم يسجّل عدد الكلمات المميزة التي تحوي كل همزة (أ/إ/ئ/ؤ/آ/ء)`);
       } else {
@@ -1275,6 +1276,21 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
     }
     if (html.includes('lm.verseCount') || html.includes('lm.topForm')) {
       errors.push(`${dvWhere}: كود عرض المشتقات يقرأ verseCount أو topForm — كلاهما ممنوع`);
+    }
+    // — بديل البحث بالكلمة عبر المحلل: صندوق «الكلمة دي من جذر»
+    //   فوق «مفيش نتائج»، بنفس دالة analyzeText لا نسخة منها،
+    //   ويُستدعى فقط عند غياب المطابقة المباشرة —
+    if (!html.includes('الكلمة دي من جذر')) {
+      errors.push(`${dvWhere}: صندوق بديل البحث «الكلمة دي من جذر» مفقود من index.html`);
+    }
+    if (!html.includes('maybeAnalyzerFallback(query')) {
+      errors.push(`${dvWhere}: بديل البحث لا يُستدعى من renderResults عند غياب النتائج (maybeAnalyzerFallback(query))`);
+    }
+    if (!html.includes('function maybeAnalyzerFallback')) {
+      errors.push(`${dvWhere}: دالة بديل البحث maybeAnalyzerFallback مفقودة من index.html`);
+    }
+    if (!html.includes('loadWordIndex().then(function (index)')) {
+      errors.push(`${dvWhere}: بديل البحث لا يجلب فهرس الكلمات كسولًا عبر loadWordIndex`);
     }
   } catch (e) {
     errors.push(`${dvWhere}: تعذّر قراءة index.html لفحص واجهة المشتقات (${e.message})`);
