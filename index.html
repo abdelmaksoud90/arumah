@@ -32,6 +32,7 @@
         --brown: #5a3a22;
         --brown-deep: #3e2716;
         --brown-soft: #efe6d6;
+        --editorial: #0f5f5c;
         --shadow: 0 18px 40px rgba(62, 39, 22, 0.08), 0 2px 8px rgba(62, 39, 22, 0.05);
         --shadow-sm: 0 1px 2px rgba(62, 39, 22, 0.06), 0 4px 14px rgba(62, 39, 22, 0.05);
       }
@@ -48,6 +49,7 @@
           --brown: #d9b48a;
           --brown-deep: #ecd3ac;
           --brown-soft: #2e2115;
+          --editorial: #7fd1c8;
           --shadow: 0 18px 40px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.25);
           --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.22);
         }
@@ -747,6 +749,10 @@
         color: var(--text);
       }
       .sense-quote .quote-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--brown); margin-bottom: 2px; }
+      /* وسم نوع الملخص فوق نص الملخص في بطاقة المعاني — «بالمعنى»
+         بلون المعجم (بني)، و«التحريري» بلون مميز (تركوازي) */
+      .sense-card > .quote-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--brown); margin-bottom: 2px; }
+      .sense-card > .quote-label.editorial { color: var(--editorial); }
       .senses-section-draft .sense-card {
         opacity: .58;
         background: var(--bg-soft);
@@ -1949,7 +1955,7 @@
              وبلا جملة «لسه مش موثّقة» إطلاقًا. -->
         <div class="documented-notice" id="documentedNotice" hidden>
           <p class="documented-notice-title">معاني الجذر موثّقة من المعاجم — مراجعة أولية</p>
-          <p class="documented-notice-text">لهذا الجذر معنى موثّق من المعاجم في قسم «المعاني» أدناه — نقل حرفي وملخّص بالمعنى — وهو قيد المراجعة الأولية.</p>
+          <p class="documented-notice-text" id="documentedNoticeText">لهذا الجذر معنى موثّق من المعاجم في قسم «المعاني» أدناه — نقل حرفي وملخّص بالمعنى — وهو قيد المراجعة الأولية.</p>
         </div>
         <div class="senses-section" id="verifiedSensesSection">
           <h3 class="section-title">المعاني الموثّقة</h3>
@@ -3031,9 +3037,11 @@
               }
               if (!found) { mnSection.hidden = true; basicNoticeEl.hidden = false; documentedNoticeEl.hidden = true; return; }
               /* الجذر له معنى موثّق: بانر «موثّقة من المعاجم»
-                 بدل بانر «بيانات أساسية» — بلا جملة «لسه مش موثّقة». */
+                 بدل بانر «بيانات أساسية» — بلا جملة «لسه مش موثّقة».
+                 نص البانر يتبع نوع الملخص: التحريري لا يُسمّى «بالمعنى». */
               basicNoticeEl.hidden = true;
               documentedNoticeEl.hidden = false;
+              document.getElementById('documentedNoticeText').textContent = 'لهذا الجذر معنى موثّق من المعاجم في قسم «المعاني» أدناه — نقل حرفي وملخّص ' + (found.summaryType === 'editorial' ? 'تحريري' : 'بالمعنى') + ' — وهو قيد المراجعة الأولية.';
               renderMeaning(found, mnList);
             });
           }
@@ -3656,7 +3664,8 @@
           return meaningsPromise;
         }
         /* بطاقة معنى واحد في صفحة الجذر: الملخّص أولًا بوسم
-           «ملخّص بالمعنى»، ثم النقل الحرفي مطويًا بوسم «منقول
+           «ملخّص بالمعنى» أو «ملخّص تحريري» (بلون مميز) حسب
+           summaryType، ثم النقل الحرفي مطويًا بوسم «منقول
            حرفيًا» مع اسم الكتاب ورابط المصدر؛ والجذر بلا ملخّص
            يظهر وسم «محتاج مراجعة» بدل الملخّص، والنقل يبقى
            معروضًا مطويًا بإسناده كما هو. */
@@ -3665,7 +3674,8 @@
           if (m.needsReview || !m.summary || !String(m.summary).trim()) {
             card.appendChild(el('p', 'sense-text', 'محتاج مراجعة'));
           } else {
-            card.appendChild(el('span', 'quote-label', 'ملخّص بالمعنى:'));
+            var isEditorial = m.summaryType === 'editorial';
+            card.appendChild(el('span', 'quote-label' + (isEditorial ? ' editorial' : ''), isEditorial ? 'ملخّص تحريري:' : 'ملخّص بالمعنى:'));
             card.appendChild(el('p', 'sense-text', m.summary));
           }
           if (m.quote && String(m.quote).trim()) {
@@ -3712,7 +3722,8 @@
           var totalRoots = ROOTS ? ROOTS.length : 9263;
           summaryEl.textContent = arabicCount(total, COUNT_FORMS.root) + ' موثّقًا من ' + arabicCount(totalRoots, COUNT_FORMS.root) +
             ' — 10 موثّقة بإيد، و' + arabicCount(meta.totalRoots || 0, COUNT_FORMS.root) + ' جديدة، منها ' +
-            arabicCount(meta.withSummary || 0, COUNT_FORMS.root) + ' بملخص و' +
+            arabicCount(meta.withSummary || 0, COUNT_FORMS.root) + ' بملخص (منها ' +
+            arabicCount(meta.withEditorial || 0, COUNT_FORMS.root) + ' ملخص تحريري) و' +
             arabicCount(meta.needsReview || 0, COUNT_FORMS.root) + ' محتاج مراجعة';
           var byLetter = {};
           (ROOTS || []).forEach(function (entry) {
