@@ -1701,6 +1701,7 @@ let weightsStats = { weights: 0, with: 0, without: 0, biggest: null, biggestCoun
       [1, 'time', 'مرة واحدة'], [2, 'time', 'مرتان'], [3, 'time', '3 مرات'], [10, 'time', '10 مرات'], [12, 'time', '12 مرة'], [319, 'time', '319 مرة'], [854, 'time', '854 مرة'],
       [1, 'root', 'جذر واحد'], [2, 'root', 'جذران'], [5, 'root', '5 جذور'], [12, 'root', '12 جذرًا'],
       [1, 'word', 'كلمة واحدة'], [2, 'word', 'كلمتان'], [5, 'word', '5 كلمات'], [12, 'word', '12 كلمةً'],
+      [1, 'verse', 'آية واحدة'], [2, 'verse', 'آيتان'], [5, 'verse', '5 آيات'], [11, 'verse', '11 آية'],
     ];
     countCases.forEach(([n, kind, want]) => {
       const got = arabicCount(n, COUNT_FORMS[kind]);
@@ -1732,6 +1733,74 @@ let weightsStats = { weights: 0, with: 0, without: 0, biggest: null, biggestCoun
   }
 }
 
+// — البحث بالجملة في index.html —
+{
+  const stWhere = 'البحث بالجملة (index.html)';
+  try {
+    const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
+    const markers = [
+      ['id="sentenceBtn"', 'زر «البحث بالجملة» في القائمة الرئيسية'],
+      ['id="sentenceView"', 'عرض صفحة «البحث بالجملة»'],
+      ['id="sentenceInput"', 'خانة الجملة (textarea)'],
+      ['id="sentenceAllWords"', 'تبديل «كل الكلمات»'],
+      ['id="sentenceRunBtn"', 'زر «ابحث»'],
+      ['id="sentenceResults"', 'حاوية النتائج'],
+      ['id="sentenceList"', 'قائمة الآيات'],
+      ['id="sentenceMoreBtn"', 'زر «أظهر المزيد»'],
+      ['id="sentenceEmpty"', 'رسالة «مفيش آية فيها الجملة دي»'],
+      ['id="sentenceSingle"', 'رسالة الكلمة الواحدة'],
+      ['/* SENTENCE-START */', 'علامة بداية نواة البحث بالجملة'],
+      ['/* SENTENCE-END */', 'علامة نهاية نواة البحث بالجملة'],
+      ["verse: { one: 'آية واحدة'", 'صيغ العد «آية» في COUNT_FORMS'],
+      ['sentenceView.hidden = view !== sentenceView', 'إظهار/إخفاء عرض الجملة في showOnly'],
+      ['!sentenceView.hidden', 'عرض الجملة في anyViewOpen'],
+      ['function sentenceNormalize', 'دالة تطبيع المطابقة sentenceNormalize'],
+      ['function sentenceTokenize', 'دالة تقسيم الاستعلام sentenceTokenize'],
+      ['function sentenceTokenizeVerse', 'دالة تقسيم الآية sentenceTokenizeVerse'],
+      ['function buildSentenceIndex', 'دالة بناء الفهرس buildSentenceIndex'],
+      ['function searchSentences', 'دالة البحث searchSentences'],
+      ['function loadSentenceIndex', 'دالة الجلب الكسول loadSentenceIndex'],
+      ['function runSentenceSearch', 'دالة تشغيل البحث runSentenceSearch'],
+      ['function renderSentenceResults', 'دالة عرض النتائج renderSentenceResults'],
+      ['function sentenceVerseCard', 'دالة بطاقة الآية sentenceVerseCard'],
+      ['function sentenceResolveWord', 'دالة حل جذر الكلمة sentenceResolveWord'],
+      ['sentence-verse-ref', 'مرجع الآية في البطاقة'],
+      ['مفيش آية فيها الجملة دي', 'نص رسالة النتيجة الفارغة'],
+      ['جرّب كلمات أقل', 'اقتراح تجربة كلمات أقل'],
+      ['دي كلمة واحدة مش جملة', 'نص رسالة الكلمة الواحدة'],
+    ];
+    markers.forEach(([marker, desc]) => {
+      if (!html.includes(marker)) {
+        errors.push(`${stWhere}: ${desc} مفقود من index.html (العلامة ${marker})`);
+      }
+    });
+    // — النواة نقية: لا جلب ولا DOM ولا تخزين داخلها — التطبيع
+    //   في الذاكرة فقط، وملف القرآن لا يُكتب إطلاقًا —
+    const core = html.match(/\/\* SENTENCE-START \*\/([\s\S]*?)\/\* SENTENCE-END \*\//);
+    if (!core) {
+      errors.push(`${stWhere}: نواة البحث بالجملة غير قابلة للاستخراج من index.html`);
+    } else {
+      for (const bad of ['fetch(', 'document.', 'localStorage', 'window.', 'innerHTML']) {
+        if (core[1].includes(bad)) {
+          errors.push(`${stWhere}: النواة النقية تحتوي «${bad}» — ممنوع أي جلب أو DOM أو تخزين داخل نواة المطابقة`);
+        }
+      }
+      if (!core[1].includes("replace(/[أإآٱ]/g, 'ا')")) {
+        errors.push(`${stWhere}: تطبيع الهمزات (أ إ آ ٱ ← ا) مفقود من sentenceNormalize`);
+      }
+      if (!core[1].includes(".replace(/ؤ/g, 'و')") || !core[1].includes(".replace(/ئ/g, 'ي')")) {
+        errors.push(`${stWhere}: تحويل ؤ ← و / ئ ← ي مفقود من sentenceNormalize`);
+      }
+    }
+    // — صياغة مرجع الآية بنفس صيغة قسم الآيات («البقرة: 2») —
+    if (!html.includes("(SURAHS[sNum - 1] || '') + ': ' + parts[1]")) {
+      errors.push(`${stWhere}: مرجع الآية لا يستخدم صيغة قسم الآيات (SURAHS + ': ' + رقم الآية)`);
+    }
+  } catch (e) {
+    errors.push(`${stWhere}: تعذّر فحص البحث بالجملة (${e.message})`);
+  }
+}
+
 // — التقرير —
 console.log(`فحص جودة البيانات — data/roots.json`);
 console.log(`عدد الجذور المفحوصة: ${roots.length}`);
@@ -1753,5 +1822,6 @@ console.log(`  المقارنة: ${compareStats.available} جذرًا متاحً
 console.log(`  المشتقات: ${derivStats.roots} جذرًا في ${derivStats.files} ملف حرف — ${derivStats.lemmas} كلمة مدمجة (${derivStats.over12} جذرًا بأكثر من 12 كلمة) — عدّ الهمزات (كلمات مميزة): ${derivIndex && derivIndex.meta && derivIndex.meta.hamzaWords ? Object.entries(derivIndex.meta.hamzaWords).map(([h, n]) => `${h} ${n}`).join('، ') : 'غير مسجّل'} — كل كلمة معجمية مجرّدة من تحويل lemma بباكوالتر مع حفظ الهمزات (word و pos و count و firstVerse مطابقة لإعادة الحساب المستقلة من ملفات المصدر، بلا verseCount إطلاقًا)، والكلمات الثماني المطلوبة موجودة، ولا كلمة بهمزة ممسوحة، وكل firstVerse آية موجودة في فهرس آيات جذره، والكلمات مرتبة بالعدد تنازليًا.`);
 console.log(`  الأوزان: ${weightsStats.weights} وزنًا مستخدمًا — ${weightsStats.with} كلمة بوزن و${weightsStats.without} كلمة بلا وزن — أكبر وزن «${weightsStats.biggest}» (${weightsStats.biggestCount} كلمة) — كل pattern مخزَّن يطابق المطابِق الصارم في scripts/strict-weights.mjs (بلا وزن مخترع وبلا وزن مفقود)، والملف المجمّع data/weights.json يطابق ملفات المشتقات عددًا وأمثلةً وترتيبًا.`);
 console.log(`  صياغة الأعداد واتجاه النص: دالة arabicCount واحدة تحكم كل الأعداد في الموقع (1 «X واحد»، 2 «Xان»، 3–10 جمع، 11+ مفرد منصوب)، ولا صياغة قديمة خاطئة في index.html — وكل اقتباس يُمرَّر عبر applyBidi: اللاتيني الأغلب dir="ltr" ومحاذاة يسار، والعربي يبقى RTL.`);
+console.log(`  البحث بالجملة: زر «البحث بالجملة» بجانب البحث بالكلمة يفتح خانة كبيرة وتبديل «كل الكلمات» — الفهرس يُبنى مرة واحدة عند أول بحث من data/quran.json (6,236 آية) ويُحفظ في الذاكرة؛ التطبيع للمطابقة فقط في الذاكرة (تشكيل/شدة/وقف/ترقيم تُزال، همزات موحّدة) والنص المعروض والمحفوظ يبقى حرفيًا بالتشكيل؛ كل نتيجة آية بنصها الأصلي والكلمات المطابقة متظللة ومرجعها بصيغة قسم الآيات، وأول 20 آية مع «أظهر المزيد»؛ كل كلمة لها جذر قابلة للضغط عبر المحلل نفسه؛ والكلمة الواحدة تُحوَّل على البحث بالكلمة، والنتيجة الفارغة «مفيش آية فيها الجملة دي» مع اقتراح كلمات أقل.`);
 console.log('✓ صفر أخطاء — الجذور الموثّقة مكتملة: root و gloss، و3 senses (source/text/quote/quoteType) لكل جذر، وكل form مكتمل، وtimeline من 4 محطات (era/meaning/source/quote/quoteType)، وquranCount رقم، ولا حقل فارغ، ولا معنى أو محطة منسوبة لمعجم بدون quote، وكل quoteType قيمته «حرفي» أو «بالمعنى» ولا ادّعاء حرفي بلا نصّ. والجذور الأساسية سليمة البنية (root وletters وkind) بلا أي محتوى مولّد — وquranCount فيها، حيث وُجد، رقم مستورد من «المدوّنة القرآنية».');
 process.exit(0);

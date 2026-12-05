@@ -1207,6 +1207,85 @@
         color: var(--muted);
         text-align: center;
       }
+      /* البحث بالجملة — نفس نمط «حلّل نص»: عرض 680px، خانة
+         كبيرة، ونتائج آيات بنصها الأصلي بالتشكيل */
+      .sentence-view {
+        width: 100%;
+        max-width: 680px;
+        margin: auto 0;
+        text-align: start;
+      }
+      .sentence-view[hidden] { display: none; }
+      .sentence-toggle {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 16px;
+        font-size: 15.5px;
+        font-weight: 600;
+        color: var(--text);
+        cursor: pointer;
+      }
+      .sentence-toggle input {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        accent-color: var(--brown);
+        cursor: pointer;
+      }
+      .sentence-count {
+        margin: 26px 0 0;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 1.8;
+        color: var(--brown-deep);
+        text-align: center;
+      }
+      .sentence-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .sentence-verse {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-top: 12px;
+        box-shadow: var(--shadow-sm);
+      }
+      .sentence-verse-text {
+        margin: 0 0 8px;
+        font-size: 19px;
+        line-height: 2.1;
+        color: var(--text-strong);
+      }
+      .sentence-word {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+      button.sentence-word {
+        appearance: none;
+        color: var(--brown-deep);
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button.sentence-word:hover { text-decoration: underline; }
+      /* الكلمة المطابقة متظللة — داخل نص الآية الأصلي بالتشكيل */
+      .sentence-word.is-match {
+        background: color-mix(in srgb, var(--brown) 16%, transparent);
+        border-radius: 6px;
+        padding: 0 4px;
+      }
+      .sentence-verse-ref {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--brown);
+      }
       .compare-selects {
         margin-top: 26px;
         display: grid;
@@ -1772,6 +1851,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 11h16"></path><path d="M4 16h10"></path></svg>
             حلّل نص
           </button>
+          <button type="button" class="browse-btn" id="sentenceBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14"></path><path d="M5 10h14"></path><path d="M5 15h9"></path><path d="M5 20h6"></path></svg>
+            البحث بالجملة
+          </button>
           <button type="button" class="browse-btn" id="weightsBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M7 7l-2.5 6a2.5 2.5 0 0 0 5 0L7 7z"></path><path d="M17 7l-2.5 6a2.5 2.5 0 0 0 5 0L17 7z"></path></svg>
             الأوزان
@@ -1960,6 +2043,45 @@
         </div>
       </section>
 
+      <section class="sentence-view" id="sentenceView" hidden aria-labelledby="sentenceTitle">
+        <div class="view-head">
+          <button type="button" class="back-btn" data-go-home>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            رجوع إلى الرئيسية
+          </button>
+        </div>
+        <h2 class="view-title" id="sentenceTitle">البحث بالجملة</h2>
+        <p class="view-sub">الصق جملة أو آية كاملة — نبحث عنها في آيات القرآن الكريم كلها</p>
+        <textarea class="analyzer-input" id="sentenceInput" rows="4" placeholder="مثال: الحمد لله رب العالمين" aria-label="الجملة المراد البحث عنها"></textarea>
+        <label class="sentence-toggle" for="sentenceAllWords">
+          <input type="checkbox" id="sentenceAllWords">
+          <span>كل الكلمات — الآيات اللي فيها كل كلمات الجملة بأي ترتيب</span>
+        </label>
+        <div class="analyzer-actions">
+          <button type="button" class="download-btn" id="sentenceRunBtn">ابحث</button>
+        </div>
+        <p class="analyzer-status" id="sentenceStatus" hidden>جارٍ تحميل آيات القرآن…</p>
+        <p class="analyzer-error" id="sentenceError" hidden></p>
+        <div id="sentenceResults" hidden>
+          <p class="sentence-count" id="sentenceCount" hidden></p>
+          <ul class="sentence-list" id="sentenceList"></ul>
+          <div class="more-wrap" id="sentenceMoreWrap" hidden>
+            <button type="button" class="browse-btn" id="sentenceMoreBtn">أظهر المزيد</button>
+          </div>
+          <div class="no-results" id="sentenceEmpty" hidden>
+            <p class="no-results-title">مفيش آية فيها الجملة دي</p>
+            <p class="no-results-text">جرّب كلمات أقل — مثلًا كلمة أو كلمتين من الجملة.</p>
+          </div>
+          <div class="no-results" id="sentenceSingle" hidden>
+            <p class="no-results-title">دي كلمة واحدة مش جملة</p>
+            <p class="no-results-text">البحث بالجملة محتاج كلمتين على الأقل — الكلمة دي تُبحث في «البحث بالكلمة».</p>
+            <div class="analyzer-actions">
+              <button type="button" class="download-btn" id="sentenceSingleBtn">ابحث عنها بالكلمة</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="weights-view" id="weightsView" hidden aria-labelledby="weightsTitle">
         <div class="view-head">
           <button type="button" class="back-btn" data-go-home>
@@ -2099,6 +2221,21 @@
         var analyzerResults = document.getElementById('analyzerResults');
         var analyzerRootsEl = document.getElementById('analyzerRoots');
         var analyzerUnknownEl = document.getElementById('analyzerUnknown');
+        var sentenceView = document.getElementById('sentenceView');
+        var sentenceBtn = document.getElementById('sentenceBtn');
+        var sentenceInput = document.getElementById('sentenceInput');
+        var sentenceAllWords = document.getElementById('sentenceAllWords');
+        var sentenceRunBtn = document.getElementById('sentenceRunBtn');
+        var sentenceStatus = document.getElementById('sentenceStatus');
+        var sentenceError = document.getElementById('sentenceError');
+        var sentenceResults = document.getElementById('sentenceResults');
+        var sentenceCount = document.getElementById('sentenceCount');
+        var sentenceList = document.getElementById('sentenceList');
+        var sentenceMoreWrap = document.getElementById('sentenceMoreWrap');
+        var sentenceMoreBtn = document.getElementById('sentenceMoreBtn');
+        var sentenceEmpty = document.getElementById('sentenceEmpty');
+        var sentenceSingle = document.getElementById('sentenceSingle');
+        var sentenceSingleBtn = document.getElementById('sentenceSingleBtn');
         var compareSelectA = document.getElementById('compareSelectA');
         var compareSelectB = document.getElementById('compareSelectB');
         var compareGrid = document.getElementById('compareGrid');
@@ -2197,7 +2334,8 @@
           word: { one: 'كلمة واحدة', two: 'كلمتان', few: 'كلمات', many: 'كلمةً' },
           derivative: { one: 'مشتق واحد', two: 'مشتقان', few: 'مشتقات', many: 'مشتقًا' },
           lexicon: { one: 'معجم واحد', two: 'معجمان', few: 'معاجم', many: 'معجمًا' },
-          time: { one: 'مرة واحدة', two: 'مرتان', few: 'مرات', many: 'مرة' }
+          time: { one: 'مرة واحدة', two: 'مرتان', few: 'مرات', many: 'مرة' },
+          verse: { one: 'آية واحدة', two: 'آيتان', few: 'آيات', many: 'آية' }
         };
         function arabicCount(n, forms) {
           n = Number(n);
@@ -2373,6 +2511,7 @@
           letterView.hidden = view !== letterView;
           compareView.hidden = view !== compareView;
           analyzerView.hidden = view !== analyzerView;
+          sentenceView.hidden = view !== sentenceView;
           weightsView.hidden = view !== weightsView;
           aboutView.hidden = view !== aboutView;
           sourcesView.hidden = view !== sourcesView;
@@ -3077,7 +3216,7 @@
         }
 
         function anyViewOpen() {
-          return !rootView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !weightsView.hidden || !aboutView.hidden || !sourcesView.hidden;
+          return !rootView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !weightsView.hidden || !aboutView.hidden || !sourcesView.hidden;
         }
 
         /* صفحتا عن المشروع والمصادر */
@@ -3831,6 +3970,130 @@
         }
         /* ANALYZER-END */
 
+        /* ——— البحث بالجملة ——— */
+        /* SENTENCE-START */
+        /* البحث في آيات القرآن الستة آلاف ومئتين وست وثلاثين
+           (data/quran.json) عن جملة كاملة. التطبيع للمطابقة فقط:
+           يُطبَّق على نسخة في الذاكرة، والنص المحفوظ والمعروض
+           يبقى حرفيًا بالتشكيل وعلامات الوقف كما في المصدر — لا
+           يُمسّ ملف القرآن إطلاقًا، ولا يُكتب نص آية في أي مكان.
+           الدوال هنا نقية: لا تلمس DOM ولا أي متغير عام؛ لذلك
+           يمكن اختبارها في node باستخراج هذا المقطع كما هو
+           (scripts/test-sentence-search.mjs يفعل ذلك).
+           المطابقة الافتراضية: كلمات الجملة كلها متتالية بنفس
+           الترتيب في الآية. وتبديل «كل الكلمات»: الآية فيها كل
+           كلمات الجملة بأي ترتيب. */
+        function sentenceNormalize(text) {
+          /* شيل التشكيل والتنوين والشدة والسكون والتطويل، وحّد
+             الهمزات (أ إ آ ٱ ← ا)، و ؤ ← و، ئ ← ي، ى ← ي، ة ← ه،
+             وشيل علامات الوقف والترقيم (ۖ ۗ ۘ ۙ ۚ ۛ ۝ ۞ ، . ؟).
+             النطاق [ۖ-ۭ] يضم كل علامات الوقف ورمزَي نهاية الآية. */
+          return String(text == null ? '' : text)
+            .replace(/[ً-ٰٟـ]/g, '')
+            .replace(/[ۖ-ۭ]/g, '')
+            .replace(/[،.؟]/g, '')
+            .replace(/[أإآٱ]/g, 'ا')
+            .replace(/ؤ/g, 'و')
+            .replace(/ئ/g, 'ي')
+            .replace(/ى/g, 'ي')
+            .replace(/ة/g, 'ه')
+            .trim();
+        }
+
+        /* تقسيم الاستعلام لكلمات: كل ما ليس حرفًا عربيًا ولا
+           تشكيلًا ولا تطويلًا فاصل — فالترقيم وعلامات الوقف
+           والمسافات فواصل، والتطبيع للمطابقة فقط. */
+        function sentenceTokenize(text) {
+          return String(text == null ? '' : text)
+            .split(/[^\u0621-\u064A\u064B-\u065F\u0670\u0671-\u06D3\u0640]+/)
+            .filter(function (t) { return t.length > 0; })
+            .map(sentenceNormalize)
+            .filter(function (w) { return w.length > 0; });
+        }
+
+        /* تقسيم الآية مع الحفاظ على كل رمز أصلي للعرض: الكلمات
+           مفصولة بمسافات، وعلامات الوقف رموز مستقلة بينها — كل
+           رمز يُعرض كما هو، ويُطبع للمطابقة فقط؛ والرمز الذي
+           يطبع إلى فراغ (علامة وقف) يُعرض ولا يُطابَق. تعيد
+           tokens: [{text, norm, word}] حيث word فهرس الكلمة
+           في words أو -1 لرمز غير قابل للمطابقة، و words:
+           الكلمات المطبعة بالترتيب، و joined: سلسلة موصولة
+           بمسافات حولها مسافة من الطرفين للمطابقة المتتالية
+           بحدود كلمات دقيقة. */
+        function sentenceTokenizeVerse(text) {
+          var tokens = String(text == null ? '' : text)
+            .split(/\s+/)
+            .filter(function (t) { return t.length > 0; });
+          var words = [];
+          var mapped = tokens.map(function (t) {
+            var n = sentenceNormalize(t);
+            var wi = -1;
+            if (n) { wi = words.length; words.push(n); }
+            return { text: t, norm: n, word: wi };
+          });
+          return { tokens: mapped, words: words, joined: ' ' + words.join(' ') + ' ' };
+        }
+
+        /* بناء الفهرس مرة واحدة من data/quran.json كله (6,236 آية)
+           — يُبنى عند أول استخدام فقط ويُحفظ في الذاكرة. الترتيب
+           ترتيب المصحف كما في الملف (1:1 … 114:6). */
+        function buildSentenceIndex(verses) {
+          var list = [];
+          Object.keys(verses).forEach(function (ref) {
+            var tok = sentenceTokenizeVerse(verses[ref]);
+            var set = {};
+            tok.words.forEach(function (w) { set[w] = true; });
+            list.push({
+              ref: ref,
+              text: verses[ref],
+              tokens: tok.tokens,
+              words: tok.words,
+              joined: tok.joined,
+              wordSet: set
+            });
+          });
+          return list;
+        }
+
+        /* البحث: تعيد [{ref, matched: [فهارس الكلمات المطابقة]}]
+           بترتيب المصحف. الافتراضي (allWords=false): كلمات
+           الجملة كلها متتالية بنفس الترتيب؛ و«كل الكلمات»
+           (allWords=true): كل كلمات الجملة في الآية بأي ترتيب. */
+        function searchSentences(index, queryWords, allWords) {
+          var out = [];
+          if (!queryWords || !queryWords.length) return out;
+          if (allWords) {
+            index.forEach(function (v) {
+              var i, ok = true;
+              for (i = 0; i < queryWords.length; i++) {
+                if (!v.wordSet[queryWords[i]]) { ok = false; break; }
+              }
+              if (!ok) return;
+              var matched = [];
+              v.words.forEach(function (w, wi) {
+                if (queryWords.indexOf(w) !== -1) matched.push(wi);
+              });
+              out.push({ ref: v.ref, matched: matched });
+            });
+          } else {
+            var q = ' ' + queryWords.join(' ') + ' ';
+            index.forEach(function (v) {
+              var at = v.joined.indexOf(q);
+              if (at === -1) return;
+              /* عدد المسافات قبل موضع المطابقة = فهرس أول كلمة مطابقة */
+              var start = 0;
+              for (var i = 0; i < at; i++) {
+                if (v.joined.charAt(i) === ' ') start++;
+              }
+              var matched = [];
+              for (var k = 0; k < queryWords.length; k++) matched.push(start + k);
+              out.push({ ref: v.ref, matched: matched });
+            });
+          }
+          return out;
+        }
+        /* SENTENCE-END */
+
         /* ——— واجهة «حلّل نص» ——— */
         var wordIndexPromise = null;
         var wordIndexData = null;
@@ -3952,6 +4215,181 @@
           }
         }
 
+        /* ——— واجهة «البحث بالجملة» ——— */
+        /* الفهرس يُبنى مرة واحدة عند أول بحث فقط — لا مع الصفحة
+           الرئيسية ولا عند فتح الصفحة — ويُحفظ في الذاكرة
+           (sentenceIndex). يعيد استعمال جلب data/quran.json
+           نفسه (loadQuranData) الذي يستخدمه قسم الآيات، فلا
+           يُجلب الملف مرتين. فهرس الكلمات يُجلب كسولًا أيضًا
+           للكلمات القابلة للضغط؛ وإن فشل جلبه ظهرت الآيات بنصها
+           كاملًا بلا كلمات قابلة للضغط بدل أن يفشل البحث كله. */
+        var sentenceIndexPromise = null;
+        var sentenceIndex = null;
+        var sentenceByRef = null;
+        var sentenceWordRoots = {};
+        var sentenceSearchToken = 0;
+        var sentenceLast = null;
+        var sentenceShown = 0;
+        var sentenceSingleWord = '';
+        var sentenceSearchMs = 0;
+        var SENTENCE_BATCH = 20;
+
+        function loadSentenceIndex() {
+          if (sentenceIndex) return Promise.resolve(sentenceIndex);
+          if (sentenceIndexPromise) return sentenceIndexPromise;
+          sentenceIndexPromise = loadQuranData().then(function (qdata) {
+            if (!qdata) throw new Error('quran load failed');
+            sentenceIndex = buildSentenceIndex(qdata.verses);
+            sentenceByRef = {};
+            sentenceIndex.forEach(function (v) { sentenceByRef[v.ref] = v; });
+            return sentenceIndex;
+          }).catch(function (err) {
+            sentenceIndexPromise = null;
+            throw err;
+          });
+          return sentenceIndexPromise;
+        }
+
+        function openSentence() {
+          showOnly(sentenceView);
+          window.scrollTo(0, 0);
+          sentenceError.hidden = true;
+          sentenceInput.focus({ preventScroll: true });
+        }
+
+        /* جذر الكلمة من فهرس الكلمات عبر المحلل نفسه (analyzeText
+           — نفس مسار البحث بالكلمة) — بلا أي جذر مخترع؛ الكلمة
+           بلا جذر تبقى نصًا عاديًا غير قابل للضغط. النتيجة
+           تُحفظ في الذاكرة لكل كلمة مرة واحدة. */
+        function sentenceResolveWord(normWord) {
+          if (Object.prototype.hasOwnProperty.call(sentenceWordRoots, normWord)) return sentenceWordRoots[normWord];
+          var found = null;
+          if (wordIndexData && analyzerRootIndex) {
+            var r = analyzeText(normWord, wordIndexData, analyzerRootIndex);
+            if (r.roots.length) found = r.roots[0].recorded || r.roots[0].root;
+          }
+          sentenceWordRoots[normWord] = found;
+          return found;
+        }
+
+        function runSentenceSearch() {
+          var text = sentenceInput.value || '';
+          sentenceError.hidden = true;
+          sentenceResults.hidden = true;
+          var token = ++sentenceSearchToken;
+          var qwords = sentenceTokenize(text);
+          if (!qwords.length) {
+            sentenceError.hidden = false;
+            sentenceError.textContent = 'اكتب جملة أولًا ثم اضغط «ابحث».';
+            return;
+          }
+          if (qwords.length === 1) {
+            /* كلمة واحدة: ده بحث كلمة مش بحث جملة — رسالة وزر
+               يحوّل على البحث بالكلمة نفسه. */
+            sentenceSingleWord = qwords[0];
+            sentenceCount.hidden = true;
+            sentenceList.innerHTML = '';
+            sentenceMoreWrap.hidden = true;
+            sentenceEmpty.hidden = true;
+            sentenceSingle.hidden = false;
+            sentenceResults.hidden = false;
+            return;
+          }
+          var allWords = sentenceAllWords.checked;
+          sentenceStatus.hidden = false;
+          sentenceStatus.textContent = 'جارٍ تحميل آيات القرآن…';
+          loadSentenceIndex().then(function (index) {
+            /* فهرس الكلمات للكلمات القابلة للضغط — فشله لا يوقف البحث */
+            return loadWordIndex().catch(function () { return null; }).then(function () { return index; });
+          }).then(function (index) {
+            if (token !== sentenceSearchToken) return;
+            buildAnalyzerRootIndex();
+            var s0 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : 0;
+            var results = searchSentences(index, qwords, allWords);
+            var s1 = (typeof performance !== 'undefined' && performance.now) ? performance.now() : 0;
+            sentenceSearchMs = s1 - s0;
+            sentenceStatus.hidden = true;
+            renderSentenceResults(results, qwords, allWords);
+          }).catch(function () {
+            if (token !== sentenceSearchToken) return;
+            sentenceStatus.hidden = true;
+            sentenceError.hidden = false;
+            sentenceError.textContent = 'تعذّر تحميل آيات القرآن — تحقق من الاتصال بالإنترنت ثم أعد المحاولة.';
+          });
+        }
+
+        function renderSentenceResults(results, qwords, allWords) {
+          sentenceLast = { results: results, qwords: qwords, allWords: allWords };
+          sentenceShown = 0;
+          sentenceList.innerHTML = '';
+          sentenceEmpty.hidden = true;
+          sentenceSingle.hidden = true;
+          if (!results.length) {
+            sentenceCount.hidden = true;
+            sentenceMoreWrap.hidden = true;
+            sentenceEmpty.hidden = false;
+            sentenceResults.hidden = false;
+            return;
+          }
+          sentenceCount.hidden = false;
+          sentenceCount.textContent = 'وُجدت ' + arabicCount(results.length, COUNT_FORMS.verse) + (allWords ? ' فيها كل كلمات الجملة' : ' تطابق الجملة');
+          sentenceResults.hidden = false;
+          renderSentenceBatch();
+        }
+
+        function renderSentenceBatch() {
+          if (!sentenceLast) return;
+          var end = Math.min(sentenceShown + SENTENCE_BATCH, sentenceLast.results.length);
+          for (var i = sentenceShown; i < end; i++) {
+            sentenceList.appendChild(sentenceVerseCard(sentenceLast.results[i]));
+          }
+          sentenceShown = end;
+          var remaining = sentenceLast.results.length - sentenceShown;
+          if (remaining > 0) {
+            sentenceMoreWrap.hidden = false;
+            sentenceMoreBtn.textContent = 'أظهر المزيد (' + arabicCount(remaining, COUNT_FORMS.verse) + ')';
+          } else {
+            sentenceMoreWrap.hidden = true;
+          }
+        }
+
+        /* بطاقة آية: نصها الأصلي بالتشكيل كما في المصدر، والكلمات
+           المطابقة متظللة، وكل كلمة لها جذر (عبر المحلل) زر يفتح
+           صفحة الجذر — والكلمة بلا جذر نص عادي. المرجع بنفس
+           صيغة قسم الآيات («البقرة: 2» بأرقام غربية). */
+        function sentenceVerseCard(result) {
+          var v = sentenceByRef[result.ref];
+          var item = el('li', 'sentence-verse');
+          var textP = el('p', 'sentence-verse-text');
+          var matchedSet = {};
+          result.matched.forEach(function (wi) { matchedSet[wi] = true; });
+          v.tokens.forEach(function (tok) {
+            var node;
+            var isMatch = tok.word >= 0 && matchedSet[tok.word];
+            var root = tok.norm ? sentenceResolveWord(tok.norm) : null;
+            if (root) {
+              node = el('button', 'sentence-word is-clickable' + (isMatch ? ' is-match' : ''));
+              node.type = 'button';
+              node.addEventListener('click', (function (r) {
+                return function () {
+                  var entry = hyphenatedToEntry && hyphenatedToEntry[r];
+                  if (entry) openRoot(entry);
+                };
+              })(root));
+            } else {
+              node = el('span', 'sentence-word' + (isMatch ? ' is-match' : ''));
+            }
+            node.textContent = tok.text;
+            textP.appendChild(node);
+            textP.appendChild(document.createTextNode(' '));
+          });
+          item.appendChild(textP);
+          var parts = result.ref.split(':');
+          var sNum = Number(parts[0]);
+          item.appendChild(el('span', 'sentence-verse-ref', (SURAHS[sNum - 1] || '') + ': ' + parts[1]));
+          return item;
+        }
+
         chips.forEach(function (chip) {
           chip.addEventListener('click', function () {
             if (anyViewOpen()) showHome(false);
@@ -3982,6 +4420,18 @@
         analyzerBtn.addEventListener('click', openAnalyzer);
         weightsBtn.addEventListener('click', function () { openWeights(); });
         analyzerRunBtn.addEventListener('click', runAnalysis);
+        sentenceBtn.addEventListener('click', openSentence);
+        sentenceRunBtn.addEventListener('click', runSentenceSearch);
+        sentenceMoreBtn.addEventListener('click', renderSentenceBatch);
+        sentenceSingleBtn.addEventListener('click', function () {
+          if (!sentenceSingleWord) return;
+          if (anyViewOpen()) showHome(false);
+          runSearch(sentenceSingleWord);
+        });
+        /* تبديل «كل الكلمات» يعيد البحث فورًا إن كانت نتائج معروضة */
+        sentenceAllWords.addEventListener('change', function () {
+          if (!sentenceResults.hidden && sentenceInput.value.trim()) runSentenceSearch();
+        });
         aboutLink.addEventListener('click', openAbout);
         sourcesLink.addEventListener('click', openSources);
         if (downloadCsvBtn) downloadCsvBtn.addEventListener('click', downloadAllCsv);
