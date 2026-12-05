@@ -337,3 +337,5 @@ if (!ok) {
 }
 console.log('\n✓ كل اختبارات المقارنة نجحت');
 process.exit(0);
+
+// trigger: redeploy — Vercel missed the 6a768ed push webhook (2026-12-05); no-op change to re-trigger the deployment
