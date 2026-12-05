@@ -284,6 +284,90 @@ roots.forEach((entry, i) => {
   // ولم يُراجَع لغويًا بعد، فلا يُعدّ خطأ. أي قيمة غير فارغة تعني جذرًا مراجَعًا.
 });
 
+// — فهرس آيات القرآن (data/quran.json): يُبنى بـ scripts/build-quran.mjs —
+// verses: {"سورة:آية": "<نص الآية حرفيًا>"}، وbyRoot: {"ك-ت-ب": ["2:2", ...]}
+// بقوائم مرتبة ترتيبًا قانونيًا. الفحص: 6,236 آية، وكل مفتاح byRoot
+// جذر موجود في roots.json، وكل آية في القوائم موجودة في verses،
+// وكل قائمة غير فارغة ومرتبة بلا تكرار.
+const quranPath = join(__dirname, '..', 'data', 'quran.json');
+let quranRaw;
+try {
+  quranRaw = readFileSync(quranPath, 'utf8');
+} catch (e) {
+  errors.push(`ملف data/quran.json غير موجود — شغّل node scripts/build-quran.mjs أولًا (${e.message})`);
+}
+let quran = null;
+if (quranRaw !== undefined) {
+  try {
+    quran = JSON.parse(quranRaw);
+  } catch (e) {
+    errors.push(`ملف data/quran.json ليس JSON صالحًا: ${e.message}`);
+  }
+}
+if (quran) {
+  const qwhere = 'فهرس الآيات (data/quran.json)';
+  if (!quran.verses || typeof quran.verses !== 'object' || Array.isArray(quran.verses)) {
+    errors.push(`${qwhere}: الحقل «verses» مفقود أو ليس كائنًا`);
+  } else if (Object.keys(quran.verses).length !== 6236) {
+    errors.push(`${qwhere}: عدد الآيات هو ${Object.keys(quran.verses).length} — المتوقع 6,236 آية`);
+  }
+  if (!quran.byRoot || typeof quran.byRoot !== 'object' || Array.isArray(quran.byRoot)) {
+    errors.push(`${qwhere}: الحقل «byRoot» مفقود أو ليس كائنًا`);
+  } else {
+    // جذورنا بالصيغة بشرطة (حروف letters مفصولة بـ «-»)
+    const ourHyphenated = new Set();
+    roots.forEach((entry) => {
+      if (!entry || typeof entry.root !== 'string') return;
+      const letters = Array.isArray(entry.letters) && entry.letters.length
+        ? entry.letters
+        : entry.root.split('');
+      ourHyphenated.add(letters.join('-'));
+    });
+    const verseKeyRe = /^\d+:\d+$/;
+    Object.entries(quran.byRoot).forEach(([root, keys]) => {
+      const rw = `${qwhere} — الجذر «${root}»`;
+      if (!ourHyphenated.has(root)) {
+        errors.push(`${rw}: الجذر غير موجود في data/roots.json — الفهرس يجب أن يشمل جذورنا فقط`);
+      }
+      if (!Array.isArray(keys) || keys.length === 0) {
+        errors.push(`${rw}: قائمة الآيات مفقودة أو فارغة`);
+        return;
+      }
+      let prev = null;
+      const seenKeys = new Set();
+      keys.forEach((k) => {
+        if (typeof k !== 'string' || !verseKeyRe.test(k)) {
+          errors.push(`${rw}: مفتاح آية غير صالح «${k}» — الصيغة «سورة:آية» (مثال «2:2»)`);
+          return;
+        }
+        if (quran.verses && !(k in quran.verses)) {
+          errors.push(`${rw}: الآية «${k}» غير موجودة في verses`);
+        }
+        if (seenKeys.has(k)) {
+          errors.push(`${rw}: الآية «${k}» مكررة في القائمة`);
+        }
+        seenKeys.add(k);
+        if (prev !== null) {
+          const [ps, pv] = prev.split(':').map(Number);
+          const [s, v] = k.split(':').map(Number);
+          if (s < ps || (s === ps && v <= pv)) {
+            errors.push(`${rw}: القائمة ليست مرتبة ترتيبًا قانونيًا («${k}» بعد «${prev}»)`);
+          }
+        }
+        prev = k;
+      });
+    });
+    // كل آية في verses يجب أن تكون نصًا غير فارغ
+    if (quran.verses && typeof quran.verses === 'object') {
+      Object.entries(quran.verses).forEach(([k, text]) => {
+        if (typeof text !== 'string' || text.trim() === '') {
+          errors.push(`${qwhere}: نص الآية «${k}» فارغ أو ليس نصًا`);
+        }
+      });
+    }
+  }
+}
+
 // — التقرير —
 console.log(`فحص جودة البيانات — data/roots.json`);
 console.log(`عدد الجذور المفحوصة: ${roots.length}`);
@@ -298,5 +382,6 @@ if (errors.length > 0) {
 const verifiedCount = roots.filter((r) => r && r.tier !== 'basic').length;
 const basicCount = roots.length - verifiedCount;
 console.log(`  منها ${verifiedCount} جذرًا موثّقًا (verified) و${basicCount} جذرًا أساسيًا (basic)`);
+console.log(`  فهرس الآيات: ${quran ? Object.keys(quran.verses || {}).length : 0} آية و${quran ? Object.keys(quran.byRoot || {}).length : 0} جذرًا مفهرسًا — كل مفتاح byRoot جذر موجود، وكل آية في القوائم موجودة في verses، وكل قائمة مرتبة ترتيبًا قانونيًا بلا تكرار.`);
 console.log('✓ صفر أخطاء — الجذور الموثّقة مكتملة: root و gloss، و3 senses (source/text/quote/quoteType) لكل جذر، وكل form مكتمل، وtimeline من 4 محطات (era/meaning/source/quote/quoteType)، وquranCount رقم، ولا حقل فارغ، ولا معنى أو محطة منسوبة لمعجم بدون quote، وكل quoteType قيمته «حرفي» أو «بالمعنى» ولا ادّعاء حرفي بلا نصّ. والجذور الأساسية سليمة البنية (root وletters وkind) بلا أي محتوى مولّد — وquranCount فيها، حيث وُجد، رقم مستورد من «المدوّنة القرآنية».');
 process.exit(0);
