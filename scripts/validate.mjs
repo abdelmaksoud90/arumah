@@ -1808,33 +1808,51 @@ let weightsStats = { weights: 0, with: 0, without: 0, biggest: null, biggestCoun
 //   المعاجم فقط: 289 جذرًا (quranCount ≥ 29 في data/roots.json،
 //   باستثناء السبعة الموثّقين بإيد). الفحص: العدد 289 بلا زيادة
 //   ولا نقصان ولا جذر مستثنى؛ الحروف وquranCount مطابقة
-//   لـ roots.json؛ الملخص فارغ ⟺ needsReview؛ الاقتباس مطابق
-//   حرفيًا (بايتًا ببايت) لاقتباس المعجم المخزَّن من الكتاب
-//   المُسمّى في المدخل نفسه — أول كتاب متاح بالترتيب لسان العرب
-//   ثم تاج العروس ثم المحكم، أو كتاب بديل من الترتيب تاج العروس
-//   ثم المحكم ثم الصحاح ثم أساس البلاغة ثم المعجم العربي للجذور
-//   الـ11 التي كانت «محتاج مراجعة»، أو كتاب يغطي المعنى القرآني
-//   للجذر حسب مراجعة الاستخدام القرآني 2026-12-05 (52 نقلًا) —
-//   واسم الكتاب ورابط المصدر كما في البيانات تمامًا؛ summaryType
-//   «quoted» (ملخّص بالمعنى) أو «editorial» (ملخّص تحريري) —
-//   والتحريري فقط للجذور الـ42 التي لا يغطي أي مدخل بالترتيب
-//   معناها القرآني (أو نص أرسله صاحب العمل: س-أ-ل)؛ أعداد meta
-//   مطابقة للملف؛ وواجهة المعاني والتوثيق موجودة في index.html،
+//   لـ roots.json؛ الملخص فارغ ⟺ needsReview؛ الاقتباس جزء حرفي
+//   متصل من النص الكامل للكتاب المُسمّى في المدخل نفسه
+//   (data/raw/arabic-roots.json، يُعرَف المدخل برابط المصدر) —
+//   يبدأ من موضع المعنى القرآني، لا من أول المدخل؛ واسم الكتاب
+//   ورابط المصدر كما في البيانات تمامًا؛ summaryType «quoted»
+//   (ملخّص بالمعنى) أو «editorial» (ملخّص تحريري) — والتحريري
+//   فقط للجذور الـ6 التي لا يغطي أي مدخل بالترتيب معناها القرآني
+//   (أ-و-ل، ن-ب-أ، د-ن-و، خ-ل-ف، أ-ل-و) أو نص أرسله صاحب العمل
+//   (س-أ-ل)؛ والملخصات الـ40 التي مسّتها مرحلة 2026-12-06
+//   (الخمسة + ق-ب-ل + الـ34 المحوَّلة) جملها كلها حرفية من النص
+//   الكامل للكتاب المسمّى؛ ترتيب الكتب الحاكم من 2026-12-06:
+//   المفردات ثم تاج العروس ثم لسان العرب ثم المحكم ثم الصحاح ثم
+//   أساس البلاغة ثم القاموس المحيط ثم كتاب العين؛ أعداد meta
+//   مطابقة للملف؛ وواجهة المعاني والتوثيق موجودة في index.html
+//   (وسطر التوثيق يحذف «و٠ محتاج مراجعة» حين يكون العدد صفرًا)،
 //   وdata/meanings.json ليست محفوظة مسبقًا في Service Worker.
+// تطبيع الجذر للمقارنة: إزالة التشكيل وعلامات الوقف والتطويل وتوحيد
+// الهمزات (كما في scripts/build-lexicons.mjs) — حقل root في الداتاسيت
+// قد يحمل تشكيلًا («عِنْد») بينما حروف المعنى بلا تشكيل («عند»).
+const normalizeRoot = (s) => String(s || '').normalize('NFC')
+  .replace(/[ً-ٰٟـۖ-ۭ]/g, '')
+  .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
 const MEANINGS_EXCLUDED = new Set(['علم', 'رحم', 'كتب', 'حكم', 'نصر', 'شرب', 'فتح']);
 const MEANINGS_ALLOWED_BOOKS = [
-  (b) => b.startsWith('لسان العرب'),
+  (b) => b.startsWith('المفردات'),
   (b) => b.startsWith('تاج العروس'),
+  (b) => b.startsWith('لسان العرب'),
   (b) => b.startsWith('المحكم'),
   (b) => b.startsWith('تاج اللغة'),
   (b) => b.startsWith('أساس البلاغة'),
+  (b) => b.startsWith('القاموس المحيط'),
+  (b) => b.startsWith('كتاب العين'),
   (b) => b.startsWith('المعجم العربي'),
 ];
-// الجذور الـ42 ذات الملخص التحريري (مراجعة الاستخدام القرآني
-// 2026-12-05): لا يغطي أي مدخل بالترتيب المعتمد معناها القرآني،
-// أو نص أرسله صاحب العمل (س-أ-ل). أي «editorial» خارج هذه القائمة
-// خطأ، وأي جذر فيها بغير «editorial» خطأ.
-const MEANINGS_EDITORIAL = new Set(['ب-ي-ن', 'ر-س-ل', 'س-م-و', 'ع-ذ-ب', 'أ-خ-ر', 'م-ل-ك', 'ج-ن-ن', 'ع-ن-د', 'ن-و-ر', 'أ-و-ل', 'ش-ر-ك', 'ن-ب-أ', 'د-ن-و', 'س-أ-ل', 'خ-ل-ف', 'ب-ش-ر', 'أ-م-م', 'ن-ف-ق', 'ح-س-ب', 'أ-ذ-ن', 'س-ب-ح', 'ش-ط-ن', 'ع-ر-ض', 'ي-م-ن', 'ع-ر-ف', 'م-ت-ع', 'س-ك-ن', 'ت-ل-و', 'ض-ر-ب', 'س-خ-ر', 'ط-و-ف', 'م-ل-أ', 'م-ر-أ', 'أ-ل-و', 'ح-د-ث', 'ق-ر-ن', 'م-ر-ر', 'ج-ن-ح', 'ب-ر-ر', 'ن-ص-ب', 'و-ر-ي', 'ج-د-ل']);
+// الجذور الـ6 ذات الملخص التحريري (مراجعة الاستخدام القرآني
+// 2026-12-05 + تصحيح المداخل الضعيفة 2026-12-06): لا يغطي أي مدخل
+// بالترتيب المعتمد معناها القرآني، أو نص أرسله صاحب العمل (س-أ-ل).
+// أي «editorial» خارج هذه القائمة خطأ، وأي جذر فيها بغير «editorial» خطأ.
+const MEANINGS_EDITORIAL = new Set(['أ-ل-و', 'أ-و-ل', 'خ-ل-ف', 'د-ن-و', 'س-أ-ل', 'ن-ب-أ']);
+// الجذور الـ40 التي مسّتها مرحلة تصحيح المداخل الضعيفة 2026-12-06
+// (الخمسة + ق-ب-ل + الـ34 المحوَّلة من «ملخص تحريري»): ملخص كل منها
+// جمل حرفية من النص الكامل للكتاب المسمّى — جملة كاملة منتهية بنقطة
+// المصدر، أو كلمات النص نفسه مع إغلاق الجملة بنقطة حيث ينتهي المقطع
+// بفاصلة في المصدر. أي جملة في ملخص منها خارج النص الكامل خطأ.
+const MEANINGS_VERBATIM_SUMMARY = new Set(['ن-و-ر', 'م-ل-ك', 'ك-و-ن', 'ق-ر-ر', 'ع-ي-ن', 'ق-ب-ل', 'ب-ي-ن', 'ر-س-ل', 'س-م-و', 'ع-ذ-ب', 'أ-خ-ر', 'ج-ن-ن', 'ع-ن-د', 'ش-ر-ك', 'ب-ش-ر', 'أ-م-م', 'ن-ف-ق', 'ح-س-ب', 'أ-ذ-ن', 'س-ب-ح', 'ش-ط-ن', 'ع-ر-ض', 'ي-م-ن', 'ع-ر-ف', 'م-ت-ع', 'س-ك-ن', 'ت-ل-و', 'ض-ر-ب', 'س-خ-ر', 'ط-و-ف', 'م-ل-أ', 'م-ر-أ', 'ح-د-ث', 'ق-ر-ن', 'م-ر-ر', 'ج-ن-ح', 'ب-ر-ر', 'ن-ص-ب', 'و-ر-ي', 'ج-د-ل']);
 let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, withEditorial: 0 };
 {
   const mWhere = 'المعاني (data/meanings.json)';
@@ -1872,16 +1890,15 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
       if (new Set(mData.meanings.map((m) => m.root)).size !== mData.meanings.length) {
         errors.push(`${mWhere}: جذر مكرر في data/meanings.json`);
       }
-      // — خريطة اقتباسات المعاجم للتحقق من مطابقة الاقتباس حرفيًا —
-      const lexByRoot = new Map();
+      // — خريطة النصوص الكاملة للمعاجم (data/raw/arabic-roots.json) —
+      // الاقتباس يُطابَق كجزء حرفي متصل من النص الكامل للكتاب المسمّى،
+      // والمدخل يُعرَف برابط المصدر (فريد لكل مدخل).
+      const dsByUrl = new Map();
       try {
-        const lxIdx = JSON.parse(readFileSync(join(LEXICON_DIR, 'index.json'), 'utf8'));
-        for (const f of new Set(Object.values(lxIdx.roots || {}))) {
-          const list = JSON.parse(readFileSync(join(LEXICON_DIR, f), 'utf8'));
-          list.forEach((e) => lexByRoot.set(e.root, e));
-        }
+        const ds = JSON.parse(readFileSync(join(__dirname, '..', 'data', 'raw', 'arabic-roots.json'), 'utf8'));
+        ds.forEach((e) => { if (e && e.url) dsByUrl.set(e.url, e); });
       } catch (e) {
-        errors.push(`${mWhere}: تعذّر قراءة اقتباسات المعاجم للتحقق من الاقتباسات (${e.message})`);
+        errors.push(`${mWhere}: تعذّر قراءة النصوص الكاملة للمعاجم data/raw/arabic-roots.json للتحقق من الاقتباسات (${e.message})`);
       }
       mData.meanings.forEach((m) => {
         const mw = `${mWhere} — معنى «${m && m.root}»`;
@@ -1914,38 +1931,53 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
           meaningsStats.withSummary++;
           if (s === '') errors.push(`${mw}: needsReview=false لكن الملخص فارغ — لازم ملخص أو وسم «محتاج مراجعة»`);
         }
+        // — سقف طول الملخص ٤٠٠ حرف (تعديلات ما قبل النشر 2026-12-06) —
+        if (s !== '' && s.length > 400) {
+          errors.push(`${mw}: الملخص ${s.length} حرفًا — يتجاوز سقف الـ400 حرف`);
+        }
         // — نوع الملخص: «quoted» أو «editorial» فقط، والتحريري مقصور على القائمة —
         if (m.summaryType !== 'quoted' && m.summaryType !== 'editorial') {
           errors.push(`${mw}: summaryType هو «${m.summaryType}» — المتوقع «quoted» أو «editorial»`);
         } else if (m.summaryType === 'editorial') {
           meaningsStats.withEditorial++;
           if (!MEANINGS_EDITORIAL.has(m.root)) {
-            errors.push(`${mw}: ملخص تحريري لجذر خارج قائمة الـ42 — التحريري فقط حيث لا يغطي أي مدخل المعنى القرآني أو نص أرسله صاحب العمل`);
+            errors.push(`${mw}: ملخص تحريري لجذر خارج قائمة الـ6 — التحريري فقط حيث لا يغطي أي مدخل المعنى القرآني أو نص أرسله صاحب العمل`);
           }
         } else if (MEANINGS_EDITORIAL.has(m.root)) {
           errors.push(`${mw}: الجذر في قائمة الملخصات التحريرية لكن summaryType هو «quoted»`);
         }
-        const entry = lexByRoot.get(m.root);
-        if (!entry) {
-          errors.push(`${mw}: الجذر بلا مدخل في المعاجم — لا يمكن التحقق من اقتباسه`);
+        /* الاقتباس يُطابَق كجزء حرفي متصل من النص الكامل للكتاب
+           المُسمّى في المعنى نفسه (يُعرَف المدخل برابط المصدر) —
+           فاسم الكتاب هو مصدر النقل فعلًا، لا اسمًا آخر، والاقتباس
+           يبدأ من موضع المعنى القرآني لا من أول المدخل. */
+        const dsEntry = dsByUrl.get(m.source);
+        if (!dsEntry) {
+          errors.push(`${mw}: رابط المصدر «${m.source}» بلا مدخل مطابق في النصوص الكاملة للمعاجم`);
         } else {
-          /* الاقتباس يُطابَق مع مدخل الكتاب المُسمّى في المعنى نفسه
-             (أول كتاب متاح، أو كتاب بديل من الترتيب المعتمد للـ11) —
-             فاسم الكتاب هو مصدر النقل فعلًا، لا اسمًا آخر. */
-          const pick = entry.excerpts.find((x) => x.book === m.book);
-          if (!pick) {
-            errors.push(`${mw}: اسم الكتاب «${m.book}» بلا مدخل مطابق في المعاجم`);
-          } else {
-            if (!MEANINGS_ALLOWED_BOOKS.some((test) => test(m.book))) {
-              errors.push(`${mw}: الكتاب «${m.book}» خارج الكتب المسموح بها للمعاني (لسان العرب، تاج العروس، المحكم، الصحاح، أساس البلاغة، المعجم العربي)`);
+          if (dsEntry.book_name !== m.book) {
+            errors.push(`${mw}: اسم الكتاب «${m.book}» لا يطابق كتاب مدخل المصدر «${dsEntry.book_name}»`);
+          }
+          if (normalizeRoot(dsEntry.root) !== normalizeRoot((m.letters || []).join(''))) {
+            errors.push(`${mw}: مدخل المصدر لجذر «${dsEntry.root}» لا «${m.root}»`);
+          }
+          if (!MEANINGS_ALLOWED_BOOKS.some((test) => test(m.book))) {
+            errors.push(`${mw}: الكتاب «${m.book}» خارج الكتب المسموح بها للمعاني (المفردات، لسان العرب، تاج العروس، المحكم، الصحاح، أساس البلاغة، القاموس المحيط، كتاب العين، المعجم العربي)`);
+          }
+          const qbody = typeof m.quote === 'string' ? m.quote.replace(/…$/, '') : '';
+          if (qbody === '' || typeof dsEntry.definition !== 'string' || !dsEntry.definition.includes(qbody)) {
+            errors.push(`${mw}: الاقتباس ليس جزءًا حرفيًا متصلًا من النص الكامل لـ«${m.book}»`);
+          }
+          if (m.quote !== '') meaningsStats.withQuote++;
+          // — الملخصات الحرفية (مرحلة 2026-12-06): كل جملة في الملخص
+          // جزء حرفي متصل من النص الكامل للكتاب المسمّى نفسه —
+          if (MEANINGS_VERBATIM_SUMMARY.has(m.root)) {
+            const pieces = String(m.summary || '').split(/[.!؟؛]/).map((p) => p.trim()).filter((p) => p !== '');
+            for (const piece of pieces) {
+              if (typeof dsEntry.definition !== 'string' || !dsEntry.definition.includes(piece)) {
+                errors.push(`${mw}: جملة في الملخص ليست جزءًا حرفيًا من النص الكامل لـ«${m.book}»: «${piece.slice(0, 60)}»`);
+                break;
+              }
             }
-            if (m.quote !== pick.text) {
-              errors.push(`${mw}: الاقتباس ليس مطابقًا حرفيًا لاقتباس المعجم المخزَّن من «${pick.book}»`);
-            }
-            if (m.source !== pick.source) {
-              errors.push(`${mw}: رابط المصدر لا يطابق البيانات`);
-            }
-            if (m.quote !== '') meaningsStats.withQuote++;
           }
         }
       });
@@ -1987,6 +2019,7 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
       ['ملخّص تحريري', 'وسم «ملخّص تحريري» على الملخص التحريري'],
       ['منقول حرفيًا', 'وسم «منقول حرفيًا» على النقل'],
       ['محتاج مراجعة', 'وسم «محتاج مراجعة» للجذر بلا ملخص'],
+      ['(meta.needsReview || 0) > 0', 'سطر التوثيق يحذف «و٠ محتاج مراجعة» حين يكون العدد صفرًا (شرطي)'],
       ['مراجعة أولية', 'وسم «مراجعة أولية» على بلوك المعاني'],
       ['id="documentedNotice"', 'بانر «معاني الجذر موثّقة من المعاجم» في صفحة الجذر'],
       ['معاني الجذر موثّقة من المعاجم — مراجعة أولية', 'نص بانر الجذر الموثّق من المعاجم'],
@@ -2006,8 +2039,8 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     if (sw.includes('data/meanings.json')) {
       errors.push(`${mWhere}: data/meanings.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!sw.includes('arumah-static-v23')) {
-      errors.push(`${mWhere}: Service Worker ما زال v22 — لازم v23 بعد مراجعة الاستخدام القرآني`);
+    if (!sw.includes('arumah-static-v24')) {
+      errors.push(`${mWhere}: Service Worker ما زال v23 — لازم v24 بعد تصحيح المداخل الضعيفة`);
     }
   } catch (e) {
     errors.push(`${mWhere}: تعذّر فحص واجهة المعاني/التوثيق (${e.message})`);
@@ -2034,7 +2067,7 @@ console.log(`  المعاجم: ${lexiconStats.roots} جذرًا في ${lexiconSt
 console.log(`  المقارنة: ${compareStats.available} جذرًا متاحًا في القائمة (اتحاد المعاجم أو المشتقات أو عدد القرآن) — ${compareStats.excluded} جذرًا بلا أي محتوى مستبعَدًا — البطاقة تعرض المتاح فعلًا فقط بلا سطر فارغ، والاقتباس أول 100 حرف من أول اقتباس معجمي باسم كتابه، ولا جملة «الفرق الدلالي» مولّدة.`);
 console.log(`  المشتقات: ${derivStats.roots} جذرًا في ${derivStats.files} ملف حرف — ${derivStats.lemmas} كلمة مدمجة (${derivStats.over12} جذرًا بأكثر من 12 كلمة) — عدّ الهمزات (كلمات مميزة): ${derivIndex && derivIndex.meta && derivIndex.meta.hamzaWords ? Object.entries(derivIndex.meta.hamzaWords).map(([h, n]) => `${h} ${n}`).join('، ') : 'غير مسجّل'} — كل كلمة معجمية مجرّدة من تحويل lemma بباكوالتر مع حفظ الهمزات (word و pos و count و firstVerse مطابقة لإعادة الحساب المستقلة من ملفات المصدر، بلا verseCount إطلاقًا)، والكلمات الثماني المطلوبة موجودة، ولا كلمة بهمزة ممسوحة، وكل firstVerse آية موجودة في فهرس آيات جذره، والكلمات مرتبة بالعدد تنازليًا.`);
 console.log(`  الأوزان: ${weightsStats.weights} وزنًا مستخدمًا — ${weightsStats.with} كلمة بوزن و${weightsStats.without} كلمة بلا وزن — أكبر وزن «${weightsStats.biggest}» (${weightsStats.biggestCount} كلمة) — كل pattern مخزَّن يطابق المطابِق الصارم في scripts/strict-weights.mjs (بلا وزن مخترع وبلا وزن مفقود)، والملف المجمّع data/weights.json يطابق ملفات المشتقات عددًا وأمثلةً وترتيبًا.`);
-console.log(`  المعاني: ${meaningsStats.total} جذرًا — ${meaningsStats.withSummary} بملخص (منها ${meaningsStats.withEditorial} ملخص تحريري) و${meaningsStats.needsReview} «محتاج مراجعة» و${meaningsStats.withQuote} بنقل حرفي — كل اقتباس مطابق حرفيًا لاقتباس المعجم المخزَّن من الكتاب المُسمّى في المدخل (أول كتاب متاح، أو كتاب بديل معتمد للـ11، أو كتاب يغطي المعنى القرآني حسب مراجعة 2026-12-05) باسم كتابه ورابطه كما في البيانات، والملخص فارغ ⟺ «محتاج مراجعة»، والجذور السبعة الموثّقة بإيد غير ممسوسة، وdata/meanings.json يُحمَّل كسولًا عند الحاجة فقط.`);
+console.log(`  المعاني: ${meaningsStats.total} جذرًا — ${meaningsStats.withSummary} بملخص (منها ${meaningsStats.withEditorial} ملخص تحريري) و${meaningsStats.needsReview} «محتاج مراجعة» و${meaningsStats.withQuote} بنقل حرفي — كل اقتباس جزء حرفي متصل من النص الكامل للكتاب المُسمّى في المدخل (يُعرَف برابط المصدر، ويبدأ من موضع المعنى القرآني) باسم كتابه ورابطه كما في البيانات، والملخصات الـ40 لمرحلة 2026-12-06 جمل حرفية من النص الكامل، وكل ملخص ≤400 حرف (سقف ما قبل النشر)، والملخص فارغ ⟺ «محتاج مراجعة»، والجذور السبعة الموثّقة بإيد غير ممسوسة، وdata/meanings.json يُحمَّل كسولًا عند الحاجة فقط.`);
 console.log(`  صياغة الأعداد واتجاه النص: دالة arabicCount واحدة تحكم كل الأعداد في الموقع (1 «X واحد»، 2 «Xان»، 3–10 جمع، 11+ مفرد منصوب)، ولا صياغة قديمة خاطئة في index.html — وكل اقتباس يُمرَّر عبر applyBidi: اللاتيني الأغلب dir="ltr" ومحاذاة يسار، والعربي يبقى RTL.`);
 console.log(`  البحث بالجملة: زر «البحث بالجملة» بجانب البحث بالكلمة يفتح خانة كبيرة وتبديل «كل الكلمات» — الفهرس يُبنى مرة واحدة عند أول بحث من data/quran.json (6,236 آية) ويُحفظ في الذاكرة؛ التطبيع للمطابقة فقط في الذاكرة (تشكيل/شدة/وقف/ترقيم تُزال، همزات موحّدة) والنص المعروض والمحفوظ يبقى حرفيًا بالتشكيل؛ كل نتيجة آية بنصها الأصلي والكلمات المطابقة متظللة ومرجعها بصيغة قسم الآيات، وأول 20 آية مع «أظهر المزيد»؛ كل كلمة لها جذر قابلة للضغط عبر المحلل نفسه؛ والكلمة الواحدة تُحوَّل على البحث بالكلمة، والنتيجة الفارغة «مفيش آية فيها الجملة دي» مع اقتراح كلمات أقل.`);
 console.log('✓ صفر أخطاء — الجذور الموثّقة مكتملة: root و gloss، و3 senses (source/text/quote/quoteType) لكل جذر، وكل form مكتمل، وtimeline من 4 محطات (era/meaning/source/quote/quoteType)، وquranCount رقم، ولا حقل فارغ، ولا معنى أو محطة منسوبة لمعجم بدون quote، وكل quoteType قيمته «حرفي» أو «بالمعنى» ولا ادّعاء حرفي بلا نصّ. والجذور الأساسية سليمة البنية (root وletters وkind) بلا أي محتوى مولّد — وquranCount فيها، حيث وُجد، رقم مستورد من «المدوّنة القرآنية».');

@@ -3723,8 +3723,8 @@
           summaryEl.textContent = arabicCount(total, COUNT_FORMS.root) + ' موثّقًا من ' + arabicCount(totalRoots, COUNT_FORMS.root) +
             ' — 10 موثّقة بإيد، و' + arabicCount(meta.totalRoots || 0, COUNT_FORMS.root) + ' جديدة، منها ' +
             arabicCount(meta.withSummary || 0, COUNT_FORMS.root) + ' بملخص (منها ' +
-            arabicCount(meta.withEditorial || 0, COUNT_FORMS.root) + ' ملخص تحريري) و' +
-            arabicCount(meta.needsReview || 0, COUNT_FORMS.root) + ' محتاج مراجعة';
+            arabicCount(meta.withEditorial || 0, COUNT_FORMS.root) + ' ملخص تحريري)' +
+            ((meta.needsReview || 0) > 0 ? ' و' + arabicCount(meta.needsReview || 0, COUNT_FORMS.root) + ' محتاج مراجعة' : '');
           var byLetter = {};
           (ROOTS || []).forEach(function (entry) {
             if (entry.data.tier === 'verified') {

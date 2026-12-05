@@ -2,19 +2,20 @@
 // Test data/meanings.json for the 289 most frequent roots:
 //   - exactly the 289 roots (quranCount >= 29 in data/roots.json, minus the 7
 //     hand-verified roots) — no more, no fewer, no excluded root;
-//   - every quote byte-identical to the stored lexicon excerpt of the book
-//     NAMED in the entry (first book in the order لسان العرب > تاج العروس
-//     > المحكم, a fallback book in the order تاج العروس > المحكم > الصحاح
-//     > أساس البلاغة > المعجم العربي for the 11 roots that were
-//     «محتاج مراجعة», or the book covering the Qur'anic meaning per the
-//     2026-12-05 Qur'anic-usage review — 52 quotes switched), with book
-//     name and source URL exactly as in data/lexicons — the named book is
-//     always the quote's real source;
+//   - every quote a connected verbatim part of the FULL entry text of the
+//     book NAMED in the entry (data/raw/arabic-roots.json, entry identified
+//     by the source URL), starting at the Qur'anic-meaning passage —
+//     book name and source URL exactly as in the dataset; the named book
+//     is always the quote's real source. Governing book order from
+//     2026-12-06: المفردات > تاج العروس > لسان العرب > المحكم > الصحاح
+//     > أساس البلاغة > القاموس المحيط > كتاب العين;
 //   - summary empty ⟺ needsReview (never a guessed summary, never a
 //     missing «محتاج مراجعة» tag);
 //   - summaryType «quoted» (ملخّص بالمعنى) or «editorial» (ملخّص تحريري),
-//     editorial only for the 42 roots whose Qur'anic meaning no authorized
+//     editorial only for the 6 roots whose Qur'anic meaning no authorized
 //     entry covers (or the user-supplied س-أ-ل text);
+//   - the 40 summaries touched by the 2026-12-06 weak-entries fix are
+//     verbatim sentences from the named book's full entry text;
 //   - meta counts match the file.
 // Usage: node scripts/test-meanings.mjs — exit 0 on success.
 import { readFileSync } from 'node:fs';
@@ -25,20 +26,31 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 
 const EXCLUDED = new Set(['علم', 'رحم', 'كتب', 'حكم', 'نصر', 'شرب', 'فتح']);
+// تطبيع الجذر للمقارنة: إزالة التشكيل وعلامات الوقف والتطويل وتوحيد
+// الهمزات — حقل root في الداتاسيت قد يحمل تشكيلًا («عِنْد») بينما
+// حروف المعنى بلا تشكيل («عند»).
+const normalizeRoot = (s) => String(s || '').normalize('NFC')
+  .replace(/[ً-ٰٟـۖ-ۭ]/g, '')
+  .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
 const ALLOWED_BOOKS = [
-  (b) => b.startsWith('لسان العرب'),
+  (b) => b.startsWith('المفردات'),
   (b) => b.startsWith('تاج العروس'),
+  (b) => b.startsWith('لسان العرب'),
   (b) => b.startsWith('المحكم'),
   (b) => b.startsWith('تاج اللغة'),
   (b) => b.startsWith('أساس البلاغة'),
+  (b) => b.startsWith('القاموس المحيط'),
+  (b) => b.startsWith('كتاب العين'),
   (b) => b.startsWith('المعجم العربي'),
 ];
 // The 11 roots resolved 2026-12-05 from fallback entries — regression guard:
 // their book must stay the fallback book that actually sourced their quote.
 // NOTE (review 2026-12-05): the Qur'anic-usage review switched three of them
 // to the entry covering the Qur'anic meaning — ب-ن-ي to لسان العرب (الابن),
-// س-ل-م to أساس البلاغة (أسلم لأمر الله), ع-ي-ن to الصحاح (العين) —
-// so the guard now asserts the NEW book for those three.
+// س-ل-م to أساس البلاغة (أسلم لأمر الله), ع-ي-ن to الصحاح (العين).
+// NOTE (weak-entries fix 2026-12-06): ع-ي-ن moved again — المفردات (منبع
+// الماء / ماء معين / العيون) is first in the governing book order — so the
+// guard now asserts المفردات for ع-ي-ن.
 const FALLBACK_RESOLUTIONS = {
   'ب-ن-ي': 'لسان العرب لابن منظور',
   'ق-ت-ل': 'تاج اللغة وصِحاح العربية للجوهري',
@@ -47,15 +59,19 @@ const FALLBACK_RESOLUTIONS = {
   'أ-خ-و': 'أساس البلاغة للزمخشري',
   'و-ج-ه': 'تاج العروس لمرتضى الزبيدي',
   'ك-ل-م': 'تاج العروس لمرتضى الزبيدي',
-  'ع-ي-ن': 'تاج اللغة وصِحاح العربية للجوهري',
+  'ع-ي-ن': 'المفردات في غريب القرآن للراغب الأصفهاني',
   'ك-ر-ه': 'تاج العروس لمرتضى الزبيدي',
   'ص-ي-ر': 'تاج العروس لمرتضى الزبيدي',
   'غ-ش-و': 'المحكم والمحيط الأعظم لابن سيده الأندلسي',
 };
-// The 42 editorial summaries (Qur'anic-usage review 2026-12-05): no
-// authorized-order entry covers the Qur'anic meaning, or (س-أ-ل) the text
-// was supplied verbatim by the user himself.
-const EDITORIAL_ROOTS = new Set(['ب-ي-ن', 'ر-س-ل', 'س-م-و', 'ع-ذ-ب', 'أ-خ-ر', 'م-ل-ك', 'ج-ن-ن', 'ع-ن-د', 'ن-و-ر', 'أ-و-ل', 'ش-ر-ك', 'ن-ب-أ', 'د-ن-و', 'س-أ-ل', 'خ-ل-ف', 'ب-ش-ر', 'أ-م-م', 'ن-ف-ق', 'ح-س-ب', 'أ-ذ-ن', 'س-ب-ح', 'ش-ط-ن', 'ع-ر-ض', 'ي-م-ن', 'ع-ر-ف', 'م-ت-ع', 'س-ك-ن', 'ت-ل-و', 'ض-ر-ب', 'س-خ-ر', 'ط-و-ف', 'م-ل-أ', 'م-ر-أ', 'أ-ل-و', 'ح-د-ث', 'ق-ر-ن', 'م-ر-ر', 'ج-ن-ح', 'ب-ر-ر', 'ن-ص-ب', 'و-ر-ي', 'ج-د-ل']);
+// The 6 editorial summaries (Qur'anic-usage review 2026-12-05 + weak-entries
+// fix 2026-12-06): no authorized-order entry covers the Qur'anic meaning,
+// or (س-أ-ل) the text was supplied verbatim by the user himself.
+const EDITORIAL_ROOTS = new Set(['أ-ل-و', 'أ-و-ل', 'خ-ل-ف', 'د-ن-و', 'س-أ-ل', 'ن-ب-أ']);
+// The 40 summaries touched by the weak-entries fix 2026-12-06 (the 5
+// reordered roots + ق-ب-ل + the 34 converted editorial roots): every
+// sentence of each must be a verbatim part of the named book's full text.
+const VERBATIM_SUMMARY_ROOTS = new Set(['ن-و-ر', 'م-ل-ك', 'ك-و-ن', 'ق-ر-ر', 'ع-ي-ن', 'ق-ب-ل', 'ب-ي-ن', 'ر-س-ل', 'س-م-و', 'ع-ذ-ب', 'أ-خ-ر', 'ج-ن-ن', 'ع-ن-د', 'ش-ر-ك', 'ب-ش-ر', 'أ-م-م', 'ن-ف-ق', 'ح-س-ب', 'أ-ذ-ن', 'س-ب-ح', 'ش-ط-ن', 'ع-ر-ض', 'ي-م-ن', 'ع-ر-ف', 'م-ت-ع', 'س-ك-ن', 'ت-ل-و', 'ض-ر-ب', 'س-خ-ر', 'ط-و-ف', 'م-ل-أ', 'م-ر-أ', 'ح-د-ث', 'ق-ر-ن', 'م-ر-ر', 'ج-ن-ح', 'ب-ر-ر', 'ن-ص-ب', 'و-ر-ي', 'ج-د-ل']);
 // س-أ-ل's summary — verbatim text supplied by the user himself 2026-12-05
 // ~23:41 EET; never substitute the old rejected agent-written summary.
 const SAL_SUMMARY = 'السؤال: طلبُ الشيءِ أو الخبر؛ سألَه عن كذا وبكذا: استخبره، وسألَه شيئًا: طلبه منه.';
@@ -69,11 +85,12 @@ function check(ok, msg) {
 
 const roots = JSON.parse(readFileSync(join(ROOT, 'data', 'roots.json'), 'utf8'));
 const meanings = JSON.parse(readFileSync(join(ROOT, 'data', 'meanings.json'), 'utf8'));
-const lexIndex = JSON.parse(readFileSync(join(ROOT, 'data', 'lexicons', 'index.json'), 'utf8'));
-
-const lexByRoot = new Map();
-for (const f of new Set(Object.values(lexIndex.roots))) {
-  for (const e of JSON.parse(readFileSync(join(ROOT, 'data', 'lexicons', f), 'utf8'))) lexByRoot.set(e.root, e);
+// Full dictionary entry texts (local only, never pushed): the quote is checked
+// as a connected verbatim part of the FULL text of the named book, the entry
+// identified by the source URL.
+const dsByUrl = new Map();
+for (const e of JSON.parse(readFileSync(join(ROOT, 'data', 'raw', 'arabic-roots.json'), 'utf8'))) {
+  if (e && e.url) dsByUrl.set(e.url, e);
 }
 
 const hyph = (letters) => letters.join('-');
@@ -103,25 +120,33 @@ for (const m of meanings.meanings) {
   const s = typeof m.summary === 'string' ? m.summary.trim() : '';
   if (m.needsReview) { needsReview++; check(s === '', `${where}: needsReview=true ⟹ summary empty`); }
   else { withSummary++; check(s !== '', `${where}: needsReview=false ⟹ summary present`); }
-  // summaryType: quoted or editorial only; editorial only for the 42 roots
+  // summary cap 400 chars (pre-publish fixes 2026-12-06)
+  check(s.length <= 400, `${where}: summary is ${s.length} chars — over the 400-char cap`);
+  // summaryType: quoted or editorial only; editorial only for the 6 roots
   check(m.summaryType === 'quoted' || m.summaryType === 'editorial', `${where}: summaryType is «quoted» or «editorial» (actual ${m.summaryType})`);
   if (m.summaryType === 'editorial') {
     withEditorial++;
-    check(EDITORIAL_ROOTS.has(m.root), `${where}: editorial summary is one of the 42 review roots`);
+    check(EDITORIAL_ROOTS.has(m.root), `${where}: editorial summary is one of the 6 editorial roots`);
   } else {
-    check(!EDITORIAL_ROOTS.has(m.root), `${where}: review editorial root is not tagged «quoted»`);
+    check(!EDITORIAL_ROOTS.has(m.root), `${where}: editorial root is not tagged «quoted»`);
   }
-  // quote byte-identical to the stored lexicon excerpt of the NAMED book
-  const entry = lexByRoot.get(m.root);
-  check(!!entry, `${where}: root has a lexicon entry`);
-  if (entry) {
-    const pick = entry.excerpts.find((x) => x.book === m.book);
-    check(!!pick, `${where}: an excerpt from the named book «${m.book}» exists in data/lexicons`);
-    if (pick) {
-      check(ALLOWED_BOOKS.some((t) => t(m.book)), `${where}: named book is one of the allowed books for meanings`);
-      check(m.quote === pick.text, `${where}: quote byte-identical to the stored lexicon excerpt`);
-      check(m.source === pick.source, `${where}: source URL exactly as in data/lexicons`);
-      if (m.quote !== '') withQuote++;
+  // quote a connected verbatim part of the FULL entry text of the NAMED book
+  // (entry identified by the source URL); book name and root must match it
+  const dsEntry = dsByUrl.get(m.source);
+  check(!!dsEntry, `${where}: source URL resolves to a dataset entry`);
+  if (dsEntry) {
+    check(dsEntry.book_name === m.book, `${where}: named book «${m.book}» is the source entry's book «${dsEntry.book_name}»`);
+    check(normalizeRoot(dsEntry.root) === normalizeRoot((m.letters || []).join('')), `${where}: source entry is for this root`);
+    check(ALLOWED_BOOKS.some((t) => t(m.book)), `${where}: named book is one of the allowed books for meanings`);
+    const qbody = typeof m.quote === 'string' ? m.quote.replace(/…$/, '') : '';
+    check(qbody !== '' && typeof dsEntry.definition === 'string' && dsEntry.definition.includes(qbody), `${where}: quote is a connected verbatim part of the full text of «${m.book}»`);
+    if (m.quote !== '') withQuote++;
+    // verbatim summaries (weak-entries fix 2026-12-06): every sentence is a
+    // verbatim part of the same full text
+    if (VERBATIM_SUMMARY_ROOTS.has(m.root)) {
+      for (const piece of String(m.summary || '').split(/[.!؟؛]/).map((p) => p.trim()).filter((p) => p !== '')) {
+        check(typeof dsEntry.definition === 'string' && dsEntry.definition.includes(piece), `${where}: summary sentence is a verbatim part of the full text of «${m.book}»: «${piece.slice(0, 60)}»`);
+      }
     }
   }
 }
@@ -152,7 +177,7 @@ check(!!sal && sal.summaryType === 'editorial', 'س-أ-ل is tagged «ملخص �
 check(!!sal && sal.book === 'لسان العرب لابن منظور', 'س-أ-ل keeps its لسان العرب quote as evidence');
 check(withSummary === 289, `289 roots with summary (actual ${withSummary})`);
 check(needsReview === 0, `0 roots «محتاج مراجعة» (actual ${needsReview})`);
-check(withEditorial === 42, `42 editorial summaries (actual ${withEditorial})`);
+check(withEditorial === 6, `6 editorial summaries (actual ${withEditorial})`);
 
 // — Banner logic (index.html): a basic root WITH a meaning shows the
 // «documented» banner, a basic root WITHOUT one keeps the basic banner,
@@ -181,6 +206,7 @@ check(html.includes("summaryType === 'editorial'"), 'editorial tag: renderMeanin
 check(html.includes('documentedNoticeText'), 'banner: documented notice text element exists for the editorial swap');
 check(html.includes("? 'تحريري' : 'بالمعنى'"), 'banner: documented notice names «ملخّص تحريري» for editorial roots, «ملخّص بالمعنى» otherwise');
 check(html.includes('meta.withEditorial'), 'docs: التوثيق headline reads the editorial count from meta');
+check(html.includes('(meta.needsReview || 0) > 0'), 'docs: التوثيق headline omits «و٠ محتاج مراجعة» when the count is 0 (conditional)');
 // Every root in meanings.json must resolve to a documented banner: simulate
 // the openRoot decision — a meaning found ⟹ documented banner.
 for (const m of meanings.meanings) {
