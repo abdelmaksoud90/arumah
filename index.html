@@ -2915,12 +2915,18 @@
 
         /* ——— محلّل النص («حلّل نص») ——— */
         /* ANALYZER-START */
-        /* التحليل كله في المتصفح بلا أي سيرفر، ويعتمد على فهرس صيغ
-           الكلمات القرآنية (data/word-index.json) الذي يُجلَب كسولًا
-           عند فتح صفحة «حلّل نص» لأول مرة فقط — لا يُحمَّل مع الصفحة
-           الرئيسية. الدوال هنا نقية: لا تلمس DOM ولا أي متغير عام؛
-           لذلك يمكن اختبارها في node باستخراج هذا المقطع كما هو
-           (scripts/test-analyzer.mjs يفعل ذلك). */
+        /* التحليل كله في المتصفح بلا أي سيرفر. خط الأنابيب لكل كلمة:
+           (١) مطابقة مباشرة في فهرس الصيغ القرآنية
+           (data/word-index.json) — طريق سريع أول؛ (٢) تجريد سوابق
+           ولواحق والبحث في الفهرس من جديد؛ (٣) المحلل القواعدي
+           (الميزان الصرفي): تجريد سوابق ولواحق ثم مطابقة الباقي
+           على جدول أوزان، ويُقبل الجذر فقط إذا كان موجودًا في
+           data/roots.json؛ وإلا «مش متعرّف عليها» بلا أي جذر
+           مخترع. الفهرس يُجلَب كسولًا عند فتح صفحة «حلّل نص» لأول
+           مرة فقط — لا يُحمَّل مع الصفحة الرئيسية. الدوال هنا نقية:
+           لا تلمس DOM ولا أي متغير عام؛ لذلك يمكن اختبارها في node
+           باستخراج هذا المقطع كما هو (scripts/test-analyzer.mjs
+           يفعل ذلك). */
         function analyzerNormalize(text) {
           /* نفس تطبيع scripts/build-word-index.mjs حرفيًا — يجب أن
              يبقى متطابقًا معه، وإلا انكسرت المطابقة المباشرة */
@@ -2994,15 +3000,46 @@
           return null;
         }
 
-        function analyzerSkeleton(word) {
-          /* هيكل الكلمة: حروفها بعد حذف حروف العلة (ا، و، ي) */
-          return word.replace(/[اوي]/g, '');
+        /* ——— المحلل القواعدي (الميزان الصرفي) ——— */
+        /* يُستدعى فقط إذا فشل المسار السريع (الفهرس القرآني). يجرّد
+           السوابق واللواحق ثم يطابق الباقي على جدول أوزان، ويقبل
+           الجذر فقط إذا كان موجودًا في data/roots.json. ترتيب
+           الأوزان إلزامي: الطويلة المحددة أولًا ثم القصيرة؛ وأول
+           وزن يطابق جذرًا موجودًا هو الفائز، وممنوع تجربة وزن أقصر
+           بعده. مطابقة الوزن: ف/ع/ل خانات لحروف الجذر، وحرف العلة
+           في الكلمة (ا و ي) يقابل أي حرف علة في الوزن، وألف المصدر
+           الأخيرة قبل اللام قد تُتخطَّى (فيطابق المصدرُ وزنَ الفعل:
+           استفعال تطابق «استفعل»)، والتاء المربوطة (ة) تطابق التاء
+           (ت) — لأنها تظهر تاءً قبل اللواحق (مثل «مكتبت» من
+           «مكتبة»). */
+
+        /* حروف وأدوات بلا جذر: تُرفض قبل أي مطابقة، لأن التطبيع قد
+           يحوّلها إلى ما يطابق وزنًا أو صيغة موجودة (مثل «على» ←
+           «علي» ← فعل ← ع-ل-ي ≡ ع-ل-و الموجودة، و«فيها» ← فاعل ←
+           ف-ه-و الموجودة، و«عليه» ← «علي» في الفهرس). القاعدة عامة
+           لا قائمة أربع كلمات: حرف أساس + واو عطف اختيارية في
+           الأول + لاحقة ضمير اختيارية في الآخر (في/من/على/إلى/عن/
+           هذا/ذلك/إن/ل/ب + ه/ها/هم/هن/ك/كم/كن/نا/ني/ي). كلها على
+           الصيغة المطبَّعة (على ← علي). */
+        var ANALYZER_PARTICLE_BASES = ['في', 'من', 'علي', 'الي', 'عن', 'هذا', 'ذلك', 'ان', 'ل', 'ب'];
+        var ANALYZER_PRONOUN_SUFFIXES = ['هما', 'هم', 'هن', 'كما', 'كم', 'كن', 'نا', 'ني', 'ي', 'ك', 'ه', 'ها'];
+        function analyzerIsParticle(word) {
+          var w = word;
+          if (w.charAt(0) === 'و') w = w.slice(1);
+          if (ANALYZER_PARTICLE_BASES.indexOf(w) !== -1) return true;
+          for (var i = 0; i < ANALYZER_PRONOUN_SUFFIXES.length; i++) {
+            var s = ANALYZER_PRONOUN_SUFFIXES[i];
+            if (w.length > s.length && w.slice(-s.length) === s) {
+              if (ANALYZER_PARTICLE_BASES.indexOf(w.slice(0, -s.length)) !== -1) return true;
+            }
+          }
+          return false;
         }
 
-        /* تجريد السوابق فقط (للعرض في مطابقة (ج)): الواو والفاء
-           والباء والكاف واللام و«ال» والسين سوابق منفصلة عن الكلمة،
-           فـ«ومكتوب» تُعرض «مكتوب»؛ أما اللواحق (مثل ياء المتكلم في
-           «مكتبتي») فتبقى لأنها جزء من الكلمة كما كتبها المستخدم. */
+        /* تجريد السوابق فقط (للعرض): الواو والفاء والباء والكاف
+           واللام و«ال» والسين سوابق منفصلة عن الكلمة، فـ«ومكتوب»
+           تُعرض «مكتوب»؛ أما اللواحق (مثل ياء المتكلم في «مكتبتي»)
+           فتبقى لأنها جزء من الكلمة كما كتبها المستخدم. */
         function analyzerPrefixStrip(tok) {
           var cur = tok;
           var changed = true;
@@ -3020,101 +3057,217 @@
           return cur;
         }
 
-        /* (ج) مطابقة الهياكل: هيكل الكلمة بعد تجريد حروف الزيادة من
-           الأطراف فقط — سوابق: م، ت، س، ن (والألف والواو والياء لا
-           أثر لها هنا لأن الهيكل حذفها أصلًا) ولواحق: هـ، ت، ن —
-           يُقارَن بالمساواة التامة مع هيكل جذر من roots.json، لا
-           بتطابق جزئي (التطابق الجزئي يطابق «ذلك» بسبعة جذور وهمية).
-           المقارنة تتم على الهيكل بعد التجريد فقط: الهيكل الخام نفسه
-           (بلا أي حرف مجرّد) لا يُقارَن أبدًا — فكلمة مثل «فيه»
-           (هيكلها «فه») تطابق هيكل الجذر ف-ه-و حرفيًا بلا تجريد،
-           وهي في الحقيقة حرف جر وضمير لا جذر؛ أما بعد التجريد فيبقى
-           «ف» وحده فيُرفض. ويُشترط أن يكون الهيكل المطابَق حرفين
-           على الأقل. عند تعدد الجذور المطابِقة يُختار واحد حتميًا:
-           أقل حروف مجرّدة، ثم أطول جذر، ثم أبجديًا. */
-        function analyzerSkeletonMatch(word, rootSkeletons) {
-          var skel = analyzerSkeleton(word);
-          if (skel.length < 2) return null;
-          var LEADING = 'متسن';
-          var TRAILING = 'هتن';
-          var seen = {};
-          var queue = [{ s: skel, n: 0 }];
-          seen[skel] = true;
-          var order = [];
-          while (queue.length > 0) {
-            var cur = queue.shift();
-            order.push(cur);
-            if (cur.s.length <= 2) continue;
-            var first = cur.s.charAt(0);
-            var last = cur.s.charAt(cur.s.length - 1);
-            if (LEADING.indexOf(first) !== -1) {
-              var r1 = cur.s.slice(1);
-              if (!seen[r1]) { seen[r1] = true; queue.push({ s: r1, n: cur.n + 1 }); }
+        /* سوابق المحلل القواعدي — الأطول أولًا؛ تُجرَّب مع التجريد
+           وبدونه. القائمة بلا أي همزة: الهمزة في أول الكلمة حرف
+           أصلي (حرف من الوزن أو من الجذر) وليست سابقة أبدًا. */
+        var ANALYZER_RULE_PREFIXES = ['وال', 'بال', 'كال', 'فال', 'لل', 'ال', 'و', 'ف', 'ب', 'ك', 'ل', 'س'];
+        var ANALYZER_RULE_SUFFIXES = ['ها', 'هما', 'هم', 'هن', 'كما', 'كم', 'كن', 'نا', 'ني', 'ي', 'ك', 'ه', 'ت', 'تم', 'تن', 'ون', 'ين', 'ان', 'ات', 'ة'];
+
+        /* جدول الأوزان بالترتيب الإلزامي (أوزان المستخدم أولًا، ثم
+           الإضافات، ثم القصيرة). الإضافات ثلاث: «تفعل» فرضها «تبني»،
+           و«مفعلة» فرضتها «مكتبتي/مكتبة» (مفاعلة لا تطابقهما بعد
+           تقييد التخطّي)، و«مفعل» فرضها عدم التراجع عن «مكتب/مشرب»
+           (كانتا تُوجدان عبر مطابقة الهياكل القديمة). «فعل» مكررة
+           في برومت المستخدم فحُذف التكرار. */
+        var ANALYZER_WEIGHTS = [
+          'استفعال', 'افتعال', 'مفاعلة', 'تفعيل', 'انفعال', 'مفعول',
+          'فاعل', 'مفاعل', 'أفعال', 'أفعلاء',
+          'مفعلة', 'مفعل', 'تفعل',
+          'فعل', 'فعلة'
+        ];
+
+        /* مطابقة كلمة (مطبَّعة) على وزن (مطبَّع): تعيد حروف الجذر
+           الثلاثة من الكلمة، أو null. ف/ع/ل خانات تستهلك حرفًا واحدًا
+           من الكلمة؛ حرف النمط الساكن يجب أن يطابق حرف الكلمة
+           تمامًا (مع تكافؤ ة ≡ ت)؛ حرف علة في الوزن يقابل حرف علة
+           في الكلمة، ولا يُتخطَّى إلا ألفٌ تتبعها لام؛ ويجب استهلاك
+           كل حروف الكلمة وكل خانات الوزن. */
+        function analyzerMatchWeight(word, weight) {
+          var w = word.split('');
+          var p = weight.split('');
+          function isVowel(c) { return c === 'ا' || c === 'و' || c === 'ي'; }
+          function rec(i, j, caps) {
+            if (j === p.length) return i === w.length ? caps : null;
+            var pc = p[j];
+            if (pc === 'ف' || pc === 'ع' || pc === 'ل') {
+              if (i >= w.length) return null;
+              return rec(i + 1, j + 1, caps.concat([w[i]]));
             }
-            if (TRAILING.indexOf(last) !== -1) {
-              var r2 = cur.s.slice(0, -1);
-              if (!seen[r2]) { seen[r2] = true; queue.push({ s: r2, n: cur.n + 1 }); }
-            }
-          }
-          var best = null;
-          for (var i = 0; i < order.length; i++) {
-            var cand = order[i];
-            if (cand.s.length < 2) continue;
-            /* الهيكل الخام (بلا تجريد) لا يُقارَن — انظر التعليق أعلاه */
-            if (cand.n === 0) continue;
-            var roots = rootSkeletons[cand.s];
-            if (!roots) continue;
-            for (var j = 0; j < roots.length; j++) {
-              var root = roots[j];
-              var rootLen = root.split('-').length;
-              if (!best ||
-                  cand.n < best.stripped ||
-                  (cand.n === best.stripped && rootLen > best.rootLen) ||
-                  (cand.n === best.stripped && rootLen === best.rootLen && root < best.root)) {
-                best = { root: root, stripped: cand.n, rootLen: rootLen };
+            if (isVowel(pc)) {
+              if (i < w.length && isVowel(w[i])) {
+                var matched = rec(i + 1, j + 1, caps);
+                if (matched) return matched;
               }
+              /* تخطّي حرف العلة في الوزن مقيَّد: الألف وحدها،
+                 وفقط إذا تبعها لام (ألف المصدر الأخيرة قبل لام
+                 الجذر: استفعال/افتعال/انفعال/أفعال تطابق صيغة الفعل
+                 بلا تلك الألف). تخطّي و/ي كان سيجعل «تفعيل» يطابق
+                 «تبني» (بتخطّي يائه) فيسرقها من «تفعل». */
+              if (pc === 'ا' && j + 1 < p.length && p[j + 1] === 'ل') {
+                return rec(i, j + 1, caps);
+              }
+              return null;
             }
-            /* القائمة مرتبة بعدد الحروف المجرّدة تصاعديًا (BFS)، فإذا
-               كان المرشح التالي أكثر تجريدًا من أفضل ما وُجد، فلا
-               مرشح لاحق يمكن أن يتفوق عليه */
-            if (best && order[i + 1] && order[i + 1].n > best.stripped) break;
+            if (i >= w.length) return null;
+            if (w[i] === pc) return rec(i + 1, j + 1, caps);
+            if (pc === 'ه' && w[i] === 'ت') return rec(i + 1, j + 1, caps);
+            if (pc === 'ت' && w[i] === 'ه') return rec(i + 1, j + 1, caps);
+            return null;
           }
-          return best ? best.root : null;
+          return rec(0, 0, []);
         }
 
-        /* خط الأنابيب كاملًا: (أ) مطابقة مباشرة ← (ب) تجريد سوابق
-           ولواحق ← (ج) مطابقة هياكل — وإلا «مش متعرّف عليها» بلا أي
-           جذر مخترع. النتيجة: جذور مرتبة بالعدد تنازليًا (ثم أبجديًا
-           عند التعادل) مع الكلمات التي رجعت لكل جذر بترتيب ظهورها،
-           وقائمة الكلمات غير المتعرّف عليها بترتيب ظهورها. */
-        function analyzeText(text, wordIndex, rootSkeletons) {
+        /* كل تركيبات التجريد (سابقة واحدة أو لا شيء) × (لاحقة واحدة
+           أو لا شيء)، مرتبة بأقل حروف مجرّدة أولًا ثم بأطول سابقة
+           ثم بأطول لاحقة — ترتيب حتمي. الباقي لا يقل عن 3 حروف. */
+        function analyzerStripCombos(word) {
+          var combos = [];
+          var seen = {};
+          var prefixes = [''].concat(ANALYZER_RULE_PREFIXES);
+          var suffixes = [''].concat(ANALYZER_RULE_SUFFIXES);
+          for (var pi = 0; pi < prefixes.length; pi++) {
+            var pre = prefixes[pi];
+            if (pre && word.indexOf(pre) !== 0) continue;
+            var afterPre = pre ? word.slice(pre.length) : word;
+            for (var si = 0; si < suffixes.length; si++) {
+              var suf = suffixes[si];
+              if (suf && afterPre.slice(-suf.length) !== suf) continue;
+              var rest = suf ? afterPre.slice(0, -suf.length) : afterPre;
+              if (rest.length < 3) continue;
+              var key = pre + '|' + suf;
+              if (seen[key]) continue;
+              seen[key] = true;
+              combos.push({ rest: rest, stripped: pre.length + suf.length, preLen: pre.length, sufLen: suf.length });
+            }
+          }
+          combos.sort(function (a, b) {
+            return a.stripped - b.stripped || b.preLen - a.preLen || b.sufLen - a.sufLen;
+          });
+          return combos;
+        }
+
+        /* مفتاح الجذر للمقارنة: تطبيع الخطوة (١) نفسه على الطرفين
+           (أ إ آ ← ا، ى ← ي، ة ← ه) + توحيد مقاعد الهمزة (ء ؤ ئ ←
+           ا؛ الجذور المسجلة لا تستخدم إلا أ) + توحيد الحرف الأخير
+           (و/ي/ا ← و). التطبيع على الطرفين إلزامي: حرف الجذر في
+           الكلمة يأتي مطبَّعًا (أ ← ا) بينما المسجل يأتي بهمزته. */
+        function analyzerRootKey(letters) {
+          var s = analyzerNormalize(letters.join('')).replace(/[ءؤئ]/g, 'ا');
+          var last = s.charAt(s.length - 1);
+          if (last === 'و' || last === 'ي' || last === 'ا') s = s.slice(0, -1) + 'و';
+          return s;
+        }
+
+        /* فهرس الجذور المسجلة: مفتاح مطبَّع ← قائمة الجذور المسجلة
+           (بصيغة ك-ت-ب) مرتبة أبجديًا. البحث يفضّل الجذر المسجل
+           المطابق للمرشح حرفيًا، وإلا الأول أبجديًا. */
+        function analyzerBuildRootIndex(roots) {
+          var byKey = {};
+          (roots || []).forEach(function (d) {
+            var letters = (d.letters && d.letters.length ? d.letters : String(d.root || '').split(''));
+            if (!letters.length) return;
+            var hyph = letters.join('-');
+            var key = analyzerRootKey(letters);
+            if (!byKey[key]) byKey[key] = [];
+            if (byKey[key].indexOf(hyph) === -1) byKey[key].push(hyph);
+          });
+          Object.keys(byKey).forEach(function (k) { byKey[k].sort(); });
+          return {
+            lookup: function (candLetters) {
+              var key = analyzerRootKey(candLetters);
+              var list = byKey[key];
+              if (!list || !list.length) return null;
+              var candHyph = candLetters.join('-');
+              for (var i = 0; i < list.length; i++) {
+                if (list[i] === candHyph) return list[i];
+              }
+              return list[0];
+            }
+          };
+        }
+
+        /* الجذر المعروض: الجذر المسجل كما هو، إلا إذا كان حرفه
+           الأخير حرف علة (و/ي/ا) وكان حرف الكلمة الأخير حرف علة
+           مختلفًا — فيُعرض حرف الكلمة (مثل «قوي» للجذر المسجل
+           «قوو»)، ويبقى الرابط على الجذر المسجل. */
+        function analyzerDisplayRoot(candLetters, recordedHyph) {
+          var rec = recordedHyph.split('-');
+          var last = candLetters[candLetters.length - 1];
+          var recLast = rec[rec.length - 1];
+          if ((last === 'و' || last === 'ي' || last === 'ا') &&
+              (recLast === 'و' || recLast === 'ي' || recLast === 'ا') &&
+              recLast !== last) {
+            rec[rec.length - 1] = last;
+          }
+          return rec.join('-');
+        }
+
+        /* تحليل كلمة واحدة قواعديًا: الأوزان حلقة خارجية وتركيبات
+           التجريد حلقة داخلية، فأول وزن يطابق جذرًا موجودًا يفوز
+           ولا يُجرَّب أي وزن أقصر بعده. تعيد {display, recorded,
+           weight} أو null. */
+        function analyzerRuleBased(word, rootIndex) {
+          var w = analyzerNormalize(word);
+          if (!w || w.length < 3) return null;
+          if (analyzerIsParticle(w)) return null;
+          if (!rootIndex) return null;
+          var combos = analyzerStripCombos(w);
+          for (var wi = 0; wi < ANALYZER_WEIGHTS.length; wi++) {
+            var weightName = ANALYZER_WEIGHTS[wi];
+            var weight = analyzerNormalize(weightName);
+            for (var ci = 0; ci < combos.length; ci++) {
+              var caps = analyzerMatchWeight(combos[ci].rest, weight);
+              if (!caps) continue;
+              var recorded = rootIndex.lookup(caps);
+              if (!recorded) continue;
+              return { display: analyzerDisplayRoot(caps, recorded), recorded: recorded, weight: weightName };
+            }
+          }
+          return null;
+        }
+
+        /* خط الأنابيب كاملًا: (أ) مطابقة مباشرة في الفهرس ← (ب)
+           تجريد سوابق ولواحق والبحث في الفهرس ← (ج) المحلل
+           القواعدي — وإلا «مش متعرّف عليها» بلا أي جذر مخترع.
+           النتيجة: جذور مرتبة بالعدد تنازليًا (ثم أبجديًا عند
+           التعادل) مع الكلمات التي رجعت لكل جذر بترتيب ظهورها،
+           وقائمة الكلمات غير المتعرّف عليها بترتيب ظهورها. كل جذر
+           يحمل root (للعرض) وrecorded (للرابط — قد يختلفان في
+           الحرف الأخير فقط) وvia (index/strip/rule) وweight (للقواعدي). */
+        function analyzeText(text, wordIndex, rootIndex) {
           var tokens = analyzerTokenize(text);
           var groups = {};
           var order = [];
           var unknown = [];
           var unknownSeen = {};
           tokens.forEach(function (tok) {
-            /* الكلمة المعروضة: الصيغة التي طابقت فعلًا — فـ«ومكتوب»
-               في (ب) تُعرض «مكتوب» (بعد تجريد الواو)، وفي (ج) تُعرض
-               بعد تجريد السوابق فقط (فـ«ومكتوب» → «مكتوب» و«مكتبتي»
-               تبقى «مكتبتي» لأن الياء لاحقة لا سابقة). */
-            var found = analyzerDirect(tok, wordIndex);
             var display = tok;
-            if (!found) {
-              var stripped = analyzerStripLookup(tok, wordIndex);
-              if (stripped) {
-                found = stripped.root;
-                display = stripped.form;
+            var found = null;
+            if (analyzerIsParticle(tok)) {
+              found = null;
+            } else {
+              var direct = analyzerDirect(tok, wordIndex);
+              if (direct) {
+                found = { display: direct, recorded: direct, via: 'index', weight: null };
               } else {
-                found = analyzerSkeletonMatch(tok, rootSkeletons);
-                if (found) display = analyzerPrefixStrip(tok);
+                var stripped = analyzerStripLookup(tok, wordIndex);
+                if (stripped) {
+                  found = { display: stripped.root, recorded: stripped.root, via: 'strip', weight: null };
+                  display = stripped.form;
+                } else {
+                  var rb = analyzerRuleBased(tok, rootIndex);
+                  if (rb) {
+                    found = { display: rb.display, recorded: rb.recorded, via: 'rule', weight: rb.weight };
+                    display = analyzerPrefixStrip(tok);
+                  }
+                }
               }
             }
             if (found) {
-              var g = groups[found];
+              var g = groups[found.recorded];
               if (!g) {
-                g = { root: found, count: 0, words: [], wordSeen: {} };
-                groups[found] = g;
+                g = { root: found.display, recorded: found.recorded, count: 0, words: [], wordSeen: {}, via: found.via, weight: found.weight };
+                groups[found.recorded] = g;
                 order.push(g);
               }
               g.count++;
@@ -3125,7 +3278,7 @@
             }
           });
           var roots = order.map(function (g) {
-            return { root: g.root, count: g.count, words: g.words };
+            return { root: g.root, recorded: g.recorded, count: g.count, words: g.words, via: g.via, weight: g.weight };
           });
           roots.sort(function (a, b) {
             return b.count - a.count || (a.root < b.root ? -1 : a.root > b.root ? 1 : 0);
@@ -3137,24 +3290,19 @@
         /* ——— واجهة «حلّل نص» ——— */
         var wordIndexPromise = null;
         var wordIndexData = null;
-        var rootSkeletons = null;
+        var analyzerRootIndex = null;
         var hyphenatedToEntry = null;
 
-        function buildRootSkeletons() {
-          if (rootSkeletons) return rootSkeletons;
-          rootSkeletons = {};
+        function buildAnalyzerRootIndex() {
+          if (analyzerRootIndex) return analyzerRootIndex;
+          analyzerRootIndex = analyzerBuildRootIndex((ROOTS || []).map(function (entry) { return entry.data; }));
           hyphenatedToEntry = {};
           (ROOTS || []).forEach(function (entry) {
             var d = entry.data;
             var letters = (d.letters && d.letters.length ? d.letters : d.root.split(''));
-            var hyph = letters.join('-');
-            hyphenatedToEntry[hyph] = entry;
-            var skel = analyzerSkeleton(letters.join(''));
-            if (skel.length < 2) return;
-            if (!rootSkeletons[skel]) rootSkeletons[skel] = [];
-            if (rootSkeletons[skel].indexOf(hyph) === -1) rootSkeletons[skel].push(hyph);
+            hyphenatedToEntry[letters.join('-')] = entry;
           });
-          return rootSkeletons;
+          return analyzerRootIndex;
         }
 
         /* جلب فهرس الكلمات كسولًا: عند فتح صفحة المحلل لأول مرة فقط،
@@ -3213,8 +3361,8 @@
           analyzerStatus.textContent = 'جارٍ تحميل فهرس الكلمات…';
           loadWordIndex().then(function (index) {
             analyzerStatus.hidden = true;
-            buildRootSkeletons();
-            var result = analyzeText(text, index, rootSkeletons);
+            buildAnalyzerRootIndex();
+            var result = analyzeText(text, index, analyzerRootIndex);
             renderAnalyzerResults(result);
             analyzerResults.hidden = false;
             analyzerResults.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -3240,7 +3388,7 @@
               var link = el('button', 'analyzer-root-link', g.root);
               link.type = 'button';
               link.addEventListener('click', function () {
-                var entry = hyphenatedToEntry && hyphenatedToEntry[g.root];
+                var entry = hyphenatedToEntry && hyphenatedToEntry[g.recorded || g.root];
                 if (entry) openRoot(entry);
               });
               head.appendChild(link);
