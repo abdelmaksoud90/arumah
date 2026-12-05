@@ -447,7 +447,7 @@
         line-height: 1.9;
         color: var(--muted);
       }
-      #formsSection[hidden], #examplesSection[hidden], #quranWordsSection[hidden], #quranVersesSection[hidden], #lexiconsSection[hidden] { display: none; }
+      #formsSection[hidden], #examplesSection[hidden], #quranWordsSection[hidden], #quranVersesSection[hidden], #lexiconsSection[hidden], #derivativesSection[hidden] { display: none; }
 
       /* زر «عرض المزيد» في قوائم التصفح الطويلة */
       .more-wrap { margin-top: 16px; text-align: center; }
@@ -759,6 +759,40 @@
         color: var(--muted);
       }
 
+      /* سطر تعريفي صغير تحت عنوان القسم مباشرةً */
+      .section-sub {
+        margin: 0 0 12px;
+        font-size: 14px;
+        line-height: 1.8;
+        color: var(--muted);
+      }
+
+      /* المشتقات القرآنية — كل كلمة ونوعها وعدد ورودها؛ الكلمة لينك
+         يفتح أول آية وردت فيها (حيث توجد آيات للجذر) */
+      .derivatives-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .derivative-row {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 16px;
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+        box-shadow: var(--shadow-sm);
+      }
+      .derivative-word { font-size: 20px; font-weight: 700; color: var(--text-strong); }
+      a.derivative-word { color: var(--brown); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+      .derivative-pos { font-size: 14px; font-weight: 600; color: var(--muted); }
+      .derivative-count { font-size: 14px; font-weight: 600; color: var(--brown); white-space: nowrap; margin-inline-start: auto; }
+
       /* آيات الجذر في القرآن — نص الآية كاملًا مع اسم السورة ورقمها */
       .quran-verses-list {
         margin: 0;
@@ -774,6 +808,11 @@
         border-radius: 12px;
         padding: 14px 16px;
         box-shadow: var(--shadow-sm);
+      }
+      /* الآية المُبرَزة عند الوصول إليها من رابط مشتق */
+      .quran-verse.is-highlighted {
+        border-color: var(--brown);
+        box-shadow: 0 0 0 2px var(--brown);
       }
       .quran-verse-text {
         margin: 0 0 8px;
@@ -1625,6 +1664,17 @@
           <div class="senses-list" id="rootSensesDraft"></div>
           <p class="draft-note">دي نقطة بداية ولازم تتوثّق من المعاجم قبل النشر</p>
         </div>
+        <!-- المشتقات القرآنية — بداية: كلمات ولّدها الجذر من «المدوّنة القرآنية»،
+             بنوعها وعدد آياتها، والكلمة لينك يفتح أول آية وردت فيها.
+             تُجلب كسولًا من data/derivatives/ عند فتح أول جذر منها فقط. -->
+        <div id="derivativesSection" hidden>
+          <h3 class="section-title">المشتقات</h3>
+          <p class="section-sub">الكلمات التي ولّدها الجذر، بنوعها وعدد آياتها</p>
+          <p class="verses-loading" id="derivativesLoading" hidden>جارٍ تحميل المشتقات…</p>
+          <ul class="derivatives-list" id="rootDerivatives"></ul>
+          <button type="button" class="verses-more-btn" id="derivativesMoreBtn" hidden aria-expanded="false">عرض الباقي</button>
+        </div>
+        <!-- المشتقات القرآنية — نهاية -->
         <!-- المعاجم — بداية: اقتباسات حرفية من معاجم عربية (نقل آلي موثّق من المصادر، ليست مراجعة بشرية) -->
         <div id="lexiconsSection" hidden>
           <h3 class="section-title">المعاجم</h3>
@@ -1651,7 +1701,8 @@
           <ul class="examples-list" id="rootExamples"></ul>
         </div>
         <div id="quranWordsSection" hidden>
-          <h3 class="section-title">كلمات من هذا الجذر في القرآن</h3>
+          <h3 class="section-title">صيغ وردت في القرآن</h3>
+          <p class="section-sub">كما وردت في الآيات، بعدد مراتها</p>
           <ul class="quran-words-list" id="rootQuranWords"></ul>
           <p class="quran-words-note">كما وردت في المصحف، وبعضها بأحرف زائدة</p>
         </div>
@@ -2235,6 +2286,11 @@
           return quranDataPromise;
         }
 
+        /* ملّاح الآيات: يبنيه قسم الآيات عند عرضه (بعد تحميل
+           data/quran.json)؛ يُصفَّر مع كل جذر جديد، ويُستدعى من
+           قسم المشتقات للانتقال إلى أول آية وردت فيها كلمة */
+        var verseNavigator = null;
+
         /* الجذور التي لها آيات (window.__ARWMA_QURAN_VERSE_ROOTS__):
            مفاتيح بشرطة فقط، مصدرها scripts/build-quran.mjs — يعرف بها
            التطبيق قبل الجلب إن كان للجذر قسم آيات أصلًا */
@@ -2310,10 +2366,61 @@
           return card;
         }
 
+        /* المشتقات (data/derivatives/): نفس نمط المعاجم الكسول —
+           فهرس data/derivatives/index.json عند فتح أول جذر له
+           مشتقات، وملف الحرف عند فتح أول جذر منه، لا مع الصفحة
+           الرئيسية. تُحفظ الوعود والملفات بعد أول جلب. ملفات
+           الحروف تُخزَّن وقت التشغيل (runtime cache) في Service
+           Worker فتعمل أوفلاين بعد أول استعمال، ولا تُحفَظ مسبقًا.
+           الكلمات معجمية مجرّدة مبنية من عمود lemma في
+           «المدوّنة القرآنية» بتحويل باكوالتر → عربي ثم شيل
+           التشكيل (كتاب، كاتب، مكتوب) — topForm ممنوع خالص ولا
+           يُقرأ؛ والكلمات المكررة مدمجة (مجموع count وأقدم آية)؛
+           ولا حقل verseCount إطلاقًا. للجذور العشرة الموثّقة
+           (لها جدول مشتقات مكتوب بإيد) يُخفى هذا القسم خالصًا. */
+        var derivativesIndexData = null;
+        var derivativesIndexPromise = null;
+        var derivativeFiles = {};
+        function loadDerivativesIndex() {
+          if (derivativesIndexData) return Promise.resolve(derivativesIndexData);
+          if (derivativesIndexPromise) return derivativesIndexPromise;
+          derivativesIndexPromise = fetch('data/derivatives/index.json')
+            .then(function (res) { if (!res.ok) throw new Error('derivatives index load failed'); return res.json(); })
+            .then(function (data) {
+              if (!data || !data.roots || typeof data.roots !== 'object') throw new Error('derivatives index invalid');
+              derivativesIndexData = data;
+              return data;
+            })
+            .catch(function () { derivativesIndexPromise = null; return null; });
+          return derivativesIndexPromise;
+        }
+        function loadDerivativeFile(file) {
+          if (derivativeFiles[file]) return Promise.resolve(derivativeFiles[file]);
+          return fetch('data/derivatives/' + file)
+            .then(function (res) { if (!res.ok) throw new Error('derivative file load failed'); return res.json(); })
+            .then(function (data) {
+              if (!Array.isArray(data)) throw new Error('derivative file invalid');
+              derivativeFiles[file] = data;
+              return data;
+            })
+            .catch(function () { return null; });
+        }
+
+        /* الانتقال إلى أول آية لكلمة مشتقة: ينتظر تحميل الآيات
+           إن لزم (فيُبنى verseNavigator أولًا من قسم الآيات)، ثم
+           يوسّع القائمة كلها ويمرّر إلى الآية ويُبرزها */
+        function goToFirstVerse(ref) {
+          loadQuranData().then(function () {
+            if (!currentRootEntry || !verseNavigator) return;
+            verseNavigator(ref);
+          });
+        }
+
         function openRoot(entry) {
           var d = entry.data;
           var isBasic = isBasicData(d);
           currentRootEntry = entry;
+          verseNavigator = null;
           resetCorrectPanel();
           document.getElementById('rootTitle').textContent = d.letters.join(' ـ ');
           var glossEl = document.getElementById('rootGloss');
@@ -2463,6 +2570,7 @@
                   var parts = k.split(':');
                   var sNum = Number(parts[0]);
                   var item = el('li', 'quran-verse');
+                  item.setAttribute('data-verse-ref', k);
                   item.appendChild(el('p', 'quran-verse-text', qdata.verses[k] || ''));
                   item.appendChild(el('span', 'quran-verse-ref', (SURAHS[sNum - 1] || '') + ': ' + parts[1]));
                   vsList.appendChild(item);
@@ -2472,9 +2580,89 @@
                 vsMore.textContent = expanded ? 'عرض أقل' : 'شوف كل الآيات';
               };
               vsMore.onclick = function () { expanded = !expanded; renderVerses(); };
+              /* رابط المشتق إلى أول آية: يوسّع القائمة كلها، ثم
+                 يمرّر إلى الآية ويُبرزها — يُستدعى من قسم المشتقات */
+              verseNavigator = function (ref) {
+                if (!currentRootEntry || currentRootEntry.data !== d) return;
+                expanded = true;
+                renderVerses();
+                var target = vsList.querySelector('[data-verse-ref="' + ref + '"]');
+                if (!target) return;
+                var prev = vsList.querySelector('.quran-verse.is-highlighted');
+                if (prev) prev.classList.remove('is-highlighted');
+                target.classList.add('is-highlighted');
+                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              };
               renderVerses();
             });
           }
+
+          /* المشتقات القرآنية: كلمات ولّدها الجذر من «المدوّنة
+             القرآنية»، بنوعها وعدد ورودها. تُجلب كسولًا: ملف الحرف
+             يُحمَّل عند فتح أول جذر منه فقط. الجذر بلا مشتقات يبقى
+             قسمه مخفيًا تمامًا، بلا قسم فارغ ولا رسالة خطأ — والفشل
+             في الجلب يخفي القسم بهدوء مثل قسم الآيات. أول 12 كلمة
+             فقط، وزر «عرض الباقي» يكشف الباقي. الكلمة لينك يفتح
+             أول آية وردت فيها (حيث للجذر آيات). الجذور الموثّقة
+             (لها جدول مشتقات مكتوب بإيد) يُخفى القسم عندها خالصًا.
+             المستخدم قد يكون انتقل لجذر آخر أثناء الجلب — لا تعرض مشتقات جذر قديم. */
+          var dvSection = document.getElementById('derivativesSection');
+          var dvList = document.getElementById('rootDerivatives');
+          var dvMore = document.getElementById('derivativesMoreBtn');
+          var dvLoading = document.getElementById('derivativesLoading');
+          dvList.innerHTML = '';
+          dvMore.hidden = true;
+          dvMore.setAttribute('aria-expanded', 'false');
+          dvMore.textContent = 'عرض الباقي';
+          dvMore.onclick = null;
+          dvLoading.hidden = true;
+          dvSection.hidden = true;
+          if (!hasForms) loadDerivativesIndex().then(function (idx) {
+            if (!currentRootEntry || currentRootEntry.data !== d) return;
+            if (!idx || !idx.roots) return;
+            var file = idx.roots[rootHyphenated];
+            if (!file) return;
+            dvSection.hidden = false;
+            dvLoading.hidden = false;
+            loadDerivativeFile(file).then(function (entries) {
+              if (!currentRootEntry || currentRootEntry.data !== d) return;
+              dvLoading.hidden = true;
+              if (!entries) { dvSection.hidden = true; return; }
+              var found = null;
+              for (var i = 0; i < entries.length; i++) {
+                if (entries[i].root === rootHyphenated) { found = entries[i]; break; }
+              }
+              if (!found || !found.lemmas || !found.lemmas.length) { dvSection.hidden = true; return; }
+              var hasVerses = rootHasVerses(rootHyphenated);
+              var expandedDv = false;
+              var renderDerivatives = function () {
+                dvList.innerHTML = '';
+                var shown = expandedDv ? found.lemmas : found.lemmas.slice(0, 12);
+                shown.forEach(function (lm) {
+                  var row = el('li', 'derivative-row');
+                  if (hasVerses) {
+                    var a = el('a', 'derivative-word', lm.word);
+                    a.href = '#quranVersesSection';
+                    a.addEventListener('click', function (ev) {
+                      ev.preventDefault();
+                      goToFirstVerse(lm.firstVerse);
+                    });
+                    row.appendChild(a);
+                  } else {
+                    row.appendChild(el('span', 'derivative-word', lm.word));
+                  }
+                  row.appendChild(el('span', 'derivative-pos', lm.pos));
+                  row.appendChild(el('span', 'derivative-count', lm.count + ' مرة'));
+                  dvList.appendChild(row);
+                });
+                dvMore.hidden = found.lemmas.length <= 12;
+                dvMore.setAttribute('aria-expanded', expandedDv ? 'true' : 'false');
+                dvMore.textContent = expandedDv ? 'عرض أقل' : 'عرض الباقي';
+              };
+              dvMore.onclick = function () { expandedDv = !expandedDv; renderDerivatives(); };
+              renderDerivatives();
+            });
+          });
 
           /* المعاجم: اقتباسات حرفية من المعاجم التسعة، تحت التعريفات.
              تُجلب كسولًا: ملف الحرف يُحمَّل عند فتح أول جذر منه فقط.

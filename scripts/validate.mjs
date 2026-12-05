@@ -664,6 +664,514 @@ const lexiconStats = { roots: 0, excerpts: 0, truncated: 0, english: 0, files: 0
   }
 }
 
+// — المشتقات القرآنية (data/derivatives/): تُبنى بـ
+//   scripts/build-derivatives.mjs من «المدوّنة القرآنية»
+//   (lemma-frequencies.csv + root-frequencies.csv) — 28 ملف حرف
+//   + index.json { meta, roots }. الكلمة معجمية مجرّدة من عمود
+//   lemma بتحويل باكوالتر → عربي ثم شيل التشكيل (topForm ممنوع
+//   خالص ولا يُقرأ)؛ والمكرر مدمج (مجموع count وأقدم آية)؛ ولا
+//   حقل verseCount إطلاقًا في المخرجات. الفحص: meta فيها عدد جذور
+//   المصدر (1,642) والجذور المطابَقة (1,574) وإجمالي الكلمات
+//   المدمجة (4,047) والصفوف المستبعَدة (33 بتفصيلها) وتاريخ البناء
+//   ورابطَي المصدر واسمَي الملفين الأصليين؛ كل مدخل جذره موجود
+//   في roots.json؛ الكلمات غير فارغة وبلا تشكيل ومرتبة بالعدد
+//   تنازليًا؛ كل كلمة = تحويل صفوف lemma المصدر المدمجة حرفيًا
+//   (word و pos و count و firstVerse) — يُعاد حسابها هنا مستقلًا
+//   من ملفات CSV نفسها؛ pos من القيم المعروفة فقط (مترجمة أو كما
+//   هي أو مدمجة بـ« · »)؛ count مجموع الصفوف المدمجة؛ firstVerse
+//   أقدم آية بينها وموجود في data/quran.json وفي فهرس آيات ذلك
+//   الجذر؛ خريطة الفهرس تطابق ملفات الحروف؛ وواجهة المشتقات في
+//   index.html بالعنوانين بعد قرار المستخدم، والقسم الجديد فوق
+//   المعاجم، ويُخفى عند الجذور الموثّقة.
+const DERIV_DIR = join(__dirname, '..', 'data', 'derivatives');
+const DERIV_LEMMA_URL = 'https://divinediscourses.org/data/exports/lemma-frequencies.csv';
+const DERIV_ROOTFREQ_URL = 'https://divinediscourses.org/data/exports/root-frequencies.csv';
+const DERIV_LEMMA_FILE = 'lemma-frequencies.csv';
+const DERIV_ROOTFREQ_FILE = 'root-frequencies.csv';
+const DERIV_POS_MAP = { N: 'اسم', V: 'فعل', ADJ: 'صفة', 'N/ADJ': 'اسم وصفة', 'ADJ/N': 'اسم وصفة', PN: 'علم', LOC: 'مكان' };
+const DERIV_BUCKWALTER = {
+  "'": 'ء', '|': 'آ', '>': 'أ', '&': 'إ', '<': 'إ', '}': 'ئ',
+  A: 'ا', b: 'ب', p: 'ة', t: 'ت', v: 'ث', j: 'ج', H: 'ح', x: 'خ',
+  d: 'د', '*': 'ذ', r: 'ر', z: 'ز', s: 'س', '$': 'ش', S: 'ص',
+  D: 'ض', T: 'ط', Z: 'ظ', E: 'ع', g: 'غ', f: 'ف', q: 'ق',
+  k: 'ك', l: 'ل', m: 'م', n: 'ن', h: 'ه', w: 'و', Y: 'ى',
+  y: 'ي', '`': 'ا', '{': 'ٱ',
+};
+const DERIV_DROP = new Set(['a', 'u', 'i', 'o', '~', 'F', 'N', 'K', '^', '_', '#']);
+
+let derivIndex = null;
+const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
+{
+  const dvWhere = 'المشتقات (data/derivatives)';
+  const dvHyphenated = new Set();
+  roots.forEach((entry) => {
+    if (!entry || typeof entry.root !== 'string') return;
+    const letters = Array.isArray(entry.letters) && entry.letters.length
+      ? entry.letters
+      : entry.root.split('');
+    dvHyphenated.add(letters.join('-'));
+  });
+  // — التطبيع: نفس دالة التطبيع المستعملة في build-derivatives.mjs —
+  function dvNormalize(str) {
+    return String(str || '')
+      .normalize('NFC')
+      .replace(/[ً-ٰٟـۖ-ۭ]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .trim();
+  }
+  function dvParseCsv(text) {
+    const rows = [];
+    let row = [];
+    let field = '';
+    let inQuotes = false;
+    const src = text.replace(/^﻿/, '');
+    for (let i = 0; i < src.length; i++) {
+      const ch = src[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (src[i + 1] === '"') { field += '"'; i++; }
+          else inQuotes = false;
+        } else field += ch;
+      } else if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === ',') {
+        row.push(field); field = '';
+      } else if (ch === '\n' || ch === '\r') {
+        if (ch === '\r' && src[i + 1] === '\n') i++;
+        row.push(field); field = '';
+        rows.push(row); row = [];
+      } else field += ch;
+    }
+    if (field !== '' || row.length) { row.push(field); rows.push(row); }
+    return rows;
+  }
+  function dvMapPos(pos) {
+    return DERIV_POS_MAP[pos] || pos;
+  }
+  function dvConvertLemma(lemma) {
+    let out = '';
+    for (const ch of lemma) {
+      if (Object.prototype.hasOwnProperty.call(DERIV_BUCKWALTER, ch)) out += DERIV_BUCKWALTER[ch];
+      else if (DERIV_DROP.has(ch)) continue;
+      else return { bad: ch };
+    }
+    out = out.normalize('NFD').replace(/\p{Mn}/gu, '').replace(/ٱ/g, 'ا').replace(/ى/g, 'ي');
+    return { word: out };
+  }
+  function dvVerseEarlier(a, b) {
+    const pa = String(a).split(':').map(Number);
+    const pb = String(b).split(':').map(Number);
+    return pa[0] < pb[0] || (pa[0] === pb[0] && pa[1] < pb[1]);
+  }
+  let dvRaw;
+  try {
+    dvRaw = readFileSync(join(DERIV_DIR, 'index.json'), 'utf8');
+  } catch (e) {
+    errors.push(`${dvWhere}: ملف index.json غير موجود — شغّل node scripts/build-derivatives.mjs أولًا (${e.message})`);
+  }
+  if (dvRaw !== undefined) {
+    try {
+      derivIndex = JSON.parse(dvRaw);
+    } catch (e) {
+      errors.push(`${dvWhere}: ملف index.json ليس JSON صالحًا: ${e.message}`);
+    }
+    if (typeof dvRaw === 'string' && dvRaw.includes('verseCount')) {
+      errors.push(`${dvWhere}: الحقل «verseCount» ممنوع — وُجد في نص index.json`);
+    }
+  }
+  // — إعادة حساب المخرجات المتوقعة مستقلًا من ملفات CSV نفسها —
+  //   (نفس تحويل باكوالتر ونفس الدمج في build-derivatives.mjs)
+  const keyToHyphenated = new Map();
+  roots.forEach((entry) => {
+    if (!entry || typeof entry.root !== 'string') return;
+    const letters = Array.isArray(entry.letters) && entry.letters.length
+      ? entry.letters
+      : entry.root.split('');
+    keyToHyphenated.set(dvNormalize(entry.root).replace(/[-\s]/g, ''), letters.join('-'));
+  });
+  let expected = null; // root -> Map(word -> {count, firstVerse, pos})
+  let expectedExcluded = null;
+  let expectedMeta = null;
+  let rawPosSet = new Set(); // كل قيم pos الخام في المصدر — تُترك كما هي إن لم تُترجم
+  try {
+    const rfRows = dvParseCsv(readFileSync(join(__dirname, '..', 'data', 'raw', 'root-frequencies.csv'), 'utf8'));
+    const rfH = rfRows[0] || [];
+    const bwToAr = new Map();
+    for (let i = 1; i < rfRows.length; i++) {
+      const bw = (rfRows[i][rfH.indexOf('root')] || '').trim();
+      const ar = (rfRows[i][rfH.indexOf('arabic')] || '').trim();
+      if (!bw || !ar) continue;
+      bwToAr.set(bw, ar.split(/\s+/).filter(Boolean).join('-'));
+    }
+    const lemRows = dvParseCsv(readFileSync(join(__dirname, '..', 'data', 'raw', 'lemma-frequencies.csv'), 'utf8'));
+    const lh = lemRows[0] || [];
+    expected = new Map();
+    expectedExcluded = { rows: 0, byChar: {} };
+    const preMatched = new Set();
+    const rowsPerRoot = new Map();
+    // تمريرة مستقلة لحساب الجذور المطابَقة قبل الاستبعاد (جذر كل
+    // صفوفه مستبعَدة لا يصل للتحويل أصلًا في الحلقة الرئيسية)
+    for (let i = 1; i < lemRows.length; i++) {
+      const bw0 = (lemRows[i][lh.indexOf('root')] || '').trim();
+      if (!bw0) continue;
+      const hyph0 = bwToAr.get(bw0);
+      if (!hyph0) continue;
+      const arumah0 = keyToHyphenated.get(dvNormalize(hyph0).replace(/[-\s]/g, ''));
+      if (arumah0) preMatched.add(arumah0);
+    }
+    for (let i = 1; i < lemRows.length; i++) {
+      const row = lemRows[i];
+      const bw = (row[lh.indexOf('root')] || '').trim();
+      if (!bw) continue;
+      rawPosSet.add((row[lh.indexOf('pos')] || '').trim());
+      const converted = dvConvertLemma((row[lh.indexOf('lemma')] || '').trim());
+      if (converted.bad !== undefined) {
+        expectedExcluded.rows++;
+        expectedExcluded.byChar[converted.bad] = (expectedExcluded.byChar[converted.bad] || 0) + 1;
+        continue;
+      }
+      const hyph = bwToAr.get(bw);
+      if (!hyph) continue;
+      const arumahHyph = keyToHyphenated.get(dvNormalize(hyph).replace(/[-\s]/g, ''));
+      if (!arumahHyph) continue;
+      const word = converted.word;
+      if (word === '') {
+        errors.push(`${dvWhere}: كلمة فارغة بعد التحويل من lemma «${row[lh.indexOf('lemma')]}» (جذر ${bw})`);
+        continue;
+      }
+      const pos = dvMapPos((row[lh.indexOf('pos')] || '').trim());
+      const count = Number(row[lh.indexOf('count')]);
+      const firstVerse = (row[lh.indexOf('firstVerse')] || '').trim();
+      rowsPerRoot.set(arumahHyph, (rowsPerRoot.get(arumahHyph) || 0) + 1);
+      let words = expected.get(arumahHyph);
+      if (!words) { words = new Map(); expected.set(arumahHyph, words); }
+      let en = words.get(word);
+      if (!en) { en = { count: 0, firstVerse, posMax: new Map(), posSeen: [] }; words.set(word, en); }
+      en.count += count;
+      if (dvVerseEarlier(firstVerse, en.firstVerse)) en.firstVerse = firstVerse;
+      if (!en.posMax.has(pos)) { en.posMax.set(pos, count); en.posSeen.push(pos); }
+      else if (count > en.posMax.get(pos)) en.posMax.set(pos, count);
+    }
+    let totalLemmas = 0;
+    let mergedRoots = 0;
+    let over12 = 0;
+    let maxLemmas = 0;
+    const lost = [...preMatched].filter((r) => !expected.has(r)).sort();
+    for (const [root, words] of expected) {
+      totalLemmas += words.size;
+      if ((rowsPerRoot.get(root) || 0) > words.size) mergedRoots++;
+      if (words.size > 12) over12++;
+      if (words.size > maxLemmas) maxLemmas = words.size;
+      for (const [word, en] of words) {
+        const posList = [...en.posSeen].sort((p1, p2) => {
+          const d = en.posMax.get(p2) - en.posMax.get(p1);
+          return d !== 0 ? d : en.posSeen.indexOf(p1) - en.posSeen.indexOf(p2);
+        });
+        en.pos = posList.join(' · ');
+      }
+    }
+    expectedMeta = {
+      totalSourceRoots: 1642, matchedRoots: expected.size, totalLemmas,
+      excludedRows: expectedExcluded.rows, excludedByChar: expectedExcluded.byChar,
+      mergedDuplicateRoots: mergedRoots, rootsOver12: over12, maxLemmas, lostRoots: lost,
+    };
+  } catch (e) {
+    errors.push(`${dvWhere}: تعذّر إعادة حساب المخرجات المتوقعة من ملفات المصدر CSV (${e.message})`);
+  }
+  // أجزاء النوع المسموحة: المترجمة + الخام كما هي في المصدر
+  const allowedPosParts = new Set([...Object.values(DERIV_POS_MAP), ...rawPosSet]);
+  if (derivIndex) {
+    // — meta —
+    const meta = derivIndex.meta;
+    if (!meta || typeof meta !== 'object' || Array.isArray(meta)) {
+      errors.push(`${dvWhere}: الحقل «meta» مفقود في index.json — لازم يسجّل عدد جذور المصدر والجذور المطابَقة وإجمالي الكلمات وتاريخ البناء ورابطَي المصدر واسمَي الملفين الأصليين والصفوف المستبعَدة`);
+    } else {
+      if (meta.totalSourceRoots !== 1642) {
+        errors.push(`${dvWhere}: meta.totalSourceRoots هو ${meta.totalSourceRoots} — المتوقع 1,642 جذر مصدر`);
+      }
+      if (meta.matchedRoots !== 1574) {
+        errors.push(`${dvWhere}: meta.matchedRoots هو ${meta.matchedRoots} — المتوقع 1,574 جذرًا مطابَقًا`);
+      }
+      if (meta.totalLemmas !== 4047) {
+        errors.push(`${dvWhere}: meta.totalLemmas هو ${meta.totalLemmas} — المتوقع 4,047 كلمة مدمجة`);
+      }
+      if (meta.excludedRows !== 33) {
+        errors.push(`${dvWhere}: meta.excludedRows هو ${meta.excludedRows} — المتوقع 33 صفًا مستبعَدًا`);
+      }
+      const expByChar = { 2: 13, '@': 9, '[': 9, '.': 1, ',': 1 };
+      if (!meta.excludedByChar || typeof meta.excludedByChar !== 'object'
+        || Object.keys(expByChar).some((k) => meta.excludedByChar[k] !== expByChar[k])
+        || Object.keys(meta.excludedByChar).length !== Object.keys(expByChar).length) {
+        errors.push(`${dvWhere}: meta.excludedByChar هو ${JSON.stringify(meta.excludedByChar)} — المتوقع ${JSON.stringify(expByChar)}`);
+      }
+      if (meta.mergedDuplicateRoots !== 267) {
+        errors.push(`${dvWhere}: meta.mergedDuplicateRoots هو ${meta.mergedDuplicateRoots} — المتوقع 267 جذرًا بها دمج`);
+      }
+      if (meta.rootsOver12 !== 6) {
+        errors.push(`${dvWhere}: meta.rootsOver12 هو ${meta.rootsOver12} — المتوقع 6 جذور بأكثر من 12 كلمة`);
+      }
+      if (meta.maxLemmas !== 19) {
+        errors.push(`${dvWhere}: meta.maxLemmas هو ${meta.maxLemmas} — المتوقع 19 كلمة كحد أقصى لجذر`);
+      }
+      const expLost = ['ب-ج-س', 'س-ف-ع', 'ع-ب-أ', 'ف-ت-أ', 'ن-ب-ط'];
+      if (JSON.stringify(meta.lostRoots) !== JSON.stringify(expLost)) {
+        errors.push(`${dvWhere}: meta.lostRoots هو ${JSON.stringify(meta.lostRoots)} — المتوقع ${JSON.stringify(expLost)}`);
+      }
+      if (typeof meta.builtAt !== 'string' || Number.isNaN(Date.parse(meta.builtAt))) {
+        errors.push(`${dvWhere}: meta.builtAt «${meta.builtAt}» ليس تاريخًا صالحًا بصيغة ISO`);
+      }
+      if (!meta.sourceUrls || meta.sourceUrls.lemmaFrequencies !== DERIV_LEMMA_URL) {
+        errors.push(`${dvWhere}: meta.sourceUrls.lemmaFrequencies لا يطابق رابط مصدر lemma-frequencies.csv`);
+      }
+      if (!meta.sourceUrls || meta.sourceUrls.rootFrequencies !== DERIV_ROOTFREQ_URL) {
+        errors.push(`${dvWhere}: meta.sourceUrls.rootFrequencies لا يطابق رابط مصدر root-frequencies.csv`);
+      }
+      if (!meta.sourceFiles || meta.sourceFiles.lemmaFrequencies !== DERIV_LEMMA_FILE) {
+        errors.push(`${dvWhere}: meta.sourceFiles.lemmaFrequencies «${meta.sourceFiles && meta.sourceFiles.lemmaFrequencies}» لا يطابق اسم الملف الأصلي`);
+      }
+      if (!meta.sourceFiles || meta.sourceFiles.rootFrequencies !== DERIV_ROOTFREQ_FILE) {
+        errors.push(`${dvWhere}: meta.sourceFiles.rootFrequencies «${meta.sourceFiles && meta.sourceFiles.rootFrequencies}» لا يطابق اسم الملف الأصلي`);
+      }
+      if (expectedMeta) {
+        if (meta.matchedRoots !== expectedMeta.matchedRoots || meta.totalLemmas !== expectedMeta.totalLemmas
+          || meta.excludedRows !== expectedMeta.excludedRows || meta.mergedDuplicateRoots !== expectedMeta.mergedDuplicateRoots
+          || meta.rootsOver12 !== expectedMeta.rootsOver12 || meta.maxLemmas !== expectedMeta.maxLemmas
+          || JSON.stringify(meta.lostRoots) !== JSON.stringify(expectedMeta.lostRoots)) {
+          errors.push(`${dvWhere}: أرقام meta لا تطابق إعادة الحساب المستقلة من ملفات CSV (${JSON.stringify(expectedMeta)})`);
+        }
+      }
+    }
+    // — خريطة الجذر ← ملف الحرف —
+    const map = derivIndex.roots;
+    const mapRoots = new Set();
+    if (!map || typeof map !== 'object' || Array.isArray(map)) {
+      errors.push(`${dvWhere}: الحقل «roots» مفقود أو ليس خريطة جذر ← ملف حرف في index.json`);
+    } else {
+      Object.entries(map).forEach(([root, file]) => {
+        const rw = `${dvWhere} — خريطة الجذر «${root}»`;
+        if (!dvHyphenated.has(root)) {
+          errors.push(`${rw}: الجذر غير موجود في data/roots.json`);
+        }
+        const expectedFile = `${root.split('-')[0]}.json`;
+        if (file !== expectedFile) {
+          errors.push(`${rw}: ملف الحرف «${file}» لا يطابق الحرف الأول للجذر (المتوقع «${expectedFile}»)`);
+        }
+        mapRoots.add(root);
+      });
+      if (mapRoots.size === 0) errors.push(`${dvWhere}: خريطة «roots» في index.json فارغة`);
+    }
+    // — ملفات الحروف الـ28 —
+    let files = null;
+    try {
+      files = readdirSync(DERIV_DIR);
+    } catch (e) {
+      errors.push(`${dvWhere}: تعذّر قراءة مجلد data/derivatives (${e.message})`);
+    }
+    if (files) {
+      const letterFiles = files.filter((f) => f !== 'index.json');
+      derivStats.files = letterFiles.length;
+      const expectedLetters = new Set();
+      roots.forEach((entry) => {
+        if (!entry || !Array.isArray(entry.letters) || !entry.letters.length) return;
+        expectedLetters.add(entry.letters[0]);
+      });
+      if (letterFiles.length !== 28 || expectedLetters.size !== 28) {
+        errors.push(`${dvWhere}: عدد ملفات الحروف هو ${letterFiles.length} (وحروف جذورنا ${expectedLetters.size}) — المتوقع 28 ملفًا`);
+      }
+      const seenInFiles = new Map(); // root → file
+      const verseRe = /^\d+:\d+$/;
+      letterFiles.forEach((file) => {
+        const fw = `${dvWhere} — ملف «${file}»`;
+        if (!/^[^\s]+\.json$/.test(file)) {
+          errors.push(`${fw}: اسم ملف غير متوقع`);
+          return;
+        }
+        let rawText = '';
+        let list;
+        try {
+          rawText = readFileSync(join(DERIV_DIR, file), 'utf8');
+          list = JSON.parse(rawText);
+        } catch (e) {
+          errors.push(`${fw}: ليس JSON صالحًا (${e.message})`);
+          return;
+        }
+        if (rawText.includes('verseCount')) {
+          errors.push(`${fw}: الحقل «verseCount» ممنوع — وُجد في نص الملف`);
+        }
+        if (!Array.isArray(list)) {
+          errors.push(`${fw}: يجب أن يكون مصفوفة مداخل`);
+          return;
+        }
+        let prevRoot = null;
+        list.forEach((entry, j) => {
+          const ew = `${fw} — مدخل رقم ${j + 1}${entry && entry.root ? ` «${entry.root}»` : ''}`;
+          if (!entry || typeof entry !== 'object') {
+            errors.push(`${ew}: مدخل غير صالح`);
+            return;
+          }
+          if (typeof entry.root !== 'string' || entry.root.trim() === '') {
+            errors.push(`${ew}: الحقل «root» مفقود أو فارغ`);
+            return;
+          }
+          if (!dvHyphenated.has(entry.root)) {
+            errors.push(`${ew}: الجذر غير موجود في data/roots.json`);
+          }
+          if (entry.root.split('-')[0] + '.json' !== file) {
+            errors.push(`${ew}: الجذر في ملف حرف لا يطابق حرفه الأول (الملف «${file}»)`);
+          }
+          if (seenInFiles.has(entry.root)) {
+            errors.push(`${ew}: الجذر مكرر — ورد أيضًا في «${seenInFiles.get(entry.root)}»`);
+          }
+          seenInFiles.set(entry.root, file);
+          if (prevRoot !== null && entry.root < prevRoot) {
+            errors.push(`${ew}: المداخل ليست مرتبة أبجديًا بالجذر («${entry.root}» بعد «${prevRoot}»)`);
+          }
+          prevRoot = entry.root;
+          derivStats.roots++;
+          if ('verseCount' in entry) {
+            errors.push(`${ew}: الحقل «verseCount» ممنوع في المدخل`);
+          }
+          if (!Array.isArray(entry.lemmas) || entry.lemmas.length === 0) {
+            errors.push(`${ew}: الحقل «lemmas» مفقود أو فارغ`);
+            return;
+          }
+          if (entry.lemmas.length > 12) derivStats.over12++;
+          const expWords = expected ? expected.get(entry.root) : null;
+          if (expected && !expWords) {
+            errors.push(`${ew}: الجذر بلا كلمات متوقعة من إعادة حساب ملفات المصدر — مدخل زائد؟`);
+          }
+          let prev = Infinity;
+          let prevWord = null;
+          entry.lemmas.forEach((lm, k) => {
+            const lw = `${ew} — كلمة رقم ${k + 1}${lm && lm.word ? ` «${lm.word}»` : ''}`;
+            if (!lm || typeof lm !== 'object') {
+              errors.push(`${lw}: كلمة غير صالحة`);
+              return;
+            }
+            if ('verseCount' in lm) {
+              errors.push(`${lw}: الحقل «verseCount» ممنوع في الكلمة`);
+            }
+            if (typeof lm.word !== 'string' || lm.word.trim() === '') {
+              errors.push(`${lw}: الحقل «word» يجب أن يكون نصًا غير فارغ (القيمة الحالية: ${JSON.stringify(lm.word)})`);
+            } else if (lm.word.normalize('NFD').replace(/\p{Mn}/gu, '') !== lm.word) {
+              errors.push(`${lw}: الكلمة «${lm.word}» فيها تشكيل — الكلمات المعجمية المجرّدة بلا تشكيل`);
+            }
+            if (typeof lm.pos !== 'string' || lm.pos.trim() === '') {
+              errors.push(`${lw}: الحقل «pos» يجب أن يكون نصًا غير فارغ`);
+            } else {
+              const parts = lm.pos.split(' · ');
+              parts.forEach((p) => {
+                if (!allowedPosParts.has(p)) {
+                  errors.push(`${lw}: جزء النوع «${p}» غير معروف — القيم المسموحة مترجمة أو كما هي في المصدر`);
+                }
+              });
+            }
+            if (typeof lm.count !== 'number' || !Number.isInteger(lm.count) || lm.count < 1) {
+              errors.push(`${lw}: الحقل «count» يجب أن يكون عددًا صحيحًا موجبًا (القيمة الحالية: ${JSON.stringify(lm.count)})`);
+            } else if (lm.count > prev) {
+              errors.push(`${lw}: الكلمات ليست مرتبة بالعدد تنازليًا (${lm.count} بعد ${prev})`);
+            } else if (lm.count === prev && prevWord !== null && lm.word < prevWord) {
+              errors.push(`${lw}: الكلمات متساوية العدد ليست مرتبة أبجديًا («${lm.word}» بعد «${prevWord}»)`);
+            } else {
+              prev = lm.count; prevWord = lm.word;
+            }
+            if (typeof lm.firstVerse !== 'string' || !verseRe.test(lm.firstVerse)) {
+              errors.push(`${lw}: الحقل «firstVerse» «${lm.firstVerse}» ليس بصيغة «سورة:آية» (مثال «2:2»)`);
+            } else {
+              if (!quran || !quran.verses || !(lm.firstVerse in quran.verses)) {
+                errors.push(`${lw}: أول آية «${lm.firstVerse}» غير موجودة في data/quran.json`);
+              } else if (!quran.byRoot || !Array.isArray(quran.byRoot[entry.root]) || !quran.byRoot[entry.root].includes(lm.firstVerse)) {
+                errors.push(`${lw}: أول آية «${lm.firstVerse}» ليست في فهرس آيات الجذر «${entry.root}» — رابط الكلمة لن يعمل`);
+              }
+            }
+            if (expWords) {
+              const exp = expWords.get(lm.word);
+              if (!exp) {
+                errors.push(`${lw}: الكلمة «${lm.word}» ليست في إعادة حساب ملفات المصدر لهذا الجذر — كلمة زائدة أو تحويل خاطئ`);
+              } else if (lm.count !== exp.count || lm.pos !== exp.pos || lm.firstVerse !== exp.firstVerse) {
+                errors.push(`${lw}: الكلمة «${lm.word}» لا تطابق إعادة الحساب من المصدر — المتوقع count ${exp.count}، pos «${exp.pos}»، firstVerse ${exp.firstVerse}`);
+              }
+            }
+            derivStats.lemmas++;
+          });
+          if (expWords) {
+            if (entry.lemmas.length !== expWords.size) {
+              errors.push(`${ew}: عدد الكلمات ${entry.lemmas.length} لا يطابق إعادة الحساب من المصدر (${expWords.size})`);
+            }
+            expWords.forEach((en, word) => {
+              if (!entry.lemmas.some((lm) => lm.word === word)) {
+                errors.push(`${ew}: الكلمة المتوقعة «${word}» مفقودة من المدخل`);
+              }
+            });
+          }
+        });
+      });
+      // — تطابق الخريطة مع ملفات الحروف —
+      if (map && typeof map === 'object' && !Array.isArray(map)) {
+        mapRoots.forEach((root) => {
+          if (!seenInFiles.has(root)) {
+            errors.push(`${dvWhere}: الجذر «${root}» في خريطة index.json بلا مدخل في ملف حرفه`);
+          } else if (seenInFiles.get(root) !== map[root]) {
+            errors.push(`${dvWhere}: الجذر «${root}» في ملف «${seenInFiles.get(root)}» لكن الخريطة تشير إلى «${map[root]}»`);
+          }
+        });
+        seenInFiles.forEach((file, root) => {
+          if (!mapRoots.has(root)) {
+            errors.push(`${dvWhere}: الجذر «${root}» في ملف «${file}» بلا إدخال في خريطة index.json`);
+          }
+        });
+      }
+      if (expected) {
+        derivStats.merged = [...expected.values()].reduce((n, words) => {
+          let dup = 0;
+          words.forEach(() => { dup++; });
+          return n + dup;
+        }, 0);
+      }
+    }
+  }
+  // — واجهة المشتقات في index.html: العنوانان بعد قرار المستخدم،
+  //   والقسم الجديد فوق المعاجم، وزر «عرض الباقي» موجود، ويُخفى
+  //   عند الجذور الموثّقة، ولا topForm ولا verseCount في كود العرض —
+  try {
+    const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
+    const start = html.indexOf('<!-- المشتقات القرآنية — بداية');
+    const end = html.indexOf('<!-- المشتقات القرآنية — نهاية -->');
+    if (start === -1 || end === -1 || end <= start) {
+      errors.push(`${dvWhere}: علامتا بداية/نهاية قسم المشتقات مفقودتان في index.html — الفحص لا يستطيع تحديد نطاق واجهة المشتقات`);
+    } else {
+      const block = html.slice(start, end);
+      if (!block.includes('الكلمات التي ولّدها الجذر، بنوعها وعدد آياتها')) {
+        errors.push(`${dvWhere}: السطر التعريفي «الكلمات التي ولّدها الجذر، بنوعها وعدد آياتها» مفقود من قسم المشتقات الجديد`);
+      }
+      if (!block.includes('عرض الباقي')) {
+        errors.push(`${dvWhere}: زر «عرض الباقي» مفقود من قسم المشتقات الجديد`);
+      }
+    }
+    if (!html.includes('صيغ وردت في القرآن')) {
+      errors.push(`${dvWhere}: العنوان الجديد «صيغ وردت في القرآن» مفقود من قسم صيغ القرآن القديم`);
+    }
+    if (!html.includes('كما وردت في الآيات، بعدد مراتها')) {
+      errors.push(`${dvWhere}: السطر التعريفي «كما وردت في الآيات، بعدد مراتها» مفقود من قسم صيغ القرآن القديم`);
+    }
+    const dvPos = html.indexOf('<!-- المشتقات القرآنية — بداية');
+    const lxPos = html.indexOf('<!-- المعاجم — بداية');
+    if (dvPos === -1 || lxPos === -1 || dvPos > lxPos) {
+      errors.push(`${dvWhere}: قسم المشتقات الجديد ليس فوق قسم المعاجم في صفحة الجذر`);
+    }
+    if (!html.includes('if (!hasForms) loadDerivativesIndex')) {
+      errors.push(`${dvWhere}: حارس إخفاء القسم عند الجذور الموثّقة (if (!hasForms) loadDerivativesIndex) مفقود من index.html`);
+    }
+    if (html.includes('lm.verseCount') || html.includes('lm.topForm')) {
+      errors.push(`${dvWhere}: كود عرض المشتقات يقرأ verseCount أو topForm — كلاهما ممنوع`);
+    }
+  } catch (e) {
+    errors.push(`${dvWhere}: تعذّر قراءة index.html لفحص واجهة المشتقات (${e.message})`);
+  }
+}
+
 // — التقرير —
 console.log(`فحص جودة البيانات — data/roots.json`);
 console.log(`عدد الجذور المفحوصة: ${roots.length}`);
@@ -681,5 +1189,6 @@ console.log(`  منها ${verifiedCount} جذرًا موثّقًا (verified) و
 console.log(`  فهرس الآيات: ${quran ? Object.keys(quran.verses || {}).length : 0} آية و${quran ? Object.keys(quran.byRoot || {}).length : 0} جذرًا مفهرسًا — كل مفتاح byRoot جذر موجود، وكل آية في القوائم موجودة في verses، وكل قائمة مرتبة ترتيبًا قانونيًا بلا تكرار.`);
 console.log(`  فهرس صيغ الكلمات: ${wordIndex ? Object.keys(wordIndex).length : 0} صيغة — كل صيغة تشير إلى جذر واحد موجود في roots.json.`);
 console.log(`  المعاجم: ${lexiconStats.roots} جذرًا في ${lexiconStats.files} ملف حرف — ${lexiconStats.excerpts} اقتباسًا (${lexiconStats.truncated} مقصوصًا بـ«…»، ${lexiconStats.english} إنجليزيًا) — كل اقتباس من كتاب معروف بلا تكرار، ونصه ≤400 حرف + «…»، ومصدره رابط أصلي، والكتب العربية بترتيب العرض، ولا «مراجَع» في واجهة المعاجم.`);
+console.log(`  المشتقات: ${derivStats.roots} جذرًا في ${derivStats.files} ملف حرف — ${derivStats.lemmas} كلمة مدمجة (${derivStats.over12} جذرًا بأكثر من 12 كلمة) — كل كلمة معجمية مجرّدة من تحويل lemma بباكوالتر (word و pos و count و firstVerse مطابقة لإعادة الحساب المستقلة من ملفات المصدر، بلا verseCount إطلاقًا)، وكل firstVerse آية موجودة في فهرس آيات جذره، والكلمات مرتبة بالعدد تنازليًا.`);
 console.log('✓ صفر أخطاء — الجذور الموثّقة مكتملة: root و gloss، و3 senses (source/text/quote/quoteType) لكل جذر، وكل form مكتمل، وtimeline من 4 محطات (era/meaning/source/quote/quoteType)، وquranCount رقم، ولا حقل فارغ، ولا معنى أو محطة منسوبة لمعجم بدون quote، وكل quoteType قيمته «حرفي» أو «بالمعنى» ولا ادّعاء حرفي بلا نصّ. والجذور الأساسية سليمة البنية (root وletters وkind) بلا أي محتوى مولّد — وquranCount فيها، حيث وُجد، رقم مستورد من «المدوّنة القرآنية».');
 process.exit(0);
