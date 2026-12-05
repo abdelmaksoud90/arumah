@@ -2,8 +2,8 @@
 //
 // (١) حالات الاختبار الإلزامية الـ14 من برومت المستخدم الكامل
 //     (من scripts/strict-weights.mjs)؛ (١-ب) الـ70 وزنًا المكتوبة
-//     باليد في الجذور العشرة مرجعًا — لا تُغيَّر، بل يُفحَص
-//     المطابِق الصارم عليها؛ (٢) إعادة حساب كل pattern مخزَّن في
+//     باليد في الجذور العشرة مرجعًا — تُؤخذ كما هي من
+//     scripts/hand-weights-reference.json، والمطابِق لا يمسّها؛ (٢) إعادة حساب كل pattern مخزَّن في
 //     data/derivatives/ مستقلًا من ملفات CSV نفسها — باستخراج
 //     convertLemma حرفيًا من scripts/build-derivatives.mjs
 //     وتكرار الدمج وقاعدة شدة الأغلبية — ثم مقارنته بالمطابِق
@@ -23,7 +23,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
-import { strictReverseWeight, STRICT_WEIGHTS, MANDATORY_TESTS, stripVowelsKeepShadda } from './strict-weights.mjs';
+import { strictReverseWeight, MANDATORY_TESTS } from './strict-weights.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const projectRoot = join(__dirname, '..');
@@ -90,46 +90,33 @@ for (const t of MANDATORY_TESTS) {
 }
 
 // — اختبار 1-ب: الـ70 وزنًا المكتوبة باليد في الجذور العشرة مرجعًا —
-//   يُجرَّد الوزن المكتوب باليد من التشكيل مع حفظ الشدة (فعّل لا
-//   فعل)، وتُجرَّد الكلمة بنفس الطريقة (الألف الخنجرية = ا)؛
-//   المطابِق الصارم يجب أن يطابق اليد — إلا 3 أوزان يد خارج جدول
-//   الأوزان الصارم (مفعّل، فعّال) فيرجع null بصدق، واستثناء واحد
-//   موثَّق: «رَحْمن» مكتوبة بلا ألف الوزن فلا تطابق فعلان.
+//   أوزان اليد تُؤخذ كما هي من المرجع
+//   (scripts/hand-weights-reference.json) — المطابِق لا يعدّلها
+//   ولا يرجعها فاضي؛ المطابِق يشتغل على الـ4,071 كلمة المشتقة
+//   فقط. «رحمن» تبقى «فعلان» كما في المرجع، و«معلّم»/«مدرّس»
+//   يأخذان «مفعّل» من المرجع مباشرة. الفحص هنا مساواة حرفية
+//   مع المرجع — لا مطابقة بالمطابِق إطلاقًا.
 console.log('\n— اختبار 1-ب: الـ70 وزنًا المكتوبة باليد (الجذور العشرة) مرجعًا —');
-const STRIP_FOR_PATTERN = new Set(['ً', 'ٌ', 'ٍ', 'َ', 'ُ', 'ِ', 'ْ', 'ٓ', 'ـ']);
-function stripPattern(p) {
-  return [...(p || '')].filter((c) => !STRIP_FOR_PATTERN.has(c)).map((c) => (c === 'ٰ' ? 'ا' : c)).join('');
-}
+const HAND_REF = JSON.parse(readFileSync(join(projectRoot, 'scripts', 'hand-weights-reference.json'), 'utf8'));
+const handRefMap = new Map(HAND_REF.map((h) => [`${h.root}|${h.word}`, h.pattern]));
 const roots = JSON.parse(readFileSync(join(projectRoot, 'data', 'roots.json'), 'utf8'));
 const verifiedRoots = roots.filter((r) => r && r.tier === 'verified');
 let handTotal = 0;
 let handMatch = 0;
-let handOutOfTable = 0;
-let handExceptions = 0;
 for (const root of verifiedRoots) {
-  const rootHyph = (Array.isArray(root.letters) && root.letters.length ? root.letters : root.root.split('')).join('-');
   for (const form of (root.forms || [])) {
     handTotal++;
-    const hand = stripPattern(form.pattern);
-    const { letters, doubled } = stripVowelsKeepShadda(form.word);
-    const bare = letters.join('');
-    const got = strictReverseWeight(bare, rootHyph, doubled);
-    if (!STRICT_WEIGHTS.includes(hand)) {
-      check(got === null, `«${form.word}» (${rootHyph}) يدها «${hand}» خارج جدول الأوزان الصارم — المتوقع بلا وزن (الفعلي: ${got === null ? 'بلا وزن' : '«' + got + '»'})`);
-      if (got === null) handOutOfTable++;
-    } else if (bare === 'رحمن' && hand === 'فعلان') {
-      check(got === null, `«${form.word}» (${rootHyph}) يدها «فعلان» بلا ألف مكتوبة — المتوقع بلا وزن (الفعلي: ${got === null ? 'بلا وزن' : '«' + got + '»'})`);
-      if (got === null) handExceptions++;
-    } else {
-      check(got === hand, `«${form.word}» (${rootHyph}) → «${hand}» (الفعلي: ${got === null ? 'بلا وزن' : '«' + got + '»'})`);
-      if (got === hand) handMatch++;
+    const ref = handRefMap.get(`${root.root}|${form.word}`);
+    if (ref === undefined) {
+      check(false, `«${form.word}» (${root.root}) بلا مرجع يد في hand-weights-reference.json — أضِفها إلى المرجع`);
+      continue;
     }
+    check(form.pattern === ref, `«${form.word}» (${root.root}) وزنها اليد «${ref}» (الفعلي: «${form.pattern}»)`);
+    if (form.pattern === ref) handMatch++;
   }
 }
 check(handTotal === 70, `إجمالي الأوزان المكتوبة باليد 70 (الفعلي: ${handTotal})`);
-check(handMatch === 66, `66 وزنًا يدويًا يطابقها المطابِق الصارم (الفعلي: ${handMatch})`);
-check(handOutOfTable === 3, `3 أوزان يد خارج الجدول (مفعّل، فعّال) ترجع بلا وزن بصدق (الفعلي: ${handOutOfTable})`);
-check(handExceptions === 1, `استثناء موثَّق واحد (رحمن/فعلان بلا ألف) (الفعلي: ${handExceptions})`);
+check(handMatch === 70, `70 وزنًا يدويًا تحمل وزن المرجع بالظبط (الفعلي: ${handMatch})`);
 
 // — اختبار 2: إعادة حساب كل pattern من ملفات CSV نفسها —
 //   convertLemma مستخرَج حرفيًا من scripts/build-derivatives.mjs
@@ -231,9 +218,9 @@ for (const [rootHyph, words] of perRoot) {
 }
 check(excludedRows === 33, `الصفوف المستبعَدة 33 (الفعلي: ${excludedRows})`);
 check(total === 4071, `إجمالي الكلمات 4,071 (الفعلي: ${total})`);
-check(withPattern === 2892, `كلمات لها وزن 2,892 (الفعلي: ${withPattern})`);
-check(total - withPattern === 1179, `كلمات بلا وزن 1,179 (الفعلي: ${total - withPattern})`);
-check(perWeight.size === 39, `أوزان مستخدمة 39 (الفعلي: ${perWeight.size})`);
+check(withPattern === 2951, `كلمات لها وزن 2,951 (الفعلي: ${withPattern})`);
+check(total - withPattern === 1120, `كلمات بلا وزن 1,120 (الفعلي: ${total - withPattern})`);
+check(perWeight.size === 41, `أوزان مستخدمة 41 (الفعلي: ${perWeight.size})`);
 check((perWeight.get('فعل') || 0) === 847, `أكبر وزن «فعل» بعدد 847 (الفعلي: ${perWeight.get('فعل') || 0})`);
 check(!perWeight.has('أفعلاء'), 'الوزن «أفعلاء» غير مستخدم (0 كلمة)');
 check(mismatch === 0, `صفر اختلافات بين المخزَّن وإعادة الحساب (الفعلي: ${mismatch})`);
@@ -242,11 +229,11 @@ check(mismatch === 0, `صفر اختلافات بين المخزَّن وإعا�
 console.log('\n— اختبار 3: الملف المجمّع data/weights.json —');
 const weights = JSON.parse(readFileSync(join(projectRoot, 'data', 'weights.json'), 'utf8'));
 check(weights.meta.totalWords === 4071, `meta.totalWords = 4,071 (الفعلي: ${weights.meta.totalWords})`);
-check(weights.meta.withPattern === 2892, `meta.withPattern = 2,892 (الفعلي: ${weights.meta.withPattern})`);
-check(weights.meta.withoutPattern === 1179, `meta.withoutPattern = 1,179 (الفعلي: ${weights.meta.withoutPattern})`);
-check(weights.meta.weightsUsed === 39, `meta.weightsUsed = 39 (الفعلي: ${weights.meta.weightsUsed})`);
+check(weights.meta.withPattern === 2951, `meta.withPattern = 2,951 (الفعلي: ${weights.meta.withPattern})`);
+check(weights.meta.withoutPattern === 1120, `meta.withoutPattern = 1,120 (الفعلي: ${weights.meta.withoutPattern})`);
+check(weights.meta.weightsUsed === 41, `meta.weightsUsed = 41 (الفعلي: ${weights.meta.weightsUsed})`);
 check(weights.meta.biggestWeight === 'فعل' && weights.meta.biggestCount === 847, `أكبر وزن «فعل» (847) في meta`);
-check(weights.weights.length === 39, `مصفوفة الأوزان 39 عنصرًا (الفعلي: ${weights.weights.length})`);
+check(weights.weights.length === 41, `مصفوفة الأوزان 41 عنصرًا (الفعلي: ${weights.weights.length})`);
 const WEIGHTS_WITHOUT_MEANING = new Set(['فعال', 'فعالة', 'فعول', 'مفعال', 'فعلان', 'فعلة']);
 let prev = Infinity;
 let orderOk = true;

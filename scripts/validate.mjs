@@ -1471,8 +1471,42 @@ let compareStats = { available: 0, excluded: 0 };
   }
 }
 
+// — الأوزان اليدوية الـ70 في الجذور العشرة مرجعًا — لا يمسّها المطابِق —
+//   أوزان اليد تُؤخذ كما هي من المرجع (scripts/hand-weights-reference.json):
+//   «رحمن» تبقى «فعلان»، و«معلّم»/«مدرّس» «مفعّل» — المطابِق يشتغل
+//   على الـ4,071 كلمة المشتقة فقط، ولا يكتب إطلاقًا في forms الجذور.
+//   الفحص مساواة حرفية مع المرجع — لا مطابقة بالمطابِق إطلاقًا.
+{
+  const hwWhere = 'الأوزان اليدوية الـ70 (الجذور العشرة)';
+  let handRef = null;
+  try {
+    handRef = JSON.parse(readFileSync(join(__dirname, 'hand-weights-reference.json'), 'utf8'));
+  } catch (e) {
+    errors.push(`${hwWhere}: ملف scripts/hand-weights-reference.json مفقود — المرجع مطلوب للتحقق من أوزان اليد (${e.message})`);
+  }
+  if (handRef) {
+    const refMap = new Map(handRef.map((h) => [`${h.root}|${h.word}`, h.pattern]));
+    let handTotal = 0;
+    let handOk = 0;
+    for (const r of roots) {
+      if (!r || r.tier !== 'verified' || !Array.isArray(r.forms)) continue;
+      for (const form of r.forms) {
+        handTotal++;
+        const ref = refMap.get(`${r.root}|${form.word}`);
+        if (ref === undefined) {
+          errors.push(`${hwWhere}: «${form.word}» (${r.root}) بلا مرجع يد — أضِفها إلى hand-weights-reference.json`);
+        } else if (form.pattern !== ref) {
+          errors.push(`${hwWhere}: «${form.word}» (${r.root}) وزنها اليد «${form.pattern}» لا «${ref}» كما في المرجع — المطابِق ممنوع يعدّل أوزان اليد`);
+        } else handOk++;
+      }
+    }
+    if (handTotal !== 70) errors.push(`${hwWhere}: إجمالي الأوزان اليدوية ${handTotal} — المتوقع 70`);
+    if (handOk !== 70) errors.push(`${hwWhere}: ${handOk} من 70 وزنًا يدويًا تطابق المرجع — المتوقع 70/70`);
+  }
+}
+
 // — الأوزان (data/weights.json) —
-// جدول الأوزان الصارم (40 وزنًا): اتحاد الجدول القديم مع قائمة
+// جدول الأوزان الصارم (42 وزنًا): اتحاد الجدول القديم مع قائمة
 // المستخدم الكاملة + مستفعل لزوم اختبار «مستقيم» — مصدره الوحيد
 // scripts/strict-weights.mjs (نفس الوحدة التي يستخدمها البناء).
 const WEIGHTS_TABLE = STRICT_WEIGHTS;
