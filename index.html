@@ -324,7 +324,8 @@
         gap: 10px;
       }
 
-      /* بديل البحث بالكلمة عبر المحلل: صندوق فوق «مفيش نتائج» */
+      /* بديل البحث بالكلمة عبر المحلل: صندوق «الكلمة دي من جذر …»
+         يُخفي حالة «مفيش نتائج» والاقتراحات عند ظهوره */
       .analyzer-fallback {
         background: var(--surface);
         border: 1px solid var(--line-strong);
@@ -2112,17 +2113,19 @@
            يُستدعى فقط عندما لا يطابق البحث أي جذر مباشرة (المطابقة
            المباشرة تبقى كما هي بلا أي تغيير). يُحلَّل نص الاستعلام
            بنفس دالة «حلّل نص» (analyzeText — مصدر واحد، بلا نسخة
-           من المنطق)، وتُعرض الجذور فوق «مفيش نتائج» في صندوق
-           «الكلمة دي من جذر …» مع زر يفتح صفحة الجذر. الجذر
-           المعروض هو جذر المحلل المشتق، والزر يفتح صفحة الجذر
+           من المنطق)، وتُعرض الجذور في صندوق
+           «الكلمة دي من جذر …» مع زر يفتح صفحة الجذر، وتُخفى عند
+           ظهور الصندوق حالة «مفيش نتائج» والاقتراحات تمامًا فلا
+           يظهران معًا أبدًا. الجذر المعروض هو جذر المحلل المشتق،
            المسجل (recorded — قد يختلف في الحرف الأخير فقط، مثل
            ق-و-ي المعروضة التي تفتح صفحة ق-و-و المسجلة — نفس قاعدة
            واجهة المحلل). الفهرس يُجلَب كسولًا عند الحاجة عبر
            loadWordIndex (محفوظ ومخزَّن مؤقتًا في الخدمة، فيعمل
            دون إنترنت بعد أول زيارة). إن لم يجد المحلل شيئًا، أو
            فشل الجلب، تبقى حالة «مفيش نتائج» كما هي بلا أي تغيير.
-           حارس ضد التقادم: لا يُدرج الصندوق إلا إن كان نص الإدخال
-           ما زال هو الاستعلام نفسه ولم يسبقه استعلام أحدث. */
+           حارس ضد التقادم: لا يُدرج الصندوق ولا تُخفى الحالة إلا
+           إن كان نص الإدخال ما زال هو الاستعلام نفسه ولم يسبقه
+           استعلام أحدث. */
         var searchFallbackToken = 0;
         function maybeAnalyzerFallback(query, noResultsBox) {
           var token = ++searchFallbackToken;
@@ -2155,6 +2158,9 @@
               wrap.appendChild(line);
             });
             resultsEl.insertBefore(wrap, noResultsBox);
+            /* الصندوق ظهر: تُزال حالة «مفيش نتائج» والاقتراحات
+               من الصفحة تمامًا — النهاية صندوق البديل وحده. */
+            if (noResultsBox.parentNode === resultsEl) resultsEl.removeChild(noResultsBox);
           }).catch(function () {
             if (loading && loading.parentNode) loading.parentNode.removeChild(loading);
           });
@@ -3027,12 +3033,19 @@
         }
 
         function analyzerTokenize(text) {
-          /* تقسيم النص لكلمات: بعد التطبيع (حذف التشكيل) يُقسَّم على
-             كل ما ليس حرفًا عربيًا؛ فيبقى الواو في أول الكلمة ملتصقًا
-             بها (مثل «ومكتوب») لتتولى خطوة (ب) تجريده */
-          return analyzerNormalize(text)
-            .split(/[^\u0621-\u064A\u0671-\u06D3]+/)
-            .filter(function (t) { return t.length > 0; });
+          /* تقسيم النص لكلمات مع الاحتفاظ بالصيغة الأصلية كما كتبها
+             المستخدم (للعرض) إلى جانب الصيغة المطبَّعة (للمطابقة):
+             التقسيم على كل ما ليس حرفًا عربيًا ولا تشكيلًا ولا
+             تطويلًا، فيبقى الواو في أول الكلمة ملتصقًا بها (مثل
+             «ومكتوب») لتتولى خطوة (ب) تجريده؛ وتُطبع نسخة من كل
+             كلمة للمطابقة فقط، فلا يظهر التطبيع في العرض أبدًا.
+             تعيد أزواجًا {orig, norm}، وتُحذف الكلمات التي تطبع
+             إلى فراغ. */
+          return String(text == null ? '' : text)
+            .split(/[^\u0621-\u064A\u064B-\u065F\u0670\u0671-\u06D3\u0640]+/)
+            .filter(function (t) { return t.length > 0; })
+            .map(function (t) { return { orig: t, norm: analyzerNormalize(t) }; })
+            .filter(function (p) { return p.norm.length > 0; });
         }
 
         function analyzerDirect(word, wordIndex) {
@@ -3121,27 +3134,6 @@
             }
           }
           return false;
-        }
-
-        /* تجريد السوابق فقط (للعرض): الواو والفاء والباء والكاف
-           واللام و«ال» والسين سوابق منفصلة عن الكلمة، فـ«ومكتوب»
-           تُعرض «مكتوب»؛ أما اللواحق (مثل ياء المتكلم في «مكتبتي»)
-           فتبقى لأنها جزء من الكلمة كما كتبها المستخدم. */
-        function analyzerPrefixStrip(tok) {
-          var cur = tok;
-          var changed = true;
-          while (changed) {
-            changed = false;
-            for (var i = 0; i < ANALYZER_PREFIXES.length; i++) {
-              var p = ANALYZER_PREFIXES[i];
-              if (cur.indexOf(p) === 0 && cur.length > p.length + 1) {
-                cur = cur.slice(p.length);
-                changed = true;
-                break;
-              }
-            }
-          }
-          return cur;
         }
 
         /* سوابق المحلل القواعدي — الأطول أولًا؛ تُجرَّب مع التجريد
@@ -3327,8 +3319,9 @@
           var order = [];
           var unknown = [];
           var unknownSeen = {};
-          tokens.forEach(function (tok) {
-            var display = tok;
+          tokens.forEach(function (pair) {
+            var tok = pair.norm;
+            var display = pair.orig;
             var found = null;
             if (analyzerIsParticle(tok)) {
               found = null;
@@ -3340,12 +3333,10 @@
                 var stripped = analyzerStripLookup(tok, wordIndex);
                 if (stripped) {
                   found = { display: stripped.root, recorded: stripped.root, via: 'strip', weight: null };
-                  display = stripped.form;
                 } else {
                   var rb = analyzerRuleBased(tok, rootIndex);
                   if (rb) {
                     found = { display: rb.display, recorded: rb.recorded, via: 'rule', weight: rb.weight };
-                    display = analyzerPrefixStrip(tok);
                   }
                 }
               }
@@ -3359,9 +3350,9 @@
               }
               g.count++;
               if (!g.wordSeen[display]) { g.wordSeen[display] = true; g.words.push(display); }
-            } else if (!unknownSeen[tok]) {
-              unknownSeen[tok] = true;
-              unknown.push(tok);
+            } else if (!unknownSeen[display]) {
+              unknownSeen[display] = true;
+              unknown.push(display);
             }
           });
           var roots = order.map(function (g) {

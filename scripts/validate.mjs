@@ -1278,10 +1278,14 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
       errors.push(`${dvWhere}: كود عرض المشتقات يقرأ verseCount أو topForm — كلاهما ممنوع`);
     }
     // — بديل البحث بالكلمة عبر المحلل: صندوق «الكلمة دي من جذر»
-    //   فوق «مفيش نتائج»، بنفس دالة analyzeText لا نسخة منها،
-    //   ويُستدعى فقط عند غياب المطابقة المباشرة —
+    //   يُخفي «مفيش نتائج» والاقتراحات عند ظهوره، بنفس دالة
+    //   analyzeText لا نسخة منها، ويُستدعى فقط عند غياب المطابقة
+    //   المباشرة —
     if (!html.includes('الكلمة دي من جذر')) {
       errors.push(`${dvWhere}: صندوق بديل البحث «الكلمة دي من جذر» مفقود من index.html`);
+    }
+    if (!html.includes('removeChild(noResultsBox)')) {
+      errors.push(`${dvWhere}: بديل البحث لا يخفي صندوق «مفيش نتائج» والاقتراحات عند ظهوره (removeChild(noResultsBox))`);
     }
     if (!html.includes('maybeAnalyzerFallback(query')) {
       errors.push(`${dvWhere}: بديل البحث لا يُستدعى من renderResults عند غياب النتائج (maybeAnalyzerFallback(query))`);
