@@ -4273,6 +4273,10 @@
         }
 
         function runSentenceSearch() {
+          /* زر «أظهر المزيد»: يُفرَّغ نصه في أول كل بحث جديد حتى
+             لا يبقى شايلًا رقم بحث قديم — ويظهر من جديد بالرقم
+             الجديد فقط إن بقيت نتائج أكثر من 20. */
+          sentenceMoreBtn.textContent = '';
           var text = sentenceInput.value || '';
           sentenceError.hidden = true;
           sentenceResults.hidden = true;

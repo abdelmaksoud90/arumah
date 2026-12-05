@@ -234,7 +234,7 @@ check(weights.meta.withoutPattern === 1120, `meta.withoutPattern = 1,120 (الف
 check(weights.meta.weightsUsed === 41, `meta.weightsUsed = 41 (الفعلي: ${weights.meta.weightsUsed})`);
 check(weights.meta.biggestWeight === 'فعل' && weights.meta.biggestCount === 847, `أكبر وزن «فعل» (847) في meta`);
 check(weights.weights.length === 41, `مصفوفة الأوزان 41 عنصرًا (الفعلي: ${weights.weights.length})`);
-const WEIGHTS_WITHOUT_MEANING = new Set(['فعال', 'فعالة', 'فعول', 'مفعال', 'فعلان', 'فعلة']);
+const WEIGHTS_WITHOUT_MEANING = new Set(['فعال', 'فعالة', 'فعول', 'مفعال', 'فعلة']);
 let prev = Infinity;
 let orderOk = true;
 const derivByRoot = new Map();
@@ -254,7 +254,7 @@ for (const w of weights.weights) {
     check(!!lm && lm.pattern === w.weight, `مثال «${ex.word}» (${ex.root}) كلمة حقيقية على وزن «${w.weight}»`);
   }
   if (w.meaning === null) {
-    check(WEIGHTS_WITHOUT_MEANING.has(w.weight), `الوزن بلا معنى «${w.weight}» من الأوزان الستة بلا معنى عام مؤكد`);
+    check(WEIGHTS_WITHOUT_MEANING.has(w.weight), `الوزن بلا معنى «${w.weight}» من الأوزان الخمسة بلا معنى عام مؤكد`);
   } else {
     check(typeof w.meaning === 'string' && w.meaning.trim() !== '' && !w.meaning.includes('\n'), `الوزن «${w.weight}» معناه سطر واحد غير فارغ`);
   }

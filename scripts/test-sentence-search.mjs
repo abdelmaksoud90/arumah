@@ -29,6 +29,46 @@ function extractCore(marker) {
   return m[1];
 }
 
+// — استخراج دالة/متغير حرفيًا من index.html مع مطابقة الأقواس —
+function extractFrom(src, startIdx) {
+  let i = src.indexOf('{', startIdx);
+  if (i === -1) throw new Error('no opening brace');
+  let depth = 0;
+  let inStr = null;
+  let inLine = false;
+  let inBlock = false;
+  for (; i < src.length; i++) {
+    const ch = src[i];
+    const nx = src[i + 1];
+    if (inLine) { if (ch === '\n') inLine = false; continue; }
+    if (inBlock) { if (ch === '*' && nx === '/') { inBlock = false; i++; } continue; }
+    if (inStr) {
+      if (ch === '\\') { i++; continue; }
+      if (ch === inStr) inStr = null;
+      continue;
+    }
+    if (ch === '/' && nx === '/') { inLine = true; i++; continue; }
+    if (ch === '/' && nx === '*') { inBlock = true; i++; continue; }
+    if (ch === "'" || ch === '"' || ch === '`') { inStr = ch; continue; }
+    if (ch === '{') depth++;
+    else if (ch === '}') {
+      depth--;
+      if (depth === 0) return src.slice(startIdx, i + 1);
+    }
+  }
+  throw new Error('unbalanced braces');
+}
+function extractFunction(src, name) {
+  const idx = src.indexOf('function ' + name + '(');
+  if (idx === -1) throw new Error('function ' + name + ' not found in index.html');
+  return extractFrom(src, idx);
+}
+function extractVar(src, name) {
+  const idx = src.indexOf('var ' + name + ' =');
+  if (idx === -1) throw new Error('var ' + name + ' not found in index.html');
+  return extractFrom(src, idx);
+}
+
 const quran = JSON.parse(readFileSync(join(projectRoot, 'data', 'quran.json'), 'utf8'));
 const wordIndex = JSON.parse(readFileSync(join(projectRoot, 'data', 'word-index.json'), 'utf8'));
 const roots = JSON.parse(readFileSync(join(projectRoot, 'data', 'roots.json'), 'utf8'));
@@ -137,6 +177,62 @@ check(rootOfWord('في') === null, 'الكلمة غير القابلة للضغ�
 const allahRoot = rootOfWord('الله');
 const recordedRoots = new Set(roots.map((d) => (d.letters || []).join('-')));
 check(allahRoot === null || recordedRoots.has(allahRoot), `الكلمة «الله» ${allahRoot ? '← ' + allahRoot + ' (جذر مسجل)' : 'بلا جذر'} — بلا جذر مخترع`);
+
+// — زر «أظهر المزيد»: نصه يتفضّى في أول كل بحث جديد —
+//   يُشغَّل runSentenceSearch / renderSentenceResults /
+//   renderSentenceBatch المشحونة نفسها تحت بدائل DOM خفيفة؛
+//   بطاقة الآية نفسها تُستبدل ببديل (محتواها يُختبر بصريًا
+//   وبنواة المطابقة أعلاه)، فالفحص هنا على حالة الزر فقط.
+{
+  const batchMatch = html.match(/var SENTENCE_BATCH = (\d+);/);
+  check(batchMatch !== null && Number(batchMatch[1]) === 20, `حجم دفعة البحث بالجملة 20 (الفعلي: ${batchMatch ? batchMatch[1] : 'غير موجود'})`);
+  const sctx = { console, performance };
+  vm.createContext(sctx);
+  vm.runInContext(extractCore('SENTENCE'), sctx);
+  vm.runInContext([
+    extractFunction(html, 'arabicCount'),
+    extractVar(html, 'COUNT_FORMS'),
+    extractFunction(html, 'runSentenceSearch'),
+    extractFunction(html, 'renderSentenceResults'),
+    extractFunction(html, 'renderSentenceBatch'),
+  ].join('\n\n'), sctx);
+  vm.runInContext('var sentenceSingleWord = ""; var sentenceSearchToken = 0; var sentenceSearchMs = 0; var sentenceLast = null; var sentenceShown = 0; var SENTENCE_BATCH = 20;', sctx);
+  function stubEl() {
+    return {
+      hidden: true, textContent: '', value: '', checked: false, innerHTML: '',
+      children: [],
+      appendChild(c) { this.children.push(c); },
+    };
+  }
+  sctx.sentenceInput = stubEl();
+  sctx.sentenceAllWords = stubEl();
+  sctx.sentenceStatus = stubEl();
+  sctx.sentenceError = stubEl();
+  sctx.sentenceResults = stubEl();
+  sctx.sentenceCount = stubEl();
+  sctx.sentenceList = stubEl();
+  sctx.sentenceMoreWrap = stubEl();
+  sctx.sentenceMoreBtn = stubEl();
+  sctx.sentenceEmpty = stubEl();
+  sctx.sentenceSingle = stubEl();
+  sctx.loadSentenceIndex = () => Promise.resolve(index);
+  sctx.loadWordIndex = () => Promise.resolve(null);
+  sctx.buildAnalyzerRootIndex = () => {};
+  sctx.sentenceVerseCard = (result) => ({ ref: result.ref });
+  const tick = () => new Promise((r) => setTimeout(r, 50));
+  // بحث كبير أولًا: «الذين آمنوا» (182 نتيجة) — الزر يظهر بالرقم الجديد
+  sctx.sentenceInput.value = 'الذين آمنوا';
+  sctx.runSentenceSearch();
+  await tick();
+  check(sctx.sentenceMoreWrap.hidden === false, 'بحث كبير «الذين آمنوا» (182 نتيجة): زر «أظهر المزيد» ظاهر');
+  check(sctx.sentenceMoreBtn.textContent === 'أظهر المزيد (162 آية)', `بحث كبير: نص الزر بالرقم الجديد «${sctx.sentenceMoreBtn.textContent}» (المتوقع «أظهر المزيد (162 آية)»)`);
+  // ثم بحث صغير: «قل هو الله أحد» (نتيجة واحدة) — الزر مخفي ونصه فاضٍ
+  sctx.sentenceInput.value = 'قل هو الله أحد';
+  sctx.runSentenceSearch();
+  await tick();
+  check(sctx.sentenceMoreWrap.hidden === true, 'بعد «قل هو الله أحد» (نتيجة واحدة): زر «أظهر المزيد» مخفي');
+  check(sctx.sentenceMoreBtn.textContent === '', `بعد «قل هو الله أحد»: نص الزر فارغ (الفعلي: «${sctx.sentenceMoreBtn.textContent}»)`);
+}
 
 if (!ok) {
   console.error('\n✗ فشلت بعض اختبارات البحث بالجملة');

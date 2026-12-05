@@ -1510,10 +1510,11 @@ let compareStats = { available: 0, excluded: 0 };
 // المستخدم الكاملة + مستفعل لزوم اختبار «مستقيم» — مصدره الوحيد
 // scripts/strict-weights.mjs (نفس الوحدة التي يستخدمها البناء).
 const WEIGHTS_TABLE = STRICT_WEIGHTS;
-// الأوزان الستة بلا معنى عام واحد مؤكد — تُترك بلا meaning عمدًا:
-// فعال، فعالة، فعول، مفعال، فعلان، فعلة (كل منها يغطي أكثر من
-// وظيفة صرفية: مصدر واسم وجمع ومبالغة).
-const WEIGHTS_WITHOUT_MEANING = new Set(['فعال', 'فعالة', 'فعول', 'مفعال', 'فعلان', 'فعلة']);
+// الأوزان الخمسة بلا معنى عام واحد مؤكد — تُترك بلا meaning عمدًا:
+// فعال، فعالة، فعول، مفعال، فعلة (كل منها يغطي أكثر من
+// وظيفة صرفية: مصدر واسم وجمع ومبالغة). «فعلان» لها معنى من
+// المستخدم نفسه («صيغة للمبالغة أو الصفة المشبهة»).
+const WEIGHTS_WITHOUT_MEANING = new Set(['فعال', 'فعالة', 'فعول', 'مفعال', 'فعلة']);
 let weightsStats = { weights: 0, with: 0, without: 0, biggest: null, biggestCount: 0 };
 {
   const wWhere = 'الأوزان (data/weights.json)';
@@ -1747,6 +1748,7 @@ let weightsStats = { weights: 0, with: 0, without: 0, biggest: null, biggestCoun
       ['id="sentenceResults"', 'حاوية النتائج'],
       ['id="sentenceList"', 'قائمة الآيات'],
       ['id="sentenceMoreBtn"', 'زر «أظهر المزيد»'],
+      ["sentenceMoreBtn.textContent = ''", 'تفريغ نص زر «أظهر المزيد» في أول كل بحث جديد'],
       ['id="sentenceEmpty"', 'رسالة «مفيش آية فيها الجملة دي»'],
       ['id="sentenceSingle"', 'رسالة الكلمة الواحدة'],
       ['/* SENTENCE-START */', 'علامة بداية نواة البحث بالجملة'],
