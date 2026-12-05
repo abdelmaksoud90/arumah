@@ -668,21 +668,26 @@ const lexiconStats = { roots: 0, excerpts: 0, truncated: 0, english: 0, files: 0
 //   scripts/build-derivatives.mjs من «المدوّنة القرآنية»
 //   (lemma-frequencies.csv + root-frequencies.csv) — 28 ملف حرف
 //   + index.json { meta, roots }. الكلمة معجمية مجرّدة من عمود
-//   lemma بتحويل باكوالتر → عربي ثم شيل التشكيل (topForm ممنوع
-//   خالص ولا يُقرأ)؛ والمكرر مدمج (مجموع count وأقدم آية)؛ ولا
-//   حقل verseCount إطلاقًا في المخرجات. الفحص: meta فيها عدد جذور
-//   المصدر (1,642) والجذور المطابَقة (1,574) وإجمالي الكلمات
-//   المدمجة (4,047) والصفوف المستبعَدة (33 بتفصيلها) وتاريخ البناء
-//   ورابطَي المصدر واسمَي الملفين الأصليين؛ كل مدخل جذره موجود
-//   في roots.json؛ الكلمات غير فارغة وبلا تشكيل ومرتبة بالعدد
-//   تنازليًا؛ كل كلمة = تحويل صفوف lemma المصدر المدمجة حرفيًا
-//   (word و pos و count و firstVerse) — يُعاد حسابها هنا مستقلًا
-//   من ملفات CSV نفسها؛ pos من القيم المعروفة فقط (مترجمة أو كما
-//   هي أو مدمجة بـ« · »)؛ count مجموع الصفوف المدمجة؛ firstVerse
+//   lemma بتحويل باكوالتر → عربي مع حفظ الهمزات حرفيًا
+//   (topForm ممنوع خالص ولا يُقرأ)؛ والمكرر مدمج (مجموع count
+//   وأقدم آية)؛ ولا حقل verseCount إطلاقًا في المخرجات. الفحص:
+//   meta فيها عدد جذور المصدر (1,642) والجذور المطابَقة (1,574)
+//   وإجمالي الكلمات المدمجة (4,066) والصفوف المستبعَدة (33
+//   بتفصيلها) وتاريخ البناء ورابطَي المصدر واسمَي الملفين
+//   الأصليين وعدّ الهمزات (أ 433، إ 48، ئ 103، ؤ 24، آ 57،
+//   ء 75 — كلها > 0)؛ كل مدخل جذره موجود في roots.json؛
+//   الكلمات غير فارغة وبلا تشكيل ومرتبة بالعدد تنازليًا؛ كل كلمة
+//   = تحويل صفوف lemma المصدر المدمجة حرفيًا (word و pos و
+//   count و firstVerse) — يُعاد حسابها هنا مستقلًا من ملفات
+//   CSV نفسها؛ pos من القيم المعروفة فقط (مترجمة أو كما هي أو
+//   مدمجة بـ« · »)؛ count مجموع الصفوف المدمجة؛ firstVerse
 //   أقدم آية بينها وموجود في data/quran.json وفي فهرس آيات ذلك
-//   الجذر؛ خريطة الفهرس تطابق ملفات الحروف؛ وواجهة المشتقات في
-//   index.html بالعنوانين بعد قرار المستخدم، والقسم الجديد فوق
-//   المعاجم، ويُخفى عند الجذور الموثّقة.
+//   الجذر؛ خريطة الفهرس تطابق ملفات الحروف؛ والكلمات الثماني
+//   المطلوبة (أقام، قائم، استأذن، إثم، أثيم، أصل، مؤمن، إيتاء)
+//   موجودة فعلًا في الملفات؛ ولا كلمة بهمزة ممسوحة («اقام» /
+//   «قايم» ممنوعتان)؛ وواجهة المشتقات في index.html بالعنوانين
+//   بعد قرار المستخدم، والقسم الجديد فوق المعاجم، ويُخفى عند
+//   الجذور الموثّقة.
 const DERIV_DIR = join(__dirname, '..', 'data', 'derivatives');
 const DERIV_LEMMA_URL = 'https://divinediscourses.org/data/exports/lemma-frequencies.csv';
 const DERIV_ROOTFREQ_URL = 'https://divinediscourses.org/data/exports/root-frequencies.csv';
@@ -690,14 +695,22 @@ const DERIV_LEMMA_FILE = 'lemma-frequencies.csv';
 const DERIV_ROOTFREQ_FILE = 'root-frequencies.csv';
 const DERIV_POS_MAP = { N: 'اسم', V: 'فعل', ADJ: 'صفة', 'N/ADJ': 'اسم وصفة', 'ADJ/N': 'اسم وصفة', PN: 'علم', LOC: 'مكان' };
 const DERIV_BUCKWALTER = {
-  "'": 'ء', '|': 'آ', '>': 'أ', '&': 'إ', '<': 'إ', '}': 'ئ',
+  "'": 'ء', '|': 'آ', '>': 'أ', '&': 'ؤ', '<': 'إ', '}': 'ئ',
   A: 'ا', b: 'ب', p: 'ة', t: 'ت', v: 'ث', j: 'ج', H: 'ح', x: 'خ',
   d: 'د', '*': 'ذ', r: 'ر', z: 'ز', s: 'س', '$': 'ش', S: 'ص',
   D: 'ض', T: 'ط', Z: 'ظ', E: 'ع', g: 'غ', f: 'ف', q: 'ق',
   k: 'ك', l: 'ل', m: 'م', n: 'ن', h: 'ه', w: 'و', Y: 'ى',
   y: 'ي', '`': 'ا', '{': 'ٱ',
 };
-const DERIV_DROP = new Set(['a', 'u', 'i', 'o', '~', 'F', 'N', 'K', '^', '_', '#']);
+// — نسخة مستقلة من convertLemma في build-derivatives.mjs (نفس
+//   القواعد السياقية حرفيًا — التطبيع المستقل هو أساس الفحص).
+//   `& = ؤ` (تصحيح موثّق). لا NFD أبدًا: NFD يمسح الهمزات
+//   (آ/أ/ؤ/إ/ئ تتفكك إلى حرف + علامة دمج). التشكيل يُشال
+//   بالأكواد الصريحة الأحد عشر فقط.
+const DV_DROP_VOWELS = new Set(['a', 'u', 'i', 'o', '~', 'F', 'N', 'K']);
+const DV_BACK_SKIP = new Set(['~', '_', '^', '`']);
+const DV_FWD_SKIP = new Set(['a', 'u', 'i', 'o', '~', 'F', 'N', 'K', '_', '^']);
+const DV_STRIP11 = new Set(['ً', 'ٌ', 'ٍ', 'َ', 'ُ', 'ِ', 'ْ', 'ّ', 'ٓ', 'ٰ', 'ـ']);
 
 let derivIndex = null;
 const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
@@ -752,12 +765,66 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
   }
   function dvConvertLemma(lemma) {
     let out = '';
-    for (const ch of lemma) {
-      if (Object.prototype.hasOwnProperty.call(DERIV_BUCKWALTER, ch)) out += DERIV_BUCKWALTER[ch];
-      else if (DERIV_DROP.has(ch)) continue;
-      else return { bad: ch };
+    const L = lemma.length;
+    let i = 0;
+    const isLetter = (ch) => Object.prototype.hasOwnProperty.call(DERIV_BUCKWALTER, ch);
+    const lookBack = (pos) => {
+      let j = pos - 1;
+      while (j >= 0 && DV_BACK_SKIP.has(lemma[j])) j--;
+      const first = j >= 0 ? lemma[j] : null;
+      let k = j;
+      while (k >= 0 && (DV_DROP_VOWELS.has(lemma[k]) || DV_BACK_SKIP.has(lemma[k]))) k--;
+      const letter = k >= 0 ? lemma[k] : null;
+      return { first, letter };
+    };
+    while (i < L) {
+      const ch = lemma[i];
+      if (DV_DROP_VOWELS.has(ch) || ch === '_') { i++; continue; }
+      if (ch === '`') {
+        const nx = lemma[i + 1];
+        if (nx === '^') { i += 2; continue; }
+        if (nx === '#') { i += 1; continue; }
+        out += 'ا'; i++; continue;
+      }
+      if (ch === '^') {
+        if (lemma[i - 1] === 'A') {
+          const nx = lemma[i + 1];
+          if (nx === undefined || nx === '}' || nx === "'") { i++; continue; }
+          if (isLetter(nx)) { out = out.slice(0, -1) + 'آ'; i++; continue; }
+          i++; continue;
+        }
+        i++; continue;
+      }
+      if (ch === '#') {
+        const { first, letter } = lookBack(i);
+        if (first === 'i' || letter === 'y') { out += 'ئ'; i++; continue; }
+        let k = i + 1;
+        while (k < L && DV_FWD_SKIP.has(lemma[k])) k++;
+        const nextLetter = k < L ? lemma[k] : null;
+        if (nextLetter === 'A') { out += 'آ'; i = k + 1; continue; }
+        let m = i + 1;
+        let firstVowel = null;
+        while (m < L && (DV_DROP_VOWELS.has(lemma[m]) || lemma[m] === '_')) {
+          if (firstVowel === null && 'auio'.includes(lemma[m])) firstVowel = lemma[m];
+          m++;
+        }
+        const follLetter = m < L ? lemma[m] : null;
+        if (firstVowel === 'u') { out += 'ؤ'; i++; continue; }
+        if (follLetter === 'w') { out += 'ؤ'; i++; continue; }
+        out += 'أ'; i++; continue;
+      }
+      if (ch === "'") {
+        let k = i + 1;
+        while (k < L && 'auio'.includes(lemma[k])) k++;
+        if (lemma[k] === 'A') { out += 'آ'; i = k + 1; continue; }
+        out += 'ء'; i++; continue;
+      }
+      if (isLetter(ch)) { out += DERIV_BUCKWALTER[ch]; i++; continue; }
+      return { bad: ch };
     }
-    out = out.normalize('NFD').replace(/\p{Mn}/gu, '').replace(/ٱ/g, 'ا').replace(/ى/g, 'ي');
+    out = [...out].filter((c) => !DV_STRIP11.has(c)).join('');
+    out = out.replace(/ٱ/g, 'ا');
+    if (out.endsWith('ى')) out = out.slice(0, -1) + 'ي';
     return { word: out };
   }
   function dvVerseEarlier(a, b) {
@@ -894,8 +961,8 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
       if (meta.matchedRoots !== 1574) {
         errors.push(`${dvWhere}: meta.matchedRoots هو ${meta.matchedRoots} — المتوقع 1,574 جذرًا مطابَقًا`);
       }
-      if (meta.totalLemmas !== 4047) {
-        errors.push(`${dvWhere}: meta.totalLemmas هو ${meta.totalLemmas} — المتوقع 4,047 كلمة مدمجة`);
+      if (meta.totalLemmas !== 4066) {
+        errors.push(`${dvWhere}: meta.totalLemmas هو ${meta.totalLemmas} — المتوقع 4,066 كلمة مدمجة`);
       }
       if (meta.excludedRows !== 33) {
         errors.push(`${dvWhere}: meta.excludedRows هو ${meta.excludedRows} — المتوقع 33 صفًا مستبعَدًا`);
@@ -906,14 +973,31 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
         || Object.keys(meta.excludedByChar).length !== Object.keys(expByChar).length) {
         errors.push(`${dvWhere}: meta.excludedByChar هو ${JSON.stringify(meta.excludedByChar)} — المتوقع ${JSON.stringify(expByChar)}`);
       }
-      if (meta.mergedDuplicateRoots !== 267) {
-        errors.push(`${dvWhere}: meta.mergedDuplicateRoots هو ${meta.mergedDuplicateRoots} — المتوقع 267 جذرًا بها دمج`);
+      if (meta.mergedDuplicateRoots !== 256) {
+        errors.push(`${dvWhere}: meta.mergedDuplicateRoots هو ${meta.mergedDuplicateRoots} — المتوقع 256 جذرًا بها دمج`);
       }
       if (meta.rootsOver12 !== 6) {
         errors.push(`${dvWhere}: meta.rootsOver12 هو ${meta.rootsOver12} — المتوقع 6 جذور بأكثر من 12 كلمة`);
       }
-      if (meta.maxLemmas !== 19) {
-        errors.push(`${dvWhere}: meta.maxLemmas هو ${meta.maxLemmas} — المتوقع 19 كلمة كحد أقصى لجذر`);
+      if (meta.maxLemmas !== 20) {
+        errors.push(`${dvWhere}: meta.maxLemmas هو ${meta.maxLemmas} — المتوقع 20 كلمة كحد أقصى لجذر`);
+      }
+      // — عدّ الهمزات في meta: كلمات مميزة تحوي الحرف، كلها > 0 —
+      const expHamza = { 'أ': 433, 'إ': 48, 'ئ': 103, 'ؤ': 24, 'آ': 57, 'ء': 75 };
+      if (!meta.hamzaWords || typeof meta.hamzaWords !== 'object' || Array.isArray(meta.hamzaWords)) {
+        errors.push(`${dvWhere}: meta.hamzaWords مفقود — لازم يسجّل عدد الكلمات المميزة التي تحوي كل همزة (أ/إ/ئ/ؤ/آ/ء)`);
+      } else {
+        Object.entries(expHamza).forEach(([h, n]) => {
+          if (meta.hamzaWords[h] !== n) {
+            errors.push(`${dvWhere}: meta.hamzaWords «${h}» هو ${meta.hamzaWords[h]} — المتوقع ${n} كلمة مميزة تحوي الهمزة`);
+          }
+          if (typeof meta.hamzaWords[h] !== 'number' || meta.hamzaWords[h] <= 0) {
+            errors.push(`${dvWhere}: عدد الكلمات التي فيها «${h}» هو ${meta.hamzaWords[h]} — لازم يكون أكبر من صفر (الهمزات بتتمسح!)`);
+          }
+        });
+        if (Object.keys(meta.hamzaWords).length !== Object.keys(expHamza).length) {
+          errors.push(`${dvWhere}: meta.hamzaWords فيه مفاتيح غير المتوقعة ${JSON.stringify(Object.keys(meta.hamzaWords))} — المتوقع ${JSON.stringify(Object.keys(expHamza))}`);
+        }
       }
       const expLost = ['ب-ج-س', 'س-ف-ع', 'ع-ب-أ', 'ف-ت-أ', 'ن-ب-ط'];
       if (JSON.stringify(meta.lostRoots) !== JSON.stringify(expLost)) {
@@ -1055,8 +1139,11 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
             }
             if (typeof lm.word !== 'string' || lm.word.trim() === '') {
               errors.push(`${lw}: الحقل «word» يجب أن يكون نصًا غير فارغ (القيمة الحالية: ${JSON.stringify(lm.word)})`);
-            } else if (lm.word.normalize('NFD').replace(/\p{Mn}/gu, '') !== lm.word) {
-              errors.push(`${lw}: الكلمة «${lm.word}» فيها تشكيل — الكلمات المعجمية المجرّدة بلا تشكيل`);
+            } else if ([...lm.word].some((c) => DV_STRIP11.has(c))) {
+              errors.push(`${lw}: الكلمة «${lm.word}» فيها تشكيل — الكلمات المعجمية المجرّدة بلا تشكيل (الفحص بالأكواد الصريحة الأحد عشر فقط؛ NFD ممنوع هنا لأنه يفكّك الهمزات فيُسقط كلمات صحيحة مثل «أقام» و«قائم»)`);
+            }
+            if (lm.word === 'اقام' || lm.word === 'قايم') {
+              errors.push(`${lw}: الكلمة «${lm.word}» بهمزة ممسوحة — التحويل لسه غلط (الصحيح «أقام» / «قائم»)`);
             }
             if (typeof lm.pos !== 'string' || lm.pos.trim() === '') {
               errors.push(`${lw}: الحقل «pos» يجب أن يكون نصًا غير فارغ`);
@@ -1130,6 +1217,28 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
           return n + dup;
         }, 0);
       }
+      // — الكلمات الثماني المطلوبة لا بد أن تكون موجودة في ملفات
+      //   الحروف نفسها (فحص مباشر، فوق إعادة الحساب المستقلة) —
+      const requiredWords = [
+        ['ق', 'ق-و-م', 'أقام'], ['ق', 'ق-و-م', 'قائم'],
+        ['أ', 'أ-ذ-ن', 'استأذن'],
+        ['أ', 'أ-ث-م', 'إثم'], ['أ', 'أ-ث-م', 'أثيم'],
+        ['أ', 'أ-ص-ل', 'أصل'], ['أ', 'أ-م-ن', 'مؤمن'],
+        ['أ', 'أ-ت-ي', 'إيتاء'],
+      ];
+      requiredWords.forEach(([letter, root, word]) => {
+        let list = null;
+        try {
+          list = JSON.parse(readFileSync(join(DERIV_DIR, `${letter}.json`), 'utf8'));
+        } catch (e) {
+          errors.push(`${dvWhere}: تعذّر قراءة ملف «${letter}.json» لفحص الكلمة المطلوبة «${word}» (${e.message})`);
+          return;
+        }
+        const entry = Array.isArray(list) ? list.find((x) => x && x.root === root) : null;
+        if (!entry || !Array.isArray(entry.lemmas) || !entry.lemmas.some((lm) => lm && lm.word === word)) {
+          errors.push(`${dvWhere}: الكلمة المطلوبة «${word}» غير موجودة في مشتقات الجذر ${root} — الهمزات لسه بتتمسح؟`);
+        }
+      });
     }
   }
   // — واجهة المشتقات في index.html: العنوانان بعد قرار المستخدم،
@@ -1189,6 +1298,6 @@ console.log(`  منها ${verifiedCount} جذرًا موثّقًا (verified) و
 console.log(`  فهرس الآيات: ${quran ? Object.keys(quran.verses || {}).length : 0} آية و${quran ? Object.keys(quran.byRoot || {}).length : 0} جذرًا مفهرسًا — كل مفتاح byRoot جذر موجود، وكل آية في القوائم موجودة في verses، وكل قائمة مرتبة ترتيبًا قانونيًا بلا تكرار.`);
 console.log(`  فهرس صيغ الكلمات: ${wordIndex ? Object.keys(wordIndex).length : 0} صيغة — كل صيغة تشير إلى جذر واحد موجود في roots.json.`);
 console.log(`  المعاجم: ${lexiconStats.roots} جذرًا في ${lexiconStats.files} ملف حرف — ${lexiconStats.excerpts} اقتباسًا (${lexiconStats.truncated} مقصوصًا بـ«…»، ${lexiconStats.english} إنجليزيًا) — كل اقتباس من كتاب معروف بلا تكرار، ونصه ≤400 حرف + «…»، ومصدره رابط أصلي، والكتب العربية بترتيب العرض، ولا «مراجَع» في واجهة المعاجم.`);
-console.log(`  المشتقات: ${derivStats.roots} جذرًا في ${derivStats.files} ملف حرف — ${derivStats.lemmas} كلمة مدمجة (${derivStats.over12} جذرًا بأكثر من 12 كلمة) — كل كلمة معجمية مجرّدة من تحويل lemma بباكوالتر (word و pos و count و firstVerse مطابقة لإعادة الحساب المستقلة من ملفات المصدر، بلا verseCount إطلاقًا)، وكل firstVerse آية موجودة في فهرس آيات جذره، والكلمات مرتبة بالعدد تنازليًا.`);
+console.log(`  المشتقات: ${derivStats.roots} جذرًا في ${derivStats.files} ملف حرف — ${derivStats.lemmas} كلمة مدمجة (${derivStats.over12} جذرًا بأكثر من 12 كلمة) — عدّ الهمزات (كلمات مميزة): ${derivIndex && derivIndex.meta && derivIndex.meta.hamzaWords ? Object.entries(derivIndex.meta.hamzaWords).map(([h, n]) => `${h} ${n}`).join('، ') : 'غير مسجّل'} — كل كلمة معجمية مجرّدة من تحويل lemma بباكوالتر مع حفظ الهمزات (word و pos و count و firstVerse مطابقة لإعادة الحساب المستقلة من ملفات المصدر، بلا verseCount إطلاقًا)، والكلمات الثماني المطلوبة موجودة، ولا كلمة بهمزة ممسوحة، وكل firstVerse آية موجودة في فهرس آيات جذره، والكلمات مرتبة بالعدد تنازليًا.`);
 console.log('✓ صفر أخطاء — الجذور الموثّقة مكتملة: root و gloss، و3 senses (source/text/quote/quoteType) لكل جذر، وكل form مكتمل، وtimeline من 4 محطات (era/meaning/source/quote/quoteType)، وquranCount رقم، ولا حقل فارغ، ولا معنى أو محطة منسوبة لمعجم بدون quote، وكل quoteType قيمته «حرفي» أو «بالمعنى» ولا ادّعاء حرفي بلا نصّ. والجذور الأساسية سليمة البنية (root وletters وkind) بلا أي محتوى مولّد — وquranCount فيها، حيث وُجد، رقم مستورد من «المدوّنة القرآنية».');
 process.exit(0);
