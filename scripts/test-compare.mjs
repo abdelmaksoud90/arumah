@@ -78,6 +78,10 @@ const compareCode = html.slice(compareStart, openCompareIdx) + extractFrom(html,
 const code = [
   extractFunction(html, 'el'),
   extractFunction(html, 'isBasicData'),
+  extractFunction(html, 'arabicCount'),
+  extractVar(html, 'COUNT_FORMS'),
+  extractFunction(html, 'isMostlyLatin'),
+  extractFunction(html, 'applyBidi'),
   extractVar(html, 'LEXICON_BOOK_SHORT'),
   // متغيرات التخزين المؤقت للمحمّلات (var … = …؛ بدونها تصبح
   // عامة ضمنية — نستخرجها حرفيًا ليشبه الاختبار التطبيق)
@@ -103,6 +107,8 @@ function makeElement(tag) {
     value: '',
     disabled: false,
     hidden: false,
+    attrs: {},
+    style: {},
     _text: '',
     get textContent() { return this._text; },
     set textContent(v) { this._text = String(v == null ? '' : v); },
@@ -118,7 +124,8 @@ function makeElement(tag) {
       if (i >= 0) this.children.splice(i, 1);
       return child;
     },
-    setAttribute() {},
+    setAttribute(k, v) { this.attrs[k] = String(v); },
+    getAttribute(k) { return this.attrs[k]; },
     addEventListener() {},
     focus() {},
   };
@@ -269,13 +276,15 @@ btwCards.forEach((card, ci) => {
     check(quotes[0].textContent.startsWith('«بطو or بطى'), `${label}: الاقتباس يبدأ بنص الاقتباس الإنجليزي الحقيقي`);
     check(quotes[0].textContent.endsWith('»') && quotes[0].textContent.includes('…'), `${label}: الاقتباس مقصوص بـ«…»`);
     check(quotes[0].textContent.length <= 104, `${label}: الاقتباس ≤ 100 حرف + «» + «…» (فعليًا ${quotes[0].textContent.length})`);
+    check(quotes[0].getAttribute('dir') === 'ltr', `${label}: الاقتباس الإنجليزي dir="ltr" (فعليًا ${quotes[0].getAttribute('dir') || 'بلا اتجاه'})`);
+    check(quotes[0].style.textAlign === 'left', `${label}: الاقتباس الإنجليزي text-align:left`);
   }
   const books = findAll(card, (n) => n.className === 'cmp-quote-book');
   check(books.length === 1 && books[0].textContent.includes('المعجم العربي الإنجليزي'), `${label}: اسم الكتاب تحت الاقتباس (المعجم العربي الإنجليزي)`);
   const statLabels = findAll(card, (n) => n.className === 'stat-label').map((n) => n.textContent);
   check(statLabels.length === 1 && statLabels[0] === 'عدد المعاجم', `${label}: إحصاء واحد فقط (عدد المعاجم) — بلا قرآن وبلا مشتقات`);
   const statValues = findAll(card, (n) => n.className === 'stat-value').map((n) => n.textContent);
-  check(statValues.length === 1 && statValues[0] === '1 معجمًا', `${label}: عدد المعاجم = 1 معجمًا (فعليًا ${statValues[0] || '—'})`);
+  check(statValues.length === 1 && statValues[0] === 'معجم واحد', `${label}: عدد المعاجم = معجم واحد (فعليًا ${statValues[0] || '—'})`);
 });
 check(!compareDiff.hidden && compareDiff.textContent.includes('اخترتَ الجذر نفسه'), 'تنبيه الجذر نفسه يظهر عند اختيار الجذر نفسه في الجانبين');
 
@@ -304,12 +313,14 @@ if (cardA) {
   check(cardText(cardA, 'cmp-letters') === 'الحروف: ك - ت - ب', 'ك-ت-ب: الحروف');
   const st = cardStats(cardA);
   check(st['وروده في القرآن'] === '319 مرة', `ك-ت-ب: وروده في القرآن 319 مرة (فعليًا ${st['وروده في القرآن'] || '—'})`);
-  check(st['عدد المشتقات'] === '6 مشتقًا', `ك-ت-ب: عدد المشتقات 6 (فعليًا ${st['عدد المشتقات'] || '—'})`);
-  check(st['عدد المعاجم'] === '5 معجمًا', `ك-ت-ب: عدد المعاجم 5 (فعليًا ${st['عدد المعاجم'] || '—'})`);
+  check(st['عدد المشتقات'] === '6 مشتقات', `ك-ت-ب: عدد المشتقات 6 (فعليًا ${st['عدد المشتقات'] || '—'})`);
+  check(st['عدد المعاجم'] === '5 معاجم', `ك-ت-ب: عدد المعاجم 5 (فعليًا ${st['عدد المعاجم'] || '—'})`);
   check(cardText(cardA, 'cmp-gloss') === 'الكتابة والتدوين والفرض', 'ك-ت-ب: المعنى الموثّق');
   const q = cardText(cardA, 'cmp-quote-text');
   check(q && q.includes('الكِتابُ: معروف'), 'ك-ت-ب: الاقتباس من لسان العرب');
   check(cardText(cardA, 'cmp-quote-book') === 'المصدر: لسان العرب', 'ك-ت-ب: اسم الكتاب تحت الاقتباس');
+  const qEl = findAll(cardA, (x) => x.className === 'cmp-quote-text')[0];
+  check(qEl && qEl.getAttribute('dir') === undefined, 'ك-ت-ب: الاقتباس العربي بلا dir="ltr" — يبقى RTL');
   console.log('--- بطاقة ك-ت-ب ---\n' + serialize(cardA));
 }
 if (cardB) {
@@ -318,7 +329,7 @@ if (cardB) {
   const st = cardStats(cardB);
   check(st['وروده في القرآن'] === '854 مرة', `ع-ل-م: وروده في القرآن 854 مرة (فعليًا ${st['وروده في القرآن'] || '—'})`);
   check(st['عدد المشتقات'] === '12 مشتقًا', `ع-ل-م: عدد المشتقات 12 (فعليًا ${st['عدد المشتقات'] || '—'})`);
-  check(st['عدد المعاجم'] === '5 معجمًا', `ع-ل-م: عدد المعاجم 5 (فعليًا ${st['عدد المعاجم'] || '—'})`);
+  check(st['عدد المعاجم'] === '5 معاجم', `ع-ل-م: عدد المعاجم 5 (فعليًا ${st['عدد المعاجم'] || '—'})`);
   check(cardText(cardB, 'cmp-gloss') === 'المعرفة والإدراك واليقين', 'ع-ل-م: المعنى الموثّق');
   const q = cardText(cardB, 'cmp-quote-text');
   check(q && q.includes('من صفات الله'), 'ع-ل-م: الاقتباس من لسان العرب');

@@ -31,6 +31,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import vm from 'node:vm';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const dataPath = join(__dirname, '..', 'data', 'roots.json');
@@ -765,6 +766,46 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
   function dvMapPos(pos) {
     return DERIV_POS_MAP[pos] || pos;
   }
+  // — المطابِق بالعكس من نواة المحلل في index.html (لإعادة حساب
+  //   كل pattern مستقلًا عن سكربت البناء) —
+  const dvReverse = (() => {
+    let reverseWeight = null;
+    let weights = null;
+    try {
+      const dvHtml = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
+      const dvAm = dvHtml.match(/\/\* ANALYZER-START \*\/([\s\S]*?)\/\* ANALYZER-END \*\//);
+      if (!dvAm) {
+        errors.push(`${dvWhere}: علامتا ANALYZER-START/END غير موجودتين في index.html — لا يمكن إعادة حساب الأوزان`);
+      } else {
+        const dvCtx = { console };
+        vm.createContext(dvCtx);
+        vm.runInContext(dvAm[1], dvCtx);
+        weights = dvCtx.ANALYZER_WEIGHTS;
+        const { analyzerNormalize, analyzerStripCombos, analyzerMatchWeight, analyzerRootKey, analyzerIsParticle } = dvCtx;
+        reverseWeight = (word, rootHyph) => {
+          const w = analyzerNormalize(word);
+          if (!w || w.length < 3) return null;
+          if (analyzerIsParticle(w)) return null;
+          const wantKey = analyzerRootKey(rootHyph.split('-'));
+          const combos = analyzerStripCombos(w);
+          for (const weightName of weights) {
+            const weight = analyzerNormalize(weightName);
+            for (const combo of combos) {
+              const caps = analyzerMatchWeight(combo.rest, weight);
+              if (!caps) continue;
+              if (analyzerRootKey(caps) === wantKey) return weightName;
+            }
+          }
+          return null;
+        };
+      }
+    } catch (e) {
+      errors.push(`${dvWhere}: تعذّر استخراج نواة المحلل لإعادة حساب الأوزان (${e.message})`);
+    }
+    return { reverseWeight, weights };
+  })();
+  const dvReverseWeight = dvReverse.reverseWeight;
+  const dvWeights = dvReverse.weights;
   function dvConvertLemma(lemma) {
     let out = '';
     const L = lemma.length;
@@ -916,7 +957,7 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
       let words = expected.get(arumahHyph);
       if (!words) { words = new Map(); expected.set(arumahHyph, words); }
       let en = words.get(word);
-      if (!en) { en = { count: 0, firstVerse, posMax: new Map(), posSeen: [] }; words.set(word, en); }
+      if (!en) { en = { count: 0, firstVerse, posMax: new Map(), posSeen: [], pattern: dvReverseWeight ? dvReverseWeight(word, arumahHyph) : null }; words.set(word, en); }
       en.count += count;
       if (dvVerseEarlier(firstVerse, en.firstVerse)) en.firstVerse = firstVerse;
       if (!en.posMax.has(pos)) { en.posMax.set(pos, count); en.posSeen.push(pos); }
@@ -926,6 +967,8 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
     let mergedRoots = 0;
     let over12 = 0;
     let maxLemmas = 0;
+    let wordsWithPattern = 0;
+    const patternsByWeight = {};
     const lost = [...preMatched].filter((r) => !expected.has(r)).sort();
     for (const [root, words] of expected) {
       totalLemmas += words.size;
@@ -938,12 +981,24 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
           return d !== 0 ? d : en.posSeen.indexOf(p1) - en.posSeen.indexOf(p2);
         });
         en.pos = posList.join(' · ');
+        if (en.pattern) {
+          wordsWithPattern++;
+          patternsByWeight[en.pattern] = (patternsByWeight[en.pattern] || 0) + 1;
+        }
       }
+    }
+    let biggestWeight = null;
+    let biggestCount = 0;
+    for (const [w, c] of Object.entries(patternsByWeight)) {
+      if (c > biggestCount) { biggestCount = c; biggestWeight = w; }
     }
     expectedMeta = {
       totalSourceRoots: 1642, matchedRoots: expected.size, totalLemmas,
       excludedRows: expectedExcluded.rows, excludedByChar: expectedExcluded.byChar,
       mergedDuplicateRoots: mergedRoots, rootsOver12: over12, maxLemmas, lostRoots: lost,
+      wordsWithPattern, wordsWithoutPattern: totalLemmas - wordsWithPattern,
+      weightsUsed: Object.keys(patternsByWeight).length,
+      biggestWeight, biggestCount, patternsByWeight,
     };
   } catch (e) {
     errors.push(`${dvWhere}: تعذّر إعادة حساب المخرجات المتوقعة من ملفات المصدر CSV (${e.message})`);
@@ -1025,6 +1080,22 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
           || meta.rootsOver12 !== expectedMeta.rootsOver12 || meta.maxLemmas !== expectedMeta.maxLemmas
           || JSON.stringify(meta.lostRoots) !== JSON.stringify(expectedMeta.lostRoots)) {
           errors.push(`${dvWhere}: أرقام meta لا تطابق إعادة الحساب المستقلة من ملفات CSV (${JSON.stringify(expectedMeta)})`);
+        }
+        // — أرقام الأوزان في meta تطابق إعادة الحساب بالمطابِق بالعكس —
+        if (meta.wordsWithPattern !== expectedMeta.wordsWithPattern
+          || meta.wordsWithoutPattern !== expectedMeta.wordsWithoutPattern
+          || meta.weightsUsed !== expectedMeta.weightsUsed
+          || meta.biggestWeight !== expectedMeta.biggestWeight
+          || meta.biggestCount !== expectedMeta.biggestCount) {
+          errors.push(`${dvWhere}: أرقام الأوزان في meta لا تطابق إعادة الحساب (المخزَّن: ${meta.wordsWithPattern} بوزن / ${meta.wordsWithoutPattern} بلا وزن / ${meta.weightsUsed} وزنًا / الأكبر «${meta.biggestWeight}» ${meta.biggestCount} — المتوقع: ${expectedMeta.wordsWithPattern} / ${expectedMeta.wordsWithoutPattern} / ${expectedMeta.weightsUsed} / «${expectedMeta.biggestWeight}» ${expectedMeta.biggestCount})`);
+        }
+        const expPbw = expectedMeta.patternsByWeight || {};
+        const metaPbw = meta.patternsByWeight || {};
+        const pbwKeys = new Set([...Object.keys(expPbw), ...Object.keys(metaPbw)]);
+        let pbwBad = false;
+        pbwKeys.forEach((w) => { if (expPbw[w] !== metaPbw[w]) pbwBad = true; });
+        if (pbwBad) {
+          errors.push(`${dvWhere}: meta.patternsByWeight لا يطابق إعادة الحساب (${JSON.stringify(metaPbw)} — المتوقع ${JSON.stringify(expPbw)})`);
         }
       }
     }
@@ -1174,12 +1245,15 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
                 errors.push(`${lw}: أول آية «${lm.firstVerse}» ليست في فهرس آيات الجذر «${entry.root}» — رابط الكلمة لن يعمل`);
               }
             }
+            if (lm.pattern !== undefined && typeof lm.pattern !== 'string') {
+              errors.push(`${lw}: الحقل «pattern» يجب أن يكون نصًا أو غائبًا (القيمة الحالية: ${JSON.stringify(lm.pattern)})`);
+            }
             if (expWords) {
               const exp = expWords.get(lm.word);
               if (!exp) {
                 errors.push(`${lw}: الكلمة «${lm.word}» ليست في إعادة حساب ملفات المصدر لهذا الجذر — كلمة زائدة أو تحويل خاطئ`);
-              } else if (lm.count !== exp.count || lm.pos !== exp.pos || lm.firstVerse !== exp.firstVerse) {
-                errors.push(`${lw}: الكلمة «${lm.word}» لا تطابق إعادة الحساب من المصدر — المتوقع count ${exp.count}، pos «${exp.pos}»، firstVerse ${exp.firstVerse}`);
+              } else if (lm.count !== exp.count || lm.pos !== exp.pos || lm.firstVerse !== exp.firstVerse || (lm.pattern || null) !== (exp.pattern || null)) {
+                errors.push(`${lw}: الكلمة «${lm.word}» لا تطابق إعادة الحساب من المصدر — المتوقع count ${exp.count}، pos «${exp.pos}»، firstVerse ${exp.firstVerse}، pattern «${exp.pattern || 'بلا وزن'}» (المخزَّن «${lm.pattern || 'بلا وزن'}»)`);
               }
             }
             derivStats.lemmas++;
@@ -1277,6 +1351,21 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
     if (html.includes('lm.verseCount') || html.includes('lm.topForm')) {
       errors.push(`${dvWhere}: كود عرض المشتقات يقرأ verseCount أو topForm — كلاهما ممنوع`);
     }
+    // — تجميع المشتقات تحت وزنها في صفحة الجذر (مرحلة الأوزان):
+    //   مجموعات حسب الوزن، «بدون وزن» في الآخر، زر صغير جنب كل
+    //   وزن يفتح صفحة الأوزان على الوزن ده —
+    if (!html.includes('derivative-group')) {
+      errors.push(`${dvWhere}: تجميع المشتقات حسب الوزن مفقود من index.html (العلامة derivative-group)`);
+    }
+    if (!html.includes('بدون وزن')) {
+      errors.push(`${dvWhere}: مجموعة «بدون وزن» في الآخر مفقودة من index.html`);
+    }
+    if (!html.includes('weight-link-btn')) {
+      errors.push(`${dvWhere}: زر «الأوزان» جنب كل وزن مفقود من index.html (العلامة weight-link-btn)`);
+    }
+    if (!html.includes('openWeights(g.pattern)')) {
+      errors.push(`${dvWhere}: زر الوزن لا يفتح صفحة الأوزان على الوزن ده (openWeights(g.pattern))`);
+    }
     // — بديل البحث بالكلمة عبر المحلل: صندوق «الكلمة دي من جذر»
     //   يُخفي «مفيش نتائج» والاقتراحات عند ظهوره، بنفس دالة
     //   analyzeText لا نسخة منها، ويُستدعى فقط عند غياب المطابقة
@@ -1366,11 +1455,239 @@ let compareStats = { available: 0, excluded: 0 };
     if (!html.includes('(d.forms || []).forEach')) {
       errors.push(`${cmpWhere}: قراءة forms في صفحة الجذر ليست دفاعية ((d.forms || []).forEach)`);
     }
-    if (!html.includes("(d.forms || []).length + ' مشتقات'")) {
+    if (!html.includes("(d.forms || []).length")) {
       errors.push(`${cmpWhere}: قراءة عدد المشتقات في صفحة الجذر ليست دفاعية ((d.forms || []).length)`);
+    }
+    if (!html.includes("arabicCount((d.forms || []).length, COUNT_FORMS.derivative)")) {
+      errors.push(`${cmpWhere}: عدد المشتقات في صفحة الجذر لا يُصاغ عبر arabicCount — الصياغة القديمة «N مشتقًا» خطأ للعدد 6`);
+    }
+    if (!html.includes('applyBidi(quoteText')) {
+      errors.push(`${cmpWhere}: اقتباس المقارنة لا يُمرَّر عبر applyBidi — اقتباس إنجليزي مثل ب-ط-و يظهر بترتيب ثنائي الاتجاه مختلط`);
     }
   } catch (e) {
     errors.push(`${cmpWhere}: تعذّر قراءة index.html (${e.message})`);
+  }
+}
+
+// — الأوزان (data/weights.json) —
+const WEIGHTS_TABLE = ['استفعال', 'افتعال', 'مفاعلة', 'تفعيل', 'انفعال', 'مفعول', 'فاعل', 'مفاعل', 'أفعال', 'أفعلاء', 'مفعلة', 'مفعل', 'تفعل', 'فعل', 'فعلة'];
+let weightsStats = { weights: 0, with: 0, without: 0, biggest: null, biggestCount: 0 };
+{
+  const wWhere = 'الأوزان (data/weights.json)';
+  let wRaw = null;
+  try {
+    wRaw = readFileSync(join(__dirname, '..', 'data', 'weights.json'), 'utf8');
+  } catch (e) {
+    errors.push(`${wWhere}: ملف data/weights.json مفقود — ابنِه بـ scripts/build-weights.mjs (${e.message})`);
+  }
+  let wData = null;
+  if (wRaw !== null) {
+    try {
+      wData = JSON.parse(wRaw);
+    } catch (e) {
+      errors.push(`${wWhere}: ملف data/weights.json ليس JSON صالحًا: ${e.message}`);
+    }
+  }
+  // — العدد الفعلي لكل وزن من ملفات المشتقات نفسها —
+  const wActual = new Map();
+  const wLemmaByRoot = new Map();
+  try {
+    for (const f of readdirSync(DERIV_DIR)) {
+      if (f === 'index.json') continue;
+      const list = JSON.parse(readFileSync(join(DERIV_DIR, f), 'utf8'));
+      for (const entry of list) {
+        if (!entry || !Array.isArray(entry.lemmas)) continue;
+        wLemmaByRoot.set(entry.root, entry.lemmas);
+        for (const lm of entry.lemmas) {
+          if (lm && typeof lm.pattern === 'string') {
+            wActual.set(lm.pattern, (wActual.get(lm.pattern) || 0) + 1);
+          }
+        }
+      }
+    }
+  } catch (e) {
+    errors.push(`${wWhere}: تعذّر إعادة حساب أعداد الأوزان من ملفات المشتقات (${e.message})`);
+  }
+  if (wData) {
+    const meta = wData.meta || {};
+    const dm = derivIndex && derivIndex.meta ? derivIndex.meta : {};
+    if (meta.totalWords !== dm.totalLemmas) {
+      errors.push(`${wWhere}: meta.totalWords هو ${meta.totalWords} — المتوقع إجمالي كلمات المشتقات ${dm.totalLemmas}`);
+    }
+    if (meta.withPattern !== dm.wordsWithPattern || meta.withoutPattern !== dm.wordsWithoutPattern) {
+      errors.push(`${wWhere}: meta.withPattern / meta.withoutPattern (${meta.withPattern} / ${meta.withoutPattern}) لا يطابقان meta في المشتقات (${dm.wordsWithPattern} / ${dm.wordsWithoutPattern})`);
+    }
+    if (meta.weightsUsed !== dm.weightsUsed || meta.biggestWeight !== dm.biggestWeight || meta.biggestCount !== dm.biggestCount) {
+      errors.push(`${wWhere}: meta (الأوزان ${meta.weightsUsed} / الأكبر «${meta.biggestWeight}» ${meta.biggestCount}) لا يطابق meta في المشتقات (${dm.weightsUsed} / «${dm.biggestWeight}» ${dm.biggestCount})`);
+    }
+    if (!Array.isArray(wData.weights)) {
+      errors.push(`${wWhere}: الحقل «weights» مفقود أو ليس مصفوفة`);
+    } else {
+      weightsStats = { weights: wData.weights.length, with: meta.withPattern || 0, without: meta.withoutPattern || 0, biggest: meta.biggestWeight || null, biggestCount: meta.biggestCount || 0 };
+      let prevCount = Infinity;
+      const seenW = new Set();
+      wData.weights.forEach((w, wi) => {
+        const ww = `${wWhere} — وزن رقم ${wi + 1}${w && w.weight ? ` «${w.weight}»` : ''}`;
+        if (!w || typeof w.weight !== 'string' || !WEIGHTS_TABLE.includes(w.weight)) {
+          errors.push(`${ww}: الوزن «${w && w.weight}» ليس في جدول أوزان المحلل`);
+          return;
+        }
+        if (seenW.has(w.weight)) {
+          errors.push(`${ww}: الوزن مكرر في الملف المجمّع`);
+        }
+        seenW.add(w.weight);
+        if (w.count !== (wActual.get(w.weight) || 0)) {
+          errors.push(`${ww}: العدد ${w.count} لا يطابق إعادة الحساب من ملفات المشتقات (${wActual.get(w.weight) || 0})`);
+        }
+        if (w.count > prevCount) {
+          errors.push(`${ww}: الأوزان ليست مرتبة بالأكثر كلمات أولًا (${w.count} بعد ${prevCount})`);
+        }
+        prevCount = w.count;
+        if (w.meaning === undefined) {
+          errors.push(`${ww}: الحقل «meaning» مفقود — سطر معنى أو null إن لم يكن المعنى متأكدًا`);
+        } else if (w.meaning !== null) {
+          if (typeof w.meaning !== 'string' || w.meaning.trim() === '' || w.meaning.includes('\n')) {
+            errors.push(`${ww}: المعنى يجب أن يكون سطرًا واحدًا غير فارغ أو null`);
+          }
+        } else if (w.weight !== 'فعلة') {
+          errors.push(`${ww}: المعنى null — الوزن الوحيد بلا معنى متأكد هو «فعلة»`);
+        }
+        if (!Array.isArray(w.examples) || w.examples.length < 1 || w.examples.length > 3) {
+          errors.push(`${ww}: الأمثلة يجب أن تكون 1–3 (الفعلي: ${Array.isArray(w.examples) ? w.examples.length : 'ليست مصفوفة'})`);
+        } else {
+          w.examples.forEach((ex, ei) => {
+            const exw = `${ww} — مثال رقم ${ei + 1}`;
+            const lemmas = ex && typeof ex.root === 'string' ? wLemmaByRoot.get(ex.root) : null;
+            const lm = lemmas ? lemmas.find((x) => x.word === ex.word) : null;
+            if (!lm) {
+              errors.push(`${exw}: المثال «${ex && ex.word}» (${ex && ex.root}) ليس كلمة حقيقية في مشتقات هذا الجذر — مثال مخترع`);
+            } else if (lm.pattern !== w.weight) {
+              errors.push(`${exw}: المثال «${ex.word}» وزنه المخزَّن «${lm.pattern || 'بلا وزن'}» لا «${w.weight}»`);
+            }
+          });
+        }
+      });
+      if (seenW.size !== wActual.size) {
+        errors.push(`${wWhere}: الأوزان في الملف المجمّع (${[...seenW].join('، ')}) لا تطابق الأوزان المستخدمة في المشتقات (${[...wActual.keys()].join('، ')})`);
+      }
+    }
+  }
+  // — واجهة صفحة الأوزان في index.html —
+  try {
+    const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
+    for (const marker of [
+      ['id="weightsBtn"', 'زر «الأوزان» في القائمة الرئيسية'],
+      ['id="weightsView"', 'عرض صفحة «الأوزان»'],
+      ['function openWeights', 'دالة openWeights'],
+      ['function loadWeights', 'دالة loadWeights (تحميل كسول للملف المجمّع فقط)'],
+      ["fetch('data/weights.json')", 'تحميل data/weights.json'],
+      ['weight-card', 'بطاقة الوزن'],
+      ['weight-examples', 'أمثلة الوزن'],
+    ]) {
+      if (!html.includes(marker[0])) {
+        errors.push(`${wWhere}: ${marker[1]} مفقود من index.html (العلامة ${marker[0]})`);
+      }
+    }
+    if (html.includes("fetch('data/derivatives/") && html.includes('openWeights') && html.includes('weightsList')) {
+      // لا كشف هنا — تحميل المشتقات من صفحة الجذر فقط؛ صفحة الأوزان لا تجلبها
+    }
+  } catch (e) {
+    errors.push(`${wWhere}: تعذّر قراءة index.html (${e.message})`);
+  }
+}
+
+// — صياغة الأعداد واتجاه النص في index.html —
+{
+  const cbWhere = 'صياغة الأعداد واتجاه النص (index.html)';
+  try {
+    const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
+    // — صياغة العدد القديمة الخاطئة يجب أن تختفي تمامًا —
+    const oldCountForms = [
+      "1 معجمًا", "5 معجمًا", "6 مشتقًا",
+      "+ ' معجمًا'", "+ ' مشتقًا'", "+ ' مرة'", "+ ' مشتقات'", "+ ' جذور'", "+ ' كلمات'",
+      "+ ' جذرًا تبقّى'", "+ ' مرات'",
+    ];
+    oldCountForms.forEach((bad) => {
+      if (html.includes(bad)) {
+        errors.push(`${cbWhere}: الصياغة القديمة الخاطئة «${bad}» ما زالت في index.html — استخدم arabicCount`);
+      }
+    });
+    // — اختبارات وحدة لـ arabicCount + COUNT_FORMS + isMostlyLatin
+    //   المستخرجة حرفيًا من index.html —
+    const extractFrom = (src, startIdx) => {
+      let i = src.indexOf('{', startIdx);
+      if (i === -1) throw new Error('no opening brace');
+      let depth = 0;
+      let inStr = null;
+      let inLineComment = false;
+      let inBlockComment = false;
+      for (; i < src.length; i++) {
+        const ch = src[i];
+        const nx = src[i + 1];
+        if (inLineComment) { if (ch === '\n') inLineComment = false; continue; }
+        if (inBlockComment) { if (ch === '*' && nx === '/') { inBlockComment = false; i++; } continue; }
+        if (inStr) { if (ch === '\\') { i++; continue; } if (ch === inStr) inStr = null; continue; }
+        if (ch === '/' && nx === '/') { inLineComment = true; i++; continue; }
+        if (ch === '/' && nx === '*') { inBlockComment = true; i++; continue; }
+        if (ch === "'" || ch === '"' || ch === '`') { inStr = ch; continue; }
+        if (ch === '{') depth++;
+        else if (ch === '}') { depth--; if (depth === 0) return src.slice(startIdx, i + 1); }
+      }
+      throw new Error('unbalanced braces');
+    };
+    const extractFunction = (src, name) => {
+      const idx = src.indexOf('function ' + name + '(');
+      if (idx === -1) throw new Error('function ' + name + ' not found');
+      return extractFrom(src, idx);
+    };
+    const extractVar = (src, name) => {
+      const idx = src.indexOf('var ' + name + ' =');
+      if (idx === -1) throw new Error('var ' + name + ' not found');
+      return extractFrom(src, idx);
+    };
+    const cbCtx = { console };
+    vm.createContext(cbCtx);
+    vm.runInContext([
+      extractFunction(html, 'arabicCount'),
+      extractVar(html, 'COUNT_FORMS'),
+      extractFunction(html, 'isMostlyLatin'),
+      extractFunction(html, 'applyBidi'),
+    ].join('\n\n'), cbCtx);
+    const { arabicCount, COUNT_FORMS, isMostlyLatin } = cbCtx;
+    const countCases = [
+      [1, 'lexicon', 'معجم واحد'], [2, 'lexicon', 'معجمان'], [5, 'lexicon', '5 معاجم'], [12, 'lexicon', '12 معجمًا'],
+      [1, 'derivative', 'مشتق واحد'], [2, 'derivative', 'مشتقان'], [6, 'derivative', '6 مشتقات'], [12, 'derivative', '12 مشتقًا'],
+      [1, 'time', 'مرة واحدة'], [2, 'time', 'مرتان'], [3, 'time', '3 مرات'], [10, 'time', '10 مرات'], [12, 'time', '12 مرة'], [319, 'time', '319 مرة'], [854, 'time', '854 مرة'],
+      [1, 'root', 'جذر واحد'], [2, 'root', 'جذران'], [5, 'root', '5 جذور'], [12, 'root', '12 جذرًا'],
+      [1, 'word', 'كلمة واحدة'], [2, 'word', 'كلمتان'], [5, 'word', '5 كلمات'], [12, 'word', '12 كلمةً'],
+    ];
+    countCases.forEach(([n, kind, want]) => {
+      const got = arabicCount(n, COUNT_FORMS[kind]);
+      if (got !== want) {
+        errors.push(`${cbWhere}: arabicCount(${n}, ${kind}) = «${got}» — المتوقع «${want}»`);
+      }
+    });
+    if (isMostlyLatin('بطو or بطى 1 بَطَا, aor. is said by Z and Meyd to signify He') !== true) {
+      errors.push(`${cbWhere}: isMostlyLatin لم يصنّف اقتباس ب-ط-و الإنجليزي كلاتيني`);
+    }
+    if (isMostlyLatin('الكِتابُ: معروف، والجمع كُتُبٌ وكُتْبٌ.') !== false) {
+      errors.push(`${cbWhere}: isMostlyLatin صنّف اقتباسًا عربيًا كلاتيني`);
+    }
+    // — كل اقتباس على الموقع يُمرَّر عبر applyBidi (المعاجم،
+    //   المعاني الموثّقة، المحطات، المقارنة) —
+    for (const call of ['applyBidi(textEl', 'applyBidi(qText', 'applyBidi(tqText', 'applyBidi(quoteText']) {
+      if (!html.includes(call)) {
+        errors.push(`${cbWhere}: الاقتباسات لا تُمرَّر كلها عبر applyBidi — مفقود الاستدعاء ${call}`);
+      }
+    }
+    if (!html.includes('function applyBidi') || !html.includes('function isMostlyLatin')) {
+      errors.push(`${cbWhere}: دالتا applyBidi / isMostlyLatin مفقودتان من index.html`);
+    }
+    if (!html.includes('function arabicCount') || !html.includes('COUNT_FORMS')) {
+      errors.push(`${cbWhere}: دالة arabicCount / جدول COUNT_FORMS مفقودان من index.html`);
+    }
+  } catch (e) {
+    errors.push(`${cbWhere}: تعذّر فحص صياغة الأعداد واتجاه النص (${e.message})`);
   }
 }
 
@@ -1393,5 +1710,7 @@ console.log(`  فهرس صيغ الكلمات: ${wordIndex ? Object.keys(wordInd
 console.log(`  المعاجم: ${lexiconStats.roots} جذرًا في ${lexiconStats.files} ملف حرف — ${lexiconStats.excerpts} اقتباسًا (${lexiconStats.truncated} مقصوصًا بـ«…»، ${lexiconStats.english} إنجليزيًا) — كل اقتباس من كتاب معروف بلا تكرار، ونصه ≤400 حرف + «…»، ومصدره رابط أصلي، والكتب العربية بترتيب العرض، ولا «مراجَع» في واجهة المعاجم.`);
 console.log(`  المقارنة: ${compareStats.available} جذرًا متاحًا في القائمة (اتحاد المعاجم أو المشتقات أو عدد القرآن) — ${compareStats.excluded} جذرًا بلا أي محتوى مستبعَدًا — البطاقة تعرض المتاح فعلًا فقط بلا سطر فارغ، والاقتباس أول 100 حرف من أول اقتباس معجمي باسم كتابه، ولا جملة «الفرق الدلالي» مولّدة.`);
 console.log(`  المشتقات: ${derivStats.roots} جذرًا في ${derivStats.files} ملف حرف — ${derivStats.lemmas} كلمة مدمجة (${derivStats.over12} جذرًا بأكثر من 12 كلمة) — عدّ الهمزات (كلمات مميزة): ${derivIndex && derivIndex.meta && derivIndex.meta.hamzaWords ? Object.entries(derivIndex.meta.hamzaWords).map(([h, n]) => `${h} ${n}`).join('، ') : 'غير مسجّل'} — كل كلمة معجمية مجرّدة من تحويل lemma بباكوالتر مع حفظ الهمزات (word و pos و count و firstVerse مطابقة لإعادة الحساب المستقلة من ملفات المصدر، بلا verseCount إطلاقًا)، والكلمات الثماني المطلوبة موجودة، ولا كلمة بهمزة ممسوحة، وكل firstVerse آية موجودة في فهرس آيات جذره، والكلمات مرتبة بالعدد تنازليًا.`);
+console.log(`  الأوزان: ${weightsStats.weights} وزنًا مستخدمًا — ${weightsStats.with} كلمة بوزن و${weightsStats.without} كلمة بلا وزن — أكبر وزن «${weightsStats.biggest}» (${weightsStats.biggestCount} كلمة) — كل pattern مخزَّن يطابق المطابِق بالعكس حرفيًا من نواة المحلل في index.html (بلا وزن مخترع وبلا وزن مفقود)، والملف المجمّع data/weights.json يطابق ملفات المشتقات عددًا وأمثلةً وترتيبًا.`);
+console.log(`  صياغة الأعداد واتجاه النص: دالة arabicCount واحدة تحكم كل الأعداد في الموقع (1 «X واحد»، 2 «Xان»، 3–10 جمع، 11+ مفرد منصوب)، ولا صياغة قديمة خاطئة في index.html — وكل اقتباس يُمرَّر عبر applyBidi: اللاتيني الأغلب dir="ltr" ومحاذاة يسار، والعربي يبقى RTL.`);
 console.log('✓ صفر أخطاء — الجذور الموثّقة مكتملة: root و gloss، و3 senses (source/text/quote/quoteType) لكل جذر، وكل form مكتمل، وtimeline من 4 محطات (era/meaning/source/quote/quoteType)، وquranCount رقم، ولا حقل فارغ، ولا معنى أو محطة منسوبة لمعجم بدون quote، وكل quoteType قيمته «حرفي» أو «بالمعنى» ولا ادّعاء حرفي بلا نصّ. والجذور الأساسية سليمة البنية (root وletters وkind) بلا أي محتوى مولّد — وquranCount فيها، حيث وُجد، رقم مستورد من «المدوّنة القرآنية».');
 process.exit(0);
