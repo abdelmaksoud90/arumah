@@ -32,6 +32,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
+import { strictReverseWeight, STRICT_WEIGHTS, MANDATORY_TESTS } from './strict-weights.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const dataPath = join(__dirname, '..', 'data', 'roots.json');
@@ -766,50 +767,21 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
   function dvMapPos(pos) {
     return DERIV_POS_MAP[pos] || pos;
   }
-  // — المطابِق بالعكس من نواة المحلل في index.html (لإعادة حساب
-  //   كل pattern مستقلًا عن سكربت البناء) —
-  const dvReverse = (() => {
-    let reverseWeight = null;
-    let weights = null;
-    try {
-      const dvHtml = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
-      const dvAm = dvHtml.match(/\/\* ANALYZER-START \*\/([\s\S]*?)\/\* ANALYZER-END \*\//);
-      if (!dvAm) {
-        errors.push(`${dvWhere}: علامتا ANALYZER-START/END غير موجودتين في index.html — لا يمكن إعادة حساب الأوزان`);
-      } else {
-        const dvCtx = { console };
-        vm.createContext(dvCtx);
-        vm.runInContext(dvAm[1], dvCtx);
-        weights = dvCtx.ANALYZER_WEIGHTS;
-        const { analyzerNormalize, analyzerStripCombos, analyzerMatchWeight, analyzerRootKey, analyzerIsParticle } = dvCtx;
-        reverseWeight = (word, rootHyph) => {
-          const w = analyzerNormalize(word);
-          if (!w || w.length < 3) return null;
-          if (analyzerIsParticle(w)) return null;
-          const wantKey = analyzerRootKey(rootHyph.split('-'));
-          const combos = analyzerStripCombos(w);
-          for (const weightName of weights) {
-            const weight = analyzerNormalize(weightName);
-            for (const combo of combos) {
-              const caps = analyzerMatchWeight(combo.rest, weight);
-              if (!caps) continue;
-              if (analyzerRootKey(caps) === wantKey) return weightName;
-            }
-          }
-          return null;
-        };
-      }
-    } catch (e) {
-      errors.push(`${dvWhere}: تعذّر استخراج نواة المحلل لإعادة حساب الأوزان (${e.message})`);
-    }
-    return { reverseWeight, weights };
-  })();
-  const dvReverseWeight = dvReverse.reverseWeight;
-  const dvWeights = dvReverse.weights;
+  // — المطابِق الصارم (scripts/strict-weights.mjs) لإعادة حساب
+  //   كل pattern مستقلًا عن سكربت البناء — المصدر الوحيد للحقيقة
+  //   هنا وفي البناء معًا. محلل «حلّل نص» الأمامي لا يُستخدم
+  //   إطلاقًا في استخراج الأوزان (جدوله وقاعدة تخطّيه منفصلان). —
+  const dvReverseWeight = strictReverseWeight;
+  const dvWeights = STRICT_WEIGHTS;
   function dvConvertLemma(lemma) {
     let out = '';
     const L = lemma.length;
     let i = 0;
+    // letters/doubled: مرآة مطابقة لـ convertLemma في
+    // build-derivatives.mjs — عدد الحروف المكتوبة حتى الآن،
+    // وفهارس الحروف المشدّدة (شدة الحرف الأول تُتجاهل كإدغام).
+    let letters = 0;
+    const doubled = [];
     const isLetter = (ch) => Object.prototype.hasOwnProperty.call(DERIV_BUCKWALTER, ch);
     const lookBack = (pos) => {
       let j = pos - 1;
@@ -822,12 +794,15 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
     };
     while (i < L) {
       const ch = lemma[i];
-      if (DV_DROP_VOWELS.has(ch) || ch === '_') { i++; continue; }
+      if (DV_DROP_VOWELS.has(ch) || ch === '_') {
+        if (ch === '~' && letters > 1) doubled.push(letters - 1);
+        i++; continue;
+      }
       if (ch === '`') {
         const nx = lemma[i + 1];
         if (nx === '^') { i += 2; continue; }
         if (nx === '#') { i += 1; continue; }
-        out += 'ا'; i++; continue;
+        out += 'ا'; letters++; i++; continue;
       }
       if (ch === '^') {
         if (lemma[i - 1] === 'A') {
@@ -840,11 +815,11 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
       }
       if (ch === '#') {
         const { first, letter } = lookBack(i);
-        if (first === 'i' || letter === 'y') { out += 'ئ'; i++; continue; }
+        if (first === 'i' || letter === 'y') { out += 'ئ'; letters++; i++; continue; }
         let k = i + 1;
         while (k < L && DV_FWD_SKIP.has(lemma[k])) k++;
         const nextLetter = k < L ? lemma[k] : null;
-        if (nextLetter === 'A') { out += 'آ'; i = k + 1; continue; }
+        if (nextLetter === 'A') { out += 'آ'; letters++; i = k + 1; continue; }
         let m = i + 1;
         let firstVowel = null;
         while (m < L && (DV_DROP_VOWELS.has(lemma[m]) || lemma[m] === '_')) {
@@ -852,22 +827,22 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
           m++;
         }
         const follLetter = m < L ? lemma[m] : null;
-        if (firstVowel === 'u') { out += 'ؤ'; i++; continue; }
-        if (follLetter === 'w') { out += 'ؤ'; i++; continue; }
-        out += 'أ'; i++; continue;
+        if (firstVowel === 'u') { out += 'ؤ'; letters++; i++; continue; }
+        if (follLetter === 'w') { out += 'ؤ'; letters++; i++; continue; }
+        out += 'أ'; letters++; i++; continue;
       }
       if (ch === "'") {
         let k = i + 1;
         while (k < L && 'auio'.includes(lemma[k])) k++;
-        if (lemma[k] === 'A') { out += 'آ'; i = k + 1; continue; }
-        out += 'ء'; i++; continue;
+        if (lemma[k] === 'A') { out += 'آ'; letters++; i = k + 1; continue; }
+        out += 'ء'; letters++; i++; continue;
       }
-      if (isLetter(ch)) { out += DERIV_BUCKWALTER[ch]; i++; continue; }
+      if (isLetter(ch)) { out += DERIV_BUCKWALTER[ch]; letters++; i++; continue; }
       return { bad: ch };
     }
     out = [...out].filter((c) => !DV_STRIP11.has(c)).join('');
     out = out.replace(/ٱ/g, 'ا');
-    return { word: out };
+    return { word: out, doubled };
   }
   function dvVerseEarlier(a, b) {
     const pa = String(a).split(':').map(Number);
@@ -957,7 +932,12 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
       let words = expected.get(arumahHyph);
       if (!words) { words = new Map(); expected.set(arumahHyph, words); }
       let en = words.get(word);
-      if (!en) { en = { count: 0, firstVerse, posMax: new Map(), posSeen: [], pattern: dvReverseWeight ? dvReverseWeight(word, arumahHyph) : null }; words.set(word, en); }
+      // الوزن لا يُحسَب عند أول صف: الشدة تُجمَع باتحاد صفوف
+      // الكلمة المدمجة — بالغلبة لا بمجرد الوجود (مثل البناء
+      // تمامًا) — ويُحسَب الوزن بعد الدمج في الحلقة اللاحقة.
+      if (!en) { en = { count: 0, firstVerse, posMax: new Map(), posSeen: [], doubledCounts: new Map(), rowsCount: 0, pattern: null }; words.set(word, en); }
+      en.rowsCount += count;
+      for (const d of converted.doubled || []) en.doubledCounts.set(d, (en.doubledCounts.get(d) || 0) + count);
       en.count += count;
       if (dvVerseEarlier(firstVerse, en.firstVerse)) en.firstVerse = firstVerse;
       if (!en.posMax.has(pos)) { en.posMax.set(pos, count); en.posSeen.push(pos); }
@@ -981,6 +961,14 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
           return d !== 0 ? d : en.posSeen.indexOf(p1) - en.posSeen.indexOf(p2);
         });
         en.pos = posList.join(' · ');
+        // شدة الأغلبية (نفس قاعدة البناء): الفهرس يُحسَب
+        // مشدَّدًا فقط إن تجاوزت مرات الصفوف التي تشدّده نصف
+        // مرات الكلمة كلها؛ ثم الوزن بالمطابِق الصارم.
+        const majorityDoubled = [...en.doubledCounts.entries()]
+          .filter(([, c]) => c * 2 > en.rowsCount)
+          .map(([d]) => d)
+          .sort((a, b) => a - b);
+        en.pattern = dvReverseWeight(word, root, majorityDoubled);
         if (en.pattern) {
           wordsWithPattern++;
           patternsByWeight[en.pattern] = (patternsByWeight[en.pattern] || 0) + 1;
@@ -1081,7 +1069,7 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
           || JSON.stringify(meta.lostRoots) !== JSON.stringify(expectedMeta.lostRoots)) {
           errors.push(`${dvWhere}: أرقام meta لا تطابق إعادة الحساب المستقلة من ملفات CSV (${JSON.stringify(expectedMeta)})`);
         }
-        // — أرقام الأوزان في meta تطابق إعادة الحساب بالمطابِق بالعكس —
+        // — أرقام الأوزان في meta تطابق إعادة الحساب بالمطابِق الصارم —
         if (meta.wordsWithPattern !== expectedMeta.wordsWithPattern
           || meta.wordsWithoutPattern !== expectedMeta.wordsWithoutPattern
           || meta.weightsUsed !== expectedMeta.weightsUsed
@@ -1351,21 +1339,34 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
     if (html.includes('lm.verseCount') || html.includes('lm.topForm')) {
       errors.push(`${dvWhere}: كود عرض المشتقات يقرأ verseCount أو topForm — كلاهما ممنوع`);
     }
-    // — تجميع المشتقات حسب الوزن في صفحة الجذر: أُزيل العرض
-    //   مؤقتًا بأمر المستخدم (إصلاح الأوزان 2026-12-05) لحين إعادة
-    //   بنائه بالمطابِق الصارم — هذه الفحوص تفرض الغياب الآن،
-    //   وتُعاد لفرض الوجود في خطوة الاستعادة —
-    if (html.includes('derivative-group')) {
-      errors.push(`${dvWhere}: تجميع المشتقات حسب الوزن ما زال في index.html (العلامة derivative-group) — كان يجب إزالته مؤقتًا`);
+    // — تجميع المشتقات حسب الوزن في صفحة الجذر (بالمطابِق
+    //   الصارم): مجموعات بترتيب أول ظهور، ومجموعة «بدون وزن»
+    //   في الآخر، وزر «الأوزان» جنب كل وزن يفتح صفحة الأوزان
+    //   على الوزن ده —
+    if (!html.includes('derivative-group')) {
+      errors.push(`${dvWhere}: تجميع المشتقات حسب الوزن مفقود من index.html (العلامة derivative-group)`);
     }
-    if (html.includes('بدون وزن')) {
-      errors.push(`${dvWhere}: مجموعة «بدون وزن» ما زالت في index.html — كان يجب إزالتها مؤقتًا`);
+    if (!html.includes('بدون وزن')) {
+      errors.push(`${dvWhere}: مجموعة «بدون وزن» مفقودة من index.html`);
     }
-    if (html.includes('weight-link-btn')) {
-      errors.push(`${dvWhere}: زر «الأوزان» جنب الوزن ما زال في index.html (العلامة weight-link-btn) — كان يجب إزالته مؤقتًا`);
+    if (!html.includes('weight-link-btn')) {
+      errors.push(`${dvWhere}: زر «الأوزان» جنب الوزن مفقود من index.html (العلامة weight-link-btn)`);
     }
-    if (html.includes('openWeights(')) {
-      errors.push(`${dvWhere}: دالة صفحة الأوزان ما زالت في index.html (openWeights) — كان يجب إزالتها مؤقتًا`);
+    if (!html.includes('openWeights(')) {
+      errors.push(`${dvWhere}: دالة صفحة الأوزان مفقودة من index.html (openWeights)`);
+    }
+    // — منع تكرار الكلمة في التجميع (خطوة ٥ في برومت الإصلاح):
+    //   المصفوفة تُزال منها التكرارات أولًا، وعدد «المشتقات (ن)»
+    //   في العنوان والباقي في الزر يُحسبان من المصفوفة بعد إزالة
+    //   التكرار، فلا يختلف العدد عن الصفوف المعروضة —
+    if (!html.includes('dedupedLemmas')) {
+      errors.push(`${dvWhere}: تجميع المشتقات لا يزيل التكرار قبل العرض (dedupedLemmas) — الكلمة قد تظهر أكثر من مرة`);
+    }
+    if (!html.includes("dvTitle.textContent = 'المشتقات (' + dedupedLemmas.length + ')'")) {
+      errors.push(`${dvWhere}: عدد «المشتقات (ن)» في العنوان لا يُحسَب من المصفوفة بعد إزالة التكرار`);
+    }
+    if (!html.includes("'عرض الباقي (' + (dedupedLemmas.length - 12) + ')'")) {
+      errors.push(`${dvWhere}: زر «عرض الباقي» لا يعرض الباقي من المصفوفة بعد إزالة التكرار (dedupedLemmas.length - 12)`);
     }
     // — بديل البحث بالكلمة عبر المحلل: صندوق «الكلمة دي من جذر»
     //   يُخفي «مفيش نتائج» والاقتراحات عند ظهوره، بنفس دالة
@@ -1471,7 +1472,14 @@ let compareStats = { available: 0, excluded: 0 };
 }
 
 // — الأوزان (data/weights.json) —
-const WEIGHTS_TABLE = ['استفعال', 'افتعال', 'مفاعلة', 'تفعيل', 'انفعال', 'مفعول', 'فاعل', 'مفاعل', 'أفعال', 'أفعلاء', 'مفعلة', 'مفعل', 'تفعل', 'فعل', 'فعلة'];
+// جدول الأوزان الصارم (40 وزنًا): اتحاد الجدول القديم مع قائمة
+// المستخدم الكاملة + مستفعل لزوم اختبار «مستقيم» — مصدره الوحيد
+// scripts/strict-weights.mjs (نفس الوحدة التي يستخدمها البناء).
+const WEIGHTS_TABLE = STRICT_WEIGHTS;
+// الأوزان الستة بلا معنى عام واحد مؤكد — تُترك بلا meaning عمدًا:
+// فعال، فعالة، فعول، مفعال، فعلان، فعلة (كل منها يغطي أكثر من
+// وظيفة صرفية: مصدر واسم وجمع ومبالغة).
+const WEIGHTS_WITHOUT_MEANING = new Set(['فعال', 'فعالة', 'فعول', 'مفعال', 'فعلان', 'فعلة']);
 let weightsStats = { weights: 0, with: 0, without: 0, biggest: null, biggestCount: 0 };
 {
   const wWhere = 'الأوزان (data/weights.json)';
@@ -1530,7 +1538,7 @@ let weightsStats = { weights: 0, with: 0, without: 0, biggest: null, biggestCoun
       wData.weights.forEach((w, wi) => {
         const ww = `${wWhere} — وزن رقم ${wi + 1}${w && w.weight ? ` «${w.weight}»` : ''}`;
         if (!w || typeof w.weight !== 'string' || !WEIGHTS_TABLE.includes(w.weight)) {
-          errors.push(`${ww}: الوزن «${w && w.weight}» ليس في جدول أوزان المحلل`);
+          errors.push(`${ww}: الوزن «${w && w.weight}» ليس في جدول الأوزان الصارم`);
           return;
         }
         if (seenW.has(w.weight)) {
@@ -1550,8 +1558,8 @@ let weightsStats = { weights: 0, with: 0, without: 0, biggest: null, biggestCoun
           if (typeof w.meaning !== 'string' || w.meaning.trim() === '' || w.meaning.includes('\n')) {
             errors.push(`${ww}: المعنى يجب أن يكون سطرًا واحدًا غير فارغ أو null`);
           }
-        } else if (w.weight !== 'فعلة') {
-          errors.push(`${ww}: المعنى null — الوزن الوحيد بلا معنى متأكد هو «فعلة»`);
+        } else if (!WEIGHTS_WITHOUT_MEANING.has(w.weight)) {
+          errors.push(`${ww}: المعنى null — الأوزان الوحيدة بلا معنى عام مؤكد هي: ${[...WEIGHTS_WITHOUT_MEANING].join('، ')}`);
         }
         if (!Array.isArray(w.examples) || w.examples.length < 1 || w.examples.length > 3) {
           errors.push(`${ww}: الأمثلة يجب أن تكون 1–3 (الفعلي: ${Array.isArray(w.examples) ? w.examples.length : 'ليست مصفوفة'})`);
@@ -1573,9 +1581,8 @@ let weightsStats = { weights: 0, with: 0, without: 0, biggest: null, biggestCoun
       }
     }
   }
-  // — واجهة صفحة الأوزان في index.html: أُزيل العرض مؤقتًا بأمر
-  //   المستخدم (إصلاح الأوزان 2026-12-05) — هذه الفحوص تفرض
-  //   الغياب الآن، وتُعاد لفرض الوجود في خطوة الاستعادة —
+  // — واجهة صفحة الأوزان في index.html (بعد الاستعادة
+  //   بالمطابِق الصارم): العرض موجود بعلاماته كلها —
   try {
     const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
     for (const marker of [
@@ -1587,8 +1594,8 @@ let weightsStats = { weights: 0, with: 0, without: 0, biggest: null, biggestCoun
       ['weight-card', 'بطاقة الوزن'],
       ['weight-examples', 'أمثلة الوزن'],
     ]) {
-      if (html.includes(marker[0])) {
-        errors.push(`${wWhere}: ${marker[1]} ما زال في index.html (العلامة ${marker[0]}) — كان يجب إزالته مؤقتًا`);
+      if (!html.includes(marker[0])) {
+        errors.push(`${wWhere}: ${marker[1]} مفقود من index.html (العلامة ${marker[0]})`);
       }
     }
   } catch (e) {
@@ -1710,7 +1717,7 @@ console.log(`  فهرس صيغ الكلمات: ${wordIndex ? Object.keys(wordInd
 console.log(`  المعاجم: ${lexiconStats.roots} جذرًا في ${lexiconStats.files} ملف حرف — ${lexiconStats.excerpts} اقتباسًا (${lexiconStats.truncated} مقصوصًا بـ«…»، ${lexiconStats.english} إنجليزيًا) — كل اقتباس من كتاب معروف بلا تكرار، ونصه ≤400 حرف + «…»، ومصدره رابط أصلي، والكتب العربية بترتيب العرض، ولا «مراجَع» في واجهة المعاجم.`);
 console.log(`  المقارنة: ${compareStats.available} جذرًا متاحًا في القائمة (اتحاد المعاجم أو المشتقات أو عدد القرآن) — ${compareStats.excluded} جذرًا بلا أي محتوى مستبعَدًا — البطاقة تعرض المتاح فعلًا فقط بلا سطر فارغ، والاقتباس أول 100 حرف من أول اقتباس معجمي باسم كتابه، ولا جملة «الفرق الدلالي» مولّدة.`);
 console.log(`  المشتقات: ${derivStats.roots} جذرًا في ${derivStats.files} ملف حرف — ${derivStats.lemmas} كلمة مدمجة (${derivStats.over12} جذرًا بأكثر من 12 كلمة) — عدّ الهمزات (كلمات مميزة): ${derivIndex && derivIndex.meta && derivIndex.meta.hamzaWords ? Object.entries(derivIndex.meta.hamzaWords).map(([h, n]) => `${h} ${n}`).join('، ') : 'غير مسجّل'} — كل كلمة معجمية مجرّدة من تحويل lemma بباكوالتر مع حفظ الهمزات (word و pos و count و firstVerse مطابقة لإعادة الحساب المستقلة من ملفات المصدر، بلا verseCount إطلاقًا)، والكلمات الثماني المطلوبة موجودة، ولا كلمة بهمزة ممسوحة، وكل firstVerse آية موجودة في فهرس آيات جذره، والكلمات مرتبة بالعدد تنازليًا.`);
-console.log(`  الأوزان: ${weightsStats.weights} وزنًا مستخدمًا — ${weightsStats.with} كلمة بوزن و${weightsStats.without} كلمة بلا وزن — أكبر وزن «${weightsStats.biggest}» (${weightsStats.biggestCount} كلمة) — كل pattern مخزَّن يطابق المطابِق بالعكس حرفيًا من نواة المحلل في index.html (بلا وزن مخترع وبلا وزن مفقود)، والملف المجمّع data/weights.json يطابق ملفات المشتقات عددًا وأمثلةً وترتيبًا.`);
+console.log(`  الأوزان: ${weightsStats.weights} وزنًا مستخدمًا — ${weightsStats.with} كلمة بوزن و${weightsStats.without} كلمة بلا وزن — أكبر وزن «${weightsStats.biggest}» (${weightsStats.biggestCount} كلمة) — كل pattern مخزَّن يطابق المطابِق الصارم في scripts/strict-weights.mjs (بلا وزن مخترع وبلا وزن مفقود)، والملف المجمّع data/weights.json يطابق ملفات المشتقات عددًا وأمثلةً وترتيبًا.`);
 console.log(`  صياغة الأعداد واتجاه النص: دالة arabicCount واحدة تحكم كل الأعداد في الموقع (1 «X واحد»، 2 «Xان»، 3–10 جمع، 11+ مفرد منصوب)، ولا صياغة قديمة خاطئة في index.html — وكل اقتباس يُمرَّر عبر applyBidi: اللاتيني الأغلب dir="ltr" ومحاذاة يسار، والعربي يبقى RTL.`);
 console.log('✓ صفر أخطاء — الجذور الموثّقة مكتملة: root و gloss، و3 senses (source/text/quote/quoteType) لكل جذر، وكل form مكتمل، وtimeline من 4 محطات (era/meaning/source/quote/quoteType)، وquranCount رقم، ولا حقل فارغ، ولا معنى أو محطة منسوبة لمعجم بدون quote، وكل quoteType قيمته «حرفي» أو «بالمعنى» ولا ادّعاء حرفي بلا نصّ. والجذور الأساسية سليمة البنية (root وletters وkind) بلا أي محتوى مولّد — وquranCount فيها، حيث وُجد، رقم مستورد من «المدوّنة القرآنية».');
 process.exit(0);

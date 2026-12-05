@@ -132,40 +132,32 @@
 //
 // التشغيل: node scripts/build-derivatives.mjs
 //
-// — الأوزان (patterns) —
-//   لكل كلمة مشتقة يُستخرج وزنها بالمطابِق بالعكس من المحلل
-//   الصرفي نفسه في index.html (بين علامتَي ANALYZER-START و
-//   ANALYZER-END): الكلمة + الجذر المسجَّل ← الوزن. يُستخرج كود
-//   المحلل حرفيًا ويُشغَّل هنا (نفس تقنية scripts/test-analyzer.mjs)
-//   — لا نسخة من قواعد المطابقة. الأوزان حلقة خارجية (الأطول
-//   أولًا) وتركيبات التجريد حلقة داخلية، وأول وزن يطابق الجذر
-//   المسجَّل هو الفائز؛ ومقارنة الجذر بمفتاح المحلل نفسه
-//   (analyzerRootKey: توحيد مقاعد الهمزة + الحرف الأخير و/ي/ا).
-//   الكلمة بلا وزن مطابق تبقى بلا حقل pattern — ممنوع تخمين وزن،
-//   وجدول الأوزان لا يُمدَّد ولا يُخترع وزن. الفهرس القرآني السريع
-//   لا يعطي وزنًا — الوزن من جدول الأوزان فقط.
-//   قيد صريح في المطابِق نفسه: مفتاح الجذر لا يوحّد حرف العلة
-//   الوسط (ع = ئ/ا مقابل و المسجَّلة)، فكلمات الأجوف الوسط
-//   (قائم، مقام، قال…) لا تطابق — وهذا قيد المحلل القواعدي نفسه
-//   (هو لا يشتقها بالقاعدة أصلًا، بل يجدها عبر فهرس الصيغ القرآنية)؛
-//   فتبقى بلا وزن بصدق، وتُعرض في مجموعة «بدون وزن». وكذلك
-//   الأوزان غير الموجودة في الجدول أصلًا (مستفعل، فعال، فعيل،
-//   فعول، فعالة، استفعل، أفعل، افتعل…) لا تُنتَج — الكلمة تبقى
-//   بلا وزن حتى يأمر المستخدم بتمديد الجدول.
-//   النتيجة الفعلية (من تشغيل المطابِق): 2,536 كلمة لها وزن
-//   و1,535 بلا وزن، على 13 وزنًا مستخدمًا، وأكبرها فعل (1,082)؛
-//   والوزنان غير المستخدمين أفعلاء وفعلة (فعلة يخسر دائمًا أمام
-//   فعل بتجريد التاء الأخيرة، وأفعاله لا كلمات لها في البيانات).
-//   247 كلمة تطابق أكثر من وزن — يفوز الأول بترتيب الجدول
-//   (الأطول أولًا)، كما في المحلل نفسه (مثال: «إخوة» → فعل
-//   بتجريد التاء، لا فعلة). الأرقام هنا نتيجة التشغيل لا توقعًا
-//   مسبقًا — والسكربت يفحص قبل الكتابة أن كل pattern من جدول
-//   الأوزان، وأن أعداد الأوزان تجمع إلى إجمالي الكلمات.
+// — الأوزان (patterns) — بالمطابِق الصارم في
+//   scripts/strict-weights.mjs (مستقل عن المحلل الصرفي في
+//   index.html — «حلّل نص» لم يُمسّ): الكلمة + الجذر المسجَّل +
+//   مواضع الشدة (من lemma المصدر؛ شدة الحرف الأول مُتجاهَلة
+//   لأنها إدغام، وشدة الكلمة المدمجة لقراءة الأغلبية فقط)
+//   ← الوزن، أو null. قواعد المطابقة: عدد حروف الكلمة =
+//   عدد حروف الوزن بالظبط (الشدة حرفان — تُوسَّع الكلمة
+//   والوزن معًا بتكرار الحرف المشدّد)، والحروف الثابتة في
+//   مكانها بالظبط، ولا تخطّي إطلاقًا، وحروف العلة تتبادل في
+//   مكانها، والهمزات حرف واحد في خانة الجذر لا تُحذف ولا
+//   تتحول لحرف علة. الأسبقية: الأطول والأكثر قيودًا أولًا،
+//   وعند التساوي الأكثر مطابقة حرفية (انظر strict-weights.mjs).
+//   الجدول 40 وزنًا (اتحاد الجدول القديم مع قائمة المستخدم
+//   الكاملة + مستفعل لزوم اختبار «مستقيم»). الكلمة بلا وزن
+//   مطابق تبقى بلا حقل pattern — ممنوع تخمين وزن.
+//   النتيجة الفعلية (من تشغيل المطابِق الصارم): 2,892 كلمة
+//   لها وزن و1,179 بلا وزن، على 39 وزنًا مستخدمًا، وأكبرها
+//   فعل (847)؛ والوزن الوحيد غير المستخدم أفعلاء (0 كلمة).
+//   الأرقام هنا نتيجة التشغيل لا توقعًا مسبقًا — والسكربت
+//   يفحص قبل الكتابة أن كل pattern من جدول الأوزان الصارم،
+//   وأن أعداد الأوزان تجمع إلى إجمالي الكلمات.
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import vm from 'node:vm';
+import { strictReverseWeight, STRICT_WEIGHTS } from './strict-weights.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const projectRoot = join(__dirname, '..');
@@ -256,8 +248,13 @@ function fail(msg) {
 }
 
 // — تحويل lemma باكوالتر → كلمة عربية مجرّدة، مع حفظ الهمزات.
-//   تُعيد { word } أو { bad } حيث bad أول حرف ليس في الجدول ولا في
-//   علامات الحذف. القواعد السياقية (موثّقة في الترويسة):
+//   تُعيد { word, doubled } أو { bad } حيث bad أول حرف ليس في
+//   الجدول ولا في علامات الحذف، وdoubled فهارس الحروف المشدّدة
+//   في الكلمة (موضع `~` في الـ lemma). شدة الحرف الأول لا
+//   تُسجَّل: هي شدة إدغام من الكلمة السابقة في رسم المصحف
+//   (مثل `m~usotaqiym` → «مستقيم»)، وليست تضعيفًا صرفيًا —
+//   والمطابِق الصارم شدّته دائمًا على خانة العين، وهي أبدًا
+//   ليست الحرف الأول. القواعد السياقية (موثّقة في الترويسة):
 //   - `A^` → آ إن تبعها حرف؛ وإن تبعتها `}` أو `'` أو نهاية
 //     الكلمة تُحذف المدّة وتبقى ا. `^` على غير الألف تُحذف.
 //   - باكتيك: `` `^ `` تُحذفان معًا؛ `` `# `` تُحذف الباكتيك
@@ -274,6 +271,10 @@ function convertLemma(lemma) {
   let out = '';
   const L = lemma.length;
   let i = 0;
+  // letters: عدد الحروف المكتوبة في out حتى الآن (لحساب موضع
+  // الشدة)؛ doubled: فهارس الحروف المشدّدة في الكلمة النهائية.
+  let letters = 0;
+  const doubled = [];
   const isLetter = (ch) => Object.prototype.hasOwnProperty.call(BUCKWALTER, ch);
   // ما قبل موضعٍ ما: أول حرف ذي بال (بتخطّي العلامات)، وآخر
   // حرف قبله (بتخطّي العلامات والحركات) — لجلوس الهمزة الفوقية.
@@ -288,12 +289,17 @@ function convertLemma(lemma) {
   };
   while (i < L) {
     const ch = lemma[i];
-    if (DROP_VOWELS.has(ch) || ch === '_') { i++; continue; } // حركة/تنوين/شدة/تطويل
+    if (DROP_VOWELS.has(ch) || ch === '_') {
+      // الشدة (~): تُسجَّل كتضعيف للحرف الأخير المكتوب — إلا إن
+      // كان الحرف الأول (شدة إدغام، تُتجاهل — انظر الترويسة).
+      if (ch === '~' && letters > 1) doubled.push(letters - 1);
+      i++; continue;
+    } // حركة/تنوين/شدة/تطويل
     if (ch === '`') {
       const nx = lemma[i + 1];
       if (nx === '^') { i += 2; continue; } // ألف خنجرية + مدّة → تُحذفان
       if (nx === '#') { i += 1; continue; } // ألف خنجرية وحدها؛ # تُجلس بقواعدها
-      out += 'ا'; i++; continue; // باكتيك منفردة → ا
+      out += 'ا'; letters++; i++; continue; // باكتيك منفردة → ا
     }
     if (ch === '^') {
       if (lemma[i - 1] === 'A') {
@@ -306,11 +312,11 @@ function convertLemma(lemma) {
     }
     if (ch === '#') {
       const { first, letter } = lookBack(i);
-      if (first === 'i' || letter === 'y') { out += 'ئ'; i++; continue; }
+      if (first === 'i' || letter === 'y') { out += 'ئ'; letters++; i++; continue; }
       let k = i + 1;
       while (k < L && FWD_SKIP.has(lemma[k])) k++;
       const nextLetter = k < L ? lemma[k] : null;
-      if (nextLetter === 'A') { out += 'آ'; i = k + 1; continue; } // ابتلاع الألف
+      if (nextLetter === 'A') { out += 'آ'; letters++; i = k + 1; continue; } // ابتلاع الألف
       let m = i + 1;
       let firstVowel = null;
       while (m < L && (DROP_VOWELS.has(lemma[m]) || lemma[m] === '_')) {
@@ -318,23 +324,23 @@ function convertLemma(lemma) {
         m++;
       }
       const follLetter = m < L ? lemma[m] : null;
-      if (firstVowel === 'u') { out += 'ؤ'; i++; continue; }
-      if (follLetter === 'w') { out += 'ؤ'; i++; continue; }
-      out += 'أ'; i++; continue;
+      if (firstVowel === 'u') { out += 'ؤ'; letters++; i++; continue; }
+      if (follLetter === 'w') { out += 'ؤ'; letters++; i++; continue; }
+      out += 'أ'; letters++; i++; continue;
     }
     if (ch === "'") {
       let k = i + 1;
       while (k < L && 'auio'.includes(lemma[k])) k++;
-      if (lemma[k] === 'A') { out += 'آ'; i = k + 1; continue; } // ابتلاع الألف
-      out += 'ء'; i++; continue; // همزة منفردة
+      if (lemma[k] === 'A') { out += 'آ'; letters++; i = k + 1; continue; } // ابتلاع الألف
+      out += 'ء'; letters++; i++; continue; // همزة منفردة
     }
-    if (isLetter(ch)) { out += BUCKWALTER[ch]; i++; continue; }
+    if (isLetter(ch)) { out += BUCKWALTER[ch]; letters++; i++; continue; }
     return { bad: ch };
   }
   // شيل التشكيل الـ11 بأكواده الصريحة فقط (بلا NFD وبلا فئات يونيكود)
   out = [...out].filter((c) => !STRIP11.has(c)).join('');
   out = out.replace(/ٱ/g, 'ا');
-  return { word: out };
+  return { word: out, doubled };
 }
 
 function verseParts(ref) {
@@ -425,9 +431,17 @@ for (let i = 1; i < lemmaRows.length; i++) {
   if (!words) { words = new Map(); perRoot.set(arumahHyph, words); }
   let entry = words.get(word);
   if (!entry) {
-    entry = { count: 0, firstVerse, posMax: new Map(), posSeen: [] };
+    entry = { count: 0, firstVerse, posMax: new Map(), posSeen: [], doubledCounts: new Map(), rowsCount: 0 };
     words.set(word, entry);
   }
+  // مواضع الشدة تُجمَع باتحاد صفوف الكلمة المدمجة — لكن
+  // بالغلبة لا بمجرد الوجود: الكلمة المدمجة قد تجمع قراءتين
+  // (مثل «علم»: عَلِمَ 382 + عِلْم 105 بلا شدة، وعَلَّمَ 41
+  // بشدة)؛ فالشدة تُحسَب فقط إن كانت قراءة الأغلبية (أكثر من
+  // نصف عدد مرات الكلمة)، وإلا فازت القراءة العادية. شدة
+  // الحرف الأول مُستبعَدة أصلًا في convertLemma.
+  entry.rowsCount += count;
+  for (const d of converted.doubled || []) entry.doubledCounts.set(d, (entry.doubledCounts.get(d) || 0) + count);
   entry.count += count;
   if (verseEarlier(firstVerse, entry.firstVerse)) entry.firstVerse = firstVerse;
   if (!entry.posMax.has(pos)) { entry.posMax.set(pos, count); entry.posSeen.push(pos); }
@@ -441,13 +455,22 @@ let mergedDuplicateRoots = 0;
 let rootsOver12 = 0;
 let maxLemmas = 0;
 let keptRowsTotal = 0;
+let mixedDoubledWords = 0; // كلمات جمع دمجها صفوفًا مشدَّدة وغير مشدَّدة فاختلفت شدة الاتحاد عن شدة الأغلبية
 for (const [root, words] of [...perRoot.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
   const lemmas = [...words.entries()].map(([word, e]) => {
     const posList = [...e.posSeen].sort((p1, p2) => {
       const d = e.posMax.get(p2) - e.posMax.get(p1);
       return d !== 0 ? d : e.posSeen.indexOf(p1) - e.posSeen.indexOf(p2);
     });
-    return { word, pos: posList.join(' · '), count: e.count, firstVerse: e.firstVerse };
+    // شدة الأغلبية: الفهرس يُحسَب مشدَّدًا فقط إن تجاوزت مرات
+    // الصفوف التي تشدّده نصف مرات الكلمة كلها.
+    const doubled = [...e.doubledCounts.entries()]
+      .filter(([, c]) => c * 2 > e.rowsCount)
+      .map(([d]) => d)
+      .sort((a, b) => a - b);
+    const unionDoubled = [...e.doubledCounts.keys()].sort((a, b) => a - b);
+    if (JSON.stringify(unionDoubled) !== JSON.stringify(doubled)) mixedDoubledWords++;
+    return { word, pos: posList.join(' · '), count: e.count, firstVerse: e.firstVerse, doubled };
   });
   lemmas.sort((a, b) => (b.count - a.count) || (a.word < b.word ? -1 : a.word > b.word ? 1 : 0));
   totalLemmas += lemmas.length;
@@ -460,64 +483,30 @@ for (const [root, words] of [...perRoot.entries()].sort((a, b) => (a[0] < b[0] ?
 const matchedRoots = entries.length;
 const lostRoots = [...preCorrectionMatched].filter((r) => !perRoot.has(r)).sort();
 
-// — استخراج الوزن لكل كلمة بالمطابِق بالعكس —
-//   يستخرج نواة المحلل حرفيًا من index.html (بين علامتَي
-//   ANALYZER-START و ANALYZER-END) ويشغّلها في node — نفس تقنية
-//   scripts/test-analyzer.mjs. لا نسخة من قواعد المطابقة.
-function loadAnalyzerMatcher() {
-  const html = readFileSync(join(projectRoot, 'index.html'), 'utf8');
-  const m = html.match(/\/\* ANALYZER-START \*\/([\s\S]*?)\/\* ANALYZER-END \*\//);
-  if (!m) fail('علامتا ANALYZER-START/END غير موجودتين في index.html — لا يمكن استخراج مطابِق الأوزان');
-  const ctx = { console };
-  vm.createContext(ctx);
-  vm.runInContext(m[1], ctx);
-  for (const fn of ['analyzerNormalize', 'analyzerStripCombos', 'analyzerMatchWeight', 'analyzerRootKey', 'analyzerIsParticle']) {
-    if (typeof ctx[fn] !== 'function') fail(`الدالة ${fn} غير معرّفة في نواة المحلل المستخرجة من index.html`);
-  }
-  if (!Array.isArray(ctx.ANALYZER_WEIGHTS) || !ctx.ANALYZER_WEIGHTS.length) fail('جدول ANALYZER_WEIGHTS غير موجود في نواة المحلل المستخرجة من index.html');
-  const { analyzerNormalize, analyzerStripCombos, analyzerMatchWeight, analyzerRootKey, analyzerIsParticle, ANALYZER_WEIGHTS } = ctx;
-  return {
-    weights: ANALYZER_WEIGHTS,
-    // الكلمة + الجذر المسجَّل ← الوزن، أو null. الأوزان حلقة
-    // خارجية (الأطول أولًا) وتركيبات التجريد حلقة داخلية، وأول
-    // وزن يطابق الجذر المسجَّل هو الفائز — نفس ترتيب
-    // analyzerRuleBased مع استبدال «البحث في فهرس الجذور»
-    // بمقارنة مفتاح الجذر المسجَّل نفسه.
-    reverseWeight(word, rootHyph) {
-      const w = analyzerNormalize(word);
-      if (!w || w.length < 3) return null;
-      if (analyzerIsParticle(w)) return null;
-      const wantKey = analyzerRootKey(rootHyph.split('-'));
-      const combos = analyzerStripCombos(w);
-      for (const weightName of ANALYZER_WEIGHTS) {
-        const weight = analyzerNormalize(weightName);
-        for (const combo of combos) {
-          const caps = analyzerMatchWeight(combo.rest, weight);
-          if (!caps) continue;
-          if (analyzerRootKey(caps) === wantKey) return weightName;
-        }
-      }
-      return null;
-    },
-  };
-}
-const analyzerMatch = loadAnalyzerMatcher();
+// — استخراج الوزن لكل كلمة بالمطابِق الصارم —
+//   المطابِق الصارم في scripts/strict-weights.mjs (مستقل تمامًا
+//   عن نواة المحلل في index.html — المحلل القواعدي «حلّل نص»
+//   لم يُمسّ): الكلمة + الجذر المسجَّل + مواضع الشدة (من lemma
+//   المصدر) ← الوزن، أو null. الكلمة بلا وزن مطابق تبقى بلا
+//   حقل pattern — ممنوع تخمين وزن. حقل doubled داخلي للبناء
+//   فقط ويُحذف قبل الكتابة (لا يظهر في ملفات JSON المنشورة).
 let wordsWithPattern = 0;
 const patternsByWeight = {};
 for (const e of entries) {
   for (const lm of e.lemmas) {
-    const w = analyzerMatch.reverseWeight(lm.word, e.root);
+    const w = strictReverseWeight(lm.word, e.root, lm.doubled || []);
     if (w) {
       lm.pattern = w;
       wordsWithPattern++;
       patternsByWeight[w] = (patternsByWeight[w] || 0) + 1;
     }
+    delete lm.doubled;
   }
 }
 const wordsWithoutPattern = totalLemmas - wordsWithPattern;
 let biggestWeight = null;
 let biggestCount = 0;
-for (const w of analyzerMatch.weights) {
+for (const w of STRICT_WEIGHTS) {
   const c = patternsByWeight[w] || 0;
   if (c > biggestCount) { biggestCount = c; biggestWeight = w; }
 }
@@ -566,11 +555,11 @@ for (const h of hamzaLetters) {
   if (hamzaWords[h] <= 0) fail(`عدد الكلمات التي فيها «${h}» هو ${hamzaWords[h]} — لازم يكون أكبر من صفر (الهمزات بتتمسح!)`);
   if (hamzaWords[h] !== EXPECTED_HAMZA[h]) fail(`عدد الكلمات التي فيها «${h}» هو ${hamzaWords[h]} — المتوقع ${EXPECTED_HAMZA[h]}`);
 }
-// — فحص الأوزان: كل pattern من جدول الأوزان، والأعداد تجمع —
+// — فحص الأوزان: كل pattern من جدول الأوزان الصارم (40 وزنًا)، والأعداد تجمع —
 for (const e of entries) {
   for (const lm of e.lemmas) {
-    if (lm.pattern !== undefined && !analyzerMatch.weights.includes(lm.pattern)) {
-      fail(`الكلمة «${lm.word}» (جذر ${e.root}) وزنها «${lm.pattern}» ليس في جدول أوزان المحلل`);
+    if (lm.pattern !== undefined && !STRICT_WEIGHTS.includes(lm.pattern)) {
+      fail(`الكلمة «${lm.word}» (جذر ${e.root}) وزنها «${lm.pattern}» ليس في جدول الأوزان الصارم`);
     }
   }
 }
@@ -665,7 +654,7 @@ const meta = {
   weightsUsed,
   biggestWeight,
   biggestCount,
-  patternsByWeight, // وزن ← عدد الكلمات (13 وزنًا مستخدمًا فقط)
+  patternsByWeight, // وزن ← عدد الكلمات (39 وزنًا مستخدمًا من 40)
   builtAt: new Date().toISOString(),
   sourceUrls: { lemmaFrequencies: LEMMA_URL, rootFrequencies: ROOTFREQ_URL },
   sourceFiles: { lemmaFrequencies: LEMMA_FILE, rootFrequencies: ROOTFREQ_FILE },
@@ -680,5 +669,6 @@ console.log(`  جذور بأكثر من 12 كلمة: ${rootsOver12} — أقصى
 console.log(`  جذور فقدت كل مشتقاتها: ${lostRoots.join('، ')}`);
 console.log(`  عدّ الهمزات (كلمات مميزة): ${hamzaLetters.map((h) => `${h} ${hamzaWords[h]}`).join('، ')}`);
 console.log(`  الأوزان: ${wordsWithPattern} كلمة لها وزن، ${wordsWithoutPattern} بلا وزن، على ${weightsUsed} وزنًا مستخدمًا — أكبرها «${biggestWeight}» (${biggestCount} كلمة)`);
-console.log(`  توزيع الأوزان: ${analyzerMatch.weights.filter((w) => patternsByWeight[w]).map((w) => `${w} ${patternsByWeight[w]}`).join('، ')}`);
+console.log(`  كلمات جمع دمجها قراءتين (مشدَّدة وغير مشدَّدة) فاختلفت شدة الاتحاد عن شدة الأغلبية: ${mixedDoubledWords} — الوزن فيها لقراءة الأغلبية`);
+console.log(`  توزيع الأوزان: ${STRICT_WEIGHTS.filter((w) => patternsByWeight[w]).map((w) => `${w} ${patternsByWeight[w]}`).join('، ')}`);
 console.log(`  ملفات: 28 حرفًا + index.json`);

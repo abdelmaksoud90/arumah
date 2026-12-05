@@ -1337,6 +1337,119 @@
         color: var(--muted);
       }
 
+      /* صفحة الأوزان — كارت لكل وزن: الوزن ومعناه وعدد كلماته وأمثلته */
+      .weights-view {
+        width: 100%;
+        max-width: 760px;
+        margin: auto 0;
+        text-align: start;
+      }
+      .weights-view[hidden] { display: none; }
+      .weights-list {
+        margin: 26px 0 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .weight-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px 20px;
+        box-shadow: var(--shadow-sm);
+        scroll-margin-top: 16px;
+      }
+      .weight-card.is-target {
+        border-color: var(--brown);
+        box-shadow: 0 0 0 2px var(--brown);
+      }
+      .weight-name {
+        margin: 0;
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--text-strong);
+      }
+      .weight-meaning {
+        margin: 8px 0 0;
+        font-size: 15.5px;
+        line-height: 1.8;
+        color: var(--muted);
+      }
+      .weight-count {
+        margin: 10px 0 0;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--brown);
+      }
+      .weight-examples-label {
+        margin: 14px 0 0;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      .weight-examples {
+        margin: 8px 0 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .weight-example {
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--brown);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+      }
+
+      /* تجميع المشتقات حسب الوزن في صفحة الجذر — المجموعة برأسها
+         (اسم الوزن + زر صغير يفتح صفحة الأوزان على الوزن ده)،
+         ومجموعة «بدون وزن» في الآخر بلا زر */
+      .derivative-group { margin-bottom: 16px; }
+      .derivative-group:last-child { margin-bottom: 0; }
+      .derivative-group-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .derivative-group-name {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--brown-deep);
+      }
+      .derivative-group-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .weight-link-btn {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--line-strong);
+        background: var(--surface);
+        color: var(--brown);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        min-height: 32px;
+        padding: 0 12px;
+        border-radius: 999px;
+        cursor: pointer;
+        box-shadow: var(--shadow-sm);
+        white-space: nowrap;
+      }
+      .weight-link-btn:hover { border-color: var(--brown); }
+
       /* زر تثبيت التطبيق (PWA) — لا يظهر إلا عندما يعرض المتصفح التثبيت */
       .install-wrap { margin-top: 16px; }
       .install-btn {
@@ -1659,6 +1772,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 11h16"></path><path d="M4 16h10"></path></svg>
             حلّل نص
           </button>
+          <button type="button" class="browse-btn" id="weightsBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M7 7l-2.5 6a2.5 2.5 0 0 0 5 0L7 7z"></path><path d="M17 7l-2.5 6a2.5 2.5 0 0 0 5 0L17 7z"></path></svg>
+            الأوزان
+          </button>
         </div>
 
         <div class="install-wrap">
@@ -1722,7 +1839,7 @@
              بنوعها وعدد آياتها، والكلمة لينك يفتح أول آية وردت فيها.
              تُجلب كسولًا من data/derivatives/ عند فتح أول جذر منها فقط. -->
         <div id="derivativesSection" hidden>
-          <h3 class="section-title">المشتقات</h3>
+          <h3 class="section-title" id="derivativesTitle">المشتقات</h3>
           <p class="section-sub">الكلمات التي ولّدها الجذر، بنوعها وعدد آياتها</p>
           <p class="verses-loading" id="derivativesLoading" hidden>جارٍ تحميل المشتقات…</p>
           <div class="derivatives-list" id="rootDerivatives"></div>
@@ -1843,6 +1960,20 @@
         </div>
       </section>
 
+      <section class="weights-view" id="weightsView" hidden aria-labelledby="weightsTitle">
+        <div class="view-head">
+          <button type="button" class="back-btn" data-go-home>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            رجوع إلى الرئيسية
+          </button>
+        </div>
+        <h2 class="view-title" id="weightsTitle">الأوزان</h2>
+        <p class="view-sub">أوزان الكلمات المشتقة في الموقع — الأكثر كلمات أولًا، وكل وزن بمعناه العام وعدد كلماته وأمثلة حقيقية منه</p>
+        <p class="verses-loading" id="weightsLoading" hidden>جارٍ تحميل الأوزان…</p>
+        <p class="analyzer-error" id="weightsError" hidden></p>
+        <div class="weights-list" id="weightsList"></div>
+      </section>
+
       <section class="text-view" id="aboutView" hidden aria-labelledby="aboutTitle">
         <div class="view-head">
           <button type="button" class="back-btn" data-go-home>
@@ -1958,6 +2089,8 @@
         var compareView = document.getElementById('compareView');
         var compareBtn = document.getElementById('compareBtn');
         var analyzerView = document.getElementById('analyzerView');
+        var weightsView = document.getElementById('weightsView');
+        var weightsBtn = document.getElementById('weightsBtn');
         var analyzerBtn = document.getElementById('analyzerBtn');
         var analyzerInput = document.getElementById('analyzerInput');
         var analyzerRunBtn = document.getElementById('analyzerRunBtn');
@@ -2240,6 +2373,7 @@
           letterView.hidden = view !== letterView;
           compareView.hidden = view !== compareView;
           analyzerView.hidden = view !== analyzerView;
+          weightsView.hidden = view !== weightsView;
           aboutView.hidden = view !== aboutView;
           sourcesView.hidden = view !== sourcesView;
         }
@@ -2762,6 +2896,7 @@
           var dvSection = document.getElementById('derivativesSection');
           var dvList = document.getElementById('rootDerivatives');
           var dvMore = document.getElementById('derivativesMoreBtn');
+          var dvTitle = document.getElementById('derivativesTitle');
           var dvLoading = document.getElementById('derivativesLoading');
           dvList.innerHTML = '';
           dvMore.hidden = true;
@@ -2788,33 +2923,75 @@
               if (!found || !found.lemmas || !found.lemmas.length) { dvSection.hidden = true; return; }
               var hasVerses = rootHasVerses(rootHyphenated);
               var expandedDv = false;
-              /* قائمة مسطحة: أول 12 كلمة، وزر «عرض الباقي» يكشف
-                 الباقي — بلا أي تجميع حسب الوزن: عرض الأوزان أُزيل
-                 مؤقتًا بأمر المستخدم (إصلاح الأوزان 2026-12-05)
-                 لحين إعادة بنائه بالمطابِق الصارم. */
+              /* تجميع المشتقات حسب وزنها (pattern) — بالمطابِق الصارم:
+                 مجموعات بترتيب أول ظهور، ومجموعة «بدون وزن» في
+                 الآخر. كل كلمة تظهر مرة واحدة بس: المصفوفة تُزال
+                 منها التكرارات أولًا (دفاعيًا — حتى لو كانت
+                 البيانات سليمة)، وعدد «المشتقات (ن)» في العنوان
+                 والباقي في زر «عرض الباقي» يُحسبان من المصفوفة
+                 بعد إزالة التكرار، فلا يختلف العدد عن الصفوف
+                 المعروضة أبدًا. زر «عرض الباقي» كما هو (أول 12
+                 كلمة، والباقي عند الضغط) والمجموعات سليمة في
+                 الحالتين: المعروض يُقطَّع من القائمة أولًا ثم
+                 يُجمَّع. زر «الأوزان» الصغير جنب كل وزن يفتح
+                 صفحة الأوزان على الوزن ده. */
+              var dedupedLemmas = [];
+              var seenWords = {};
+              found.lemmas.forEach(function (lm) {
+                if (!seenWords[lm.word]) { seenWords[lm.word] = true; dedupedLemmas.push(lm); }
+              });
               var renderDerivatives = function () {
                 dvList.innerHTML = '';
-                var shown = expandedDv ? found.lemmas : found.lemmas.slice(0, 12);
+                dvTitle.textContent = 'المشتقات (' + dedupedLemmas.length + ')';
+                var shown = expandedDv ? dedupedLemmas : dedupedLemmas.slice(0, 12);
+                var groups = [];
+                var byPattern = {};
                 shown.forEach(function (lm) {
-                  var row = el('li', 'derivative-row');
-                  if (hasVerses) {
-                    var a = el('a', 'derivative-word', lm.word);
-                    a.href = '#quranVersesSection';
-                    a.addEventListener('click', function (ev) {
-                      ev.preventDefault();
-                      goToFirstVerse(lm.firstVerse);
-                    });
-                    row.appendChild(a);
-                  } else {
-                    row.appendChild(el('span', 'derivative-word', lm.word));
-                  }
-                  row.appendChild(el('span', 'derivative-pos', lm.pos));
-                  row.appendChild(el('span', 'derivative-count', arabicCount(lm.count, COUNT_FORMS.time)));
-                  dvList.appendChild(row);
+                  var key = lm.pattern || '';
+                  if (!byPattern[key]) { byPattern[key] = { pattern: key, lemmas: [] }; groups.push(byPattern[key]); }
+                  byPattern[key].lemmas.push(lm);
                 });
-                dvMore.hidden = found.lemmas.length <= 12;
+                groups.sort(function (a, b) {
+                  if (!a.pattern && b.pattern) return 1;
+                  if (a.pattern && !b.pattern) return -1;
+                  return 0;
+                });
+                groups.forEach(function (g) {
+                  var groupEl = el('div', 'derivative-group');
+                  var head = el('div', 'derivative-group-head');
+                  head.appendChild(el('span', 'derivative-group-name', g.pattern || 'بدون وزن'));
+                  if (g.pattern) {
+                    var wbtn = el('button', 'weight-link-btn', 'الأوزان');
+                    wbtn.type = 'button';
+                    wbtn.setAttribute('aria-label', 'افتح صفحة الأوزان على وزن ' + g.pattern);
+                    wbtn.addEventListener('click', function () { openWeights(g.pattern); });
+                    head.appendChild(wbtn);
+                  }
+                  groupEl.appendChild(head);
+                  var list = el('ul', 'derivative-group-list');
+                  g.lemmas.forEach(function (lm) {
+                    var row = el('li', 'derivative-row');
+                    if (hasVerses) {
+                      var a = el('a', 'derivative-word', lm.word);
+                      a.href = '#quranVersesSection';
+                      a.addEventListener('click', function (ev) {
+                        ev.preventDefault();
+                        goToFirstVerse(lm.firstVerse);
+                      });
+                      row.appendChild(a);
+                    } else {
+                      row.appendChild(el('span', 'derivative-word', lm.word));
+                    }
+                    row.appendChild(el('span', 'derivative-pos', lm.pos));
+                    row.appendChild(el('span', 'derivative-count', arabicCount(lm.count, COUNT_FORMS.time)));
+                    list.appendChild(row);
+                  });
+                  groupEl.appendChild(list);
+                  dvList.appendChild(groupEl);
+                });
+                dvMore.hidden = dedupedLemmas.length <= 12;
                 dvMore.setAttribute('aria-expanded', expandedDv ? 'true' : 'false');
-                dvMore.textContent = expandedDv ? 'عرض أقل' : 'عرض الباقي';
+                dvMore.textContent = expandedDv ? 'عرض أقل' : 'عرض الباقي (' + (dedupedLemmas.length - 12) + ')';
               };
               dvMore.onclick = function () { expandedDv = !expandedDv; renderDerivatives(); };
               renderDerivatives();
@@ -2900,7 +3077,7 @@
         }
 
         function anyViewOpen() {
-          return !rootView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !aboutView.hidden || !sourcesView.hidden;
+          return !rootView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !weightsView.hidden || !aboutView.hidden || !sourcesView.hidden;
         }
 
         /* صفحتا عن المشروع والمصادر */
@@ -3204,6 +3381,95 @@
           fillCompareSelects();
           showOnly(compareView);
           window.scrollTo(0, 0);
+        }
+
+        /* ——— صفحة «الأوزان» ——— */
+        /* تُجلب data/weights.json كسولًا عند أول فتح فقط — الملف
+           المجمّع الصغير (بُني بـ scripts/build-weights.mjs من
+           ملفات المشتقات)، لا ملفات المشتقات الـ28. تُحفظ البيانات
+           بعد أول جلب. كل كارت: الوزن، معناه العام (إن وُجد — الوزن
+           بلا معنى مؤكد يُعرض بلا سطر معنى)، عدد كلماته، و3 أمثلة
+           حقيقية (الكلمة + جذرها) كل مثال لينك يفتح صفحة جذره.
+           openWeights(weight) تفتح الصفحة على كارت وزن بعينه
+           (من زر «الأوزان» جنب مجموعة الوزن في صفحة الجذر). */
+        var weightsData = null;
+        var weightsPromise = null;
+        function loadWeights() {
+          if (weightsData) return Promise.resolve(weightsData);
+          if (weightsPromise) return weightsPromise;
+          weightsPromise = fetch('data/weights.json')
+            .then(function (res) { if (!res.ok) throw new Error('weights load failed'); return res.json(); })
+            .then(function (data) {
+              if (!data || !Array.isArray(data.weights)) throw new Error('weights invalid');
+              weightsData = data;
+              return data;
+            })
+            .catch(function () { weightsPromise = null; return null; });
+          return weightsPromise;
+        }
+        function renderWeights(data, anchorWeight) {
+          var list = document.getElementById('weightsList');
+          list.innerHTML = '';
+          data.weights.forEach(function (w) {
+            var card = el('article', 'weight-card');
+            card.id = 'weight-' + w.weight;
+            card.appendChild(el('h3', 'weight-name', w.weight));
+            if (typeof w.meaning === 'string' && w.meaning.trim() !== '') {
+              card.appendChild(el('p', 'weight-meaning', w.meaning));
+            }
+            card.appendChild(el('p', 'weight-count', arabicCount(w.count, COUNT_FORMS.word)));
+            if (w.examples && w.examples.length) {
+              card.appendChild(el('p', 'weight-examples-label', 'أمثلة:'));
+              var exList = el('ul', 'weight-examples');
+              w.examples.forEach(function (ex) {
+                var li = document.createElement('li');
+                var a = el('a', 'weight-example', ex.word + ' — ' + ex.root);
+                a.href = '#';
+                a.addEventListener('click', function (ev) {
+                  ev.preventDefault();
+                  buildAnalyzerRootIndex();
+                  var entry = hyphenatedToEntry && hyphenatedToEntry[ex.root];
+                  if (entry) openRoot(entry);
+                });
+                li.appendChild(a);
+                exList.appendChild(li);
+              });
+              card.appendChild(exList);
+            }
+            list.appendChild(card);
+          });
+          if (anchorWeight) {
+            var target = document.getElementById('weight-' + anchorWeight);
+            if (target) {
+              target.classList.add('is-target');
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+        }
+        function openWeights(anchorWeight) {
+          showOnly(weightsView);
+          window.scrollTo(0, 0);
+          var list = document.getElementById('weightsList');
+          var loading = document.getElementById('weightsLoading');
+          var err = document.getElementById('weightsError');
+          err.hidden = true;
+          buildAnalyzerRootIndex();
+          if (weightsData) { renderWeights(weightsData, anchorWeight); return; }
+          loading.hidden = false;
+          list.innerHTML = '';
+          loadWeights().then(function (data) {
+            loading.hidden = true;
+            if (!data) {
+              err.hidden = false;
+              err.textContent = 'تعذّر تحميل الأوزان — تحقق من الاتصال بالإنترنت ثم أعد فتح الصفحة.';
+              return;
+            }
+            renderWeights(data, anchorWeight);
+          }).catch(function () {
+            loading.hidden = true;
+            err.hidden = false;
+            err.textContent = 'تعذّر تحميل الأوزان — تحقق من الاتصال بالإنترنت ثم أعد فتح الصفحة.';
+          });
         }
 
         /* ——— محلّل النص («حلّل نص») ——— */
@@ -3714,6 +3980,7 @@
         letterBackBtn.addEventListener('click', openBrowse);
         compareBtn.addEventListener('click', openCompare);
         analyzerBtn.addEventListener('click', openAnalyzer);
+        weightsBtn.addEventListener('click', function () { openWeights(); });
         analyzerRunBtn.addEventListener('click', runAnalysis);
         aboutLink.addEventListener('click', openAbout);
         sourcesLink.addEventListener('click', openSources);
