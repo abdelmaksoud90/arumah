@@ -2,7 +2,7 @@
    يخزّن صفحة التطبيق وملف البيانات والخطوط والأيقونات ليعمل التطبيق بدون إنترنت،
    ويعرض صفحة احتياطية عند فشل التنقّل بدون اتصال. */
 
-var STATIC_CACHE = 'arumah-static-v6';
+var STATIC_CACHE = 'arumah-static-v7';
 var FONT_CACHE = 'arumah-fonts-v1';
 
 /* جذر التطبيق: مجلد هذا الملف نفسه — النسخة الأساسية بجانب index.html في الجذر،
@@ -21,6 +21,7 @@ var PRECACHE_URLS = [
   appUrl(''),
   appUrl('index.html'),
   appUrl('data/roots.json'),
+  appUrl('data/word-index.json'),
   appUrl('assets/manifest.json'),
   appUrl('assets/icon-192.png'),
   appUrl('assets/icon-512.png'),

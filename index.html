@@ -1013,6 +1013,122 @@
         text-align: start;
       }
       .compare-view[hidden] { display: none; }
+
+      /* حلّل نص — مربع نص كبير وزر تحليل ونتائج التجميع على الجذور */
+      .analyzer-view {
+        width: 100%;
+        max-width: 680px;
+        margin: auto 0;
+        text-align: start;
+      }
+      .analyzer-view[hidden] { display: none; }
+      .analyzer-input {
+        width: 100%;
+        box-sizing: border-box;
+        font: inherit;
+        font-size: 17px;
+        line-height: 2;
+        color: var(--text-strong);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        min-height: 150px;
+        padding: 14px 16px;
+        margin-top: 26px;
+        resize: vertical;
+        box-shadow: var(--shadow-sm);
+      }
+      .analyzer-input:focus {
+        outline: 0;
+        border-color: var(--line-strong);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--brown) 10%, transparent);
+      }
+      .analyzer-actions { margin-top: 16px; text-align: center; }
+      .analyzer-status, .analyzer-error {
+        margin: 14px 0 0;
+        font-size: 14.5px;
+        line-height: 1.8;
+        text-align: center;
+      }
+      .analyzer-status { color: var(--muted); }
+      .analyzer-error { color: #9b2c2c; font-weight: 600; }
+      @media (prefers-color-scheme: dark) {
+        .analyzer-error { color: #f6ad55; }
+      }
+      .analyzer-note {
+        margin: 26px 0 0;
+        padding: 12px 16px;
+        border: 1px solid var(--line-strong);
+        border-radius: 12px;
+        background: var(--brown-soft);
+        color: var(--brown-deep);
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.8;
+        text-align: center;
+      }
+      .analyzer-root {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-top: 12px;
+        box-shadow: var(--shadow-sm);
+      }
+      .analyzer-root-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .analyzer-root-link {
+        appearance: none;
+        border: 0;
+        background: none;
+        padding: 0;
+        font: inherit;
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--brown-deep);
+        cursor: pointer;
+        line-height: 1.3;
+      }
+      .analyzer-root-link:hover { text-decoration: underline; }
+      .analyzer-root-count {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--brown);
+        white-space: nowrap;
+      }
+      .analyzer-root-words {
+        margin: 8px 0 0;
+        font-size: 16px;
+        line-height: 2;
+        color: var(--text);
+      }
+      .analyzer-unknown-words {
+        margin-top: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .analyzer-unknown-word {
+        background: var(--surface);
+        border: 1px dashed var(--line-strong);
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 15.5px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .analyzer-empty {
+        margin-top: 12px;
+        font-size: 15px;
+        line-height: 1.8;
+        color: var(--muted);
+        text-align: center;
+      }
       .compare-selects {
         margin-top: 26px;
         display: grid;
@@ -1442,6 +1558,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v18"></path><path d="M16 3v18"></path><path d="M4 8h4"></path><path d="M16 16h4"></path><path d="M5 8l3-3 3 3"></path><path d="M13 16l3 3 3-3"></path></svg>
             قارن جذرين
           </button>
+          <button type="button" class="browse-btn" id="analyzerBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 11h16"></path><path d="M4 16h10"></path></svg>
+            حلّل نص
+          </button>
         </div>
 
         <div class="install-wrap">
@@ -1580,6 +1700,28 @@
         <p class="compare-diff" id="compareDiff" hidden></p>
       </section>
 
+      <section class="analyzer-view" id="analyzerView" hidden aria-labelledby="analyzerTitle">
+        <div class="view-head">
+          <button type="button" class="back-btn" data-go-home>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            رجوع إلى الرئيسية
+          </button>
+        </div>
+        <h2 class="view-title" id="analyzerTitle">حلّل نص</h2>
+        <p class="view-sub">الصق أي نص عربي — آية أو فقرة — لتعرف جذور كلماته</p>
+        <textarea class="analyzer-input" id="analyzerInput" rows="6" placeholder="مثال: مكتبتي فيها كتاب ومكتوب وكاتب" aria-label="النص المراد تحليله"></textarea>
+        <div class="analyzer-actions">
+          <button type="button" class="download-btn" id="analyzerRunBtn">حلّل</button>
+        </div>
+        <p class="analyzer-status" id="analyzerStatus" hidden>جارٍ تحميل فهرس الكلمات…</p>
+        <p class="analyzer-error" id="analyzerError" hidden></p>
+        <div id="analyzerResults" hidden>
+          <p class="analyzer-note">تحليل تقريبي — ممكن يغلط في بعض الكلمات</p>
+          <div id="analyzerRoots"></div>
+          <div id="analyzerUnknown"></div>
+        </div>
+      </section>
+
       <section class="text-view" id="aboutView" hidden aria-labelledby="aboutTitle">
         <div class="view-head">
           <button type="button" class="back-btn" data-go-home>
@@ -1688,6 +1830,15 @@
         var letterBackBtn = document.getElementById('letterBackBtn');
         var compareView = document.getElementById('compareView');
         var compareBtn = document.getElementById('compareBtn');
+        var analyzerView = document.getElementById('analyzerView');
+        var analyzerBtn = document.getElementById('analyzerBtn');
+        var analyzerInput = document.getElementById('analyzerInput');
+        var analyzerRunBtn = document.getElementById('analyzerRunBtn');
+        var analyzerStatus = document.getElementById('analyzerStatus');
+        var analyzerError = document.getElementById('analyzerError');
+        var analyzerResults = document.getElementById('analyzerResults');
+        var analyzerRootsEl = document.getElementById('analyzerRoots');
+        var analyzerUnknownEl = document.getElementById('analyzerUnknown');
         var compareSelectA = document.getElementById('compareSelectA');
         var compareSelectB = document.getElementById('compareSelectB');
         var compareGrid = document.getElementById('compareGrid');
@@ -1862,6 +2013,7 @@
           browseView.hidden = view !== browseView;
           letterView.hidden = view !== letterView;
           compareView.hidden = view !== compareView;
+          analyzerView.hidden = view !== analyzerView;
           aboutView.hidden = view !== aboutView;
           sourcesView.hidden = view !== sourcesView;
         }
@@ -2277,7 +2429,7 @@
         }
 
         function anyViewOpen() {
-          return !rootView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !aboutView.hidden || !sourcesView.hidden;
+          return !rootView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !aboutView.hidden || !sourcesView.hidden;
         }
 
         /* صفحتا عن المشروع والمصادر */
@@ -2449,6 +2601,353 @@
           window.scrollTo(0, 0);
         }
 
+        /* ——— محلّل النص («حلّل نص») ——— */
+        /* ANALYZER-START */
+        /* التحليل كله في المتصفح بلا أي سيرفر، ويعتمد على فهرس صيغ
+           الكلمات القرآنية (data/word-index.json) الذي يُجلَب كسولًا
+           عند فتح صفحة «حلّل نص» لأول مرة فقط — لا يُحمَّل مع الصفحة
+           الرئيسية. الدوال هنا نقية: لا تلمس DOM ولا أي متغير عام؛
+           لذلك يمكن اختبارها في node باستخراج هذا المقطع كما هو
+           (scripts/test-analyzer.mjs يفعل ذلك). */
+        function analyzerNormalize(text) {
+          /* نفس تطبيع scripts/build-word-index.mjs حرفيًا — يجب أن
+             يبقى متطابقًا معه، وإلا انكسرت المطابقة المباشرة */
+          return String(text == null ? '' : text)
+            .normalize('NFC')
+            .replace(/[ً-ٰٟـۖ-ۭ]/g, '')
+            .replace(/[أإآٱ]/g, 'ا')
+            .replace(/ى/g, 'ي')
+            .replace(/ة/g, 'ه')
+            .trim();
+        }
+
+        function analyzerTokenize(text) {
+          /* تقسيم النص لكلمات: بعد التطبيع (حذف التشكيل) يُقسَّم على
+             كل ما ليس حرفًا عربيًا؛ فيبقى الواو في أول الكلمة ملتصقًا
+             بها (مثل «ومكتوب») لتتولى خطوة (ب) تجريده */
+          return analyzerNormalize(text)
+            .split(/[^\u0621-\u064A\u0671-\u06D3]+/)
+            .filter(function (t) { return t.length > 0; });
+        }
+
+        function analyzerDirect(word, wordIndex) {
+          if (!wordIndex) return null;
+          return Object.prototype.hasOwnProperty.call(wordIndex, word)
+            ? wordIndex[word]
+            : null;
+        }
+
+        var ANALYZER_PREFIXES = ['ال', 'و', 'ف', 'ب', 'ك', 'ل', 'س'];
+        var ANALYZER_SUFFIXES = ['ها', 'هم', 'هن', 'كم', 'نا', 'ون', 'ين', 'ات', 'ة', 'ه', 'ي'];
+
+        /* (ب) تجريد السوابق واللواحق بالتكرار: بحث بالعرض (BFS) على
+           كل تركيبات التجريد — بعد كل تجريد يُجرَّب الفهرس من جديد.
+           بعد تجريد لاحقة ضمير قد تكون التاء الأخيرة أصلها تاء مربوطة
+           (مثل «مكتبتها» ← «مكتبت»)، فيُجرَّب أيضًا تحويل التاء
+           الأخيرة إلى هاء. البادئات مرتبة من الأطول (الـ قبل لـ).
+           النتيجة {root, form}: form هي الصيغة التي طابقت الفهرس
+           فعلًا (بعد التجريد)، وهي التي تُعرض في النتيجة. */
+        function analyzerStripLookup(word, wordIndex) {
+          var seen = {};
+          var queue = [word];
+          seen[word] = true;
+          while (queue.length > 0) {
+            var cur = queue.shift();
+            if (cur.length >= 2) {
+              var hit = analyzerDirect(cur, wordIndex);
+              if (hit) return { root: hit, form: cur };
+            }
+            /* متغير التاء/الهاء: بعد تجريد لاحقة قد تكون التاء الأخيرة
+               أصلها ة (مطبّعة إلى هاء) */
+            if (cur.length >= 3 && cur.charAt(cur.length - 1) === 'ت') {
+              var variant = cur.slice(0, -1) + 'ه';
+              if (!seen[variant]) { seen[variant] = true; queue.push(variant); }
+            }
+            var i, rest;
+            for (i = 0; i < ANALYZER_PREFIXES.length; i++) {
+              var p = ANALYZER_PREFIXES[i];
+              if (cur.length > p.length + 1 && cur.indexOf(p) === 0) {
+                rest = cur.slice(p.length);
+                if (!seen[rest]) { seen[rest] = true; queue.push(rest); }
+              }
+            }
+            for (i = 0; i < ANALYZER_SUFFIXES.length; i++) {
+              var s = ANALYZER_SUFFIXES[i];
+              if (cur.length > s.length + 1 && cur.slice(-s.length) === s) {
+                rest = cur.slice(0, -s.length);
+                if (!seen[rest]) { seen[rest] = true; queue.push(rest); }
+              }
+            }
+          }
+          return null;
+        }
+
+        function analyzerSkeleton(word) {
+          /* هيكل الكلمة: حروفها بعد حذف حروف العلة (ا، و، ي) */
+          return word.replace(/[اوي]/g, '');
+        }
+
+        /* تجريد السوابق فقط (للعرض في مطابقة (ج)): الواو والفاء
+           والباء والكاف واللام و«ال» والسين سوابق منفصلة عن الكلمة،
+           فـ«ومكتوب» تُعرض «مكتوب»؛ أما اللواحق (مثل ياء المتكلم في
+           «مكتبتي») فتبقى لأنها جزء من الكلمة كما كتبها المستخدم. */
+        function analyzerPrefixStrip(tok) {
+          var cur = tok;
+          var changed = true;
+          while (changed) {
+            changed = false;
+            for (var i = 0; i < ANALYZER_PREFIXES.length; i++) {
+              var p = ANALYZER_PREFIXES[i];
+              if (cur.indexOf(p) === 0 && cur.length > p.length + 1) {
+                cur = cur.slice(p.length);
+                changed = true;
+                break;
+              }
+            }
+          }
+          return cur;
+        }
+
+        /* (ج) مطابقة الهياكل: هيكل الكلمة بعد تجريد حروف الزيادة من
+           الأطراف فقط — سوابق: م، ت، س، ن (والألف والواو والياء لا
+           أثر لها هنا لأن الهيكل حذفها أصلًا) ولواحق: هـ، ت، ن —
+           يُقارَن بالمساواة التامة مع هيكل جذر من roots.json، لا
+           بتطابق جزئي (التطابق الجزئي يطابق «ذلك» بسبعة جذور وهمية).
+           المقارنة تتم على الهيكل بعد التجريد فقط: الهيكل الخام نفسه
+           (بلا أي حرف مجرّد) لا يُقارَن أبدًا — فكلمة مثل «فيه»
+           (هيكلها «فه») تطابق هيكل الجذر ف-ه-و حرفيًا بلا تجريد،
+           وهي في الحقيقة حرف جر وضمير لا جذر؛ أما بعد التجريد فيبقى
+           «ف» وحده فيُرفض. ويُشترط أن يكون الهيكل المطابَق حرفين
+           على الأقل. عند تعدد الجذور المطابِقة يُختار واحد حتميًا:
+           أقل حروف مجرّدة، ثم أطول جذر، ثم أبجديًا. */
+        function analyzerSkeletonMatch(word, rootSkeletons) {
+          var skel = analyzerSkeleton(word);
+          if (skel.length < 2) return null;
+          var LEADING = 'متسن';
+          var TRAILING = 'هتن';
+          var seen = {};
+          var queue = [{ s: skel, n: 0 }];
+          seen[skel] = true;
+          var order = [];
+          while (queue.length > 0) {
+            var cur = queue.shift();
+            order.push(cur);
+            if (cur.s.length <= 2) continue;
+            var first = cur.s.charAt(0);
+            var last = cur.s.charAt(cur.s.length - 1);
+            if (LEADING.indexOf(first) !== -1) {
+              var r1 = cur.s.slice(1);
+              if (!seen[r1]) { seen[r1] = true; queue.push({ s: r1, n: cur.n + 1 }); }
+            }
+            if (TRAILING.indexOf(last) !== -1) {
+              var r2 = cur.s.slice(0, -1);
+              if (!seen[r2]) { seen[r2] = true; queue.push({ s: r2, n: cur.n + 1 }); }
+            }
+          }
+          var best = null;
+          for (var i = 0; i < order.length; i++) {
+            var cand = order[i];
+            if (cand.s.length < 2) continue;
+            /* الهيكل الخام (بلا تجريد) لا يُقارَن — انظر التعليق أعلاه */
+            if (cand.n === 0) continue;
+            var roots = rootSkeletons[cand.s];
+            if (!roots) continue;
+            for (var j = 0; j < roots.length; j++) {
+              var root = roots[j];
+              var rootLen = root.split('-').length;
+              if (!best ||
+                  cand.n < best.stripped ||
+                  (cand.n === best.stripped && rootLen > best.rootLen) ||
+                  (cand.n === best.stripped && rootLen === best.rootLen && root < best.root)) {
+                best = { root: root, stripped: cand.n, rootLen: rootLen };
+              }
+            }
+            /* القائمة مرتبة بعدد الحروف المجرّدة تصاعديًا (BFS)، فإذا
+               كان المرشح التالي أكثر تجريدًا من أفضل ما وُجد، فلا
+               مرشح لاحق يمكن أن يتفوق عليه */
+            if (best && order[i + 1] && order[i + 1].n > best.stripped) break;
+          }
+          return best ? best.root : null;
+        }
+
+        /* خط الأنابيب كاملًا: (أ) مطابقة مباشرة ← (ب) تجريد سوابق
+           ولواحق ← (ج) مطابقة هياكل — وإلا «مش متعرّف عليها» بلا أي
+           جذر مخترع. النتيجة: جذور مرتبة بالعدد تنازليًا (ثم أبجديًا
+           عند التعادل) مع الكلمات التي رجعت لكل جذر بترتيب ظهورها،
+           وقائمة الكلمات غير المتعرّف عليها بترتيب ظهورها. */
+        function analyzeText(text, wordIndex, rootSkeletons) {
+          var tokens = analyzerTokenize(text);
+          var groups = {};
+          var order = [];
+          var unknown = [];
+          var unknownSeen = {};
+          tokens.forEach(function (tok) {
+            /* الكلمة المعروضة: الصيغة التي طابقت فعلًا — فـ«ومكتوب»
+               في (ب) تُعرض «مكتوب» (بعد تجريد الواو)، وفي (ج) تُعرض
+               بعد تجريد السوابق فقط (فـ«ومكتوب» → «مكتوب» و«مكتبتي»
+               تبقى «مكتبتي» لأن الياء لاحقة لا سابقة). */
+            var found = analyzerDirect(tok, wordIndex);
+            var display = tok;
+            if (!found) {
+              var stripped = analyzerStripLookup(tok, wordIndex);
+              if (stripped) {
+                found = stripped.root;
+                display = stripped.form;
+              } else {
+                found = analyzerSkeletonMatch(tok, rootSkeletons);
+                if (found) display = analyzerPrefixStrip(tok);
+              }
+            }
+            if (found) {
+              var g = groups[found];
+              if (!g) {
+                g = { root: found, count: 0, words: [], wordSeen: {} };
+                groups[found] = g;
+                order.push(g);
+              }
+              g.count++;
+              if (!g.wordSeen[display]) { g.wordSeen[display] = true; g.words.push(display); }
+            } else if (!unknownSeen[tok]) {
+              unknownSeen[tok] = true;
+              unknown.push(tok);
+            }
+          });
+          var roots = order.map(function (g) {
+            return { root: g.root, count: g.count, words: g.words };
+          });
+          roots.sort(function (a, b) {
+            return b.count - a.count || (a.root < b.root ? -1 : a.root > b.root ? 1 : 0);
+          });
+          return { roots: roots, unknown: unknown };
+        }
+        /* ANALYZER-END */
+
+        /* ——— واجهة «حلّل نص» ——— */
+        var wordIndexPromise = null;
+        var wordIndexData = null;
+        var rootSkeletons = null;
+        var hyphenatedToEntry = null;
+
+        function buildRootSkeletons() {
+          if (rootSkeletons) return rootSkeletons;
+          rootSkeletons = {};
+          hyphenatedToEntry = {};
+          (ROOTS || []).forEach(function (entry) {
+            var d = entry.data;
+            var letters = (d.letters && d.letters.length ? d.letters : d.root.split(''));
+            var hyph = letters.join('-');
+            hyphenatedToEntry[hyph] = entry;
+            var skel = analyzerSkeleton(letters.join(''));
+            if (skel.length < 2) return;
+            if (!rootSkeletons[skel]) rootSkeletons[skel] = [];
+            if (rootSkeletons[skel].indexOf(hyph) === -1) rootSkeletons[skel].push(hyph);
+          });
+          return rootSkeletons;
+        }
+
+        /* جلب فهرس الكلمات كسولًا: عند فتح صفحة المحلل لأول مرة فقط،
+           لا مع الصفحة الرئيسية. يُحفظ الوعد لإعادة الاستخدام؛ وعند
+           الفشل يُصفَّر ليُعاد الجلب عند الفتح التالي. */
+        function loadWordIndex() {
+          if (wordIndexData) return Promise.resolve(wordIndexData);
+          if (wordIndexPromise) return wordIndexPromise;
+          wordIndexPromise = fetch('data/word-index.json')
+            .then(function (res) { if (!res.ok) throw new Error('word index load failed'); return res.json(); })
+            .then(function (data) {
+              if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('word index invalid');
+              wordIndexData = data;
+              return data;
+            })
+            .catch(function (err) {
+              wordIndexPromise = null;
+              throw err;
+            });
+          return wordIndexPromise;
+        }
+
+        function openAnalyzer() {
+          showOnly(analyzerView);
+          window.scrollTo(0, 0);
+          analyzerResults.hidden = true;
+          analyzerError.hidden = true;
+          if (!wordIndexData && !wordIndexPromise) {
+            analyzerStatus.hidden = false;
+            loadWordIndex().then(function () {
+              analyzerStatus.hidden = true;
+            }).catch(function () {
+              analyzerStatus.hidden = true;
+              analyzerError.hidden = false;
+              analyzerError.textContent = 'تعذّر تحميل فهرس الكلمات — تحقق من الاتصال بالإنترنت ثم أعد فتح الصفحة.';
+            });
+          }
+          analyzerInput.focus({ preventScroll: true });
+        }
+
+        function runAnalysis() {
+          var text = analyzerInput.value || '';
+          analyzerError.hidden = true;
+          analyzerResults.hidden = true;
+          if (!text.trim()) {
+            analyzerError.hidden = false;
+            analyzerError.textContent = 'اكتب نصًا أولًا ثم اضغط «حلّل».';
+            return;
+          }
+          if (!ROOTS || !ROOTS.length) {
+            analyzerError.hidden = false;
+            analyzerError.textContent = 'بيانات الجذور لم تُحمَّل بعد — حدّث الصفحة ثم حاول مرة أخرى.';
+            return;
+          }
+          analyzerStatus.hidden = false;
+          analyzerStatus.textContent = 'جارٍ تحميل فهرس الكلمات…';
+          loadWordIndex().then(function (index) {
+            analyzerStatus.hidden = true;
+            buildRootSkeletons();
+            var result = analyzeText(text, index, rootSkeletons);
+            renderAnalyzerResults(result);
+            analyzerResults.hidden = false;
+            analyzerResults.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }).catch(function () {
+            analyzerStatus.hidden = true;
+            analyzerError.hidden = false;
+            analyzerError.textContent = 'تعذّر تحميل فهرس الكلمات — تحقق من الاتصال بالإنترنت ثم حاول مرة أخرى.';
+          });
+        }
+
+        function renderAnalyzerResults(result) {
+          analyzerRootsEl.innerHTML = '';
+          analyzerUnknownEl.innerHTML = '';
+          if (!result.roots.length && !result.unknown.length) {
+            analyzerRootsEl.appendChild(el('p', 'analyzer-empty', 'لا توجد كلمات عربية في النص.'));
+            return;
+          }
+          if (result.roots.length) {
+            analyzerRootsEl.appendChild(el('h3', 'section-title', 'الجذور في النص'));
+            result.roots.forEach(function (g) {
+              var card = el('div', 'analyzer-root');
+              var head = el('div', 'analyzer-root-head');
+              var link = el('button', 'analyzer-root-link', g.root);
+              link.type = 'button';
+              link.addEventListener('click', function () {
+                var entry = hyphenatedToEntry && hyphenatedToEntry[g.root];
+                if (entry) openRoot(entry);
+              });
+              head.appendChild(link);
+              head.appendChild(el('span', 'analyzer-root-count', g.count === 1 ? 'مرة واحدة' : g.count === 2 ? 'مرتان' : g.count + ' مرات'));
+              card.appendChild(head);
+              card.appendChild(el('p', 'analyzer-root-words', g.words.join('، ')));
+              analyzerRootsEl.appendChild(card);
+            });
+          }
+          if (result.unknown.length) {
+            analyzerUnknownEl.appendChild(el('h3', 'section-title', 'كلمات مش متعرّف عليها'));
+            var wrap = el('div', 'analyzer-unknown-words');
+            result.unknown.forEach(function (w) {
+              wrap.appendChild(el('span', 'analyzer-unknown-word', w));
+            });
+            analyzerUnknownEl.appendChild(wrap);
+          }
+        }
+
         chips.forEach(function (chip) {
           chip.addEventListener('click', function () {
             if (anyViewOpen()) showHome(false);
@@ -2476,6 +2975,8 @@
         browseBtn.addEventListener('click', openBrowse);
         letterBackBtn.addEventListener('click', openBrowse);
         compareBtn.addEventListener('click', openCompare);
+        analyzerBtn.addEventListener('click', openAnalyzer);
+        analyzerRunBtn.addEventListener('click', runAnalysis);
         aboutLink.addEventListener('click', openAbout);
         sourcesLink.addEventListener('click', openSources);
         if (downloadCsvBtn) downloadCsvBtn.addEventListener('click', downloadAllCsv);

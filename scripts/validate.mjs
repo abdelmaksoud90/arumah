@@ -368,6 +368,56 @@ if (quran) {
   }
 }
 
+// — فهرس صيغ الكلمات القرآنية (data/word-index.json): يُبنى بـ
+// scripts/build-word-index.mjs من ملفات التحليل الصرفي — كائن مسطّح
+// { "صيغة مطبّعة": "جذر-بشرطة" }، صيغة واحدة ← جذر واحد (الأكثر
+// ورودًا عند التعارض). الفحص: كل مفتاح نص غير فارغ، وكل قيمة جذر
+// موجود في roots.json، ولا صيغة تكررت (مفاتيح JSON فريدة بطبيعتها).
+const wordIndexPath = join(__dirname, '..', 'data', 'word-index.json');
+let wordIndexRaw;
+try {
+  wordIndexRaw = readFileSync(wordIndexPath, 'utf8');
+} catch (e) {
+  errors.push(`ملف data/word-index.json غير موجود — شغّل node scripts/build-word-index.mjs أولًا (${e.message})`);
+}
+let wordIndex = null;
+if (wordIndexRaw !== undefined) {
+  try {
+    wordIndex = JSON.parse(wordIndexRaw);
+  } catch (e) {
+    errors.push(`ملف data/word-index.json ليس JSON صالحًا: ${e.message}`);
+  }
+}
+if (wordIndex) {
+  const wwhere = 'فهرس صيغ الكلمات (data/word-index.json)';
+  if (!wordIndex || typeof wordIndex !== 'object' || Array.isArray(wordIndex)) {
+    errors.push(`${wwhere}: يجب أن يكون كائنًا مسطّحًا {صيغة: جذر}`);
+  } else {
+    const ourHyphenated = new Set();
+    roots.forEach((entry) => {
+      if (!entry || typeof entry.root !== 'string') return;
+      const letters = Array.isArray(entry.letters) && entry.letters.length
+        ? entry.letters
+        : entry.root.split('');
+      ourHyphenated.add(letters.join('-'));
+    });
+    const wiEntries = Object.entries(wordIndex);
+    if (wiEntries.length === 0) {
+      errors.push(`${wwhere}: الفهرس فارغ`);
+    }
+    wiEntries.forEach(([form, root]) => {
+      if (typeof form !== 'string' || form.trim() === '') {
+        errors.push(`${wwhere}: مفتاح صيغة فارغ أو ليس نصًا (القيمة: ${JSON.stringify(root)})`);
+      }
+      if (typeof root !== 'string' || root.trim() === '') {
+        errors.push(`${wwhere}: الصيغة «${form}» قيمتها فارغة أو ليست نصًا`);
+      } else if (!ourHyphenated.has(root)) {
+        errors.push(`${wwhere}: الصيغة «${form}» تشير إلى جذر «${root}» غير موجود في data/roots.json`);
+      }
+    });
+  }
+}
+
 // — التقرير —
 console.log(`فحص جودة البيانات — data/roots.json`);
 console.log(`عدد الجذور المفحوصة: ${roots.length}`);
@@ -383,5 +433,6 @@ const verifiedCount = roots.filter((r) => r && r.tier !== 'basic').length;
 const basicCount = roots.length - verifiedCount;
 console.log(`  منها ${verifiedCount} جذرًا موثّقًا (verified) و${basicCount} جذرًا أساسيًا (basic)`);
 console.log(`  فهرس الآيات: ${quran ? Object.keys(quran.verses || {}).length : 0} آية و${quran ? Object.keys(quran.byRoot || {}).length : 0} جذرًا مفهرسًا — كل مفتاح byRoot جذر موجود، وكل آية في القوائم موجودة في verses، وكل قائمة مرتبة ترتيبًا قانونيًا بلا تكرار.`);
+console.log(`  فهرس صيغ الكلمات: ${wordIndex ? Object.keys(wordIndex).length : 0} صيغة — كل صيغة تشير إلى جذر واحد موجود في roots.json.`);
 console.log('✓ صفر أخطاء — الجذور الموثّقة مكتملة: root و gloss، و3 senses (source/text/quote/quoteType) لكل جذر، وكل form مكتمل، وtimeline من 4 محطات (era/meaning/source/quote/quoteType)، وquranCount رقم، ولا حقل فارغ، ولا معنى أو محطة منسوبة لمعجم بدون quote، وكل quoteType قيمته «حرفي» أو «بالمعنى» ولا ادّعاء حرفي بلا نصّ. والجذور الأساسية سليمة البنية (root وletters وkind) بلا أي محتوى مولّد — وquranCount فيها، حيث وُجد، رقم مستورد من «المدوّنة القرآنية».');
 process.exit(0);
