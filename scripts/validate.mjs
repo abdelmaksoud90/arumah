@@ -9,8 +9,11 @@
 //   أن تحمل أي محتوى مولّد (gloss أو senses أو forms أو timeline أو
 //   أمثلة): أي حقل غير موجود في مصدر الاستيراد يبقى فارغًا حتى
 //   التوثيق اليدوي. الاستثناء الوحيد: quranCount — عدد ورود الجذر في
-//   القرآن، وهو بيانات مستوردة من «المدوّنة القرآنية» عبر
-//   scripts/import-quran.mjs لا محتوى مولّدًا، ويُشترط أن يكون رقمًا.
+//   القرآن، وquranWords — كلمات الجذر في القرآن، وهما بيانات مستوردة
+//   من «المدوّنة القرآنية» عبر scripts/import-quran.mjs و
+//   scripts/import-quran-words.mjs لا محتوى مولّدًا، ويُشترط أن يكون
+//   quranCount رقمًا وأن تكون quranWords مصفوفة {form, count} بحد
+//   أقصى 12 كلمة مرتبة بالعدد تنازليًا.
 //
 // قاعدة النسبة الصارمة: لا يُنسب معنى أو محطة إلى معجم إلا بنصّ منقول
 // (quote) من ذلك المعجم. أي sense أو محطة timeline مصدرها اسم
@@ -99,6 +102,38 @@ function checkQuoteType(obj, where) {
   }
 }
 
+// — كلمات الجذر في القرآن: بيانات مستوردة من «المدوّنة القرآنية»
+// (scripts/import-quran-words.mjs) لا محتوى مولّد — مصفوفة من
+// {form, count}، بحد أقصى 12 كلمة، مرتبة بالعدد تنازليًا
+function checkQuranWords(entry, where) {
+  if (!('quranWords' in entry) || entry.quranWords === undefined) return;
+  if (!Array.isArray(entry.quranWords)) {
+    errors.push(`${where}: الحقل «quranWords» يجب أن يكون مصفوفة (القيمة الحالية: ${JSON.stringify(entry.quranWords)})`);
+    return;
+  }
+  if (entry.quranWords.length > 12) {
+    errors.push(`${where}: عدد كلمات «quranWords» هو ${entry.quranWords.length} — الحد الأقصى 12 كلمة`);
+  }
+  let prev = Infinity;
+  entry.quranWords.forEach((w, j) => {
+    const ww = `${where} — quranWord رقم ${j + 1}`;
+    if (!w || typeof w !== 'object') {
+      errors.push(`${ww}: إدخال غير صالح (ليس كائنًا)`);
+      return;
+    }
+    if (typeof w.form !== 'string' || w.form.trim() === '') {
+      errors.push(`${ww}: الحقل «form» يجب أن يكون نصًا غير فارغ (القيمة الحالية: ${JSON.stringify(w.form)})`);
+    }
+    if (typeof w.count !== 'number' || Number.isNaN(w.count) || w.count < 0) {
+      errors.push(`${ww}: الحقل «count» يجب أن يكون رقمًا غير سالب (القيمة الحالية: ${JSON.stringify(w.count)})`);
+    } else if (w.count > prev) {
+      errors.push(`${ww}: الكلمات ليست مرتبة بالعدد تنازليًا (${w.count} بعد ${prev})`);
+    } else {
+      prev = w.count;
+    }
+  });
+}
+
 let raw;
 try {
   raw = readFileSync(dataPath, 'utf8');
@@ -154,6 +189,9 @@ roots.forEach((entry, i) => {
         (typeof entry.quranCount !== 'number' || Number.isNaN(entry.quranCount) || entry.quranCount < 0)) {
       errors.push(`${where}: الحقل «quranCount» يجب أن يكون رقمًا غير سالب (القيمة الحالية: ${JSON.stringify(entry.quranCount)})`);
     }
+    // quranWords مسموحة للجذر الأساسي: كلمات مستوردة من «المدوّنة القرآنية»
+    // (scripts/import-quran-words.mjs) لا محتوى مولّد — بحد أقصى 12 كلمة مرتبة تنازليًا
+    checkQuranWords(entry, where);
     ['senses', 'forms', 'examples', 'timeline'].forEach((f) => {
       if (f in entry && !(Array.isArray(entry[f]) && entry[f].length === 0)) {
         errors.push(`${where}: جذر أساسي يحمل «${f}» غير فارغ — ممنوع توليد محتوى للجذور الأساسية؛ يبقى الحقل فارغًا حتى التوثيق من المعاجم`);
@@ -177,6 +215,9 @@ roots.forEach((entry, i) => {
   if (typeof entry.quranCount !== 'number' || Number.isNaN(entry.quranCount)) {
     errors.push(`${where}: الحقل «quranCount» يجب أن يكون رقمًا (القيمة الحالية: ${JSON.stringify(entry.quranCount)})`);
   }
+
+  // — quranWords: كلمات الجذر في القرآن (مستوردة، بحد أقصى 12، مرتبة تنازليًا) —
+  checkQuranWords(entry, where);
 
   // — senses: ٣ معانٍ على الأقل، وكل sense فيه source و text و quote —
   // text = نص المعنى، quote = النص المنقول حرفيًا من المعجم أو فارغ لو مولّد
