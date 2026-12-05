@@ -1,0 +1,118 @@
+/* أرومة — Service Worker
+   يخزّن صفحة التطبيق وملف البيانات والخطوط والأيقونات ليعمل التطبيق بدون إنترنت،
+   ويعرض صفحة احتياطية عند فشل التنقّل بدون اتصال. */
+
+var STATIC_CACHE = 'arumah-static-v4';
+var FONT_CACHE = 'arumah-fonts-v1';
+
+/* جذر التطبيق: هذا الملف داخل assets/ والصفحة على بُعد مستوى واحد لأعلى */
+var APP_ROOT = new URL('../', self.location.href);
+
+function appUrl(path) {
+  return new URL(path, APP_ROOT).href;
+}
+
+var OFFLINE_URL = appUrl('assets/offline.html');
+
+/* ملفات تُخزَّن وقت التثبيت — كل ملف على حدة حتى لا يفشل التثبيت كله
+   إن تعذّر الوصول لملف واحد (مثل data/roots.json في بعض بيئات النشر) */
+var PRECACHE_URLS = [
+  appUrl(''),
+  appUrl('index.html'),
+  appUrl('data/roots.json'),
+  appUrl('assets/manifest.json'),
+  appUrl('assets/icon-192.png'),
+  appUrl('assets/icon-512.png'),
+  appUrl('assets/icon-maskable-512.png'),
+  appUrl('assets/apple-touch-icon.png'),
+  OFFLINE_URL
+];
+
+self.addEventListener('install', function (event) {
+  event.waitUntil(
+    caches.open(STATIC_CACHE).then(function (cache) {
+      return Promise.all(
+        PRECACHE_URLS.map(function (url) {
+          return cache.add(url).catch(function () { /* ملف غير متاح في هذه البيئة — تخطَّه */ });
+        })
+      );
+    }).then(function () {
+      return self.skipWaiting();
+    })
+  );
+});
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(
+        keys.map(function (key) {
+          if (key !== STATIC_CACHE && key !== FONT_CACHE) return caches.delete(key);
+        })
+      );
+    }).then(function () {
+      return self.clients.claim();
+    })
+  );
+});
+
+function isFontRequest(url) {
+  return url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
+}
+
+self.addEventListener('fetch', function (event) {
+  var request = event.request;
+  if (request.method !== 'GET') return;
+
+  var url = new URL(request.url);
+
+  /* التنقّل بين الصفحات: الشبكة أولًا، ثم النسخة المخزّنة، ثم الصفحة الاحتياطية */
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request).then(function (response) {
+        var copy = response.clone();
+        caches.open(STATIC_CACHE).then(function (cache) { cache.put(request, copy); });
+        return response;
+      }).catch(function () {
+        return caches.match(request, { ignoreSearch: true }).then(function (cached) {
+          return cached || caches.match(OFFLINE_URL);
+        });
+      })
+    );
+    return;
+  }
+
+  /* خطوط جوجل: من الذاكرة أولًا مع تحديث في الخلفية */
+  if (isFontRequest(url)) {
+    event.respondWith(
+      caches.open(FONT_CACHE).then(function (cache) {
+        return cache.match(request).then(function (cached) {
+          var network = fetch(request).then(function (response) {
+            if (response && (response.status === 200 || response.type === 'opaque')) {
+              cache.put(request, response.clone());
+            }
+            return response;
+          }).catch(function () { return cached; });
+          return cached || network;
+        });
+      })
+    );
+    return;
+  }
+
+  /* باقي طلبات نفس الأصل (البيانات، الأيقونات، المانيفست): ذاكرة أولًا ثم شبكة مع التخزين */
+  if (url.origin === self.location.origin) {
+    event.respondWith(
+      caches.match(request, { ignoreSearch: true }).then(function (cached) {
+        var network = fetch(request).then(function (response) {
+          if (response && response.status === 200) {
+            var copy = response.clone();
+            caches.open(STATIC_CACHE).then(function (cache) { cache.put(request, copy); });
+          }
+          return response;
+        }).catch(function () { return cached; });
+        return cached || network;
+      })
+    );
+  }
+});

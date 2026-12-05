@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>أرومة — لا يوجد اتصال</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #faf6ef;
+        --text: #332216;
+        --text-strong: #241509;
+        --muted: #7d6a58;
+        --brown: #5a3a22;
+        --brown-deep: #3e2716;
+        --line: #e6dac7;
+        --surface: #fffdf8;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #17110c;
+          --text: #ede3d3;
+          --text-strong: #f7efe1;
+          --muted: #b3a08a;
+          --brown: #d9b48a;
+          --brown-deep: #ecd3ac;
+          --line: #3a2c1e;
+          --surface: #241b12;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 20px;
+        font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        text-align: center;
+        -webkit-font-smoothing: antialiased;
+      }
+      .box { max-width: 420px; }
+      .mark {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 22px;
+      }
+      .mark span { width: 7px; height: 7px; border-radius: 50%; background: var(--brown); opacity: .28; }
+      .mark span:nth-child(2) { opacity: .55; width: 9px; height: 9px; }
+      .mark span:nth-child(3) { opacity: 1; }
+      h1 {
+        margin: 0;
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 1.4;
+        color: var(--text-strong);
+      }
+      p {
+        margin: 12px 0 0;
+        font-size: 16.5px;
+        line-height: 1.9;
+        color: var(--muted);
+      }
+      button {
+        margin-top: 26px;
+        appearance: none;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--text-strong);
+        font: inherit;
+        font-size: 16px;
+        font-weight: 700;
+        min-height: 52px;
+        padding: 0 30px;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+      button:active { transform: scale(.98); }
+    </style>
+  </head>
+  <body>
+    <main class="box">
+      <div class="mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <h1>لا يوجد اتصال بالإنترنت</h1>
+      <p>يبدو أن الاتصال انقطع قبل أن تصل نسخة «أرومة» المحفوظة على جهازك. تحقق من الاتصال ثم حاول مرة أخرى — وبعد أول زيارة ناجحة سيعمل التطبيق كاملًا بدون إنترنت.</p>
+      <button type="button" onclick="location.reload()">حاول مرة أخرى</button>
+    </main>
+  </body>
+</html>
