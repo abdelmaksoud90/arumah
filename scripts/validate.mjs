@@ -28,7 +28,7 @@
 // التشغيل: node scripts/validate.mjs
 // يُستدعى قبل البناء/النشر، فلا تصل بيانات ناقصة إلى المستخدمين.
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -418,6 +418,252 @@ if (wordIndex) {
   }
 }
 
+// — المعاجم (data/lexicons/): تُبنى بـ scripts/build-lexicons.mjs من
+//   مجموعة MohamedRashad/arabic-roots — 28 ملف حرف + index.json
+//   { meta, roots }. الفحص: meta فيها totalEntries وتاريخ البناء
+//   ومصدر الداتا واسم الملف الأصلي؛ كل مدخل جذره موجود في
+//   roots.json؛ ≤4 اقتباسات عربية + اقتباس إنجليزي اختياري واحد؛
+//   لا تكرار لكتاب في الجذر نفسه؛ الكتب العربية بترتيب العرض؛
+//   نص الاقتباس ≤400 حرف + «…»؛ رابط المصدر موجود؛ خريطة الفهرس
+//   تطابق ملفات الحروف؛ ولا كلمة «مراجَع» في واجهة المعاجم (نقل
+//   آلي موثّق من المصادر، ليست مراجعة بشرية).
+const LEXICON_DIR = join(__dirname, '..', 'data', 'lexicons');
+const LEXICON_SOURCE_URL = 'https://huggingface.co/datasets/MohamedRashad/arabic-roots/resolve/main/data/train-00000-of-00001.parquet';
+const LEXICON_SOURCE_FILE = 'train-00000-of-00001.parquet';
+const LEXICON_BOOKS_AR = [
+  'لسان العرب لابن منظور',
+  'تاج العروس لمرتضى الزبيدي',
+  'القاموس المحيط للفيروزآبادي',
+  'المحكم والمحيط الأعظم لابن سيده الأندلسي',
+  'تاج اللغة وصِحاح العربية للجوهري',
+  'أساس البلاغة للزمخشري',
+  'كتاب العين للخليل بن أحمد الفراهيدي',
+  'المفردات في غريب القرآن للراغب الأصفهاني',
+];
+const LEXICON_BOOK_EN = 'المعجم العربي الإنجليزي';
+const LEXICON_BOOKS = new Set([...LEXICON_BOOKS_AR, LEXICON_BOOK_EN]);
+
+let lexiconIndex = null;
+const lexiconStats = { roots: 0, excerpts: 0, truncated: 0, english: 0, files: 0 };
+{
+  const lxWhere = 'المعاجم (data/lexicons)';
+  const lxHyphenated = new Set();
+  roots.forEach((entry) => {
+    if (!entry || typeof entry.root !== 'string') return;
+    const letters = Array.isArray(entry.letters) && entry.letters.length
+      ? entry.letters
+      : entry.root.split('');
+    lxHyphenated.add(letters.join('-'));
+  });
+  let lxRaw;
+  try {
+    lxRaw = readFileSync(join(LEXICON_DIR, 'index.json'), 'utf8');
+  } catch (e) {
+    errors.push(`${lxWhere}: ملف index.json غير موجود — شغّل node scripts/build-lexicons.mjs أولًا (${e.message})`);
+  }
+  if (lxRaw !== undefined) {
+    try {
+      lexiconIndex = JSON.parse(lxRaw);
+    } catch (e) {
+      errors.push(`${lxWhere}: ملف index.json ليس JSON صالحًا: ${e.message}`);
+    }
+  }
+  if (lexiconIndex) {
+    // — meta: عدد المداخل + تاريخ البناء + مصدر الداتا + اسم الملف الأصلي —
+    const meta = lexiconIndex.meta;
+    if (!meta || typeof meta !== 'object' || Array.isArray(meta)) {
+      errors.push(`${lxWhere}: الحقل «meta» مفقود في index.json — لازم يسجّل عدد المداخل وتاريخ البناء ومصدر الداتا واسم الملف الأصلي`);
+    } else {
+      if (meta.totalEntries !== 56606) {
+        errors.push(`${lxWhere}: meta.totalEntries هو ${meta.totalEntries} — المتوقع 56,606 مدخلًا`);
+      }
+      if (typeof meta.builtAt !== 'string' || Number.isNaN(Date.parse(meta.builtAt))) {
+        errors.push(`${lxWhere}: meta.builtAt «${meta.builtAt}» ليس تاريخًا صالحًا بصيغة ISO`);
+      }
+      if (meta.sourceUrl !== LEXICON_SOURCE_URL) {
+        errors.push(`${lxWhere}: meta.sourceUrl لا يطابق رابط مصدر الداتا`);
+      }
+      if (meta.sourceFile !== LEXICON_SOURCE_FILE) {
+        errors.push(`${lxWhere}: meta.sourceFile «${meta.sourceFile}» لا يطابق اسم الملف الأصلي`);
+      }
+    }
+    // — خريطة الجذر ← ملف الحرف —
+    const map = lexiconIndex.roots;
+    const mapRoots = new Set();
+    if (!map || typeof map !== 'object' || Array.isArray(map)) {
+      errors.push(`${lxWhere}: الحقل «roots» مفقود أو ليس خريطة جذر ← ملف حرف في index.json`);
+    } else {
+      Object.entries(map).forEach(([root, file]) => {
+        const rw = `${lxWhere} — خريطة الجذر «${root}»`;
+        if (!lxHyphenated.has(root)) {
+          errors.push(`${rw}: الجذر غير موجود في data/roots.json`);
+        }
+        const expectedFile = `${root.split('-')[0]}.json`;
+        if (file !== expectedFile) {
+          errors.push(`${rw}: ملف الحرف «${file}» لا يطابق الحرف الأول للجذر (المتوقع «${expectedFile}»)`);
+        }
+        mapRoots.add(root);
+      });
+      if (mapRoots.size === 0) errors.push(`${lxWhere}: خريطة «roots» في index.json فارغة`);
+    }
+    // — ملفات الحروف الـ28 —
+    let files = null;
+    try {
+      files = readdirSync(LEXICON_DIR);
+    } catch (e) {
+      errors.push(`${lxWhere}: تعذّر قراءة مجلد data/lexicons (${e.message})`);
+    }
+    if (files) {
+      const letterFiles = files.filter((f) => f !== 'index.json');
+      lexiconStats.files = letterFiles.length;
+      const expectedLetters = new Set();
+      roots.forEach((entry) => {
+        if (!entry || !Array.isArray(entry.letters) || !entry.letters.length) return;
+        expectedLetters.add(entry.letters[0]);
+      });
+      if (letterFiles.length !== 28 || expectedLetters.size !== 28) {
+        errors.push(`${lxWhere}: عدد ملفات الحروف هو ${letterFiles.length} (وحروف جذورنا ${expectedLetters.size}) — المتوقع 28 ملفًا`);
+      }
+      const seenInFiles = new Map(); // root → file
+      letterFiles.forEach((file) => {
+        const fw = `${lxWhere} — ملف «${file}»`;
+        if (!/^[^\s]+\.json$/.test(file)) {
+          errors.push(`${fw}: اسم ملف غير متوقع`);
+          return;
+        }
+        let list;
+        try {
+          list = JSON.parse(readFileSync(join(LEXICON_DIR, file), 'utf8'));
+        } catch (e) {
+          errors.push(`${fw}: ليس JSON صالحًا (${e.message})`);
+          return;
+        }
+        if (!Array.isArray(list)) {
+          errors.push(`${fw}: يجب أن يكون مصفوفة مداخل`);
+          return;
+        }
+        let prevRoot = null;
+        list.forEach((entry, j) => {
+          const ew = `${fw} — مدخل رقم ${j + 1}${entry && entry.root ? ` «${entry.root}»` : ''}`;
+          if (!entry || typeof entry !== 'object') {
+            errors.push(`${ew}: مدخل غير صالح`);
+            return;
+          }
+          if (typeof entry.root !== 'string' || entry.root.trim() === '') {
+            errors.push(`${ew}: الحقل «root» مفقود أو فارغ`);
+            return;
+          }
+          if (!lxHyphenated.has(entry.root)) {
+            errors.push(`${ew}: الجذر غير موجود في data/roots.json`);
+          }
+          if (entry.root.split('-')[0] + '.json' !== file) {
+            errors.push(`${ew}: الجذر في ملف حرف لا يطابق حرفه الأول (الملف «${file}»)`);
+          }
+          if (seenInFiles.has(entry.root)) {
+            errors.push(`${ew}: الجذر مكرر — ورد أيضًا في «${seenInFiles.get(entry.root)}»`);
+          }
+          seenInFiles.set(entry.root, file);
+          if (prevRoot !== null && entry.root < prevRoot) {
+            errors.push(`${ew}: المداخل ليست مرتبة أبجديًا بالجذر («${entry.root}» بعد «${prevRoot}»)`);
+          }
+          prevRoot = entry.root;
+          lexiconStats.roots++;
+          if (!Array.isArray(entry.excerpts) || entry.excerpts.length === 0) {
+            errors.push(`${ew}: الحقل «excerpts» مفقود أو فارغ`);
+            return;
+          }
+          if (entry.excerpts.length > 5) {
+            errors.push(`${ew}: عدد الاقتباسات ${entry.excerpts.length} — الحد الأقصى 5 (4 عربية + 1 إنجليزي)`);
+          }
+          const seenBooks = new Set();
+          let arabicCount = 0;
+          let englishCount = 0;
+          let prevOrder = -1;
+          entry.excerpts.forEach((ex, k) => {
+            const xw = `${ew} — اقتباس رقم ${k + 1}`;
+            if (!ex || typeof ex !== 'object') {
+              errors.push(`${xw}: اقتباس غير صالح`);
+              return;
+            }
+            if (typeof ex.text !== 'string' || ex.text.trim() === '') {
+              errors.push(`${xw}: نص الاقتباس «text» مفقود أو فارغ`);
+            } else if (ex.text.length > 401) {
+              errors.push(`${xw}: نص الاقتباس طوله ${ex.text.length} حرفًا — الحد الأقصى 400 حرف + «…»`);
+            }
+            if (typeof ex.book !== 'string' || !LEXICON_BOOKS.has(ex.book)) {
+              errors.push(`${xw}: الكتاب «${ex.book}» غير معروف — الكتب المسموحة 9 فقط`);
+            } else {
+              if (seenBooks.has(ex.book)) {
+                errors.push(`${xw}: الكتاب «${ex.book}» مكرر لنفس الجذر — اقتباس واحد لكل كتاب لكل جذر`);
+              }
+              seenBooks.add(ex.book);
+              if (ex.book === LEXICON_BOOK_EN) {
+                englishCount++;
+                lexiconStats.english++;
+              } else {
+                arabicCount++;
+                const order = LEXICON_BOOKS_AR.indexOf(ex.book);
+                if (order <= prevOrder) {
+                  errors.push(`${xw}: الكتب العربية ليست بترتيب العرض (لسان العرب أولًا ثم تاج العروس ثم القاموس ثم المحكم ثم الصحاح ثم أساس البلاغة ثم كتاب العين ثم المفردات)`);
+                }
+                prevOrder = order;
+              }
+            }
+            if (typeof ex.source !== 'string' || !/^https?:\/\//.test(ex.source)) {
+              errors.push(`${xw}: رابط المصدر «source» مفقود أو ليس رابطًا (القيمة: ${JSON.stringify(ex.source)})`);
+            }
+            if (typeof ex.text === 'string' && ex.text.endsWith('…')) lexiconStats.truncated++;
+            lexiconStats.excerpts++;
+          });
+          if (arabicCount > 4) {
+            errors.push(`${ew}: عدد الاقتباسات العربية ${arabicCount} — الحد الأقصى 4 كتب عربية`);
+          }
+          if (englishCount > 1) {
+            errors.push(`${ew}: أكثر من اقتباس إنجليزي واحد للجذر نفسه`);
+          }
+        });
+      });
+      // — تطابق الخريطة مع ملفات الحروف —
+      if (map && typeof map === 'object' && !Array.isArray(map)) {
+        mapRoots.forEach((root) => {
+          if (!seenInFiles.has(root)) {
+            errors.push(`${lxWhere}: الجذر «${root}» في خريطة index.json بلا مدخل في ملف حرفه`);
+          } else if (seenInFiles.get(root) !== map[root]) {
+            errors.push(`${lxWhere}: الجذر «${root}» في ملف «${seenInFiles.get(root)}» لكن الخريطة تشير إلى «${map[root]}»`);
+          }
+        });
+        seenInFiles.forEach((file, root) => {
+          if (!mapRoots.has(root)) {
+            errors.push(`${lxWhere}: الجذر «${root}» في ملف «${file}» بلا إدخال في خريطة index.json`);
+          }
+        });
+      }
+    }
+  }
+  // — واجهة المعاجم في index.html: لا كلمة «مراجَع» فيها، وشارة «موثّق من المصادر» موجودة —
+  try {
+    const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
+    const start = html.indexOf('<!-- المعاجم — بداية');
+    const end = html.indexOf('<!-- المعاجم — نهاية -->');
+    if (start === -1 || end === -1 || end <= start) {
+      errors.push(`${lxWhere}: علامتا بداية/نهاية قسم المعاجم مفقودتان في index.html — الفحص لا يستطيع تحديد نطاق واجهة المعاجم`);
+    } else {
+      const block = html.slice(start, end);
+      if (block.includes('مراجَع')) {
+        errors.push(`${lxWhere}: كلمة «مراجَع» موجودة في واجهة المعاجم — ممنوعة؛ الاقتباسات نقل آلي موثّق من المصادر، ليست مراجعة بشرية`);
+      }
+      if (!html.includes('موثّق من المصادر')) {
+        errors.push(`${lxWhere}: شارة «موثّق من المصادر» مفقودة من صفحة الجذر`);
+      }
+      if (!block.includes('ترجمة إنجليزي')) {
+        errors.push(`${lxWhere}: عنوان «ترجمة إنجليزي» مفقود من قسم المعاجم`);
+      }
+    }
+  } catch (e) {
+    errors.push(`${lxWhere}: تعذّر قراءة index.html لفحص واجهة المعاجم (${e.message})`);
+  }
+}
+
 // — التقرير —
 console.log(`فحص جودة البيانات — data/roots.json`);
 console.log(`عدد الجذور المفحوصة: ${roots.length}`);
@@ -434,5 +680,6 @@ const basicCount = roots.length - verifiedCount;
 console.log(`  منها ${verifiedCount} جذرًا موثّقًا (verified) و${basicCount} جذرًا أساسيًا (basic)`);
 console.log(`  فهرس الآيات: ${quran ? Object.keys(quran.verses || {}).length : 0} آية و${quran ? Object.keys(quran.byRoot || {}).length : 0} جذرًا مفهرسًا — كل مفتاح byRoot جذر موجود، وكل آية في القوائم موجودة في verses، وكل قائمة مرتبة ترتيبًا قانونيًا بلا تكرار.`);
 console.log(`  فهرس صيغ الكلمات: ${wordIndex ? Object.keys(wordIndex).length : 0} صيغة — كل صيغة تشير إلى جذر واحد موجود في roots.json.`);
+console.log(`  المعاجم: ${lexiconStats.roots} جذرًا في ${lexiconStats.files} ملف حرف — ${lexiconStats.excerpts} اقتباسًا (${lexiconStats.truncated} مقصوصًا بـ«…»، ${lexiconStats.english} إنجليزيًا) — كل اقتباس من كتاب معروف بلا تكرار، ونصه ≤400 حرف + «…»، ومصدره رابط أصلي، والكتب العربية بترتيب العرض، ولا «مراجَع» في واجهة المعاجم.`);
 console.log('✓ صفر أخطاء — الجذور الموثّقة مكتملة: root و gloss، و3 senses (source/text/quote/quoteType) لكل جذر، وكل form مكتمل، وtimeline من 4 محطات (era/meaning/source/quote/quoteType)، وquranCount رقم، ولا حقل فارغ، ولا معنى أو محطة منسوبة لمعجم بدون quote، وكل quoteType قيمته «حرفي» أو «بالمعنى» ولا ادّعاء حرفي بلا نصّ. والجذور الأساسية سليمة البنية (root وletters وkind) بلا أي محتوى مولّد — وquranCount فيها، حيث وُجد، رقم مستورد من «المدوّنة القرآنية».');
 process.exit(0);

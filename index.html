@@ -447,7 +447,7 @@
         line-height: 1.9;
         color: var(--muted);
       }
-      #formsSection[hidden], #examplesSection[hidden], #quranWordsSection[hidden], #quranVersesSection[hidden] { display: none; }
+      #formsSection[hidden], #examplesSection[hidden], #quranWordsSection[hidden], #quranVersesSection[hidden], #lexiconsSection[hidden] { display: none; }
 
       /* زر «عرض المزيد» في قوائم التصفح الطويلة */
       .more-wrap { margin-top: 16px; text-align: center; }
@@ -667,6 +667,10 @@
       .sense-text { margin: 0; font-size: 16px; line-height: 1.9; color: var(--text); }
       .sense-source { margin: 6px 0 0; font-size: 13.5px; line-height: 1.7; color: var(--muted); }
       .sense-source .src-label { font-weight: 700; color: var(--brown); }
+      .sense-source a, .source-card a { color: var(--brown); font-weight: 700; }
+      /* المعاجم: الشارة وعنوان الترجمة الإنجليزي — نفس ألوان وخطوط التطبيق */
+      .lexicons-badge-wrap { margin: 2px 0 12px; text-align: center; }
+      .lexicon-en-title { margin: 22px 0 10px; font-size: 16px; font-weight: 700; color: var(--brown); }
       .sense-quote {
         margin: 10px 0 0;
         background: var(--brown-soft);
@@ -1621,6 +1625,18 @@
           <div class="senses-list" id="rootSensesDraft"></div>
           <p class="draft-note">دي نقطة بداية ولازم تتوثّق من المعاجم قبل النشر</p>
         </div>
+        <!-- المعاجم — بداية: اقتباسات حرفية من معاجم عربية (نقل آلي موثّق من المصادر، ليست مراجعة بشرية) -->
+        <div id="lexiconsSection" hidden>
+          <h3 class="section-title">المعاجم</h3>
+          <p class="lexicons-badge-wrap"><span class="meta-pill">موثّق من المصادر</span></p>
+          <p class="verses-loading" id="lexiconsLoading" hidden>جارٍ تحميل المعاجم…</p>
+          <div class="senses-list" id="rootLexicons"></div>
+          <div id="rootLexiconsEnglish" hidden>
+            <h4 class="lexicon-en-title">ترجمة إنجليزي</h4>
+            <div class="senses-list" id="rootLexiconsEnglishList"></div>
+          </div>
+        </div>
+        <!-- المعاجم — نهاية -->
         <div id="treeSection" hidden>
           <h3 class="section-title">شجرة عائلة الجذر</h3>
           <div class="root-tree" id="rootTree"></div>
@@ -1784,6 +1800,12 @@
             <h3>المدوّنة القرآنية</h3>
             <p class="source-meta"><span class="meta-label">طبيعتها:</span> مدوّنة لغوية رقمية لإحصاء جذور الكلمات في القرآن الكريم (divinediscourses.org)</p>
             <p class="source-note">تُحصي مرات ورود كل جذر ومشتقاته في النص القرآني كله، موزّعة على العصور المكية والمدنية. ومنها أُخذت أعداد «ورد في القرآن X مرة» في صفحات الجذور — وجذر لا يرد فيها يبقى بلا عدد، بلا أي تقدير أو تخمين.</p>
+          </article>
+          <article class="source-card">
+            <h3>مجموعة جذور عربية — المعاجم التسعة</h3>
+            <p class="source-meta"><span class="meta-label">المصدر:</span> مجموعة بيانات <a href="https://huggingface.co/datasets/MohamedRashad/arabic-roots" target="_blank" rel="noopener">MohamedRashad/arabic-roots</a> على HuggingFace — 56,606 مدخلًا من 9 معاجم عربية</p>
+            <p class="source-meta"><span class="meta-label">الرخصة:</span> GPL-3.0</p>
+            <p class="source-note">منها اقتباسات قسم «المعاجم» في صفحات الجذور، منقولة حرفيًا كما هي من لسان العرب وتاج العروس والقاموس المحيط والمحكم والمحيط الأعظم وتاج اللغة وصحاح العربية وأساس البلاغة وكتاب العين والمفردات في غريب القرآن، إضافة إلى ترجمة إنجليزي من المعجم العربي الإنجليزي — مع رابط المصدر الأصلي تحت كل اقتباس.</p>
           </article>
         </div>
         <div class="license-box">
@@ -2227,6 +2249,67 @@
           return !!quranVerseRoots[hyphenated];
         }
 
+        /* المعاجم (data/lexicons/): تُجلب كسولًا (lazy) — فهرس
+           data/lexicons/index.json عند فتح أول جذر له معاجم، وملف
+           الحرف عند فتح أول جذر منه، لا مع الصفحة الرئيسية. تُحفظ
+           الوعود والملفات بعد أول جلب فلا تُعاد مع كل جذر. ملفات
+           الحروف تُخزَّن وقت التشغيل (runtime cache) في Service
+           Worker فتعمل أوفلاين بعد أول استعمال، ولا تُحفَظ مسبقًا.
+           الاقتباسات منقولة حرفيًا من المعاجم (نقل آلي موثّق من
+           المصادر) — وليست مراجعة بشرية. */
+        var ENGLISH_BOOK_NAME = 'المعجم العربي الإنجليزي';
+        var LEXICON_BOOK_SHORT = {
+          'لسان العرب لابن منظور': 'لسان العرب',
+          'تاج العروس لمرتضى الزبيدي': 'تاج العروس',
+          'القاموس المحيط للفيروزآبادي': 'القاموس المحيط',
+          'المحكم والمحيط الأعظم لابن سيده الأندلسي': 'المحكم والمحيط الأعظم',
+          'تاج اللغة وصِحاح العربية للجوهري': 'تاج اللغة وصحاح العربية',
+          'أساس البلاغة للزمخشري': 'أساس البلاغة',
+          'كتاب العين للخليل بن أحمد الفراهيدي': 'كتاب العين',
+          'المفردات في غريب القرآن للراغب الأصفهاني': 'المفردات في غريب القرآن',
+          'المعجم العربي الإنجليزي': 'المعجم العربي الإنجليزي'
+        };
+        var lexiconsIndexData = null;
+        var lexiconsIndexPromise = null;
+        var lexiconFiles = {};
+        function loadLexiconsIndex() {
+          if (lexiconsIndexData) return Promise.resolve(lexiconsIndexData);
+          if (lexiconsIndexPromise) return lexiconsIndexPromise;
+          lexiconsIndexPromise = fetch('data/lexicons/index.json')
+            .then(function (res) { if (!res.ok) throw new Error('lexicons index load failed'); return res.json(); })
+            .then(function (data) {
+              if (!data || !data.roots || typeof data.roots !== 'object') throw new Error('lexicons index invalid');
+              lexiconsIndexData = data;
+              return data;
+            })
+            .catch(function () { lexiconsIndexPromise = null; return null; });
+          return lexiconsIndexPromise;
+        }
+        function loadLexiconFile(file) {
+          if (lexiconFiles[file]) return Promise.resolve(lexiconFiles[file]);
+          return fetch('data/lexicons/' + file)
+            .then(function (res) { if (!res.ok) throw new Error('lexicon file load failed'); return res.json(); })
+            .then(function (data) {
+              if (!Array.isArray(data)) throw new Error('lexicon file invalid');
+              lexiconFiles[file] = data;
+              return data;
+            })
+            .catch(function () { return null; });
+        }
+        function renderLexiconCard(ex) {
+          var card = el('div', 'sense-card');
+          card.appendChild(el('p', 'sense-text', ex.text));
+          var src = el('p', 'sense-source');
+          src.appendChild(el('span', 'src-label', 'المصدر: '));
+          var a = el('a', null, LEXICON_BOOK_SHORT[ex.book] || ex.book);
+          a.href = ex.source;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          src.appendChild(a);
+          card.appendChild(src);
+          return card;
+        }
+
         function openRoot(entry) {
           var d = entry.data;
           var isBasic = isBasicData(d);
@@ -2392,6 +2475,47 @@
               renderVerses();
             });
           }
+
+          /* المعاجم: اقتباسات حرفية من المعاجم التسعة، تحت التعريفات.
+             تُجلب كسولًا: ملف الحرف يُحمَّل عند فتح أول جذر منه فقط.
+             الجذر بلا معاجم يبقى قسمه مخفيًا تمامًا، بلا قسم فارغ
+             ولا رسالة خطأ — والفشل في الجلب يخفي القسم بهدوء مثل
+             قسم الآيات. المستخدم قد يكون انتقل لجذر آخر أثناء
+             الجلب — لا تعرض معاجم جذر قديم. */
+          var lxSection = document.getElementById('lexiconsSection');
+          var lxList = document.getElementById('rootLexicons');
+          var lxEnWrap = document.getElementById('rootLexiconsEnglish');
+          var lxEnList = document.getElementById('rootLexiconsEnglishList');
+          var lxLoading = document.getElementById('lexiconsLoading');
+          lxList.innerHTML = '';
+          lxEnList.innerHTML = '';
+          lxEnWrap.hidden = true;
+          lxLoading.hidden = true;
+          lxSection.hidden = true;
+          loadLexiconsIndex().then(function (idx) {
+            if (!currentRootEntry || currentRootEntry.data !== d) return;
+            if (!idx || !idx.roots) return;
+            var file = idx.roots[rootHyphenated];
+            if (!file) return;
+            lxSection.hidden = false;
+            lxLoading.hidden = false;
+            loadLexiconFile(file).then(function (entries) {
+              if (!currentRootEntry || currentRootEntry.data !== d) return;
+              lxLoading.hidden = true;
+              if (!entries) { lxSection.hidden = true; return; }
+              var found = null;
+              for (var i = 0; i < entries.length; i++) {
+                if (entries[i].root === rootHyphenated) { found = entries[i]; break; }
+              }
+              if (!found || !found.excerpts || !found.excerpts.length) { lxSection.hidden = true; return; }
+              found.excerpts.forEach(function (ex) {
+                var card = renderLexiconCard(ex);
+                if (ex.book === ENGLISH_BOOK_NAME) lxEnList.appendChild(card);
+                else lxList.appendChild(card);
+              });
+              lxEnWrap.hidden = lxEnList.childNodes.length === 0;
+            });
+          });
 
           var tlSection = document.getElementById('timelineSection');
           var tlEl = document.getElementById('rootTimeline');
