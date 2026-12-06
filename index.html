@@ -535,6 +535,21 @@
         .documented-notice-title { color: #b9ddb0; }
         .documented-notice-text { color: #a8cfa0; }
       }
+      /* المعنى المقتبس (المرحلة 2): أول مقتبس عربي من المعاجم —
+         نص المعنى بخط بارز، وتحته سطر المصدر واللينك؛ بلا ألوان
+         التوثيق الأخضر لأن المقتبس نقل آلي لا معنى موثَّق. */
+      .quoted-meaning {
+        margin-top: 22px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px 18px;
+        box-shadow: var(--shadow-sm);
+      }
+      .quoted-meaning[hidden] { display: none; }
+      .quoted-meaning-text { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.9; color: var(--text-strong); }
+      .quoted-meaning-source { margin: 10px 0 0; font-size: 13.5px; line-height: 1.7; color: var(--muted); }
+      .quoted-link { background: none; border: none; padding: 0; font: inherit; color: var(--brown); font-weight: 700; text-decoration: underline; cursor: pointer; }
       #formsSection[hidden], #examplesSection[hidden], #quranWordsSection[hidden], #quranVersesSection[hidden], #lexiconsSection[hidden], #derivativesSection[hidden] { display: none; }
 
       /* زر «عرض المزيد» في قوائم التصفح الطويلة */
@@ -1985,7 +2000,16 @@
              وبلا جملة «لسه مش موثّقة» إطلاقًا. -->
         <div class="documented-notice" id="documentedNotice" hidden>
           <p class="documented-notice-title">معاني الجذر موثّقة من المعاجم</p>
-          <p class="documented-notice-text" id="documentedNoticeText">لهذا الجذر معنى موثّق من المعاجم في قسم «المعاني» أدناه — نقل حرفي وملخّص بالمعنى — وهو قيد المراجعة الأولية.</p>
+          <p class="documented-notice-text" id="documentedNoticeText">لهذا الجذر معنى موثّق من المعاجم في قسم «المعاني» أدناه — نقل حرفي وملخّص بالمعنى.</p>
+        </div>
+        <!-- المعنى المقتبس (المرحلة 2): أول مقتبس عربي من المعاجم
+             المحمّلة أصلًا في صفحة الجذر — بلا جلب جديد. يظهر
+             للجذر الأساسي فقط، وإن كان له معنى محرَّر في
+             data/meanings.json فلا يظهر المقتبس؛ وإن ظهر
+             المقتبس يُخفى بانر «بيانات أساسية». -->
+        <div class="quoted-meaning" id="quotedMeaningSection" hidden>
+          <p class="quoted-meaning-text" id="quotedMeaningText"></p>
+          <p class="quoted-meaning-source">مقتبس من <span id="quotedMeaningBook"></span> · <button type="button" class="quoted-link" id="quotedMeaningLink">اقرأ النص كامل</button></p>
         </div>
         <div class="senses-section" id="verifiedSensesSection">
           <h3 class="section-title">المعاني الموثّقة</h3>
@@ -2998,6 +3022,123 @@
             })
             .catch(function () { return null; });
         }
+        /* المعنى المقتبس (المرحلة 2): أول مقتبس عربي من ملف
+           المعاجم المحمّل أصلًا في صفحة الجذر (data/lexicons) —
+           بلا جلب جديد، والمعجم الإنجليزي مستبعد (نصه لاتيني
+           الأغلبية عبر isMostlyLatin). القراءة صارمة: أول
+           مقتبس عربي فقط بترتيب العرض؛ إن فشل أي شرط فلا معنى
+           ولا نص بديل — لا يُجرَّب المقتبس التالي.
+           شرط العرض: النص (بعد trim) يبدأ بنمط «كلمة: …» —
+           كلمة عربية من 2 لـ25 حرفًا (بعد شيل التشكيل والتطويل)
+           وبعدها نقطتان خلال أول 40 حرفًا. المعنى المعروض = النص
+           من أول المقتبس (الرأس + النقطتان + ما بعدها) حتى أول
+           «.» أو «؛» أو علامة حاشية («(1» أو «[1») أو «،قال» أو
+           «قال:» — وأقرب علامة وقف هي الفاصلة — بحد أقصى 160
+           حرفًا للنص المعروض كله؛ وإن قُطع يُضاف «…». المعنى
+           المعروض (قبل «…») شريحة بادئة من نص المقتبس بعد trim،
+           فهو جزء حرفي منه. علامتا «،قال» و«قال:» تُطابَقان على
+           النص بعد شيل التشكيل (فـ«قالَ» تطابق «قال») ويُقطع النص
+           الأصلي عند الموضع المقابل عبر خريطة فهارس.
+           الحالات الممنوعة: يبدأ بـ«في أسماء الله» أو «من صفات
+           الله» أو «قال الشيخ» أو «قال ابن»، أو يبدأ بقوس «(» أو
+           «{». فحص الممنوعات على النص بعد شيل التشكيل لأن
+           نصوص المعاجم مشكَّلة. */
+        var QUOTED_MEANING_MAX = 160;
+        var QUOTED_MEANING_FORBIDDEN = ['في أسماء الله', 'من صفات الله', 'قال الشيخ', 'قال ابن'];
+        function stripArabicDiacritics(s) {
+          return String(s == null ? '' : s).replace(/[\u064B-\u0652\u0670\u0640]/g, '');
+        }
+        /* شيل التشكيل مع خريطة فهارس: map[i] فهرس الحرف الأصلي
+           المقابل للحرف رقم i في النص المجرّد — لأن شيل التشكيل
+           يحذف حروفًا فيغيّر الفهارس، فلا يُستخدم فهرس النص
+           المجرّد على الأصلي مباشرة. */
+        function stripDiacriticsWithMap(s) {
+          var str = String(s == null ? '' : s);
+          var bare = '';
+          var map = [];
+          for (var i = 0; i < str.length; i++) {
+            var ch = str.charAt(i);
+            if (/[\u064B-\u0652\u0670\u0640]/.test(ch)) continue;
+            map.push(i);
+            bare += ch;
+          }
+          return { bare: bare, map: map };
+        }
+        function extractQuotedMeaning(excerpts) {
+          if (!Array.isArray(excerpts)) return null;
+          var first = null;
+          var firstIndex = -1;
+          for (var i = 0; i < excerpts.length; i++) {
+            var t = excerpts[i] && typeof excerpts[i].text === 'string' ? excerpts[i].text : '';
+            if (!isMostlyLatin(t)) { first = excerpts[i]; firstIndex = i; break; }
+          }
+          if (!first) return null;
+          var text = String(first.text).trim();
+          if (!text) return null;
+          var bare = stripArabicDiacritics(text);
+          for (var f = 0; f < QUOTED_MEANING_FORBIDDEN.length; f++) {
+            if (bare.indexOf(QUOTED_MEANING_FORBIDDEN[f]) === 0) return null;
+          }
+          if (text.charAt(0) === '(' || text.charAt(0) === '{') return null;
+          var colon = -1;
+          var head = text.slice(0, 40);
+          for (var c = 0; c < head.length; c++) {
+            if (head.charAt(c) === ':' || head.charAt(c) === '：') { colon = c; break; }
+          }
+          if (colon === -1) return null;
+          var word = stripArabicDiacritics(text.slice(0, colon));
+          if (word.length < 2 || word.length > 25) return null;
+          if (!/^[\u0621-\u064A\u0671-\u06D3]+$/.test(word)) return null;
+          var rest = text.slice(colon + 1);
+          var end = rest.length;
+          var terms = ['.', '؛', '(1', '[1'];
+          for (var k = 0; k < terms.length; k++) {
+            var j = rest.indexOf(terms[k]);
+            if (j !== -1 && j < end) end = j;
+          }
+          /* علامتا الوقف «،قال» و«قال:»: تُطابَقان على النص بعد شيل
+             التشكيل (فـ«قالَ» تطابق «قال»)، ثم يُحوَّل الفهرس إلى
+             النص الأصلي عبر الخريطة؛ وأقرب علامة وقف هي الفاصلة. */
+          var stripped = stripDiacriticsWithMap(rest);
+          var saidTerms = ['،قال', 'قال:'];
+          for (var m = 0; m < saidTerms.length; m++) {
+            var bj = stripped.bare.indexOf(saidTerms[m]);
+            if (bj !== -1) {
+              var oj = stripped.map[bj];
+              if (oj < end) end = oj;
+            }
+          }
+          var portion = rest.slice(0, end).trim();
+          if (!portion) return null;
+          /* النص المعروض يبدأ من أول المقتبس (الرأس + النقطتان +
+             المعنى) — شريحة بادئة من المقتبس بعد trim، فتظل
+             substring حرفيًا. الحد 160 حرفًا على النص كله. */
+          var seg = text.slice(0, colon + 1 + end).trim();
+          var truncated = seg.length > QUOTED_MEANING_MAX;
+          var meaning = truncated ? seg.slice(0, QUOTED_MEANING_MAX) + '…' : seg;
+          return { meaning: meaning, book: first.book, excerptIndex: firstIndex, truncated: truncated };
+        }
+        /* عرض المعنى المقتبس تحت عنوان الجذر + سطر «مقتبس من
+           <الكتاب>» ولينك «اقرأ النص كامل» يمرّر إلى بطاقة
+           المعجم بتاعة الكتاب ده في قسم المعاجم. يُخفي بانر
+           «بيانات أساسية» عند العرض. يرجع true إن عُرض، وfalse
+           إن لم يكن هناك معنى مقتبس. */
+        function renderQuotedMeaning(q) {
+          var section = document.getElementById('quotedMeaningSection');
+          if (!q) { section.hidden = true; return false; }
+          var textEl = document.getElementById('quotedMeaningText');
+          textEl.textContent = q.meaning;
+          applyBidi(textEl, q.meaning);
+          document.getElementById('quotedMeaningBook').textContent = q.book;
+          var link = document.getElementById('quotedMeaningLink');
+          link.onclick = function () {
+            var card = document.getElementById('lexicon-card-' + q.excerptIndex);
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          };
+          section.hidden = false;
+          document.getElementById('basicNotice').hidden = true;
+          return true;
+        }
         function renderLexiconCard(ex) {
           var card = el('div', 'sense-card');
           var textEl = el('p', 'sense-text', ex.text);
@@ -3067,6 +3208,10 @@
         function openRoot(entry) {
           var d = entry.data;
           var isBasic = isBasicData(d);
+          /* المعنى المقتبس (المرحلة 2): يُحسم بعد جلب المعاجم —
+             وإن عُرض يُخفى بانر «بيانات أساسية» حتى لو حُسمت
+             المعاني أولًا. */
+          var quotedShown = false;
           currentRootEntry = entry;
           verseNavigator = null;
           resetCorrectPanel();
@@ -3099,6 +3244,7 @@
              جملة «لسه مش موثّقة» لجذر موثّق ولو لحظة. */
           document.getElementById('basicNotice').hidden = true;
           document.getElementById('documentedNotice').hidden = true;
+          document.getElementById('quotedMeaningSection').hidden = true;
           /* شارة التصنيف في رأس الصفحة — تبدّل شارة «مراجعة
              أولية»: «موثّق من المعاجم» / «ملخّص تحريري» /
              «بيانات أساسية»، من الداتا فقط عبر rootTier. الجذر
@@ -3194,19 +3340,30 @@
             loadMeanings().then(function (mdata) {
               if (!currentRootEntry || currentRootEntry.data !== d) return;
               mnLoading.hidden = true;
-              if (!mdata || !mdata.meanings) { mnSection.hidden = true; basicNoticeEl.hidden = false; documentedNoticeEl.hidden = true; setTierBadge('basic'); return; }
+              if (!mdata || !mdata.meanings) {
+                mnSection.hidden = true;
+                /* بانر «بيانات أساسية» يظهر فقط إن لم يُعرض معنى
+                   مقتبس (المرحلة 2) — المقتبس يُخفي البانر ولو
+                   حُسمت المعاني قبل المعاجم. */
+                if (quotedShown) { basicNoticeEl.hidden = true; documentedNoticeEl.hidden = true; } else { basicNoticeEl.hidden = false; documentedNoticeEl.hidden = true; }
+                setTierBadge('basic'); return;
+              }
               var found = null;
               for (var mi = 0; mi < mdata.meanings.length; mi++) {
                 if (mdata.meanings[mi].root === mnRootHyphenated) { found = mdata.meanings[mi]; break; }
               }
-              if (!found) { mnSection.hidden = true; basicNoticeEl.hidden = false; documentedNoticeEl.hidden = true; setTierBadge('basic'); return; }
+              if (!found) {
+                mnSection.hidden = true;
+                if (quotedShown) { basicNoticeEl.hidden = true; documentedNoticeEl.hidden = true; } else { basicNoticeEl.hidden = false; documentedNoticeEl.hidden = true; }
+                setTierBadge('basic'); return;
+              }
               /* الجذر له معنى موثّق: بانر «موثّقة من المعاجم»
                  بدل بانر «بيانات أساسية» — بلا جملة «لسه مش موثّقة».
                  نص البانر يتبع نوع الملخص: التحريري لا يُسمّى «بالمعنى». */
               basicNoticeEl.hidden = true;
               documentedNoticeEl.hidden = false;
               setTierBadge(tierForMeaningsEntry(found));
-              document.getElementById('documentedNoticeText').textContent = 'لهذا الجذر معنى موثّق من المعاجم في قسم «المعاني» أدناه — نقل حرفي وملخّص ' + (found.summaryType === 'editorial' ? 'تحريري' : 'بالمعنى') + ' — وهو قيد المراجعة الأولية.';
+              document.getElementById('documentedNoticeText').textContent = 'لهذا الجذر معنى موثّق من المعاجم في قسم «المعاني» أدناه — نقل حرفي وملخّص ' + (found.summaryType === 'editorial' ? 'تحريري' : 'بالمعنى') + '.';
               renderMeaning(found, mnList);
             });
           }
@@ -3456,12 +3613,29 @@
                 if (entries[i].root === rootHyphenated) { found = entries[i]; break; }
               }
               if (!found || !found.excerpts || !found.excerpts.length) { lxSection.hidden = true; return; }
-              found.excerpts.forEach(function (ex) {
+              found.excerpts.forEach(function (ex, i) {
                 var card = renderLexiconCard(ex);
+                card.id = 'lexicon-card-' + i;
                 if (ex.book === ENGLISH_BOOK_NAME) lxEnList.appendChild(card);
                 else lxList.appendChild(card);
               });
               lxEnWrap.hidden = lxEnList.childNodes.length === 0;
+              /* المعنى المقتبس (المرحلة 2): من المقتبسات المحمّلة
+                 أصلًا — بلا جلب جديد. للجذر الأساسي فقط، وإن كان
+                 له معنى محرَّر في data/meanings.json (المحفوظة
+                 بعد أول جلب — بلا جلب جديد) فلا يظهر المقتبس. */
+              if (isBasic) {
+                loadMeanings().then(function (mdata) {
+                  if (!currentRootEntry || currentRootEntry.data !== d) return;
+                  var hasEdited = false;
+                  if (mdata && Array.isArray(mdata.meanings)) {
+                    for (var mi = 0; mi < mdata.meanings.length; mi++) {
+                      if (mdata.meanings[mi].root === rootHyphenated) { hasEdited = true; break; }
+                    }
+                  }
+                  if (!hasEdited) quotedShown = renderQuotedMeaning(extractQuotedMeaning(found.excerpts));
+                });
+              }
             });
           });
 

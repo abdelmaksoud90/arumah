@@ -2023,8 +2023,15 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
       ['منقولة من المعاجم', 'وسم «منقولة من المعاجم» على بلوك المعاني'],
       ['id="documentedNotice"', 'بانر «معاني الجذر موثّقة من المعاجم» في صفحة الجذر'],
       ['معاني الجذر موثّقة من المعاجم', 'نص بانر الجذر الموثّق من المعاجم'],
+      ['لهذا الجذر معنى موثّق من المعاجم في قسم «المعاني» أدناه — نقل حرفي وملخّص بالمعنى.', 'نص بانر الجذر الموثّق بلا ذيل «قيد المراجعة الأولية»'],
       ['documentedNoticeEl.hidden = false', 'إظهار بانر الجذر الموثّق عند وجود معنى'],
       ['basicNoticeEl.hidden = false', 'إظهار بانر «بيانات أساسية» عند غياب المعنى'],
+      ['id="quotedMeaningSection"', 'بلوك «المعنى المقتبس» في صفحة الجذر'],
+      ['function extractQuotedMeaning', 'دالة استخراج المعنى المقتبس من أول مقتبس عربي'],
+      ['function renderQuotedMeaning', 'دالة عرض المعنى المقتبس'],
+      ['مقتبس من', 'سطر «مقتبس من» على المعنى المقتبس'],
+      ['اقرأ النص كامل', 'لينك «اقرأ النص كامل» في المعنى المقتبس'],
+      ['lexicon-card-', 'معرّف بطاقة المعجم لهدف لينك «اقرأ النص كامل»'],
       ['docsView.hidden = view !== docsView', 'إظهار/إخفاء صفحة التوثيق في showOnly'],
       ['!docsView.hidden', 'صفحة التوثيق في anyViewOpen'],
     ]) {
@@ -2035,12 +2042,18 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     if (html.includes("docsBtn") && !html.includes("docsBtn.addEventListener('click'")) {
       errors.push(`${mWhere}: زر «التوثيق» بلا مستمع نقرة في index.html`);
     }
+    if (html.includes('وهو قيد المراجعة الأولية')) {
+      errors.push(`${mWhere}: ذيل «— وهو قيد المراجعة الأولية» ما زال في نص بانر الجذر الموثّق`);
+    }
+    if (html.includes('قيد المراجعة')) {
+      errors.push(`${mWhere}: صيغة «قيد المراجعة» ما زالت في index.html`);
+    }
     const sw = readFileSync(join(__dirname, '..', 'sw.js'), 'utf8');
     if (sw.includes('data/meanings.json')) {
       errors.push(`${mWhere}: data/meanings.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!sw.includes('arumah-static-v30')) {
-      errors.push(`${mWhere}: Service Worker ما زال v29 — لازم v30 بعد شارة التوثيق + صفحة المنهجية`);
+    if (!sw.includes('arumah-static-v31')) {
+      errors.push(`${mWhere}: Service Worker ما زال v30 — لازم v31 بعد المعنى المقتبس (المرحلة 2)`);
     }
   } catch (e) {
     errors.push(`${mWhere}: تعذّر فحص واجهة المعاني/التوثيق (${e.message})`);
@@ -2242,8 +2255,8 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
     if (swjs.includes('data/analyzer-lemmas.json')) {
       errors.push(`${anWhere}: data/analyzer-lemmas.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!swjs.includes('arumah-static-v30')) {
-      errors.push(`${anWhere}: Service Worker ما زال v29 — لازم v30 بعد شارة التوثيق + صفحة المنهجية`);
+    if (!swjs.includes('arumah-static-v31')) {
+      errors.push(`${anWhere}: Service Worker ما زال v30 — لازم v31 بعد المعنى المقتبس (المرحلة 2)`);
     }
   } catch (e) {
     errors.push(`${anWhere}: تعذّر فحص واجهة/نواة المحلل في index.html (${e.message})`);
