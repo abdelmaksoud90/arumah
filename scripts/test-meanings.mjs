@@ -184,7 +184,9 @@ check(withEditorial === 6, `6 editorial summaries (actual ${withEditorial})`);
 // and the phrase «لسه مش موثّقة» never appears next to a documented root.
 const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
 check(html.includes('id="documentedNotice"'), 'banner: documented-notice element exists');
-check(html.includes('معاني الجذر موثّقة من المعاجم — مراجعة أولية'), 'banner: documented banner text exists');
+check(html.includes('معاني الجذر موثّقة من المعاجم'), 'banner: documented banner text exists');
+check(!html.includes('معاني الجذر موثّقة من المعاجم — مراجعة أولية'), 'banner: old «— مراجعة أولية» suffix is gone from the documented banner');
+check(html.includes('منقولة من المعاجم'), 'badge: meanings-block badge reads «منقولة من المعاجم»');
 check(html.includes('class="documented-notice"'), 'banner: documented banner has its own distinct class');
 check(!html.includes("basicNotice').hidden = !isBasic"), 'banner: the old unconditional basic-banner toggle is gone');
 check(html.includes("document.getElementById('basicNotice').hidden = true;"), 'banner: both banners hidden in openRoot until the meanings fetch decides');
@@ -212,6 +214,65 @@ check(html.includes('(meta.needsReview || 0) > 0'), 'docs: التوثيق headli
 for (const m of meanings.meanings) {
   check(meaningsByRoot.get(m.root) === m, `banner decision: ${m.root} has a meaning entry ⟹ documented banner`);
 }
+
+// — شارة التوثيق (المرحلة 1: 2026-12-06): تصنيف كل جذر من الداتا
+//   فقط عبر rootTier — موثّق (العشرة بإيد + 283 بملخّص «بالمعنى»
+//   ونقل حرفي + كتاب + مصدر) / تحريري (6 بملخّص تحريري) / أساسي
+//   (بلا مدخل معنى). ملحوظة: كل مداخل المعاني الـ289 تحمل نقلًا
+//   حرفيًا، فالتمييز بين الموثّق والتحريري هو summaryType نفسه.
+const tierOf = (m) => {
+  if (!m) return 'basic';
+  if (m.summaryType === 'editorial') return 'editorial';
+  if (m.quote && m.book && m.source) return 'documented';
+  return 'editorial';
+};
+const tierCounts = { documented: 0, editorial: 0, basic: 0 };
+for (const r of roots) {
+  const t = r.tier === 'verified' ? 'documented' : tierOf(meaningsByRoot.get(hyph(r.letters)));
+  tierCounts[t]++;
+}
+check(roots.length === 9263, `tiers: 9,263 roots total (actual ${roots.length})`);
+check(tierCounts.documented === 293, `tiers: 293 documented (actual ${tierCounts.documented})`);
+check(tierCounts.editorial === 6, `tiers: 6 editorial (actual ${tierCounts.editorial})`);
+check(tierCounts.basic === 8964, `tiers: 8,964 basic (actual ${tierCounts.basic})`);
+const tierOfRoot = (hyphKey) => {
+  const r = rootByHyph.get(hyphKey);
+  if (!r) return null;
+  return r.tier === 'verified' ? 'documented' : tierOf(meaningsByRoot.get(hyphKey));
+};
+check(tierOfRoot('ك-ت-ب') === 'documented', 'tier: كتب «موثّق من المعاجم» (موثّق بإيد)');
+check(tierOfRoot('ع-ل-م') === 'documented', 'tier: علم «موثّق من المعاجم» (موثّق بإيد)');
+check(tierOfRoot('أ-ب-ق') === 'basic', 'tier: أبق «بيانات أساسية» (بلا مدخل معنى)');
+check(tierOfRoot('س-أ-ل') === 'editorial', 'tier: س-أ-ل «ملخّص تحريري»');
+check(tierOfRoot('أ-و-ل') === 'editorial', 'tier: أ-و-ل «ملخّص تحريري»');
+check(tierOfRoot('أ-ل-ه') === 'documented', 'tier: أ-ل-ه «موثّق من المعاجم» (ملخّص بالمعنى + نقل)');
+check(tierOfRoot('ز-ك-و') === 'documented', 'tier: ز-ك-و «موثّق من المعاجم» (ملخّص بالمعنى + نقل)');
+// — الشارة والمنهجية في index.html —
+check(html.includes('function rootTier'), 'tier: دالة rootTier موجودة');
+check(html.includes("d.tier === 'verified'"), 'tier: rootTier يميّز الجذور العشرة الموثّقة بإيد');
+check(html.includes('function tierForMeaningsEntry'), 'tier: دالة tierForMeaningsEntry موجودة');
+check(html.includes('TIER_LABEL'), 'tier: نصوص التصنيفات الثلاثة في TIER_LABEL');
+check(html.includes('tier-badge'), 'tier: كلاس .tier-badge موجود');
+check(html.includes('function tierBadgeEl'), 'tier: دالة tierBadgeEl موجودة');
+check(html.includes('function fillTierBadges'), 'tier: دالة fillTierBadges موجودة');
+check(html.includes('rootCard(item.entry, 3, true)'), 'tier: كروت البحث المباشرة وقسم الشرح تطلب الشارة');
+check(html.includes('fillTierBadges();'), 'tier: renderResults يملأ الشارات بعد جلب المعاني');
+check(html.includes('function setTierBadge'), 'tier: دالة setTierBadge في رأس صفحة الجذر موجودة');
+check(html.includes('ملخّص تحريري — لم يُراجَع لغويًا'), 'tier: سطر التنبيه للملخّص التحريري موجود');
+check(html.includes("setTierBadge('basic')"), 'tier: الجذر بلا معنى يأخذ شارة «بيانات أساسية»');
+check(html.includes("setTierBadge(tierForMeaningsEntry(found))"), 'tier: الجذر ذو المعنى يأخذ شارة مدخله');
+check(html.includes('id="methodologyView"'), 'methodology: view المنهجية موجود');
+check(html.includes('id="methodologyLink"'), 'methodology: لينك المنهجية في الرئيسية موجود');
+check(html.includes('id="methodologyCounts"'), 'methodology: عنصر الأعداد موجود');
+check(html.includes('function openMethodology'), 'methodology: دالة openMethodology موجودة');
+check(html.includes('function renderMethodologyCounts'), 'methodology: دالة renderMethodologyCounts موجودة');
+check(html.includes('var t = rootTier(entry);'), 'methodology: الأعداد تُحسب عبر rootTier لكل جذر');
+check(html.includes('methodologyView.hidden = view !== methodologyView'), 'methodology: المنهجية في showOnly');
+check(html.includes('!methodologyView.hidden'), 'methodology: المنهجية في anyViewOpen');
+check(html.includes("methodologyLink.addEventListener('click', openMethodology)"), 'methodology: لينك المنهجية موصول');
+check(html.includes("document.getElementById('methodologyDocsLink').addEventListener('click', openDocs)"), 'methodology: لينك التوثيق داخل الصفحة موصول');
+check(html.includes("document.getElementById('methodologySourcesLink').addEventListener('click', openSources)"), 'methodology: لينك المصادر داخل الصفحة موصول');
+check(html.includes('جارٍ حساب الأعداد من البيانات…'), 'methodology: الأعداد تُحسب وقت التحميل لا مكتوبة بإيد');
 
 console.log(`\nmeanings: ${checks} checks, ${failures} failures — ${withSummary} with summary, ${needsReview} «محتاج مراجعة», ${withQuote} with verbatim quote, ${withEditorial} editorial`);
 process.exit(failures ? 1 : 0);

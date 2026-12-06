@@ -2020,9 +2020,9 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
       ['منقول حرفيًا', 'وسم «منقول حرفيًا» على النقل'],
       ['محتاج مراجعة', 'وسم «محتاج مراجعة» للجذر بلا ملخص'],
       ['(meta.needsReview || 0) > 0', 'سطر التوثيق يحذف «و٠ محتاج مراجعة» حين يكون العدد صفرًا (شرطي)'],
-      ['مراجعة أولية', 'وسم «مراجعة أولية» على بلوك المعاني'],
+      ['منقولة من المعاجم', 'وسم «منقولة من المعاجم» على بلوك المعاني'],
       ['id="documentedNotice"', 'بانر «معاني الجذر موثّقة من المعاجم» في صفحة الجذر'],
-      ['معاني الجذر موثّقة من المعاجم — مراجعة أولية', 'نص بانر الجذر الموثّق من المعاجم'],
+      ['معاني الجذر موثّقة من المعاجم', 'نص بانر الجذر الموثّق من المعاجم'],
       ['documentedNoticeEl.hidden = false', 'إظهار بانر الجذر الموثّق عند وجود معنى'],
       ['basicNoticeEl.hidden = false', 'إظهار بانر «بيانات أساسية» عند غياب المعنى'],
       ['docsView.hidden = view !== docsView', 'إظهار/إخفاء صفحة التوثيق في showOnly'],
@@ -2039,8 +2039,8 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     if (sw.includes('data/meanings.json')) {
       errors.push(`${mWhere}: data/meanings.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!sw.includes('arumah-static-v29')) {
-      errors.push(`${mWhere}: Service Worker ما زال v28 — لازم v29 بعد سطر الفرق في المقارنة`);
+    if (!sw.includes('arumah-static-v30')) {
+      errors.push(`${mWhere}: Service Worker ما زال v29 — لازم v30 بعد شارة التوثيق + صفحة المنهجية`);
     }
   } catch (e) {
     errors.push(`${mWhere}: تعذّر فحص واجهة المعاني/التوثيق (${e.message})`);
@@ -2242,8 +2242,8 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
     if (swjs.includes('data/analyzer-lemmas.json')) {
       errors.push(`${anWhere}: data/analyzer-lemmas.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!swjs.includes('arumah-static-v29')) {
-      errors.push(`${anWhere}: Service Worker ما زال v28 — لازم v29 بعد سطر الفرق في المقارنة`);
+    if (!swjs.includes('arumah-static-v30')) {
+      errors.push(`${anWhere}: Service Worker ما زال v29 — لازم v30 بعد شارة التوثيق + صفحة المنهجية`);
     }
   } catch (e) {
     errors.push(`${anWhere}: تعذّر فحص واجهة/نواة المحلل في index.html (${e.message})`);

@@ -419,6 +419,26 @@
         font-weight: 600;
         color: var(--brown-deep);
       }
+      /* شارة تصنيف الجذر (شارة التوثيق): صغيرة على كارت نتيجة
+         البحث وفي رأس صفحة الجذر — الموثّق بلون --brown، والباقي
+         بلون --muted؛ لا تغيّر أبعاد الكارت ولا ترتيبه. */
+      .tier-badge {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 3px 11px;
+        font-size: 12.5px;
+        font-weight: 700;
+        line-height: 1.6;
+        border: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      .tier-badge.is-documented {
+        color: var(--brown);
+        border-color: var(--brown);
+        background: var(--brown-soft);
+      }
+      .tier-badge.is-muted { color: var(--muted); }
       /* شارة جودة البيانات / المراجعة اللغوية */
       .verify-wrap { margin-top: 14px; text-align: center; }
       .verify-badge {
@@ -1964,7 +1984,7 @@
              المعاني — بشكل مختلف تمامًا (حدّ أخضر متصل لا متقطع)،
              وبلا جملة «لسه مش موثّقة» إطلاقًا. -->
         <div class="documented-notice" id="documentedNotice" hidden>
-          <p class="documented-notice-title">معاني الجذر موثّقة من المعاجم — مراجعة أولية</p>
+          <p class="documented-notice-title">معاني الجذر موثّقة من المعاجم</p>
           <p class="documented-notice-text" id="documentedNoticeText">لهذا الجذر معنى موثّق من المعاجم في قسم «المعاني» أدناه — نقل حرفي وملخّص بالمعنى — وهو قيد المراجعة الأولية.</p>
         </div>
         <div class="senses-section" id="verifiedSensesSection">
@@ -1979,11 +1999,11 @@
         </div>
         <!-- المعاني — بداية: ملخّص + نقل حرفي من المعاجم لأكثر الجذور
              ورودًا في القرآن (data/meanings.json)، يُجلب كسولًا عند
-             فتح جذر له معنى فقط. الوسم «مراجعة أولية» هنا على البلوك
+             فتح جذر له معنى فقط. الوسم «منقولة من المعاجم» هنا على البلوك
              نفسه لأن شارة المراجعة العلوية مخفية للجذور الأساسية. -->
         <div id="meaningsSection" hidden>
           <h3 class="section-title">المعاني</h3>
-          <p class="lexicons-badge-wrap"><span class="verify-badge is-pending">مراجعة أولية</span></p>
+          <p class="lexicons-badge-wrap"><span class="verify-badge is-pending">منقولة من المعاجم</span></p>
           <p class="verses-loading" id="meaningsLoading" hidden>جارٍ تحميل المعنى…</p>
           <div class="senses-list" id="rootMeanings"></div>
         </div>
@@ -2264,10 +2284,38 @@
         </div>
       </section>
 
+      <section class="text-view" id="methodologyView" hidden aria-labelledby="methodologyTitle">
+        <div class="view-head">
+          <button type="button" class="back-btn" data-go-home>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            رجوع إلى الرئيسية
+          </button>
+        </div>
+        <h2 class="view-title" id="methodologyTitle">المنهجية</h2>
+        <p class="view-sub">كيف نصنّف جذور «أرومة»، ومن أين تأتي بياناتها</p>
+        <div class="prose">
+          <h3>تصنيفات الجذور الثلاثة</h3>
+          <p>كل جذر في «أرومة» له تصنيف واحد من ثلاثة، يُحسب من البيانات نفسها وقت التحميل — لا تصنيف مكتوب بإيد لجذر بعينه:</p>
+          <ul class="fact-list">
+            <li><strong>موثّق من المعاجم:</strong> الجذر الذي له معانٍ موثّقة بأيدينا، أو مدخل في بيانات المعاني فيه نقل حرفي من معجم مسمّى مع اسم الكتاب ورابط المصدر.</li>
+            <li><strong>ملخّص تحريري:</strong> الجذر الذي له ملخّص كتبناه بأيدينا من الاستخدام القرآني، حين لا يغطّي أي مدخل معجمي معناه القرآني؛ والنقل الحرفي — حيث وُجد — يظهر معه بإسناده إلى كتابه.</li>
+            <li><strong>بيانات أساسية:</strong> الجذر الذي ليس له مدخل معنى بعد؛ بياناته فهرسية فقط: حروفه ونوعه وعدد وروده في القرآن حيث وُجد.</li>
+          </ul>
+          <h3>الأعداد</h3>
+          <p id="methodologyCounts">جارٍ حساب الأعداد من البيانات…</p>
+          <h3>من أين تأتي المعاني؟</h3>
+          <p>المعاني الموثّقة مقتبسة حرفيًا من معجم مسمّى — يظهر اسم الكتاب ورابط المصدر تحت كل نقل — والملخصات مكتوبة بأيدينا من نص النقل أو من الاستخدام القرآني، ويُبيَّن نوع كل ملخّص («ملخّص بالمعنى» أو «ملخّص تحريري») فوقه.</p>
+          <h3>من أين تأتي المشتقات؟</h3>
+          <p>المشتقات مصدرها المدوّنة القرآنية: الكلمات التي ولّدها الجذر في النص القرآني، بنوعها وعدد آياتها.</p>
+          <p>للمزيد عن توثيق المعاني ومصادر البيانات: <button type="button" class="footer-link" id="methodologyDocsLink">التوثيق</button> · <button type="button" class="footer-link" id="methodologySourcesLink">المصادر</button></p>
+        </div>
+      </section>
+
       <footer class="app-footer">
         <nav class="footer-links" aria-label="روابط التطبيق">
           <button type="button" class="footer-link" id="aboutLink">عن المشروع</button>
           <button type="button" class="footer-link" id="sourcesLink">المصادر</button>
+          <button type="button" class="footer-link" id="methodologyLink">المنهجية</button>
         </nav>
         <p class="footer-note">أرومة — مجاني وبدون إعلانات</p>
         <p class="footer-note">أرومة — قاموس جذور الكلمات العربية · مجاني وبدون إعلانات · البيانات برخصة CC BY-SA 4.0</p>
@@ -2329,8 +2377,10 @@
         var compareDiff = document.getElementById('compareDiff');
         var aboutView = document.getElementById('aboutView');
         var sourcesView = document.getElementById('sourcesView');
+        var methodologyView = document.getElementById('methodologyView');
         var aboutLink = document.getElementById('aboutLink');
         var sourcesLink = document.getElementById('sourcesLink');
+        var methodologyLink = document.getElementById('methodologyLink');
         var correctBtn = document.getElementById('correctBtn');
         var correctPanel = document.getElementById('correctPanel');
         var correctField = document.getElementById('correctField');
@@ -2454,10 +2504,77 @@
 
         function isBasicData(d) { return !!d && d.tier === 'basic'; }
 
+        /* ——— تصنيف الجذر (شارة التوثيق) ———
+           من الداتا فقط — بلا أي تصنيف مكتوب بإيد لجذر بعينه:
+           «موثّق من المعاجم»: جذر موثّق بإيد (tier «verified» في
+           data/roots.json — العشرة) أو مدخل في data/meanings.json
+           فيه نقل حرفي + كتاب + مصدر وملخّصه «بالمعنى»؛
+           «ملخّص تحريري»: مدخل ملخّصه تحريري (summaryType
+           «editorial» — ملخّص مكتوب بإيدنا من الاستخدام القرآني،
+           والنقل الحرفي حيث وُجد يبقى بإسناده) أو مدخل بلا نقل؛
+           «بيانات أساسية»: لا مدخل معنى له إطلاقًا. ملحوظة: كل
+           مداخل المعاني الـ289 تحمل نقلًا حرفيًا، فالتمييز بين
+           الموثّق والتحريري هو summaryType نفسه — «من غير quote»
+           في البرومت تُقرأ «ملخّصه ليس من النقل». */
+        var TIER_LABEL = { documented: 'موثّق من المعاجم', editorial: 'ملخّص تحريري', basic: 'بيانات أساسية' };
+        var meaningsByRoot = null;
+        function buildMeaningsIndex(mdata) {
+          meaningsByRoot = {};
+          (mdata.meanings || []).forEach(function (m) { meaningsByRoot[m.root] = m; });
+        }
+        function tierForMeaningsEntry(m) {
+          if (!m) return 'basic';
+          if (m.summaryType === 'editorial') return 'editorial';
+          if (m.quote && m.book && m.source) return 'documented';
+          return 'editorial';
+        }
+        function rootTier(entry) {
+          var d = entry && entry.data;
+          if (!d) return null;
+          if (d.tier === 'verified') return 'documented';
+          if (!meaningsByRoot) return null; /* لم تُجلب المعاني بعد */
+          return tierForMeaningsEntry(meaningsByRoot[(d.letters || []).join('-')]);
+        }
+        function tierBadgeEl(entry) {
+          var tier = rootTier(entry);
+          var badge = el('span', 'tier-badge' + (tier === 'documented' ? ' is-documented' : ' is-muted'));
+          if (tier) {
+            badge.textContent = TIER_LABEL[tier];
+            badge.setAttribute('data-tier', tier);
+          } else {
+            badge.setAttribute('data-tier-pending', (entry.data.letters || []).join('-'));
+            badge.hidden = true;
+          }
+          return badge;
+        }
+        /* تملأ شارات نتائج البحث المعلّقة بعد جلب المعاني —
+           يُستدعى في نهاية renderResults؛ الجلب محفوظ بعد أول
+           مرة، فلا يكلّف شيئًا في البحوث التالية. التعبئة حسب
+           مفتاح الجذر نفسه، فلا تضرّها نتائج أحدث ظهرت أثناء
+           الجلب. */
+        function fillTierBadges() {
+          loadMeanings().then(function (mdata) {
+            if (!mdata) return;
+            if (!meaningsByRoot) buildMeaningsIndex(mdata);
+            var pending = resultsEl.querySelectorAll('[data-tier-pending]');
+            Array.prototype.forEach.call(pending, function (badge) {
+              var tier = tierForMeaningsEntry(meaningsByRoot[badge.getAttribute('data-tier-pending')]);
+              badge.textContent = TIER_LABEL[tier];
+              badge.setAttribute('data-tier', tier);
+              badge.className = 'tier-badge' + (tier === 'documented' ? ' is-documented' : ' is-muted');
+              badge.removeAttribute('data-tier-pending');
+              badge.hidden = false;
+            });
+          });
+        }
+
         /* بطاقة جذر واحدة — تُستخدم في نتائج البحث وقوائم التصفح.
            الجذر الأساسي يظهر بحروفه ونوعه ووسم «بيانات أساسية»،
            والجذر الموثّق يظهر بمعناه وأول مشتقاته */
-        function rootCard(entry, maxForms) {
+        /* كارت نتيجة بحث — مع شارة التصنيف اختياريًا (withTier):
+           تظهر الشارة في نتائج البحث المباشرة وقسم الشرح فقط؛
+           قوائم التصفح والمقارنة والتوثيق بلا شارة كما كانت. */
+        function rootCard(entry, maxForms, withTier) {
           var d = entry.data;
           var card = el('button', 'result-card');
           card.type = 'button';
@@ -2478,6 +2595,7 @@
               card.appendChild(formsRow);
             }
           }
+          if (withTier) head.appendChild(tierBadgeEl(entry));
           card.addEventListener('click', function () { openRoot(entry); });
           return card;
         }
@@ -2519,7 +2637,7 @@
 
           var MAX_RESULTS = 40;
           direct.slice(0, MAX_RESULTS).forEach(function (item) {
-            resultsEl.appendChild(rootCard(item.entry, 3));
+            resultsEl.appendChild(rootCard(item.entry, 3, true));
           });
           if (direct.length > MAX_RESULTS) {
             resultsEl.appendChild(el('p', 'results-note', 'وُجد ' + arabicCount(direct.length, { one: 'جذر واحد مطابق', two: 'جذران مطابقان', few: 'جذور مطابقة', many: 'جذرًا مطابقًا' }) + ' — تُعرض أول ' + MAX_RESULTS + ' نتيجة؛ حدّد بحثك أكثر للوصول إلى جذر بعينه.'));
@@ -2529,9 +2647,10 @@
             resultsEl.appendChild(el('h3', 'section-title', 'جذور وردت كلمتك في شرحها'));
             resultsEl.appendChild(el('p', 'results-note', 'دي مش جذور للكلمة — دي جذور شرحها فيه الكلمة'));
             gloss.slice(0, MAX_GLOSS).forEach(function (item) {
-              resultsEl.appendChild(rootCard(item.entry, 3));
+              resultsEl.appendChild(rootCard(item.entry, 3, true));
             });
           }
+          fillTierBadges();
         }
 
         function runSearch(value) {
@@ -2619,6 +2738,7 @@
           docsView.hidden = view !== docsView;
           aboutView.hidden = view !== aboutView;
           sourcesView.hidden = view !== sourcesView;
+          methodologyView.hidden = view !== methodologyView;
         }
 
         function showHome(focusInput) {
@@ -2979,18 +3099,35 @@
              جملة «لسه مش موثّقة» لجذر موثّق ولو لحظة. */
           document.getElementById('basicNotice').hidden = true;
           document.getElementById('documentedNotice').hidden = true;
-          document.getElementById('rootVerifyWrap').style.display = isBasic ? 'none' : '';
-
-          /* شارة جودة البيانات: «مراجَع ✓» لو verifiedBy معبّأ، وإلا «مراجعة أولية» + تنبيه */
-          var verifiedBy = (typeof d.verifiedBy === 'string' ? d.verifiedBy.trim() : '');
-          if (verifiedBy) {
-            rootVerifyBadge.textContent = 'مراجَع ✓ — ' + verifiedBy;
-            rootVerifyBadge.className = 'verify-badge is-verified';
-            rootVerifyNote.hidden = true;
+          /* شارة التصنيف في رأس الصفحة — تبدّل شارة «مراجعة
+             أولية»: «موثّق من المعاجم» / «ملخّص تحريري» /
+             «بيانات أساسية»، من الداتا فقط عبر rootTier. الجذر
+             الموثّق (العشرة) يُحسم فورًا من data/roots.json؛
+             والجذر الأساسي يُحسم بعد جلب المعاني، ويُخفى غلاف
+             الشارة حتى يحسم الجلب فلا تظهر شارة خاطئة ولو لحظة.
+             سطر التنبيه تحت الشارة: «بيانات أساسية» → «البيانات
+             دي لسه محتاجة مراجعة لغوية»، «ملخّص تحريري» →
+             «ملخّص تحريري — لم يُراجَع لغويًا»، و«موثّق من
+             المعاجم» بلا أي سطر (المصدر ظاهر تحت كل معنى). */
+          var verifyWrap = document.getElementById('rootVerifyWrap');
+          function setTierBadge(tier) {
+            rootVerifyBadge.textContent = TIER_LABEL[tier];
+            rootVerifyBadge.className = 'tier-badge' + (tier === 'documented' ? ' is-documented' : ' is-muted');
+            if (tier === 'basic') {
+              rootVerifyNote.textContent = 'البيانات دي لسه محتاجة مراجعة لغوية';
+              rootVerifyNote.hidden = false;
+            } else if (tier === 'editorial') {
+              rootVerifyNote.textContent = 'ملخّص تحريري — لم يُراجَع لغويًا';
+              rootVerifyNote.hidden = false;
+            } else {
+              rootVerifyNote.hidden = true;
+            }
+            verifyWrap.style.display = '';
+          }
+          if (isBasic) {
+            verifyWrap.style.display = 'none';
           } else {
-            rootVerifyBadge.textContent = 'مراجعة أولية';
-            rootVerifyBadge.className = 'verify-badge is-pending';
-            rootVerifyNote.hidden = false;
+            setTierBadge('documented');
           }
 
           /* المعاني: تقسيم صارم حسب quote — موثّقة (لها quote) مقابل مبدئية (مسودة) */
@@ -3057,17 +3194,18 @@
             loadMeanings().then(function (mdata) {
               if (!currentRootEntry || currentRootEntry.data !== d) return;
               mnLoading.hidden = true;
-              if (!mdata || !mdata.meanings) { mnSection.hidden = true; basicNoticeEl.hidden = false; documentedNoticeEl.hidden = true; return; }
+              if (!mdata || !mdata.meanings) { mnSection.hidden = true; basicNoticeEl.hidden = false; documentedNoticeEl.hidden = true; setTierBadge('basic'); return; }
               var found = null;
               for (var mi = 0; mi < mdata.meanings.length; mi++) {
                 if (mdata.meanings[mi].root === mnRootHyphenated) { found = mdata.meanings[mi]; break; }
               }
-              if (!found) { mnSection.hidden = true; basicNoticeEl.hidden = false; documentedNoticeEl.hidden = true; return; }
+              if (!found) { mnSection.hidden = true; basicNoticeEl.hidden = false; documentedNoticeEl.hidden = true; setTierBadge('basic'); return; }
               /* الجذر له معنى موثّق: بانر «موثّقة من المعاجم»
                  بدل بانر «بيانات أساسية» — بلا جملة «لسه مش موثّقة».
                  نص البانر يتبع نوع الملخص: التحريري لا يُسمّى «بالمعنى». */
               basicNoticeEl.hidden = true;
               documentedNoticeEl.hidden = false;
+              setTierBadge(tierForMeaningsEntry(found));
               document.getElementById('documentedNoticeText').textContent = 'لهذا الجذر معنى موثّق من المعاجم في قسم «المعاني» أدناه — نقل حرفي وملخّص ' + (found.summaryType === 'editorial' ? 'تحريري' : 'بالمعنى') + ' — وهو قيد المراجعة الأولية.';
               renderMeaning(found, mnList);
             });
@@ -3365,7 +3503,7 @@
         }
 
         function anyViewOpen() {
-          return !rootView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden;
+          return !rootView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
         }
 
         /* صفحتا عن المشروع والمصادر */
@@ -3377,6 +3515,41 @@
         function openSources() {
           showOnly(sourcesView);
           window.scrollTo(0, 0);
+        }
+
+        /* صفحة المنهجية: الأعداد تُحسب من الداتا وقت التحميل —
+           إجمالي الجذور من data/roots.json، والتصنيفات الثلاثة
+           عبر rootTier لكل جذر بعد جلب data/meanings.json — لا
+           أعداد مكتوبة بإيد. */
+        function renderMethodologyCounts(mdata) {
+          var countsEl = document.getElementById('methodologyCounts');
+          if (!mdata) {
+            countsEl.textContent = 'تعذّر حساب الأعداد — تحقق من الاتصال بالإنترنت ثم أعد فتح الصفحة.';
+            return;
+          }
+          if (!meaningsByRoot) buildMeaningsIndex(mdata);
+          var total = ROOTS ? ROOTS.length : 0;
+          var doc = 0, ed = 0, basic = 0;
+          (ROOTS || []).forEach(function (entry) {
+            var t = rootTier(entry);
+            if (t === 'documented') doc++;
+            else if (t === 'editorial') ed++;
+            else basic++;
+          });
+          countsEl.textContent = 'من ' + arabicCount(total, COUNT_FORMS.root) + ': ' +
+            arabicCount(doc, { one: 'موثّق واحد من المعاجم', two: 'موثّقان من المعاجم', few: 'موثّقة من المعاجم', many: 'موثّقًا من المعاجم' }) + '، و' +
+            arabicCount(ed, { one: 'ملخّص تحريري واحد', two: 'ملخّصان تحريريان', few: 'ملخّصات تحريرية', many: 'ملخّصًا تحريريًا' }) + '، و' +
+            arabicCount(basic, { one: 'جذر واحد ببيانات أساسية', two: 'جذران ببيانات أساسية', few: 'جذور ببيانات أساسية', many: 'جذرًا ببيانات أساسية' }) + '.';
+        }
+        function openMethodology() {
+          showOnly(methodologyView);
+          window.scrollTo(0, 0);
+          var countsEl = document.getElementById('methodologyCounts');
+          if (meaningsData) { renderMethodologyCounts(meaningsData); return; }
+          countsEl.textContent = 'جارٍ حساب الأعداد من البيانات…';
+          loadMeanings().then(function (data) {
+            if (!methodologyView.hidden) renderMethodologyCounts(data);
+          });
         }
 
         /* تحميل كل البيانات CSV — للمراجع اللغوي (يفتح في إكسل) */
@@ -3739,6 +3912,7 @@
             .then(function (data) {
               if (!data || !Array.isArray(data.meanings)) throw new Error('meanings invalid');
               meaningsData = data;
+              buildMeaningsIndex(data);
               return data;
             })
             .catch(function () { meaningsPromise = null; return null; });
@@ -5784,6 +5958,9 @@
         });
         aboutLink.addEventListener('click', openAbout);
         sourcesLink.addEventListener('click', openSources);
+        methodologyLink.addEventListener('click', openMethodology);
+        document.getElementById('methodologyDocsLink').addEventListener('click', openDocs);
+        document.getElementById('methodologySourcesLink').addEventListener('click', openSources);
         if (downloadCsvBtn) downloadCsvBtn.addEventListener('click', downloadAllCsv);
         correctBtn.addEventListener('click', function () {
           var willOpen = correctPanel.hidden;
