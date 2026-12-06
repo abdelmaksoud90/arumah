@@ -2107,7 +2107,7 @@
         <p class="analyzer-status" id="analyzerStatus" hidden>جارٍ تحميل فهرس الكلمات…</p>
         <p class="analyzer-error" id="analyzerError" hidden></p>
         <div id="analyzerResults" hidden>
-          <p class="analyzer-note" id="analyzerNote">تحليل تقريبي — ممكن يغلط في بعض الكلمات</p>
+          <p class="analyzer-note" id="analyzerNote">تغطية التحليل: 98.04% من صيغ القرآن المختلفة — الجذر أو الحرف</p>
           <div id="analyzerWords"></div>
           <div id="analyzerUnknown"></div>
         </div>
@@ -4086,6 +4086,13 @@
         var ANALYZER_PARTICLE_COMPOUNDS = ['بما', 'فيما', 'مما', 'ممن', 'فما', 'فلولا', 'افمن',
           'اما', 'عما', 'انما', 'اينما', 'حينما', 'بينما', 'عندما', 'قبلما'];
         var ANALYZER_PRONOUN_SUFFIXES = ['هما', 'هم', 'هن', 'كما', 'كم', 'كن', 'نا', 'ني', 'ي', 'ك', 'ه', 'ها'];
+        /* أسس حرفية تقبل لاحقة ضمير فعلًا (حروف جر وإنّ وأخواتها):
+           تجريد لاحقة ضمير عنها يعطي الحرف نفسه لا كلمة — فـ«منها»
+           و«عليها» و«فيهم» حروف لا كلمات. أما «ني» فلا تلحق حروف
+           الجر أبدًا (تلحق إنّ والأفعال والأسماء) — فـ«بني» ليست
+           باءً + ني. تُستعمل في ضابط الإنقاذ بالألفاظ فقط. */
+        var ANALYZER_PRONOUN_TAKING_BASES = ['في', 'من', 'علي', 'الي', 'عن', 'ب', 'ل', 'ك',
+          'ان', 'لعل', 'ليت', 'لكن'];
         function analyzerIsParticle(word) {
           var w = word;
           if (w.charAt(0) === 'و') w = w.slice(1);
@@ -4652,6 +4659,126 @@
           return [];
         }
 
+        /* ——— الإنقاذ بالألفاظ ——— */
+        /* قبل رفض لفظ على أنه حرف (أو ضمير بلا جذر)، يُفحَص في
+           خريطة الألفاظ: إن وُجد ككلمة حقيقية حُلِّل كلمةً (جذر
+           ووزن ونوع) مع إظهار «ممكن تكون حرف» كاحتمال ثانٍ.
+           الضوابط (موثَّقة في تقرير مرحلة «الإنقاذ بالألفاظ»):
+           (أ) الكلمة نفسها ضمير منفصل (هم، هن، هو…) لا تُنقَذ
+           أبدًا — الضمير بلا جذر بقرار سابق موثَّق.
+           (ب) الصيغة الحرفية العارية (أساس حرفي أو مركّب بعد واو
+           عطف اختيارية: من، على، هذا، ذلك، إلى، كلا، أفمن…)
+           لا تُنقَذ بتجريدها — لأن تجريدها يفكّك حرفًا لا كلمة؛
+           الاستثناء الوحيد: واو + أساس أوّل حرفه مشدَّد (وَفَّىٰ:
+           و + في والفاء مشدَّدة — فعل فعّل لا حرف)، لأن الشدة
+           هنا تميّز الفعل عن الحرف (وَفِي بلا شدة تبقى حرفًا).
+           (ج) مطابقة الذهب: جذر اللفظ المعجمي يجب أن يساوي جذر
+           الكلمة نفسها في فهرس الكلمات؛ فغياب الذهب (لي، ذلك،
+           إلى، وفيها…) أو اختلافه (وكلا: ك-ل-ل مقابل و-ك-ل)
+           يمنع الإنقاذ.
+           (د) تجريد لاحقة ضمير يُقبل فقط إن كان الجذع المتبقي
+           ليس أساسًا يأخذ ضميرًا (قائمة ANALYZER_PRONOUN_TAKING_BASES)
+           ولا ضميرًا — فـ«منها» و«عليها» و«فيهم» حروف لا كلمات.
+           (هـ) تجريد ألف التنوين يُقبل فقط إن حمل الأصل تنوينًا
+           فعلًا (ثَمَنًا ← ثمن)؛ فـ«لنا» و«وكلا» بلا تنوين فلا
+           تُجرَّد ألفهما.
+           تعيد {stemNorm, prefixes, suffixes, root} أو null.
+           بلا خريطة ألفاظ لا إنقاذ (السلوك القديم) — فمسارا
+           البحث بالجملة والبحث بالكلمة (بلا خريطة) لا يتغيران. */
+        function analyzerLemmaRescue(orig, norm, bareWord, bareDoubled, wordIndex, lemmaMap) {
+          if (!lemmaMap || !lemmaMap.keys) return null;
+          /* (أ) ضمير منفصل كما هو — بلا جذر */
+          if (ANALYZER_PRONOUNS.indexOf(norm) !== -1) return null;
+          function lemmaRecs(key) { return lemmaMap.keys[key] || null; }
+          /* جذر الذهب للكلمة نفسها (أو null إن غاب أو خالف اللفظ) */
+          function goldRoot(recs) {
+            var gold = analyzerDirectWithHamza(norm, wordIndex);
+            if (!gold) return null;
+            for (var i = 0; i < recs.length; i++) {
+              if (recs[i][2] === gold) return gold;
+            }
+            return null;
+          }
+          /* (ب) صيغة حرفية عارية */
+          var w = norm;
+          if (w.charAt(0) === 'و') w = w.slice(1);
+          if (ANALYZER_PARTICLE_BASES.indexOf(w) !== -1 ||
+              ANALYZER_PARTICLE_COMPOUNDS.indexOf(w) !== -1) {
+            /* الاستثناء: واو + أساس أوّل حرفه مشدَّد (وَفَّىٰ) */
+            if (norm.charAt(0) === 'و' && bareDoubled.indexOf(1) !== -1) {
+              var recs0 = lemmaRecs(norm);
+              if (recs0) {
+                var gr0 = goldRoot(recs0);
+                if (gr0) return { stemNorm: norm, prefixes: [], suffixes: [], root: gr0 };
+              }
+            }
+            return null;
+          }
+          /* (١) الكلمة كلها في الخريطة */
+          var recs = lemmaRecs(norm);
+          if (recs) {
+            var gr = goldRoot(recs);
+            if (gr) return { stemNorm: norm, prefixes: [], suffixes: [], root: gr };
+          }
+          /* (٢) تجريد واو عطف */
+          if (norm.charAt(0) === 'و') {
+            var s2 = norm.slice(1);
+            var recs2 = lemmaRecs(s2);
+            if (recs2 && ANALYZER_PARTICLE_BASES.indexOf(s2) === -1 &&
+                ANALYZER_PARTICLE_COMPOUNDS.indexOf(s2) === -1 &&
+                ANALYZER_PRONOUNS.indexOf(s2) === -1) {
+              var gr2 = goldRoot(recs2);
+              if (gr2) return { stemNorm: s2, prefixes: ['و'], suffixes: [], root: gr2 };
+            }
+          }
+          /* (٣) تجريد ألف التنوين — بشرط تنوين فعلي في الأصل */
+          if (norm.length >= 3 && norm.charAt(norm.length - 1) === 'ا' &&
+              /[ًٌٍ]/.test(orig || '')) {
+            var s3 = norm.slice(0, -1);
+            var recs3 = lemmaRecs(s3);
+            if (recs3 && ANALYZER_PRONOUN_TAKING_BASES.indexOf(s3) === -1) {
+              var gr3 = goldRoot(recs3);
+              if (gr3) return { stemNorm: s3, prefixes: [], suffixes: ['ا'], root: gr3 };
+            }
+          }
+          /* (٤) تجريد لاحقة ضمير (الأطول أولًا) بعد واو اختيارية */
+          var starts = [''];
+          if (norm.charAt(0) === 'و') starts.push('و');
+          for (var si = 0; si < starts.length; si++) {
+            var pre = starts[si];
+            var ww = pre ? norm.slice(1) : norm;
+            for (var i = 0; i < ANALYZER_PRONOUN_SUFFIXES.length; i++) {
+              var sfx = ANALYZER_PRONOUN_SUFFIXES[i];
+              if (ww.length > sfx.length && ww.slice(-sfx.length) === sfx) {
+                var stem = ww.slice(0, -sfx.length);
+                var recs4 = lemmaRecs(stem);
+                if (recs4 && ANALYZER_PRONOUN_TAKING_BASES.indexOf(stem) === -1 &&
+                    ANALYZER_PRONOUNS.indexOf(stem) === -1) {
+                  var gr4 = goldRoot(recs4);
+                  if (gr4) return { stemNorm: stem, prefixes: pre ? [pre] : [], suffixes: [sfx], root: gr4 };
+                }
+              }
+            }
+          }
+          return null;
+        }
+
+        /* إتمام تحليل كلمة أُنقذت بالألفاظ: التقطيع من مرشَّح
+           الإنقاذ نفسه (عبر مسار 'rescue' في analyzerFinishWord)،
+           مع وسم maybeParticle ليُعرض «ممكن تكون حرف» في البطاقة. */
+        function analyzerApplyRescue(orig, norm, bareWord, bareDoubled, r, lemmaMap) {
+          var preLen = 0;
+          var sufLen = 0;
+          r.prefixes.forEach(function (p) { preLen += p.length; });
+          r.suffixes.forEach(function (s) { sufLen += s.length; });
+          var stripPath = { preLen: preLen, sufLen: sufLen, prefixes: r.prefixes,
+            suffixes: r.suffixes, remainder: r.stemNorm };
+          var a = analyzerFinishWord(orig, norm, bareWord, bareDoubled, r.root, r.root, 'rescue',
+            stripPath, false, null, lemmaMap, null);
+          a.maybeParticle = true;
+          return a;
+        }
+
         /* ——— تحليل كلمة واحدة كاملًا ——— */
         /* تعيد تحليلًا واحدًا:
            {orig, norm, kind, root, recorded, weight, types, certain,
@@ -4663,7 +4790,9 @@
            وإلا null أي «مش متأكد»)، وtypes قائمة الأنواع (['فعل']،
            ['اسم']، ['فعل','اسم']، ['حرف']، أو [] أي «مش متأكد»)،
            وcertain صحيحة إذا عُرف الوزن والنوع معًا، وvia مسار
-           الوصول ('index'/'strip'/'rule'/'particle'/'pronoun')،
+           الوصول ('index'/'strip'/'rule'/'rescue'/'particle'/'pronoun')،
+           وmaybeParticle صحيحة للكلمة المُنقَذة بالألفاظ (يُعرض
+           «ممكن تكون حرف» كاحتمال ثانٍ)،
            وsegmentation {prefixes, stem, suffixes} بالصيغة العارية
            (بلا تشكيل، والهمزات محفوظة)، وforwardWeight الوزن
            الأمامي (لإيجاد الجذر فقط — لا يُعرض إلا للرباعي). */
@@ -4676,14 +4805,20 @@
           function emptySeg() {
             return { prefixes: [], stem: bareWord, suffixes: [] };
           }
-          /* (٠) ضمير منفصل — بلا جذر ولا حرف */
+          /* (٠) ضمير منفصل — بلا جذر ولا حرف؛ إلا أن يُنقَذ بالألفاظ
+             (وهَنَ/وَهْنٍ: و + هن، واللفظ «وهن» كلمة حقيقية بجذر و-ه-ن) */
           if (analyzerIsPronoun(norm)) {
+            var rescuedP = analyzerLemmaRescue(orig, norm, bareWord, bareDoubled, wordIndex, lemmaMap);
+            if (rescuedP) return analyzerApplyRescue(orig, norm, bareWord, bareDoubled, rescuedP, lemmaMap);
             return { orig: orig, norm: norm, kind: 'unknown', root: null, recorded: null,
               weight: null, types: [], certain: false, via: 'pronoun',
               segmentation: emptySeg(), forwardWeight: null };
           }
-          /* (١) حرف — بلا جذر */
+          /* (١) حرف — بلا جذر؛ إلا أن يُنقَذ بالألفاظ (بني، ولي،
+             ثمنًا، هلَكَ، أذًى، وفَّى، منّي، أوهَنَ، كلاهما…) */
           if (analyzerIsParticle(norm)) {
+            var rescued = analyzerLemmaRescue(orig, norm, bareWord, bareDoubled, wordIndex, lemmaMap);
+            if (rescued) return analyzerApplyRescue(orig, norm, bareWord, bareDoubled, rescued, lemmaMap);
             var pSeg = analyzerParticleSegmentation(norm, bareWord);
             return { orig: orig, norm: norm, kind: 'particle', root: null, recorded: null,
               weight: null, types: ['حرف'], certain: true, via: 'particle',
@@ -4771,7 +4906,10 @@
           var stemNorm;
           var stemBare;
           var stemDoubled;
-          if (via === 'rule') {
+          if (via === 'rule' || via === 'rescue') {
+            /* مسارا rule وrescue: التقطيع من مسار البحث نفسه
+               (stripPath) لا من التحسين — فمرشَّح الإنقاذ (ثمن ←
+               ثمنا، كلا ← كلاهما) هو التقطيع الصحيح. */
             var preLen = stripPath.preLen;
             var sufLen = stripPath.sufLen;
             stemBare = bareWord.slice(preLen, bareWord.length - sufLen);
@@ -4942,7 +5080,9 @@
         }
 
         /* خط الأنابيب كاملًا: (٠) ضمير منفصل ← unknown؛ (١) حرف ←
-           particle؛ (٢) مطابقة مباشرة في الفهرس (مع متغيرات
+           particle؛ وفي (٠) و(١) تُجرَّب أولًا الإنقاذ بالألفاظ
+           (analyzerLemmaRescue) فتُحلَّل الكلمة الحقيقية كلمةً
+           مع «ممكن تكون حرف»؛ (٢) مطابقة مباشرة في الفهرس (مع متغيرات
            الهمزة) ← index؛ (٣) تجريد سوابق ولواحق والبحث في
            الفهرس ← strip؛ (٤) المحلل القواعدي ← rule؛ وإلا
            «مش متعرّف عليها» بلا أي جذر مخترع. النتيجة:
@@ -5128,11 +5268,11 @@
 
         /* تغطية المحلل الصرفي المقاسة على صيغ القرآن المختلفة
            (scripts/test-analyzer-coverage.mjs →
-           data/analyzer-coverage.json): 98.02% من الصيغ
+           data/analyzer-coverage.json): 98.04% من الصيغ
            المختلفة حُلِّلت (جذر أو حرف). تُحدَّث يدويًا مع كل
            قياس جديد؛ والمدقق يقارنها بملف التغطية. إن نزلت عن
            95% عاد سطر «تحليل تقريبي» بدل الرقم الحقيقي. */
-        var ANALYZER_COVERAGE_PCT = 98.02;
+        var ANALYZER_COVERAGE_PCT = 98.04;
         var analyzerLemmasPromise = null;
         var analyzerLemmasData = null;
 
@@ -5292,6 +5432,9 @@
             typeRow.appendChild(el('span', 'meta-label', 'النوع: '));
             typeRow.appendChild(document.createTextNode(a.types && a.types.length ? a.types.join(' / ') : 'مش متأكد'));
             meta.appendChild(typeRow);
+            if (a.maybeParticle) {
+              meta.appendChild(el('span', 'analyzer-word-meta-item analyzer-word-uncertain', 'ممكن تكون حرف'));
+            }
             if (!a.certain && a.kind === 'root' && a.weight && a.types && a.types.length) {
               meta.appendChild(el('span', 'analyzer-word-meta-item analyzer-word-uncertain', 'مش متأكد'));
             }

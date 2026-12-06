@@ -2039,8 +2039,8 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     if (sw.includes('data/meanings.json')) {
       errors.push(`${mWhere}: data/meanings.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!sw.includes('arumah-static-v25')) {
-      errors.push(`${mWhere}: Service Worker ما زال v24 — لازم v25 بعد مرحلة المحلل الصرفي`);
+    if (!sw.includes('arumah-static-v26')) {
+      errors.push(`${mWhere}: Service Worker ما زال v25 — لازم v26 بعد مرحلة الإنقاذ بالألفاظ`);
     }
   } catch (e) {
     errors.push(`${mWhere}: تعذّر فحص واجهة المعاني/التوثيق (${e.message})`);
@@ -2228,8 +2228,8 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
     if (swjs.includes('data/analyzer-lemmas.json')) {
       errors.push(`${anWhere}: data/analyzer-lemmas.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!swjs.includes('arumah-static-v25')) {
-      errors.push(`${anWhere}: Service Worker ما زال v24 — لازم v25 بعد مرحلة المحلل الصرفي`);
+    if (!swjs.includes('arumah-static-v26')) {
+      errors.push(`${anWhere}: Service Worker ما زال v25 — لازم v26 بعد مرحلة الإنقاذ بالألفاظ`);
     }
   } catch (e) {
     errors.push(`${anWhere}: تعذّر فحص واجهة/نواة المحلل في index.html (${e.message})`);

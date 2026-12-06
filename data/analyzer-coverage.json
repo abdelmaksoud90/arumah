@@ -4,34 +4,34 @@
     "totalTokens": 78245,
     "pauseMarksExcludedDistinct": 9,
     "pauseMarksExcludedTokens": 4578,
-    "withRootDistinct": 16945,
-    "withRootDistinctPct": 96.17,
-    "withRootTokens": 55597,
-    "withRootTokensPct": 71.06,
-    "withParticleDistinct": 326,
-    "withParticleDistinctPct": 1.85,
-    "withParticleTokens": 20218,
-    "withParticleTokensPct": 25.84,
-    "analyzedDistinct": 17271,
-    "analyzedDistinctPct": 98.02,
-    "analyzedTokens": 75815,
-    "analyzedTokensPct": 96.89,
+    "withRootDistinct": 16964,
+    "withRootDistinctPct": 96.28,
+    "withRootTokens": 55710,
+    "withRootTokensPct": 71.2,
+    "withParticleDistinct": 309,
+    "withParticleDistinctPct": 1.75,
+    "withParticleTokens": 20107,
+    "withParticleTokensPct": 25.7,
+    "analyzedDistinct": 17273,
+    "analyzedDistinctPct": 98.04,
+    "analyzedTokens": 75817,
+    "analyzedTokensPct": 96.9,
     "goldCoveredDistinct": 13888,
     "goldCoveredTokens": 48158,
-    "goldRootedDistinct": 13829,
-    "goldCorrectDistinct": 13829,
-    "goldCorrectPct": 99.58,
+    "goldRootedDistinct": 13848,
+    "goldCorrectDistinct": 13848,
+    "goldCorrectPct": 99.71,
     "goldCorrectOfRootedPct": 100,
-    "goldCorrectTokensPct": 90.51,
-    "goldParticleOverrideDistinct": 52,
-    "goldParticleOverrideTokens": 4169,
-    "goldUnknownDistinct": 7,
-    "goldUnknownTokens": 400,
-    "uncoveredDistinct": 348,
-    "uncoveredTokens": 2430,
+    "goldCorrectTokensPct": 90.75,
+    "goldParticleOverrideDistinct": 35,
+    "goldParticleOverrideTokens": 4058,
+    "goldUnknownDistinct": 5,
+    "goldUnknownTokens": 398,
+    "uncoveredDistinct": 346,
+    "uncoveredTokens": 2428,
     "wrongDistinct": 0,
     "wrongTokens": 0,
-    "elapsedMs": 5788
+    "elapsedMs": 6106
   },
   "uncovered": [
     {
@@ -1600,11 +1600,6 @@
       "norm": "وهم"
     },
     {
-      "form": "وَهَنَ",
-      "count": 1,
-      "norm": "وهن"
-    },
-    {
       "form": "وَهَٰؤُلَاءِ",
       "count": 1,
       "norm": "وهؤلاء"
@@ -1618,11 +1613,6 @@
       "form": "وَهُمَا",
       "count": 1,
       "norm": "وهما"
-    },
-    {
-      "form": "وَهْنٍ",
-      "count": 1,
-      "norm": "وهن"
     },
     {
       "form": "وَيَبْغُونَ",
@@ -1818,11 +1808,6 @@
       "gold": "ع-ل-و"
     },
     {
-      "form": "بَنِي",
-      "count": 42,
-      "gold": "ب-ن-ي"
-    },
-    {
       "form": "كَلَّا",
       "count": 33,
       "gold": "ك-ل-ل"
@@ -1878,34 +1863,9 @@
       "gold": "ن-ه-ي"
     },
     {
-      "form": "وَلِيٍّ",
-      "count": 11,
-      "gold": "و-ل-ي"
-    },
-    {
-      "form": "ثَمَنًا",
-      "count": 10,
-      "gold": "ث-م-ن"
-    },
-    {
-      "form": "مِنِّي",
-      "count": 10,
-      "gold": "م-ن-ي"
-    },
-    {
       "form": "وَكُلًّا",
       "count": 9,
       "gold": "ك-ل-ل"
-    },
-    {
-      "form": "أَذًى",
-      "count": 7,
-      "gold": "أ-ذ-ي"
-    },
-    {
-      "form": "بُنَيَّ",
-      "count": 6,
-      "gold": "ب-ن-ي"
     },
     {
       "form": "بِكُمُ",
@@ -1928,39 +1888,9 @@
       "gold": "م-ن-ن"
     },
     {
-      "form": "هَلَكَ",
-      "count": 4,
-      "gold": "ه-ل-ك"
-    },
-    {
-      "form": "وَلِيٌّ",
-      "count": 4,
-      "gold": "و-ل-ي"
-    },
-    {
-      "form": "بَنِيَّ",
-      "count": 3,
-      "gold": "ب-ن-ي"
-    },
-    {
       "form": "لَعَلَىٰ",
       "count": 3,
       "gold": "ع-ل-و"
-    },
-    {
-      "form": "وَلِيَ",
-      "count": 3,
-      "gold": "و-ل-ي"
-    },
-    {
-      "form": "وَلِيُّ",
-      "count": 3,
-      "gold": "و-ل-ي"
-    },
-    {
-      "form": "وَلَّىٰ",
-      "count": 3,
-      "gold": "و-ل-ي"
     },
     {
       "form": "بُكْمٌ",
@@ -1983,19 +1913,9 @@
       "gold": "أ-ن-ي"
     },
     {
-      "form": "أَوْهَنَ",
-      "count": 1,
-      "gold": "و-ه-ن"
-    },
-    {
       "form": "عَلِيٌّ",
       "count": 1,
       "gold": "ع-ل-و"
-    },
-    {
-      "form": "كِلَاهُمَا",
-      "count": 1,
-      "gold": "ك-ل-و"
     },
     {
       "form": "لَعَلِيٌّ",
@@ -2003,19 +1923,9 @@
       "gold": "ع-ل-و"
     },
     {
-      "form": "مَنِيٍّ",
-      "count": 1,
-      "gold": "م-ن-ي"
-    },
-    {
       "form": "وَانْهَ",
       "count": 1,
       "gold": "ن-ه-ي"
-    },
-    {
-      "form": "وَبَنِيَّ",
-      "count": 1,
-      "gold": "ب-ن-ي"
     },
     {
       "form": "وَبُكْمًا",
@@ -2026,11 +1936,6 @@
       "form": "وَبُكْمٌ",
       "count": 1,
       "gold": "ب-ك-م"
-    },
-    {
-      "form": "وَفَّىٰ",
-      "count": 1,
-      "gold": "و-ف-ي"
     },
     {
       "form": "وَكُلَا",
@@ -2063,16 +1968,6 @@
       "form": "وَهَمَّ",
       "count": 1,
       "gold": "ه-م-م"
-    },
-    {
-      "form": "وَهَنَ",
-      "count": 1,
-      "gold": "و-ه-ن"
-    },
-    {
-      "form": "وَهْنٍ",
-      "count": 1,
-      "gold": "و-ه-ن"
     }
   ]
 }
