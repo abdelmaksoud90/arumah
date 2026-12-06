@@ -3642,6 +3642,56 @@
           return card;
         }
 
+        /* سطر الفرق في المقارنة: أرقام وحقائق من الداتا المحمّلة أصلًا
+           فقط — بلا أي توليد معنى أو استنتاج دلالي. يقارن الورود في
+           القرآن وعدد المشتقات وعدد المعاجم، والأرقام بـ arabicCount.
+           لو الأرقام الثلاثة متساوية: السطر الثابت للمساواة. الضمير
+           «ـه» في «مشتقاته/معاجمه» يعود على الجذر المذكور بالاسم في
+           السطر نفسه قبله؛ ولو الفائز مختلف يُذكر بالاسم. الورود غير
+           المسجّل (quranCount null) لا يُعامل صفرًا أبدًا — يُذكر
+           أنه غير مسجّل. */
+        function compareDiffLine(cdA, cdB) {
+          var nameA = cdA.entry.data.root;
+          var nameB = cdB.entry.data.root;
+          var qA = cdA.quranCount;
+          var qB = cdB.quranCount;
+          var dA = cdA.derivCount;
+          var dB = cdB.derivCount;
+          var lA = cdA.lexCount;
+          var lB = cdB.lexCount;
+          if (qA !== null && qB !== null && qA === qB && dA === dB && lA === lB) {
+            return 'الجذران متساويان في الورود والمشتقات وعدد المعاجم — الفرق في المعنى والاقتباسات.';
+          }
+          var lastNamed = null;
+          function quranPart() {
+            if (qA === null && qB === null) return 'الورود في القرآن غير مسجّل للجذرين';
+            if (qA === null) return 'ورود ' + nameA + ' في القرآن غير مسجّل';
+            if (qB === null) return 'ورود ' + nameB + ' في القرآن غير مسجّل';
+            if (qA === qB) return 'الورود في القرآن متساوٍ (' + arabicCount(qA, COUNT_FORMS.time) + ' لكل جذر)';
+            if (qA > qB) { lastNamed = nameA; return nameA + ' أكثر ورودًا في القرآن (' + arabicCount(qA, COUNT_FORMS.time) + ' مقابل ' + arabicCount(qB, COUNT_FORMS.time) + ')'; }
+            lastNamed = nameB;
+            return nameB + ' أكثر ورودًا في القرآن (' + arabicCount(qB, COUNT_FORMS.time) + ' مقابل ' + arabicCount(qA, COUNT_FORMS.time) + ')';
+          }
+          function derivPart() {
+            if (dA === dB) return 'والمشتقات متساوية (' + arabicCount(dA, COUNT_FORMS.derivative) + ' لكل جذر)';
+            var win = dA > dB ? nameA : nameB;
+            var hi = dA > dB ? dA : dB;
+            var lo = dA > dB ? dB : dA;
+            if (win === lastNamed) return 'ومشتقاته أكثر (' + arabicCount(hi, COUNT_FORMS.derivative) + ' مقابل ' + arabicCount(lo, COUNT_FORMS.derivative) + ')';
+            lastNamed = win;
+            return 'ومشتقات ' + win + ' أكثر (' + arabicCount(hi, COUNT_FORMS.derivative) + ' مقابل ' + arabicCount(lo, COUNT_FORMS.derivative) + ')';
+          }
+          function lexPart() {
+            if (lA === lB) return 'والمعاجم متساوية (' + arabicCount(lA, COUNT_FORMS.lexicon) + ' لكل جذر)';
+            var win = lA > lB ? nameA : nameB;
+            var hi = lA > lB ? lA : lB;
+            var lo = lA > lB ? lB : lA;
+            if (win === lastNamed) return 'ومعاجمه أكثر (' + arabicCount(hi, COUNT_FORMS.lexicon) + ' مقابل ' + arabicCount(lo, COUNT_FORMS.lexicon) + ')';
+            return 'ومعاجم ' + win + ' أكثر (' + arabicCount(hi, COUNT_FORMS.lexicon) + ' مقابل ' + arabicCount(lo, COUNT_FORMS.lexicon) + ')';
+          }
+          return 'الفرق: ' + quranPart() + '، ' + derivPart() + '، ' + lexPart() + '.';
+        }
+
         var compareRenderToken = 0;
         function renderCompare() {
           var token = ++compareRenderToken;
@@ -3660,6 +3710,10 @@
             if (a.data.root === b.data.root) {
               /* تنبيه حالة فقط عند اختيار الجذر نفسه — ليس فرقًا دلاليًا مولّدًا */
               compareDiff.textContent = 'اخترتَ الجذر نفسه في الجانبين؛ اختر جذرًا مختلفًا لعرض الفرق الدلالي بينهما.';
+              compareDiff.hidden = false;
+            } else {
+              /* جذران مختلفان: سطر فرق واحد من الأرقام المحمّلة أصلًا */
+              compareDiff.textContent = compareDiffLine(res[0], res[1]);
               compareDiff.hidden = false;
             }
           });

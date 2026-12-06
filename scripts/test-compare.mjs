@@ -336,11 +336,35 @@ if (cardB) {
   check(cardText(cardB, 'cmp-quote-book') === 'المصدر: لسان العرب', 'ع-ل-م: اسم الكتاب تحت الاقتباس');
   console.log('--- بطاقة ع-ل-م ---\n' + serialize(cardB));
 }
-check(compareDiff.hidden, 'لا تنبيه عند اختيار جذرين مختلفين');
+check(!compareDiff.hidden, 'سطر الفرق يظهر عند اختيار جذرين مختلفين (ك-ت-ب/ع-ل-م)');
+check(compareDiff.textContent === 'الفرق: علم أكثر ورودًا في القرآن (854 مرة مقابل 319 مرة)، ومشتقاته أكثر (12 مشتقًا مقابل 6 مشتقات)، والمعاجم متساوية (5 معاجم لكل جذر).', `سطر الفرق ك-ت-ب/ع-ل-م حرفيًا (فعليًا ${compareDiff.textContent || '—'})`);
 
 // — الاختبار 4: لا جملة «الفرق الدلالي» مولّدة في الكود —
 check(!html.includes("el('span', 'diff-label', 'الفرق الدلالي')"), 'لا تسمية «الفرق الدلالي» مولّدة في index.html');
 check(!html.includes('يدور جذر '), 'لا قالب «يدور جذر …» مولّد في index.html');
+
+// — الاختبار 5: ع-ل-م مقابل ح-ك-م (فائز واحد في الورود والمشتقات، والمعاجم متساوية) —
+compareSelectA.value = 'علم';
+compareSelectB.value = 'حكم';
+renderCompare();
+await waitFor(() => compareGrid.children.length === 2, 'علم/حكم cards rendered');
+check(!compareDiff.hidden, 'سطر الفرق يظهر عند اختيار ع-ل-م/ح-ك-م');
+check(compareDiff.textContent === 'الفرق: علم أكثر ورودًا في القرآن (854 مرة مقابل 210 مرة)، ومشتقاته أكثر (12 مشتقًا مقابل 11 مشتقًا)، والمعاجم متساوية (5 معاجم لكل جذر).', `سطر الفرق ع-ل-م/ح-ك-م حرفيًا (فعليًا ${compareDiff.textContent || '—'})`);
+
+// — الاختبار 6: أ-ب-ق مقابل أ-ث-ل (الأرقام الثلاثة متساوية: ورود 1، مشتقات 1، معاجم 5) —
+compareSelectA.value = 'أبق';
+compareSelectB.value = 'أثل';
+renderCompare();
+await waitFor(() => compareGrid.children.length === 2, 'أبق/أثل cards rendered');
+check(!compareDiff.hidden, 'سطر المساواة يظهر عند اختيار جذرين بأرقام متساوية');
+check(compareDiff.textContent === 'الجذران متساويان في الورود والمشتقات وعدد المعاجم — الفرق في المعنى والاقتباسات.', `سطر المساواة حرفيًا (فعليًا ${compareDiff.textContent || '—'})`);
+
+// — الاختبار 7: الجذر نفسه مرة أخرى بعد جذرين مختلفين (لا يبقى أي سطر فرق) —
+compareSelectA.value = 'كتب';
+compareSelectB.value = 'كتب';
+renderCompare();
+await waitFor(() => compareGrid.children.length === 2, 'كتب/كتب cards rendered');
+check(!compareDiff.hidden && compareDiff.textContent === 'اخترتَ الجذر نفسه في الجانبين؛ اختر جذرًا مختلفًا لعرض الفرق الدلالي بينهما.', 'اختيار الجذر نفسه بعد جذرين مختلفين يعيد التنبيه حرفيًا بلا أي سطر فرق');
 
 if (!ok) {
   console.error('\n✗ فشل اختبار المقارنة');
