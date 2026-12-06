@@ -2039,11 +2039,200 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     if (sw.includes('data/meanings.json')) {
       errors.push(`${mWhere}: data/meanings.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!sw.includes('arumah-static-v24')) {
-      errors.push(`${mWhere}: Service Worker ما زال v23 — لازم v24 بعد تصحيح المداخل الضعيفة`);
+    if (!sw.includes('arumah-static-v25')) {
+      errors.push(`${mWhere}: Service Worker ما زال v24 — لازم v25 بعد مرحلة المحلل الصرفي`);
     }
   } catch (e) {
     errors.push(`${mWhere}: تعذّر فحص واجهة المعاني/التوثيق (${e.message})`);
+  }
+}
+
+// — المحلل الصرفي — الكلمة الواحدة (data/analyzer-lemmas.json +
+//   data/analyzer-coverage.json + نواة المحلل في index.html) —
+//   خريطة الألفاظ تُبنى بـ scripts/build-analyzer-lemmas.mjs من
+//   data/derivatives/*.json (4,071 لفظًا مدمجًا ← 4,015 مفتاحًا
+//   مطبَّعًا، 48 مفتاحًا متعدد الألفاظ)؛ وملف التغطية يُبنى بـ
+//   scripts/test-analyzer-coverage.mjs (قياس على كل صيغ القرآن
+//   المختلفة)؛ وثابت التغطية في index.html يجب أن يطابق ملف
+//   التغطية (يُخبَز وقت البناء ولا يُعاد حسابه عند كل فتح)؛
+//   وجدول الأوزان الصارم للمحلل في index.html يجب أن يحتوي
+//   الأوزان الـ42 الصارمة كلها (scripts/strict-weights.mjs) +
+//   7 أوزان محلل فقط (مضارعات مصرَّفة + فعلل/تفعلل للرباعي).
+const ANALYZER_ONLY_WEIGHTS = ['يستفعل', 'يفتعل', 'يتفعّل', 'يتفاعل', 'ينفعل', 'فعلل', 'تفعلل'];
+let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, strictWeights: 0, extraWeights: 0 };
+{
+  const anWhere = 'المحلل الصرفي (data/analyzer-lemmas.json + data/analyzer-coverage.json)';
+  const anHyphenated = new Set();
+  roots.forEach((entry) => {
+    if (!entry || typeof entry.root !== 'string') return;
+    const letters = Array.isArray(entry.letters) && entry.letters.length
+      ? entry.letters
+      : entry.root.split('');
+    anHyphenated.add(letters.join('-'));
+  });
+  // — خريطة الألفاظ —
+  let lemRaw;
+  try {
+    lemRaw = readFileSync(join(__dirname, '..', 'data', 'analyzer-lemmas.json'), 'utf8');
+  } catch (e) {
+    errors.push(`${anWhere}: ملف data/analyzer-lemmas.json مفقود — شغّل node scripts/build-analyzer-lemmas.mjs أولًا (${e.message})`);
+  }
+  let lemmas = null;
+  if (lemRaw !== undefined) {
+    try {
+      lemmas = JSON.parse(lemRaw);
+    } catch (e) {
+      errors.push(`${anWhere}: ملف data/analyzer-lemmas.json ليس JSON صالحًا: ${e.message}`);
+    }
+  }
+  if (lemmas) {
+    const meta = lemmas.meta;
+    if (!meta || typeof meta !== 'object' || Array.isArray(meta)) {
+      errors.push(`${anWhere}: الحقل «meta» مفقود في analyzer-lemmas.json — لازم يسجّل عدد الألفاظ والمفاتيح وتاريخ البناء والمصدر`);
+    } else {
+      if (meta.totalLemmas !== 4071) errors.push(`${anWhere}: meta.totalLemmas هو ${meta.totalLemmas} — المتوقع 4,071 لفظًا مدمجًا مدخَلًا`);
+      if (typeof meta.totalRecords !== 'number' || Number.isNaN(meta.totalRecords)) {
+        errors.push(`${anWhere}: meta.totalRecords مفقود — عدد السجلات المخزَّنة فعلًا (بعد حذف المكرر تمامًا بعد التطبيع)`);
+      }
+      if (meta.totalKeys !== 4015) errors.push(`${anWhere}: meta.totalKeys هو ${meta.totalKeys} — المتوقع 4,015 مفتاحًا`);
+      if (meta.multiLemmaKeys !== 48) errors.push(`${anWhere}: meta.multiLemmaKeys هو ${meta.multiLemmaKeys} — المتوقع 48 مفتاحًا متعدد الألفاظ`);
+      if (typeof meta.builtAt !== 'string' || Number.isNaN(Date.parse(meta.builtAt))) {
+        errors.push(`${anWhere}: meta.builtAt «${meta.builtAt}» ليس تاريخًا صالحًا بصيغة ISO`);
+      }
+    }
+    const keys = lemmas.keys;
+    if (!keys || typeof keys !== 'object' || Array.isArray(keys)) {
+      errors.push(`${anWhere}: الحقل «keys» مفقود أو ليس خريطة مفتاح ← سجلات في analyzer-lemmas.json`);
+    } else {
+      const keyCount = Object.keys(keys).length;
+      analyzerStats.keys = keyCount;
+      if (keyCount !== 4015) errors.push(`${anWhere}: عدد المفاتيح هو ${keyCount} — المتوقع 4,015`);
+      let lemmaCount = 0;
+      let multiCount = 0;
+      Object.entries(keys).forEach(([key, recs]) => {
+        const kw = `${anWhere} — المفتاح «${key}»`;
+        if (typeof key !== 'string' || key.trim() === '') {
+          errors.push(`${kw}: مفتاح فارغ أو ليس نصًا`);
+          return;
+        }
+        if (!Array.isArray(recs) || recs.length === 0) {
+          errors.push(`${kw}: السجلات مفقودة أو فارغة`);
+          return;
+        }
+        if (recs.length > 1) multiCount++;
+        recs.forEach((rec, j) => {
+          const rw = `${kw} — سجل رقم ${j + 1}`;
+          if (!Array.isArray(rec) || rec.length !== 3) {
+            errors.push(`${rw}: السجل يجب أن يكون [pos, pattern, root] (القيمة: ${JSON.stringify(rec)})`);
+            return;
+          }
+          lemmaCount++;
+          if (typeof rec[0] !== 'string' || rec[0].trim() === '') {
+            errors.push(`${rw}: pos فارغ أو ليس نصًا`);
+          }
+          if (typeof rec[1] !== 'string') {
+            errors.push(`${rw}: pattern يجب أن يكون نصًا (فارغًا إن لم يوجد وزن)`);
+          }
+          if (typeof rec[2] !== 'string' || rec[2].trim() === '') {
+            errors.push(`${rw}: root فارغ أو ليس نصًا`);
+          } else if (!anHyphenated.has(rec[2])) {
+            errors.push(`${rw}: الجذر «${rec[2]}» غير موجود في data/roots.json`);
+          }
+        });
+      });
+      analyzerStats.lemmas = lemmaCount;
+      analyzerStats.multiKeys = multiCount;
+      if (typeof meta.totalRecords === 'number' && lemmaCount !== meta.totalRecords) errors.push(`${anWhere}: عدد سجلات الألفاظ هو ${lemmaCount} — لكن meta.totalRecords يقول ${meta.totalRecords} (المكرر تمامًا بعد التطبيع يُحفظ مرة واحدة)`);
+      if (multiCount !== 48) errors.push(`${anWhere}: عدد المفاتيح متعددة الألفاظ هو ${multiCount} — المتوقع 48`);
+    }
+  }
+  // — ملف التغطية وثابتها في index.html —
+  let covRaw;
+  try {
+    covRaw = readFileSync(join(__dirname, '..', 'data', 'analyzer-coverage.json'), 'utf8');
+  } catch (e) {
+    errors.push(`${anWhere}: ملف data/analyzer-coverage.json مفقود — شغّل node scripts/test-analyzer-coverage.mjs أولًا (${e.message})`);
+  }
+  let coverage = null;
+  if (covRaw !== undefined) {
+    try {
+      coverage = JSON.parse(covRaw);
+    } catch (e) {
+      errors.push(`${anWhere}: ملف data/analyzer-coverage.json ليس JSON صالحًا: ${e.message}`);
+    }
+  }
+  if (coverage) {
+    const pct = coverage.summary && coverage.summary.analyzedDistinctPct;
+    if (typeof pct !== 'number' || Number.isNaN(pct)) {
+      errors.push(`${anWhere}: summary.analyzedDistinctPct مفقود أو ليس رقمًا في data/analyzer-coverage.json`);
+    } else {
+      analyzerStats.coveragePct = pct;
+      if (pct < 95) {
+        errors.push(`${anWhere}: التغطية المحلَّلة ${pct}% أقل من 95% — سطر «تحليل تقريبي» يبقى، ولا يُعرض رقم تغطية`);
+      }
+    }
+  }
+  // — واجهة المحلل ونواته في index.html —
+  try {
+    const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
+    const pctMatch = html.match(/var ANALYZER_COVERAGE_PCT = ([\d.]+);/);
+    if (!pctMatch) {
+      errors.push(`${anWhere}: ثابت ANALYZER_COVERAGE_PCT مفقود من index.html — التغطية تُخبَز وقت البناء`);
+    } else if (coverage && typeof coverage.summary?.analyzedDistinctPct === 'number') {
+      const baked = Number(pctMatch[1]);
+      if (Math.abs(baked - coverage.summary.analyzedDistinctPct) > 0.01) {
+        errors.push(`${anWhere}: ثابت التغطية في index.html هو ${baked}% لكن ملف التغطية يقول ${coverage.summary.analyzedDistinctPct}% — حدّث الثابت من data/analyzer-coverage.json`);
+      }
+    }
+    for (const marker of [
+      ['id="analyzerWords"', 'حاوية بطاقات الكلمات «analyzerWords»'],
+      ['id="analyzerNote"', 'سطر التغطية الديناميكي «analyzerNote»'],
+      ['function loadAnalyzerLemmas', 'دالة loadAnalyzerLemmas (جلب كسول لخريطة الألفاظ)'],
+      ["fetch('data/analyzer-lemmas.json')", 'تحميل data/analyzer-lemmas.json'],
+      ['analyzeText(text, loaded[0], analyzerRootIndex, loaded[1])', 'تمرير خريطة الألفاظ وسيطًا رابعًا لـ analyzeText في runAnalysis'],
+      ['analyzer-word', 'بطاقة الكلمة الواحدة «analyzer-word»'],
+      ['analyzer-seg-pre', 'لون السوابق في التقطيع'],
+      ['analyzer-seg-stem', 'لون الجذع في التقطيع'],
+      ['analyzer-seg-suf', 'لون اللواحق في التقطيع'],
+      ['analyzer-word-root-link', 'رابط الجذر في بطاقة الكلمة'],
+      ['تغطية التحليل: ', 'نص سطر التغطية الحقيقية (بدل «تحليل تقريبي» فوق 95%)'],
+    ]) {
+      if (!html.includes(marker[0])) {
+        errors.push(`${anWhere}: ${marker[1]} مفقود من index.html (العلامة ${marker[0]})`);
+      }
+    }
+    // — جدول الأوزان الصارم للمحلل: فوق-مجموعة من الـ42 + 7 فقط —
+    const swMatch = html.match(/var ANALYZER_STRICT_WEIGHTS = \[([\s\S]*?)\];/);
+    if (!swMatch) {
+      errors.push(`${anWhere}: جدول ANALYZER_STRICT_WEIGHTS مفقود من نواة المحلل في index.html`);
+    } else {
+      const listed = [...swMatch[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+      analyzerStats.strictWeights = listed.length;
+      const listedSet = new Set(listed);
+      if (new Set(listed).size !== listed.length) {
+        errors.push(`${anWhere}: جدول ANALYZER_STRICT_WEIGHTS فيه أوزان مكررة`);
+      }
+      const missing = STRICT_WEIGHTS.filter((w) => !listedSet.has(w));
+      if (missing.length) {
+        errors.push(`${anWhere}: جدول المحلل الصارم ينقصه ${missing.length} وزنًا من الجدول الصارم: ${missing.join('، ')}`);
+      }
+      const extra = listed.filter((w) => !STRICT_WEIGHTS.includes(w));
+      analyzerStats.extraWeights = extra.length;
+      const extraSet = new Set(extra);
+      if (extra.length !== ANALYZER_ONLY_WEIGHTS.length || !ANALYZER_ONLY_WEIGHTS.every((w) => extraSet.has(w))) {
+        errors.push(`${anWhere}: الأوزان الإضافية في جدول المحلل يجب أن تكون الـ7 فقط (مضارعات مصرَّفة + فعلل/تفعلل) — الفعلي: ${extra.join('، ') || 'لا شيء'}`);
+      }
+    }
+    // — خريطة الألفاظ لا تُحفَظ مسبقًا في Service Worker (جلب كسول) —
+    const swjs = readFileSync(join(__dirname, '..', 'sw.js'), 'utf8');
+    if (swjs.includes('data/analyzer-lemmas.json')) {
+      errors.push(`${anWhere}: data/analyzer-lemmas.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
+    }
+    if (!swjs.includes('arumah-static-v25')) {
+      errors.push(`${anWhere}: Service Worker ما زال v24 — لازم v25 بعد مرحلة المحلل الصرفي`);
+    }
+  } catch (e) {
+    errors.push(`${anWhere}: تعذّر فحص واجهة/نواة المحلل في index.html (${e.message})`);
   }
 }
 
@@ -2068,6 +2257,7 @@ console.log(`  المقارنة: ${compareStats.available} جذرًا متاحً
 console.log(`  المشتقات: ${derivStats.roots} جذرًا في ${derivStats.files} ملف حرف — ${derivStats.lemmas} كلمة مدمجة (${derivStats.over12} جذرًا بأكثر من 12 كلمة) — عدّ الهمزات (كلمات مميزة): ${derivIndex && derivIndex.meta && derivIndex.meta.hamzaWords ? Object.entries(derivIndex.meta.hamzaWords).map(([h, n]) => `${h} ${n}`).join('، ') : 'غير مسجّل'} — كل كلمة معجمية مجرّدة من تحويل lemma بباكوالتر مع حفظ الهمزات (word و pos و count و firstVerse مطابقة لإعادة الحساب المستقلة من ملفات المصدر، بلا verseCount إطلاقًا)، والكلمات الثماني المطلوبة موجودة، ولا كلمة بهمزة ممسوحة، وكل firstVerse آية موجودة في فهرس آيات جذره، والكلمات مرتبة بالعدد تنازليًا.`);
 console.log(`  الأوزان: ${weightsStats.weights} وزنًا مستخدمًا — ${weightsStats.with} كلمة بوزن و${weightsStats.without} كلمة بلا وزن — أكبر وزن «${weightsStats.biggest}» (${weightsStats.biggestCount} كلمة) — كل pattern مخزَّن يطابق المطابِق الصارم في scripts/strict-weights.mjs (بلا وزن مخترع وبلا وزن مفقود)، والملف المجمّع data/weights.json يطابق ملفات المشتقات عددًا وأمثلةً وترتيبًا.`);
 console.log(`  المعاني: ${meaningsStats.total} جذرًا — ${meaningsStats.withSummary} بملخص (منها ${meaningsStats.withEditorial} ملخص تحريري) و${meaningsStats.needsReview} «محتاج مراجعة» و${meaningsStats.withQuote} بنقل حرفي — كل اقتباس جزء حرفي متصل من النص الكامل للكتاب المُسمّى في المدخل (يُعرَف برابط المصدر، ويبدأ من موضع المعنى القرآني) باسم كتابه ورابطه كما في البيانات، والملخصات الـ40 لمرحلة 2026-12-06 جمل حرفية من النص الكامل، وكل ملخص ≤400 حرف (سقف ما قبل النشر)، والملخص فارغ ⟺ «محتاج مراجعة»، والجذور السبعة الموثّقة بإيد غير ممسوسة، وdata/meanings.json يُحمَّل كسولًا عند الحاجة فقط.`);
+console.log(`  المحلل الصرفي: ${analyzerStats.lemmas} لفظًا في ${analyzerStats.keys} مفتاحًا (${analyzerStats.multiKeys} متعدد الألفاظ) — كل سجل [pos, pattern, root] وجذره موجود — وتغطية محلَّلة ${analyzerStats.coveragePct}% من صيغ القرآن المختلفة (≥95% فيُعرض الرقم الحقيقي بدل «تحليل تقريبي») وثابتها في index.html يطابق ملف التغطية — وجدول الأوزان الصارم للمحلل ${analyzerStats.strictWeights} وزنًا (الـ42 الصارمة + ${analyzerStats.extraWeights} للمحلل فقط) — وخريطة الألفاظ تُجلب كسولًا ولا تُحفَظ مسبقًا في Service Worker.`);
 console.log(`  صياغة الأعداد واتجاه النص: دالة arabicCount واحدة تحكم كل الأعداد في الموقع (1 «X واحد»، 2 «Xان»، 3–10 جمع، 11+ مفرد منصوب)، ولا صياغة قديمة خاطئة في index.html — وكل اقتباس يُمرَّر عبر applyBidi: اللاتيني الأغلب dir="ltr" ومحاذاة يسار، والعربي يبقى RTL.`);
 console.log(`  البحث بالجملة: زر «البحث بالجملة» بجانب البحث بالكلمة يفتح خانة كبيرة وتبديل «كل الكلمات» — الفهرس يُبنى مرة واحدة عند أول بحث من data/quran.json (6,236 آية) ويُحفظ في الذاكرة؛ التطبيع للمطابقة فقط في الذاكرة (تشكيل/شدة/وقف/ترقيم تُزال، همزات موحّدة) والنص المعروض والمحفوظ يبقى حرفيًا بالتشكيل؛ كل نتيجة آية بنصها الأصلي والكلمات المطابقة متظللة ومرجعها بصيغة قسم الآيات، وأول 20 آية مع «أظهر المزيد»؛ كل كلمة لها جذر قابلة للضغط عبر المحلل نفسه؛ والكلمة الواحدة تُحوَّل على البحث بالكلمة، والنتيجة الفارغة «مفيش آية فيها الجملة دي» مع اقتراح كلمات أقل.`);
 console.log('✓ صفر أخطاء — الجذور الموثّقة مكتملة: root و gloss، و3 senses (source/text/quote/quoteType) لكل جذر، وكل form مكتمل، وtimeline من 4 محطات (era/meaning/source/quote/quoteType)، وquranCount رقم، ولا حقل فارغ، ولا معنى أو محطة منسوبة لمعجم بدون quote، وكل quoteType قيمته «حرفي» أو «بالمعنى» ولا ادّعاء حرفي بلا نصّ. والجذور الأساسية سليمة البنية (root وletters وkind) بلا أي محتوى مولّد — وquranCount فيها، حيث وُجد، رقم مستورد من «المدوّنة القرآنية».');

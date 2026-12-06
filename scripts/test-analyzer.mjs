@@ -2,8 +2,15 @@
 //
 // يستخرج نواة المحلل حرفيًا من index.html (بين علامتَي
 // ANALYZER-START و ANALYZER-END) ويشغّلها في node على فهرس
-// الكلمات الحقيقي data/word-index.json وجذور data/roots.json —
-// فيُختبر الكود المشحون نفسه لا نسخة منه.
+// الكلمات الحقيقي data/word-index.json وجذور data/roots.json
+// وخريطة الألفاظ data/analyzer-lemmas.json — فيُختبر الكود
+// المشحون نفسه لا نسخة منه.
+//
+// سلوك الحروف (تغيير مقصود من مرحلة «المحلل الصرفي — الكلمة
+// الواحدة»، يلغي الاختبار القديم): الحرف (في، من، على، هذا،
+// ذلك، لا، فيها...) يُصنَّف الآن نوع «حرف» بلا جذر، ويظهر في
+// قائمة `particles` المنفصلة — لكنه يبقى أيضًا في `unknown`
+// (توافق رجعي: مستدعو analyzeText القدامى يتوقعونه هناك).
 //
 // التشغيل: node scripts/test-analyzer.mjs
 // يخرج بنجاح (0) فقط إذا نجحت كل الاختبارات.
@@ -24,6 +31,7 @@ if (!m) {
 }
 const wordIndex = JSON.parse(readFileSync(join(projectRoot, 'data', 'word-index.json'), 'utf8'));
 const roots = JSON.parse(readFileSync(join(projectRoot, 'data', 'roots.json'), 'utf8'));
+const lemmaMap = JSON.parse(readFileSync(join(projectRoot, 'data', 'analyzer-lemmas.json'), 'utf8'));
 
 // فهرس الجذور كما يبنيه المتصفح (buildAnalyzerRootIndex)
 const ctx = { console };
@@ -41,6 +49,7 @@ if (typeof analyzerRuleBased !== 'function' || typeof analyzerBuildRootIndex !==
   process.exit(1);
 }
 const rootIndex = analyzerBuildRootIndex(roots);
+function analyze(text) { return analyzeText(text, wordIndex, rootIndex, lemmaMap); }
 
 let ok = true;
 function check(cond, msg) {
@@ -56,9 +65,15 @@ function sameSet(a, b) {
 function rootOf(result, display) {
   return result.roots.find((g) => g.root === display);
 }
+function analysisOf(result, word) {
+  return (result.analyses || []).find((a) => a.orig === word);
+}
+function segStr(a) {
+  return [...a.segmentation.prefixes, a.segmentation.stem, ...a.segmentation.suffixes].join('|');
+}
 
 // — اختبار القبول 1 (قديم): «مكتبتي فيها كتاب ومكتوب وكاتب» —
-const t1 = analyzeText('مكتبتي فيها كتاب ومكتوب وكاتب', wordIndex, rootIndex);
+const t1 = analyze('مكتبتي فيها كتاب ومكتوب وكاتب');
 console.log('\n— اختبار 1 (قديم): «مكتبتي فيها كتاب ومكتوب وكاتب» —');
 console.log('الناتج الفعلي:', JSON.stringify(t1));
 check(t1.roots.length === 1, `جذر واحد فقط ظهر (الفعلي: ${t1.roots.length})`);
@@ -70,11 +85,12 @@ if (t1.roots.length >= 1) {
     `الكلمات الأربع رجعت للجذر — بالصيغة الأصلية كما كُتبت («ومكتوب» و«وكاتب» لا «مكتوب» و«كاتب») (الفعلي: ${JSON.stringify(t1.roots[0].words)})`
   );
 }
-check(t1.unknown.includes('فيها'), `«فيها» في غير المتعرّف عليها (الفعلي: ${JSON.stringify(t1.unknown)})`);
+check(t1.unknown.includes('فيها'), `«فيها» في غير المتعرّف عليها (توافق رجعي — الفعلي: ${JSON.stringify(t1.unknown)})`);
 check(t1.unknown.length === 1, `لا كلمات أخرى غير متعرّف عليها (الفعلي: ${JSON.stringify(t1.unknown)})`);
+check(t1.particles.includes('فيها'), `«فيها» مصنَّفة حرفًا (الفعلي: ${JSON.stringify(t1.particles)})`);
 
 // — اختبار القبول 2 (قديم): آية البقرة 2:2 —
-const t2 = analyzeText('ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ هُدًى لِلْمُتَّقِينَ', wordIndex, rootIndex);
+const t2 = analyze('ذَٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ هُدًى لِلْمُتَّقِينَ');
 console.log('\n— اختبار 2 (قديم): آية البقرة 2:2 —');
 console.log('الناتج الفعلي:', JSON.stringify(t2));
 const t2Roots = t2.roots.map((g) => g.root);
@@ -92,6 +108,9 @@ check(
   sameSet(t2.unknown, ['ذَٰلِكَ', 'لَا', 'فِيهِ']),
   `لا كلمات أخرى غير متعرّف عليها (الفعلي: ${JSON.stringify(t2.unknown)})`
 );
+for (const w of ['ذَٰلِكَ', 'لَا', 'فِيهِ']) {
+  check(t2.particles.includes(w), `«${w}» مصنَّفة حرفًا (الفعلي: ${JSON.stringify(t2.particles)})`);
+}
 const ktb2 = t2.roots.find((g) => g.root === 'ك-ت-ب');
 // «الْكِتَابُ» تطابق عبر (ب) بعد تجريد «ال»، لكن المعروض الآن هو
 // الكلمة الأصلية كما كتبها المستخدم — «الْكِتَابُ» بالتشكيل —
@@ -99,12 +118,15 @@ const ktb2 = t2.roots.find((g) => g.root === 'ك-ت-ب');
 check(ktb2 && ktb2.words.includes('الْكِتَابُ'), `«الْكِتَابُ» رجعت إلى ك-ت-ب`);
 
 // — اختبار 3: الجملة الكاملة «المواقف الصعبة تبني الأشخاص الأقوياء» —
-const t3 = analyzeText('المواقف الصعبة تبني الأشخاص الأقوياء', wordIndex, rootIndex);
+// ملاحظة: وزن «الصعبة» المعروض الآن «فعلة» (المطابِق الصارم)، لا
+// «فعل» (الوزن الأمامي القديم) — لأن وزن المجموعة صار وزن العرض
+// (الصارم) لا الوزن الأمامي.
+const t3 = analyze('المواقف الصعبة تبني الأشخاص الأقوياء');
 console.log('\n— اختبار 3: الجملة «المواقف الصعبة تبني الأشخاص الأقوياء» —');
 console.log('الناتج الفعلي:', JSON.stringify(t3));
 const expected3 = [
   ['المواقف', 'و-ق-ف', 'و-ق-ف', 'مفاعل'],
-  ['الصعبة', 'ص-ع-ب', 'ص-ع-ب', 'فعل'],
+  ['الصعبة', 'ص-ع-ب', 'ص-ع-ب', 'فعلة'],
   ['تبني', 'ب-ن-ي', 'ب-ن-ي', 'تفعل'],
   ['الأشخاص', 'ش-خ-ص', 'ش-خ-ص', 'أفعال'],
   ['الأقوياء', 'ق-و-ي', 'ق-و-و', 'أفعلاء'],
@@ -121,21 +143,23 @@ for (const [word, display, recorded, weight] of expected3) {
 check(t3.roots.length === 5, `خمسة جذور بالظبط (الفعلي: ${t3.roots.length})`);
 check(t3.unknown.length === 0, `لا كلمات غير متعرّف عليها (الفعلي: ${JSON.stringify(t3.unknown)})`);
 
-// — اختبار 4: الحروف تبقى «مش متعرّف عليها» —
-const t4 = analyzeText('وفي من على هذا', wordIndex, rootIndex);
+// — اختبار 4: الحروف تُصنَّف حرفًا (سلوك جديد) —
+const t4 = analyze('وفي من على هذا');
 console.log('\n— اختبار 4: الحروف «وفي من على هذا» —');
 console.log('الناتج الفعلي:', JSON.stringify(t4));
 check(t4.roots.length === 0, `لا جذور على الإطلاق (الفعلي: ${JSON.stringify(t4.roots)})`);
-check(sameSet(t4.unknown, ['وفي', 'من', 'على', 'هذا']), `الأربع حروف في غير المتعرّف عليها — بالصيغة الأصلية («على» لا «علي») (الفعلي: ${JSON.stringify(t4.unknown)})`);
+check(sameSet(t4.unknown, ['وفي', 'من', 'على', 'هذا']), `الأربع حروف في غير المتعرّف عليها — بالصيغة الأصلية («على» لا «علي») (توافق رجعي — الفعلي: ${JSON.stringify(t4.unknown)})`);
+check(sameSet(t4.particles, ['وفي', 'من', 'على', 'هذا']), `الأربع حروف مصنَّفة حرفًا (الفعلي: ${JSON.stringify(t4.particles)})`);
 
-// — اختبار 4ب: عائلة الحرف + الضمير تبقى «مش متعرّف عليها» —
+// — اختبار 4ب: عائلة الحرف + الضمير تُصنَّف حرفًا —
 // (فيها/فيهم/منه/عليها/لها/بها كانت تطابق جذورًا موجودة زورًا:
 // فيها ← فاعل ← ف-ه-و، وعليه ← «علي» في الفهرس ← ع-ل-و)
-const t4b = analyzeText('فيها فيهم منه عليها لها بها', wordIndex, rootIndex);
+const t4b = analyze('فيها فيهم منه عليها لها بها');
 console.log('\n— اختبار 4ب: «فيها فيهم منه عليها لها بها» —');
 console.log('الناتج الفعلي:', JSON.stringify(t4b));
 check(t4b.roots.length === 0, `لا جذور على الإطلاق (الفعلي: ${JSON.stringify(t4b.roots)})`);
-check(sameSet(t4b.unknown, ['فيها', 'فيهم', 'منه', 'عليها', 'لها', 'بها']), `الست كلمات في غير المتعرّف عليها (الفعلي: ${JSON.stringify(t4b.unknown)})`);
+check(sameSet(t4b.unknown, ['فيها', 'فيهم', 'منه', 'عليها', 'لها', 'بها']), `الست كلمات في غير المتعرّف عليها (توافق رجعي — الفعلي: ${JSON.stringify(t4b.unknown)})`);
+check(sameSet(t4b.particles, ['فيها', 'فيهم', 'منه', 'عليها', 'لها', 'بها']), `الست كلمات مصنَّفة حرفًا (الفعلي: ${JSON.stringify(t4b.particles)})`);
 
 // — اختبار 5 (إلزامي): استأذن → استفعال → أ-ذ-ن (وليس ذ-و-ن) —
 const t5 = analyzerRuleBased('استاذن', rootIndex);
@@ -148,7 +172,7 @@ if (t5) {
   check(t5.weight === 'استفعال', `الوزن استفعال (الفعلي: ${t5.weight})`);
   check(t5.display !== 'ذ-و-ن' && t5.recorded !== 'ذ-و-ن', 'ليست ذ-و-ن — لو طلعت ذ-و-ن يبقى فشل');
 }
-const t5b = analyzeText('استأذن', wordIndex, rootIndex);
+const t5b = analyze('استأذن');
 check(t5b.roots.length === 1 && t5b.roots[0].root === 'أ-ذ-ن', `«استأذن» في حلّل نص تعطي أ-ذ-ن (الفعلي: ${JSON.stringify(t5b.roots)})`);
 check(t5b.roots.length === 1 && sameArray(t5b.roots[0].words, ['استأذن']), `«استأذن» تظهر بالصيغة الأصلية لا «استاذن» (الفعلي: ${JSON.stringify(t5b.roots.length ? t5b.roots[0].words : [])})`);
 
@@ -172,9 +196,88 @@ const searchWords = [
   ['قيامة', 'ق-و-م'],
 ];
 for (const [word, expected] of searchWords) {
-  const r = analyzeText(word, wordIndex, rootIndex);
+  const r = analyze(word);
   const got = r.roots.length ? r.roots[0].root : '(لا شيء)';
   check(got === expected, `«${word}» → ${expected} (الفعلي: ${got})`);
+}
+
+// — اختبار 8 (جديد): الأمثلة التسعة الإلزامية للمرحلة —
+// [كلمة، الجذر المعروض، الوزن المعروض (null = مش متأكد)،
+///  الأنواع، التقطيع]
+const mandatory = [
+  ['بمفرداتها', 'ف-ر-د', 'مفعل', ['اسم'], 'ب|مفرد|ات|ها'],
+  ['قرآن', 'ق-ر-أ', 'فعلان', ['اسم'], 'قرآن'],
+  ['ومكتبتها', 'ك-ت-ب', 'مفعلة', ['اسم'], 'و|مكتبة|ها'],
+  ['فاستغفرناهم', 'غ-ف-ر', 'استفعل', ['فعل'], 'ف|استغفر|نا|هم'],
+  ['يستخرجون', 'خ-ر-ج', 'يستفعل', ['فعل'], 'يستخرج|ون'],
+  ['والسماء', 'س-م-و', 'فعال', ['اسم'], 'وال|سماء'],
+  ['الحمد', 'ح-م-د', 'فعل', ['اسم', 'فعل'], 'ال|حمد'],
+  ['لله', 'أ-ل-ه', null, ['اسم'], 'ل|الله'],
+  ['الرحمن', 'ر-ح-م', 'فعلان', ['اسم'], 'ال|رحمن'],
+];
+console.log('\n— اختبار 8: الأمثلة التسعة الإلزامية —');
+for (const [word, root, weight, types, seg] of mandatory) {
+  const r = analyze(word);
+  const a = analysisOf(r, word);
+  check(!!a && a.kind === 'root', `«${word}» لها جذر (الفعلي: ${JSON.stringify(a && a.kind)})`);
+  if (a) {
+    check(a.root === root, `«${word}»: الجذر ${root} (الفعلي: ${a.root})`);
+    check(a.weight === weight, `«${word}»: الوزن ${weight === null ? '«مش متأكد»' : weight} (الفعلي: ${a.weight})`);
+    check(sameSet(a.types, types), `«${word}»: النوع ${types.join('، ')} (الفعلي: ${JSON.stringify(a.types)})`);
+    check(segStr(a) === seg, `«${word}»: التقطيع ${seg} (الفعلي: ${segStr(a)})`);
+  }
+}
+
+// — اختبار 9 (جديد): تعدد الاحتمالات — «كتب» اسم وفعل —
+const t9 = analyze('كتب');
+console.log('\n— اختبار 9: «كتب» اسم وفعل —');
+console.log('الناتج الفعلي:', JSON.stringify(t9));
+const a9 = analysisOf(t9, 'كتب');
+check(!!a9 && a9.kind === 'root', '«كتب» لها جذر');
+if (a9) {
+  check(a9.root === 'ك-ت-ب', `الجذر ك-ت-ب (الفعلي: ${a9.root})`);
+  check(a9.weight === 'فعل', `الوزن فعل (الفعلي: ${a9.weight})`);
+  check(sameSet(a9.types, ['فعل', 'اسم']), `النوعان فعل واسم معًا (الفعلي: ${JSON.stringify(a9.types)})`);
+}
+
+// — اختبار 10 (جديد): الجذور الرباعية —
+const t10 = analyze('دحرج جهنم');
+console.log('\n— اختبار 10: الجذور الرباعية «دحرج جهنم» —');
+console.log('الناتج الفعلي:', JSON.stringify(t10));
+for (const [word, root] of [['دحرج', 'د-ح-ر-ج'], ['جهنم', 'ج-ه-ن-م']]) {
+  const a = analysisOf(t10, word);
+  check(!!a && a.kind === 'root', `«${word}» لها جذر`);
+  if (a) {
+    check(a.root === root, `«${word}»: الجذر ${root} (الفعلي: ${a.root})`);
+    check(a.weight === 'فعلل', `«${word}»: الوزن فعلل (الفعلي: ${a.weight})`);
+  }
+}
+
+// — اختبار 11 (جديد): إصلاحا التراجع — كتبتا وازواجا وأحمد —
+const t11 = analyze('كتبتا ازواجا أحمد');
+console.log('\n— اختبار 11: «كتبتا ازواجا أحمد» —');
+console.log('الناتج الفعلي:', JSON.stringify(t11));
+const a11a = analysisOf(t11, 'كتبتا');
+check(!!a11a && a11a.root === 'ك-ت-ب', `«كتبتا» → ك-ت-ب لا ب-ت-أ (الفعلي: ${a11a && a11a.root})`);
+if (a11a) check(a11a.weight === 'فعل', `«كتبتا»: الوزن فعل (الفعلي: ${a11a.weight})`);
+const a11b = analysisOf(t11, 'ازواجا');
+check(!!a11b && a11b.root === 'ز-و-ج', `«ازواجا» → ز-و-ج (الفعلي: ${a11b && a11b.root})`);
+if (a11b) check(a11b.weight === 'أفعال', `«ازواجا»: الوزن أفعال (الفعلي: ${a11b.weight})`);
+const a11c = analysisOf(t11, 'أحمد');
+check(!!a11c && a11c.root === 'ح-م-د', `«أحمد» → ح-م-د (الفعلي: ${a11c && a11c.root})`);
+if (a11c) check(a11c.weight === 'أفعل', `«أحمد»: الوزن أفعل لا أفعال (الفعلي: ${a11c.weight})`);
+
+// — اختبار 12 (جديد): حروف إضافية وضمائر —
+const t12 = analyze('أفمن لا ما هم هو أنت');
+console.log('\n— اختبار 12: «أفمن لا ما هم هو أنت» —');
+console.log('الناتج الفعلي:', JSON.stringify(t12));
+check(t12.roots.length === 0, `لا جذور على الإطلاق (الفعلي: ${JSON.stringify(t12.roots)})`);
+for (const w of ['أفمن', 'لا', 'ما']) {
+  check(t12.particles.includes(w), `«${w}» مصنَّفة حرفًا (الفعلي: ${JSON.stringify(t12.particles)})`);
+}
+for (const w of ['هم', 'هو', 'أنت']) {
+  check(t12.unknown.includes(w), `«${w}» في غير المتعرّف عليها (ضمير بلا جذر — الفعلي: ${JSON.stringify(t12.unknown)})`);
+  check(!t12.particles.includes(w), `«${w}» ليست حرفًا (الفعلي: ${JSON.stringify(t12.particles)})`);
 }
 
 console.log('');
