@@ -318,6 +318,46 @@ for (const w of ['هم', 'وهم', 'هما', 'هو', 'أنت']) {
   check(t14.unknown.includes(w), `«${w}» في غير المتعرّف عليها (ضمير بلا جذر — الفعلي: ${JSON.stringify(t14.unknown)})`);
   check(!t14.particles.includes(w), `«${w}» ليست حرفًا (الفعلي: ${JSON.stringify(t14.particles)})`);
 }
+// — اختبار 15 (جديد): قاعدة «اة» — الكلمة المنتهية بـ«اة» يخرج
+// جذرها المفضَّل (و ثم ي ثم أ) أول مسجل في roots.json؛ فإن لم
+// يوجد أي متغير مسجل يُترَك السلوك الحالي. الفحص على الصيغة
+// العارية (تُحفَظ الـة) لا المطبَّعة — فـ«شفاه» (هاء أصلية)
+// لا تُعامَل كـ«اة» وتبقى على جذرها ش-ف-ه.
+const t15 = analyze('صلاة زكاة حياة الصلاة شفاه مناه قيامة إسلام دعا هدى الزكاة');
+console.log('\n— اختبار 15: قاعدة «اة» —');
+console.log('الناتج الفعلي:', JSON.stringify(t15));
+const ateExpected = [
+  ['صلاة', 'ص-ل-و', 'ص-ل-و', 'فعلة'],
+  ['زكاة', 'ز-ك-و', 'ز-ك-و', 'فعلة'],
+  ['حياة', 'ح-ي-و', 'ح-ي-و', 'فعلة'],
+  ['الصلاة', 'ص-ل-و', 'ص-ل-و', 'فعلة'],
+];
+for (const [word, root, recorded, weight] of ateExpected) {
+  const a = analysisOf(t15, word);
+  check(!!a && a.kind === 'root', `«${word}» لها جذر (الفعلي: ${a && a.kind})`);
+  if (a) {
+    check(a.root === root, `«${word}»: الجذر المعروض ${root} (الفعلي: ${a.root})`);
+    check(a.recorded === recorded, `«${word}»: الجذر المسجل ${recorded} (الفعلي: ${a.recorded})`);
+    check(a.weight === weight, `«${word}»: الوزن ${weight} (الفعلي: ${a.weight})`);
+  }
+}
+const ateGuards = [
+  ['شفاه', 'ش-ف-ه', 'ش-ف-ه'],
+  ['مناه', 'م-ن-ن', 'م-ن-ن'],
+  ['قيامة', 'ق-و-م', 'ق-و-م'],
+  ['إسلام', 'س-ل-م', 'س-ل-م'],
+  ['دعا', 'د-ع-و', 'د-ع-و'],
+  ['هدى', 'ه-د-ي', 'ه-د-ي'],
+  ['الزكاة', 'ل-ز-ك', 'ل-ز-ك'],
+];
+for (const [word, root, recorded] of ateGuards) {
+  const a = analysisOf(t15, word);
+  check(!!a && a.kind === 'root', `«${word}» لها جذر (الفعلي: ${a && a.kind})`);
+  if (a) {
+    check(a.root === root, `«${word}»: بقيت على ${root} بلا تغيير (الفعلي: ${a.root})`);
+    check(a.recorded === recorded, `«${word}»: المسجل ${recorded} بلا تغيير (الفعلي: ${a.recorded})`);
+  }
+}
 
 console.log('');
 if (!ok) {

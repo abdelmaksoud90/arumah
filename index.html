@@ -2493,8 +2493,14 @@
             if (s > 0) scored.push({ entry: entry, s: s });
           });
           scored.sort(function (a, b) { return b.s - a.s; });
+          /* مطابقة الشرح (40) ليست نتيجة مباشرة: تُفصَل عن
+             المباشرة (100/95/80/60/30) وتُعرض في قسم مستقل تحت
+             النتائج — بعنوان وسطر توضيحي — وبحد أقصى 10؛ وحد
+             الـ40 نتيجة يبقى للمباشرة وحدها. */
+          var direct = scored.filter(function (item) { return item.s !== 40; });
+          var gloss = scored.filter(function (item) { return item.s === 40; });
 
-          if (!scored.length) {
+          if (!direct.length && !gloss.length) {
             var box = el('div', 'no-results');
             box.appendChild(el('p', 'no-results-title', 'مفيش نتائج'));
             box.appendChild(el('p', 'no-results-text', 'لم نجد جذرًا يطابق «' + query.trim() + '». ربما تقصد أحد هذه الجذور:'));
@@ -2512,11 +2518,19 @@
           }
 
           var MAX_RESULTS = 40;
-          scored.slice(0, MAX_RESULTS).forEach(function (item) {
+          direct.slice(0, MAX_RESULTS).forEach(function (item) {
             resultsEl.appendChild(rootCard(item.entry, 3));
           });
-          if (scored.length > MAX_RESULTS) {
-            resultsEl.appendChild(el('p', 'results-note', 'وُجد ' + arabicCount(scored.length, { one: 'جذر واحد مطابق', two: 'جذران مطابقان', few: 'جذور مطابقة', many: 'جذرًا مطابقًا' }) + ' — تُعرض أول ' + MAX_RESULTS + ' نتيجة؛ حدّد بحثك أكثر للوصول إلى جذر بعينه.'));
+          if (direct.length > MAX_RESULTS) {
+            resultsEl.appendChild(el('p', 'results-note', 'وُجد ' + arabicCount(direct.length, { one: 'جذر واحد مطابق', two: 'جذران مطابقان', few: 'جذور مطابقة', many: 'جذرًا مطابقًا' }) + ' — تُعرض أول ' + MAX_RESULTS + ' نتيجة؛ حدّد بحثك أكثر للوصول إلى جذر بعينه.'));
+          }
+          if (gloss.length) {
+            var MAX_GLOSS = 10;
+            resultsEl.appendChild(el('h3', 'section-title', 'جذور وردت كلمتك في شرحها'));
+            resultsEl.appendChild(el('p', 'results-note', 'دي مش جذور للكلمة — دي جذور شرحها فيه الكلمة'));
+            gloss.slice(0, MAX_GLOSS).forEach(function (item) {
+              resultsEl.appendChild(rootCard(item.entry, 3));
+            });
           }
         }
 
@@ -2534,10 +2548,12 @@
            من المنطق)، وتُعرض الجذور في صندوق
            «الكلمة دي من جذر …» مع زر يفتح صفحة الجذر، وتُخفى عند
            ظهور الصندوق حالة «مفيش نتائج» والاقتراحات تمامًا فلا
-           يظهران معًا أبدًا. الجذر المعروض هو جذر المحلل المشتق،
-           المسجل (recorded — قد يختلف في الحرف الأخير فقط، مثل
-           ق-و-ي المعروضة التي تفتح صفحة ق-و-و المسجلة — نفس قاعدة
-           واجهة المحلل). الفهرس يُجلَب كسولًا عند الحاجة عبر
+           يظهران معًا أبدًا. النص يعرض الجذر المسجل نفسه الذي
+           يفتحه الزر (recorded) — لا الجذر المشتق المعروض في
+           واجهة «حلّل نص»، فقد يختلف عنه في الحرف الأخير فقط
+           (مثل ق-و-ي المعروضة هناك التي تفتح صفحة ق-و-و
+           المسجلة)؛ فالنص والزر متحدان دائمًا على الجذر المسجل.
+           الفهرس يُجلَب كسولًا عند الحاجة عبر
            loadWordIndex (محفوظ ومخزَّن مؤقتًا في الخدمة، فيعمل
            دون إنترنت بعد أول زيارة). إن لم يجد المحلل شيئًا، أو
            فشل الجلب، تبقى حالة «مفيش نتائج» كما هي بلا أي تغيير.
@@ -2565,7 +2581,7 @@
             var wrap = el('div', 'analyzer-fallback');
             result.roots.forEach(function (g) {
               var line = el('div', 'analyzer-fallback-line');
-              line.appendChild(el('span', 'analyzer-fallback-text', 'الكلمة دي من جذر ' + g.root));
+              line.appendChild(el('span', 'analyzer-fallback-text', 'الكلمة دي من جذر ' + (g.recorded || g.root)));
               var btn = el('button', 'analyzer-fallback-btn', 'افتح صفحة الجذر');
               btn.type = 'button';
               btn.addEventListener('click', function () {
@@ -4292,6 +4308,17 @@
                 if (list[i] === candHyph) return list[i];
               }
               return list[0];
+            },
+            /* هل الجذر (بصيغة ك-ت-ب) مسجَّل حرفيًا في roots.json؟
+               مطابقة حرفية لا مفتاحًا موحَّدًا — فـ lookup يعيد
+               أول مسجل تحت المفتاح الموحَّد حتى لو اختلف حرفه
+               الأخير (و/ي/ا)، أما قاعدة «اة» فتحتاج أن تعرف هل
+               المتغير بعينه (و ثم ي ثم أ) مسجل أم لا. */
+            has: function (hyph) {
+              var letters = String(hyph || '').split('-').filter(function (x) { return !!x; });
+              if (!letters.length) return false;
+              var list = byKey[analyzerRootKey(letters)];
+              return !!list && list.indexOf(hyph) !== -1;
             }
           };
         }
@@ -4317,7 +4344,22 @@
            ولا يُجرَّب أي وزن أقصر بعده. تعيد {display, recorded,
            weight, combo} أو null — وcombo هي تركيبة التجريد
            الفائزة (للتقطيع). */
-        function analyzerRuleBased(word, rootIndex) {
+        /* الجذر المفضَّل لكلمة منتهية بـ«اة»: جرّب الجذر بآخره و،
+           ثم ي، ثم أ — ورجّح أول واحد مسجل حرفيًا في roots.json
+           (عبر rootIndex.has). تعيد الجذر المفضَّل بصيغة ك-ت-ب
+           أو null إن لم يوجد أيٌّ من الثلاثة مسجلًا — فيُترَك
+           السلوك الحالي بلا أي تغيير. */
+        function analyzerAtePreferredRoot(caps, rootIndex) {
+          if (!rootIndex || typeof rootIndex.has !== 'function') return null;
+          var finals = ['و', 'ي', 'ا'];
+          for (var i = 0; i < finals.length; i++) {
+            var cand = caps.slice(0, -1).concat([finals[i]]).join('-');
+            if (rootIndex.has(cand)) return cand;
+          }
+          return null;
+        }
+
+        function analyzerRuleBased(word, rootIndex, bareWord) {
           var w = analyzerNormalize(word);
           if (!w || w.length < 3) return null;
           if (analyzerIsParticle(w) || analyzerIsPronoun(w)) return null;
@@ -4348,6 +4390,19 @@
               if (!caps) continue;
               var recorded = rootIndex.lookup(caps);
               if (!recorded) continue;
+              /* قاعدة «اة»: الكلمة المنتهية بـ«اة» (تاء مربوطة —
+                 تُفحَص على الصيغة العارية bareWord حيث تُحفَظ
+                 الـة، لا على المطبَّعة حيث تنهار ة/ه إلى هاء
+                 فتلتبس «صلاة» بـ«شفاه») يخرج جذرها المفضَّل
+                 (و ثم ي ثم أ) مسجلًا — عرضًا ورابطًا معًا — بدل
+                 حرف الكلمة الأخير؛ فإن لم يوجد أي متغير مسجل
+                 يُترَك السلوك الحالي. */
+              if (bareWord && bareWord.length >= 2 && bareWord.slice(-2) === 'اة') {
+                var pref = analyzerAtePreferredRoot(caps, rootIndex);
+                if (pref) {
+                  return { display: pref, recorded: pref, weight: weightName, combo: combos[ci] };
+                }
+              }
               return { display: analyzerDisplayRoot(caps, recorded), recorded: recorded, weight: weightName, combo: combos[ci] };
             }
           }
@@ -4842,7 +4897,7 @@
               stripped.suffixes.forEach(function (s) { stripPath.sufLen += s.length; });
               teVariant = stripped.teVariant;
             } else {
-              var rb = analyzerRuleBased(norm, rootIndex);
+              var rb = analyzerRuleBased(norm, rootIndex, bareWord);
               if (rb) {
                 found = rb.recorded;
                 via = 'rule';
