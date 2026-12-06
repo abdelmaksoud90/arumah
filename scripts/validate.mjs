@@ -2039,8 +2039,8 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     if (sw.includes('data/meanings.json')) {
       errors.push(`${mWhere}: data/meanings.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!sw.includes('arumah-static-v26')) {
-      errors.push(`${mWhere}: Service Worker ما زال v25 — لازم v26 بعد مرحلة الإنقاذ بالألفاظ`);
+    if (!sw.includes('arumah-static-v27')) {
+      errors.push(`${mWhere}: Service Worker ما زال v26 — لازم v27 بعد إصلاح سطر التغطية`);
     }
   } catch (e) {
     errors.push(`${mWhere}: تعذّر فحص واجهة المعاني/التوثيق (${e.message})`);
@@ -2201,6 +2201,20 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
         errors.push(`${anWhere}: ${marker[1]} مفقود من index.html (العلامة ${marker[0]})`);
       }
     }
+    // — سطر التغطية يظهر من فتح الصفحة: «analyzerNote» لازم يكون
+    //   خارج <div id="analyzerResults" hidden> وبلا سمة hidden على
+    //   العنصر نفسه (العيب الذي شُحن في v26: كان داخل الحاوية
+    //   المخفية فلم يظهر إلا بعد الضغط على «حلّل»؛ فحص وجود النص
+    //   في الملف وحده لا يكفي). —
+    const noteIdx = html.indexOf('id="analyzerNote"');
+    const resultsDivIdx = html.indexOf('<div id="analyzerResults"');
+    if (noteIdx !== -1 && resultsDivIdx !== -1 && noteIdx > resultsDivIdx) {
+      errors.push(`${anWhere}: سطر التغطية «analyzerNote» ما زال داخل #analyzerResults المخفية — انقله خارجها ليظهر من فتح الصفحة`);
+    }
+    const noteTag = html.match(/<p[^>]*id="analyzerNote"[^>]*>/);
+    if (noteTag && /\bhidden\b/.test(noteTag[0])) {
+      errors.push(`${anWhere}: سطر التغطية «analyzerNote» عليه سمة hidden — أزلها ليظهر من فتح الصفحة`);
+    }
     // — جدول الأوزان الصارم للمحلل: فوق-مجموعة من الـ42 + 7 فقط —
     const swMatch = html.match(/var ANALYZER_STRICT_WEIGHTS = \[([\s\S]*?)\];/);
     if (!swMatch) {
@@ -2228,8 +2242,8 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
     if (swjs.includes('data/analyzer-lemmas.json')) {
       errors.push(`${anWhere}: data/analyzer-lemmas.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!swjs.includes('arumah-static-v26')) {
-      errors.push(`${anWhere}: Service Worker ما زال v25 — لازم v26 بعد مرحلة الإنقاذ بالألفاظ`);
+    if (!swjs.includes('arumah-static-v27')) {
+      errors.push(`${anWhere}: Service Worker ما زال v26 — لازم v27 بعد إصلاح سطر التغطية`);
     }
   } catch (e) {
     errors.push(`${anWhere}: تعذّر فحص واجهة/نواة المحلل في index.html (${e.message})`);
