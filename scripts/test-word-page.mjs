@@ -18,6 +18,9 @@
 // بالرسم ده» بلا رقم وبلا رسالة مكررة، والوزن «فعلة (بعد شيل ال)»
 // للكلمات البادئة بـ«ال» حين ينطبق الشرط، وصيغ «صيغ وردت في
 // القرآن» بعدّ 0 نص عادي لا لينك (عبر خريطة العدّ الموجودة).
+// وتعديلات ما قبل الإقفال: المثنى بعد حروف الجر مجرور «-ين»
+// (عبر معامل جر اختياري في arabicCount — الافتراضي الرفع)،
+// وزر «صفحة الكلمة» في البحث بالرسم الحرفي كما كُتب.
 //
 // التشغيل: node scripts/test-word-page.mjs
 // يخرج بنجاح (0) فقط إذا نجحت كل الاختبارات.
@@ -110,6 +113,7 @@ vm.runInContext(extractCore('WORDPAGE'), ctx);
 const {
   sentenceNormalize, sentenceTokenizeVerse,
   analyzerAnalyzeWord, analyzerNormalize, analyzerBuildRootIndex,
+  arabicCount, COUNT_FORMS,
   wordLiteralSpelling, wordPageResolveWord, buildWordCountMap, wordCanonicalize,
   buildWordRootGroups, wordTopForms, wordCountLine, wordCountDisplay, wordDisplayWeight,
   wordQuranFormTokenCount, wordHashFor, wordIsSingleWord, wordRefNum,
@@ -310,6 +314,49 @@ for (const [w, tc, vc] of [['يصلي', 3, 3], ['المصلين', 2, 2], ['مص�
     `صفحة «${w}» (من لينك صيغة الجذر): ${c.count} توكن في ${c.verses.length} آية، جذر ص-ل-و (المتوقع ${tc} في ${vc})`);
 }
 
+// — تعديلات ما قبل الإقفال (1): المثنى بعد حروف الجر —
+// المعامل الثالث في arabicCount (genitive): العدد 2 بعد حرف جر
+// (في/لكل/من) يأتي مجرورًا «-ين»؛ والافتراضي (بلا معامل) يبقى
+// الرفع «-ان» لموضع الفاعل/المبتدأ — فكل الاستدعاءات القديمة
+// بلا معامل ثالث لا يتغيّر ناتجها إطلاقًا.
+console.log('\n— تعديلات ما قبل الإقفال (1): المثنى بعد حروف الجر —');
+const genitiveExpect = new Map([
+  ['root', 'جذرين'], ['word', 'كلمتين'], ['derivative', 'مشتقين'],
+  ['lexicon', 'معجمين'], ['time', 'مرتين'], ['verse', 'آيتين'],
+]);
+for (const [kind, want] of genitiveExpect) {
+  check(arabicCount(2, COUNT_FORMS[kind], true) === want,
+    `arabicCount(2, ${kind}, جر) = «${arabicCount(2, COUNT_FORMS[kind], true)}» (المتوقع «${want}»)`);
+}
+check(arabicCount(2, COUNT_FORMS.verse) === 'آيتان', 'arabicCount(2, verse) بلا معامل جر = «آيتان» — الرفع هو الافتراضي');
+check(arabicCount(2, COUNT_FORMS.time) === 'مرتان', 'arabicCount(2, time) بلا معامل جر = «مرتان» — الرفع هو الافتراضي');
+check(arabicCount(2, { one: 'واحد', two: 'اثنان', few: 'أشياء', many: 'شيئًا' }, true) === 'اثنان',
+  'كائن صيغ بلا twoGen + معامل جر → يرجع إلى two («اثنان») بلا كسر');
+check(arabicCount(1, COUNT_FORMS.verse, true) === 'آية واحدة', 'العدد 1 مع معامل الجر لا يتأثر: «آية واحدة»');
+check(arabicCount(3, COUNT_FORMS.verse, true) === '3 آيات', 'العدد 3 مع معامل الجر لا يتأثر: «3 آيات»');
+check(arabicCount(11, COUNT_FORMS.verse, true) === '11 آية', 'العدد 11 مع معامل الجر لا يتأثر: «11 آية»');
+// سطر العدّ: العدّ الأول فاعل/مبتدأ (رفع)، والثاني بعد «في» (جر).
+check(wordCountLine(2, 2) === 'مرتان في آيتين', `سطر «زكاة»: «${wordCountLine(2, 2)}» (المتوقع «مرتان في آيتين»)`);
+check(wordCountLine(2, 1) === 'مرتان في آية واحدة', `سطر «صلاة»: «${wordCountLine(2, 1)}» — كما كان، بلا تغيير`);
+check(wordCountLine(58, 55) === '58 مرة في 55 آية', `سطر «الصلاة»: «${wordCountLine(58, 55)}» — كما كان، بلا تغيير`);
+check(wordCountLine(26, 26) === '26 مرة في 26 آية', `سطر «الزكاة»: «${wordCountLine(26, 26)}»`);
+check(wordCountLine(1, 1) === 'مرة واحدة في آية واحدة', `سطر (1, 1): «${wordCountLine(1, 1)}»`);
+check(wordCountLine(3, 3) === '3 مرات في 3 آيات', `سطر (3, 3): «${wordCountLine(3, 3)}»`);
+const disp22 = wordCountDisplay(2, 2);
+check(disp22.line === 'مرتان في آيتين' && disp22.showNote === true, `wordCountDisplay(2, 2): «${disp22.line}» مع التوضيح`);
+check(wordCountDisplay(2, 1).line === 'مرتان في آية واحدة', 'wordCountDisplay(2, 1): «مرتان في آية واحدة» كما كان');
+
+// — تعديلات ما قبل الإقفال (2): زر البحث بالرسم الحرفي —
+// نص الزر والقيمة المسلَّمة لصفحة الكلمة هما wordLiteralSpelling
+// للاستعلام كما كُتب (تشكيل منزوع، ة/ه كما كُتبا) — لا المطبَّع.
+console.log('\n— تعديلات ما قبل الإقفال (2): زر البحث بالرسم الحرفي —');
+check(wordLiteralSpelling('صلاة') === 'صلاة', 'الرسم الحرفي «صلاة» → «صلاة» (نص الزر حرفي لا مطبَّع)');
+check(wordLiteralSpelling('صَلاة') === 'صلاة', 'الرسم الحرفي «صَلاة» (بتشكيل) → «صلاة» — التشكيل يُشال والة تبقى');
+check(wordLiteralSpelling('زقزقة') === 'زقزقة', 'الرسم الحرفي «زقزقة» → «زقزقة»');
+check(wordLiteralSpelling('زكاه') === 'زكاه', 'الرسم الحرفي «زكاه» → «زكاه» — الهاء كما كُتبت (الزر يعرض ما كُتب، والتقويم لاحقًا يعرض «زكاة»)');
+check(html.includes('wordLiteralSpelling(query.trim())'), 'زر البحث يستدعي wordLiteralSpelling(query.trim()) — نص الزر والقيمة المسلَّمة حرفيان');
+check(html.includes("'صفحة الكلمة: ' + wpLit"), 'نص الزر «صفحة الكلمة: » + الرسم الحرفي (wpLit)');
+
 // — المرور الكامل على التوكنات: البوابة (i) و(ii) و(iii) و(v) و(vi) —
 console.log('\n— المرور الكامل على كل التوكنات (البوابة) —');
 const aeByRoot = new Map();
@@ -456,6 +503,30 @@ check(zkEntry && zkEntry.quranCount === 59, `quranCount لـ ز-ك-و: ${zkEntry
 check(quran.byRoot['ز-ك-و'].length === 56, `byRoot لـ ز-ك-و: ${quran.byRoot['ز-ك-و'].length} آية (المتوقع 56)`);
 const zkNewTotal = (groups.get('ز-ك-و') || []).reduce((s, f) => s + f.count, 0);
 check(zkNewTotal === 58, `التجميع الجديد لـ ز-ك-و: ${zkNewTotal} توكنًا (المتوقع 58)`);
+
+// — تعديل ما قبل الرفع: مسح نص زر «المزيد» عند الإخفاء —
+// كل دالة تخفي أحد الأزرار الثلاثة تمسح نصه أيضًا (textContent = '')،
+// فلا تسمية عالقة في DOM: زر مخفي = نص فاضي. ومسار الظهور وحده
+// يكتب النص بالعدد الصح (المزيد فقط حين remaining > 0؛ وعرض
+// الباقي فقط حين الطول > 12 فيكون N ≥ 1). الإثبات الوظيفي
+// بالعرض المحسوب في /tmp/jsdom-check/check-more-clear.mjs
+// (29 فحصًا: صلاة/يصلي/كتاب/الزكاة→صلاة/ص-ل-و/أ-ب-ل/ق-و-م).
+console.log('\n— تعديل ما قبل الرفع: مسح نص زر «المزيد» عند الإخفاء —');
+const wClear = html.split("wordMoreBtn.textContent = '';").length - 1;
+check(wClear === 2, `مسح نص #wordMoreBtn عند الإخفاء في موضعين (دفعات الآيات + إعادة ضبط التحميل): ${wClear} (المتوقع 2)`);
+const vsClear = html.split("vsMore.textContent = '';").length - 1;
+check(vsClear === 1, `مسح نص #versesMoreBtn عند إعادة الضبط: ${vsClear} (المتوقع 1)`);
+check(html.includes("vsMore.textContent = keys.length <= 5 ? '' : (expanded ? 'عرض أقل' : 'شوف كل الآيات');"),
+  'نص #versesMoreBtn في renderVerses: فاضٍ حين ≤ 5 آيات (مخفي)، و«عرض أقل»/«شوف كل الآيات» حين يظهر');
+const dvClear = html.split("dvMore.textContent = '';").length - 1;
+check(dvClear === 1, `مسح نص #derivativesMoreBtn عند إعادة الضبط: ${dvClear} (المتوقع 1)`);
+check(html.includes("dvMore.textContent = dedupedLemmas.length <= 12 ? '' : (expandedDv ? 'عرض أقل' : 'عرض الباقي (' + (dedupedLemmas.length - 12) + ')');"),
+  'نص #derivativesMoreBtn في renderDerivatives: فاضٍ حين ≤ 12 (مخفي)، و«عرض الباقي (N)» بـN = الطول − 12 ≥ 1 حين يظهر');
+check(!html.includes("vsMore.textContent = 'شوف كل الآيات';"), 'لا إسناد منفرد «شوف كل الآيات» لنص زر آيات الجذر المخفي (بقي فقط في فرع الظهور)');
+check(!html.includes("dvMore.textContent = 'عرض الباقي';"), 'لا إسناد منفرد «عرض الباقي» لنص زر المشتقات المخفي (بقي فقط في فرع الظهور بالعدد)');
+check(!html.includes("(dedupedLemmas.length > 12 ? 'عرض الباقي ('"), 'الصيغة القديمة غير المشروطة لباقي المشتقات زالت (كانت تكتب باقيًا سالبًا حين لا باقي)');
+check(html.includes('.verses-more-btn[hidden] { display: none; }'), 'قاعدة CSS .verses-more-btn[hidden] ما زالت موجودة (الإخفاء بصري حقيقي)');
+check(html.includes('if (remaining > 0) {'), 'ظهور #wordMoreBtn ما زال مشروطًا بـ remaining > 0 — فلا «المزيد (0)» ولا سالب في نصه');
 
 console.log(`\n${checks} فحصًا — ${ok ? 'كلها ناجحة ✓' : 'يوجد فشل ✗'}`);
 process.exit(ok ? 0 : 1);

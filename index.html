@@ -955,6 +955,13 @@
         box-shadow: var(--shadow-sm);
         margin-top: 14px;
       }
+      /* أزرار «المزيد» (المشتقات/الآيات/صفحة الكلمة) تُخفى
+         بخاصية hidden — لكن قاعدة .verses-more-btn أعلاه تضبط
+         display: inline-flex، وقواعد المؤلف تبطل قاعدة وكيل
+         العرض [hidden] فتبقى الأزرار ظاهرة بنص عالق (مثل «عرض
+         الباقي (-8)» و«المزيد (6 آيات)» على صفحة بلا باقٍ).
+         هذه القاعدة تجعل hidden يُخفي فعلًا. */
+      .verses-more-btn[hidden] { display: none; }
 
       /* Timeline — تطوّر المعنى */
       #timelineSection[hidden] { display: none; }
@@ -2601,20 +2608,23 @@
            1 → «معجم واحد» (أو «مرة واحدة» للمؤنث)،
            2 → «معجمان»، 3–10 → «5 معاجم»، 11+ → «12 مشتقًا».
            forms: {one, two, few, many} — والكلمة نفسها تُمرَّر
-           مع الصيغ الأربع لأن الصيغة تتغير مع العدد كله. */
+           مع الصيغ الأربع لأن الصيغة تتغير مع العدد كله.
+           المثنى بعد حرف جر (في/لكل/من) يأتي مجرورًا «-ين»
+           (twoGen) — يُمرَّر المعامل الثالث true (مثل «مرتان في
+           آيتين»)؛ والافتراضي الرفع «-ان» لموضع الفاعل/المبتدأ. */
         var COUNT_FORMS = {
-          root: { one: 'جذر واحد', two: 'جذران', few: 'جذور', many: 'جذرًا' },
-          word: { one: 'كلمة واحدة', two: 'كلمتان', few: 'كلمات', many: 'كلمةً' },
-          derivative: { one: 'مشتق واحد', two: 'مشتقان', few: 'مشتقات', many: 'مشتقًا' },
-          lexicon: { one: 'معجم واحد', two: 'معجمان', few: 'معاجم', many: 'معجمًا' },
-          time: { one: 'مرة واحدة', two: 'مرتان', few: 'مرات', many: 'مرة' },
-          verse: { one: 'آية واحدة', two: 'آيتان', few: 'آيات', many: 'آية' }
+          root: { one: 'جذر واحد', two: 'جذران', twoGen: 'جذرين', few: 'جذور', many: 'جذرًا' },
+          word: { one: 'كلمة واحدة', two: 'كلمتان', twoGen: 'كلمتين', few: 'كلمات', many: 'كلمةً' },
+          derivative: { one: 'مشتق واحد', two: 'مشتقان', twoGen: 'مشتقين', few: 'مشتقات', many: 'مشتقًا' },
+          lexicon: { one: 'معجم واحد', two: 'معجمان', twoGen: 'معجمين', few: 'معاجم', many: 'معجمًا' },
+          time: { one: 'مرة واحدة', two: 'مرتان', twoGen: 'مرتين', few: 'مرات', many: 'مرة' },
+          verse: { one: 'آية واحدة', two: 'آيتان', twoGen: 'آيتين', few: 'آيات', many: 'آية' }
         };
-        function arabicCount(n, forms) {
+        function arabicCount(n, forms, genitive) {
           n = Number(n);
           if (!Number.isFinite(n) || n < 0) return String(n);
           if (n === 1) return forms.one;
-          if (n === 2) return forms.two;
+          if (n === 2) return (genitive && forms.twoGen) ? forms.twoGen : forms.two;
           if (n >= 3 && n <= 10) return n + ' ' + forms.few;
           return n + ' ' + forms.many;
         }
@@ -2746,12 +2756,16 @@
              صفحة الكلمة للكلمة المكتوبة كما هي. لا يظهر مع جملة
              ولا مع بحث فارغ، ولا يُضاف أي زر داخل بطاقات النتائج. */
           if (!/\s/.test(q.trim())) {
+            /* نص الزر بالرسم الحرفي كما كتبه المستخدم (تشكيل منزوع،
+               ة محفوظة — «صلاة» لا «صلاه»)، ونفس الرسم يُسلَّم لصفحة
+               الكلمة فيبقى العنوان والهاش حرفيين. */
+            var wpLit = wordLiteralSpelling(query.trim());
             var wpRow = el('div', 'word-page-btn-row');
-            var wpBtn = el('button', 'analyzer-fallback-btn', 'صفحة الكلمة: ' + q.trim());
+            var wpBtn = el('button', 'analyzer-fallback-btn', 'صفحة الكلمة: ' + wpLit);
             wpBtn.type = 'button';
             wpBtn.addEventListener('click', (function (word) {
               return function () { openWordPage(word); };
-            })(q.trim()));
+            })(wpLit));
             wpRow.appendChild(wpBtn);
             resultsEl.appendChild(wpRow);
           }
@@ -3586,7 +3600,7 @@
           vsList.innerHTML = '';
           vsMore.hidden = true;
           vsMore.setAttribute('aria-expanded', 'false');
-          vsMore.textContent = 'شوف كل الآيات';
+          vsMore.textContent = '';
           vsMore.onclick = null;
           if (!rootHasVerses(rootHyphenated)) {
             vsSection.hidden = true;
@@ -3615,7 +3629,7 @@
                 });
                 vsMore.hidden = keys.length <= 5;
                 vsMore.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-                vsMore.textContent = expanded ? 'عرض أقل' : 'شوف كل الآيات';
+                vsMore.textContent = keys.length <= 5 ? '' : (expanded ? 'عرض أقل' : 'شوف كل الآيات');
               };
               vsMore.onclick = function () { expanded = !expanded; renderVerses(); };
               /* رابط المشتق إلى أول آية: يوسّع القائمة كلها، ثم
@@ -3652,7 +3666,7 @@
           dvList.innerHTML = '';
           dvMore.hidden = true;
           dvMore.setAttribute('aria-expanded', 'false');
-          dvMore.textContent = 'عرض الباقي';
+          dvMore.textContent = '';
           dvMore.onclick = null;
           dvLoading.hidden = true;
           dvSection.hidden = true;
@@ -3742,7 +3756,7 @@
                 });
                 dvMore.hidden = dedupedLemmas.length <= 12;
                 dvMore.setAttribute('aria-expanded', expandedDv ? 'true' : 'false');
-                dvMore.textContent = expandedDv ? 'عرض أقل' : 'عرض الباقي (' + (dedupedLemmas.length - 12) + ')';
+                dvMore.textContent = dedupedLemmas.length <= 12 ? '' : (expandedDv ? 'عرض أقل' : 'عرض الباقي (' + (dedupedLemmas.length - 12) + ')');
               };
               dvMore.onclick = function () { expandedDv = !expandedDv; renderDerivatives(); };
               renderDerivatives();
@@ -6404,9 +6418,11 @@
 
         /* سطر العدّ بنفس صياغة الموقع المشتركة (arabicCount):
            «23 مرة في 21 آية» — والأرقام غربية كما في كل عدّادات
-           الموقع (سطر المقارنة «854 مرة» مثلًا). */
+           الموقع (سطر المقارنة «854 مرة» مثلًا). والعدّ الثاني
+           بعد «في» يأتي مجرورًا (المعامل الثالث true): «مرتان
+           في آيتين» — أما الأول ففاعل/مبتدأ فيبقى مرفوعًا. */
         function wordCountLine(tokenCount, verseCount) {
-          return arabicCount(tokenCount, COUNT_FORMS.time) + ' في ' + arabicCount(verseCount, COUNT_FORMS.verse);
+          return arabicCount(tokenCount, COUNT_FORMS.time) + ' في ' + arabicCount(verseCount, COUNT_FORMS.verse, true);
         }
 
         /* سطر العدّ كما يُعرض في صفحة الكلمة: عند الصفر
@@ -6577,6 +6593,7 @@
             wordMoreBtn.setAttribute('aria-expanded', 'false');
           } else {
             wordMoreBtn.hidden = true;
+            wordMoreBtn.textContent = '';
           }
         }
 
@@ -6706,6 +6723,7 @@
           wordErrorEl.hidden = true;
           wordLoadingEl.hidden = false;
           wordMoreBtn.hidden = true;
+          wordMoreBtn.textContent = '';
           wordVersesList.innerHTML = '';
           wordFormsList.innerHTML = '';
           wordCurrentLiteral = null;

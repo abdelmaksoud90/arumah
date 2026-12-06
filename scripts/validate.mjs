@@ -1710,6 +1710,18 @@ let weightsStats = { weights: 0, with: 0, without: 0, biggest: null, biggestCoun
         errors.push(`${cbWhere}: arabicCount(${n}, ${kind}) = «${got}» — المتوقع «${want}»`);
       }
     });
+    // — المثنى بعد حرف جر (تعديلات ما قبل الإقفال): المعامل الثالث
+    //   (genitive) يعطي «-ين»؛ وبلا معامل يبقى الرفع «-ان» (فوق).
+    const genitiveCases = [
+      [2, 'root', 'جذرين'], [2, 'word', 'كلمتين'], [2, 'derivative', 'مشتقين'],
+      [2, 'lexicon', 'معجمين'], [2, 'time', 'مرتين'], [2, 'verse', 'آيتين'],
+    ];
+    genitiveCases.forEach(([n, kind, want]) => {
+      const got = arabicCount(n, COUNT_FORMS[kind], true);
+      if (got !== want) {
+        errors.push(`${cbWhere}: arabicCount(${n}, ${kind}, جر) = «${got}» — المتوقع «${want}»`);
+      }
+    });
     if (isMostlyLatin('بطو or بطى 1 بَطَا, aor. is said by Z and Meyd to signify He') !== true) {
       errors.push(`${cbWhere}: isMostlyLatin لم يصنّف اقتباس ب-ط-و الإنجليزي كلاتيني`);
     }
@@ -2298,6 +2310,10 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
       ["'#word/'", 'بادئة الهاش #word/'],
       ['wordCheckInitialHash', 'فحص الهاش العميق عند التحميل'],
       ['صفحة الكلمة: ', 'زر «صفحة الكلمة» في البحث'],
+      ['wordLiteralSpelling(query.trim())', 'زر «صفحة الكلمة» بالرسم الحرفي كما كتبه المستخدم (تعديلات ما قبل الإقفال)'],
+      ["'صفحة الكلمة: ' + wpLit", 'نص زر «صفحة الكلمة» من الرسم الحرفي (wpLit)'],
+      ['arabicCount(verseCount, COUNT_FORMS.verse, true)', 'سطر العدّ يمرّر الجر للآيات بعد «في» — «مرتان في آيتين» (تعديلات ما قبل الإقفال)'],
+      ['.verses-more-btn[hidden]', 'قاعدة إخفاء أزرار «المزيد» عند hidden — display: inline-flex يبطل hidden بدونها (إصلاح «عرض الباقي (-8)»)'],
       ['quran-word-form-link', 'روابط صيغ «صيغ وردت في القرآن»'],
       ['analyzer-word-title-link', 'روابط كلمات نتائج المحلل'],
     ]) {
