@@ -2052,8 +2052,8 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     if (sw.includes('data/meanings.json')) {
       errors.push(`${mWhere}: data/meanings.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!sw.includes('arumah-static-v31')) {
-      errors.push(`${mWhere}: Service Worker ما زال v30 — لازم v31 بعد المعنى المقتبس (المرحلة 2)`);
+    if (!sw.includes('arumah-static-v32')) {
+      errors.push(`${mWhere}: Service Worker ما زال v31 — لازم v32 بعد صفحة الكلمة (المرحلة 3)`);
     }
   } catch (e) {
     errors.push(`${mWhere}: تعذّر فحص واجهة المعاني/التوثيق (${e.message})`);
@@ -2255,11 +2255,67 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
     if (swjs.includes('data/analyzer-lemmas.json')) {
       errors.push(`${anWhere}: data/analyzer-lemmas.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!swjs.includes('arumah-static-v31')) {
-      errors.push(`${anWhere}: Service Worker ما زال v30 — لازم v31 بعد المعنى المقتبس (المرحلة 2)`);
+    if (!swjs.includes('arumah-static-v32')) {
+      errors.push(`${anWhere}: Service Worker ما زال v31 — لازم v32 بعد صفحة الكلمة (المرحلة 3)`);
     }
   } catch (e) {
     errors.push(`${anWhere}: تعذّر فحص واجهة/نواة المحلل في index.html (${e.message})`);
+  }
+}
+
+// — صفحة الكلمة (المرحلة 3) في index.html —
+// مفتاح الصفحة الرسم الحرفي (تشكيل منزوع، ة محفوظة)؛ والهاش
+// #word/<الكلمة>؛ وسطر الصيغ «صيغ من نفس الجذر في المصحف» يظهر
+// دون 5 فقط؛ وكلمة «الأشيع» ممنوعة منعًا باتًا في أي مكان.
+{
+  const wpWhere = 'صفحة الكلمة (المرحلة 3)';
+  try {
+    const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
+    for (const marker of [
+      ['id="wordView"', 'قسم صفحة الكلمة «wordView»'],
+      ['id="wordTitle"', 'عنوان الكلمة «wordTitle»'],
+      ['id="wordCount"', 'سطر العدّ «wordCount»'],
+      ['id="wordCountNote"', 'توضيح العدّ «wordCountNote» (يُخفى عند العدّ صفر)'],
+      ['عدّ مباشر على نص الآيات', 'توضيح العدّ المباشر'],
+      ['مش واردة في المصحف بالرسم ده', 'سطر العدّ صفر «مش واردة في المصحف بالرسم ده»'],
+      ['أرقام الصيغ دي من مصدر صرفي بالرسم العثماني', 'سطر الملاحظة تحت «صيغ وردت في القرآن»'],
+      ['id="wordFormsSection"', 'قسم سطر الصيغ «wordFormsSection»'],
+      ['صيغ من نفس الجذر في المصحف', 'عنوان سطر الصيغ'],
+      ['id="wordVersesSection"', 'قسم آيات الكلمة «wordVersesSection»'],
+      ['id="wordMoreBtn"', 'زر «المزيد» في صفحة الكلمة'],
+      ['id="wordBackBtn"', 'زر الرجوع في صفحة الكلمة'],
+      ['function openWordPage', 'دالة فتح صفحة الكلمة openWordPage'],
+      ['function wordPageResolveWord', 'مسار (أ)/(ب)/(ج) wordPageResolveWord'],
+      ['function wordCountDisplay', 'دالة سطر العدّ wordCountDisplay (صفر بلا رقم)'],
+      ['function wordDisplayWeight', 'دالة وزن «بعد شيل ال» wordDisplayWeight'],
+      ['function wordQuranFormTokenCount', 'دالة عدّ صيغ الجذر wordQuranFormTokenCount'],
+      ['function renderQuranWords', 'عرض صيغ الجذر renderQuranWords (نص عادي لصيغ العدّ صفر)'],
+      ['function buildWordCountMap', 'بناء خريطة العدّ buildWordCountMap'],
+      ['function wordCanonicalize', 'تقويم الكلمة المكتوبة wordCanonicalize'],
+      ['function buildWordRootGroups', 'تجميع الصيغ بالجذر buildWordRootGroups'],
+      ['WORDPAGE-START', 'علامة بداية نواة صفحة الكلمة WORDPAGE-START'],
+      ['WORDPAGE-END', 'علامة نهاية نواة صفحة الكلمة WORDPAGE-END'],
+      ["'#word/'", 'بادئة الهاش #word/'],
+      ['wordCheckInitialHash', 'فحص الهاش العميق عند التحميل'],
+      ['صفحة الكلمة: ', 'زر «صفحة الكلمة» في البحث'],
+      ['quran-word-form-link', 'روابط صيغ «صيغ وردت في القرآن»'],
+      ['analyzer-word-title-link', 'روابط كلمات نتائج المحلل'],
+    ]) {
+      if (!html.includes(marker[0])) {
+        errors.push(`${wpWhere}: ${marker[1]} مفقود من index.html (العلامة ${marker[0]})`);
+      }
+    }
+    if (html.includes('الأشيع')) {
+      errors.push(`${wpWhere}: كلمة «الأشيع» موجودة في index.html — ممنوعة؛ سطر الصيغ بلا أي تسمية «الأشيع»`);
+    }
+    if (html.includes('لا آيات فيها هذه الكلمة')) {
+      errors.push(`${wpWhere}: رسالة «لا آيات فيها هذه الكلمة» ما زالت في index.html — حُذفت في تعديلات ما قبل الرفع (تكرار مع سطر الصفر)`);
+    }
+    if (html.includes('0 مرة')) {
+      errors.push(`${wpWhere}: النص «0 مرة» موجود في index.html — سطر الصفر يعرض «مش واردة في المصحف بالرسم ده» بلا رقم`);
+    }
+  } catch (e) {
+    errors.push(`${wpWhere}: تعذّر فحص صفحة الكلمة في index.html (${e.message})`);
   }
 }
 
@@ -2287,5 +2343,6 @@ console.log(`  المعاني: ${meaningsStats.total} جذرًا — ${meaningsS
 console.log(`  المحلل الصرفي: ${analyzerStats.lemmas} لفظًا في ${analyzerStats.keys} مفتاحًا (${analyzerStats.multiKeys} متعدد الألفاظ) — كل سجل [pos, pattern, root] وجذره موجود — وتغطية محلَّلة ${analyzerStats.coveragePct}% من صيغ القرآن المختلفة (≥95% فيُعرض الرقم الحقيقي بدل «تحليل تقريبي») وثابتها في index.html يطابق ملف التغطية — وجدول الأوزان الصارم للمحلل ${analyzerStats.strictWeights} وزنًا (الـ42 الصارمة + ${analyzerStats.extraWeights} للمحلل فقط) — وخريطة الألفاظ تُجلب كسولًا ولا تُحفَظ مسبقًا في Service Worker.`);
 console.log(`  صياغة الأعداد واتجاه النص: دالة arabicCount واحدة تحكم كل الأعداد في الموقع (1 «X واحد»، 2 «Xان»، 3–10 جمع، 11+ مفرد منصوب)، ولا صياغة قديمة خاطئة في index.html — وكل اقتباس يُمرَّر عبر applyBidi: اللاتيني الأغلب dir="ltr" ومحاذاة يسار، والعربي يبقى RTL.`);
 console.log(`  البحث بالجملة: زر «البحث بالجملة» بجانب البحث بالكلمة يفتح خانة كبيرة وتبديل «كل الكلمات» — الفهرس يُبنى مرة واحدة عند أول بحث من data/quran.json (6,236 آية) ويُحفظ في الذاكرة؛ التطبيع للمطابقة فقط في الذاكرة (تشكيل/شدة/وقف/ترقيم تُزال، همزات موحّدة) والنص المعروض والمحفوظ يبقى حرفيًا بالتشكيل؛ كل نتيجة آية بنصها الأصلي والكلمات المطابقة متظللة ومرجعها بصيغة قسم الآيات، وأول 20 آية مع «أظهر المزيد»؛ كل كلمة لها جذر قابلة للضغط عبر المحلل نفسه؛ والكلمة الواحدة تُحوَّل على البحث بالكلمة، والنتيجة الفارغة «مفيش آية فيها الجملة دي» مع اقتراح كلمات أقل.`);
+console.log(`  صفحة الكلمة: هاش #word/<الرسم الحرفي> (تشكيل منزوع، ة محفوظة) — مسار (أ)/(ب)/(ج) في الصفحة فقط بلا لمس للمحلل أو الأوزان — سطر الصيغ «صيغ من نفس الجذر في المصحف» يظهر دون 5 فقط، وبلا كلمة «الأشيع» إطلاقًا — والعدّ مباشر على نص الآيات من data/quran.json، وأول 20 آية مع «المزيد» — والعدّ صفر يعرض «مش واردة في المصحف بالرسم ده» بلا رقم وبلا رسالة مكررة — والوزن «فعلة (بعد شيل ال)» للكلمات البادئة بـ«ال» حين ينطبق الشرط — وصيغ «صيغ وردت في القرآن» بعدّ 0 نص عادي لا لينك.`);
 console.log('✓ صفر أخطاء — الجذور الموثّقة مكتملة: root و gloss، و3 senses (source/text/quote/quoteType) لكل جذر، وكل form مكتمل، وtimeline من 4 محطات (era/meaning/source/quote/quoteType)، وquranCount رقم، ولا حقل فارغ، ولا معنى أو محطة منسوبة لمعجم بدون quote، وكل quoteType قيمته «حرفي» أو «بالمعنى» ولا ادّعاء حرفي بلا نصّ. والجذور الأساسية سليمة البنية (root وletters وkind) بلا أي محتوى مولّد — وquranCount فيها، حيث وُجد، رقم مستورد من «المدوّنة القرآنية».');
 process.exit(0);

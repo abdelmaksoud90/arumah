@@ -1058,6 +1058,85 @@
         text-align: start;
       }
       .browse-view[hidden], .letter-view[hidden] { display: none; }
+
+      /* صفحة الكلمة (المرحلة 3) — نفس عرض صفحة الجذر: عنوان كبير
+         في الوسط، والعدد والسطر التوضيحي تحته، وبطاقات الصيغ
+         والآيات نفسها في صفحة الجذر. الروابط أزرار بنفس نمط
+         التطبيق (لا روابط <a> بلا href) — فلا يغيّر الضغط عنوان
+         الصفحة إلا عبر الهاش المدار (#word/…). */
+      .word-view {
+        width: 100%;
+        max-width: 680px;
+        margin: auto 0;
+        text-align: start;
+      }
+      .word-view[hidden] { display: none; }
+      .word-title {
+        margin: 26px 0 0;
+        font-size: clamp(44px, 12vw, 64px);
+        font-weight: 700;
+        line-height: 1.15;
+        color: var(--text-strong);
+        text-align: center;
+        overflow-wrap: break-word;
+      }
+      .word-count {
+        margin: 10px 0 0;
+        text-align: center;
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1.8;
+        color: var(--text-strong);
+      }
+      .word-count-note {
+        margin: 2px 0 0;
+        text-align: center;
+        font-size: 14.5px;
+        line-height: 1.8;
+        color: var(--muted);
+      }
+      .word-meta {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+      .word-root-link { font: inherit; cursor: pointer; }
+      .word-lexicons-link { margin-top: 16px; text-align: center; }
+      .word-forms-list, .word-verses-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .quran-word-form-link, .analyzer-word-title-link {
+        appearance: none;
+        background: none;
+        border: 0;
+        padding: 0;
+        font: inherit;
+        cursor: pointer;
+        text-align: start;
+        color: var(--brown-deep);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .quran-word-form-link:hover, .analyzer-word-title-link:hover { color: var(--brown); }
+      /* الكلمة غير المتعرّف عليها في المحلل: تبقى شكل الرقاقة
+         المتقطعة كما هي، ويُضاف لها مؤشر وتسطير فقط. */
+      .analyzer-unknown-word-link { font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+      .analyzer-unknown-word-link:hover { color: var(--brown-deep); }
+      .word-page-btn-row { margin: 0 0 14px; }
+      .word-empty-note {
+        margin: 16px 0 0;
+        text-align: center;
+        font-size: 15px;
+        line-height: 1.8;
+        color: var(--muted);
+      }
       .view-head {
         display: flex;
         align-items: center;
@@ -2072,6 +2151,7 @@
           <h3 class="section-title">صيغ وردت في القرآن</h3>
           <p class="section-sub">كما وردت في الآيات، بعدد مراتها</p>
           <ul class="quran-words-list" id="rootQuranWords"></ul>
+          <p class="quran-words-note">أرقام الصيغ دي من مصدر صرفي بالرسم العثماني، وهي عدّ لمّات مش توكنات، فمش كلها بتفتح صفحة كلمة.</p>
           <p class="quran-words-note">كما وردت في المصحف، وبعضها بأحرف زائدة</p>
         </div>
         <div id="quranVersesSection" hidden>
@@ -2084,6 +2164,36 @@
           <h3 class="section-title">تطوّر المعنى</h3>
           <div class="timeline" id="rootTimeline"></div>
           <p class="timeline-note">المحطات مبنية على المعاجم وقابلة للتحديث</p>
+        </div>
+      </section>
+
+      <!-- صفحة الكلمة (المرحلة 3): تُفتح من «صيغ وردت في القرآن» في
+           صفحة الجذر، أو زر «صفحة الكلمة» في البحث، أو أي كلمة في
+           نتائج المحلل — بهاش #word/<الكلمة بالرسم الحرفي>. العنوان
+           والهاش وسطر الصيغ بالرسم الحرفي (تشكيل منزوع، ة محفوظة)؛
+           التطبيع داخل المطابقة والعدّ فقط. -->
+      <section class="word-view" id="wordView" hidden aria-labelledby="wordTitle">
+        <div class="view-head">
+          <button type="button" class="back-btn" id="wordBackBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            رجوع
+          </button>
+        </div>
+        <h2 class="word-title" id="wordTitle"></h2>
+        <p class="word-count" id="wordCount"></p>
+        <p class="word-count-note" id="wordCountNote">عدّ مباشر على نص الآيات</p>
+        <div class="word-meta" id="wordMeta"></div>
+        <p class="word-lexicons-link" id="wordLexiconsLinkWrap" hidden><button type="button" class="quoted-link" id="wordLexiconsLink">المعاجم</button></p>
+        <p class="verses-loading" id="wordLoading" hidden>جارٍ تحميل الآيات…</p>
+        <p class="word-empty-note" id="wordError" hidden>تعذّر تحميل آيات القرآن — حاول تحديث الصفحة.</p>
+        <div id="wordFormsSection" hidden>
+          <h3 class="section-title">صيغ من نفس الجذر في المصحف</h3>
+          <ul class="word-forms-list" id="wordFormsList"></ul>
+        </div>
+        <div id="wordVersesSection" hidden>
+          <h3 class="section-title">الآيات</h3>
+          <ul class="word-verses-list" id="wordVersesList"></ul>
+          <button type="button" class="verses-more-btn" id="wordMoreBtn" hidden aria-expanded="false">المزيد</button>
         </div>
       </section>
 
@@ -2358,6 +2468,8 @@
         var resultsEl = document.getElementById('results');
         var hero = document.querySelector('.hero');
         var rootView = document.getElementById('rootView');
+        var wordView = document.getElementById('wordView');
+        var wordBackBtn = document.getElementById('wordBackBtn');
         var backBtn = document.getElementById('backBtn');
         var browseView = document.getElementById('browseView');
         var letterView = document.getElementById('letterView');
@@ -2629,6 +2741,21 @@
           var q = compact(query);
           if (!q || !ROOTS) return;
 
+          /* زر «صفحة الكلمة» (المرحلة 3): يظهر حين يكتب المستخدم
+             كلمة واحدة (بلا مسافات) — سواء وُجدت نتائج أم لا — ويفتح
+             صفحة الكلمة للكلمة المكتوبة كما هي. لا يظهر مع جملة
+             ولا مع بحث فارغ، ولا يُضاف أي زر داخل بطاقات النتائج. */
+          if (!/\s/.test(q.trim())) {
+            var wpRow = el('div', 'word-page-btn-row');
+            var wpBtn = el('button', 'analyzer-fallback-btn', 'صفحة الكلمة: ' + q.trim());
+            wpBtn.type = 'button';
+            wpBtn.addEventListener('click', (function (word) {
+              return function () { openWordPage(word); };
+            })(q.trim()));
+            wpRow.appendChild(wpBtn);
+            resultsEl.appendChild(wpRow);
+          }
+
           var scored = [];
           ROOTS.forEach(function (entry) {
             var s = matchScore(entry, q);
@@ -2751,8 +2878,16 @@
         }
 
         function showOnly(view) {
+          /* مغادرة صفحة الكلمة لعرض آخر من أزرار الترويسة (لا من
+             روابطها): يُمسح هاش #word/ من شريط العنوان بلا إدخال
+             جديد في السجل — فلا يبقى العنوان كاذبًا أنه على صفحة
+             كلمة. روابط صفحة الكلمة نفسها تدفع حالة أولًا. */
+          if (view !== wordView && !wordView.hidden && location.hash.indexOf('#word/') === 0) {
+            try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* تجاهل */ }
+          }
           hero.hidden = view !== hero;
           rootView.hidden = view !== rootView;
+          wordView.hidden = view !== wordView;
           browseView.hidden = view !== browseView;
           letterView.hidden = view !== letterView;
           compareView.hidden = view !== compareView;
@@ -3394,18 +3529,51 @@
           });
 
           /* كلمات الجذر في القرآن: تظهر فقط لو للجذر quranWords،
-             وإلا يبقى القسم مخفيًا تمامًا (ومنها الجذور الأساسية بلا كلمات) */
+             وإلا يبقى القسم مخفيًا تمامًا (ومنها الجذور الأساسية بلا كلمات).
+             كل صيغة بعدّ أكبر من 0 في نص الآيات المبسّط زر يفتح
+             صفحة الكلمة (المرحلة 3) — بنفس الصيغة المعروضة (رسم
+             مصدر الصرف كما هو)؛ والصيغة بعدّ 0 تبقى نصًا عاديًا
+             لا لينك (تعديلات ما قبل الرفع) — وصفحة الكلمة تعدّ من
+             نص الآيات مباشرة، فقد يختلف عدّها عن عدّ المصدر (مثل
+             ٱلصَّلَوٰةَ 83 عند المصدر مقابل الصَّلَاةَ 58 في الآيات) —
+             وهذا تباين مصادر موثّق في التقرير، لا يُصلَح بصمت. */
           var qwSection = document.getElementById('quranWordsSection');
           var qwEl = document.getElementById('rootQuranWords');
           qwEl.innerHTML = '';
           var quranWords = d.quranWords || [];
-          quranWords.forEach(function (w) {
-            var row = el('li', 'quran-word');
-            row.appendChild(el('span', 'quran-word-form', w.form));
-            row.appendChild(el('span', 'quran-word-count', arabicCount(w.count, COUNT_FORMS.time)));
-            qwEl.appendChild(row);
-          });
           qwSection.hidden = quranWords.length === 0;
+          /* العدّ من خريطة العدّ الموجودة (بالمطبع)، بلا قاعدة
+             جديدة. الخريطة تُجلب كسولًا وتُحفَظ بعد أول بناء؛
+             وفشل الجلب يعرض الكل لينكات كما قبل — لا يُخفى
+             القسم بسبب فشل جلب. والحارس يمنع عرض صيغ جذر قديم
+             لو انتقل المستخدم أثناء الجلب. */
+          function renderQuranWords(countMap) {
+            qwEl.innerHTML = '';
+            quranWords.forEach(function (w) {
+              var row = el('li', 'quran-word');
+              if (countMap && wordQuranFormTokenCount(w.form, countMap) === 0) {
+                row.appendChild(el('span', 'quran-word-form', w.form));
+              } else {
+                var formBtn = el('button', 'quran-word-form quran-word-form-link', w.form);
+                formBtn.type = 'button';
+                formBtn.addEventListener('click', (function (form) {
+                  return function () { openWordPage(form); };
+                })(w.form));
+                row.appendChild(formBtn);
+              }
+              row.appendChild(el('span', 'quran-word-count', arabicCount(w.count, COUNT_FORMS.time)));
+              qwEl.appendChild(row);
+            });
+          }
+          if (quranWords.length) {
+            loadWordCountMap().then(function (countMap) {
+              if (!currentRootEntry || currentRootEntry.data !== d) return;
+              renderQuranWords(countMap);
+            }).catch(function () {
+              if (!currentRootEntry || currentRootEntry.data !== d) return;
+              renderQuranWords(null);
+            });
+          }
 
           /* آيات الجذر في القرآن: تظهر فقط لو للجذر آيات في الفهرس؛
              أول 5 آيات بنصها ومرجعها، وزر «شوف كل الآيات» يوسّع القائمة
@@ -3677,7 +3845,7 @@
         }
 
         function anyViewOpen() {
-          return !rootView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
+          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
         }
 
         /* صفحتا عن المشروع والمصادر */
@@ -5857,7 +6025,14 @@
           analyses.forEach(function (a) {
             if (a.kind === 'unknown') { unknownList.push(a.orig); return; }
             var card = el('div', 'analyzer-word');
-            card.appendChild(el('div', 'analyzer-word-title', a.orig));
+            /* عنوان الكلمة زر يفتح صفحة الكلمة (المرحلة 3) — بنفس
+               الصيغة المعروضة كما كتبها المستخدم. */
+            var titleBtn = el('button', 'analyzer-word-title analyzer-word-title-link', a.orig);
+            titleBtn.type = 'button';
+            titleBtn.addEventListener('click', (function (orig) {
+              return function () { openWordPage(orig); };
+            })(a.orig));
+            card.appendChild(titleBtn);
             var seg = el('div', 'analyzer-seg');
             var parts = [];
             a.segmentation.prefixes.forEach(function (p) { parts.push({ text: p, cls: 'analyzer-seg-pre' }); });
@@ -5902,7 +6077,14 @@
             analyzerUnknownEl.appendChild(el('h3', 'section-title', 'كلمات مش متعرّف عليها'));
             var wrap = el('div', 'analyzer-unknown-words');
             unknownList.forEach(function (w) {
-              wrap.appendChild(el('span', 'analyzer-unknown-word', w));
+              /* الكلمة غير المتعرّف عليها أيضًا زر لصفحة الكلمة —
+                 تفتح مسار العدّ صفر («مش متأكد» بلا جذر) بلا أخطاء. */
+              var uw = el('button', 'analyzer-unknown-word analyzer-unknown-word-link', w);
+              uw.type = 'button';
+              uw.addEventListener('click', (function (orig) {
+                return function () { openWordPage(orig); };
+              })(w));
+              wrap.appendChild(uw);
             });
             analyzerUnknownEl.appendChild(wrap);
           }
@@ -6087,6 +6269,491 @@
           return item;
         }
 
+        /* ——— صفحة الكلمة (المرحلة 3) ——— */
+        /* WORDPAGE-START */
+        /* مفتاح الصفحة هو الرسم الحرفي للكلمة كما في نص الآية: تشكيل
+           منزوع فقط، بلا تحويل ة←ه — فالهاش والعنوان وسطر الصيغ
+           بالرسم الحرفي («زكاة»، «الزكاة»، «الصلاة»)، والتطبيع
+           داخل المطابقة والعدّ فقط. مسار تحديد الجذر — في صفحة
+           الكلمة فقط، بلا أي لمس للمحلل أو الأوزان:
+             (أ) طبّع الكلمة وجرّب الفهرس (نفس بحث المحلل المباشر
+                 مع متغيرات الهمزة) — مع استثناء الجسيمات والضمائر
+                 زي المحلل بالظبط: لو صنّف المحلل التوكن حرفًا أو
+                 unknown فلا جذر من الفهرس.
+             (ب) الصيغة العارية بالرسم الحرفي تنتهي بـ«اة»؟ بدّل
+                 «اة» الأخيرة بـ«وة»، طبّع، وجرّب الفهرس تاني.
+             (ج) المحلل زي ما هو النهاردة.
+           (ج) والتصنيف يعملان على الصيغة الأصلية (نص التوكن
+           بالتشكيل، أو الكلمة المكتوبة) — لا على الرسم الحرفي —
+           لأن إنقاذ الألفاظ في المحلل يعتمد على التشكيل: «ثَمَنًا»
+           و«وَفَّىٰ» تُنقَذان، و«ثمنا» و«وفى» بلا تشكيل لا تُنقَذان؛
+           ولو طُبّق (ج) على الرسم الحرفي لخسرت 11 توكنًا جذورها
+           (البوابة قاست 38 بدل 27 قبل هذا التصحيح).
+           الكلمة المكتوبة تُقابَل أولًا بتوكنات الآيات (بالتطبيع):
+           فالرسم المعروض هو رسم أول توكن مطابق حرفيًا، والتحليل
+           على نص ذلك التوكن الأصلي — فالمكتوبة «زكاه» (بالهاء)
+           تعرض «زكاة» بجذر ز-ك-و. بلا توكنات مطابقة تُعرض الكلمة
+           كما كُتبت (بعد شيل التشكيل) وتُحلَّل كما كُتبت. */
+        var wordTitleEl = document.getElementById('wordTitle');
+        var wordCountEl = document.getElementById('wordCount');
+        var wordCountNoteEl = document.getElementById('wordCountNote');
+        var wordMetaEl = document.getElementById('wordMeta');
+        var wordLexiconsLinkWrap = document.getElementById('wordLexiconsLinkWrap');
+        var wordLexiconsLink = document.getElementById('wordLexiconsLink');
+        var wordLoadingEl = document.getElementById('wordLoading');
+        var wordErrorEl = document.getElementById('wordError');
+        var wordFormsSection = document.getElementById('wordFormsSection');
+        var wordFormsList = document.getElementById('wordFormsList');
+        var wordVersesSection = document.getElementById('wordVersesSection');
+        var wordVersesList = document.getElementById('wordVersesList');
+        var wordMoreBtn = document.getElementById('wordMoreBtn');
+
+        /* الرسم الحرفي: شيل التشكيل وعلامات الوقف والتطويل فقط —
+           نفس مجموعتَي الاستبدال الأوليين في sentenceNormalize،
+           بلا أي تحويل حروف (ة تبقى ة، وى تبقى ى، والهمزات كما هي). */
+        function wordLiteralSpelling(text) {
+          return String(text == null ? '' : text)
+            .replace(/[ً-ٰٟـ]/g, '')
+            .replace(/[ۖ-ۭ]/g, '')
+            .trim();
+        }
+
+        /* مفتاح ترتيب رقمي لمرجع «سورة:آية» — الفرز النصي يعطي
+           ترتيبًا خاطئًا («19:31» < «2:45» نصيًا). */
+        function wordRefNum(ref) {
+          var p = String(ref).split(':');
+          return (+p[0]) * 1000 + (+p[1]);
+        }
+
+        /* مسار (أ)/(ب)/(ج) — يعيد {root, via, key, weight}؛ والوزن
+           وزن المحلل للكلمة نفسها (أو null فيعرض «مش متأكد»). */
+        function wordPageResolveWord(literal, original) {
+          var orig = original || literal;
+          var norm = analyzerNormalize(orig);
+          var an = analyzerAnalyzeWord({ orig: orig, norm: norm }, wordIndexData, analyzerRootIndex, analyzerLemmasData);
+          var idx = analyzerDirectWithHamza(norm, wordIndexData);
+          if (idx && an.kind !== 'particle' && an.kind !== 'unknown') {
+            return { root: idx, via: 'a', key: null, weight: an.weight };
+          }
+          var bare = wordLiteralSpelling(literal);
+          if (bare.length >= 2 && bare.slice(-2) === 'اة') {
+            var cand = analyzerNormalize(bare.slice(0, -2) + 'وة');
+            var idx2 = analyzerDirectWithHamza(cand, wordIndexData);
+            if (idx2) return { root: idx2, via: 'b', key: cand, weight: an.weight };
+          }
+          if (an.kind === 'root') return { root: an.recorded, via: 'c', key: null, weight: an.weight };
+          return { root: null, via: 'c', key: null, weight: an.weight };
+        }
+
+        /* خريطة العدّ: صيغة مطبعة ← {count, verses, firstLit,
+           firstOrig} — تُبنى مرة واحدة من data/quran.json كله
+           (توكنة فقط، بلا تحليل) وتُحفظ في الذاكرة. verses بترتيب
+           المصحف كما في الملف. */
+        function buildWordCountMap(verses) {
+          var map = new Map();
+          Object.keys(verses).forEach(function (ref) {
+            var tok = sentenceTokenizeVerse(verses[ref]);
+            tok.tokens.forEach(function (t) {
+              if (t.word < 0) return;
+              var e = map.get(t.norm);
+              if (!e) {
+                e = { count: 0, verses: [], firstLit: wordLiteralSpelling(t.text), firstOrig: t.text, lastRef: null };
+                map.set(t.norm, e);
+              }
+              e.count++;
+              if (e.lastRef !== ref) { e.verses.push(ref); e.lastRef = ref; }
+            });
+          });
+          return map;
+        }
+
+        /* تقويم الكلمة المكتوبة: أول توكن مطابق (بالتطبيع) يعطي
+           الرسم الحرفي والنص الأصلي؛ وبلا مطابق تُعرض كما كُتبت. */
+        function wordCanonicalize(typed, countMap) {
+          var norm = sentenceNormalize(typed);
+          var e = countMap.get(norm);
+          if (e) return { literal: e.firstLit, firstOrig: e.firstOrig, count: e.count, verses: e.verses };
+          return { literal: wordLiteralSpelling(typed), firstOrig: typed, count: 0, verses: [] };
+        }
+
+        /* تجميع الصيغ بالجذر: صيغة مطبعة ← جذر عبر المسار — يُبنى
+           مرة واحدة كسولًا عند أول حاجة لسطر الصيغ فقط. التجميع
+           بالصيغة المطبعة (لا الحرفية) ليتسق عدّ سطر الصيغ مع عدّ
+           الصفحة: فالصيغتان «يزكي» و«يزكى» صيغة واحدة بعدّ 4 لا
+           صيغتين بعدّ 2+2؛ والعرض بالرسم الحرفي لأول ورود رقميًا. */
+        function buildWordRootGroups(countMap) {
+          var groups = new Map();
+          countMap.forEach(function (e, norm) {
+            var r = wordPageResolveWord(e.firstLit, e.firstOrig);
+            if (!r.root) return;
+            var g = groups.get(r.root);
+            if (!g) { g = []; groups.set(r.root, g); }
+            g.push({ norm: norm, lit: e.firstLit, count: e.count, verses: e.verses.length, firstRef: e.verses[0] });
+          });
+          groups.forEach(function (list) {
+            list.sort(function (a, b) { return b.count - a.count || wordRefNum(a.firstRef) - wordRefNum(b.firstRef); });
+          });
+          return groups;
+        }
+
+        function wordTopForms(root, groups, n) {
+          var g = groups.get(root);
+          if (!g) return [];
+          return g.slice(0, n);
+        }
+
+        /* سطر العدّ بنفس صياغة الموقع المشتركة (arabicCount):
+           «23 مرة في 21 آية» — والأرقام غربية كما في كل عدّادات
+           الموقع (سطر المقارنة «854 مرة» مثلًا). */
+        function wordCountLine(tokenCount, verseCount) {
+          return arabicCount(tokenCount, COUNT_FORMS.time) + ' في ' + arabicCount(verseCount, COUNT_FORMS.verse);
+        }
+
+        /* سطر العدّ كما يُعرض في صفحة الكلمة: عند الصفر
+           «مش واردة في المصحف بالرسم ده» بلا رقم وبلا توضيح
+           «عدّ مباشر على نص الآيات» (مفيش عدّ يتوضّح)؛ وإلا
+           سطر arabicCount المعتاد مع التوضيح. */
+        function wordCountDisplay(tokenCount, verseCount) {
+          if (tokenCount === 0) return { line: 'مش واردة في المصحف بالرسم ده', showNote: false };
+          return { line: wordCountLine(tokenCount, verseCount), showNote: true };
+        }
+
+        /* الوزن المعروض في صفحة الكلمة: وزن المحلل للكلمة
+           نفسها؛ ولو «مش متأكد» والكلمة بادئة بـ«ال»، جرّب
+           المحلل على الباقي بعد شيل «ال»: لو حلّ الباقي عبر
+           مسار صفحة الكلمة (أ)/(ب)/(ج) إلى نفس جذر الصفحة
+           ووزنه غير «مش متأكد»، اعرض «<الوزن> (بعد شيل ال)».
+           عرض بس — جذر الصفحة لا يتغيّر، والباقي لا يغذّي حلّ
+           الجذر. القراءة المعتمدة: «الباقي موجود» تعني يحلّ
+           عبر المسار لا مفتاح فهرس مباشر فقط — فـ«زكاه» و«صلاه»
+           ليستا مفتاحي فهرس مباشرين، وتحلّان عبر (ب). */
+        function wordDisplayWeight(literal, resolved) {
+          if (resolved.weight) return resolved.weight;
+          if (literal.slice(0, 2) !== 'ال') return null;
+          var rest = literal.slice(2);
+          if (!rest) return null;
+          var rr = wordPageResolveWord(rest, rest);
+          if (!rr.root || rr.root !== resolved.root || !rr.weight) return null;
+          return rr.weight + ' (بعد شيل ال)';
+        }
+
+        /* عدّ توكنات صيغة «صيغ وردت في القرآن» في نص الآيات
+           المبسّط — عبر خريطة العدّ الموجودة (بالمطبع) — بلا
+           قاعدة مطابقة جديدة. 0 يعني الصيغة تبقى نصًا عاديًا
+           في صفحة الجذر لا لينك. */
+        function wordQuranFormTokenCount(form, countMap) {
+          if (!countMap) return 0;
+          var e = countMap.get(sentenceNormalize(form));
+          return e ? e.count : 0;
+        }
+
+        function wordHashFor(literal) {
+          return '#word/' + encodeURIComponent(literal);
+        }
+
+        function wordIsSingleWord(q) {
+          var t = String(q == null ? '' : q).trim();
+          return t.length > 0 && !/\s/.test(t);
+        }
+
+        var wordCountMap = null;
+        var wordCountMapPromise = null;
+        var wordQuranData = null;
+        var wordRootGroups = null;
+        var wordRootGroupsPromise = null;
+        var wordPageToken = 0;
+        var wordCurrentNorm = null;
+        var wordCurrentLiteral = null;
+        var wordReturn = null;
+        var wordCameFromHash = false;
+        var wordSetHash = true;
+        var wordHashSetting = false;
+        var wordLast = null;
+
+        function loadWordCountMap() {
+          if (wordCountMap) return Promise.resolve(wordCountMap);
+          if (wordCountMapPromise) return wordCountMapPromise;
+          wordCountMapPromise = loadQuranData().then(function (qdata) {
+            if (!qdata) throw new Error('quran load failed');
+            wordCountMap = buildWordCountMap(qdata.verses);
+            wordQuranData = qdata;
+            return wordCountMap;
+          }).catch(function (err) {
+            wordCountMapPromise = null;
+            throw err;
+          });
+          return wordCountMapPromise;
+        }
+
+        /* تجميع الجذور على دفعات (1500 صيغة لكل دفعة) حتى لا يجمّد
+           الواجهة — التحليل الكامل لـ17,619 صيغة مميزة يأخذ ثواني.
+           يُبنى مرة واحدة ويُحفظ؛ والفشل يخفي سطر الصيغ بهدوء. */
+        function loadWordRootGroups() {
+          if (wordRootGroups) return Promise.resolve(wordRootGroups);
+          if (wordRootGroupsPromise) return wordRootGroupsPromise;
+          wordRootGroupsPromise = Promise.all([
+            loadWordCountMap(),
+            loadWordIndex().catch(function () { return null; }),
+            loadAnalyzerLemmas()
+          ]).then(function (res) {
+            var countMap = res[0];
+            buildAnalyzerRootIndex();
+            var norms = Array.from(countMap.keys());
+            var groups = new Map();
+            var i = 0;
+            return new Promise(function (resolve) {
+              function slice() {
+                var end = Math.min(i + 1500, norms.length);
+                for (; i < end; i++) {
+                  var norm = norms[i];
+                  var e = countMap.get(norm);
+                  var r = wordPageResolveWord(e.firstLit, e.firstOrig);
+                  if (!r.root) continue;
+                  var g = groups.get(r.root);
+                  if (!g) { g = []; groups.set(r.root, g); }
+                  g.push({ norm: norm, lit: e.firstLit, count: e.count, verses: e.verses.length, firstRef: e.verses[0] });
+                }
+                if (i < norms.length) { setTimeout(slice, 0); return; }
+                groups.forEach(function (list) {
+                  list.sort(function (a, b) { return b.count - a.count || wordRefNum(a.firstRef) - wordRefNum(b.firstRef); });
+                });
+                wordRootGroups = groups;
+                resolve(groups);
+              }
+              slice();
+            });
+          }).catch(function (err) {
+            wordRootGroupsPromise = null;
+            throw err;
+          });
+          return wordRootGroupsPromise;
+        }
+
+        function wordCurrentViewEl() {
+          if (!rootView.hidden) return rootView;
+          if (!analyzerView.hidden) return analyzerView;
+          if (!sentenceView.hidden) return sentenceView;
+          if (!browseView.hidden) return browseView;
+          if (!letterView.hidden) return letterView;
+          if (!compareView.hidden) return compareView;
+          if (!weightsView.hidden) return weightsView;
+          if (!docsView.hidden) return docsView;
+          if (!aboutView.hidden) return aboutView;
+          if (!sourcesView.hidden) return sourcesView;
+          if (!methodologyView.hidden) return methodologyView;
+          return hero;
+        }
+
+        function wordRestoreReturn() {
+          var ret = wordReturn;
+          wordReturn = null;
+          if (ret && ret.view && ret.view !== hero) {
+            showOnly(ret.view);
+            window.scrollTo(0, ret.scrollY || 0);
+          } else {
+            showOnly(hero);
+            window.scrollTo(0, (ret && ret.scrollY) || 0);
+          }
+        }
+
+        function renderWordVersesBatch() {
+          if (!wordLast) return;
+          var WORD_BATCH = 20;
+          var end = Math.min(wordLast.shown + WORD_BATCH, wordLast.refs.length);
+          for (var i = wordLast.shown; i < end; i++) {
+            var ref = wordLast.refs[i];
+            var parts = ref.split(':');
+            var sNum = Number(parts[0]);
+            var item = el('li', 'quran-verse');
+            item.appendChild(el('p', 'quran-verse-text', (wordQuranData.verses[ref] || '')));
+            item.appendChild(el('span', 'quran-verse-ref', (SURAHS[sNum - 1] || '') + ': ' + parts[1]));
+            wordVersesList.appendChild(item);
+          }
+          wordLast.shown = end;
+          var remaining = wordLast.refs.length - wordLast.shown;
+          if (remaining > 0) {
+            wordMoreBtn.hidden = false;
+            wordMoreBtn.textContent = 'المزيد (' + arabicCount(remaining, COUNT_FORMS.verse) + ')';
+            wordMoreBtn.setAttribute('aria-expanded', 'false');
+          } else {
+            wordMoreBtn.hidden = true;
+          }
+        }
+
+        function renderWordPage(canon, resolved, token) {
+          wordLoadingEl.hidden = true;
+          var literal = canon.literal;
+          wordCurrentLiteral = literal;
+          wordCurrentNorm = sentenceNormalize(literal);
+          wordTitleEl.textContent = literal;
+          var cd = wordCountDisplay(canon.count, canon.verses.length);
+          wordCountEl.textContent = cd.line;
+          wordCountNoteEl.hidden = !cd.showNote;
+          wordMetaEl.innerHTML = '';
+          if (resolved.root) {
+            var rootBtn = el('button', 'meta-pill word-root-link', 'الجذر: ' + resolved.root);
+            rootBtn.type = 'button';
+            rootBtn.addEventListener('click', (function (root) {
+              return function () {
+                var entry = hyphenatedToEntry && hyphenatedToEntry[root];
+                if (!entry) return;
+                /* مغادرة لصفحة الجذر بإدخال جديد بلا هاش — فرجوع
+                   المتصفح يعود لصفحة الكلمة لا لما قبلها. */
+                try { history.pushState(null, '', location.pathname + location.search); } catch (e) { /* تجاهل */ }
+                openRoot(entry);
+              };
+            })(resolved.root));
+            wordMetaEl.appendChild(rootBtn);
+            wordLexiconsLinkWrap.hidden = false;
+            wordLexiconsLink.onclick = (function (root) {
+              return function () {
+                var entry = hyphenatedToEntry && hyphenatedToEntry[root];
+                if (!entry) return;
+                try { history.pushState(null, '', location.pathname + location.search); } catch (e) { /* تجاهل */ }
+                openRoot(entry);
+                /* قسم المعاجم يُجلب كسولًا — يُنتظَر ظهوره (حتى
+                   5 ثوانٍ) ثم يُمرَّر إليه؛ وبلا معاجم يبقى المستخدم
+                   على صفحة الجذر. */
+                var lx = document.getElementById('lexiconsSection');
+                var tries = 0;
+                var iv = setInterval(function () {
+                  tries++;
+                  if (!lx.hidden || tries >= 50) {
+                    clearInterval(iv);
+                    if (!lx.hidden) lx.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }
+                }, 100);
+              };
+            })(resolved.root);
+          } else {
+            wordMetaEl.appendChild(el('span', 'meta-pill', 'الجذر: مش متأكد'));
+            wordLexiconsLinkWrap.hidden = true;
+          }
+          var wgt = wordDisplayWeight(literal, resolved);
+          wordMetaEl.appendChild(el('span', 'meta-pill', 'الوزن: ' + (wgt || 'مش متأكد')));
+          wordLast = { refs: canon.verses, shown: 0 };
+          if (canon.verses.length) {
+            wordVersesSection.hidden = false;
+            renderWordVersesBatch();
+          } else {
+            /* بلا آيات: قسم الآيات مخفي، وبلا أي رسالة — الرسالة
+               القديمة حُذفت من الصفحة كلها (تكرار مع سطر الصفر). */
+            wordVersesSection.hidden = true;
+          }
+          /* سطر الصيغ: فقط حين العدّ أقل من 5 وجذر موجود — نفس
+             الـ3 صيغ لكل كلمة من الجذر، بالرسم الحرفي، وكل صيغة
+             لينك لصفحتها. */
+          if (resolved.root && canon.count < 5) {
+            loadWordRootGroups().then(function (groups) {
+              if (token !== wordPageToken) return;
+              var top = wordTopForms(resolved.root, groups, 3);
+              if (!top.length) { wordFormsSection.hidden = true; return; }
+              wordFormsList.innerHTML = '';
+              top.forEach(function (f) {
+                var row = el('li', 'quran-word');
+                var b = el('button', 'quran-word-form quran-word-form-link', f.lit);
+                b.type = 'button';
+                b.addEventListener('click', (function (lit) {
+                  return function () { openWordPage(lit); };
+                })(f.lit));
+                row.appendChild(b);
+                row.appendChild(el('span', 'quran-word-count', wordCountLine(f.count, f.verses)));
+                wordFormsList.appendChild(row);
+              });
+              wordFormsSection.hidden = false;
+            }).catch(function () {
+              if (token !== wordPageToken) return;
+              wordFormsSection.hidden = true;
+            });
+          } else {
+            wordFormsSection.hidden = true;
+          }
+          /* الهاش بالرسم الحرفي — دفع عند الفتح من التطبيق، وتصحيح
+             بلا إدخال جديد عند الفتح من هاش (مثل #word/زكاه). */
+          var h = wordHashFor(literal);
+          if (wordSetHash) {
+            if (location.hash !== h) {
+              wordHashSetting = true;
+              location.hash = h;
+            }
+          } else if (location.hash !== h) {
+            try { history.replaceState(null, '', h); } catch (e) { /* تجاهل */ }
+          }
+        }
+
+        function openWordPage(typed, opts) {
+          opts = opts || {};
+          var raw = String(typed == null ? '' : typed).trim();
+          if (!raw) return;
+          var token = ++wordPageToken;
+          /* العودة: تُحفظ عند أول فتح من عرض آخر؛ وفتح كلمة من
+             كلمة يرث عودة الأولى — فرجوع المتصفح من سلسلة كلمات
+             يعود للعرض الأصلي لا لكلمة وسيطة. */
+          if (wordView.hidden) {
+            wordReturn = { view: wordCurrentViewEl(), scrollY: window.scrollY || 0 };
+            wordCameFromHash = !!opts.fromHash;
+          }
+          wordSetHash = !opts.fromHash;
+          showOnly(wordView);
+          window.scrollTo(0, 0);
+          wordTitleEl.textContent = '';
+          wordCountEl.textContent = '';
+          wordCountNoteEl.hidden = false;
+          wordMetaEl.innerHTML = '';
+          wordLexiconsLinkWrap.hidden = true;
+          wordFormsSection.hidden = true;
+          wordVersesSection.hidden = true;
+          wordErrorEl.hidden = true;
+          wordLoadingEl.hidden = false;
+          wordMoreBtn.hidden = true;
+          wordVersesList.innerHTML = '';
+          wordFormsList.innerHTML = '';
+          wordCurrentLiteral = null;
+          wordCurrentNorm = sentenceNormalize(raw);
+          wordLast = null;
+          Promise.all([loadWordCountMap(), loadWordIndex().catch(function () { return null; }), loadAnalyzerLemmas()])
+            .then(function (res) {
+              if (token !== wordPageToken) return;
+              var countMap = res[0];
+              buildAnalyzerRootIndex();
+              var canon = wordCanonicalize(raw, countMap);
+              var resolved = wordPageResolveWord(canon.literal, canon.firstOrig);
+              renderWordPage(canon, resolved, token);
+            })
+            .catch(function () {
+              if (token !== wordPageToken) return;
+              wordLoadingEl.hidden = true;
+              wordErrorEl.hidden = false;
+              wordTitleEl.textContent = raw;
+            });
+        }
+
+        function wordHandleHash() {
+          if (wordHashSetting) { wordHashSetting = false; return; }
+          var h = location.hash || '';
+          if (h.indexOf('#word/') === 0) {
+            var w = '';
+            try { w = decodeURIComponent(h.slice(6)); } catch (e) { w = h.slice(6); }
+            if (!w) return;
+            /* حدثا هاش متلاحقين لنفس الكلمة (دفع ثم تغيّر) لا
+               يعيدا العرض — الصفحة المعروضة هي نفس الكلمة. */
+            if (!wordView.hidden && wordCurrentNorm && sentenceNormalize(w) === wordCurrentNorm) return;
+            openWordPage(w, { fromHash: true });
+            return;
+          }
+          if (!wordView.hidden) wordRestoreReturn();
+        }
+
+        function wordCheckInitialHash() {
+          var h = location.hash || '';
+          if (h.indexOf('#word/') === 0) {
+            var w = '';
+            try { w = decodeURIComponent(h.slice(6)); } catch (e) { w = h.slice(6); }
+            if (w) openWordPage(w, { fromHash: true });
+          }
+        }
+        /* WORDPAGE-END */
+
         chips.forEach(function (chip) {
           chip.addEventListener('click', function () {
             if (anyViewOpen()) showHome(false);
@@ -6121,6 +6788,18 @@
         sentenceBtn.addEventListener('click', openSentence);
         sentenceRunBtn.addEventListener('click', runSentenceSearch);
         sentenceMoreBtn.addEventListener('click', renderSentenceBatch);
+        /* صفحة الكلمة (المرحلة 3): زر الرجوع يعود بتاريخ المتصفح
+           حين دُفع الهاش من التطبيق (فيعيد معالج الهاش عرض العودة)،
+           ويعود مباشرةً لعرض العودة حين فُتحت الصفحة من رابط عميق. */
+        wordBackBtn.addEventListener('click', function () {
+          if (!wordCameFromHash) {
+            history.back();
+          } else {
+            wordRestoreReturn();
+          }
+        });
+        wordMoreBtn.addEventListener('click', renderWordVersesBatch);
+        window.addEventListener('hashchange', wordHandleHash);
         sentenceSingleBtn.addEventListener('click', function () {
           if (!sentenceSingleWord) return;
           if (anyViewOpen()) showHome(false);
@@ -6243,6 +6922,8 @@
           if (input.value.trim()) renderResults(input.value);
           if (!browseView.hidden) renderBrowse();
           if (!compareView.hidden) renderCompare();
+          /* رابط عميق لصفحة الكلمة (#word/…) يُفتح بعد تحميل الجذور */
+          wordCheckInitialHash();
         }
 
         function showLoadError() {

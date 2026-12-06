@@ -21,7 +21,7 @@
 //     the substring proof for every displayed meaning, the five report
 //     roots, and the unchanged edited meanings of كتب and حكم.
 //   - wiring: the quoted section, the «اقرأ النص كامل» link target
-//     (lexicon-card-<index>), and the SW v31 bump.
+//     (lexicon-card-<index>), and the SW v32 bump (Stage 3 word page).
 // Usage: node scripts/test-quoted-meanings.mjs — exit 0 on success.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -301,7 +301,7 @@ for (const [marker, label] of [
   check(html.includes(marker), 'ربط الواجهة: ' + label + ' مفقود (' + marker + ')');
 }
 for (const f of ['sw.js', 'assets/sw.js']) {
-  check(readFileSync(join(ROOT, f), 'utf8').includes('arumah-static-v31'), f + ' على v31');
+  check(readFileSync(join(ROOT, f), 'utf8').includes('arumah-static-v32'), f + ' على v32');
 }
 
 console.log(`test-quoted-meanings: ${checks} checks, ${failures} failures`);
