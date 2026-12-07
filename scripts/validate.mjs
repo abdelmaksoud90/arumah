@@ -2064,8 +2064,8 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     if (sw.includes('data/meanings.json')) {
       errors.push(`${mWhere}: data/meanings.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!sw.includes('arumah-static-v32')) {
-      errors.push(`${mWhere}: Service Worker ما زال v31 — لازم v32 بعد صفحة الكلمة (المرحلة 3)`);
+    if (!sw.includes('arumah-static-v34')) {
+      errors.push(`${mWhere}: Service Worker ليس v34 — لازم v34 بعد نشر المرحلة 4`);
     }
   } catch (e) {
     errors.push(`${mWhere}: تعذّر فحص واجهة المعاني/التوثيق (${e.message})`);
@@ -2267,8 +2267,8 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
     if (swjs.includes('data/analyzer-lemmas.json')) {
       errors.push(`${anWhere}: data/analyzer-lemmas.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!swjs.includes('arumah-static-v32')) {
-      errors.push(`${anWhere}: Service Worker ما زال v31 — لازم v32 بعد صفحة الكلمة (المرحلة 3)`);
+    if (!swjs.includes('arumah-static-v34')) {
+      errors.push(`${anWhere}: Service Worker ليس v34 — لازم v34 بعد نشر المرحلة 4`);
     }
   } catch (e) {
     errors.push(`${anWhere}: تعذّر فحص واجهة/نواة المحلل في index.html (${e.message})`);
@@ -2297,7 +2297,7 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
       ['id="wordMoreBtn"', 'زر «المزيد» في صفحة الكلمة'],
       ['id="wordBackBtn"', 'زر الرجوع في صفحة الكلمة'],
       ['function openWordPage', 'دالة فتح صفحة الكلمة openWordPage'],
-      ['function wordPageResolveWord', 'مسار (أ)/(ب)/(ج) wordPageResolveWord'],
+      ['function wordPageResolveWord', 'مسار (أ)/(ب)/(د)/(ج) wordPageResolveWord'],
       ['function wordCountDisplay', 'دالة سطر العدّ wordCountDisplay (صفر بلا رقم)'],
       ['function wordDisplayWeight', 'دالة وزن «بعد شيل ال» wordDisplayWeight'],
       ['function wordQuranFormTokenCount', 'دالة عدّ صيغ الجذر wordQuranFormTokenCount'],
@@ -2359,6 +2359,6 @@ console.log(`  المعاني: ${meaningsStats.total} جذرًا — ${meaningsS
 console.log(`  المحلل الصرفي: ${analyzerStats.lemmas} لفظًا في ${analyzerStats.keys} مفتاحًا (${analyzerStats.multiKeys} متعدد الألفاظ) — كل سجل [pos, pattern, root] وجذره موجود — وتغطية محلَّلة ${analyzerStats.coveragePct}% من صيغ القرآن المختلفة (≥95% فيُعرض الرقم الحقيقي بدل «تحليل تقريبي») وثابتها في index.html يطابق ملف التغطية — وجدول الأوزان الصارم للمحلل ${analyzerStats.strictWeights} وزنًا (الـ42 الصارمة + ${analyzerStats.extraWeights} للمحلل فقط) — وخريطة الألفاظ تُجلب كسولًا ولا تُحفَظ مسبقًا في Service Worker.`);
 console.log(`  صياغة الأعداد واتجاه النص: دالة arabicCount واحدة تحكم كل الأعداد في الموقع (1 «X واحد»، 2 «Xان»، 3–10 جمع، 11+ مفرد منصوب)، ولا صياغة قديمة خاطئة في index.html — وكل اقتباس يُمرَّر عبر applyBidi: اللاتيني الأغلب dir="ltr" ومحاذاة يسار، والعربي يبقى RTL.`);
 console.log(`  البحث بالجملة: زر «البحث بالجملة» بجانب البحث بالكلمة يفتح خانة كبيرة وتبديل «كل الكلمات» — الفهرس يُبنى مرة واحدة عند أول بحث من data/quran.json (6,236 آية) ويُحفظ في الذاكرة؛ التطبيع للمطابقة فقط في الذاكرة (تشكيل/شدة/وقف/ترقيم تُزال، همزات موحّدة) والنص المعروض والمحفوظ يبقى حرفيًا بالتشكيل؛ كل نتيجة آية بنصها الأصلي والكلمات المطابقة متظللة ومرجعها بصيغة قسم الآيات، وأول 20 آية مع «أظهر المزيد»؛ كل كلمة لها جذر قابلة للضغط عبر المحلل نفسه؛ والكلمة الواحدة تُحوَّل على البحث بالكلمة، والنتيجة الفارغة «مفيش آية فيها الجملة دي» مع اقتراح كلمات أقل.`);
-console.log(`  صفحة الكلمة: هاش #word/<الرسم الحرفي> (تشكيل منزوع، ة محفوظة) — مسار (أ)/(ب)/(ج) في الصفحة فقط بلا لمس للمحلل أو الأوزان — سطر الصيغ «صيغ من نفس الجذر في المصحف» يظهر دون 5 فقط، وبلا كلمة «الأشيع» إطلاقًا — والعدّ مباشر على نص الآيات من data/quran.json، وأول 20 آية مع «المزيد» — والعدّ صفر يعرض «مش واردة في المصحف بالرسم ده» بلا رقم وبلا رسالة مكررة — والوزن «فعلة (بعد شيل ال)» للكلمات البادئة بـ«ال» حين ينطبق الشرط — وصيغ «صيغ وردت في القرآن» بعدّ 0 نص عادي لا لينك.`);
+console.log(`  صفحة الكلمة: هاش #word/<الرسم الحرفي> (تشكيل منزوع، ة محفوظة) — مسار (أ)/(ب)/(د)/(ج) في الصفحة فقط بلا لمس للمحلل أو الأوزان — سطر الصيغ «صيغ من نفس الجذر في المصحف» يظهر دون 5 فقط، وبلا كلمة «الأشيع» إطلاقًا — والعدّ مباشر على نص الآيات من data/quran.json، وأول 20 آية مع «المزيد» — والعدّ صفر يعرض «مش واردة في المصحف بالرسم ده» بلا رقم وبلا رسالة مكررة — والوزن «فعلة (بعد شيل ال)» للكلمات البادئة بـ«ال» حين ينطبق الشرط — وصيغ «صيغ وردت في القرآن» بعدّ 0 نص عادي لا لينك.`);
 console.log('✓ صفر أخطاء — الجذور الموثّقة مكتملة: root و gloss، و3 senses (source/text/quote/quoteType) لكل جذر، وكل form مكتمل، وtimeline من 4 محطات (era/meaning/source/quote/quoteType)، وquranCount رقم، ولا حقل فارغ، ولا معنى أو محطة منسوبة لمعجم بدون quote، وكل quoteType قيمته «حرفي» أو «بالمعنى» ولا ادّعاء حرفي بلا نصّ. والجذور الأساسية سليمة البنية (root وletters وkind) بلا أي محتوى مولّد — وquranCount فيها، حيث وُجد، رقم مستورد من «المدوّنة القرآنية».');
 process.exit(0);

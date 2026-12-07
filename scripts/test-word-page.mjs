@@ -6,8 +6,9 @@
 // data/roots.json — فيُختبر الكود المشحون نفسه لا نسخة منه.
 //
 // ما يُفحص: البوابة الإلزامية كاملة (195 توكن «اة» / 11 جذرًا،
-// 103 توكنًا عبر (ب) / 5 جذور، أعلى الصيغ، الحلّ 8/8، الفرق 27
-// توكنًا عن المحلل بلا أي جسيم/ضمير يكسب جذرًا، مفاتيح (ب) الـ13)،
+// 103 توكنًا عبر (ب) / 5 جذور، أعلى الصيغ، الحلّ 8/8، الفرق 0
+// توكنًا عن المحلل (المرحلة ٤: كان 27 قبل توحيد المحلل وصفحة
+// الكلمة بخطوة (٢أ)) بلا أي جسيم/ضمير يكسب جذرًا، مفاتيح (ب) الـ13)،
 // وأرقام القبول (صلاة 2/1، الصلاة 58/55، كتب 23/21، زكاة 2/2،
 // الزكاة 26/26، كتاب 47/46، زكوه 0/0)، وسلوك المكتوبة «زكاه»
 // (بالهاء) — تُقابَل بتوكنات «زكاة» وتعرض «زكاة» بجذر ز-ك-و —
@@ -112,7 +113,7 @@ vm.runInContext(extractCore('WORDPAGE'), ctx);
 
 const {
   sentenceNormalize, sentenceTokenizeVerse,
-  analyzerAnalyzeWord, analyzerNormalize, analyzerBuildRootIndex,
+  analyzerAnalyzeWord, analyzerNormalize, analyzerBuildRootIndex, analyzerDirectWithHamza,
   arabicCount, COUNT_FORMS,
   wordLiteralSpelling, wordPageResolveWord, buildWordCountMap, wordCanonicalize,
   buildWordRootGroups, wordTopForms, wordCountLine, wordCountDisplay, wordDisplayWeight,
@@ -150,6 +151,7 @@ check(!html.includes('الأشيع'.replace('ي', 'ي')), 'فحص ثانٍ: لا
 // — خريطة العدّ (من الكود المشحون نفسه) —
 console.log('\n— خريطة العدّ وأرقام القبول —');
 const countMap = buildWordCountMap(quran.verses);
+ctx.wordCountMap = countMap; // خريطة العدّ التي يقرأها wordPageResolveWord لقيد تحليل التوأم في (د) (§21) — بلا هذا السطر يبقى wordCountMap null فيتخطّى تحليل التوأم (أمان).
 check(countMap.size === 14650, `خريطة العدّ فيها ${countMap.size} صيغة مطبعة مميزة (المتوقع 14,650 — الصيغ المطبعة لا الصيغ العارية)`);
 const accept = [
   ['زكاة', 2, 2], ['الزكاة', 26, 26], ['صلاة', 2, 1], ['الصلاة', 58, 55],
@@ -366,6 +368,7 @@ const diff = [];
 const diffByPair = new Map();
 let particleGain = 0;
 let bParticle = 0;
+let dTokens = 0;
 let totalTokens = 0;
 let oldRooted = 0;
 const groups = buildWordRootGroups(countMap);
@@ -392,6 +395,7 @@ for (const ref of Object.keys(quran.verses)) {
       kk.count++; bKeys.set(res.key, kk);
       if (anOld.kind === 'particle' || anOld.kind === 'unknown') bParticle++;
     }
+    if (res.via === 'd') dTokens++;
     if (literal.endsWith('اة')) aeByRoot.set(newRoot, (aeByRoot.get(newRoot) || 0) + 1);
   }
 }
@@ -399,8 +403,8 @@ check(totalTokens === 78245, `التوكنات القابلة للمطابقة: 
 let aeTotal = 0;
 for (const c of aeByRoot.values()) aeTotal += c;
 check(aeTotal === 195, `(i) توكنات «اة» بالرسم الحرفي: ${aeTotal} (المتوقع 195)`);
-check(aeByRoot.size === 11, `(i) جذور «اة»: ${aeByRoot.size} (المتوقع 11)`);
-const aeExpect = new Map([['ص-ل-و', 67], ['ل-ح-و', 63], ['ز-ك-و', 32], ['و-ر-ي', 18], ['ح-ي-و', 8], ['غ-د-و', 2], ['ت-ق-ي', 1], ['ز-ج-و', 1], ['ش-ك-و', 1], ['ن-ج-و', 1], ['م-ن-ن', 1]]);
+check(aeByRoot.size === 10, `(i) جذور «اة»: ${aeByRoot.size} (المتوقع 10 — ل-ح-و اختفت بعد المرحلة ٤، فصارت «الحياة» 63 إلى ح-ي-و)`);
+const aeExpect = new Map([['ص-ل-و', 67], ['ز-ك-و', 32], ['و-ر-ي', 18], ['ح-ي-و', 71], ['غ-د-و', 2], ['ت-ق-ي', 1], ['ز-ج-و', 1], ['ش-ك-و', 1], ['ن-ج-و', 1], ['م-ن-ن', 1]]);
 for (const [r, c] of aeExpect) {
   check(aeByRoot.get(r) === c, `(i) «اة» لـ${r}: ${aeByRoot.get(r)} (المتوقع ${c})`);
 }
@@ -421,15 +425,16 @@ for (const k of expectKeys) {
 check(JSON.stringify(gotKeys) === JSON.stringify([...expectKeys].sort()), '(vi) مجموعة مفاتيح (ب) مطابقة تمامًا بلا زيادة ولا نقص');
 check(bParticle === 0, `(v) توكنات (ب) وهي حرف/unknown عند المحلل: ${bParticle} (المتوقع 0)`);
 check(particleGain === 0, `(v) جسيم/ضمير كسب جذرًا: ${particleGain} (المتوقع 0)`);
-check(diff.length === 27, `(v) الفرق عن المحلل: ${diff.length} توكن (المتوقع 27)`);
-check(diffByPair.get('ل-ز-ك ← ز-ك-و') === 26, `(v) ل-ز-ك ← ز-ك-و: ${diffByPair.get('ل-ز-ك ← ز-ك-و')} (المتوقع 26)`);
-check(diffByPair.get('و-ز-ي ← ز-ك-و') === 1, `(v) و-ز-ي ← ز-ك-و: ${diffByPair.get('و-ز-ي ← ز-ك-و')} (المتوقع 1)`);
+check(dTokens === 0, `(د) توكنات آيات حلّت عبر (د): ${dTokens} (المتوقع 0 — (أ) تسبقها لدعوة/إخوة، والباقي بلا توأم «اه» في الفهرس)`);
+check(diff.length === 0, `(v) الفرق عن المحلل: ${diff.length} توكن (المتوقع 0 — توحيد المرحلة ٤، كان 27 قبلها)`);
+check(diffByPair.get('ل-ز-ك ← ز-ك-و') === undefined, `(v) ل-ز-ك ← ز-ك-و: غائب من الفرق (كان 26 قبل المرحلة ٤)`);
+check(diffByPair.get('و-ز-ي ← ز-ك-و') === undefined, `(v) و-ز-ي ← ز-ك-و: غائب من الفرق (كان 1 قبل المرحلة ٤)`);
 const zakahDiff = diff.filter((d) => d.literal === 'الزكاة');
-check(zakahDiff.length === 26 && zakahDiff.every((d) => d.old === 'ل-ز-ك' && d.nw === 'ز-ك-و'),
-  '(v) الـ26 توكنًا كلها «الزكاة» ل-ز-ك ← ز-ك-و');
+check(zakahDiff.length === 0,
+  '(v) «الزكاة»: لا توكن في الفرق — المحلل وصفحة الكلمة متفقان على ز-ك-و');
 const wazakah = diff.find((d) => d.literal === 'وزكاة');
-check(!!wazakah && wazakah.ref === '19:13' && wazakah.old === 'و-ز-ي' && wazakah.nw === 'ز-ك-و',
-  `(v) التوكن الـ27: «وزكاة» 19:13 و-ز-ي ← ز-ك-و (الفعلي: ${wazakah ? wazakah.ref + ' ' + wazakah.old + ' ← ' + wazakah.nw : 'غائب'})`);
+check(!wazakah,
+  '(v) «وزكاة» 19:13: لا توكن في الفرق — المحلل وصفحة الكلمة متفقان على ز-ك-و');
 
 // — (iii) أعلى الصيغ —
 console.log('\n— (iii) أعلى الصيغ —');
@@ -527,6 +532,261 @@ check(!html.includes("dvMore.textContent = 'عرض الباقي';"), 'لا إس�
 check(!html.includes("(dedupedLemmas.length > 12 ? 'عرض الباقي ('"), 'الصيغة القديمة غير المشروطة لباقي المشتقات زالت (كانت تكتب باقيًا سالبًا حين لا باقي)');
 check(html.includes('.verses-more-btn[hidden] { display: none; }'), 'قاعدة CSS .verses-more-btn[hidden] ما زالت موجودة (الإخفاء بصري حقيقي)');
 check(html.includes('if (remaining > 0) {'), 'ظهور #wordMoreBtn ما زال مشروطًا بـ remaining > 0 — فلا «المزيد (0)» ولا سالب في نصه');
+
+// — تعديلات ما قبل الإقفال (3): خطوة (د) + شرط زر «صفحة الكلمة»
+// + الجملة أحادية الكلمة —
+// (د) في الحلّ (wordPageResolveWord): الصيغة العارية تنتهي بـ«وة»؟
+// بدّلها بـ«اة»، طبّع، وجرّب الفهرس. (د) في التقويم
+// (wordCanonicalize): جرّب توأم «اة» في خريطة الآيات — وُجد
+// فالعنوان والعدّ والآيات منه، وإلا تُعرض الكلمة كما كُتبت بعدّ صفر.
+// الترتيب الجديد (أ)/(ب)/(د)/(ج)؛ والمحلل والأوزان بلا مساس.
+console.log('\n— تعديلات ما قبل الإقفال (3): خطوة (د) — البوابة —');
+// إعادة قياس مستقلة من البيانات الحقيقية نفسها: الصيغ الحرفية
+// المميزة المنتهية بـ«اة» في المصحف 23 (195 توكنًا)، منها 13 لها
+// توأم «وة» في الفهرس و10 بلا توأم؛ ومفاتيح الفهرس المنتهية
+// بـ«وه» 143، منها 3 لها توأم «اه» في الفهرس بلا أي تعارض جذر.
+const aeFormsD = new Map();
+for (const ref of Object.keys(quran.verses)) {
+  const tok = sentenceTokenizeVerse(quran.verses[ref]);
+  for (const t of tok.tokens) {
+    if (t.word < 0) continue;
+    const lit = wordLiteralSpelling(t.text);
+    if (lit.endsWith('اة')) aeFormsD.set(lit, (aeFormsD.get(lit) || 0) + 1);
+  }
+}
+check(aeFormsD.size === 23, `(د) صيغ «اة» حرفية مميزة في المصحف: ${aeFormsD.size} (المتوقع 23)`);
+let aeWithTwin = 0, aeWithoutTwin = 0;
+for (const lit of aeFormsD.keys()) {
+  const twinKey = analyzerNormalize(lit.slice(0, -2) + 'وة');
+  if (Object.prototype.hasOwnProperty.call(wordIndex, twinKey)) aeWithTwin++; else aeWithoutTwin++;
+}
+check(aeWithTwin === 13 && aeWithoutTwin === 10, `(د) من الـ23: ${aeWithTwin} لها توأم «وة» في الفهرس و${aeWithoutTwin} بلا توأم (المتوقع 13/10)`);
+const wahKeys = Object.keys(wordIndex).filter((k) => k.endsWith('وه'));
+check(wahKeys.length === 143, `(د) مفاتيح الفهرس المنتهية بـ«وه»: ${wahKeys.length} (المتوقع 143)`);
+let wahTwinPairs = 0, wahConflicts = 0;
+const wahPairsFound = [];
+for (const k of wahKeys) {
+  const twin = k.slice(0, -2) + 'اه';
+  if (Object.prototype.hasOwnProperty.call(wordIndex, twin)) {
+    wahTwinPairs++;
+    wahPairsFound.push(k + '/' + twin + ' ' + wordIndex[k]);
+    if (wordIndex[twin] !== wordIndex[k]) wahConflicts++;
+  }
+}
+check(wahTwinPairs === 3, `(د) من مفاتيح «وه» الـ143: ${wahTwinPairs} لها توأم «اه» في الفهرس (${wahPairsFound.join('، ')}) (المتوقع 3)`);
+check(wahConflicts === 0, `(د) تعارض جذر بين توأم «وه»/«اه»: ${wahConflicts} (المتوقع 0)`);
+
+// — جدول التوائم الـ13: الكلمة المكتوبة بـ«وة» → تقويمها عبر (د)
+// إلى صيغة «اة» القرآنية بعدّها وجذرها. الـ12 الأولى تعمل؛
+// والثالثة عشرة «صلوة» حالة خاصة (انظر التعليق تحتها).
+console.log('\n— تعديلات ما قبل الإقفال (3): جدول التوائم الـ13 —');
+const twins13 = [
+  ['الصلوة', 'الصلاة', 58, 'ص-ل-و'], ['الزكوة', 'الزكاة', 26, 'ز-ك-و'],
+  ['بالغدوة', 'بالغداة', 2, 'غ-د-و'], ['كمشكوة', 'كمشكاة', 1, 'ش-ك-و'],
+  ['النجوة', 'النجاة', 1, 'ن-ج-و'], ['والصلوة', 'والصلاة', 3, 'ص-ل-و'],
+  ['بالصلوة', 'بالصلاة', 3, 'ص-ل-و'], ['للصلوة', 'للصلاة', 1, 'ص-ل-و'],
+  ['زكوة', 'زكاة', 2, 'ز-ك-و'], ['والزكوة', 'والزكاة', 2, 'ز-ك-و'],
+  ['وزكوة', 'وزكاة', 1, 'ز-ك-و'], ['للزكوة', 'للزكاة', 1, 'ز-ك-و'],
+];
+for (const [typed, twin, tc, root] of twins13) {
+  const c = wordCanonicalize(typed, countMap);
+  const r = wordPageResolveWord(c.literal, c.firstOrig);
+  const d = directCount(twin);
+  check(c.literal === twin && c.count === tc && c.count === d.tokens && c.verses.length === d.verses && r.root === root,
+    `«${typed}» → «${c.literal}» ${c.count} في ${c.verses.length} آية، جذر ${r.root} (عبر ${r.via}) — المتوقع «${twin}» ${tc}، ${root}`);
+}
+check(wordCanonicalize('الصلوة', countMap).verses.length === 55, '«الصلوة» → «الصلاة» في 55 آية (المتوقع 55)');
+check(wordCanonicalize('الزكوة', countMap).verses.length === 26, '«الزكوة» → «الزكاة» في 26 آية (المتوقع 26)');
+const twins12Total = twins13.reduce((s, [, , tc]) => s + tc, 0);
+check(twins12Total === 101, `مجموع عدّ التوائم الـ12 العاملة: ${twins12Total} (المتوقع 101 — والـ103 الكلي = 101 + «صلاة» 2 التي لا تصلها «صلوة» المكتوبة)`);
+// الحالة الخاصة «صلوة»: البحث المباشر في خريطة العدّ يطابقها
+// بتوكن «صَلُّوهُ» 69:31 (تطبيع ة/ه يوحّدهما) قبل أن تصل (د) —
+// فتُقابَل بـ«صلوه» 1 توكن لا بـ«صلاة» 2. سلوك سابق لـ(د) لا
+// تسبّبه (د) ولا تغيّره؛ والكلمة بـ«ال» («الصلوة») تعمل عبر (د).
+const quirk = wordCanonicalize('صلوة', countMap);
+check(quirk.literal === 'صلوه' && quirk.count === 1 && quirk.verses.length === 1 && quirk.verses[0] === '69:31',
+  `«صلوة» المكتوبة: تُقابَل بـ«صلوه» ${quirk.count} توكن في ${quirk.verses[0]} («صَلُّوهُ») — سلوك سابق لـ(د)`);
+const quirkR = wordPageResolveWord(quirk.literal, quirk.firstOrig);
+check(quirkR.root === 'ص-ل-و' && quirkR.via === 'a', `«صلوه» (69:31): الجذر ص-ل-و (عبر ${quirkR.via})`);
+
+// — الجذور التي وحّدتها (د) بتحليل التوأم (§21): الصيغة «وة»
+// كانت تُحلّ عبر المحلل إلى جذر يختلف عن جذر توأمها «اة»
+// (فالتقويم إلى «اة» كان يبدّل الجذر)؛ بعد التعديل تحلّ (د)
+// نفسها — بتحليل التوأم — إلى جذر التوأم مباشرة، فيتفق
+// الحلّ المباشر مع حلّ التقويم. القائمة هنا تقيس الاتفاق
+// (قبل التعديل كان «قبل» يختلف عن «بعد» في هذه التسع).
+// العاشرة «مزجوة»: المحلل على «وة» يعطي ز-ج-و أصلًا —
+// فهي توحيد بلا تصحيح (الجذر نفسه قبل وبعد).
+console.log('\n— §21: الجذور التي وحّدتها (د) بتحليل التوأم —');
+let unifiedD = [];
+for (const [aeLit] of [...aeFormsD.entries()].sort((a, b) => b[1] - a[1])) {
+  const waLit = aeLit.slice(0, -2) + 'وة';
+  const r = wordPageResolveWord(waLit, waLit);
+  const c = wordCanonicalize(waLit, countMap);
+  const afterR = wordPageResolveWord(c.literal, c.firstOrig);
+  const anWa = analyzerAnalyzeWord({ orig: waLit, norm: analyzerNormalize(waLit) }, wordIndex, ctx.analyzerRootIndex, lemmaMap);
+  if (r.root === afterR.root && r.via === 'd') unifiedD.push({ waLit, aeLit, root: r.root, analyzer: anWa.kind === 'root' ? anWa.recorded : null });
+}
+check(unifiedD.length === 10, `كلمات وحّدت (د) جذرها مع توأمها: ${unifiedD.length} (المتوقع 10 — 9 تصحيح + «مزجوة» كانت متطابقة أصلًا)`);
+const corrExpect = [
+  ['الحيوة', 'ح-ي-و', 'ح-ي-ه'], ['التوروة', 'و-ر-ي', 'و-ر-أ'],
+  ['حيوة', 'ح-ي-و', 'ح-ي-ه'], ['بالحيوة', 'ح-ي-و', 'ح-ي-ه'],
+  ['والتوروة', 'و-ر-ي', 'و-ر-أ'], ['تقوة', 'ت-ق-ي', 'ق-و-ه'],
+  ['بالتوروة', 'و-ر-ي', 'و-ر-أ'], ['ومنوة', 'م-ن-ن', 'ن-و-ه'],
+  ['والحيوة', 'ح-ي-و', 'ح-ي-ه'], ['مزجوة', 'ز-ج-و', 'ز-ج-و'],
+];
+for (const [w, unified, anRoot] of corrExpect) {
+  const f = unifiedD.find((x) => x.waLit === w);
+  check(!!f && f.root === unified && f.analyzer === anRoot,
+    `«${w}»: المحلل على «وة» يعطي ${anRoot} — و(د) توحّد إلى ${unified}${f ? '' : ' — غائبة من قائمة التوحيد!'}`);
+}
+
+// — القبول: الملصوقة، والعائق، والثلاث بلا توأم —
+console.log('\n— تعديلات ما قبل الإقفال (3): القبول — الملصوقة والعائق والبلا توأم —');
+const pasted = wordCanonicalize('ٱلصَّلَوٰةَ', countMap);
+const pastedR = wordPageResolveWord(pasted.literal, pasted.firstOrig);
+check(pasted.literal === 'الصلاة' && pasted.count === 58 && pasted.verses.length === 55 && pastedR.root === 'ص-ل-و',
+  `الملصوقة «ٱلصَّلَوٰةَ» → «${pasted.literal}» ${pasted.count} في ${pasted.verses.length} آية، جذر ${pastedR.root} — ليست صفحة صفر`);
+// العائق السابق (§21: حُلّ): «الغدوة» و«المشكوة» — توأماهما
+// «الغداة»/«المشكاة» ليسا توكني آية (الصيغتان في الآيات
+// «بالغداة» 2 و«كمشكاة» 1)، فلا (د) في التقويم ولا (د) في الحلّ
+// تجدانهما في الفهرس. التعديل: (د) تحلّل التوأم نفسه بالمحلل
+// حين تكون الكلمة خارج خريطة العدّ (عدّ صفر) — فالجذر يصحّح
+// والعدّ يبقى صفرًا والرسم كما كُتب.
+const ghadwa = wordCanonicalize('الغدوة', countMap);
+check(ghadwa.count === 0 && ghadwa.verses.length === 0 && ghadwa.literal === 'الغدوة',
+  '«الغدوة»: 0 توكن — تعرض كما كُتبت (توأمها «الغداة» ليست توكن آية)');
+const ghadwaR = wordPageResolveWord(ghadwa.literal, ghadwa.firstOrig);
+check(ghadwaR.root === 'غ-د-و' && ghadwaR.via === 'd', `«الغدوة»: الجذر غ-د-و عبر تحليل التوأم (${ghadwaR.via}) — الجذر كما هو، والعدّ صفر`);
+const mashkwa = wordCanonicalize('المشكوة', countMap);
+check(mashkwa.count === 0 && mashkwa.verses.length === 0 && mashkwa.literal === 'المشكوة',
+  '«المشكوة»: 0 توكن — تعرض كما كُتبت (توأمها «المشكاة» ليست توكن آية)');
+const mashkwaR = wordPageResolveWord(mashkwa.literal, mashkwa.firstOrig);
+check(mashkwaR.root === 'ش-ك-و' && mashkwaR.via === 'd', `«المشكوة»: الجذر ش-ك-و عبر تحليل التوأم (${mashkwaR.via}) — صُحّح من ش-ك-ه، والعدّ صفر`);
+// المقابلان بالبادئة يعملان — فالآلية سليمة والعائق في الصيغة العارية فقط.
+check(wordCanonicalize('بالغدوة', countMap).literal === 'بالغداة' && wordCanonicalize('بالغدوة', countMap).count === 2,
+  '«بالغدوة» → «بالغداة» 2 — تعمل عبر (د) (فالعائق في «الغدوة» العارية فقط)');
+check(wordCanonicalize('كمشكوة', countMap).literal === 'كمشكاة' && wordCanonicalize('كمشكوة', countMap).count === 1,
+  '«كمشكوة» → «كمشكاة» 1 — تعمل عبر (د) (فالعائق في «المشكوة» العارية فقط)');
+// الثلاث بلا توأم — كما هي اليوم.
+const noTwin = [['قوة', 'قوة', 19, 17, 'ق-و-ه', 'c'], ['دعوة', 'دعوة', 4, 4, 'د-ع-و', 'a'], ['إخوة', 'إخوة', 4, 4, 'أ-خ-و', 'a']];
+for (const [typed, lit, tc, vc, root, via] of noTwin) {
+  const c = wordCanonicalize(typed, countMap);
+  const r = wordPageResolveWord(c.literal, c.firstOrig);
+  check(c.literal === lit && c.count === tc && c.verses.length === vc && r.root === root && r.via === via,
+    `«${typed}»: «${c.literal}» ${c.count} في ${c.verses.length} آية، جذر ${r.root} (عبر ${r.via}) — كما اليوم، بلا تغيير`);
+}
+check(analyzerDirectWithHamza(analyzerNormalize('قاه'), wordIndex) == null,
+  '«قوة»: توأم (د) «قاه» ليس في الفهرس — فلا تغيير');
+check(analyzerDirectWithHamza(analyzerNormalize('دعاه'), wordIndex) === 'د-ع-و',
+  '«دعوة»: توأم (د) «دعاه» في الفهرس بجذر د-ع-و نفسه — فلا تغيير حتى لو وصلت إليه (د)');
+check(analyzerDirectWithHamza(analyzerNormalize('اخاه'), wordIndex) === 'أ-خ-و',
+  '«إخوة»: توأم (د) «اخاه» في الفهرس بجذر أ-خ-و نفسه — فلا تغيير حتى لو وصلت إليه (د)');
+
+// — شرط زر «صفحة الكلمة» (التعديل 1) والجملة أحادية الكلمة (التعديل 2) —
+console.log('\n— تعديلات ما قبل الإقفال (3): شرط الزر والجملة أحادية الكلمة —');
+check(wordIsSingleWord('صلاة') === true, '«صلاة» كلمة واحدة — الزر يظهر');
+check(wordIsSingleWord('الحمد لله') === false, '«الحمد لله» ليست كلمة واحدة — لا زر');
+check(wordIsSingleWord('الحمد لله رب العالمين') === false, '«الحمد لله رب العالمين» ليست كلمة واحدة — لا زر');
+check(wordIsSingleWord('') === false, 'بحث فارغ — لا زر');
+check(wordIsSingleWord('  ') === false, 'مسافات فقط — لا زر');
+check(wordIsSingleWord('  صلاة  ') === true, '«  صلاة  » (بمسافات حولها) كلمة واحدة بعد التقليم — الزر يظهر');
+check(html.includes('if (wordIsSingleWord(query)) {'), 'شرط الزر في renderResults على النص الخام query — لا على المطبَّع');
+check(!html.includes('if (!/\\s/.test(q.trim()))'), 'الشرط القديم على المطبَّع زال من index.html');
+// الدليل على أن الشرط القديم كان واهيًا: compact يشيل المسافات
+// كلها — فـ«الحمد لله» المطبَّعة بلا مسافة أصلًا، وكان الزر يظهر للجمل.
+vm.runInContext(extractFunction(html, 'normalizeArabic'), ctx);
+vm.runInContext(extractFunction(html, 'compact'), ctx);
+check(ctx.compact('الحمد لله') === 'الحمدلله', 'compact(«الحمد لله») = «الحمدلله» — بلا مسافة: فالشرط القديم !/\\s/.test(q.trim()) كان دائم الصواب');
+check(html.includes('sentenceSingleWord = wordLiteralSpelling(sentenceInput.value.trim());'),
+  'الكلمة المسلَّمة من الجملة أحادية الكلمة هي wordLiteralSpelling(sentenceInput.value.trim()) — الرسم الحرفي لا التوكن المطبَّع');
+check(!html.includes('sentenceSingleWord = qwords[0];'), 'الإسناد القديم من التوكن المطبَّع زال');
+check(wordLiteralSpelling('صَلاة') === 'صلاة', 'الرسم الحرفي «صَلاة» (بتشكيل) → «صلاة» — زر الجملة يبقى «صفحة الكلمة: صلاة»');
+
+// — علامات (د) في الكود —
+console.log('\n— تعديلات ما قبل الإقفال (3): علامات (د) في الكود —');
+check(html.includes("if (bare.length >= 2 && bare.slice(-2) === 'وة')"), '(د) في الحلّ والتقويم: شرط الصيغة العارية المنتهية بـ«وة»');
+check(html.includes("var twinLitD = bare.slice(0, -2) + 'اة';"), '(د) في الحلّ: توأم «اة» من الصيغة العارية');
+check(html.includes("var candD = analyzerNormalize(twinLitD);"), '(د) في الحلّ: طبّع التوأم');
+check(html.includes("if (wordCountMap && !wordCountMap.has(sentenceNormalize(literal)))"), '(د) في الحلّ: تحليل التوأم مقيَّد بالكلمات خارج خريطة العدّ (عدّ صفر)');
+check(html.includes("if (idxD) return { root: idxD, via: 'd', key: candD, weight: an.weight };"), '(د) في الحلّ: وُجد فالجذر منه عبر via=d');
+check(html.includes("var twin = countMap.get(sentenceNormalize(bare.slice(0, -2) + 'اة'));"), '(د) في التقويم: توأم «اة» في خريطة الآيات');
+check(html.includes('مسار (أ)/(ب)/(د)/(ج)'), 'تعليق المسار يذكر الترتيب الجديد (أ)/(ب)/(د)/(ج)');
+check(!html.includes('الأشيع'), 'كلمة «الأشيع» غائبة من index.html كله');
+
+// — §21: تصحيح جذر الصيغة العارية «وة» بتحليل التوأم —
+console.log('\n— §21: تصحيح جذر الصيغة العارية «وة» بتحليل التوأم —');
+// البوابة: المحلل على التوأمين كما هو اليوم (قبل أي تعديل).
+const twinGate = [['المشكاة', 'ش-ك-و'], ['الغداة', 'غ-د-و']];
+for (const [w, r] of twinGate) {
+  const an = analyzerAnalyzeWord({ orig: w, norm: analyzerNormalize(w) }, wordIndex, ctx.analyzerRootIndex, lemmaMap);
+  check(an.kind === 'root' && an.recorded === r, `البوابة: المحلل على «${w}» → ${an.recorded} (المتوقع ${r})`);
+}
+// القيد: توكن آية لا يمسّه تحليل التوأم — «والمروة» و«غشاوة».
+const marwaE = countMap.get(sentenceNormalize('والمروة'));
+const marwaR = wordPageResolveWord(marwaE.firstLit, marwaE.firstOrig);
+check(marwaR.root === 'م-ر-ه' && marwaR.via === 'c', `قيد الصفر: «والمروة» توكن آية — جذرها م-ر-ه عبر المحلل (${marwaR.via}) بلا تغيير`);
+const ghashawaE = countMap.get(sentenceNormalize('غشاوة'));
+const ghashawaR = wordPageResolveWord(ghashawaE.firstLit, ghashawaE.firstOrig);
+check(ghashawaR.root === 'غ-ش-و' && ghashawaR.via === 'c', `قيد الصفر: «غشاوة» توكن آية — جذرها غ-ش-و عبر المحلل (${ghashawaR.via}) بلا تغيير`);
+// الإضافة: «منوة» (توأم «مناة») تصحّح إلى م-ن-ن.
+const manwa = wordCanonicalize('منوة', countMap);
+const manwaR = wordPageResolveWord(manwa.literal, manwa.firstOrig);
+check(manwa.count === 0 && manwaR.root === 'م-ن-ن' && manwaR.via === 'd', `«منوة»: 0 توكن، جذر م-ن-ن عبر تحليل التوأم (d) — تصحيح إضافي من «ن-و-ه»`);
+// سطر الصيغ لـ«المشكوة»: جذرها ش-ك-و، وسطر صيغه يحوي «كمشكاة».
+const shForms = wordTopForms('ش-ك-و', groups, 3);
+check(shForms.some((f) => f.lit === 'كمشكاة'), `سطر صيغ «المشكوة» (جذر ش-ك-و): «${shForms.map((f) => f.lit).join('، ')}» — يحوي «كمشكاة»`);
+// الأمان: بلا خريطة عدّ (null) لا تحليل توأم — السلوك القديم.
+ctx.wordCountMap = null;
+const mashkwaNoMap = wordPageResolveWord('المشكوة', 'المشكوة');
+ctx.wordCountMap = countMap;
+check(mashkwaNoMap.root === 'ش-ك-ه' && mashkwaNoMap.via === 'c', 'بلا خريطة عدّ (null): «المشكوة» تعود للمحلل ش-ك-ه — لا تحليل توأم (أمان)');
+
+// — §23 / المرحلة ٤: توحيد المحلل وصفحة الكلمة بخطوة (٢أ) —
+console.log('\n— §23 / المرحلة ٤: توحيد المحلل وصفحة الكلمة بخطوة (٢أ) —');
+// جذور المحلل للأربع (القياس الأول موثّق في §22: الحياة ل-ح-و،
+// الزكاة ل-ز-ك، وزكاة و-ز-ي، البركة ب-ر-ر).
+const s4Analyzer = [['الحياة', 'ح-ي-و', 'فعلة'], ['الزكاة', 'ز-ك-و', 'فعلة'], ['وزكاة', 'ز-ك-و', 'فعلة'], ['البركة', 'ب-ر-ر', null]];
+for (const [w, r, weight] of s4Analyzer) {
+  const an = analyzerAnalyzeWord({ orig: w, norm: analyzerNormalize(w) }, wordIndex, ctx.analyzerRootIndex, lemmaMap);
+  check(an.kind === 'root' && an.recorded === r, `المحلل على «${w}» → ${an.recorded} (المتوقع ${r})`);
+  check(an.weight === weight, `«${w}»: الوزن ${weight} (الفعلي: ${an.weight})`);
+}
+// البحث (analyzeText): الحياة والزكاة.
+const s4Search = [['الحياة', 'ح-ي-و'], ['الزكاة', 'ز-ك-و']];
+for (const [w, r] of s4Search) {
+  const res = ctx.analyzeText(w, wordIndex, ctx.analyzerRootIndex, lemmaMap);
+  const a = (res.analyses || [])[0];
+  check(!!a && a.kind === 'root' && (a.recorded || a.root) === r, `بحث «${w}» → ${r} (الفعلي: ${a ? (a.recorded || a.kind) : 'غائب'})`);
+}
+// صفحة الكلمة: الحياة 63/62 ح-ي-و؛ الحيوة تتبعها؛ البركة صفر ب-ر-ر.
+const s4H = wordCanonicalize('الحياة', countMap);
+const s4HR = wordPageResolveWord(s4H.literal, s4H.firstOrig);
+check(s4H.count === 63 && s4H.verses.length === 62 && s4HR.root === 'ح-ي-و', `صفحة «الحياة»: ${s4H.count} في ${s4H.verses.length} آية، جذر ${s4HR.root} (المتوقع 63/62 ح-ي-و)`);
+const s4Hw = wordCanonicalize('الحيوة', countMap);
+const s4HwR = wordPageResolveWord(s4Hw.literal, s4Hw.firstOrig);
+check(s4Hw.literal === 'الحياة' && s4Hw.count === 63 && s4HwR.root === 'ح-ي-و', `صفحة «الحيوة» تتبع «الحياة»: ${s4Hw.literal} ${s4Hw.count} جذر ${s4HwR.root} (العدّ 63 كما هو)`);
+const s4B = wordCanonicalize('البركة', countMap);
+const s4BR = wordPageResolveWord(s4B.literal, s4B.firstOrig);
+check(s4B.count === 0 && s4BR.root === 'ب-ر-ر', `صفحة «البركة»: 0 توكن، جذر ب-ر-ر (مؤجلة لمرحلة ٥ — ليست في القبول)`);
+// التجميع الجديد: ح-ي-و 131 (68 صيغ أخرى + 63 «الحياة» المنتقلة
+// من ل-ح-و)، ول-ح-و تبقى بـ19 توكنًا (الحي 12، الحاكمين 5،
+// للحي 1، لحياتي 1) — «الحياة» وحدها انتقلت، لا كل ل-ح-و.
+const hywTotal = (groups.get('ح-ي-و') || []).reduce((s, f) => s + f.count, 0);
+check(hywTotal === 131, `التجميع الجديد لـ ح-ي-و: ${hywTotal} توكنًا (المتوقع 131 = 68 + 63 «الحياة»)`);
+const lhwTotal = (groups.get('ل-ح-و') || []).reduce((s, f) => s + f.count, 0);
+check(lhwTotal === 19 && (groups.get('ل-ح-و') || []).length === 4, `ل-ح-و: ${lhwTotal} توكنًا في ${(groups.get('ل-ح-و') || []).length} صيغ (المتوقع 19/4: الحي 12، الحاكمين 5، للحي 1، لحياتي 1 — «الحياة» وحدها انتقلت إلى ح-ي-و)`);
+check(aeByRoot.get('ل-ح-و') === undefined, '«اة» لـ ل-ح-و: غائبة (كانت 63 قبل المرحلة ٤)');
+// عيلة «كة» المؤجلة لمرحلة ٥ (بالرسم الحرفي): الملائكة 38، الأيكة 4، البركة 0.
+const s4K = [['الملائكة', 38, 38], ['الأيكة', 4, 4], ['البركة', 0, 0]];
+for (const [w, c, v] of s4K) {
+  const cc = wordCanonicalize(w, countMap);
+  check(cc.count === c && cc.verses.length === v, `«${w}» (مؤجلة لمرحلة ٥): ${cc.count} في ${cc.verses.length} آية (المتوقع ${c}/${v})`);
+}
+// رقم المستخدم 62 للملائكة = مجموع صيغ «ال» الأربع (38+14+9+1) —
+// وليس الرسم الحرفي وحده (38). الفرق في تعريف العدّ، لا في البيانات.
+const malaFamily = ['الملائكة', 'والملائكة', 'للملائكة', 'بالملائكة'].reduce((s, w) => s + wordCanonicalize(w, countMap).count, 0);
+check(malaFamily === 62, `عيلة «الملائكة» (الـ4 صيغ بـ«ال»): ${malaFamily} توكنًا (المتوقع 62 = 38+14+9+1 — والرسم الحرفي وحده 38)`);
 
 console.log(`\n${checks} فحصًا — ${ok ? 'كلها ناجحة ✓' : 'يوجد فشل ✗'}`);
 process.exit(ok ? 0 : 1);

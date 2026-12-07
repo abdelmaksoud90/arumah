@@ -2754,8 +2754,10 @@
           /* زر «صفحة الكلمة» (المرحلة 3): يظهر حين يكتب المستخدم
              كلمة واحدة (بلا مسافات) — سواء وُجدت نتائج أم لا — ويفتح
              صفحة الكلمة للكلمة المكتوبة كما هي. لا يظهر مع جملة
-             ولا مع بحث فارغ، ولا يُضاف أي زر داخل بطاقات النتائج. */
-          if (!/\s/.test(q.trim())) {
+             ولا مع بحث فارغ، ولا يُضاف أي زر داخل بطاقات النتائج.
+             الشرط على النص الخام query.trim() لا على المطبَّع —
+             فالمطبَّع (compact) يشيل المسافات فيُظهر الزر للجمل. */
+          if (wordIsSingleWord(query)) {
             /* نص الزر بالرسم الحرفي كما كتبه المستخدم (تشكيل منزوع،
                ة محفوظة — «صلاة» لا «صلاه»)، ونفس الرسم يُسلَّم لصفحة
                الكلمة فيبقى العنوان والهاش حرفيين. */
@@ -4984,10 +4986,10 @@
               if (bareWord && bareWord.length >= 2 && bareWord.slice(-2) === 'اة') {
                 var pref = analyzerAtePreferredRoot(caps, rootIndex);
                 if (pref) {
-                  return { display: pref, recorded: pref, weight: weightName, combo: combos[ci] };
+                  return { display: pref, recorded: pref, weight: weightName, combo: combos[ci], prefFired: true };
                 }
               }
-              return { display: analyzerDisplayRoot(caps, recorded), recorded: recorded, weight: weightName, combo: combos[ci] };
+              return { display: analyzerDisplayRoot(caps, recorded), recorded: recorded, weight: weightName, combo: combos[ci], prefFired: false };
             }
           }
           return null;
@@ -5435,6 +5437,37 @@
            وsegmentation {prefixes, stem, suffixes} بالصيغة العارية
            (بلا تشكيل، والهمزات محفوظة)، وforwardWeight الوزن
            الأمامي (لإيجاد الجذر فقط — لا يُعرض إلا للرباعي). */
+
+        /* قاعدة «اة» على الجذع: للكلمة المنتهية بـ«اة»، يُجرَّد
+           سوابقها (من ANALYZER_RULE_PREFIXES، الأطول أولًا) ثم
+           يُحلَّل الجذع قواعديًا. تعيد {stem, stemBare,
+           outerPrefixes, rb} أو null إن لم يعطِ الجذع جذرًا.
+           rb.prefFired صحيحة إن كان جذر الجذع من تفضيل «اة»
+           (و ثم ي ثم أ) لا من الجذر المسجل المباشر. */
+        function analyzerAteStem(norm, bareWord, rootIndex) {
+          var stem = norm;
+          var stemBare = bareWord;
+          var outer = [];
+          var strippedAny = true;
+          while (strippedAny) {
+            strippedAny = false;
+            for (var i = 0; i < ANALYZER_RULE_PREFIXES.length; i++) {
+              var p = ANALYZER_RULE_PREFIXES[i];
+              if (p && stem.indexOf(p) === 0 && stemBare.indexOf(p) === 0 &&
+                  stem.length - p.length >= 3) {
+                outer.push(p);
+                stem = stem.slice(p.length);
+                stemBare = stemBare.slice(p.length);
+                strippedAny = true;
+                break;
+              }
+            }
+          }
+          var rb = analyzerRuleBased(stem, rootIndex, stemBare);
+          if (!rb) return null;
+          return { stem: stem, stemBare: stemBare, outerPrefixes: outer, rb: rb };
+        }
+
         function analyzerAnalyzeWord(pair, wordIndex, rootIndex, lemmaMap) {
           var orig = pair.orig;
           var norm = pair.norm;
@@ -5473,6 +5506,31 @@
             via = 'index';
           } else {
             var stripped = analyzerStripLookup(norm, wordIndex);
+            /* (٢أ) قاعدة «اة» على الجذع — تحكم الكلمة المنتهية
+               بـ«اة»: يُحلَّل جذعها بعد تجريد السوابق؛ فإن أعطى
+               جذرًا مسجلًا استُخدم — إلا إذا كان الجذر من تفضيل
+               «اة» وكان للتجريد نتيجة، فتبقى نتيجة التجريد
+               (فـ«مناة» تجريدها م-ن-ن صحيح وتفضيل جذعها م-ن-ي
+               خاطئ). و«البركة» لا تصل إليها هذه الخطوة أصلًا —
+               «بركة» تنتهي بـ«كة» لا «اة» — فتبقى على تجريدها
+               ب-ر-ر، وهي مؤجلة لمرحلة ٥. وإن لم يعطِ الجذع جذرًا
+               يُترَك السلوك الحالي. */
+            var ateStem = null;
+            if (bareWord && bareWord.length >= 2 && bareWord.slice(-2) === 'اة') {
+              ateStem = analyzerAteStem(norm, bareWord, rootIndex);
+            }
+            if (ateStem && (!stripped || !ateStem.rb.prefFired)) {
+              var arb = ateStem.rb;
+              found = arb.recorded;
+              via = 'rule';
+              var atePre = ateStem.outerPrefixes.slice();
+              if (arb.combo.pre) atePre.push(arb.combo.pre);
+              stripPath = { preLen: 0, sufLen: 0, prefixes: atePre, suffixes: arb.combo.suffixes.slice() };
+              atePre.forEach(function (p) { stripPath.preLen += p.length; });
+              arb.combo.suffixes.forEach(function (s) { stripPath.sufLen += s.length; });
+              return analyzerFinishWord(orig, norm, bareWord, bareDoubled, found, arb.display, via,
+                stripPath, false, arb.weight, lemmaMap, arb.combo);
+            }
             if (stripped) {
               found = stripped.root;
               via = 'strip';
@@ -6178,8 +6236,9 @@
           }
           if (qwords.length === 1) {
             /* كلمة واحدة: ده بحث كلمة مش بحث جملة — رسالة وزر
-               يحوّل على البحث بالكلمة نفسه. */
-            sentenceSingleWord = qwords[0];
+               يحوّل على البحث بالكلمة نفسه. والكلمة المسلَّمة هي
+               الرسم الحرفي من نص المستخدم لا التوكن المطبَّع. */
+            sentenceSingleWord = wordLiteralSpelling(sentenceInput.value.trim());
             sentenceCount.hidden = true;
             sentenceList.innerHTML = '';
             sentenceMoreWrap.hidden = true;
@@ -6296,6 +6355,13 @@
                  unknown فلا جذر من الفهرس.
              (ب) الصيغة العارية بالرسم الحرفي تنتهي بـ«اة»؟ بدّل
                  «اة» الأخيرة بـ«وة»، طبّع، وجرّب الفهرس تاني.
+             (د) الصيغة العارية بالرسم الحرفي تنتهي بـ«وة»؟ بدّل
+                 «وة» الأخيرة بـ«اة»، طبّع، وجرّب الفهرس والآيات
+                 تاني: وُجد توأم فالكلمة تُقابَل برسم توكن المصحف
+                 وعدّه وآياته وجذره؛ وإلا فحلّل التوأم نفسه
+                 بالمحلل — وُجد له جذر فهو جذر الكلمة (تصحيح
+                 جذر الصيغة العارية)، وإلا فالمحلل على الأصل
+                 كما اليوم (انظر §21).
              (ج) المحلل زي ما هو النهاردة.
            (ج) والتصنيف يعملان على الصيغة الأصلية (نص التوكن
            بالتشكيل، أو الكلمة المكتوبة) — لا على الرسم الحرفي —
@@ -6339,7 +6405,7 @@
           return (+p[0]) * 1000 + (+p[1]);
         }
 
-        /* مسار (أ)/(ب)/(ج) — يعيد {root, via, key, weight}؛ والوزن
+        /* مسار (أ)/(ب)/(د)/(ج) — يعيد {root, via, key, weight}؛ والوزن
            وزن المحلل للكلمة نفسها (أو null فيعرض «مش متأكد»). */
         function wordPageResolveWord(literal, original) {
           var orig = original || literal;
@@ -6354,6 +6420,28 @@
             var cand = analyzerNormalize(bare.slice(0, -2) + 'وة');
             var idx2 = analyzerDirectWithHamza(cand, wordIndexData);
             if (idx2) return { root: idx2, via: 'b', key: cand, weight: an.weight };
+          }
+          /* (د) — صفحة الكلمة فقط: الصيغة العارية بالرسم الحرفي
+             تنتهي بـ«وة»؟ بدّل «وة» الأخيرة بـ«اة»، طبّع، وجرّب
+             الفهرس: وُجد فالجذر منه. وإلا — والكلمة نفسها ليست
+             توكنًا في الآيات (عدّها صفر: خريطة العدّ محمّلة
+             ولا تحويها) — فحلّل التوأم نفسه بالمحلل: وُجد له
+             جذر فهو جذر الكلمة (تصحيح جذر الصيغة العارية —
+             «المشكوة» ← «المشكاة» ش-ك-و، «الغدوة» ← «الغداة»
+             غ-د-و)؛ وإلا فالمحلل على الأصل كما اليوم. قيد
+             الصفر ضروري: بلا قيد يغيّر تحليل التوأم جذر توكن
+             «والمروة» (م-ر-ه ← م-ر-أ) ويرفع الفرق عن المحلل
+             27 ← 28 — انظر §21. ولو خريطة العدّ لم تُحمَّل
+             بعد (null) فلا تحليل توأم (أمان: السلوك القديم). */
+          if (bare.length >= 2 && bare.slice(-2) === 'وة') {
+            var twinLitD = bare.slice(0, -2) + 'اة';
+            var candD = analyzerNormalize(twinLitD);
+            var idxD = analyzerDirectWithHamza(candD, wordIndexData);
+            if (idxD) return { root: idxD, via: 'd', key: candD, weight: an.weight };
+            if (wordCountMap && !wordCountMap.has(sentenceNormalize(literal))) {
+              var twinAn = analyzerAnalyzeWord({ orig: twinLitD, norm: candD }, wordIndexData, analyzerRootIndex, analyzerLemmasData);
+              if (twinAn.kind === 'root') return { root: twinAn.recorded, via: 'd', key: candD, weight: an.weight };
+            }
           }
           if (an.kind === 'root') return { root: an.recorded, via: 'c', key: null, weight: an.weight };
           return { root: null, via: 'c', key: null, weight: an.weight };
@@ -6387,6 +6475,15 @@
           var norm = sentenceNormalize(typed);
           var e = countMap.get(norm);
           if (e) return { literal: e.firstLit, firstOrig: e.firstOrig, count: e.count, verses: e.verses };
+          /* (د) — صفحة الكلمة فقط: الصيغة العارية بالرسم الحرفي
+             تنتهي بـ«وة»؟ جرّب توأمها «اة» في الآيات: وُجد توكن
+             مطابق فالكلمة تُقابَل به — عنوانها رسمه وعدّها وآياتها
+             منه — وإلا تُعرض كما كُتبت بعدّ صفر. */
+          var bare = wordLiteralSpelling(typed);
+          if (bare.length >= 2 && bare.slice(-2) === 'وة') {
+            var twin = countMap.get(sentenceNormalize(bare.slice(0, -2) + 'اة'));
+            if (twin) return { literal: twin.firstLit, firstOrig: twin.firstOrig, count: twin.count, verses: twin.verses };
+          }
           return { literal: wordLiteralSpelling(typed), firstOrig: typed, count: 0, verses: [] };
         }
 
