@@ -2064,8 +2064,8 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     if (sw.includes('data/meanings.json')) {
       errors.push(`${mWhere}: data/meanings.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!sw.includes('arumah-static-v34')) {
-      errors.push(`${mWhere}: Service Worker ليس v34 — لازم v34 بعد نشر المرحلة 4`);
+    if (!sw.includes('arumah-static-v35')) {
+      errors.push(`${mWhere}: Service Worker ليس v35 — لازم v35 بعد نشر المرحلة 5-ج`);
     }
   } catch (e) {
     errors.push(`${mWhere}: تعذّر فحص واجهة المعاني/التوثيق (${e.message})`);
@@ -2267,8 +2267,8 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
     if (swjs.includes('data/analyzer-lemmas.json')) {
       errors.push(`${anWhere}: data/analyzer-lemmas.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!swjs.includes('arumah-static-v34')) {
-      errors.push(`${anWhere}: Service Worker ليس v34 — لازم v34 بعد نشر المرحلة 4`);
+    if (!swjs.includes('arumah-static-v35')) {
+      errors.push(`${anWhere}: Service Worker ليس v35 — لازم v35 بعد نشر المرحلة 5-ج`);
     }
   } catch (e) {
     errors.push(`${anWhere}: تعذّر فحص واجهة/نواة المحلل في index.html (${e.message})`);

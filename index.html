@@ -5468,6 +5468,35 @@
           return { stem: stem, stemBare: stemBare, outerPrefixes: outer, rb: rb };
         }
 
+        /* جذع «كة» للمرحلة ٥-ج (C2): مثل analyzerAteStem لكن
+           بتجريد السوابق الطويلة فقط (≥ حرفين: وال، بال، كال،
+           فال، لل، ال) — فلا يُجرَّد «ب» المنفرد (حرف الجذر في
+           «بركة») — مع شرط بقاء الجذع ≥ 3 أحرف بعد التجريد. */
+        function analyzerKateStemLong(norm, bareWord, rootIndex) {
+          var LONG = ['وال', 'بال', 'كال', 'فال', 'لل', 'ال'];
+          var stem = norm;
+          var stemBare = bareWord;
+          var outer = [];
+          var strippedAny = true;
+          while (strippedAny) {
+            strippedAny = false;
+            for (var i = 0; i < LONG.length; i++) {
+              var p = LONG[i];
+              if (p && stem.indexOf(p) === 0 && stemBare.indexOf(p) === 0 &&
+                  stem.length - p.length >= 3) {
+                outer.push(p);
+                stem = stem.slice(p.length);
+                stemBare = stemBare.slice(p.length);
+                strippedAny = true;
+                break;
+              }
+            }
+          }
+          var rb = analyzerRuleBased(stem, rootIndex, stemBare);
+          if (!rb) return null;
+          return { stem: stem, stemBare: stemBare, outerPrefixes: outer, rb: rb };
+        }
+
         function analyzerAnalyzeWord(pair, wordIndex, rootIndex, lemmaMap) {
           var orig = pair.orig;
           var norm = pair.norm;
@@ -5512,12 +5541,31 @@
                «اة» وكان للتجريد نتيجة، فتبقى نتيجة التجريد
                (فـ«مناة» تجريدها م-ن-ن صحيح وتفضيل جذعها م-ن-ي
                خاطئ). و«البركة» لا تصل إليها هذه الخطوة أصلًا —
-               «بركة» تنتهي بـ«كة» لا «اة» — فتبقى على تجريدها
-               ب-ر-ر، وهي مؤجلة لمرحلة ٥. وإن لم يعطِ الجذع جذرًا
-               يُترَك السلوك الحالي. */
+               «بركة» تنتهي بـ«كة» لا «اة» — بل يصل إليها امتداد
+               «كة» أدناه (المرحلة ٥-ج، C2) فيعطيها ب-ر-ك. وإن لم
+               يعطِ الجذع جذرًا يُترَك السلوك الحالي. */
             var ateStem = null;
             if (bareWord && bareWord.length >= 2 && bareWord.slice(-2) === 'اة') {
               ateStem = analyzerAteStem(norm, bareWord, rootIndex);
+            }
+            /* امتداد «كة» لخطوة (٢أ) — المرحلة ٥-ج (C2): الكلمة
+               العارية تنتهي بـ«كة» (وليس بـ«اة»)، وفقط حين لا يعمل
+               جذع «اة» (!ateStem) — وبجذع السوابق الطويلة فقط. */
+            var kateStem = null;
+            if (!ateStem && bareWord && bareWord.length >= 2 && bareWord.slice(-2) === 'كة') {
+              kateStem = analyzerKateStemLong(norm, bareWord, rootIndex);
+            }
+            if (kateStem && (!stripped || !kateStem.rb.prefFired)) {
+              var arbK = kateStem.rb;
+              found = arbK.recorded;
+              via = 'rule';
+              var katePre = kateStem.outerPrefixes.slice();
+              if (arbK.combo.pre) katePre.push(arbK.combo.pre);
+              stripPath = { preLen: 0, sufLen: 0, prefixes: katePre, suffixes: arbK.combo.suffixes.slice() };
+              katePre.forEach(function (p) { stripPath.preLen += p.length; });
+              arbK.combo.suffixes.forEach(function (s) { stripPath.sufLen += s.length; });
+              return analyzerFinishWord(orig, norm, bareWord, bareDoubled, found, arbK.display, via,
+                stripPath, false, arbK.weight, lemmaMap, arbK.combo);
             }
             if (ateStem && (!stripped || !ateStem.rb.prefFired)) {
               var arb = ateStem.rb;

@@ -745,8 +745,9 @@ check(mashkwaNoMap.root === 'ش-ك-ه' && mashkwaNoMap.via === 'c', 'بلا خر
 // — §23 / المرحلة ٤: توحيد المحلل وصفحة الكلمة بخطوة (٢أ) —
 console.log('\n— §23 / المرحلة ٤: توحيد المحلل وصفحة الكلمة بخطوة (٢أ) —');
 // جذور المحلل للأربع (القياس الأول موثّق في §22: الحياة ل-ح-و،
-// الزكاة ل-ز-ك، وزكاة و-ز-ي، البركة ب-ر-ر).
-const s4Analyzer = [['الحياة', 'ح-ي-و', 'فعلة'], ['الزكاة', 'ز-ك-و', 'فعلة'], ['وزكاة', 'ز-ك-و', 'فعلة'], ['البركة', 'ب-ر-ر', null]];
+// الزكاة ل-ز-ك، وزكاة و-ز-ي، البركة ب-ر-ر — والبركة صارت ب-ر-ك
+// في المرحلة ٥-ج (C2)، فالوزن فعلة).
+const s4Analyzer = [['الحياة', 'ح-ي-و', 'فعلة'], ['الزكاة', 'ز-ك-و', 'فعلة'], ['وزكاة', 'ز-ك-و', 'فعلة'], ['البركة', 'ب-ر-ك', 'فعلة']];
 for (const [w, r, weight] of s4Analyzer) {
   const an = analyzerAnalyzeWord({ orig: w, norm: analyzerNormalize(w) }, wordIndex, ctx.analyzerRootIndex, lemmaMap);
   check(an.kind === 'root' && an.recorded === r, `المحلل على «${w}» → ${an.recorded} (المتوقع ${r})`);
@@ -759,7 +760,7 @@ for (const [w, r] of s4Search) {
   const a = (res.analyses || [])[0];
   check(!!a && a.kind === 'root' && (a.recorded || a.root) === r, `بحث «${w}» → ${r} (الفعلي: ${a ? (a.recorded || a.kind) : 'غائب'})`);
 }
-// صفحة الكلمة: الحياة 63/62 ح-ي-و؛ الحيوة تتبعها؛ البركة صفر ب-ر-ر.
+// صفحة الكلمة: الحياة 63/62 ح-ي-و؛ الحيوة تتبعها؛ البركة صفر ب-ر-ك (المرحلة ٥-ج).
 const s4H = wordCanonicalize('الحياة', countMap);
 const s4HR = wordPageResolveWord(s4H.literal, s4H.firstOrig);
 check(s4H.count === 63 && s4H.verses.length === 62 && s4HR.root === 'ح-ي-و', `صفحة «الحياة»: ${s4H.count} في ${s4H.verses.length} آية، جذر ${s4HR.root} (المتوقع 63/62 ح-ي-و)`);
@@ -768,7 +769,7 @@ const s4HwR = wordPageResolveWord(s4Hw.literal, s4Hw.firstOrig);
 check(s4Hw.literal === 'الحياة' && s4Hw.count === 63 && s4HwR.root === 'ح-ي-و', `صفحة «الحيوة» تتبع «الحياة»: ${s4Hw.literal} ${s4Hw.count} جذر ${s4HwR.root} (العدّ 63 كما هو)`);
 const s4B = wordCanonicalize('البركة', countMap);
 const s4BR = wordPageResolveWord(s4B.literal, s4B.firstOrig);
-check(s4B.count === 0 && s4BR.root === 'ب-ر-ر', `صفحة «البركة»: 0 توكن، جذر ب-ر-ر (مؤجلة لمرحلة ٥ — ليست في القبول)`);
+check(s4B.count === 0 && s4BR.root === 'ب-ر-ك', `صفحة «البركة»: 0 توكن، جذر ب-ر-ك (المرحلة ٥-ج: C2)`);
 // التجميع الجديد: ح-ي-و 131 (68 صيغ أخرى + 63 «الحياة» المنتقلة
 // من ل-ح-و)، ول-ح-و تبقى بـ19 توكنًا (الحي 12، الحاكمين 5،
 // للحي 1، لحياتي 1) — «الحياة» وحدها انتقلت، لا كل ل-ح-و.
@@ -777,11 +778,12 @@ check(hywTotal === 131, `التجميع الجديد لـ ح-ي-و: ${hywTotal} 
 const lhwTotal = (groups.get('ل-ح-و') || []).reduce((s, f) => s + f.count, 0);
 check(lhwTotal === 19 && (groups.get('ل-ح-و') || []).length === 4, `ل-ح-و: ${lhwTotal} توكنًا في ${(groups.get('ل-ح-و') || []).length} صيغ (المتوقع 19/4: الحي 12، الحاكمين 5، للحي 1، لحياتي 1 — «الحياة» وحدها انتقلت إلى ح-ي-و)`);
 check(aeByRoot.get('ل-ح-و') === undefined, '«اة» لـ ل-ح-و: غائبة (كانت 63 قبل المرحلة ٤)');
-// عيلة «كة» المؤجلة لمرحلة ٥ (بالرسم الحرفي): الملائكة 38، الأيكة 4، البركة 0.
+// عيلة «كة» (بالرسم الحرفي): الملائكة 38، الأيكة 4، البركة 0 —
+// الملائكة ما زالت مؤجلة لبند البيانات؛ والأيكة والبركة أُصلحتا في ٥-ج.
 const s4K = [['الملائكة', 38, 38], ['الأيكة', 4, 4], ['البركة', 0, 0]];
 for (const [w, c, v] of s4K) {
   const cc = wordCanonicalize(w, countMap);
-  check(cc.count === c && cc.verses.length === v, `«${w}» (مؤجلة لمرحلة ٥): ${cc.count} في ${cc.verses.length} آية (المتوقع ${c}/${v})`);
+  check(cc.count === c && cc.verses.length === v, `«${w}»: ${cc.count} في ${cc.verses.length} آية (المتوقع ${c}/${v})`);
 }
 // رقم المستخدم 62 للملائكة = مجموع صيغ «ال» الأربع (38+14+9+1) —
 // وليس الرسم الحرفي وحده (38). الفرق في تعريف العدّ، لا في البيانات.
