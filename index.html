@@ -5567,6 +5567,118 @@
           return null;
         }
 
+        /* جذع «ية» — مرحلة «ية» (انظر §31): الياء حرف جذر
+           (وصية و-ص-ي) لا لاحقة، و«ية» زايدة على جذر صحيح
+           (الجاهلية ج-ه-ل). القاعدة تُجرَّب فقط على الصيغ
+           الخارجة من الفهرس (الفهرس أولى — تُستدعى بعد
+           التجريد وتُغلَّب عليه بـ!stripped)، وتتحقق من وجود
+           الجذر حرفيًا في roots.json قبل استعماله.
+           (أ) «آية»: الصيغة (بعد تجريد «ه» ثم سابقة واحدة
+           فقط) = «اي» ← أ-ي-و. الفرز بالرسم (قرار المستخدم):
+           اللي أوله «آ» ← أ-ي-و، واللي أوله «أ» + شدة
+           (أَيُّهَ) يبقى حرفًا، والعارية «ايه» ← أ-ي-و —
+           فالشدة في الأصل هي الفارق (وتُفحص في orig قبل
+           التطبيع). (ب) العامة: العارية تنتهي بـ«ية» حرفيًا
+           (فتستثني الضمائر «عليه/فيه» و«ئة» «حمئة/كهيئة»)؛
+           ثم تجريد «ية» وسابقة واحدة؛ جذع 4 حروف يُحذف منه
+           الألف الواحدة إن وُجد الجذر (ثمان ← ثمن)، أو جذع
+           حرفين + ي إن وُجد الجذر (وص ← وصي). بلا رجوع إلى
+           واو (قريه ← ق-ر-و خطأ حين غاب ق-ر-ي)، وبلا معالجة
+           جذع 3 حروف فيه ألف (جار ← ج-ر-ي خطأ). تعيد
+           {recorded, display, weight, combo, stripPath} أو null. */
+        function analyzerYehStem(orig, norm, bareWord, rootIndex) {
+          if (!norm || !bareWord || !rootIndex || typeof rootIndex.has !== 'function') return null;
+          var LONG_PREFIXES = ['وال', 'بال', 'كال', 'فال', 'لل', 'ال'];
+          var SINGLE_PREFIXES = ['و', 'ب', 'ل', 'ف', 'ك'];
+          /* سابقة واحدة فقط (طويلة ثم مفردة) — لا حلقة تجريد:
+             تجريد الواو ثم اللام يأكل حرفي جذر (الولايه:
+             ال + و + ل ← «اي» خطأ). يشترط بقاء حرفين على الأقل. */
+          function stripOne(s) {
+            for (var i = 0; i < LONG_PREFIXES.length; i++) {
+              var p = LONG_PREFIXES[i];
+              if (s.length - p.length >= 2 && s.indexOf(p) === 0) return { rest: s.slice(p.length), pre: p };
+            }
+            for (var j = 0; j < SINGLE_PREFIXES.length; j++) {
+              var q = SINGLE_PREFIXES[j];
+              if (s.length - q.length >= 2 && s.indexOf(q) === 0) return { rest: s.slice(q.length), pre: q };
+            }
+            return { rest: s, pre: '' };
+          }
+          function unifyHamza(s) {
+            return s.replace(/آ/g, 'ا').replace(/أ/g, 'ا').replace(/إ/g, 'ا');
+          }
+          /* (أ) قاعدة «آية» — على المطبَّع (فيشمل العارية
+             «ايه» المكتوبة بـ«ه»)، والفرز بالشدة في الأصل. */
+          if (norm.length >= 3 && norm.slice(-2) === 'يه') {
+            var st = stripOne(norm.slice(0, -1));
+            if (st.rest === 'اي') {
+              var b1 = bareWord;
+              if (b1.slice(-1) === 'ة' || b1.slice(-1) === 'ه') b1 = b1.slice(0, -1);
+              if ((!st.pre || b1.indexOf(st.pre) === 0) &&
+                  unifyHamza(st.pre ? b1.slice(st.pre.length) : b1) === 'اي' &&
+                  rootIndex.has('أ-ي-و') &&
+                  (!orig || orig.indexOf(ANALYZER_SHADDA) === -1)) {
+                return {
+                  recorded: 'أ-ي-و',
+                  display: 'أ-ي-و',
+                  weight: 'فعلة',
+                  /* isAyah: تعرُّف على كلمة كاملة («آية») لا
+                     تجريد — فيُغلَّب على نتيجة تجريد مسجلة
+                     (انظر موقع الاستدعاء): التجريد يشوّه
+                     «الآية» إذ يجرّد «يه» لاحقةً فيبقى «الا»
+                     ← أ-ل-ل، بينما القاعدة تعرف الكلمة كلها. */
+                  isAyah: true,
+                  combo: { pre: st.pre, rest: 'اي', suffixes: [] },
+                  stripPath: { preLen: st.pre.length, sufLen: 0,
+                               prefixes: st.pre ? [st.pre] : [], suffixes: [] }
+                };
+              }
+            }
+          }
+          /* (ب) قاعدة «ية» العامة — على العارية (فيستثني
+             الضمائر و«ئة»)، والجذع على المطبَّع. */
+          if (bareWord.length >= 2 && bareWord.slice(-2) === 'ية') {
+            var stemNorm = norm.slice(0, -2);
+            var stemBare = bareWord.slice(0, -2);
+            var st2 = stripOne(stemNorm);
+            if (!st2.pre || stemBare.indexOf(st2.pre) === 0) {
+              var chars = st2.rest.split('');
+              if (chars.length === 4) {
+                var idx = chars.indexOf('ا');
+                if (idx >= 0) {
+                  var cand = chars.slice(0, idx).concat(chars.slice(idx + 1)).join('-');
+                  if (rootIndex.has(cand)) {
+                    return {
+                      recorded: cand,
+                      display: cand,
+                      weight: null,
+                      combo: { pre: st2.pre, rest: st2.rest, suffixes: [] },
+                      stripPath: { preLen: st2.pre.length, sufLen: 0,
+                                   prefixes: st2.pre ? [st2.pre] : [], suffixes: [] }
+                    };
+                  }
+                }
+                return null;
+              }
+              if (chars.length === 2) {
+                var yRoot = chars.concat(['ي']).join('-');
+                if (rootIndex.has(yRoot)) {
+                  return {
+                    recorded: yRoot,
+                    display: yRoot,
+                    weight: null,
+                    combo: { pre: st2.pre, rest: st2.rest, suffixes: [] },
+                    stripPath: { preLen: st2.pre.length, sufLen: 0,
+                                 prefixes: st2.pre ? [st2.pre] : [], suffixes: [] }
+                  };
+                }
+                return null;
+              }
+            }
+          }
+          return null;
+        }
+
         function analyzerAnalyzeWord(pair, wordIndex, rootIndex, lemmaMap) {
           var orig = pair.orig;
           var norm = pair.norm;
@@ -5590,6 +5702,15 @@
           if (analyzerIsParticle(norm)) {
             var rescued = analyzerLemmaRescue(orig, norm, bareWord, bareDoubled, wordIndex, lemmaMap);
             if (rescued) return analyzerApplyRescue(orig, norm, bareWord, bareDoubled, rescued, lemmaMap);
+            /* قاعدة «ية» — مرحلة «ية» (انظر analyzerYehStem):
+               «آية» (بما فيها «وايه») تُنقَذ من تصنيف الحرف
+               إلى أ-ي-و؛ أما «أَيُّهَ» (شدة في الأصل) فتبقى
+               حرفًا — الفرز بالرسم. */
+            var yehP = analyzerYehStem(orig, norm, bareWord, rootIndex);
+            if (yehP) {
+              return analyzerFinishWord(orig, norm, bareWord, bareDoubled, yehP.recorded, yehP.display, 'rule',
+                yehP.stripPath, false, yehP.weight, lemmaMap, yehP.combo);
+            }
             var pSeg = analyzerParticleSegmentation(norm, bareWord);
             return { orig: orig, norm: norm, kind: 'particle', root: null, recorded: null,
               weight: null, types: ['حرف'], certain: true, via: 'particle',
@@ -5662,6 +5783,24 @@
               stripPath = wawStem.stripPath;
               return analyzerFinishWord(orig, norm, bareWord, bareDoubled, found, wawStem.display, via,
                 stripPath, false, wawStem.weight, lemmaMap, wawStem.combo);
+            }
+            /* قاعدة «ية» — مرحلة «ية» (انظر analyzerYehStem):
+               تُغلَّب فقط حين لا توجد نتيجة تجريد مسجلة
+               (stripped) — فالفهرس أولى — إلا تعرُّف «آية»
+               (isAyah): فهو تعرُّف على كلمة كاملة يُغلَّب على
+               التجريد الذي يشوّهها («الآية» ← «الا» أ-ل-ل)؛
+               وله سابقة في (٢أ) إذ تُغلَّب قاعدة «اة» على
+               التجريد حين لا يعمل تفضيلها. */
+            var yehStem = null;
+            if (bareWord && bareWord.length >= 2) {
+              yehStem = analyzerYehStem(orig, norm, bareWord, rootIndex);
+            }
+            if (yehStem && (!stripped || yehStem.isAyah)) {
+              found = yehStem.recorded;
+              via = 'rule';
+              stripPath = yehStem.stripPath;
+              return analyzerFinishWord(orig, norm, bareWord, bareDoubled, found, yehStem.display, via,
+                stripPath, false, yehStem.weight, lemmaMap, yehStem.combo);
             }
             if (stripped) {
               found = stripped.root;

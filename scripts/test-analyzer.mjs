@@ -363,6 +363,53 @@ for (const [word, root, recorded] of ateGuards) {
     check(a.recorded === recorded, `«${word}»: المسجل ${recorded} بلا تغيير (الفعلي: ${a.recorded})`);
   }
 }
+// — اختبار 16 (جديد): قاعدة «ية» — الياء حرف أصلي أم لاحقة «ية».
+// (أ) «آية»: الباقي «اي» بعد تجريد البادئة → أ-ي-و؛ والفرز
+// بالشدة في الأصل: «أَيُّهَ» (بشدة) تبقى حرفًا. (ب) تجريد «ية»:
+// جذع 4 حروف يُحذف منه الألف (ثمان ← ثمن) أو جذع حرفين + ي
+// (وص ← وصي)؛ بلا رجوع إلى واو وبلا جذع 3 حروف فيه ألف.
+const t16 = analyze('آية لآية بآية وآية الآية وثمانية أَيُّهَ الولاية عليه فيه حمية خافية جارية');
+console.log('\n— اختبار 16: قاعدة «ية» —');
+console.log('الناتج الفعلي:', JSON.stringify(t16));
+const yehExpected = [
+  ['آية', 'أ-ي-و', 'أ-ي-و', 'فعلة'],
+  ['لآية', 'أ-ي-و', 'أ-ي-و', 'فعلة'],
+  ['بآية', 'أ-ي-و', 'أ-ي-و', 'فعلة'],
+  ['وآية', 'أ-ي-و', 'أ-ي-و', 'فعلة'],
+  ['الآية', 'أ-ي-و', 'أ-ي-و', 'فعلة'],
+  // وثمانية: الجذر ث-م-ن صحيح، والوزن «مش متأكد» لأن «فعالية»
+  // ليست في قائمة الأوزان الصارمة (42 وزنًا) — مسجَّل بصراحة.
+  ['وثمانية', 'ث-م-ن', 'ث-م-ن', null],
+];
+for (const [word, root, recorded, weight] of yehExpected) {
+  const a = analysisOf(t16, word);
+  check(!!a && a.kind === 'root', `«${word}» لها جذر (الفعلي: ${a && a.kind})`);
+  if (a) {
+    check(a.root === root, `«${word}»: الجذر المعروض ${root} (الفعلي: ${a.root})`);
+    check(a.recorded === recorded, `«${word}»: الجذر المسجل ${recorded} (الفعلي: ${a.recorded})`);
+    check(a.weight === weight, `«${word}»: الوزن ${weight === null ? '«مش متأكد»' : weight} (الفعلي: ${a.weight})`);
+  }
+}
+// الفرز: «أَيُّهَ» (بشدة) حرف بلا جذر؛ والحراس بلا تغيير.
+check(analysisOf(t16, 'أَيُّهَ') && analysisOf(t16, 'أَيُّهَ').kind === 'particle', '«أَيُّهَ» (بشدة) بقيت حرفًا بلا جذر — الفرز بالشدة');
+check(t16.particles.includes('أَيُّهَ'), '«أَيُّهَ» في قائمة الحروف');
+const yehGuards = [
+  ['الولاية', 'و-ل-ي', 'و-ل-ي'],
+  ['حمية', 'ح-م-أ', 'ح-م-أ'],
+  ['خافية', 'خ-و-ف', 'خ-و-ف'],
+  ['جارية', 'ج-و-ر', 'ج-و-ر'],
+];
+for (const [word, root, recorded] of yehGuards) {
+  const a = analysisOf(t16, word);
+  check(!!a && a.kind === 'root', `«${word}» لها جذر (الفعلي: ${a && a.kind})`);
+  if (a) {
+    check(a.root === root, `«${word}»: بقيت على ${root} بلا تغيير (الفعلي: ${a.root})`);
+    check(a.recorded === recorded, `«${word}»: المسجل ${recorded} بلا تغيير (الفعلي: ${a.recorded})`);
+  }
+}
+for (const w of ['عليه', 'فيه']) {
+  check(t16.particles.includes(w), `«${w}» بقيت حرفًا ولم تُنقَذ (الفعلي: ${JSON.stringify(t16.particles)})`);
+}
 
 console.log('');
 if (!ok) {
