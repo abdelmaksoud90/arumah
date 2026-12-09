@@ -478,7 +478,7 @@ check(slForms[0].lit === 'الصلاة' && slForms[0].count === 58, 'صلاة ت
 // — ل-ز-ك صفر توكنات —
 console.log('\n— ل-ز-ك —');
 check(!groups.has('ل-ز-ك'), 'ل-ز-ك: صفر توكنات تحت المسار الجديد (صيغته الوحيدة «الزكاة» 26 انتقلت إلى ز-ك-و)');
-check(oldRooted === 55710, `توكنات مربوطة بجذر عند المحلل: ${oldRooted} (المتوقع 55,710)`);
+check(oldRooted === 55712, `توكنات مربوطة بجذر عند المحلل: ${oldRooted} (المتوقع 55,712 — +2 من مرحلة البيانات: مكه/ببكه)`);
 
 // — المصادر الثلاثة لـ ك-ت-ب —
 console.log('\n— المصادر الثلاثة لـ ك-ت-ب —');
@@ -544,7 +544,7 @@ console.log('\n— تعديلات ما قبل الإقفال (3): خطوة (د) 
 // إعادة قياس مستقلة من البيانات الحقيقية نفسها: الصيغ الحرفية
 // المميزة المنتهية بـ«اة» في المصحف 23 (195 توكنًا)، منها 13 لها
 // توأم «وة» في الفهرس و10 بلا توأم؛ ومفاتيح الفهرس المنتهية
-// بـ«وه» 143، منها 3 لها توأم «اه» في الفهرس بلا أي تعارض جذر.
+// بـ«وه» 145 (كانت 143 قبل مرحلة البيانات: +والمروه، +بقوه)، منها 3 لها توأم «اه» في الفهرس بلا أي تعارض جذر.
 const aeFormsD = new Map();
 for (const ref of Object.keys(quran.verses)) {
   const tok = sentenceTokenizeVerse(quran.verses[ref]);
@@ -562,7 +562,7 @@ for (const lit of aeFormsD.keys()) {
 }
 check(aeWithTwin === 13 && aeWithoutTwin === 10, `(د) من الـ23: ${aeWithTwin} لها توأم «وة» في الفهرس و${aeWithoutTwin} بلا توأم (المتوقع 13/10)`);
 const wahKeys = Object.keys(wordIndex).filter((k) => k.endsWith('وه'));
-check(wahKeys.length === 143, `(د) مفاتيح الفهرس المنتهية بـ«وه»: ${wahKeys.length} (المتوقع 143)`);
+check(wahKeys.length === 145, `(د) مفاتيح الفهرس المنتهية بـ«وه»: ${wahKeys.length} (المتوقع 145 — +2 من مرحلة البيانات: والمروه، بقوه)`);
 let wahTwinPairs = 0, wahConflicts = 0;
 const wahPairsFound = [];
 for (const k of wahKeys) {
@@ -573,7 +573,7 @@ for (const k of wahKeys) {
     if (wordIndex[twin] !== wordIndex[k]) wahConflicts++;
   }
 }
-check(wahTwinPairs === 3, `(د) من مفاتيح «وه» الـ143: ${wahTwinPairs} لها توأم «اه» في الفهرس (${wahPairsFound.join('، ')}) (المتوقع 3)`);
+check(wahTwinPairs === 3, `(د) من مفاتيح «وه» الـ145: ${wahTwinPairs} لها توأم «اه» في الفهرس (${wahPairsFound.join('، ')}) (المتوقع 3)`);
 check(wahConflicts === 0, `(د) تعارض جذر بين توأم «وه»/«اه»: ${wahConflicts} (المتوقع 0)`);
 
 // — جدول التوائم الـ13: الكلمة المكتوبة بـ«وة» → تقويمها عبر (د)
@@ -725,7 +725,7 @@ for (const [w, r] of twinGate) {
 // القيد: توكن آية لا يمسّه تحليل التوأم — «والمروة» و«غشاوة».
 const marwaE = countMap.get(sentenceNormalize('والمروة'));
 const marwaR = wordPageResolveWord(marwaE.firstLit, marwaE.firstOrig);
-check(marwaR.root === 'م-ر-ه' && marwaR.via === 'c', `قيد الصفر: «والمروة» توكن آية — جذرها م-ر-ه عبر المحلل (${marwaR.via}) بلا تغيير`);
+check(marwaR.root === 'م-ر-و' && marwaR.via === 'a', `قيد الصفر: «والمروة» توكن آية — جذرها م-ر-و عبر الفهرس (${marwaR.via}) — مرحلة البيانات (لا تحليل توأم (د) على توكن آية)`);
 const ghashawaE = countMap.get(sentenceNormalize('غشاوة'));
 const ghashawaR = wordPageResolveWord(ghashawaE.firstLit, ghashawaE.firstOrig);
 check(ghashawaR.root === 'غ-ش-و' && ghashawaR.via === 'c', `قيد الصفر: «غشاوة» توكن آية — جذرها غ-ش-و عبر المحلل (${ghashawaR.via}) بلا تغيير`);
@@ -779,7 +779,7 @@ const lhwTotal = (groups.get('ل-ح-و') || []).reduce((s, f) => s + f.count, 0)
 check(lhwTotal === 19 && (groups.get('ل-ح-و') || []).length === 4, `ل-ح-و: ${lhwTotal} توكنًا في ${(groups.get('ل-ح-و') || []).length} صيغ (المتوقع 19/4: الحي 12، الحاكمين 5، للحي 1، لحياتي 1 — «الحياة» وحدها انتقلت إلى ح-ي-و)`);
 check(aeByRoot.get('ل-ح-و') === undefined, '«اة» لـ ل-ح-و: غائبة (كانت 63 قبل المرحلة ٤)');
 // عيلة «كة» (بالرسم الحرفي): الملائكة 38، الأيكة 4، البركة 0 —
-// الملائكة ما زالت مؤجلة لبند البيانات؛ والأيكة والبركة أُصلحتا في ٥-ج.
+// الملائكة أُصلحت في مرحلة البيانات (م-ل-ك عبر الفهرس)؛ والأيكة والبركة أُصلحتا في ٥-ج.
 const s4K = [['الملائكة', 38, 38], ['الأيكة', 4, 4], ['البركة', 0, 0]];
 for (const [w, c, v] of s4K) {
   const cc = wordCanonicalize(w, countMap);
