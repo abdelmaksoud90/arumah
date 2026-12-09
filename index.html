@@ -4709,6 +4709,26 @@
           return false;
         }
 
+        /* حروف السوابق — §34: قايمة مغلقة للنوى الحرفية والضميرية
+           (من، هم، ان، ما، ها، ه، دي) تُفحص قبل أي مطابقة أوزان؛
+           لو الكلمة = سابقة (و/ف/ل/ب/ك) + نواة ← حرف بلا جذر
+           وبلا وزن. النواة «ان» بشرط الهمزة في الرسم الأصلي
+           (أ/إ) — فَإِنَّ/بِأَنَّ/لِأَنَّ حرف، أما فَانٍ (55:26،
+           بلا همزة) فيبقى ف-ن-ي؛ ونفس الشرط يحمي كَانَ (بلا
+           همزة) تلقائيًا. «نا» و«ك» خارج القايمة (تكسرون كنا/فك).
+           الفرز بالرسم، نفس تقنية «آية» في بند «ية». */
+        var ANALYZER_PREFIX_PARTICLE_NUCLEI = ['من', 'هم', 'ان', 'ما', 'ها', 'ه', 'دي'];
+        function analyzerIsPrefixedParticle(word, bare) {
+          var c = word.charAt(0);
+          if (c !== 'و' && c !== 'ف' && c !== 'ل' && c !== 'ب' && c !== 'ك') return false;
+          var nucleus = word.slice(1);
+          if (ANALYZER_PREFIX_PARTICLE_NUCLEI.indexOf(nucleus) === -1) return false;
+          if (nucleus === 'ان') {
+            if (bare.indexOf('أ') === -1 && bare.indexOf('إ') === -1) return false;
+          }
+          return true;
+        }
+
         /* الضمائر المنفصلة بلا جذر — تُستبعد قبل أي مطابقة وتبقى
            «مش متعرّف عليها» (لا حرف ولا جذر). ضرورية لأن الفهرس
            يخزّن «هم» ← ه-م-م (مصنِّف آلي)، والضمير ليس من الجذر
@@ -5715,6 +5735,15 @@
             return { orig: orig, norm: norm, kind: 'particle', root: null, recorded: null,
               weight: null, types: ['حرف'], certain: true, via: 'particle',
               segmentation: pSeg, forwardWeight: null };
+          }
+          /* (١-أ) حرف بسابقة — §34: سابقة (و/ف/ل/ب/ك) + نواة حرفية
+             أو ضميرية ← حرف بلا جذر وبلا وزن، قبل أي مطابقة
+             (فهرس/أوزان). */
+          if (analyzerIsPrefixedParticle(norm, bareWord)) {
+            var ppSeg = { prefixes: [bareWord.slice(0, 1)], stem: bareWord.slice(1), suffixes: [] };
+            return { orig: orig, norm: norm, kind: 'particle', root: null, recorded: null,
+              weight: null, types: ['حرف'], certain: true, via: 'particle',
+              segmentation: ppSeg, forwardWeight: null };
           }
           var found = null;
           var via = null;
