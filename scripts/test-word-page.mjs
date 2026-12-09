@@ -668,16 +668,23 @@ check(wordCanonicalize('بالغدوة', countMap).literal === 'بالغداة' 
   '«بالغدوة» → «بالغداة» 2 — تعمل عبر (د) (فالعائق في «الغدوة» العارية فقط)');
 check(wordCanonicalize('كمشكوة', countMap).literal === 'كمشكاة' && wordCanonicalize('كمشكوة', countMap).count === 1,
   '«كمشكوة» → «كمشكاة» 1 — تعمل عبر (د) (فالعائق في «المشكوة» العارية فقط)');
-// الثلاث بلا توأم — كما هي اليوم.
-const noTwin = [['قوة', 'قوة', 19, 17, 'ق-و-ه', 'c'], ['دعوة', 'دعوة', 4, 4, 'د-ع-و', 'a'], ['إخوة', 'إخوة', 4, 4, 'أ-خ-و', 'a']];
+// الثلاث بلا توأم — كما هي اليوم (خرجت «قوة» منها في مرحلة
+// قاعدة «وة» — انظر الفحص بعد الحلقة).
+const noTwin = [['دعوة', 'دعوة', 4, 4, 'د-ع-و', 'a'], ['إخوة', 'إخوة', 4, 4, 'أ-خ-و', 'a']];
 for (const [typed, lit, tc, vc, root, via] of noTwin) {
   const c = wordCanonicalize(typed, countMap);
   const r = wordPageResolveWord(c.literal, c.firstOrig);
   check(c.literal === lit && c.count === tc && c.verses.length === vc && r.root === root && r.via === via,
     `«${typed}»: «${c.literal}» ${c.count} في ${c.verses.length} آية، جذر ${r.root} (عبر ${r.via}) — كما اليوم، بلا تغيير`);
 }
+// «قوة» — مرحلة قاعدة «وة»: جذعها ذو الحرفين + ة يُجرَّب له
+// التضعيف/الواو (قو ← ق-و-و) — فصارت ق-و-و عبر (c) (كانت ق-و-ه).
+const qawwa = wordCanonicalize('قوة', countMap);
+const qawwaR = wordPageResolveWord(qawwa.literal, qawwa.firstOrig);
+check(qawwa.literal === 'قوة' && qawwa.count === 19 && qawwa.verses.length === 17 && qawwaR.root === 'ق-و-و' && qawwaR.via === 'c',
+  `«قوة»: «${qawwa.literal}» ${qawwa.count} في ${qawwa.verses.length} آية، جذر ${qawwaR.root} (عبر ${qawwaR.via}) — مرحلة قاعدة «وة» (كان ق-و-ه)`);
 check(analyzerDirectWithHamza(analyzerNormalize('قاه'), wordIndex) == null,
-  '«قوة»: توأم (د) «قاه» ليس في الفهرس — فلا تغيير');
+  '«قوة»: توأم (د) «قاه» ليس في الفهرس — فلا تغيير من (د) (التغيير من قاعدة «وة»)');
 check(analyzerDirectWithHamza(analyzerNormalize('دعاه'), wordIndex) === 'د-ع-و',
   '«دعوة»: توأم (د) «دعاه» في الفهرس بجذر د-ع-و نفسه — فلا تغيير حتى لو وصلت إليه (د)');
 check(analyzerDirectWithHamza(analyzerNormalize('اخاه'), wordIndex) === 'أ-خ-و',

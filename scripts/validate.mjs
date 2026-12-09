@@ -2064,8 +2064,8 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     if (sw.includes('data/meanings.json')) {
       errors.push(`${mWhere}: data/meanings.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!sw.includes('arumah-static-v36')) {
-      errors.push(`${mWhere}: Service Worker ليس v36 — لازم v36 بعد نشر مرحلة البيانات`);
+    if (!sw.includes('arumah-static-v37')) {
+      errors.push(`${mWhere}: Service Worker ليس v37 — لازم v37 بعد نشر مرحلة قاعدة «وة»`);
     }
   } catch (e) {
     errors.push(`${mWhere}: تعذّر فحص واجهة المعاني/التوثيق (${e.message})`);
@@ -2267,8 +2267,8 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
     if (swjs.includes('data/analyzer-lemmas.json')) {
       errors.push(`${anWhere}: data/analyzer-lemmas.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!swjs.includes('arumah-static-v36')) {
-      errors.push(`${anWhere}: Service Worker ليس v36 — لازم v36 بعد نشر مرحلة البيانات`);
+    if (!swjs.includes('arumah-static-v37')) {
+      errors.push(`${anWhere}: Service Worker ليس v37 — لازم v37 بعد نشر مرحلة قاعدة «وة»`);
     }
   } catch (e) {
     errors.push(`${anWhere}: تعذّر فحص واجهة/نواة المحلل في index.html (${e.message})`);

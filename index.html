@@ -5497,6 +5497,76 @@
           return { stem: stem, stemBare: stemBare, outerPrefixes: outer, rb: rb };
         }
 
+        /* جذع «وة» — مرحلة قاعدة «وة»: الجذع ذو الحرفين + ة لا
+           يُخترع له هاء ثالثة؛ بل يُجرَّب التضعيف/الواو (قو ←
+           ق-و-و) مع التحقق من وجود الجذر حرفيًا في roots.json.
+           تُجرَّد سابقة طويلة واحدة (≥ حرفين) و/أو لاحقة ضمير
+           واحدة فقط (بلا تسلسل — فالتسلسل يسرّب «وألقوه/
+           فألقوه»: و ← ال ← قوه) — ولا تُجرَّد سابقة من حرف
+           واحد أبدًا (فهي حرف جذر هنا: س في «سويته»، و في
+           «ويلتنا») — ويجب أن تطابق السابقة/اللاحقة الصيغة
+           المطبَّعة والعارية معًا (فـ«وال/فال» لا تطابق
+           «وألقوه/فألقوه» العارية لأنها بألف مهموزة). وبعد
+           تجريد لاحقة ضمير، التاء الأخيرة أصلها ة (قوتكم ←
+           قوت ← قوه). تعيد {recorded, display, weight, combo,
+           stripPath} أو null. */
+        function analyzerWawStem(norm, bareWord, rootIndex) {
+          if (!norm || !bareWord || !rootIndex || typeof rootIndex.has !== 'function') return null;
+          var trigger = bareWord.length >= 2 && bareWord.slice(-2) === 'وة';
+          if (!trigger) {
+            for (var ti = 0; ti < ANALYZER_PRONOUN_SUFFIXES.length; ti++) {
+              var ts = ANALYZER_PRONOUN_SUFFIXES[ti];
+              if (bareWord.length > ts.length && bareWord.slice(-ts.length) === ts) { trigger = true; break; }
+            }
+          }
+          if (!trigger) return null;
+          var LONG_PREFIXES = ['وال', 'بال', 'كال', 'فال', 'لل', 'ال'];
+          var prefixes = [''].concat(LONG_PREFIXES);
+          var suffixes = [''].concat(ANALYZER_PRONOUN_SUFFIXES);
+          for (var pi = 0; pi < prefixes.length; pi++) {
+            var pre = prefixes[pi];
+            if (pre && (norm.indexOf(pre) !== 0 || bareWord.indexOf(pre) !== 0)) continue;
+            var stemNorm = pre ? norm.slice(pre.length) : norm;
+            var stemBare = pre ? bareWord.slice(pre.length) : bareWord;
+            for (var si = 0; si < suffixes.length; si++) {
+              var suf = suffixes[si];
+              if (suf) {
+                if (stemNorm.length <= suf.length + 1 || stemNorm.slice(-suf.length) !== suf) continue;
+                if (stemBare.length <= suf.length + 1 || stemBare.slice(-suf.length) !== suf) continue;
+              }
+              var sNorm = suf ? stemNorm.slice(0, -suf.length) : stemNorm;
+              var sBare = suf ? stemBare.slice(0, -suf.length) : stemBare;
+              var teAsTah = false;
+              var coreNorm = sNorm;
+              var coreBare = sBare;
+              if (suf && sNorm.length === 3 && sNorm.charAt(2) === 'ت' && sBare.length === 3 && sBare.charAt(2) === 'ت') {
+                coreNorm = sNorm.slice(0, 2) + 'ه';
+                coreBare = sBare.slice(0, 2) + 'ة';
+                teAsTah = true;
+              }
+              if (coreNorm.length !== 3 || coreNorm.charAt(2) !== 'ه') continue;
+              if (coreBare.length !== 3 || coreBare.charAt(2) !== 'ة') continue;
+              var x = coreNorm.charAt(0);
+              var y = coreNorm.charAt(1);
+              var cands = [x + '-' + y + '-' + y, x + '-' + y + '-' + 'و'];
+              for (var ci = 0; ci < cands.length; ci++) {
+                if (rootIndex.has(cands[ci])) {
+                  var sufs = teAsTah ? ['ت', suf] : (suf ? [suf] : []);
+                  return {
+                    recorded: cands[ci],
+                    display: cands[ci],
+                    weight: 'فعلة',
+                    combo: { pre: pre, rest: coreNorm, suffixes: sufs },
+                    stripPath: { preLen: pre.length, sufLen: (suf ? suf.length : 0) + (teAsTah ? 1 : 0),
+                                 prefixes: pre ? [pre] : [], suffixes: sufs }
+                  };
+                }
+              }
+            }
+          }
+          return null;
+        }
+
         function analyzerAnalyzeWord(pair, wordIndex, rootIndex, lemmaMap) {
           var orig = pair.orig;
           var norm = pair.norm;
@@ -5578,6 +5648,20 @@
               arb.combo.suffixes.forEach(function (s) { stripPath.sufLen += s.length; });
               return analyzerFinishWord(orig, norm, bareWord, bareDoubled, found, arb.display, via,
                 stripPath, false, arb.weight, lemmaMap, arb.combo);
+            }
+            /* قاعدة «وة» — مرحلة قاعدة «وة» (انظر analyzerWawStem):
+               تُغلَّب فقط حين لا توجد نتيجة تجريد مسجلة
+               (stripped) — فالفهرس أولى. */
+            var wawStem = null;
+            if (bareWord && bareWord.length >= 2) {
+              wawStem = analyzerWawStem(norm, bareWord, rootIndex);
+            }
+            if (wawStem && !stripped) {
+              found = wawStem.recorded;
+              via = 'rule';
+              stripPath = wawStem.stripPath;
+              return analyzerFinishWord(orig, norm, bareWord, bareDoubled, found, wawStem.display, via,
+                stripPath, false, wawStem.weight, lemmaMap, wawStem.combo);
             }
             if (stripped) {
               found = stripped.root;
