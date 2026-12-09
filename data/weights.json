@@ -1,18 +1,18 @@
 {
   "meta": {
-    "totalWords": 4071,
-    "withPattern": 2951,
-    "withoutPattern": 1120,
+    "totalWords": 4119,
+    "withPattern": 2974,
+    "withoutPattern": 1145,
     "weightsUsed": 41,
     "biggestWeight": "فعل",
-    "biggestCount": 847,
-    "builtAt": "2026-12-05T20:34:54.477Z"
+    "biggestCount": 849,
+    "builtAt": "2026-12-09T02:18:31.328Z"
   },
   "weights": [
     {
       "weight": "فعل",
       "meaning": "صيغة الفعل الثلاثي المجرّد",
-      "count": 847,
+      "count": 849,
       "examples": [
         {
           "word": "قال",
@@ -31,7 +31,7 @@
     {
       "weight": "فعيل",
       "meaning": "صيغة للمبالغة أو الصفة المشبهة",
-      "count": 189,
+      "count": 190,
       "examples": [
         {
           "word": "سبيل",
@@ -50,7 +50,7 @@
     {
       "weight": "أفعل",
       "meaning": "صيغة الفعل المزيد بالهمزة (أفعلَ)",
-      "count": 183,
+      "count": 184,
       "examples": [
         {
           "word": "أنزل",
@@ -69,7 +69,7 @@
     {
       "weight": "فعال",
       "meaning": null,
-      "count": 181,
+      "count": 183,
       "examples": [
         {
           "word": "عذاب",
@@ -88,7 +88,7 @@
     {
       "weight": "فعلة",
       "meaning": null,
-      "count": 168,
+      "count": 174,
       "examples": [
         {
           "word": "جنة",
@@ -126,7 +126,7 @@
     {
       "weight": "يفعل (مضارع)",
       "meaning": "المضارع — عائلة صيغ المضارع (يُفْعِل، يَفْعُل، يَفْعِل، يَفْعَل)",
-      "count": 147,
+      "count": 148,
       "examples": [
         {
           "word": "يحزن",
@@ -145,7 +145,7 @@
     {
       "weight": "مفعل",
       "meaning": "اسم المكان أو الزمان أو الآلة",
-      "count": 104,
+      "count": 105,
       "examples": [
         {
           "word": "مؤمن",
@@ -181,6 +181,25 @@
       ]
     },
     {
+      "weight": "فاعلة",
+      "meaning": "اسم الفاعل بصيغة المؤنث",
+      "count": 81,
+      "examples": [
+        {
+          "word": "عاقبة",
+          "root": "ع-ق-ب"
+        },
+        {
+          "word": "واحدة",
+          "root": "و-ح-د"
+        },
+        {
+          "word": "طائفة",
+          "root": "ط-و-ف"
+        }
+      ]
+    },
+    {
       "weight": "مفعول",
       "meaning": "اسم المفعول؛ من وقع عليه الفعل",
       "count": 81,
@@ -196,25 +215,6 @@
         {
           "word": "معلوم",
           "root": "ع-ل-م"
-        }
-      ]
-    },
-    {
-      "weight": "فاعلة",
-      "meaning": "اسم الفاعل بصيغة المؤنث",
-      "count": 76,
-      "examples": [
-        {
-          "word": "عاقبة",
-          "root": "ع-ق-ب"
-        },
-        {
-          "word": "واحدة",
-          "root": "و-ح-د"
-        },
-        {
-          "word": "طائفة",
-          "root": "ط-و-ف"
         }
       ]
     },
@@ -259,19 +259,19 @@
     {
       "weight": "أفعال",
       "meaning": "جمع تكسير",
-      "count": 47,
+      "count": 48,
       "examples": [
         {
           "word": "أصحاب",
           "root": "ص-ح-ب"
         },
         {
-          "word": "ألباب",
-          "root": "ل-ب-ب"
+          "word": "أهواء",
+          "root": "ه-و-ي"
         },
         {
-          "word": "أرحام",
-          "root": "ر-ح-م"
+          "word": "ألباب",
+          "root": "ل-ب-ب"
         }
       ]
     },
@@ -411,7 +411,7 @@
     {
       "weight": "فعلان",
       "meaning": "صيغة للمبالغة أو الصفة المشبهة",
-      "count": 28,
+      "count": 30,
       "examples": [
         {
           "word": "إنسان",
@@ -677,7 +677,7 @@
     {
       "weight": "استفعال",
       "meaning": "مصدر الفعل (استفعلَ)؛ للطلب أو التحوّل",
-      "count": 4,
+      "count": 5,
       "examples": [
         {
           "word": "استكبار",
@@ -688,8 +688,8 @@
           "root": "ب-د-ل"
         },
         {
-          "word": "استعجال",
-          "root": "ع-ج-ل"
+          "word": "استحياء",
+          "root": "ح-ي-ي"
         }
       ]
     },

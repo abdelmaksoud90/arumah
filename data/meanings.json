@@ -1,11 +1,11 @@
 {
  "meta": {
-  "totalRoots": 289,
-  "withSummary": 289,
+  "totalRoots": 290,
+  "withSummary": 290,
   "needsReview": 0,
-  "withQuote": 289,
+  "withQuote": 290,
   "withEditorial": 6,
-  "builtAt": "2026-12-05T23:09:27.786Z",
+  "builtAt": "2026-12-09T02:20:25.224Z",
   "source": "data/lexicons (first excerpt, order: لسان العرب > تاج العروس > المحكم; 11 roots resolved from fallback entries in order: تاج العروس > المحكم > الصحاح > أساس البلاغة > المعجم العربي; 2026-12-05 Qur'anic-usage review: 94 summaries rewritten to lead with the Qur'anic meaning — 52 quotes switched to the entry covering it, 42 editorial summaries tagged «ملخص تحريري»; 2026-12-06 weak-entries fix: 5 roots reordered to lead with the Qur'anic meaning with summaries from the full entry text (ن-و-ر، م-ل-ك، ك-و-ن، ق-ر-ر، ع-ي-ن), ق-ب-ل quote/summary from the full الصحاح text, 34 of the remaining 39 editorial roots converted to «ملخص بالمعنى» from the full entry text of the covering book (new book order: المفردات > تاج العروس > لسان العرب > المحكم > الصحاح > أساس البلاغة > القاموس المحيط > كتاب العين), 5 roots stay editorial, quotes re-windowed to start at the Qur'anic-meaning passage; 2026-12-06 pre-publish fixes: 400-char summary cap — 8 over-long summaries shortened to the shortest connected passage covering the Qur'anic meaning (أ-ذ-ن، ض-ر-ب، ب-ش-ر، م-ل-ك، ن-و-ر، ب-ي-ن، ع-ر-ف، ش-ط-ن), ش-ط-ن switched to تاج العروس, س-م-و switched to المحكم, ج-ن-ن and م-ر-أ switched to لسان العرب (Taj brackets removed), ع-ي-ن trailing fragment removed, ق-ر-ر kept on الصحاح after checking المفردات (no entry) and تاج العروس (no clean bracket-free passage covering القرار والمستقر))",
   "note": "الملخص «بالمعنى» مكتوب من نص الاقتباس فقط؛ والملخص «التحريري» مكتوب من الاستخدام القرآني نفسه حين لا يغطي أي مدخل بالترتيب المعنى القرآني، أو من نص أرسله صاحب العمل؛ الجذر الذي لا يوضح نصُّه معناه يُترك ملخصه فارغًا ويُوسم «محتاج مراجعة». ملخصات مرحلة 2026-12-06 منقولة من النص الكامل للكتاب المسمّى (جمل حرفية كاملة، أو كلمات النص نفسه مع إغلاق الجملة بنقطة حيث ينتهي المقطع بفاصلة)؛ والاقتباس يبدأ من موضع المعنى القرآني في النص الكامل. سقف طول الملخص ٤٠٠ حرف (تعديلات ما قبل النشر 2026-12-06)."
  },
@@ -4342,6 +4342,21 @@
    "quote": "الودُّ: مصدر المودَّة. ابن سيده: الودُّ الحُبُّ يكون في جميعمَداخِل الخَيْر؛ عن أَبي زيد.ووَدِدْتُ الشيءَ أَوَدُّ، وهو من الأُمْنِيَّة؛ قال الفراء: هذا أَفضلالكلام؛ وقال بعضهم: وَدَدْتُ ويَفْعَلُ منه يَوَدُّ لا غير؛ ذكر هذا فيقوله تعالى: يَوَدُّ أَحدُهم لو يُعَمّر أَي يتمنى.الليث: يقال: وِدُّكَ وَوَدِيدُكَ كما تقول حِبُّكَ وحَبِيبُك. الجوهري:الوِدُّ الوَدِيدُ، والجمع أَوُدٌّ مثل قِدْحٍ وأَقْدُحٍ…",
    "book": "لسان العرب لابن منظور",
    "source": "http://arabiclexicon.hawramani.com/%d9%88%d8%af%d8%af/?book=3",
+   "needsReview": false,
+   "summaryType": "quoted"
+  },
+  {
+   "root": "ق-ر-ي",
+   "letters": [
+    "ق",
+    "ر",
+    "ي"
+   ],
+   "quranCount": 33,
+   "summary": "المدينة الجامعة اللي بيتجمع فيها الناس والبيوت.",
+   "quote": "القرية: الْمصر الْجَامِع",
+   "book": "المحكم والمحيط الأعظم لابن سيده الأندلسي",
+   "source": "http://arabiclexicon.hawramani.com/%d9%82%d8%b1%d9%8a/?book=10",
    "needsReview": false,
    "summaryType": "quoted"
   }
