@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Build data/meanings.json for the 289 most frequent roots (quranCount >= 29,
+// Build data/meanings.json for the 290 most frequent roots (quranCount >= 29,
 // minus the 7 hand-verified roots).
 //
 // Sources:

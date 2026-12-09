@@ -75,7 +75,7 @@
 // الصيغة بشرطة («ك-ت-ب») وتُطابَق بجذور roots.json بالتطبيع
 // نفسه المستعمل في import-quran-words.mjs:
 //   أ إ آ ٱ ← ا،  ى ← ي،  ة ← ه،  وحذف التشكيل والتطويل.
-//   بلا هذا التطبيع تُطابَق 1,449 جذرًا فقط بدل 1,574.
+//   بلا هذا التطبيع تُطابَق 1,449 جذرًا فقط بدل 1,584.
 //
 // قواعد صارمة:
 // - ممنوع التوليد: أي كلمة ليست في المصدر لا تظهر أبدًا.
@@ -109,10 +109,10 @@
 //
 // أرقام التحقق الصلبة (تُفحص قبل أي كتابة — أي اختلاف يوقف
 // السكربت بلا كتابة): المستبعَد 33 بالتفصيل أعلاه؛ الجذور
-// المطابَقة 1,574؛ الكلمات المدمجة 4,071 (كانت 4,066 — زادت 5
+// المطابَقة 1,584؛ الكلمات المدمجة 4,119 (كانت 4,066 — زادت 5
 // لأن إلغاء قاعدة ى ← ي فكّ دمج 5 أزواج كانت تختلف في الحرف
 // الأخير فقط: آتى/آتي، جنى/جني، هدى/هدي، هادى/هادي،
-// موالى/موالي)؛ جذور بها دمج 253؛ جذور بأكثر من 12 كلمة 6؛
+// موالى/موالي)؛ جذور بها دمج 256؛ جذور بأكثر من 12 كلمة 6؛
 // أقصى كلمات لجذر 20 (ق-و-م — كانت 19 قبل فكّ دمج «إقام»)؛
 // الجذور الخمسة التي فقدت كل مشتقاتها:
 // ب-ج-س، س-ف-ع، ع-ب-أ، ف-ت-أ، ن-ب-ط. أمثلة الدمج: ك-ت-ب
@@ -535,9 +535,9 @@ const excludedOk = excludedRows === 33
   && Object.keys(EXPECTED_EXCLUDED).every((k) => excludedByChar[k] === EXPECTED_EXCLUDED[k])
   && Object.keys(excludedByChar).length === Object.keys(EXPECTED_EXCLUDED).length;
 if (!excludedOk) fail(`الصفوف المستبعَدة ${excludedRows} بالتفصيل ${JSON.stringify(excludedByChar)} — المتوقع 33 بالتفصيل ${JSON.stringify(EXPECTED_EXCLUDED)}`);
-if (matchedRoots !== 1574) fail(`الجذور المطابَقة ${matchedRoots} — المتوقع 1,574`);
-if (totalLemmas !== 4071) fail(`إجمالي الكلمات المدمجة ${totalLemmas} — المتوقع 4,071`);
-if (mergedDuplicateRoots !== 253) fail(`الجذور بها دمج ${mergedDuplicateRoots} — المتوقع 253`);
+if (matchedRoots !== 1584) fail(`الجذور المطابَقة ${matchedRoots} — المتوقع 1,584`);
+if (totalLemmas !== 4119) fail(`إجمالي الكلمات المدمجة ${totalLemmas} — المتوقع 4,119`);
+if (mergedDuplicateRoots !== 256) fail(`الجذور بها دمج ${mergedDuplicateRoots} — المتوقع 256`);
 if (rootsOver12 !== 6) fail(`الجذور بأكثر من 12 كلمة ${rootsOver12} — المتوقع 6`);
 if (maxLemmas !== 20) fail(`أقصى كلمات لجذر ${maxLemmas} — المتوقع 20 (ق-و-م بعد فكّ دمج «إقام» عن «أقام»)`);
 const EXPECTED_LOST = ['ب-ج-س', 'س-ف-ع', 'ع-ب-أ', 'ف-ت-أ', 'ن-ب-ط'];
@@ -552,7 +552,7 @@ const hamzaWords = { 'أ': 0, 'إ': 0, 'ئ': 0, 'ؤ': 0, 'آ': 0, 'ء': 0 };
   for (const e of entries) for (const lm of e.lemmas) distinctWords.add(lm.word);
   for (const w of distinctWords) for (const h of hamzaLetters) if (w.includes(h)) hamzaWords[h]++;
 }
-const EXPECTED_HAMZA = { 'أ': 433, 'إ': 48, 'ئ': 103, 'ؤ': 24, 'آ': 58, 'ء': 75 };
+const EXPECTED_HAMZA = { 'أ': 436, 'إ': 48, 'ئ': 103, 'ؤ': 24, 'آ': 58, 'ء': 79 };
 for (const h of hamzaLetters) {
   if (hamzaWords[h] <= 0) fail(`عدد الكلمات التي فيها «${h}» هو ${hamzaWords[h]} — لازم يكون أكبر من صفر (الهمزات بتتمسح!)`);
   if (hamzaWords[h] !== EXPECTED_HAMZA[h]) fail(`عدد الكلمات التي فيها «${h}» هو ${hamzaWords[h]} — المتوقع ${EXPECTED_HAMZA[h]}`);

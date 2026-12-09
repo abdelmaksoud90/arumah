@@ -390,21 +390,22 @@ for (const [word, root, recorded, weight] of yehExpected) {
     check(a.weight === weight, `«${word}»: الوزن ${weight === null ? '«مش متأكد»' : weight} (الفعلي: ${a.weight})`);
   }
 }
-// الفرز: «أَيُّهَ» (بشدة) حرف بلا جذر؛ والحراس بلا تغيير.
+// الفرز: «أَيُّهَ» (بشدة) حرف بلا جذر؛ والحراس بلا تغيير —
+// ما عدا حمية/خافية/جارية: صارت على جذور بند البيانات (§33).
 check(analysisOf(t16, 'أَيُّهَ') && analysisOf(t16, 'أَيُّهَ').kind === 'particle', '«أَيُّهَ» (بشدة) بقيت حرفًا بلا جذر — الفرز بالشدة');
 check(t16.particles.includes('أَيُّهَ'), '«أَيُّهَ» في قائمة الحروف');
 const yehGuards = [
   ['الولاية', 'و-ل-ي', 'و-ل-ي'],
-  ['حمية', 'ح-م-أ', 'ح-م-أ'],
-  ['خافية', 'خ-و-ف', 'خ-و-ف'],
-  ['جارية', 'ج-و-ر', 'ج-و-ر'],
+  ['حمية', 'ح-م-ي', 'ح-م-ي'],
+  ['خافية', 'خ-ف-ي', 'خ-ف-ي'],
+  ['جارية', 'ج-ر-ي', 'ج-ر-ي'],
 ];
 for (const [word, root, recorded] of yehGuards) {
   const a = analysisOf(t16, word);
   check(!!a && a.kind === 'root', `«${word}» لها جذر (الفعلي: ${a && a.kind})`);
   if (a) {
-    check(a.root === root, `«${word}»: بقيت على ${root} بلا تغيير (الفعلي: ${a.root})`);
-    check(a.recorded === recorded, `«${word}»: المسجل ${recorded} بلا تغيير (الفعلي: ${a.recorded})`);
+    check(a.root === root, `«${word}»: على ${root} (الفعلي: ${a.root})`);
+    check(a.recorded === recorded, `«${word}»: المسجل ${recorded} (الفعلي: ${a.recorded})`);
   }
 }
 for (const w of ['عليه', 'فيه']) {

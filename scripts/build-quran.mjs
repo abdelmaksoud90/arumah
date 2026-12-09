@@ -325,7 +325,7 @@ const EXPECTED = {
   verses: 6236,
   wordsWithRoot: 49967,
   distinctRoots: 1642,
-  indexedRoots: 1579,
+  indexedRoots: 1589,
 };
 const EXPECTED_ROOTS = { 'ك-ت-ب': 279, 'ع-ل-م': 728, 'ح-ك-م': 189, 'ر-ح-م': 313 };
 const EXPECTED_KTB_FIRST5 = ['2:2', '2:44', '2:53', '2:78', '2:79'];

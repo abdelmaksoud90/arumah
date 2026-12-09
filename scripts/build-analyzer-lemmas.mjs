@@ -1,7 +1,7 @@
 // build-analyzer-lemmas.mjs — فهرس معاجم المحلل الصرفي (الكلمات ←
 // النوع والوزن)
 //
-// يقرأ كل data/derivatives/*.json (4,071 لفظًا مدمجًا) ويبني
+// يقرأ كل data/derivatives/*.json (4,119 لفظًا مدمجًا) ويبني
 // data/analyzer-lemmas.json: مفتاح = اللفظ مطبَّعًا بنفس تطبيع
 // المحلل (analyzerNormalize: حذف التشكيل، أ/إ/آ ← ا، ى ← ي، ة ←
 // ه)، والقيمة = قائمة [النوع، الوزن، الجذر] لكل لفظ يطابق ذلك
@@ -14,7 +14,7 @@
 //
 // التشغيل: node scripts/build-analyzer-lemmas.mjs
 // المخرجات: data/analyzer-lemmas.json { keys: {norm: [[pos, pattern, root], ...]}, meta }
-// ملحوظة: totalLemmas = عدد الألفاظ المدخلة (4,071)، أما
+// ملحوظة: totalLemmas = عدد الألفاظ المدخلة (4,119)، أما
 // totalRecords فعدد السجلات المخزَّنة فعلًا — أقل منها بمقدار
 // الألفاظ المكررة تمامًا بعد التطبيع (نفس المفتاح ونفس
 // [pos, pattern, root] تُحفظ مرة واحدة فقط).
@@ -69,7 +69,7 @@ const out = {
     totalKeys: Object.keys(keys).length,
     multiLemmaKeys: collisions,
     builtAt: new Date().toISOString(),
-    source: 'data/derivatives/*.json (4,071 merged lemmas)',
+    source: 'data/derivatives/*.json (4,119 merged lemmas)',
     note: 'المفتاح مطبَّع بتطبيع المحلل؛ والصيغ المختصَرة (رحمن ← رحمان) تُعالَج وقت الاستعلام بإدخال ألف في كل موضع مع فلترة بالجذر.',
   },
   keys,
