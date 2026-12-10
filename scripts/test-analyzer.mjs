@@ -730,6 +730,59 @@ check(analyzerSpellingMapLookup('كَلَّا') === null, '§46: lookup(كُلً
 check(analyzerSpellingMapLookup('كُلًّا') === null, '§46: lookup(كَلَّا) = null (حرف)');
 check(analyzerSpellingMapLookup('مِنْ') === null, '§46: lookup(مِنْ) = null (بلا شدة)');
 
+
+// — §53: تركيب «جذر + حرف» — الأربعون حرفًا بلا جذر وبلا وزن —
+// الصيغ المشكَّلة مأخوذة حرفيًا من data/quran.json (بلا كتابة يدوية).
+const analyzerRootParticleLookup = ctx.analyzerRootParticleLookup;
+check(typeof analyzerRootParticleLookup === 'function', '§53: analyzerRootParticleLookup موجودة');
+const s53Diac = [
+  "فَلَا", // فَلَا
+  "فَهُوَ", // فَهُوَ
+  "فَلَهُمْ", // فَلَهُمْ
+  "مِنَّا", // مِنَّا
+  "عَنَّا", // عَنَّا
+  "فَلَعَلَّكَ", // فَلَعَلَّكَ
+  "هِيَهْ", // هِيَهْ
+  "أَلَهُمْ", // أَلَهُمْ
+];
+const t53a = analyze(s53Diac.join(' '));
+for (const word of s53Diac) {
+  const a = analysisOf(t53a, word);
+  check(!!a && a.kind === 'particle' && (a.recorded || a.root) == null && a.weight == null,
+    `§53: «${word}» حرف بلا جذر وبلا وزن (الفعلي: ${a && a.kind}/${a && a.root}/${a && a.weight})`);
+}
+// مَنًّا (فتحة) كلمة جذرية — تبقى م-ن-ن.
+const t53b = analyze("مَنًّا");
+const a53b = analysisOf(t53b, "مَنًّا");
+check(!!a53b && a53b.kind === 'root' && a53b.root === 'م-ن-ن',
+  `§53: مَنًّا (فتحة) تبقى م-ن-ن (الفعلي: ${a53b && a53b.kind}/${a53b && a53b.root})`);
+// المكتوبة العارية (بلا حركات، مع إبقاء الشدة): حرف — إلا «منّا»/«منا» فم-ن-ن.
+const t53c = analyze("فلا فهو فلهم عنّا فلعلّك هيه الهم");
+for (const word of ["فلا", "فهو", "فلهم", "عنّا", "فلعلّك", "هيه", "الهم"]) {
+  const a = analysisOf(t53c, word);
+  check(!!a && a.kind === 'particle' && (a.recorded || a.root) == null,
+    `§53: «${word}» العارية حرف بلا جذر (الفعلي: ${a && a.kind}/${a && a.root})`);
+}
+const t53d = analyze("منّا منا");
+for (const word of ["منّا", "منا"]) {
+  const a = analysisOf(t53d, word);
+  check(!!a && a.kind === 'root' && a.root === 'م-ن-ن',
+    `§53: «${word}» العارية تبقى م-ن-ن (الفعلي: ${a && a.kind}/${a && a.root})`);
+}
+// الباقي خارج §53: فَلَهَا وهَيْهَاتَ بلا تغيير — فَلَهَا عند المحلل ل-ه-ا
+// (وعند صفحة الكلمة ل-ه-و عبر c) كما كانت قبل §53؛ §52 سجّلت ل-ه-و من
+// جهة صفحة الكلمة، لا من المحلل.
+const t53e = analyze("فَلَهَا هَيْهَاتَ");
+const a53e1 = analysisOf(t53e, "فَلَهَا");
+check(!!a53e1 && a53e1.kind === 'root' && a53e1.root === 'ل-ه-ا',
+  `§53: فَلَهَا خارج §53 — تبقى ل-ه-ا عند المحلل (الفعلي: ${a53e1 && a53e1.root})`);
+const a53e2 = analysisOf(t53e, "هَيْهَاتَ");
+check(!!a53e2 && a53e2.kind === 'root' && a53e2.root === 'ه-ي-ه',
+  `§53: هَيْهَاتَ خارج §53 — تبقى ه-ي-ه (الفعلي: ${a53e2 && a53e2.root})`);
+// lookup مباشر: مِنَّا تطلق، مَنًّا وفَلَهَا لا.
+check(!!analyzerRootParticleLookup("مِنَّا"), '§53: lookup(مِنَّا) يطلق');
+check(analyzerRootParticleLookup("مَنًّا") === null, '§53: lookup(مَنًّا) = null (فتحة — كلمة جذرية)');
+check(analyzerRootParticleLookup("فَلَهَا") === null, '§53: lookup(فَلَهَا) = null (خارج §53)');
 console.log('');
 if (!ok) {
   console.error('✗ اختبارات القبول فشلت — راجع المطابقة قبل أي نشر');

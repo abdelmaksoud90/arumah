@@ -2918,11 +2918,14 @@
             var hundredItem = null;
             for (var hi = 0; hi < direct.length; hi++) { if (direct[hi].s === 100) { hundredItem = direct[hi]; break; } }
             if (hundredItem) {
-              var qLit3 = wordLiteralSpelling(query.trim());
               if (!analyzerRootIndex) buildAnalyzerRootIndex();
               if (wordIndexData) {
                 try {
-                  var rr3 = wordPageResolveWord(qLit3, qLit3);
+                  /* §53: يُحلَّل الاستعلام الخام كما كتبه المستخدم، لا
+                     العارية — العارية تفقد الكسرة التي تفرّق مِنَّا (حرف)
+                     عن مَنًّا (جذر م-ن-ن)؛ نفس درس §48 في F2/الشرح
+                     («بالكلمة الخام كما كتبها المستخدم، لا العارية»). */
+                  var rr3 = wordPageResolveWord(query.trim(), query.trim());
                   if (rr3.root) {
                     var rEntry = hyphenatedToEntry ? hyphenatedToEntry[rr3.root] : null;
                     var reordered = searchReorder(direct.slice(0, MAX_RESULTS), hundredItem.entry, rEntry, rr3.root);
@@ -5381,6 +5384,72 @@
           return ANALYZER_SPELLING_MAP[analyzerSpellingMapKey(orig)] || null;
         }
 
+        /* §53 — تركيب «جذر + حرف»: قاعدة واحدة مثل §34 — الصيغ الأربعون
+           من بوابة §52 (تركيب حرفي + سوابق/لواحق ضميرية) يقرأها المحلل
+           جذرًا خطأً فتُصنَّف حرفًا بلا جذر وبلا وزن. المفتاح هو مفتاح
+           خريطة الرسم الدقيق نفسه (شيل الحركات مع إبقاء الشدة وموضعها)
+           — فالمكتوبة العارية تُطابِق أيضًا. القيمة [سوابق، نواة الحرف،
+           لواحق] للتقسيم العرضي فقط. الجدول مولَّد آليًا من
+           s52-root-particle-gate8.json (لا كتابة يدوية لصيغ مشكَّلة):
+           مفاتيح متصادمة (فلم/ولمن/فلكم) تحمل القيمة نفسها؛ ولواحق
+           gate الناقصة/المبتورة صُححت بالباقي العرضي (فعليها/فعليكم/
+           فعليهم/فعليهن/فلهما/فمنهم/لديهم/فلعلك/فمنكم/فمنها/فمنه/لمنكم)؛
+           والصيغ الثلاث المضعّفة (منّا/عنّا/ومنّا) لاحقها «نا» اندمجت
+           نونُه في الشدة فبقي حقل gate. فَلَهَا وهَيْهَاتَ خارج §53. */
+        var ANALYZER_ROOT_PARTICLE_MAP = {
+          "الهم": [["أل"], "هم", []],
+          "عنّا": [[], "عن", ["نا"]],
+          "فسوف": [["ف"], "سوف", []],
+          "فعليكم": [["ف"], "علي", ["كم"]],
+          "فعليه": [["ف"], "علي", ["ه"]],
+          "فعليها": [["ف"], "علي", ["ها"]],
+          "فعليهم": [["ف"], "علي", ["هم"]],
+          "فعليهنّ": [["ف"], "علي", ["هن"]],
+          "فلا": [["ف"], "لا", []],
+          "فلعلّك": [["ف"], "لعل", ["ك"]],
+          "فلكم": [["ف", "ل"], "كم", []],
+          "فلم": [["ف"], "لم", []],
+          "فلن": [["ف"], "لن", []],
+          "فلهم": [["ف", "ل"], "هم", []],
+          "فلهما": [["ف", "ل"], "هم", ["ا"]],
+          "فلهنّ": [["ف", "ل"], "هن", []],
+          "فلو": [["ف"], "لو", []],
+          "فمنكم": [["ف"], "من", ["كم"]],
+          "فمنه": [["ف"], "من", ["ه"]],
+          "فمنها": [["ف"], "من", ["ها"]],
+          "فمنهم": [["ف"], "من", ["هم"]],
+          "فهل": [["ف"], "هل", []],
+          "فهو": [["ف"], "هو", []],
+          "فهي": [["ف"], "هي", []],
+          "لديه": [["ل"], "دي", ["ه"]],
+          "لديهم": [["ل"], "دي", ["هم"]],
+          "لسوف": [["ل"], "سوف", []],
+          "لفي": [["ل"], "في", []],
+          "لمنكم": [["ل"], "من", ["كم"]],
+          "لنحن": [["ل"], "نحن", []],
+          "لهي": [["ل"], "هي", []],
+          "منّا": [[], "من", ["نا"]],
+          "هيه": [[], "هي", ["ه"]],
+          "وبمن": [["و", "ب"], "من", []],
+          "ولمن": [["و", "ل"], "من", []],
+          "ومنّا": [["و"], "من", ["نا"]]
+        };
+        function analyzerRootParticleLookup(orig) {
+          if (!orig) return null;
+          var key = analyzerSpellingMapKey(orig);
+          var e = ANALYZER_ROOT_PARTICLE_MAP[key];
+          if (!e) return null;
+          if (key === 'منّا') {
+            /* مِنَّا (كسرة) تركيب حرفي؛ مَنًّا (فتحة) كلمة جذرية
+               م-ن-ن — الفرز بالحركة الأولى بعد الميم (بعد إزالة
+               الشدة لثبات موضعها). بلا حركة (مكتوبة عارية «منّا»/
+               «منا») لا نطابق — يبقى سلوك الفهرس كما هو. */
+            var noShadda = String(orig).replace(/ّ/g, '');
+            if (noShadda.indexOf('مِ') === -1) return null;
+          }
+          return { prefixes: e[0].slice(), stem: e[1], suffixes: e[2].slice() };
+        }
+
         function analyzerRuleBased(word, rootIndex, bareWord) {
           var w = analyzerNormalize(word);
           if (!w || w.length < 3) return null;
@@ -6174,6 +6243,15 @@
             return { orig: orig, norm: norm, kind: 'particle', root: null, recorded: null,
               weight: null, types: ['حرف'], certain: true, via: 'particle',
               segmentation: ppSeg, forwardWeight: null };
+          }
+          /* §53 — تركيب «جذر + حرف»: الصيغ الأربعون من بوابة §52
+             (بعد فرع الحرف (١) وفرع الحرف بسابقة (١-أ) §34، وقبل
+             الفهرس ومطابقة الأوزان) ← حرف بلا جذر وبلا وزن. */
+          var rp53 = analyzerRootParticleLookup(orig);
+          if (rp53) {
+            return { orig: orig, norm: norm, kind: 'particle', root: null, recorded: null,
+              weight: null, types: ['حرف'], certain: true, via: 'particle',
+              segmentation: rp53, forwardWeight: null };
           }
           var found = null;
           var via = null;
