@@ -117,6 +117,7 @@ const {
   arabicCount, COUNT_FORMS,
   wordLiteralSpelling, wordPageResolveWord, buildWordCountMap, wordCanonicalize,
   wordShaddaSig, wordShaddaHasExtra, analyzerShaddaGeminate, analyzerAlGeminate, wordSplitGroups,
+  analyzerSpellingMapLookup, analyzerSpellingMapKey, ANALYZER_SPELLING_MAP,
   buildWordRootGroups, wordTopForms, wordCountLine, wordCountDisplay, wordDisplayWeight,
   wordQuranFormTokenCount, wordHashFor, wordIsSingleWord, wordRefNum,
 } = ctx;
@@ -1003,11 +1004,14 @@ check(html.includes('loadWordIndex().catch'), '§36-3: الفهرس غير مح�
 // التشكيل. ومفتاح «امر» أُضيف للمكتوبة «أمرّ» وحدها (توكناته
 // الـ41 كلها أ-م-ر فالشرط ما يشتغلش على أي توكن منها).
 // الجدول: الصيغ الـ5 المشددة + صيغ الأسرة (حراس) + التوكنات
-// الخمسة بالتشكيل + الأربع المكتوبة + الحراس (كنّ/متّ/صلّ/قلّ).
+// الخمسة بالتشكيل + الأربع المكتوبة + الحراس (كنّ/متّ/صلّ).
+// §44 غيّر صف «قلّ»: كان 294/270 بجذر ق-و-ل (مفتاح خفي
+// مدموج) — صار 1/1 بجذر ق-ل-ل (مفتاح مقسوم).
 const shadda38 = [
   // العدّ هنا بعد §42 (تقسيم المفاتيح): كل صيغة بعدّ مجموعتها
   // وحدها لا المدموج — «أمرّ»/«أمر» (مفتاح «امر» مش مقسوم)
-  // و«كنّ»/«متّ»/«قلّ» (مفاتيح خفية) بلا تغيير.
+  // و«كنّ»/«متّ» (مفاتيح خفية) بلا تغيير. و«قلّ» بعد §44
+  // (تقسيم المفاتيح الخمسة): 1/1 بجذر ق-ل-ل لا 294/270.
   ['أهلّ', 'أهل', 4, 4, 'ه-ل-ل', 'أفعل'],
   ['أهل', 'أهل', 52, 52, 'أ-ه-ل', 'فعل'],
   ['أقلّ', 'أقل', 1, 1, 'ق-ل-ل', 'أفعل'],
@@ -1030,7 +1034,7 @@ const shadda38 = [
   ['كنّ', 'كن', 11, 11, 'ك-و-ن', 'فعل'],
   ['متّ', 'مت', 3, 3, 'م-و-ت', 'فعل'],
   ['صلّ', 'صل', 0, 0, null, null],
-  ['قلّ', 'قل', 294, 270, 'ق-و-ل', 'فعل'],
+  ['قلّ', 'قل', 1, 1, 'ق-ل-ل', 'فعل'],
 ];
 for (const [w, lit, count, verses, root, weight] of shadda38) {
   const c = wordCanonicalize(w, countMap);
@@ -1146,10 +1150,12 @@ for (const [w, count, verses, root] of split42Bare) {
   check(c.count === count && c.verses.length === verses && r.root === root,
     `§42 عارية: «${w}»: ${c.count} في ${c.verses.length} آية، جذر ${r.root} (المتوقع ${count}/${verses} ${root})`);
 }
-// المفاتيح الخفية التسعة بلا أي تغيير (العدّ المدموج كما هو).
+// المفاتيح الخفية الباقية بلا أي تغيير (العدّ المدموج كما هو).
+// §44 قسّم الخمسة (قل/يرد/بشر/فصل/يدع) — فخرجت من القايمة
+// دي إلى فحوصات §44 أدناه.
 const split42Hidden = [
-  ['قل', 294, 270], ['يكن', 32, 27], ['بشر', 22, 22], ['تكن', 21, 21],
-  ['يرد', 14, 11], ['كن', 11, 11], ['فصل', 4, 4], ['يدع', 3, 3], ['تصل', 2, 2],
+  ['يكن', 32, 27], ['تكن', 21, 21],
+  ['كن', 11, 11], ['تصل', 2, 2],
 ];
 for (const [key, count, verses] of split42Hidden) {
   const c = wordCanonicalize(key, countMap);
@@ -1158,15 +1164,15 @@ for (const [key, count, verses] of split42Hidden) {
 }
 // فحوصات ثابتة §42: المجموعة الـ12، والدالة، والحقول المدموجة
 // كما هي، والرسوم مسجَّلة للمقسومة بس.
-const splitKeys42 = ['اليم', 'اقل', 'وفي', 'اهل', 'ايه', 'ليلا', 'اثم', 'يولون', 'وامر', 'لولوا', 'حميه', 'اشر'];
+const splitKeys42 = ['اليم', 'اقل', 'وفي', 'اهل', 'ايه', 'ليلا', 'اثم', 'يولون', 'وامر', 'لولوا', 'حميه', 'اشر', 'قل', 'يرد', 'يدع', 'بشر', 'فصل'];
 check(splitKeys42.every((k) => wpCore.includes("'" + k + "': 1")) && typeof wordSplitGroups === 'function',
-  '§42: wordSplitKeys فيها الـ12 مفتاحًا وwordSplitGroups موجودة');
+  '§42/§44: wordSplitKeys فيها الـ17 مفتاحًا وwordSplitGroups موجودة');
 check(countMap.get('اهل').count === 56 && countMap.get('اهل').verses.length === 56
   && countMap.get('اليم').count === 60 && countMap.get('اليم').verses.length === 59,
   '§42: الحقول المدموجة كما هي (اهل 56/56، اليم 60/59) — التقسيم يقرأها ولا يكتبها');
 check(countMap.get('اهل').spellings && countMap.get('اهل').spellings.size === 4
-  && !countMap.get('قل').spellings && !countMap.get('امر').spellings,
-  '§42: الرسوم مسجَّلة للمقسومة بس (اهل 4 رسوم؛ قل/امر بلا spellings)');
+  && countMap.get('قل').spellings && countMap.get('قل').spellings.size === 3 && !countMap.get('امر').spellings,
+  '§42/§44: الرسوم مسجَّلة للمقسومة بس (اهل 4 رسوم؛ قل 3 رسوم بعد §44؛ امر بلا spellings)');
 check(wordCanonicalize('أَيُّهَ', countMap).firstOrig === 'أَيُّهَ'
   && wordCanonicalize('وَفَّىٰ', countMap).firstOrig === 'وَفَّىٰ',
   '§42: مجموعة المكتوبة غير مجموعة أول توكن تأخذ رسمها هي (أَيُّهَ/وَفَّىٰ لا أول توكن)');
@@ -1179,6 +1185,53 @@ check(wordCanonicalize('حميه', countMap).literal === 'حميه'
 // زي «أجدّ» ← و-ج-د على صفحة الكلمة رغم أن المحلل بيقول
 // ج-د-د، و«أجلّ» ← أ-ج-ل مقابل ج-ل-ل. الصنف ده (مفاتيح
 // مش متعارضة بالتوكنات) برّه مجموعة §35/§38.
+
+// §44 — خريطة الرسم الدقيق (5 مدخلات) + تقسيم المفاتيح
+// الخمسة (wordSplitKeys صارت 17): كل مجموعة بعدّها وآياتها
+// وحدها — قل 293+1، يرد 8+6، يدع 2+1، بشر 20+2، فصل 3+1.
+// موضع الشدة يفرّق بِشَرٍّ (شدة على ر ← ش-ر-ر) عن بَشِّرِ/
+// بُشِّرَ (شدة على ش ← ب-ش-ر) — والفَصَّلَ (شدة على ص) عن
+// فَصَلِّ (شدة على ل ← ص-ل-و). الصيغ بالتشكيل أولًا ثم العارية.
+console.log('\n— خريطة الرسم الدقيق + تقسيم الخمسة (§44) —');
+const split44 = [
+  // [المكتوبة، العدّ، الآيات، الجذر]
+  ['قَلَّ', 1, 1, 'ق-ل-ل'], ['قُلْ', 293, 269, 'ق-و-ل'], ['قُلِ', 293, 269, 'ق-و-ل'],
+  ['يُرَدُّ', 6, 6, 'ر-د-د'], ['يُرِدْ', 8, 5, 'ر-و-د'], ['يُرِدِ', 8, 5, 'ر-و-د'],
+  ['يَدُعُّ', 1, 1, 'د-ع-ع'], ['يَدْعُ', 2, 2, 'د-ع-و'],
+  ['بِشَرٍّ', 2, 2, 'ش-ر-ر'], ['بَشَرٌ', 20, 20, 'ب-ش-ر'], ['بَشِّرِ', 20, 20, 'ب-ش-ر'],
+  ['بَشَرٍ', 20, 20, 'ب-ش-ر'], ['بُشِّرَ', 20, 20, 'ب-ش-ر'],
+  ['فَصَلِّ', 1, 1, 'ص-ل-و'], ['فَصَلَ', 3, 3, 'ف-ص-ل'], ['فَصَّلَ', 3, 3, 'ف-ص-ل'], ['فَصْلٌ', 3, 3, 'ف-ص-ل'],
+];
+for (const [w, count, verses, root] of split44) {
+  const c = wordCanonicalize(w, countMap);
+  const r = wordPageResolveWord(c.literal, c.firstOrig);
+  check(c.count === count && c.verses.length === verses && r.root === root,
+    `§44: «${w}»: ${c.count} في ${c.verses.length} آية، جذر ${r.root} (المتوقع ${count}/${verses} ${root})`);
+}
+const split44Bare = [
+  ['قلّ', 1, 1, 'ق-ل-ل'], ['قل', 293, 269, 'ق-و-ل'],
+  ['يردّ', 6, 6, 'ر-د-د'], ['يرد', 8, 5, 'ر-و-د'],
+  ['يدعّ', 1, 1, 'د-ع-ع'], ['يدع', 2, 2, 'د-ع-و'],
+  ['بشرّ', 2, 2, 'ش-ر-ر'], ['بشر', 20, 20, 'ب-ش-ر'],
+  ['فصلّ', 1, 1, 'ص-ل-و'], ['فصل', 3, 3, 'ف-ص-ل'],
+];
+for (const [w, count, verses, root] of split44Bare) {
+  const c = wordCanonicalize(w, countMap);
+  const r = wordPageResolveWord(c.literal, c.firstOrig);
+  check(c.count === count && c.verses.length === verses && r.root === root,
+    `§44 عارية: «${w}»: ${c.count} في ${c.verses.length} آية، جذر ${r.root} (المتوقع ${count}/${verses} ${root})`);
+}
+// فحوصات ثابتة §44: الخريطة 5 مدخلات، والدالتان، ومفتاحا
+// بشرّ/بشّر، والحقول المدموجة كما هي.
+check(typeof analyzerSpellingMapLookup === 'function' && typeof analyzerSpellingMapKey === 'function'
+  && ANALYZER_SPELLING_MAP && Object.keys(ANALYZER_SPELLING_MAP).length === 5,
+  '§44: خريطة الرسم الدقيق 5 مدخلات والدالتان موجودتان');
+check(analyzerSpellingMapKey('بِشَرٍّ') === 'بشرّ' && analyzerSpellingMapKey('بَشِّرِ') === 'بشّر'
+  && analyzerSpellingMapLookup('بِشَرٍّ') === 'ش-ر-ر' && analyzerSpellingMapLookup('بَشِّرِ') === null,
+  '§44: موضع الشدة يفرّق «بشرّ» عن «بشّر» في المفتاح والبحث');
+check(countMap.get('قل').count === 294 && countMap.get('يرد').count === 14 && countMap.get('يدع').count === 3
+  && countMap.get('بشر').count === 22 && countMap.get('فصل').count === 4,
+  '§44: الحقول المدموجة كما هي (قل 294، يرد 14، يدع 3، بشر 22، فصل 4) — التقسيم يقرأها ولا يكتبها');
 
 console.log(`\n${checks} فحصًا — ${ok ? 'كلها ناجحة ✓' : 'يوجد فشل ✗'}`);
 process.exit(ok ? 0 : 1);
