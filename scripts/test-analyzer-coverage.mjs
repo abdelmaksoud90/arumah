@@ -11,6 +11,8 @@
 //
 // §60 B-full: gold يستشير جدول مفاتيح بالحركات الكاملة (GOLD_FULL_VOWEL_TABLE)
 // — 47 صيغة حرف ← حرف، و7 صيغ جذر بتشاركها ← جذرها؛ المقام يفضل 13,935.
+// §62: + استشارة خريطة §53 في goldExpected — الـ39 صيغة TRUE برّا gold
+// تدخل PARTICLE؛ المقام 13,935 ← 13,974 (+39).
 //
 // الصيغة = الكلمة السطحية كما وردت في الآية بالتشكيل (كما في
 // data/quran.json)؛ التكرار = عدد مرات ظهورها في المصحف كله.
@@ -43,7 +45,7 @@ const lemmaMap = JSON.parse(readFileSync(join(projectRoot, 'data', 'analyzer-lem
 const ctx = { console };
 vm.createContext(ctx);
 vm.runInContext(m[1], ctx);
-const { analyzeText, analyzerBuildRootIndex, analyzerNormalize } = ctx;
+const { analyzeText, analyzerBuildRootIndex, analyzerNormalize, analyzerRootParticleLookup } = ctx;
 if (typeof analyzeText !== 'function' || typeof analyzerBuildRootIndex !== 'function') {
   console.error('✗ دوال المحلل غير معرّفة في النواة المستخرجة');
   process.exit(1);
@@ -120,10 +122,15 @@ const GOLD_FULL_VOWEL_TABLE = {
   "وَكُلَا": "PARTICLE",
   "وَكُلًّا": "ك-ل-ل",
 };
-// gold المتوقع للصيغة: الجدول أولًا (مفتاح حركات كاملة)، ثم الفهرس المعياري.
+// gold المتوقع للصيغة: الجدول أولًا (مفتاح حركات كاملة)، ثم خريطة §53، ثم الفهرس المعياري.
+// §62: استشارة خريطة §53 (نفس analyzerRootParticleLookup اللي بيستخدمها المحلل
+// الحي — الخريطة بتضرب على الـTRUE-40 بالظبط، 0 غير-TRUE على الـ17,619 صيغة،
+// وفحص الكسرة جواها بيستثني مَنًّا) — فأي صيغة من الـ39 برّا gold تطلع PARTICLE بدل null.
+// الجدول أولًا عشان مِنَّا/مَنًّا يفضلوا زي §60 بالظبط.
 function goldExpected(form) {
   const fk = goldFullVowelKey(form);
   if (Object.prototype.hasOwnProperty.call(GOLD_FULL_VOWEL_TABLE, fk)) return GOLD_FULL_VOWEL_TABLE[fk];
+  if (typeof analyzerRootParticleLookup === 'function' && analyzerRootParticleLookup(form)) return 'PARTICLE';
   const k = analyzerNormalize(form);
   return Object.prototype.hasOwnProperty.call(wordIndex, k) ? wordIndex[k] : null;
 }
