@@ -2882,6 +2882,24 @@
           var direct = scored.filter(function (item) { return item.s !== 40; });
           var gloss = scored.filter(function (item) { return item.s === 40; });
 
+          /* §55 — إخفاء البطاقات المباشرة الملفّقة (عرض بس — بلا أي
+             لمس لـroots.json ولا الفهرس ولا خريطة العدّ؛ صفحات
+             الجذور بتفضل موجودة وبتتفتح): جذور صفرية بلا أي كلمة
+             قرآنية وبلا شرح وبلا صيغ — م-ن-أ، ف-ه-و، ف-ه-ل، ف-ل-م،
+             ف-ل-ه-م، ف-ل-و، ه-ي-ه — بطاقاتها المباشرة (أي نقاط)
+             تُحجب. ومفتاح «فلن» بالاسم: الاستعلام المطبَّع «فلن»
+             (فَلَنْ حرف — 22 توكنًا) تُحجب بطاقته المباشرة ف-ل-ن؛
+             أما الجذر ف-ل-ن نفسه فحقيقي (فُلَانًا ×1) ومش في
+             المجموعة المخفية — فيبقى متاحًا لأي استعلام تاني
+             (مثل «فلانا» عبر F2). */
+          var HIDDEN_DIRECT_ROOTS = ['م-ن-أ', 'ف-ه-و', 'ف-ه-ل', 'ف-ل-م', 'ف-ل-ه-م', 'ف-ل-و', 'ه-ي-ه'];
+          direct = direct.filter(function (item) {
+            var r55 = (item.entry.data.letters || []).join('-');
+            if (HIDDEN_DIRECT_ROOTS.indexOf(r55) !== -1) return false;
+            if (q === 'فلن' && r55 === 'ف-ل-ن') return false;
+            return true;
+          });
+
           if (!direct.length && !gloss.length) {
             var box = el('div', 'no-results');
             box.appendChild(el('p', 'no-results-title', 'مفيش نتائج'));
