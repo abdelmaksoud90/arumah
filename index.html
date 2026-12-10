@@ -2974,6 +2974,28 @@
           if (direct.length > MAX_RESULTS) {
             resultsEl.appendChild(el('p', 'results-note', 'وُجد ' + arabicCount(direct.length, { one: 'جذر واحد مطابق', two: 'جذران مطابقان', few: 'جذور مطابقة', many: 'جذرًا مطابقًا' }) + ' — تُعرض أول ' + MAX_RESULTS + ' نتيجة؛ حدّد بحثك أكثر للوصول إلى جذر بعينه.'));
           }
+          /* §57 — إخفاء بطاقة القسم المكررة («الكتاب»): بطاقة الشرح
+             اللي جذرها = جذر البطاقة الموسومة «جذر كلمتك» فوق القسم
+             (F2 أو ترتيب §36) تُحجب. الفلترة قبل فحص الطول، فلو
+             القسم فضي في المستقبل يختفي كاملًا بالعنوان. بلا أي لمس
+             للفهرس ولا roots.json ولا خريطة العدّ ولا matchScore —
+             عرض بس في renderResults. */
+          var taggedRoot57 = null;
+          for (var t57 = 0; t57 < display.length; t57++) {
+            if (display[t57].tag === 'جذر كلمتك') { taggedRoot57 = (display[t57].entry.data.letters || []).join('-'); break; }
+          }
+          if (!taggedRoot57 && !direct.length && wordIsSingleWord(query) && wordIndexData) {
+            try {
+              if (!analyzerRootIndex) buildAnalyzerRootIndex();
+              var rr57 = wordPageResolveWord(query.trim(), query.trim());
+              if (rr57.root && hyphenatedToEntry && hyphenatedToEntry[rr57.root]) taggedRoot57 = rr57.root;
+            } catch (e) { /* بلا فلترة عند أي خطأ */ }
+          }
+          if (taggedRoot57) {
+            gloss = gloss.filter(function (item) {
+              return (item.entry.data.letters || []).join('-') !== taggedRoot57;
+            });
+          }
           if (gloss.length) {
             var MAX_GLOSS = 10;
             /* §48 — المطابقة المباشرة فارغة والشرح موجود: بطاقة
