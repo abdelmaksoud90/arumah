@@ -783,6 +783,37 @@ check(!!a53e2 && a53e2.kind === 'root' && a53e2.root === 'ه-ي-ه',
 check(!!analyzerRootParticleLookup("مِنَّا"), '§53: lookup(مِنَّا) يطلق');
 check(analyzerRootParticleLookup("مَنًّا") === null, '§53: lookup(مَنًّا) = null (فتحة — كلمة جذرية)');
 check(analyzerRootParticleLookup("فَلَهَا") === null, '§53: lookup(فَلَهَا) = null (خارج §53)');
+// — §64: مفتاح الرسم بلا شدة — الخمسة العارية ← حرف —
+// الصيغ المشكَّلة مأخوذة حرفيًا من s63-bare-gap-gate.json (بلا كتابة يدوية).
+// lookup مباشر: المفاتيح الخمسة بلا شدة تطلق، و«منا» لا.
+check(!!analyzerRootParticleLookup("عنا"), '§64: lookup(عنا) يطلق');
+check(!!analyzerRootParticleLookup("فلعلك"), '§64: lookup(فلعلك) يطلق');
+check(!!analyzerRootParticleLookup("فلهن"), '§64: lookup(فلهن) يطلق');
+check(!!analyzerRootParticleLookup("ومنا"), '§64: lookup(ومنا) يطلق');
+check(!!analyzerRootParticleLookup("فعليهن"), '§64: lookup(فعليهن) يطلق');
+check(analyzerRootParticleLookup("منا") === null, '§64: lookup(منا) = null (مستثناة عمدًا — تصادم مع مَنًّا)');
+// العارية بلا شدة (5 صيغ): حرف بلا جذر.
+const t64a = analyze("عنا فلعلك فلهن ومنا فعليهن");
+for (const word of ["عنا", "فلعلك", "فلهن", "ومنا", "فعليهن"]) {
+  const a = analysisOf(t64a, word);
+  check(!!a && a.kind === 'particle' && (a.recorded || a.root) == null,
+    `§64: «${word}» العارية بلا شدة حرف بلا جذر (الفعلي: ${a && a.kind}/${a && a.root})`);
+}
+// المشكَّلة: حرف زي ما هو (بلا تغيير).
+const t64b = analyze("عَنَّا فَلَعَلَّكَ فَلَهُنَّ وَمِنَّا فَعَلَيْهِنَّ");
+for (const word of ["عَنَّا", "فَلَعَلَّكَ", "فَلَهُنَّ", "وَمِنَّا", "فَعَلَيْهِنَّ"]) {
+  const a = analysisOf(t64b, word);
+  check(!!a && a.kind === 'particle' && (a.recorded || a.root) == null,
+    `§64: «${word}» المشكَّلة حرف بلا جذر (الفعلي: ${a && a.kind}/${a && a.root})`);
+}
+// العارية مع الشدة: حرف زي ما هو (بلا تغيير).
+const t64c = analyze("عنّا فلعلّك فلهنّ ومنّا فعليهنّ");
+for (const word of ["عنّا", "فلعلّك", "فلهنّ", "ومنّا", "فعليهنّ"]) {
+  const a = analysisOf(t64c, word);
+  check(!!a && a.kind === 'particle' && (a.recorded || a.root) == null,
+    `§64: «${word}» العارية مع الشدة حرف بلا جذر (الفعلي: ${a && a.kind}/${a && a.root})`);
+}
+
 console.log('');
 if (!ok) {
   console.error('✗ اختبارات القبول فشلت — راجع المطابقة قبل أي نشر');

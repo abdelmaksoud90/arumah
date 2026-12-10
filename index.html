@@ -5472,12 +5472,21 @@
           "هيه": [[], "هي", ["ه"]],
           "وبمن": [["و", "ب"], "من", []],
           "ولمن": [["و", "ل"], "من", []],
-          "ومنّا": [["و"], "من", ["نا"]]
+          "ومنّا": [["و"], "من", ["نا"]],
+          "عنا": [[], "عن", ["نا"]],
+          "فلعلك": [["ف"], "لعل", ["ك"]],
+          "فلهن": [["ف", "ل"], "هن", []],
+          "ومنا": [["و"], "من", ["نا"]],
+          "فعليهن": [["ف"], "علي", ["هن"]]
         };
         function analyzerRootParticleLookup(orig) {
           if (!orig) return null;
           var key = analyzerSpellingMapKey(orig);
           var e = ANALYZER_ROOT_PARTICLE_MAP[key];
+          if (!e) {
+            var keyNoShadda = key.replace(/ّ/g, '');
+            if (keyNoShadda !== key) e = ANALYZER_ROOT_PARTICLE_MAP[keyNoShadda];
+          }
           if (!e) return null;
           if (key === 'منّا') {
             /* مِنَّا (كسرة) تركيب حرفي؛ مَنًّا (فتحة) كلمة جذرية
