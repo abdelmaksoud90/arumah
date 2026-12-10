@@ -2219,6 +2219,19 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
       }
     }
   }
+  // — §61: أي نسبة مشتقة أكبر من 100 = خطأ — كل حقل ينتهي بـPct في
+  //   summary لازم يكون ≤ 100 بالتعريف (البسط جزء من المقام). الحالة
+  //   التي كشفتها: goldCorrectOfRootedPct ‏100.25% لأن البسط عدّ الـ47
+  //   صيغة الحرف الصحيحة والمقام عدّ الجذور بس. الفحص يغطي كل حقول
+  //   النسب في الملف (goldCorrectPct وgoldCorrectOfRootedPct و
+  //   analyzedDistinctPct وغيرها)، مش حقلًا واحدًا بعينه. —
+  if (coverage && coverage.summary && typeof coverage.summary === 'object') {
+    for (const [key, value] of Object.entries(coverage.summary)) {
+      if (/Pct$/.test(key) && typeof value === 'number' && !Number.isNaN(value) && value > 100) {
+        errors.push(`${anWhere}: summary.${key} = ${value}% أكبر من 100% في data/analyzer-coverage.json — نسبة مشتقة خاطئة (البسط والمقام من مجموعتين مختلفتين)`);
+      }
+    }
+  }
   // — واجهة المحلل ونواته في index.html —
   try {
     const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');

@@ -158,6 +158,7 @@ let goldTotal = 0;
 let goldTokens = 0;
 let goldRooted = 0;
 let goldCorrect = 0;
+let goldCorrectFromRoots = 0;
 let goldCorrectTokens = 0;
 let goldParticleOverride = 0;
 let goldParticleOverrideTokens = 0;
@@ -202,6 +203,9 @@ for (const [form, count] of forms) {
       goldRooted++;
       if (got === gold) {
         goldCorrect++;
+        // §61: البسط هنا جذري فقط — الصيغ الحرفية الصحيحة (فرع PARTICLE
+        //   أعلاه) لا تدخل هذا العدّ، وإلا خرجت النسبة فوق 100%.
+        goldCorrectFromRoots++;
         goldCorrectTokens += count;
       } else {
         wrong.push({ form, count, got, gold });
@@ -241,7 +245,8 @@ const summary = {
   goldRootedDistinct: goldRooted,
   goldCorrectDistinct: goldCorrect,
   goldCorrectPct: goldTotal ? +(100 * goldCorrect / goldTotal).toFixed(2) : null,
-  goldCorrectOfRootedPct: goldRooted ? +(100 * goldCorrect / goldRooted).toFixed(2) : null,
+  goldCorrectFromRootsDistinct: goldCorrectFromRoots,
+  goldCorrectOfRootedPct: goldRooted ? +(100 * goldCorrectFromRoots / goldRooted).toFixed(2) : null,
   goldCorrectTokensPct: goldTokens ? +(100 * goldCorrectTokens / goldTokens).toFixed(2) : null,
   goldParticleOverrideDistinct: goldParticleOverride,
   goldParticleOverrideTokens: goldParticleOverrideTokens,
