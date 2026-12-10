@@ -1316,5 +1316,53 @@ check(countMap.get('هم').count === 261 && countMap.get('وهم').count === 137
     '§46: كُلًّا مدموجة 38/38 حرف بلا جذر (قيد مسجل — تصادم مع كَلَّا ×33)');
 }
 
+// §48 — سقوط البحث لبطاقة الجذر (F2)، النطاق الأوسع
+// (فارغ مباشرة): بطاقة «جذر كلمتك» تحل محل السطر النصي
+// للكلمة الواحدة الفارغة مباشرة، وفوق قسم الشرح للكلمات
+// الفارغة مباشرة مع شرح (زي «الكتاب»)؛ والجمل بلا بطاقة
+// (صندوق المحلل كما هو — «الجمل ما تتأثرش»). الحل بالكلمة
+// الخام كما كتبها المستخدم، لا العارية (الـ8 حالات).
+console.log('\n— سقوط البحث لبطاقة الجذر F2 (§48) —');
+check(html.includes('function maybeWordRootFallback'), '§48: دالة سقوط البطاقة maybeWordRootFallback موجودة');
+check(html.includes('maybeWordRootFallback(query, box)'), '§48: سقوط البطاقة يُستدعى من فرع «مفيش نتائج»');
+check(html.includes('if (wordIsSingleWord(query)) {\n              maybeWordRootFallback(query, box);'),
+  '§48: سقوط البطاقة للكلمة الواحدة فقط — والجملة تروح لصندوق المحلل كما هو');
+check(html.includes('} else {\n              maybeAnalyzerFallback(query, box);'),
+  '§48: الجملة تروح لصندوق المحلل maybeAnalyzerFallback كما هو (بلا بطاقة)');
+check(html.includes('if (!direct.length && wordIsSingleWord(query))'),
+  '§48: بطاقة السقوط فوق قسم الشرح فقط عند فراغ المباشرة لكلمة واحدة');
+check(html.includes("wordPageResolveWord(query.trim(), query.trim())"),
+  '§48: سقوط البطاقة يحلّ بالكلمة الخام كما كتبها المستخدم (لا العارية)');
+check(html.includes("el('span', 'result-tag', 'جذر كلمتك')"),
+  '§48: بطاقة السقوط بوسم «جذر كلمتك»');
+check(wordIsSingleWord('أليم') === true && wordIsSingleWord('الحمد لله رب العالمين') === false,
+  '§48: بوابة الكلمة الواحدة — «أليم» true والجملة false');
+// الحل بالخام للـ8 حالات (العاري يختلف — §47): الكلمة الخام كـoriginal.
+const s48Eight = [
+  ['ثَمَنًا', 'ث-م-ن'], ['الْحَيُّ', 'ح-ي-ي'], ['لِلْحَيِّ', 'ح-ي-ي'],
+  ['أَتُحَاجُّونِّي', 'ح-ج-ج'], ['تُشَاقُّونَ', 'ش-ق-ق'], ['تَحَاضُّونَ', 'ح-ض-ض'],
+  ['فَلَنُحْيِيَنَّهُ', 'ح-ي-ي'], ['مَنَنَّا', 'م-ن-ن'],
+];
+for (const [w, root] of s48Eight) {
+  const r = wordPageResolveWord(w, w);
+  check(r.root === root, `§48 خام: «${w}» → ${r.root} (المتوقع ${root})`);
+}
+// «الكتاب»: فارغة مباشرة مع شرح 2 — بطاقتها فوق الشرح، والشرح كما هو.
+function s48Counts(q) {
+  let direct = 0, gloss = 0;
+  s36Entries.forEach((e) => { const s = matchScore(e, compact(q)); if (s > 0) { if (s === 40) gloss++; else direct++; } });
+  return { direct, gloss };
+}
+const kitabCounts = s48Counts('الكتاب');
+check(kitabCounts.direct === 0 && kitabCounts.gloss === 2,
+  `§48: «الكتاب» مباشر ${kitabCounts.direct} وشرح ${kitabCounts.gloss} (المتوقع 0/2)`);
+check(wordPageResolveWord('الكتاب', 'الكتاب').root === 'ك-ت-ب',
+  '§48: «الكتاب» → ك-ت-ب (بطاقتها فوق قسم الشرح)');
+// الباقي صفر بصدق: حرف ومجهول بلا بطاقة.
+check(wordPageResolveWord('وَلَا', 'وَلَا').root === null && wordPageResolveWord('وَلَا', 'وَلَا').kind === 'particle',
+  '§48: «وَلَا» حرف بلا جذر — بلا بطاقة');
+check(wordPageResolveWord('إِنَّا', 'إِنَّا').root === null && wordPageResolveWord('إِنَّا', 'إِنَّا').kind === 'unknown',
+  '§48: «إِنَّا» مجهول بلا جذر — بلا بطاقة');
+
 console.log(`\n${checks} فحصًا — ${ok ? 'كلها ناجحة ✓' : 'يوجد فشل ✗'}`);
 process.exit(ok ? 0 : 1);

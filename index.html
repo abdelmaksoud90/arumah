@@ -2895,7 +2895,15 @@
             });
             box.appendChild(sug);
             resultsEl.appendChild(box);
-            maybeAnalyzerFallback(query, box);
+            /* §48 — كلمة واحدة: بطاقة جذر الكلمة (F2) تحل محل
+               السطر النصي. جملة: صندوق المحلل كما هو بلا أي
+               تغيير — «الجمل ما تتأثرش»، والبطاقة الواحدة لا تحل
+               محل جذور كلمات الجملة. */
+            if (wordIsSingleWord(query)) {
+              maybeWordRootFallback(query, box);
+            } else {
+              maybeAnalyzerFallback(query, box);
+            }
             return;
           }
 
@@ -2947,6 +2955,41 @@
           }
           if (gloss.length) {
             var MAX_GLOSS = 10;
+            /* §48 — المطابقة المباشرة فارغة والشرح موجود: بطاقة
+               جذر الكلمة فوق قسم الشرح (النطاق الأوسع — الكلمات
+               الفارغة مباشرة مع شرح، زي «الكتاب»). بالكلمة الخام
+               كما كتبها المستخدم، لا العارية. كلمة واحدة فقط —
+               الجمل بلا بطاقة. */
+            if (!direct.length && wordIsSingleWord(query)) {
+              if (wordIndexData) {
+                try {
+                  if (!analyzerRootIndex) buildAnalyzerRootIndex();
+                  var rr48 = wordPageResolveWord(query.trim(), query.trim());
+                  if (rr48.root) {
+                    var e48 = hyphenatedToEntry ? hyphenatedToEntry[rr48.root] : null;
+                    if (e48) {
+                      var card48 = rootCard(e48, 3, true);
+                      card48.appendChild(el('span', 'result-tag', 'جذر كلمتك'));
+                      resultsEl.appendChild(card48);
+                    }
+                  }
+                } catch (e) { /* بلا بطاقة عند أي خطأ */ }
+              } else {
+                /* الفهرس لسه ما اتحملش — حمّله (مع اللمّات) وأعد
+                   العرض بنفس الاستعلام لما ييجي؛ وإلا يبقى قسم
+                   الشرح الحالي بلا بطاقة. */
+                if (!analyzerRootIndex) buildAnalyzerRootIndex();
+                var qNow48 = query;
+                var tok48 = ++searchReorderToken;
+                Promise.all([loadWordIndex().catch(function () { return null; }), loadAnalyzerLemmas().catch(function () { return null; })])
+                  .then(function () {
+                    if (tok48 !== searchReorderToken) return;
+                    if (!wordIndexData) return;
+                    if (input.value !== qNow48) return;
+                    renderResults(qNow48);
+                  });
+              }
+            }
             resultsEl.appendChild(el('h3', 'section-title', 'جذور وردت كلمتك في شرحها'));
             resultsEl.appendChild(el('p', 'results-note', 'دي مش جذور للكلمة — دي جذور شرحها فيه الكلمة'));
             gloss.slice(0, MAX_GLOSS).forEach(function (item) {
@@ -3021,6 +3064,56 @@
           }).catch(function () {
             if (loading && loading.parentNode) loading.parentNode.removeChild(loading);
           });
+        }
+
+        /* ——— §48: سقوط البحث لبطاقة الجذر (F2) ———
+           يُستدعى فقط عندما تكون المطابقة المباشرة فارغة
+           لاستعلام كلمة واحدة (يُفحص ذلك عند الاستدعاء).
+           يُحلَّل الاستعلام عبر wordPageResolveWord بالكلمة
+           الخام كما كتبها المستخدم (original) — لا بالصيغة
+           العارية — فالشدة تبقى والخريطة تشتغل (ثَمَنًا ←
+           ث-م-ن لا حرف، والْحَيُّ ← ح-ي-ي لا ل-ح-و). إن حلّ
+           لجذر، تُعرض بطاقة الجذر بوسم «جذر كلمتك» وتُزال
+           حالة «مفيش نتائج» والاقتراحات؛ وإلا تبقى الحالة كما
+           هي بلا أي تغيير. البطاقة تحل محل السطر النصي
+           القديم — فلا يظهران معًا أبدًا. الفهرس واللمّات
+           يُجلَبان كسولًا عند الحاجة. إن لم يجد الحل شيئًا،
+           أو فشل الجلب، تبقى حالة «مفيش نتائج» كما هي بلا أي
+           تغيير. حارس ضد التقادم: لا تُدرج البطاقة ولا تُخفى
+           الحالة إلا إن كان نص الإدخال ما زال هو الاستعلام
+           نفسه ولم يسبقه استعلام أحدث. */
+        var searchWordRootToken = 0;
+        function maybeWordRootFallback(query, noResultsBox) {
+          var token = ++searchWordRootToken;
+          var trimmed = query.trim();
+          if (!trimmed || !ROOTS || !ROOTS.length) return;
+          var loading = null;
+          if (!wordIndexData) {
+            loading = el('p', 'results-note', 'جارٍ تحليل الكلمة…');
+            resultsEl.insertBefore(loading, noResultsBox);
+          }
+          Promise.all([loadWordIndex().catch(function () { return null; }), loadAnalyzerLemmas().catch(function () { return null; })])
+            .then(function () {
+              if (loading && loading.parentNode) loading.parentNode.removeChild(loading);
+              if (token !== searchWordRootToken) return;
+              if (input.value !== query) return;
+              if (noResultsBox.parentNode !== resultsEl) return;
+              if (!wordIndexData) return;
+              buildAnalyzerRootIndex();
+              var rr = wordPageResolveWord(trimmed, trimmed);
+              if (!rr.root) return;
+              var entry = hyphenatedToEntry && hyphenatedToEntry[rr.root];
+              if (!entry) return;
+              var card = rootCard(entry, 3, true);
+              card.appendChild(el('span', 'result-tag', 'جذر كلمتك'));
+              resultsEl.insertBefore(card, noResultsBox);
+              /* البطاقة ظهرت: تُزال حالة «مفيش نتائج»
+                 والاقتراحات من الصفحة تمامًا — النهاية بطاقة
+                 الجذر وحدها. */
+              if (noResultsBox.parentNode === resultsEl) resultsEl.removeChild(noResultsBox);
+            }).catch(function () {
+              if (loading && loading.parentNode) loading.parentNode.removeChild(loading);
+            });
         }
 
         function syncChips() {

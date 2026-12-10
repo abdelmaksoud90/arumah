@@ -1387,6 +1387,28 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
     if (!html.includes('loadWordIndex().then(function (index)')) {
       errors.push(`${dvWhere}: بديل البحث لا يجلب فهرس الكلمات كسولًا عبر loadWordIndex`);
     }
+    // — §48: سقوط البحث لبطاقة الجذر (F2) — بطاقة «جذر كلمتك»
+    //   تحل محل السطر النصي للكلمة الواحدة الفارغة مباشرة،
+    //   وفوق قسم الشرح للكلمات الفارغة مباشرة مع شرح؛ والجمل
+    //   بلا بطاقة (صندوق المحلل كما هو) —
+    if (!html.includes('function maybeWordRootFallback')) {
+      errors.push(`${dvWhere}: دالة سقوط البطاقة maybeWordRootFallback مفقودة من index.html`);
+    }
+    if (!html.includes('maybeWordRootFallback(query')) {
+      errors.push(`${dvWhere}: سقوط البطاقة لا يُستدعى من renderResults عند غياب النتائج (maybeWordRootFallback(query))`);
+    }
+    if (!html.includes("wordPageResolveWord(query.trim(), query.trim())")) {
+      errors.push(`${dvWhere}: سقوط البطاقة لا يحلّ بالكلمة الخام كما كتبها المستخدم (wordPageResolveWord(query.trim(), query.trim()))`);
+    }
+    if (!html.includes("el('span', 'result-tag', 'جذر كلمتك')")) {
+      errors.push(`${dvWhere}: بطاقة السقوط بلا وسم «جذر كلمتك»`);
+    }
+    if (!html.includes('if (!direct.length && wordIsSingleWord(query))')) {
+      errors.push(`${dvWhere}: بطاقة السقوط فوق قسم الشرح لا تُعرض فقط عند فراغ المباشرة لكلمة واحدة`);
+    }
+    if (!html.includes('if (wordIsSingleWord(query)) {\n              maybeWordRootFallback(query, box);')) {
+      errors.push(`${dvWhere}: سقوط البطاقة لا يُستدعى للكلمة الواحدة فقط في فرع «مفيش نتائج»`);
+    }
   } catch (e) {
     errors.push(`${dvWhere}: تعذّر قراءة index.html لفحص واجهة المشتقات (${e.message})`);
   }
@@ -2064,8 +2086,8 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     if (sw.includes('data/meanings.json')) {
       errors.push(`${mWhere}: data/meanings.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!sw.includes('arumah-static-v47')) {
-      errors.push(`${mWhere}: Service Worker ليس v47 — لازم v47 بعد نشر §46`);
+    if (!sw.includes('arumah-static-v48')) {
+      errors.push(`${mWhere}: Service Worker ليس v48 — لازم v48 بعد نشر §48`);
     }
   } catch (e) {
     errors.push(`${mWhere}: تعذّر فحص واجهة المعاني/التوثيق (${e.message})`);
@@ -2267,8 +2289,8 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
     if (swjs.includes('data/analyzer-lemmas.json')) {
       errors.push(`${anWhere}: data/analyzer-lemmas.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!swjs.includes('arumah-static-v47')) {
-      errors.push(`${anWhere}: Service Worker ليس v47 — لازم v47 بعد نشر §46`);
+    if (!swjs.includes('arumah-static-v48')) {
+      errors.push(`${anWhere}: Service Worker ليس v48 — لازم v48 بعد نشر §48`);
     }
   } catch (e) {
     errors.push(`${anWhere}: تعذّر فحص واجهة/نواة المحلل في index.html (${e.message})`);
