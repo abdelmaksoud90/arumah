@@ -480,7 +480,7 @@ check(slForms[0].lit === 'الصلاة' && slForms[0].count === 58, 'صلاة ت
 // — ل-ز-ك صفر توكنات —
 console.log('\n— ل-ز-ك —');
 check(!groups.has('ل-ز-ك'), 'ل-ز-ك: صفر توكنات تحت المسار الجديد (صيغته الوحيدة «الزكاة» 26 انتقلت إلى ز-ك-و)');
-check(oldRooted === 55241, `توكنات مربوطة بجذر عند المحلل: ${oldRooted} (المتوقع 55,241 — 55,763 من v39 ناقص 522 من §34: الستة 476 ناقص فَانٍ 1 = 475، + 37 بان/بمن/كمن/لان، + 10 كَأَنْ/كَأَنَّ بهمزة؛ كلهم من «بجذر» إلى «حرف» — صح مش تراجع؛ والـ51 من مرحلة «ية» ما زالت: 47 «آية» + 4 «وآية» بجذر، والـ3 «أَيُّهَ» حرفًا)`);
+check(oldRooted === 55266, `توكنات مربوطة بجذر عند المحلل: ${oldRooted} (المتوقع 55,266 — 55,241 من §44 زائد 25 من §46: 12 صيغة من «بلا جذر» إلى «بجذر»؛ والـ522 من §34 كما هي: الستة 476 ناقص فَانٍ 1 = 475، + 37 بان/بمن/كمن/لان، + 10 كَأَنْ/كَأَنَّ بهمزة؛ كلهم من «بجذر» إلى «حرف» — صح مش تراجع؛ والـ51 من مرحلة «ية» ما زالت: 47 «آية» + 4 «وآية» بجذر، والـ3 «أَيُّهَ» حرفًا)`);
 
 // — المصادر الثلاثة لـ ك-ت-ب —
 console.log('\n— المصادر الثلاثة لـ ك-ت-ب —');
@@ -1164,9 +1164,9 @@ for (const [key, count, verses] of split42Hidden) {
 }
 // فحوصات ثابتة §42: المجموعة الـ12، والدالة، والحقول المدموجة
 // كما هي، والرسوم مسجَّلة للمقسومة بس.
-const splitKeys42 = ['اليم', 'اقل', 'وفي', 'اهل', 'ايه', 'ليلا', 'اثم', 'يولون', 'وامر', 'لولوا', 'حميه', 'اشر', 'قل', 'يرد', 'يدع', 'بشر', 'فصل'];
+const splitKeys42 = ['اليم', 'اقل', 'وفي', 'اهل', 'ايه', 'ليلا', 'اثم', 'يولون', 'وامر', 'لولوا', 'حميه', 'اشر', 'قل', 'يرد', 'يدع', 'بشر', 'فصل', 'هم', 'وهم', 'من', 'فمن', 'وكلا'];
 check(splitKeys42.every((k) => wpCore.includes("'" + k + "': 1")) && typeof wordSplitGroups === 'function',
-  '§42/§44: wordSplitKeys فيها الـ17 مفتاحًا وwordSplitGroups موجودة');
+  '§42/§44/§46: wordSplitKeys فيها الـ22 مفتاحًا وwordSplitGroups موجودة');
 check(countMap.get('اهل').count === 56 && countMap.get('اهل').verses.length === 56
   && countMap.get('اليم').count === 60 && countMap.get('اليم').verses.length === 59,
   '§42: الحقول المدموجة كما هي (اهل 56/56، اليم 60/59) — التقسيم يقرأها ولا يكتبها');
@@ -1224,14 +1224,97 @@ for (const [w, count, verses, root] of split44Bare) {
 // فحوصات ثابتة §44: الخريطة 5 مدخلات، والدالتان، ومفتاحا
 // بشرّ/بشّر، والحقول المدموجة كما هي.
 check(typeof analyzerSpellingMapLookup === 'function' && typeof analyzerSpellingMapKey === 'function'
-  && ANALYZER_SPELLING_MAP && Object.keys(ANALYZER_SPELLING_MAP).length === 5,
-  '§44: خريطة الرسم الدقيق 5 مدخلات والدالتان موجودتان');
+  && ANALYZER_SPELLING_MAP && Object.keys(ANALYZER_SPELLING_MAP).length === 16,
+  '§44/§46: خريطة الرسم الدقيق 16 مدخلًا والدالتان موجودتان');
 check(analyzerSpellingMapKey('بِشَرٍّ') === 'بشرّ' && analyzerSpellingMapKey('بَشِّرِ') === 'بشّر'
   && analyzerSpellingMapLookup('بِشَرٍّ') === 'ش-ر-ر' && analyzerSpellingMapLookup('بَشِّرِ') === null,
   '§44: موضع الشدة يفرّق «بشرّ» عن «بشّر» في المفتاح والبحث');
 check(countMap.get('قل').count === 294 && countMap.get('يرد').count === 14 && countMap.get('يدع').count === 3
   && countMap.get('بشر').count === 22 && countMap.get('فصل').count === 4,
   '§44: الحقول المدموجة كما هي (قل 294، يرد 14، يدع 3، بشر 22، فصل 4) — التقسيم يقرأها ولا يكتبها');
+
+
+// §46 — نقطة الاستشارة المبكرة + 11 مدخلًا + تقسيم الخمسة
+// (wordSplitKeys صارت 22): هم 260+1، وهم 136+1، من 2759+4،
+// فمن 88+2، وكلا 1+9؛ وحيّ 2/2 ومننّا 2/2 والصيغة التالتة 1/1
+// بلا تقسيم (مفاتيح أحادية الصيغة: عدّها المدموج = صيغتها).
+// كُلًّا ×5 بلا جذر (مدموجة 38/38 حرف مع كَلَّا ×33 — قيد مسجل).
+console.log('\n— نقطة الاستشارة المبكرة + تقسيم الخمسة (§46) —');
+const split46 = [
+  // [المكتوبة، العدّ، الآيات، الجذر]
+  ['هَمَّ', 1, 1, 'ه-م-م'],
+  ['وَهَمَّ', 1, 1, 'ه-م-م'],
+  ['حَيَّ', 2, 2, 'ح-ي-ي'],
+  ['حَيٍّ', 2, 2, 'ح-ي-ي'],
+  ['مَنَّ', 4, 4, 'م-ن-ن'],
+  ['فَمَنَّ', 2, 2, 'م-ن-ن'],
+  ['مَنَنَّا', 2, 2, 'م-ن-ن'],
+  ['وَكُلًّا', 9, 8, 'ك-ل-ل'],
+  ['أَتُحَاجُّونِّي', 1, 1, 'ح-ج-ج'],
+  ['تُشَاقُّونَ', 1, 1, 'ش-ق-ق'],
+  ['تَحَاضُّونَ', 1, 1, 'ح-ض-ض'],
+  ['فَلَنُحْيِيَنَّهُ', 1, 1, 'ح-ي-ي'],
+];
+for (const [w, count, verses, root] of split46) {
+  const c = wordCanonicalize(w, countMap);
+  const r = wordPageResolveWord(c.literal, c.firstOrig);
+  check(c.count === count && c.verses.length === verses && r.root === root,
+    `§46: «${w}»: ${c.count} في ${c.verses.length} آية، جذر ${r.root} (المتوقع ${count}/${verses} ${root})`);
+}
+// الجوانب الغالبة: عدّها وآياتها ونوعها (بلا جذر).
+const split46Maj = [
+  // [المكتوبة، العدّ، الآيات، النوع]
+  ['هُمْ', 260, 256, 'unknown'],
+  ['وَهُمْ', 136, 134, 'unknown'],
+  ['مِنْ', 2759, 2023, 'particle'],
+  ['فَمَنْ', 88, 82, 'particle'],
+  ['وَكُلَا', 1, 1, 'particle'],
+];
+for (const [w, count, verses, kind] of split46Maj) {
+  const c = wordCanonicalize(w, countMap);
+  const r = wordPageResolveWord(c.literal, c.firstOrig);
+  check(c.count === count && c.verses.length === verses && r.kind === kind && r.root === null,
+    `§46 غالب: «${w}»: ${c.count} في ${c.verses.length} آية، نوع ${r.kind} (المتوقع ${count}/${verses} ${kind})`);
+}
+const split46Bare = [
+  // [المكتوبة، العدّ، الآيات، الجذر، النوع]
+  ['همّ', 1, 1, 'ه-م-م', 'root'],
+  ['هم', 260, 256, null, 'unknown'],
+  ['وهمّ', 1, 1, 'ه-م-م', 'root'],
+  ['وهم', 136, 134, null, 'unknown'],
+  ['منّ', 4, 4, 'م-ن-ن', 'root'],
+  ['من', 2759, 2023, null, 'particle'],
+  ['فمنّ', 2, 2, 'م-ن-ن', 'root'],
+  ['فمن', 88, 82, null, 'particle'],
+  ['وكلّا', 9, 8, 'ك-ل-ل', 'root'],
+  ['وكلا', 1, 1, null, 'particle'],
+  ['حيّ', 2, 2, 'ح-ي-ي', 'root'],
+  ['مننّا', 2, 2, 'م-ن-ن', 'root'],
+  ['اتحاجّونّي', 1, 1, 'ح-ج-ج', 'root'],
+  ['تشاقّون', 1, 1, 'ش-ق-ق', 'root'],
+  ['تحاضّون', 1, 1, 'ح-ض-ض', 'root'],
+  ['فلنحيينّه', 1, 1, 'ح-ي-ي', 'root'],
+];
+for (const [w, count, verses, root, kind] of split46Bare) {
+  const c = wordCanonicalize(w, countMap);
+  const r = wordPageResolveWord(c.literal, c.firstOrig);
+  check(c.count === count && c.verses.length === verses && r.root === root && r.kind === kind,
+    `§46 عارية: «${w}»: ${c.count} في ${c.verses.length} آية، جذر ${r.root}/${r.kind} (المتوقع ${count}/${verses} ${root}/${kind})`);
+}
+// فحوصات ثابتة §46: الخريطة 16 مدخلًا، ومفاتيح التقسيم 22،
+// والحقول المدموجة كما هي، وكُلًّا مدموجة 38/38 حرف بلا جذر.
+check(typeof analyzerSpellingMapLookup === 'function' && typeof analyzerSpellingMapKey === 'function'
+  && ANALYZER_SPELLING_MAP && Object.keys(ANALYZER_SPELLING_MAP).length === 16,
+  '§46: خريطة الرسم الدقيق 16 مدخلًا والدالتان موجودتان');
+check(countMap.get('هم').count === 261 && countMap.get('وهم').count === 137 && countMap.get('من').count === 2763
+  && countMap.get('فمن').count === 90 && countMap.get('وكلا').count === 10,
+  '§46: الحقول المدموجة كما هي (هم 261، وهم 137، من 2763، فمن 90، وكلا 10) — التقسيم يقرأها ولا يكتبها');
+{
+  const ck = wordCanonicalize('كلّا', countMap);
+  const rk = wordPageResolveWord(ck.literal, ck.firstOrig);
+  check(ck.count === 38 && ck.verses.length === 38 && rk.root === null && rk.kind === 'particle',
+    '§46: كُلًّا مدموجة 38/38 حرف بلا جذر (قيد مسجل — تصادم مع كَلَّا ×33)');
+}
 
 console.log(`\n${checks} فحصًا — ${ok ? 'كلها ناجحة ✓' : 'يوجد فشل ✗'}`);
 process.exit(ok ? 0 : 1);
