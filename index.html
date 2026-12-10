@@ -7074,6 +7074,18 @@
               }
               e.count++;
               if (e.lastRef !== ref) { e.verses.push(ref); e.lastRef = ref; }
+              /* §42 — تقسيم المفاتيح: للمفاتيح المقسومة فقط، سجّل
+                 كل رسم أصلي مميز بعدّه وآياته — لتُبنى منه مجموعات
+                 الجذر (wordSplitGroups) عند أول حاجة. باقي المفاتيح
+                 بلا أي أثر (لا spellings ولا groups) — فالعدّ المدموج
+                 وfirstLit/firstOrig كما هم تمامًا. */
+              if (wordSplitKeys[t.norm]) {
+                if (!e.spellings) e.spellings = new Map();
+                var sp = e.spellings.get(t.text);
+                if (!sp) { sp = { count: 0, verses: [], lastRef: null }; e.spellings.set(t.text, sp); }
+                sp.count++;
+                if (sp.lastRef !== ref) { sp.verses.push(ref); sp.lastRef = ref; }
+              }
             });
           });
           return map;
@@ -7083,9 +7095,11 @@
            أكثر من جذر — قيس كاملًا من المصحف (7 مفاتيح / 34
            توكنًا، 16 بيعرضوا جذر غلط). القاعدة: عندها صفحة الكلمة
            تاخد جذر الكلمة المكتوبة نفسها بدل أول توكن في الخريطة؛
-           والعدّ والآيات يفضلوا مدموجين (قيد معروف — دمج الخريطة
-           نفسه مش من المرحلة دي). المجموعة ثابتة ما دام نص المصحف
-           ثابتًا؛ ولو غيّر المحلل جذرًا مستقبلًا فالاختبارات تكشفها.
+           والعدّ والآيات يفضلوا مدموجين — إلا المفاتيح الـ12
+           المقسومة (§42: wordSplitKeys) ففرع التقسيم في
+           wordCanonicalize يرجّع عدّ/آيات المجموعة وحدها. المجموعة
+           ثابتة ما دام نص المصحف ثابتًا؛ ولو غيّر المحلل جذرًا
+           مستقبلًا فالاختبارات تكشفها.
            والمفاتيح ذات السوابق مش هنا: مفاتيحها مش متعارضة
            أصلًا (قيس: والحمية/بالقرى/وليلا... صح زي ما هي).
            §38: قاعدة الشدة غيّرت جذور 4 مفاتيح فصارت متعارضة
@@ -7114,6 +7128,49 @@
            بدل أول توكن فالخطّاف يشوف الشدة؛ والعدّ المعروض
            هيبقى 60 (دمج — بند تالٍ، ما اتلمسش). */
         var wordConflictingKeys = { 'امري': 1, 'ليلا': 1, 'قري': 1, 'لولوا': 1, 'سيل': 1, 'يولون': 1, 'حميه': 1, 'اهل': 1, 'اقل': 1, 'اثم': 1, 'اشر': 1, 'وامر': 1, 'امر': 1, 'اليم': 1 };
+
+        /* مفاتيح التقسيم (§42): المفاتيح الـ12 الظاهرة المقسومة
+           بالشدة (بوابة §41 على كل المفاتيح الـ14,650) — كل مفتاح
+           فيها توكناته على جذور مختلفة فتُعرض كل مجموعة بعدّها
+           وآياتها وحدها بدل المدموج. المجموعة ثابتة ما دام نص
+           المصحف ثابتًا؛ والمفاتيح الخفية التسعة (قل/كن/يكن/فصل/
+           بشر/تكن/يرد/تصل/يدع) مش هنا — جذورها واحدة فلا تقسيم.
+           ومفاتيح §35 غير المقسومة بالشدة (امري/قري/سيل) مش هنا
+           برضه — عدّها يفضل مدموجًا كما هو. */
+        var wordSplitKeys = { 'اليم': 1, 'اقل': 1, 'وفي': 1, 'اهل': 1, 'ايه': 1, 'ليلا': 1, 'اثم': 1, 'يولون': 1, 'وامر': 1, 'لولوا': 1, 'حميه': 1, 'اشر': 1 };
+
+        /* مجموعات جذر مفتاح مقسوم (§42): تجميع رسوم التوكنات
+           المميزة (e.spellings) على جذر كل رسم كما يحلّه
+           wordPageResolveWord — فلا حالات خاصة مكتوبة يدويًا؛
+           المفتاح نفسه هو الحالة. مفتاح المجموعة = الجذر، أو
+           «particle» للحروف، أو kind غيرهما (unknown). تُبنى مرة
+           واحدة وتُحفظ في e.groups؛ وبلا فهرس جذور محمّل بعد
+           ترجع null فيسقط الاستدعاء على المدموج (أمان). الآيات
+           داخل كل مجموعة مرتبة بترتيب المصحف (wordRefNum) بلا
+           تكرار — فالرسوم المتداخلة في آية واحدة (الحيّ 3:27
+           مثلًا) لا تكرّر الآية. الجذور تُقرأ ولا تُكتب: التقسيم
+           تجميع خالص، فجذر أي توكن لا يتغيّر. */
+        function wordSplitGroups(e) {
+          if (!e.spellings) return null;
+          if (e.groups) return e.groups;
+          if (typeof analyzerRootIndex === 'undefined' || !analyzerRootIndex) return null;
+          var groups = new Map();
+          e.spellings.forEach(function (sp, text) {
+            var lit = wordLiteralSpelling(text);
+            var r = wordPageResolveWord(lit, text);
+            var key = r.root || r.kind;
+            var g = groups.get(key);
+            if (!g) { g = { key: key, root: r.root, kind: r.kind, count: 0, refs: {}, firstLit: lit, firstOrig: text }; groups.set(key, g); }
+            g.count += sp.count;
+            sp.verses.forEach(function (ref) { g.refs[ref] = 1; });
+          });
+          groups.forEach(function (g) {
+            g.verses = Object.keys(g.refs).sort(function (a, b) { return wordRefNum(a) - wordRefNum(b); });
+            delete g.refs;
+          });
+          e.groups = groups;
+          return groups;
+        }
 
         /* بصمة الشدة (§38): مواضع الشدة بالنسبة للحروف الأساسية
            (بعد شيل التشكيل ما عدا الشدة، وتوحيد الهمزات) —
@@ -7151,9 +7208,12 @@
                المكتوبة رسمها غير رسم أول توكن؟ الصفحة تاخد الكلمة
                المكتوبة نفسها (رسمها وأصلها) بدل أول توكن — فجذرها
                يتبعها مش المفتاح. والعدّ/الآيات يفضلوا من المفتاح
-               (مدموجين، قيد معروف). والرسم الأول نفسه لا يُمسّ
-               إطلاقًا — فالشرط `typedLit !== e.firstLit` (لولوا
-               فعّل مثلًا يفضل كما هو، وحمئة فعلة كما هي).
+               (مدموجين، قيد معروف) — إلا المفاتيح الـ12 المقسومة
+               (§42): فرع التقسيم فوق رجّع عدّ/آيات المجموعة وحدها
+               أصلًا فلا يصل التنفيذ إلى هنا إلا بلا مجموعة مطابقة.
+               والرسم الأول نفسه لا يُمسّ إطلاقًا — فالشرط
+               `typedLit !== e.firstLit` (لولوا فعّل مثلًا يفضل
+               كما هو، وحمئة فعلة كما هي).
                §38: المقارنة تشمل بصمة الشدة أيضًا — «أهلّ»
                رسمها بعد شيل التشكيل هو «أهل» نفسه (نفس firstLit)،
                فبلا بصمة الشدة ما كان الشرط ليمسكها. والبصمة
@@ -7161,8 +7221,33 @@
                — شدة ناقصة في المكتوبة (نفس الكلمة بلا تشكيل)
                ما تشغّلش الشرط. */
             var typedLit = wordLiteralSpelling(typed);
+            /* §42 — تقسيم المفاتيح الـ12 الظاهرة: عدّ/آيات المجموعة
+               وحدها بدل المدموج — والرسم/الأصل كما كانا (§35 ثم
+               المدموج) بلا أي لمس، فالتقسيم عدّ وعرض بس. المجموعة
+               تُختار بجذر الكلمة المكتوبة نفسها (wordPageResolveWord
+               على رسمها هي) من مجموعات المفتاح (wordSplitGroups).
+               ولو مجموعة المكتوبة غير مجموعة أول توكن في المفتاح
+               (أَيُّهَ/وَفَّىٰ مثلًا — أول توكن من مجموعة تانية)
+               فالرسم/الأصل من مجموعتها هي، وإلا فجذرها يحلّ من
+               رسم أول توكن نفسه. وبلا مجموعة مطابقة (أو بلا فهرس
+               جذور محمّل بعد) يسقط على المدموج كما قبل. */
+            var splitGroup42 = null;
+            if (wordSplitKeys[norm]) {
+              var groups42 = wordSplitGroups(e);
+              if (groups42) {
+                var rr42 = wordPageResolveWord(typedLit, typed);
+                splitGroup42 = groups42.get(rr42.root || rr42.kind) || null;
+              }
+            }
             if (wordConflictingKeys[norm] && (typedLit !== e.firstLit || wordShaddaHasExtra(wordShaddaSig(typed), wordShaddaSig(e.firstOrig)))) {
-              return { literal: typedLit, firstOrig: typed, count: e.count, verses: e.verses };
+              return { literal: typedLit, firstOrig: typed, count: splitGroup42 ? splitGroup42.count : e.count, verses: splitGroup42 ? splitGroup42.verses : e.verses };
+            }
+            if (splitGroup42) {
+              var firstR42 = wordPageResolveWord(e.firstLit, e.firstOrig);
+              if ((firstR42.root || firstR42.kind) !== splitGroup42.key) {
+                return { literal: splitGroup42.firstLit, firstOrig: splitGroup42.firstOrig, count: splitGroup42.count, verses: splitGroup42.verses };
+              }
+              return { literal: e.firstLit, firstOrig: e.firstOrig, count: splitGroup42.count, verses: splitGroup42.verses };
             }
             return { literal: e.firstLit, firstOrig: e.firstOrig, count: e.count, verses: e.verses };
           }
