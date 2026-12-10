@@ -19,19 +19,19 @@
     "goldCoveredDistinct": 13935,
     "goldCoveredTokens": 48306,
     "goldRootedDistinct": 13885,
-    "goldCorrectDistinct": 13873,
-    "goldCorrectPct": 99.56,
-    "goldCorrectOfRootedPct": 99.91,
-    "goldCorrectTokensPct": 89.98,
-    "goldParticleOverrideDistinct": 47,
-    "goldParticleOverrideTokens": 4418,
+    "goldCorrectDistinct": 13920,
+    "goldCorrectPct": 99.89,
+    "goldCorrectOfRootedPct": 100.25,
+    "goldCorrectTokensPct": 99.12,
+    "goldParticleOverrideDistinct": 0,
+    "goldParticleOverrideTokens": 0,
     "goldUnknownDistinct": 3,
     "goldUnknownTokens": 396,
     "uncoveredDistinct": 336,
     "uncoveredTokens": 2418,
     "wrongDistinct": 12,
     "wrongTokens": 27,
-    "elapsedMs": 6111
+    "elapsedMs": 6101
   },
   "uncovered": [
     {
@@ -1789,243 +1789,7 @@
       "gold": "د-ع-و"
     }
   ],
-  "particleOverrides": [
-    {
-      "form": "مِنْ",
-      "count": 1673,
-      "gold": "م-ن-ن"
-    },
-    {
-      "form": "مِنَ",
-      "count": 693,
-      "gold": "م-ن-ن"
-    },
-    {
-      "form": "عَلَىٰ",
-      "count": 428,
-      "gold": "ع-ل-و"
-    },
-    {
-      "form": "مَنْ",
-      "count": 372,
-      "gold": "م-ن-ن"
-    },
-    {
-      "form": "عَلَى",
-      "count": 242,
-      "gold": "ع-ل-و"
-    },
-    {
-      "form": "عَلَيْهِمْ",
-      "count": 183,
-      "gold": "ع-ل-و"
-    },
-    {
-      "form": "إِنِّي",
-      "count": 131,
-      "gold": "أ-ن-ي"
-    },
-    {
-      "form": "فَإِنْ",
-      "count": 89,
-      "gold": "ف-ن-ي"
-    },
-    {
-      "form": "فَإِنَّ",
-      "count": 71,
-      "gold": "ف-ن-ي"
-    },
-    {
-      "form": "فَمَنْ",
-      "count": 67,
-      "gold": "م-ن-ن"
-    },
-    {
-      "form": "عَلَيْهَا",
-      "count": 46,
-      "gold": "ع-ل-و"
-    },
-    {
-      "form": "لِمَا",
-      "count": 35,
-      "gold": "ل-م-م"
-    },
-    {
-      "form": "كَلَّا",
-      "count": 33,
-      "gold": "ك-ل-ل"
-    },
-    {
-      "form": "مِنَّا",
-      "count": 33,
-      "gold": "م-ن-ن"
-    },
-    {
-      "form": "وَفِي",
-      "count": 33,
-      "gold": "و-ف-ي"
-    },
-    {
-      "form": "لَمَّا",
-      "count": 32,
-      "gold": "ل-م-م"
-    },
-    {
-      "form": "عَلَيْهِمُ",
-      "count": 31,
-      "gold": "ع-ل-و"
-    },
-    {
-      "form": "بِكُمْ",
-      "count": 29,
-      "gold": "ب-ك-م"
-    },
-    {
-      "form": "وَإِنَّهُ",
-      "count": 24,
-      "gold": "ن-ه-ي"
-    },
-    {
-      "form": "مَنِ",
-      "count": 21,
-      "gold": "م-ن-ن"
-    },
-    {
-      "form": "أَنَّىٰ",
-      "count": 15,
-      "gold": "أ-ن-ي"
-    },
-    {
-      "form": "أَنِّي",
-      "count": 15,
-      "gold": "أ-ن-ي"
-    },
-    {
-      "form": "عَلَيَّ",
-      "count": 15,
-      "gold": "ع-ل-و"
-    },
-    {
-      "form": "فَمَنِ",
-      "count": 15,
-      "gold": "م-ن-ن"
-    },
-    {
-      "form": "وَإِنِّي",
-      "count": 14,
-      "gold": "أ-ن-ي"
-    },
-    {
-      "form": "وَأَنَّهُ",
-      "count": 13,
-      "gold": "ن-ه-ي"
-    },
-    {
-      "form": "كَأَنْ",
-      "count": 9,
-      "gold": "ك-و-ن"
-    },
-    {
-      "form": "فَإِنِ",
-      "count": 8,
-      "gold": "ف-ن-ي"
-    },
-    {
-      "form": "بِكُمُ",
-      "count": 6,
-      "gold": "ب-ك-م"
-    },
-    {
-      "form": "لَعَلِّي",
-      "count": 6,
-      "gold": "ع-ل-و"
-    },
-    {
-      "form": "لَمَا",
-      "count": 6,
-      "gold": "ل-م-م"
-    },
-    {
-      "form": "كُلًّا",
-      "count": 5,
-      "gold": "ك-ل-ل"
-    },
-    {
-      "form": "فَمِنَ",
-      "count": 3,
-      "gold": "م-ن-ن"
-    },
-    {
-      "form": "فَمِنْ",
-      "count": 3,
-      "gold": "م-ن-ن"
-    },
-    {
-      "form": "لَعَلَىٰ",
-      "count": 3,
-      "gold": "ع-ل-و"
-    },
-    {
-      "form": "بُكْمٌ",
-      "count": 2,
-      "gold": "ب-ك-م"
-    },
-    {
-      "form": "فَأَنَّ",
-      "count": 2,
-      "gold": "ف-ن-ي"
-    },
-    {
-      "form": "وَأَنَّىٰ",
-      "count": 2,
-      "gold": "أ-ن-ي"
-    },
-    {
-      "form": "وَأَنِّي",
-      "count": 2,
-      "gold": "أ-ن-ي"
-    },
-    {
-      "form": "عَلِيٌّ",
-      "count": 1,
-      "gold": "ع-ل-و"
-    },
-    {
-      "form": "كَأَنَّ",
-      "count": 1,
-      "gold": "ك-و-ن"
-    },
-    {
-      "form": "لَعَلِيٌّ",
-      "count": 1,
-      "gold": "ع-ل-و"
-    },
-    {
-      "form": "لَمًّا",
-      "count": 1,
-      "gold": "ل-م-م"
-    },
-    {
-      "form": "وَانْهَ",
-      "count": 1,
-      "gold": "ن-ه-ي"
-    },
-    {
-      "form": "وَبُكْمًا",
-      "count": 1,
-      "gold": "ب-ك-م"
-    },
-    {
-      "form": "وَبُكْمٌ",
-      "count": 1,
-      "gold": "ب-ك-م"
-    },
-    {
-      "form": "وَكُلَا",
-      "count": 1,
-      "gold": "ك-ل-ل"
-    }
-  ],
+  "particleOverrides": [],
   "goldUnk": [
     {
       "form": "هُمْ",

@@ -9,6 +9,9 @@
 //   (ج) قائمة أعلى 100 صيغة متكررة ما زالت بلا جذر ولا تصنيف
 //       حرف (مع تكرارها).
 //
+// §60 B-full: gold يستشير جدول مفاتيح بالحركات الكاملة (GOLD_FULL_VOWEL_TABLE)
+// — 47 صيغة حرف ← حرف، و7 صيغ جذر بتشاركها ← جذرها؛ المقام يفضل 13,935.
+//
 // الصيغة = الكلمة السطحية كما وردت في الآية بالتشكيل (كما في
 // data/quran.json)؛ التكرار = عدد مرات ظهورها في المصحف كله.
 // علامات الوقف المنفصلة (ۚ ۖ ۗ ۞ ۙ ۛ) ليست كلمات — تُستبعد من
@@ -46,6 +49,84 @@ if (typeof analyzeText !== 'function' || typeof analyzerBuildRootIndex !== 'func
   process.exit(1);
 }
 const rootIndex = analyzerBuildRootIndex(roots);
+
+// — §60 B-full: جدول مفاتيح بالحركات الكاملة يستشيره قياس gold بس —
+// goldFullVowelKey: الحروف + الشدة + كل الحركات (فتح/ضم/كسر + تنوين)؛
+// تُسقَط السكون والألف الخنجرية والتطويل وعلامات الوقف؛ ثم أإآٱ→ا، ى→ي، ة→ه.
+// (نفس دالة fullVowelKey في بوابة §58 — منسوخة حرفيًا.)
+function goldFullVowelKey(form) {
+  let out = '';
+  for (const ch of String(form)) {
+    if (/[ْٰـۛۖۗ۞ۙ۩ۘۜ]/.test(ch)) continue;
+    out += ch;
+  }
+  return out.replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+}
+// GOLD_FULL_VOWEL_TABLE: مولَّد حرفيًا من بيانات §58 (s60-table-gen.mjs — بلا كتابة يدوية).
+// 53 مدخلًا (46 مفتاح حرف ← 'PARTICLE' + 7 مفاتيح جذر ← جذرها)، بلا أي تصادم على الـ17,619 صيغة.
+// يُستشار في قياس gold فقط — صفر تغيير في العرض ولا في البيانات؛ المقام يفضل 13,935.
+const GOLD_FULL_VOWEL_TABLE = {
+  "اَنَّي": "PARTICLE",
+  "اَنِّي": "PARTICLE",
+  "اِنِّي": "PARTICLE",
+  "بُكمٌ": "PARTICLE",
+  "بِكُم": "PARTICLE",
+  "بِكُمُ": "PARTICLE",
+  "عَلَي": "PARTICLE",
+  "عَلَيهَا": "PARTICLE",
+  "عَلَيهِم": "PARTICLE",
+  "عَلَيهِمُ": "PARTICLE",
+  "عَلَيَّ": "PARTICLE",
+  "عَلِيٌّ": "PARTICLE",
+  "فَانٍ": "ف-ن-ي",
+  "فَاَنَّ": "PARTICLE",
+  "فَاِن": "PARTICLE",
+  "فَاِنِ": "PARTICLE",
+  "فَاِنَّ": "PARTICLE",
+  "فَمَن": "PARTICLE",
+  "فَمَنِ": "PARTICLE",
+  "فَمَنَّ": "م-ن-ن",
+  "فَمِن": "PARTICLE",
+  "فَمِنَ": "PARTICLE",
+  "كَانَ": "ك-و-ن",
+  "كَاَن": "PARTICLE",
+  "كَاَنَّ": "PARTICLE",
+  "كَلَّا": "PARTICLE",
+  "كُلًّا": "PARTICLE",
+  "لَعَلَي": "PARTICLE",
+  "لَعَلِيٌّ": "PARTICLE",
+  "لَعَلِّي": "PARTICLE",
+  "لَمَا": "PARTICLE",
+  "لَمًّا": "PARTICLE",
+  "لَمَّا": "PARTICLE",
+  "لِمَا": "PARTICLE",
+  "مَن": "PARTICLE",
+  "مَنِ": "PARTICLE",
+  "مَنًّا": "م-ن-ن",
+  "مَنَّ": "م-ن-ن",
+  "مِن": "PARTICLE",
+  "مِنَ": "PARTICLE",
+  "مِنَّا": "PARTICLE",
+  "وَانهَ": "PARTICLE",
+  "وَاَنَّهُ": "PARTICLE",
+  "وَاَنَّي": "PARTICLE",
+  "وَاَنِّي": "PARTICLE",
+  "وَاِنَّهُ": "PARTICLE",
+  "وَاِنِّي": "PARTICLE",
+  "وَبُكمًا": "PARTICLE",
+  "وَبُكمٌ": "PARTICLE",
+  "وَفِي": "PARTICLE",
+  "وَفَّي": "و-ف-ي",
+  "وَكُلَا": "PARTICLE",
+  "وَكُلًّا": "ك-ل-ل",
+};
+// gold المتوقع للصيغة: الجدول أولًا (مفتاح حركات كاملة)، ثم الفهرس المعياري.
+function goldExpected(form) {
+  const fk = goldFullVowelKey(form);
+  if (Object.prototype.hasOwnProperty.call(GOLD_FULL_VOWEL_TABLE, fk)) return GOLD_FULL_VOWEL_TABLE[fk];
+  const k = analyzerNormalize(form);
+  return Object.prototype.hasOwnProperty.call(wordIndex, k) ? wordIndex[k] : null;
+}
 
 // علامات الوقف والتشكيل المنفصلة ليست كلمات.
 const PAUSE_MARK = /^[ۚۖۗ۞ۙۛ۩ۘۜ]+$/;
@@ -92,9 +173,7 @@ for (const [form, count] of forms) {
   const a = res.analyses && res.analyses[0];
   const got = a && a.kind === 'root' ? (a.recorded || a.root) : null;
   const isParticle = a && a.kind === 'particle';
-  const gold = Object.prototype.hasOwnProperty.call(wordIndex, analyzerNormalize(form))
-    ? wordIndex[analyzerNormalize(form)]
-    : null;
+  const gold = goldExpected(form);
   if (got) {
     withRoot++;
     withRootTokens += count;
@@ -107,7 +186,19 @@ for (const [form, count] of forms) {
   if (gold) {
     goldTotal++;
     goldTokens += count;
-    if (got) {
+    if (gold === 'PARTICLE') {
+      // §60 B-full: gold المتوقع حرف — المحلل حرف ← صحيح؛ جذر ← خطأ؛ غير ذلك ← مجهول.
+      if (isParticle) {
+        goldCorrect++;
+        goldCorrectTokens += count;
+      } else if (got) {
+        wrong.push({ form, count, got, gold });
+      } else {
+        goldUnknown++;
+        goldUnknownTokens += count;
+        goldUnk.push({ form, count, gold });
+      }
+    } else if (got) {
       goldRooted++;
       if (got === gold) {
         goldCorrect++;
