@@ -2853,15 +2853,18 @@
              فالمطبَّع (compact) يشيل المسافات فيُظهر الزر للجمل. */
           if (wordIsSingleWord(query)) {
             /* نص الزر بالرسم الحرفي كما كتبه المستخدم (تشكيل منزوع،
-               ة محفوظة — «صلاة» لا «صلاه»)، ونفس الرسم يُسلَّم لصفحة
-               الكلمة فيبقى العنوان والهاش حرفيين. */
+               ة محفوظة — «صلاة» لا «صلاه»)؛ أما صفحة الكلمة فيُسلَّم
+               لها النص الخام query.trim() — فالشدة تبقى في firstOrig
+               وخطّافا §38/§40 يشتغلان (أقلّ ← ق-ل-ل لا ق-و-ل).
+               العنوان والهاش يفضلان منزوعين زي اليوم (من الرسم
+               الكنسي لا من الخام). */
             var wpLit = wordLiteralSpelling(query.trim());
             var wpRow = el('div', 'word-page-btn-row');
             var wpBtn = el('button', 'analyzer-fallback-btn', 'صفحة الكلمة: ' + wpLit);
             wpBtn.type = 'button';
             wpBtn.addEventListener('click', (function (word) {
               return function () { openWordPage(word); };
-            })(wpLit));
+            })(query.trim()));
             wpRow.appendChild(wpBtn);
             resultsEl.appendChild(wpRow);
           }
@@ -5202,6 +5205,45 @@
           return cand;
         }
 
+        /* قاعدة (ج3) — §40: «ال» + C1C2ّ. الهيكل بعد شيل سابقة
+           طويلة واحدة (وال/بال/كال/فال/لل/ال): حرفان بالظبط،
+           والشدة على الأخير → المرشَّح C1-C2-C2. الحرّاس:
+           الحرف متكرر أصلًا في المسجَّل (occ ≥ 2) → لا تطلق
+           (الربّ ← ر-ب-ب محمي)؛ المرشَّح لازم موجود في
+           rootIndex؛ بلا «ال» (كنّ/متّ/صلّ) → لا تطلق.
+           تعيد الجذر المضعّف بصيغة ك-ت-ب أو null. مطابقة
+           حرفية لمنطق محاكاة بوابة §39
+           (/tmp/s39-hayy-yamm-sim.mjs، دالة c3override) —
+           فأي انحراف عنه يظهر فورًا في بوابة القبول (6 صيغ /
+           21 توكنًا). */
+        function analyzerAlGeminate(orig, recorded, rootIndex) {
+          if (!orig || !recorded || !rootIndex || typeof rootIndex.has !== 'function') return null;
+          var bare = String(orig).replace(ANALYZER_SHADDA_STRIP, '').replace(/[أإآٱ]/g, 'ا');
+          var letters = bare.split('').filter(function (ch) { return ch !== 'ّ'; });
+          var rest = null;
+          var i, p;
+          for (i = 0; i < ANALYZER_SHADDA_LONG_PRE.length; i++) {
+            p = ANALYZER_SHADDA_LONG_PRE[i];
+            if (bare.indexOf(p) === 0 && letters.length - p.length >= 2) { rest = bare.slice(p.length); break; }
+          }
+          if (rest === null) return null;
+          var restLetters = rest.split('').filter(function (ch) { return ch !== 'ّ'; });
+          if (restLetters.length !== 2) return null;
+          var shaddaPos = [];
+          var lidx = -1;
+          for (i = 0; i < rest.length; i++) {
+            if (rest.charAt(i) === 'ّ') shaddaPos.push(lidx);
+            else lidx++;
+          }
+          if (shaddaPos.length !== 1 || shaddaPos[0] !== 1) return null;
+          var L = restLetters[1];
+          var occ = recorded.split('-').filter(function (x) { return x === L; }).length;
+          if (occ >= 2) return null;
+          var cand = restLetters[0] + '-' + L + '-' + L;
+          if (!rootIndex.has(cand) || cand === recorded) return null;
+          return cand;
+        }
+
         function analyzerRuleBased(word, rootIndex, bareWord) {
           var w = analyzerNormalize(word);
           if (!w || w.length < 3) return null;
@@ -6134,6 +6176,11 @@
             var gem38 = analyzerShaddaGeminate(orig, recorded, rootIndex);
             if (gem38) { recorded = gem38; display = gem38; }
           }
+          /* قاعدة (ج3) — §40: «ال» + C1C2ّ، نفس موضع §38. */
+          if (rootIndex) {
+            var gem40 = analyzerAlGeminate(orig, recorded, rootIndex);
+            if (gem40) { recorded = gem40; display = gem40; }
+          }
           /* التاء المربوطة المُدرَكة تاءً قبل ضمير (مكتبتها):
              إذا كان أقرب لاحقة للجذع 'ت' ويليها ضمير، فالـ'ت' أصلها
              ة — تُعاد إلى الجذع (مكتبة) وتُحذف من اللواحق. */
@@ -6971,6 +7018,11 @@
               var gem38 = analyzerShaddaGeminate(orig, idx, analyzerRootIndex);
               if (gem38) idx = gem38;
             }
+            /* §40 — قاعدة (ج3): «ال» + C1C2ّ، نفس موضع §38. */
+            if (typeof analyzerRootIndex !== 'undefined' && analyzerRootIndex) {
+              var gem40 = analyzerAlGeminate(orig, idx, analyzerRootIndex);
+              if (gem40) idx = gem40;
+            }
             return { root: idx, via: 'a', key: null, weight: an.weight, kind: 'root' };
           }
           var bare = wordLiteralSpelling(literal);
@@ -7055,8 +7107,13 @@
            والصنف الأوسع (31 صيغة مكتوبة «أC1C2ّ» غير مسماة
            رسمها بيتصادم مع مفتاح موجود بجذر تاني — زي «أجدّ»
            ← ج-د-د مقابل مفتاح «اجد» ← و-ج-د) بند جديد مقيس
-           مش داخل §38، للقرار. */
-        var wordConflictingKeys = { 'امري': 1, 'ليلا': 1, 'قري': 1, 'لولوا': 1, 'سيل': 1, 'يولون': 1, 'حميه': 1, 'اهل': 1, 'اقل': 1, 'اثم': 1, 'اشر': 1, 'وامر': 1, 'امر': 1 };
+           مش داخل §38، للقرار.
+           §40: مفتاح «اليم» متعارض هو الآخر (الْيَمِّ ← ي-م-م
+           مقابل أَلِيمٌ ← أ-ل-م — 8 توكنات مقابل 52) فأُضيف
+           هنا عشان wordCanonicalize تاخد رسم المكتوب (الْيَمِّ)
+           بدل أول توكن فالخطّاف يشوف الشدة؛ والعدّ المعروض
+           هيبقى 60 (دمج — بند تالٍ، ما اتلمسش). */
+        var wordConflictingKeys = { 'امري': 1, 'ليلا': 1, 'قري': 1, 'لولوا': 1, 'سيل': 1, 'يولون': 1, 'حميه': 1, 'اهل': 1, 'اقل': 1, 'اثم': 1, 'اشر': 1, 'وامر': 1, 'امر': 1, 'اليم': 1 };
 
         /* بصمة الشدة (§38): مواضع الشدة بالنسبة للحروف الأساسية
            (بعد شيل التشكيل ما عدا الشدة، وتوحيد الهمزات) —

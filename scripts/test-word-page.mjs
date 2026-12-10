@@ -116,7 +116,7 @@ const {
   analyzerAnalyzeWord, analyzerNormalize, analyzerBuildRootIndex, analyzerDirectWithHamza,
   arabicCount, COUNT_FORMS,
   wordLiteralSpelling, wordPageResolveWord, buildWordCountMap, wordCanonicalize,
-  wordShaddaSig, wordShaddaHasExtra, analyzerShaddaGeminate,
+  wordShaddaSig, wordShaddaHasExtra, analyzerShaddaGeminate, analyzerAlGeminate,
   buildWordRootGroups, wordTopForms, wordCountLine, wordCountDisplay, wordDisplayWeight,
   wordQuranFormTokenCount, wordHashFor, wordIsSingleWord, wordRefNum,
 } = ctx;
@@ -869,12 +869,12 @@ check(s4B.count === 0 && s4BR.root === 'ب-ر-ك', `صفحة «البركة»: 0
 // التجميع الجديد: ح-ي-و 92 بعد بند البيانات (§33) — كانت 131
 // (68 صيغ أخرى + 63 «الحياة» المنتقلة من ل-ح-و)، ونقصت 39
 // توكنًا انتقلت إلى ح-ي-ي (صيغ الفعل يحيي/يستحيي/أحيي...).
-// ول-ح-و تبقى بـ19 توكنًا (الحي 12، الحاكمين 5،
-// للحي 1، لحياتي 1) — «الحياة» وحدها انتقلت، لا كل ل-ح-و.
+// ول-ح-و تبقى بـ6 توكنات (§40: الحي 12 وللحي 1 انتقلا
+// هما الآخر إلى ح-ي-ي، فبقي الحاكمين 5 ولحياتي 1 فقط).
 const hywTotal = (groups.get('ح-ي-و') || []).reduce((s, f) => s + f.count, 0);
 check(hywTotal === 92, `التجميع الجديد لـ ح-ي-و: ${hywTotal} توكنًا (المتوقع 92 = 131 − 39 انتقلت إلى ح-ي-ي)`);
 const lhwTotal = (groups.get('ل-ح-و') || []).reduce((s, f) => s + f.count, 0);
-check(lhwTotal === 19 && (groups.get('ل-ح-و') || []).length === 4, `ل-ح-و: ${lhwTotal} توكنًا في ${(groups.get('ل-ح-و') || []).length} صيغ (المتوقع 19/4: الحي 12، الحاكمين 5، للحي 1، لحياتي 1 — «الحياة» وحدها انتقلت إلى ح-ي-و)`);
+check(lhwTotal === 6 && (groups.get('ل-ح-و') || []).length === 2, `ل-ح-و: ${lhwTotal} توكنًا في ${(groups.get('ل-ح-و') || []).length} صيغ (المتوقع 6/2: الحاكمين 5، لحياتي 1 — §40 نقل الحي 12 وللحي 1 إلى ح-ي-ي)`);
 check(aeByRoot.get('ل-ح-و') === undefined, '«اة» لـ ل-ح-و: غائبة (كانت 63 قبل المرحلة ٤)');
 // عيلة «كة» (بالرسم الحرفي): الملائكة 38، الأيكة 4، البركة 0 —
 // الملائكة أُصلحت في مرحلة البيانات (م-ل-ك عبر الفهرس)؛ والأيكة والبركة أُصلحتا في ٥-ج.
@@ -1052,6 +1052,42 @@ check(html.includes('function analyzerFinishWord(orig, norm, bareWord, bareDoubl
   '§38: analyzerFinishWord بيستقبل rootIndex (معامل 13)');
 check(!html.match(/function analyzerWawStem[\s\S]*?analyzerShaddaGeminate[\s\S]*?\n\}/) && !html.match(/function analyzerYehStem[\s\S]*?analyzerShaddaGeminate[\s\S]*?\n\}/),
   '§38: analyzerWawStem/analyzerYehStem ما فيهمش القاعدة');
+// §40 — قاعدة (ج3): «ال» + C1C2ّ + مفتاح «اليم» + سطر الزر —
+// الحيّ ×13 ← ح-ي-ي، اليمّ ×8 ← ي-م-م (6 صيغ / 21 توكنًا،
+// صفر كسر). الوزن null للصيغ الـ6 (القاعدة قبل الوزن —
+// اليمّ كان «فعيل» تحت أ-ل-م، ولِلْحَيِّ كان «فعيل» تحت
+// ل-ح-و). العدّ المعروض للاليم 60 (52 أليم + 8 يمّ) —
+// دمج، بند تالٍ. الحرّاس: أَلِيمٌ/أَلِيمٍ والربّ زي ما هم.
+const al40 = [
+  ['الحيّ', 'الحي', 12, 8, 'ح-ي-ي', null],
+  ['الْحَيُّ', 'الحي', 12, 8, 'ح-ي-ي', null],
+  ['الْحَيَّ', 'الحي', 12, 8, 'ح-ي-ي', null],
+  ['الْحَيِّ', 'الحي', 12, 8, 'ح-ي-ي', null],
+  ['لِلْحَيِّ', 'للحي', 1, 1, 'ح-ي-ي', null],
+  ['اليمّ', 'اليم', 60, 59, 'ي-م-م', null],
+  ['الْيَمِّ', 'اليم', 60, 59, 'ي-م-م', null],
+  ['الْيَمُّ', 'اليم', 60, 59, 'ي-م-م', null],
+  ['أَلِيمٌ', 'أليم', 60, 59, 'أ-ل-م', 'فعيل'],
+  ['أَلِيمٍ', 'أليم', 60, 59, 'أ-ل-م', 'فعيل'],
+  ['الربّ', 'الرب', 0, 0, 'ر-ب-ب', 'فعل'],
+];
+for (const [w, lit, count, verses, root, weight] of al40) {
+  const c = wordCanonicalize(w, countMap);
+  const r = wordPageResolveWord(c.literal, c.firstOrig);
+  check(c.literal === lit && c.count === count && c.verses.length === verses && r.root === root,
+    `§40: «${w}»: «${c.literal}» ${c.count} في ${c.verses.length} آية، جذر ${r.root} (عبر ${r.via}) — المتوقع «${lit}» ${count}/${verses} ${root}`);
+  check(r.weight === weight,
+    `§40: «${w}»: الوزن ${weight === null ? '«مش متأكد»' : '«' + weight + '»'} (الفعلي: ${r.weight === null ? '«مش متأكد»' : '«' + r.weight + '»'})`);
+}
+// فحوصات ثابتة §40: المفتاح الـ14، والدالة، وسطر الزر
+// (النص الخام لصفحة الكلمة، والرسم الحرفي لنص الزر بس).
+check(wpCore.includes("'اليم': 1"),
+  '§40: wordConflictingKeys فيها «اليم» (صارت 14)');
+check(typeof analyzerAlGeminate === 'function', '§40: analyzerAlGeminate موجودة');
+check(html.includes('})(query.trim()));') && html.includes("'صفحة الكلمة: ' + wpLit"),
+  '§40: زر «صفحة الكلمة» يبعت query.trim() الخام لـopenWordPage، ونص الزر بالرسم الحرفي');
+check(!html.match(/function analyzerWawStem[\s\S]*?analyzerAlGeminate[\s\S]*?\n\}/) && !html.match(/function analyzerYehStem[\s\S]*?analyzerAlGeminate[\s\S]*?\n\}/),
+  '§40: analyzerWawStem/analyzerYehStem ما فيهمش القاعدة');
 // بند مقيس مش داخل §38 (للقرار — مش فحص): 31 صيغة مكتوبة
 // «أC1C2ّ» تانية رسمها بيتصادم مع مفتاح موجود بجذر تاني —
 // زي «أجدّ» ← و-ج-د على صفحة الكلمة رغم أن المحلل بيقول
