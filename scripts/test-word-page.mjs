@@ -116,6 +116,7 @@ const {
   analyzerAnalyzeWord, analyzerNormalize, analyzerBuildRootIndex, analyzerDirectWithHamza,
   arabicCount, COUNT_FORMS,
   wordLiteralSpelling, wordPageResolveWord, buildWordCountMap, wordCanonicalize,
+  wordShaddaSig, wordShaddaHasExtra, analyzerShaddaGeminate,
   buildWordRootGroups, wordTopForms, wordCountLine, wordCountDisplay, wordDisplayWeight,
   wordQuranFormTokenCount, wordHashFor, wordIsSingleWord, wordRefNum,
 } = ctx;
@@ -992,6 +993,70 @@ check(wordPageResolveWord('صلاة', 'صلاة').root === 'ص-ل-و', '§36-3: 
 check(searchReorder(directFor('صلاه').slice(0, 40), null, byHyph['ص-ل-و'], 'ص-ل-و') === null, '§36-3: «صلاة» — بلا بطاقة 100 → بلا إعادة ترتيب');
 check(html.includes('searchReorder(') && html.includes('.result-tag'), '§36-3: renderResults يستدعي searchReorder ويعرض الوسم .result-tag');
 check(html.includes('loadWordIndex().catch'), '§36-3: الفهرس غير محمّل → تحميل + إعادة عرض بنفس الاستعلام');
+
+// §38 — قاعدة الشدة المضيَّقة + تدفق صفحة الكلمة —
+// القاعدة غيّرت جذور 5 مفاتيح فصارت متعارضة (اهل/اقل/اثم/اشر/
+// وامر) فأُضيفت إلى wordConflictingKeys (صارت 13) مع بصمة
+// الشدة wordShaddaSig — لأن «أهلّ» و«أهل» نفس الرسم بعد شيل
+// التشكيل. ومفتاح «امر» أُضيف للمكتوبة «أمرّ» وحدها (توكناته
+// الـ41 كلها أ-م-ر فالشرط ما يشتغلش على أي توكن منها).
+// الجدول: الصيغ الـ5 المشددة + صيغ الأسرة (حراس) + التوكنات
+// الخمسة بالتشكيل + الأربع المكتوبة + الحراس (كنّ/متّ/صلّ/قلّ).
+const shadda38 = [
+  ['أهلّ', 'أهل', 56, 56, 'ه-ل-ل', 'أفعل'],
+  ['أهل', 'أهل', 56, 56, 'أ-ه-ل', 'فعل'],
+  ['أقلّ', 'أقل', 6, 6, 'ق-ل-ل', 'أفعل'],
+  ['أقل', 'أقل', 6, 6, 'ق-و-ل', null],
+  ['أثمّ', 'أثم', 8, 7, 'ث-م-م', 'أفعل'],
+  ['إثم', 'إثم', 8, 7, 'أ-ث-م', 'فعل'],
+  ['أشرّ', 'أشر', 2, 2, 'ش-ر-ر', 'أفعل'],
+  ['أشر', 'أشر', 2, 2, 'أ-ش-ر', 'فعل'],
+  ['أمرّ', 'أمر', 41, 40, 'م-ر-ر', 'أفعل'],
+  ['أمر', 'أمر', 41, 40, 'أ-م-ر', 'فعل'],
+  ['وَأَمَرُّ', 'وأمر', 5, 5, 'م-ر-ر', 'أفعل'],
+  ['وَأَمَرَ', 'وأمر', 5, 5, 'أ-م-ر', 'فعل'],
+  ['أُهِلَّ', 'أهل', 56, 56, 'ه-ل-ل', 'أفعل'],
+  ['أَقَلَّ', 'أقل', 6, 6, 'ق-ل-ل', 'أفعل'],
+  ['أَثُمَّ', 'أثم', 8, 7, 'ث-م-م', 'أفعل'],
+  ['أَشَرٌّ', 'أشر', 2, 2, 'ش-ر-ر', 'أفعل'],
+  ['أقرّ', 'أقر', 0, 0, 'ق-ر-ر', 'أفعل'],
+  ['أمدّ', 'أمد', 0, 0, 'م-د-د', 'أفعل'],
+  ['أتمّ', 'أتم', 0, 0, 'ت-م-م', 'أفعل'],
+  ['كنّ', 'كن', 11, 11, 'ك-و-ن', 'فعل'],
+  ['متّ', 'مت', 3, 3, 'م-و-ت', 'فعل'],
+  ['صلّ', 'صل', 0, 0, null, null],
+  ['قلّ', 'قل', 294, 270, 'ق-و-ل', 'فعل'],
+];
+for (const [w, lit, count, verses, root, weight] of shadda38) {
+  const c = wordCanonicalize(w, countMap);
+  const r = wordPageResolveWord(c.literal, c.firstOrig);
+  check(c.literal === lit && c.count === count && c.verses.length === verses && r.root === root,
+    `§38: «${w}»: «${c.literal}» ${c.count} في ${c.verses.length} آية، جذر ${r.root} (عبر ${r.via}) — المتوقع «${lit}» ${count}/${verses} ${root}`);
+  check(r.weight === weight,
+    `§38: «${w}»: الوزن ${weight === null ? '«مش متأكد»' : '«' + weight + '»'} (الفعلي: ${r.weight === null ? '«مش متأكد»' : '«' + r.weight + '»'})`);
+}
+// فحوصات ثابتة §38: المفاتيح الـ13، وبصمة الشدة، والدالة،
+// وتوصيل rootIndex، وأن analyzerWawStem/analyzerYehStem
+// ما اتلمسوش (القاعدة مش جوّاهم).
+const wpCore = html.match(/\/\* WORDPAGE-START \*\/([\s\S]*?)\/\* WORDPAGE-END \*\//)[1];
+check(wpCore.includes("'اهل': 1") && wpCore.includes("'اقل': 1") && wpCore.includes("'اثم': 1") && wpCore.includes("'اشر': 1") && wpCore.includes("'وامر': 1") && wpCore.includes("'امر': 1"),
+  '§38: wordConflictingKeys فيها الـ6 مفاتيح الجديدة (اهل/اقل/اثم/اشر/وامر/امر)');
+check(typeof wordShaddaSig === 'function' && wordShaddaSig('أهلّ') !== wordShaddaSig('أهل'),
+  '§38: wordShaddaSig بتفرّق «أهلّ» عن «أهل»');
+check(wordShaddaHasExtra(wordShaddaSig('أهلّ'), wordShaddaSig('أهل')) && !wordShaddaHasExtra(wordShaddaSig('لولوا'), wordShaddaSig('لَوَلَّوْا')),
+  '§38: بصمة الشدة اتجاه واحد — شدة زيادة تشغّل، شدة ناقصة (نفس الكلمة بلا تشكيل) لأ');
+check(wordCanonicalize('لولوا', countMap).firstOrig === 'لَوَلَّوْا',
+  '§38: «لولوا» المكتوبة بلا تشكيل — أول توكن «لَوَلَّوْا» محفوظ (الوزن فعّل مش فعول)');
+check(typeof analyzerShaddaGeminate === 'function', '§38: analyzerShaddaGeminate موجودة');
+check(html.includes('function analyzerFinishWord(orig, norm, bareWord, bareDoubled, recorded, display, via,') && html.includes('lemmaMap, combo, rootIndex) {'),
+  '§38: analyzerFinishWord بيستقبل rootIndex (معامل 13)');
+check(!html.match(/function analyzerWawStem[\s\S]*?analyzerShaddaGeminate[\s\S]*?\n\}/) && !html.match(/function analyzerYehStem[\s\S]*?analyzerShaddaGeminate[\s\S]*?\n\}/),
+  '§38: analyzerWawStem/analyzerYehStem ما فيهمش القاعدة');
+// بند مقيس مش داخل §38 (للقرار — مش فحص): 31 صيغة مكتوبة
+// «أC1C2ّ» تانية رسمها بيتصادم مع مفتاح موجود بجذر تاني —
+// زي «أجدّ» ← و-ج-د على صفحة الكلمة رغم أن المحلل بيقول
+// ج-د-د، و«أجلّ» ← أ-ج-ل مقابل ج-ل-ل. الصنف ده (مفاتيح
+// مش متعارضة بالتوكنات) برّه مجموعة §35/§38.
 
 console.log(`\n${checks} فحصًا — ${ok ? 'كلها ناجحة ✓' : 'يوجد فشل ✗'}`);
 process.exit(ok ? 0 : 1);

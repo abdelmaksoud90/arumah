@@ -5150,6 +5150,58 @@
           return null;
         }
 
+        /* قاعدة الشدة المضيَّقة (§38 — بوابة §37 (ز)): لو الكلمة
+           المكتوبة فيها شدة على حرف، والحرف ده مش متكرر في الجذر
+           المرجَع، وفيه جذر بنفس الحرف متكرر في الموضع ده،
+           والهيكل بعد شيل سابقة واحدة يبدأ بـ«أ» — يتقدَّم الجذر
+           المضعّف. المرشَّح يُبنى من هيكل الكلمة العاري (بعد شيل
+           سابقة واحدة): [أ]C1C2ّ ← C1-C2-C2، [أ]C1ّ ← أ-C1-C1؛
+           شدة مش على الحرف الأخير ← بلا مرشَّح. تعيد الجذر
+           المضعّف بصيغة ك-ت-ب أو null. مطابقة حرفية لمنطق محاكاة
+           البوابة (/tmp/s37-shadda-gate4.mjs) — فأي انحراف عنه
+           يظهر فورًا في بوابة القبول (5 صيغ / 8 توكنات). */
+        var ANALYZER_SHADDA_STRIP = /[ًٌٍَُِْٰٕٓٔـۛۖۗ۞ۙ۩ۘۜ]/g;
+        var ANALYZER_SHADDA_LONG_PRE = ['وال', 'بال', 'كال', 'فال', 'لل', 'ال'];
+        var ANALYZER_SHADDA_SINGLE_PRE = ['و', 'ب', 'ل', 'ف', 'ك'];
+        function analyzerShaddaGeminate(orig, recorded, rootIndex) {
+          if (!orig || !recorded || !rootIndex || typeof rootIndex.has !== 'function') return null;
+          var bare = String(orig).replace(ANALYZER_SHADDA_STRIP, '').replace(/[أإآٱ]/g, 'ا');
+          var letters = bare.split('').filter(function (ch) { return ch !== 'ّ'; });
+          var rest = bare;
+          var i, p;
+          for (i = 0; i < ANALYZER_SHADDA_LONG_PRE.length; i++) {
+            p = ANALYZER_SHADDA_LONG_PRE[i];
+            if (rest.indexOf(p) === 0 && letters.length - p.length >= 2) { rest = rest.slice(p.length); break; }
+          }
+          if (rest === bare) {
+            for (i = 0; i < ANALYZER_SHADDA_SINGLE_PRE.length; i++) {
+              p = ANALYZER_SHADDA_SINGLE_PRE[i];
+              if (rest.indexOf(p) === 0 && letters.length - p.length >= 2) { rest = rest.slice(p.length); break; }
+            }
+          }
+          var restLetters = rest.split('').filter(function (ch) { return ch !== 'ّ'; });
+          if (!restLetters.length || restLetters[0] !== 'ا') return null;
+          var shaddaPos = [];
+          var lidx = -1;
+          for (i = 0; i < rest.length; i++) {
+            if (rest.charAt(i) === 'ّ') shaddaPos.push(lidx);
+            else lidx++;
+          }
+          if (!shaddaPos.length) return null;
+          var L = restLetters[shaddaPos[shaddaPos.length - 1]];
+          if (!L) return null;
+          var occ = recorded.split('-').filter(function (x) { return x === L; }).length;
+          if (occ >= 2) return null;
+          var cand = null;
+          if (restLetters.length === 3 && shaddaPos[0] === 2) {
+            cand = restLetters[1] + '-' + restLetters[2] + '-' + restLetters[2];
+          } else if (restLetters.length === 2 && shaddaPos[0] === 1) {
+            cand = 'ا-' + restLetters[1] + '-' + restLetters[1];
+          }
+          if (!cand || !rootIndex.has(cand)) return null;
+          return cand;
+        }
+
         function analyzerRuleBased(word, rootIndex, bareWord) {
           var w = analyzerNormalize(word);
           if (!w || w.length < 3) return null;
@@ -5612,7 +5664,7 @@
         /* إتمام تحليل كلمة أُنقذت بالألفاظ: التقطيع من مرشَّح
            الإنقاذ نفسه (عبر مسار 'rescue' في analyzerFinishWord)،
            مع وسم maybeParticle ليُعرض «ممكن تكون حرف» في البطاقة. */
-        function analyzerApplyRescue(orig, norm, bareWord, bareDoubled, r, lemmaMap) {
+        function analyzerApplyRescue(orig, norm, bareWord, bareDoubled, r, lemmaMap, rootIndex) {
           var preLen = 0;
           var sufLen = 0;
           r.prefixes.forEach(function (p) { preLen += p.length; });
@@ -5620,7 +5672,7 @@
           var stripPath = { preLen: preLen, sufLen: sufLen, prefixes: r.prefixes,
             suffixes: r.suffixes, remainder: r.stemNorm };
           var a = analyzerFinishWord(orig, norm, bareWord, bareDoubled, r.root, r.root, 'rescue',
-            stripPath, false, null, lemmaMap, null);
+            stripPath, false, null, lemmaMap, null, rootIndex);
           a.maybeParticle = true;
           return a;
         }
@@ -5897,7 +5949,7 @@
              (وهَنَ/وَهْنٍ: و + هن، واللفظ «وهن» كلمة حقيقية بجذر و-ه-ن) */
           if (analyzerIsPronoun(norm)) {
             var rescuedP = analyzerLemmaRescue(orig, norm, bareWord, bareDoubled, wordIndex, lemmaMap);
-            if (rescuedP) return analyzerApplyRescue(orig, norm, bareWord, bareDoubled, rescuedP, lemmaMap);
+            if (rescuedP) return analyzerApplyRescue(orig, norm, bareWord, bareDoubled, rescuedP, lemmaMap, rootIndex);
             return { orig: orig, norm: norm, kind: 'unknown', root: null, recorded: null,
               weight: null, types: [], certain: false, via: 'pronoun',
               segmentation: emptySeg(), forwardWeight: null };
@@ -5906,7 +5958,7 @@
              ثمنًا، هلَكَ، أذًى، وفَّى، منّي، أوهَنَ، كلاهما…) */
           if (analyzerIsParticle(norm)) {
             var rescued = analyzerLemmaRescue(orig, norm, bareWord, bareDoubled, wordIndex, lemmaMap);
-            if (rescued) return analyzerApplyRescue(orig, norm, bareWord, bareDoubled, rescued, lemmaMap);
+            if (rescued) return analyzerApplyRescue(orig, norm, bareWord, bareDoubled, rescued, lemmaMap, rootIndex);
             /* قاعدة «ية» — مرحلة «ية» (انظر analyzerYehStem):
                «آية» (بما فيها «وايه») تُنقَذ من تصنيف الحرف
                إلى أ-ي-و؛ أما «أَيُّهَ» (شدة في الأصل) فتبقى
@@ -5914,7 +5966,7 @@
             var yehP = analyzerYehStem(orig, norm, bareWord, rootIndex);
             if (yehP) {
               return analyzerFinishWord(orig, norm, bareWord, bareDoubled, yehP.recorded, yehP.display, 'rule',
-                yehP.stripPath, false, yehP.weight, lemmaMap, yehP.combo);
+                yehP.stripPath, false, yehP.weight, lemmaMap, yehP.combo, rootIndex);
             }
             var pSeg = analyzerParticleSegmentation(norm, bareWord);
             return { orig: orig, norm: norm, kind: 'particle', root: null, recorded: null,
@@ -5970,7 +6022,7 @@
               katePre.forEach(function (p) { stripPath.preLen += p.length; });
               arbK.combo.suffixes.forEach(function (s) { stripPath.sufLen += s.length; });
               return analyzerFinishWord(orig, norm, bareWord, bareDoubled, found, arbK.display, via,
-                stripPath, false, arbK.weight, lemmaMap, arbK.combo);
+                stripPath, false, arbK.weight, lemmaMap, arbK.combo, rootIndex);
             }
             if (ateStem && (!stripped || !ateStem.rb.prefFired)) {
               var arb = ateStem.rb;
@@ -5982,7 +6034,7 @@
               atePre.forEach(function (p) { stripPath.preLen += p.length; });
               arb.combo.suffixes.forEach(function (s) { stripPath.sufLen += s.length; });
               return analyzerFinishWord(orig, norm, bareWord, bareDoubled, found, arb.display, via,
-                stripPath, false, arb.weight, lemmaMap, arb.combo);
+                stripPath, false, arb.weight, lemmaMap, arb.combo, rootIndex);
             }
             /* قاعدة «وة» — مرحلة قاعدة «وة» (انظر analyzerWawStem):
                تُغلَّب فقط حين لا توجد نتيجة تجريد مسجلة
@@ -5996,7 +6048,7 @@
               via = 'rule';
               stripPath = wawStem.stripPath;
               return analyzerFinishWord(orig, norm, bareWord, bareDoubled, found, wawStem.display, via,
-                stripPath, false, wawStem.weight, lemmaMap, wawStem.combo);
+                stripPath, false, wawStem.weight, lemmaMap, wawStem.combo, rootIndex);
             }
             /* قاعدة «ية» — مرحلة «ية» (انظر analyzerYehStem):
                تُغلَّب فقط حين لا توجد نتيجة تجريد مسجلة
@@ -6014,7 +6066,7 @@
               via = 'rule';
               stripPath = yehStem.stripPath;
               return analyzerFinishWord(orig, norm, bareWord, bareDoubled, found, yehStem.display, via,
-                stripPath, false, yehStem.weight, lemmaMap, yehStem.combo);
+                stripPath, false, yehStem.weight, lemmaMap, yehStem.combo, rootIndex);
             }
             if (stripped) {
               found = stripped.root;
@@ -6031,7 +6083,7 @@
                 stripPath = { preLen: rb.combo.pre.length, sufLen: 0, prefixes: rb.combo.pre ? [rb.combo.pre] : [], suffixes: rb.combo.suffixes.slice() };
                 rb.combo.suffixes.forEach(function (s) { stripPath.sufLen += s.length; });
                 return analyzerFinishWord(orig, norm, bareWord, bareDoubled, found, rb.display, via,
-                  stripPath, false, rb.weight, lemmaMap, rb.combo);
+                  stripPath, false, rb.weight, lemmaMap, rb.combo, rootIndex);
               }
             }
           }
@@ -6041,7 +6093,7 @@
               segmentation: emptySeg(), forwardWeight: null };
           }
           return analyzerFinishWord(orig, norm, bareWord, bareDoubled, found, found, via,
-            stripPath, teVariant, null, lemmaMap, null);
+            stripPath, teVariant, null, lemmaMap, null, rootIndex);
         }
 
         /* تقطيع الحرف للعرض: واو عطف اختيارية سابقة، ثم الأساس، ثم
@@ -6074,7 +6126,14 @@
            جذع مفسَّر بلفظ معجمي أو بوزن صارم)، والوزن المعروض،
            والنوع. combo تركيبة التجريد للمسار القواعدي (أو null). */
         function analyzerFinishWord(orig, norm, bareWord, bareDoubled, recorded, display, via,
-            stripPath, teVariant, forwardWeight, lemmaMap, combo) {
+            stripPath, teVariant, forwardWeight, lemmaMap, combo, rootIndex) {
+          /* قاعدة الشدة المضيَّقة (§38): الجذر المضعّف يتقدَّم على
+             المرجَع حين تنطبق شروطه — قبل التقطيع والوزن، فيُحسبان
+             على الجذر الجديد لا القديم. */
+          if (rootIndex) {
+            var gem38 = analyzerShaddaGeminate(orig, recorded, rootIndex);
+            if (gem38) { recorded = gem38; display = gem38; }
+          }
           /* التاء المربوطة المُدرَكة تاءً قبل ضمير (مكتبتها):
              إذا كان أقرب لاحقة للجذع 'ت' ويليها ضمير، فالـ'ت' أصلها
              ة — تُعاد إلى الجذع (مكتبة) وتُحذف من اللواحق. */
@@ -6904,6 +6963,14 @@
           var an = analyzerAnalyzeWord({ orig: orig, norm: norm }, wordIndexData, analyzerRootIndex, analyzerLemmasData);
           var idx = analyzerDirectWithHamza(norm, wordIndexData);
           if (idx && an.kind !== 'particle' && an.kind !== 'unknown') {
+            /* §38 — قاعدة الشدة المضيَّقة: الفهرس المباشر قد يرجّع
+               الجذر الأجوف (أقلّ ← ق-و-ل) بينما المحلل — بعد
+               القاعدة — يرجّع المضعّف؛ فتُطبَّق القاعدة هنا أيضًا
+               ليبقى اتفاق المحلل وصفحة الكلمة صفرًا. */
+            if (typeof analyzerRootIndex !== 'undefined' && analyzerRootIndex) {
+              var gem38 = analyzerShaddaGeminate(orig, idx, analyzerRootIndex);
+              if (gem38) idx = gem38;
+            }
             return { root: idx, via: 'a', key: null, weight: an.weight, kind: 'root' };
           }
           var bare = wordLiteralSpelling(literal);
@@ -6968,8 +7035,54 @@
            نفسه مش من المرحلة دي). المجموعة ثابتة ما دام نص المصحف
            ثابتًا؛ ولو غيّر المحلل جذرًا مستقبلًا فالاختبارات تكشفها.
            والمفاتيح ذات السوابق مش هنا: مفاتيحها مش متعارضة
-           أصلًا (قيس: والحمية/بالقرى/وليلا... صح زي ما هي). */
-        var wordConflictingKeys = { 'امري': 1, 'ليلا': 1, 'قري': 1, 'لولوا': 1, 'سيل': 1, 'يولون': 1, 'حميه': 1 };
+           أصلًا (قيس: والحمية/بالقرى/وليلا... صح زي ما هي).
+           §38: قاعدة الشدة غيّرت جذور 4 مفاتيح فصارت متعارضة
+           (اهل: أُهِلَّ ← ه-ل-ل مقابل أَهْل ← أ-ه-ل؛ اقل: أَقَلَّ
+           ← ق-ل-ل مقابل أَقُلْ ← ق-و-ل؛ اثم: أَثُمَّ ← ث-م-م
+           مقابل أَثِمَ ← أ-ث-م؛ اشر: أَشَرٌّ ← ش-ر-ر مقابل أَشِرٌ
+           ← أ-ش-ر) — أُضيفت هنا. والمقارنة تشمل بصمة الشدة
+           (wordShaddaSig) لأن «أهلّ» و«أهل» نفس الرسم بعد شيل
+           التشكيل — بلا بصمة ما كان الشرط ليمسكها. ومفتاح «وامر»
+           متعارض هو الآخر (وَأَمَرُّ ← م-ر-ر مقابل وَأَمَرَ ←
+           أ-م-ر — 5 توكنات) فأُضيف معها. ومفتاح «امر» أُضيف هو
+           الآخر — لا لتعارض توكناته (الـ41 كلها أ-م-ر) بل لأن
+           المكتوبة «أمرّ» — واحدة من الأربع المكتوبة المسماة في
+           بوابة §37 — جذرها م-ر-ر يختلف عن جذر المفتاح، وبلا
+           الإضافة كان بيفضل يظهر أ-م-ر على صفحة الكلمة رغم أن
+           المحلل بيقول م-ر-ر. الإضافة ما تغيّرش أي توكن (كل
+           توكنات «امر» رسمها = رسم أول توكن فالشرط ما يشتغلش
+           عليها) — بتأثّر في المكتوبة «أمرّ» ومشتقاتها بس.
+           والصنف الأوسع (31 صيغة مكتوبة «أC1C2ّ» غير مسماة
+           رسمها بيتصادم مع مفتاح موجود بجذر تاني — زي «أجدّ»
+           ← ج-د-د مقابل مفتاح «اجد» ← و-ج-د) بند جديد مقيس
+           مش داخل §38، للقرار. */
+        var wordConflictingKeys = { 'امري': 1, 'ليلا': 1, 'قري': 1, 'لولوا': 1, 'سيل': 1, 'يولون': 1, 'حميه': 1, 'اهل': 1, 'اقل': 1, 'اثم': 1, 'اشر': 1, 'وامر': 1, 'امر': 1 };
+
+        /* بصمة الشدة (§38): مواضع الشدة بالنسبة للحروف الأساسية
+           (بعد شيل التشكيل ما عدا الشدة، وتوحيد الهمزات) —
+           «أهلّ» → '2'، «أهل» → ''، «لَوَلَّوْا» → '2'.
+           المقارنة اتجاه واحد (wordShaddaHasExtra): المكتوبة
+           فيها شدة في موضع أول توكن مفيهوش؟ دي كلمة تانية
+           (الصيغة المشددة) فالشرط يشتغل. أما المكتوبة بلا شدة
+           وأول توكن فيه شدة — دي نفس الكلمة بلا تشكيل، فالشرط
+           ما يشتغلش (لولوا فعّل مثلًا يفضل كما هو — مقارنة
+           ثنائية الاتجاه كانت بتكسره). */
+        function wordShaddaSig(text) {
+          var s = String(text == null ? '' : text)
+            .replace(/[ًٌٍَُِْٰٕٓٔـۛۖۗ۞ۙ۩ۘۜ]/g, '')
+            .replace(/[أإآٱ]/g, 'ا');
+          var pos = [], i = 0;
+          for (var k = 0; k < s.length; k++) {
+            if (s[k] === 'ّ') { if (i > 0) pos.push(i - 1); }
+            else i++;
+          }
+          return pos.join(',');
+        }
+        function wordShaddaHasExtra(typedSig, firstSig) {
+          var t = typedSig ? typedSig.split(',') : [], f = firstSig ? firstSig.split(',') : [];
+          for (var i = 0; i < t.length; i++) if (t[i] !== '' && f.indexOf(t[i]) < 0) return true;
+          return false;
+        }
 
         /* تقويم الكلمة المكتوبة: أول توكن مطابق (بالتطبيع) يعطي
            الرسم الحرفي والنص الأصلي؛ وبلا مطابق تُعرض كما كُتبت. */
@@ -6983,9 +7096,15 @@
                يتبعها مش المفتاح. والعدّ/الآيات يفضلوا من المفتاح
                (مدموجين، قيد معروف). والرسم الأول نفسه لا يُمسّ
                إطلاقًا — فالشرط `typedLit !== e.firstLit` (لولوا
-               فعّل مثلًا يفضل كما هو، وحمئة فعلة كما هي). */
+               فعّل مثلًا يفضل كما هو، وحمئة فعلة كما هي).
+               §38: المقارنة تشمل بصمة الشدة أيضًا — «أهلّ»
+               رسمها بعد شيل التشكيل هو «أهل» نفسه (نفس firstLit)،
+               فبلا بصمة الشدة ما كان الشرط ليمسكها. والبصمة
+               اتجاه واحد: شدة زيادة في المكتوبة بس (wordShaddaHasExtra)
+               — شدة ناقصة في المكتوبة (نفس الكلمة بلا تشكيل)
+               ما تشغّلش الشرط. */
             var typedLit = wordLiteralSpelling(typed);
-            if (wordConflictingKeys[norm] && typedLit !== e.firstLit) {
+            if (wordConflictingKeys[norm] && (typedLit !== e.firstLit || wordShaddaHasExtra(wordShaddaSig(typed), wordShaddaSig(e.firstOrig)))) {
               return { literal: typedLit, firstOrig: typed, count: e.count, verses: e.verses };
             }
             return { literal: e.firstLit, firstOrig: e.firstOrig, count: e.count, verses: e.verses };
