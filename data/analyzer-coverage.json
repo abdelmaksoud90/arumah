@@ -4,34 +4,34 @@
     "totalTokens": 78245,
     "pauseMarksExcludedDistinct": 9,
     "pauseMarksExcludedTokens": 4578,
-    "withRootDistinct": 16966,
-    "withRootDistinctPct": 96.29,
-    "withRootTokens": 55712,
-    "withRootTokensPct": 71.2,
-    "withParticleDistinct": 309,
-    "withParticleDistinctPct": 1.75,
-    "withParticleTokens": 20107,
-    "withParticleTokensPct": 25.7,
-    "analyzedDistinct": 17275,
-    "analyzedDistinctPct": 98.05,
-    "analyzedTokens": 75819,
-    "analyzedTokensPct": 96.9,
-    "goldCoveredDistinct": 13901,
-    "goldCoveredTokens": 48235,
-    "goldRootedDistinct": 13861,
-    "goldCorrectDistinct": 13861,
-    "goldCorrectPct": 99.71,
-    "goldCorrectOfRootedPct": 100,
-    "goldCorrectTokensPct": 90.76,
-    "goldParticleOverrideDistinct": 35,
-    "goldParticleOverrideTokens": 4058,
-    "goldUnknownDistinct": 5,
-    "goldUnknownTokens": 398,
-    "uncoveredDistinct": 344,
-    "uncoveredTokens": 2426,
-    "wrongDistinct": 0,
-    "wrongTokens": 0,
-    "elapsedMs": 5605
+    "withRootDistinct": 16953,
+    "withRootDistinctPct": 96.22,
+    "withRootTokens": 55266,
+    "withRootTokensPct": 70.63,
+    "withParticleDistinct": 330,
+    "withParticleDistinctPct": 1.87,
+    "withParticleTokens": 20561,
+    "withParticleTokensPct": 26.28,
+    "analyzedDistinct": 17283,
+    "analyzedDistinctPct": 98.09,
+    "analyzedTokens": 75827,
+    "analyzedTokensPct": 96.91,
+    "goldCoveredDistinct": 13935,
+    "goldCoveredTokens": 48306,
+    "goldRootedDistinct": 13886,
+    "goldCorrectDistinct": 13874,
+    "goldCorrectPct": 99.56,
+    "goldCorrectOfRootedPct": 99.91,
+    "goldCorrectTokensPct": 90.05,
+    "goldParticleOverrideDistinct": 46,
+    "goldParticleOverrideTokens": 4385,
+    "goldUnknownDistinct": 3,
+    "goldUnknownTokens": 396,
+    "uncoveredDistinct": 336,
+    "uncoveredTokens": 2418,
+    "wrongDistinct": 12,
+    "wrongTokens": 27,
+    "elapsedMs": 5772
   },
   "uncovered": [
     {
@@ -645,11 +645,6 @@
       "norm": "اتجادلونني"
     },
     {
-      "form": "أَتُحَاجُّونِّي",
-      "count": 1,
-      "norm": "اتحاجوني"
-    },
-    {
       "form": "أَتُنَبِّئُونَ",
       "count": 1,
       "norm": "اتنبئون"
@@ -830,11 +825,6 @@
       "norm": "تتناجوا"
     },
     {
-      "form": "تَحَاضُّونَ",
-      "count": 1,
-      "norm": "تحاضون"
-    },
-    {
       "form": "تَحْيَوْنَ",
       "count": 1,
       "norm": "تحيون"
@@ -900,11 +890,6 @@
       "norm": "تباشروهن"
     },
     {
-      "form": "تُشَاقُّونَ",
-      "count": 1,
-      "norm": "تشاقون"
-    },
-    {
       "form": "تُقَاتِلُوهُمْ",
       "count": 1,
       "norm": "تقاتلوهم"
@@ -943,16 +928,6 @@
       "form": "حَصْحَصَ",
       "count": 1,
       "norm": "حصحص"
-    },
-    {
-      "form": "حَيٍّ",
-      "count": 1,
-      "norm": "حي"
-    },
-    {
-      "form": "حَيَّ",
-      "count": 1,
-      "norm": "حي"
     },
     {
       "form": "ذَٰلِكُمَا",
@@ -1158,11 +1133,6 @@
       "form": "فَلَنَسْأَلَنَّ",
       "count": 1,
       "norm": "فلنسالن"
-    },
-    {
-      "form": "فَلَنُحْيِيَنَّهُ",
-      "count": 1,
-      "norm": "فلنحيينه"
     },
     {
       "form": "فَلِذَٰلِكَ",
@@ -1385,11 +1355,6 @@
       "norm": "هاتين"
     },
     {
-      "form": "هَمَّ",
-      "count": 1,
-      "norm": "هم"
-    },
-    {
       "form": "هُمَا",
       "count": 1,
       "norm": "هما"
@@ -1585,11 +1550,6 @@
       "norm": "ونمارق"
     },
     {
-      "form": "وَهَمَّ",
-      "count": 1,
-      "norm": "وهم"
-    },
-    {
       "form": "وَهَٰؤُلَاءِ",
       "count": 1,
       "norm": "وهؤلاء"
@@ -1755,7 +1715,80 @@
       "norm": "يوسوس"
     }
   ],
-  "wrong": [],
+  "wrong": [
+    {
+      "form": "الْيَمِّ",
+      "count": 7,
+      "got": "ي-م-م",
+      "gold": "أ-ل-م"
+    },
+    {
+      "form": "يُرَدُّ",
+      "count": 6,
+      "got": "ر-د-د",
+      "gold": "ر-و-د"
+    },
+    {
+      "form": "أُهِلَّ",
+      "count": 4,
+      "got": "ه-ل-ل",
+      "gold": "أ-ه-ل"
+    },
+    {
+      "form": "بِشَرٍّ",
+      "count": 2,
+      "got": "ش-ر-ر",
+      "gold": "ب-ش-ر"
+    },
+    {
+      "form": "أَثُمَّ",
+      "count": 1,
+      "got": "ث-م-م",
+      "gold": "أ-ث-م"
+    },
+    {
+      "form": "أَشَرٌّ",
+      "count": 1,
+      "got": "ش-ر-ر",
+      "gold": "أ-ش-ر"
+    },
+    {
+      "form": "أَقَلَّ",
+      "count": 1,
+      "got": "ق-ل-ل",
+      "gold": "ق-و-ل"
+    },
+    {
+      "form": "الْيَمُّ",
+      "count": 1,
+      "got": "ي-م-م",
+      "gold": "أ-ل-م"
+    },
+    {
+      "form": "فَصَلِّ",
+      "count": 1,
+      "got": "ص-ل-و",
+      "gold": "ف-ص-ل"
+    },
+    {
+      "form": "قَلَّ",
+      "count": 1,
+      "got": "ق-ل-ل",
+      "gold": "ق-و-ل"
+    },
+    {
+      "form": "وَأَمَرُّ",
+      "count": 1,
+      "got": "م-ر-ر",
+      "gold": "أ-م-ر"
+    },
+    {
+      "form": "يَدُعُّ",
+      "count": 1,
+      "got": "د-ع-ع",
+      "gold": "د-ع-و"
+    }
+  ],
   "particleOverrides": [
     {
       "form": "مِنْ",
@@ -1793,9 +1826,29 @@
       "gold": "أ-ن-ي"
     },
     {
+      "form": "فَإِنْ",
+      "count": 89,
+      "gold": "ف-ن-ي"
+    },
+    {
+      "form": "فَإِنَّ",
+      "count": 71,
+      "gold": "ف-ن-ي"
+    },
+    {
+      "form": "فَمَنْ",
+      "count": 67,
+      "gold": "م-ن-ن"
+    },
+    {
       "form": "عَلَيْهَا",
       "count": 46,
       "gold": "ع-ل-و"
+    },
+    {
+      "form": "لِمَا",
+      "count": 35,
+      "gold": "ل-م-م"
     },
     {
       "form": "كَلَّا",
@@ -1806,6 +1859,11 @@
       "form": "وَفِي",
       "count": 33,
       "gold": "و-ف-ي"
+    },
+    {
+      "form": "لَمَّا",
+      "count": 32,
+      "gold": "ل-م-م"
     },
     {
       "form": "عَلَيْهِمُ",
@@ -1843,6 +1901,11 @@
       "gold": "ع-ل-و"
     },
     {
+      "form": "فَمَنِ",
+      "count": 15,
+      "gold": "م-ن-ن"
+    },
+    {
       "form": "وَإِنِّي",
       "count": 14,
       "gold": "أ-ن-ي"
@@ -1853,9 +1916,14 @@
       "gold": "ن-ه-ي"
     },
     {
-      "form": "وَكُلًّا",
+      "form": "كَأَنْ",
       "count": 9,
-      "gold": "ك-ل-ل"
+      "gold": "ك-و-ن"
+    },
+    {
+      "form": "فَإِنِ",
+      "count": 8,
+      "gold": "ف-ن-ي"
     },
     {
       "form": "بِكُمُ",
@@ -1868,13 +1936,23 @@
       "gold": "ع-ل-و"
     },
     {
+      "form": "لَمَا",
+      "count": 6,
+      "gold": "ل-م-م"
+    },
+    {
       "form": "كُلًّا",
       "count": 5,
       "gold": "ك-ل-ل"
     },
     {
-      "form": "مَنَّ",
-      "count": 4,
+      "form": "فَمِنَ",
+      "count": 3,
+      "gold": "م-ن-ن"
+    },
+    {
+      "form": "فَمِنْ",
+      "count": 3,
       "gold": "م-ن-ن"
     },
     {
@@ -1888,9 +1966,9 @@
       "gold": "ب-ك-م"
     },
     {
-      "form": "مَنَنَّا",
+      "form": "فَأَنَّ",
       "count": 2,
-      "gold": "م-ن-ن"
+      "gold": "ف-ن-ي"
     },
     {
       "form": "وَأَنَّىٰ",
@@ -1908,9 +1986,19 @@
       "gold": "ع-ل-و"
     },
     {
+      "form": "كَأَنَّ",
+      "count": 1,
+      "gold": "ك-و-ن"
+    },
+    {
       "form": "لَعَلِيٌّ",
       "count": 1,
       "gold": "ع-ل-و"
+    },
+    {
+      "form": "لَمًّا",
+      "count": 1,
+      "gold": "ل-م-م"
     },
     {
       "form": "وَانْهَ",
@@ -1947,16 +2035,6 @@
     {
       "form": "هُمُ",
       "count": 80,
-      "gold": "ه-م-م"
-    },
-    {
-      "form": "هَمَّ",
-      "count": 1,
-      "gold": "ه-م-م"
-    },
-    {
-      "form": "وَهَمَّ",
-      "count": 1,
       "gold": "ه-م-م"
     }
   ]
