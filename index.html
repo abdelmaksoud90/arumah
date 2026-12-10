@@ -7490,13 +7490,68 @@
            الجذر. القراءة المعتمدة: «الباقي موجود» تعني يحلّ
            عبر المسار لا مفتاح فهرس مباشر فقط — فـ«زكاه» و«صلاه»
            ليستا مفتاحي فهرس مباشرين، وتحلّان عبر (ب). */
-        function wordDisplayWeight(literal, resolved) {
+        /* §51 — وزن الطبقة 1 (§50): المطابِق الصارم على جذع المحلل
+           للكلمة الكاملة + الكلمة كلها + بقايا تركيبات التجريد،
+           على الرسم المشكَّل الكامل. يُرجع الوزن الوحيد لو كان
+           واحدًا فقط، وإلا null. */
+        function wordTier1Weight(orig, rootHyph) {
+          var bare = analyzerBare(orig);
+          var norm = analyzerNormalize(orig);
+          var seen = {};
+          var found = null;
+          var n = 0;
+          function tryStem(stemBare, stemDoubled) {
+            var w = analyzerStrictWeightBare(stemBare, stemDoubled, rootHyph);
+            if (w && !seen[w]) { seen[w] = true; found = w; n++; }
+          }
+          var an = analyzerAnalyzeWord({ orig: orig, norm: norm }, wordIndexData, analyzerRootIndex, analyzerLemmasData);
+          if (an && an.kind === 'root') {
+            var seg = an.segmentation || { prefixes: [], stem: bare.bare, suffixes: [] };
+            var preLen = 0;
+            (seg.prefixes || []).forEach(function (p) { preLen += p.length; });
+            var stemLen = (seg.stem || '').length;
+            var sd = bare.doubled.filter(function (d) { return d >= preLen && d < preLen + stemLen; }).map(function (d) { return d - preLen; });
+            tryStem(seg.stem, sd);
+          }
+          tryStem(bare.bare, bare.doubled);
+          if (norm.length === bare.bare.length) {
+            var combos = analyzerStripCombos(norm);
+            for (var i = 0; i < combos.length; i++) {
+              var c = combos[i];
+              var sufLen = c.stripped - c.preLen;
+              var restBare = bare.bare.slice(c.preLen, bare.bare.length - sufLen);
+              var restDoubled = bare.doubled.filter(function (d) { return d >= c.preLen && d < bare.bare.length - sufLen; }).map(function (d) { return d - c.preLen; });
+              tryStem(restBare, restDoubled);
+            }
+          }
+          return n === 1 ? found : null;
+        }
+
+        /* §51 — تصحيح الشدة في الوزن البديل «بعد شيل ال»: الوزن
+           البديل كان بيتحسب على الرسم الحرفي بلا شدة، فبيقلّل
+           «مفعّل» لـ«مفعل» و«فعيل» لـ«فعلة» و«تفاعل»
+           لـ«فاعلون/فاعلين». الرسم المشكَّل موجود في مسار صفحة
+           الكلمة (firstOrig) — والوزن الصح من الطبقة 1 (§50)
+           على الكلمة الكاملة المشكَّلة: فالشدة بعد «ال» محفوظة
+           في مواضع التضعيف، ولو شيلنا «ال» أولًا وقعت الشدة
+           على الحرف الأول فتجاهلها analyzerBare (إدغام من
+           الكلمة السابقة في رسم المصحف، مش تضعيف صرفي).
+           شرط الإظهار كما كان (الباقي بلا «ال» يحلّ لنفس الجذر
+           وله وزن محلل)؛ والقيمة من الطبقة 1 لو كانت وزنًا
+           وحيدًا، وإلا يبقى الوزن الحالي كما هو — مش «مش
+           متأكد»، لأن الوزن الحالي مش مثبوت غلطه (الطبقة 1
+           ساكتة عنه مش مكذّباه). */
+        function wordDisplayWeight(literal, resolved, firstOrig) {
           if (resolved.weight) return resolved.weight;
           if (literal.slice(0, 2) !== 'ال') return null;
           var rest = literal.slice(2);
           if (!rest) return null;
           var rr = wordPageResolveWord(rest, rest);
           if (!rr.root || rr.root !== resolved.root || !rr.weight) return null;
+          if (firstOrig) {
+            var w51 = wordTier1Weight(firstOrig, resolved.root);
+            if (w51) return w51 + ' (بعد شيل ال)';
+          }
           return rr.weight + ' (بعد شيل ال)';
         }
 
@@ -7663,7 +7718,7 @@
           wordCountEl.textContent = cd.line;
           wordCountNoteEl.hidden = !cd.showNote;
           wordMetaEl.innerHTML = '';
-          var wgt = wordDisplayWeight(literal, resolved);
+          var wgt = wordDisplayWeight(literal, resolved, canon.firstOrig);
           var noRoot = resolved.root ? null : wordNoRootMeta(resolved);
           if (resolved.root) {
             var rootBtn = el('button', 'meta-pill word-root-link', 'الجذر: ' + resolved.root);

@@ -261,7 +261,9 @@ check(wordIndex['زكوه'] === 'ز-ك-و' && wordIndex['صلوه'] === 'ص-ل-�
 function displayWeightFor(word) {
   const c = wordCanonicalize(word, countMap);
   const r = wordPageResolveWord(c.literal, c.firstOrig);
-  return { literal: c.literal, root: r.root, via: r.via, shown: wordDisplayWeight(c.literal, r) || 'مش متأكد' };
+  // §51: يمرَّر firstOrig كما في renderWordPage — فالوزن البديل
+  // يُحسب على الرسم المشكَّل الكامل (بالشدة) لا على الحرفي.
+  return { literal: c.literal, root: r.root, via: r.via, shown: wordDisplayWeight(c.literal, r, c.firstOrig) || 'مش متأكد' };
 }
 const wZakah = displayWeightFor('الزكاة');
 check(wZakah.shown === 'فعلة (بعد شيل ال)', `«الزكاة»: الوزن «${wZakah.shown}» (المتوقع «فعلة (بعد شيل ال)»)`);
@@ -282,6 +284,39 @@ check(lahRem.root === null && lahRem.weight === null, `الباقي «له»: ي
 const lahAn = analyzerAnalyzeWord({ orig: 'له', norm: analyzerNormalize('له') }, wordIndex, ctx.analyzerRootIndex, lemmaMap);
 check(lahAn.kind === 'particle' && lahAn.recorded === null, 'المحلل يصنّف «له» حرفًا بلا جذر — فلا جذر من الفهرس له');
 check(!Object.prototype.hasOwnProperty.call(wordIndex, sentenceNormalize('له')), '«له» ليست مفتاحًا في الفهرس أصلًا');
+
+// — §51: تصحيح الشدة في الوزن البديل «بعد شيل ال» —
+// المرجع weightValue من جرد §50 (s50-null-weights-gate.json):
+// 7 ← مفعّل، 5 ← فعيل، 2 ← تفاعل. الكلمات تُكتب عارية (بلا تشكيل)
+// فيمرّ firstOrig من خريطة العدّ بالرسم المشكَّل الحقيقي.
+console.log('\n— §51: تصحيح الشدة في الوزن البديل «بعد شيل ال» —');
+const s51Expect = new Map([
+  ['المقربون', 'مفعّل (بعد شيل ال)'], ['المسحرين', 'مفعّل (بعد شيل ال)'],
+  ['المبذرين', 'مفعّل (بعد شيل ال)'], ['المسبحون', 'مفعّل (بعد شيل ال)'],
+  ['المطهرون', 'مفعّل (بعد شيل ال)'], ['المعذرون', 'مفعّل (بعد شيل ال)'],
+  ['المقدسة', 'مفعّل (بعد شيل ال)'],
+  ['البينة', 'فعيل (بعد شيل ال)'], ['الحمية', 'فعيل (بعد شيل ال)'],
+  ['القيمة', 'فعيل (بعد شيل ال)'], ['الوصية', 'فعيل (بعد شيل ال)'],
+  ['التائبون', 'تفاعل (بعد شيل ال)'], ['التابعين', 'تفاعل (بعد شيل ال)'],
+]);
+// «الوصية» لها صيغتان (الْوَصِيَّةُ/الْوَصِيَّةِ) بنفس الوزن الصح —
+// الفحص بالاسم العاري يغطي أولاهما؛ والثانية في سكربت القبول.
+for (const [w, want] of s51Expect) {
+  const got = displayWeightFor(w);
+  check(got.shown === want, `§51 «${w}»: الوزن «${got.shown}» (المتوقع «${want}»)`);
+}
+// عيّنة من الـ31 الباقين: نفس الوزن بالحرف (بلا لمس) —
+for (const [w, want] of [['الحق', 'فعل (بعد شيل ال)'], ['الجن', 'فعل (بعد شيل ال)'], ['المس', 'فعل (بعد شيل ال)'], ['الحج', 'فعل (بعد شيل ال)']]) {
+  const got = displayWeightFor(w);
+  check(got.shown === want, `§51 «${w}»: الوزن «${got.shown}» كما كان (المتوقع «${want}»)`);
+}
+// من الـ35 (A بلا وزن معروض): لا وزن جديد يظهر — تبقى «مش متأكد».
+check(displayWeightFor('المدينة').shown === 'مش متأكد', '§51 «المدينة»: تبقى «مش متأكد» — لا وزن جديد يظهر');
+check(displayWeightFor('المكذبين').shown === 'مش متأكد', '§51 «المكذبين»: تبقى «مش متأكد» — لا وزن جديد يظهر');
+// بلا firstOrig (استدعاء بوسيطين) يبقى السلوك القديم بالحرف —
+const cOld = wordCanonicalize('المقربون', countMap);
+const rOld = wordPageResolveWord(cOld.literal, cOld.firstOrig);
+check(wordDisplayWeight(cOld.literal, rOld) === 'مفعل (بعد شيل ال)', '§51 بلا firstOrig: السلوك القديم «مفعل (بعد شيل ال)» كما كان (توافق رجعي)');
 
 // — تعديلات ما قبل الرفع (3): صيغ «صيغ وردت في القرآن» بعدّ 0 —
 console.log('\n— تعديلات ما قبل الرفع (3): صيغ الجذر بعدّ 0 —');
