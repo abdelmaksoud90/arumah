@@ -278,6 +278,19 @@
         letter-spacing: .01em;
       }
       .result-gloss { font-size: 15px; color: var(--muted); line-height: 1.7; }
+      /* §36 بند ٣ — وسم ترتيب بطاقة الجذر في نتائج البحث */
+      .result-tag {
+        display: inline-block;
+        margin-top: 10px;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--brown-deep);
+        background: var(--brown-soft);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 12px;
+        line-height: 1.6;
+      }
       .result-forms {
         margin-top: 10px;
         display: flex;
@@ -1866,13 +1879,15 @@
       .correct-panel[hidden] { display: none; }
       .correct-panel label {
         display: block;
-        margin: 0 0 8px;
+        margin: 14px 0 8px;
         font-size: 14px;
         font-weight: 600;
         color: var(--muted);
       }
+      .correct-panel label:first-child { margin-top: 0; }
       .correct-panel select,
-      .correct-panel textarea {
+      .correct-panel textarea,
+      .correct-panel input[type="email"] {
         width: 100%;
         font: inherit;
         font-size: 15.5px;
@@ -1884,17 +1899,31 @@
       }
       .correct-panel select { min-height: 50px; cursor: pointer; }
       .correct-panel textarea { min-height: 96px; resize: vertical; line-height: 1.8; margin-top: 14px; }
+      .correct-panel input[type="email"] { margin-top: 0; }
       .correct-panel select:focus,
-      .correct-panel textarea:focus {
+      .correct-panel textarea:focus,
+      .correct-panel input[type="email"]:focus {
         outline: 0;
         border-color: var(--line-strong);
         box-shadow: 0 0 0 4px color-mix(in srgb, var(--brown) 10%, transparent);
       }
+      .correct-count {
+        margin: 6px 0 0;
+        font-size: 13px;
+        color: var(--muted);
+        text-align: end;
+      }
+      .correct-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
       .correct-send {
+        appearance: none;
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        margin-top: 14px;
         border: 0;
         background: var(--brown-deep);
         color: #fff8ee;
@@ -1912,12 +1941,44 @@
         .correct-send { background: var(--brown); color: #241708; }
       }
       .correct-send:hover { opacity: .92; }
-      .correct-hint {
-        margin: 10px 0 0;
-        font-size: 13px;
-        line-height: 1.8;
-        color: var(--muted);
+      .correct-close {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        min-height: 50px;
+        padding: 0 24px;
+        border: 1px solid var(--line-strong);
+        background: var(--surface);
+        color: var(--text-strong);
+        font: inherit;
+        font-size: 15.5px;
+        font-weight: 700;
+        border-radius: 11px;
+        cursor: pointer;
       }
+      .correct-close:hover { background: var(--brown-soft); }
+      .correct-msg {
+        margin: 12px 0 0;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--brown-deep);
+      }
+      .correct-msg[hidden] { display: none; }
+      .correct-fallback {
+        width: 100%;
+        min-height: 120px;
+        margin-top: 12px;
+        font: inherit;
+        font-size: 14px;
+        color: var(--text-strong);
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+        resize: vertical;
+        line-height: 1.8;
+      }
+      .correct-fallback[hidden] { display: none; }
 
       /* فوتر التطبيق */
       .app-footer {
@@ -2060,20 +2121,27 @@
             اقترح تصحيح
           </button>
           <div class="correct-panel" id="correctPanel" hidden>
-            <label for="correctField">الحقل الذي تقترح تصحيحه</label>
-            <select id="correctField">
-              <option value="المعنى العام للجذر">المعنى العام للجذر</option>
-              <option value="أحد المشتقات">أحد المشتقات</option>
-              <option value="أحد الأمثلة">أحد الأمثلة</option>
-              <option value="تطوّر المعنى (الخط الزمني)">تطوّر المعنى (الخط الزمني)</option>
-              <option value="عدد مرات الورود في القرآن">عدد مرات الورود في القرآن</option>
-              <option value="أخرى">أخرى</option>
+            <label for="correctField">نوع الخطأ *</label>
+            <select id="correctField" required>
+              <option value="">اختر نوع الخطأ…</option>
+              <option value="حروف الجذر">حروف الجذر</option>
+              <option value="نوع الجذر">نوع الجذر</option>
+              <option value="المعنى">المعنى</option>
+              <option value="الاقتباس أو المصدر">الاقتباس أو المصدر</option>
+              <option value="المشتقات">المشتقات</option>
+              <option value="غير ذلك">غير ذلك</option>
             </select>
-            <textarea id="correctNote" placeholder="اكتب التصحيح المقترح هنا... (اختياري)"></textarea>
-            <div>
-              <a class="correct-send" id="correctSend" href="mailto:">فتح في البريد وإرسال الاقتراح</a>
+            <label for="correctNote">الملاحظة *</label>
+            <textarea id="correctNote" maxlength="500" placeholder="اكتب التصحيح المقترح هنا..." required></textarea>
+            <p class="correct-count"><span id="correctNoteCount">0</span> / 500</p>
+            <label for="correctMail">بريدك للمراسلة (اختياري)</label>
+            <input id="correctMail" type="email" placeholder="name@example.com" autocomplete="email">
+            <div class="correct-actions">
+              <button type="button" class="correct-send" id="correctCopy">انسخ التصحيح</button>
+              <button type="button" class="correct-close" id="correctClose">إغلاق</button>
             </div>
-            <p class="correct-hint">يفتح تطبيق البريد على جهازك برسالة جاهزة فيها اسم الجذر والحقل المختار — بدون تسجيل دخول.</p>
+            <p class="correct-msg" id="correctMsg" aria-live="polite" hidden></p>
+            <textarea id="correctFallback" class="correct-fallback" hidden readonly aria-label="نص التصحيح للنسخ اليدوي"></textarea>
           </div>
         </div>
         <div class="basic-notice" id="basicNotice" hidden>
@@ -2528,7 +2596,12 @@
         var correctPanel = document.getElementById('correctPanel');
         var correctField = document.getElementById('correctField');
         var correctNote = document.getElementById('correctNote');
-        var correctSend = document.getElementById('correctSend');
+        var correctMail = document.getElementById('correctMail');
+        var correctCopy = document.getElementById('correctCopy');
+        var correctClose = document.getElementById('correctClose');
+        var correctMsg = document.getElementById('correctMsg');
+        var correctNoteCount = document.getElementById('correctNoteCount');
+        var correctFallback = document.getElementById('correctFallback');
         var rootVerifyBadge = document.getElementById('rootVerifyBadge');
         var rootVerifyNote = document.getElementById('rootVerifyNote');
         var downloadCsvBtn = document.getElementById('downloadCsvBtn');
@@ -2746,6 +2819,27 @@
           return card;
         }
 
+        /* §36 بند ٣ — ترتيب بطاقات البحث (pure للاختبار). direct:
+           [{entry, s}] مرتبة بالنقاط؛ hundredEntry: مدخل بطاقة
+           الـ100 أو null؛ rEntry: مدخل جذر الكلمة أو null؛ rRoot:
+           جذر الكلمة نصًا أو null. تُرجع ترتيب العرض
+           [{entry, tag}] أو null إن لم ينطبق الشرط (لا بطاقة 100،
+           أو R غائب، أو R هو جذر بطاقة الـ100 نفسها). */
+        function searchReorder(direct, hundredEntry, rEntry, rRoot) {
+          if (!hundredEntry || !rRoot) return null;
+          /* مقارنة بالصيغة المشرَّطة: data.root بلا شرطات («كتب»)
+             وR بشرطات («ك-ت-ب») — مقارنة النصين مباشرة تخطئ
+             دائمًا وتعيد الترتيب حتى لجذر واحد. */
+          if (hundredEntry.data.letters.join('-') === rRoot) return null;
+          var out = [];
+          if (rEntry) out.push({ entry: rEntry, tag: 'جذر كلمتك' });
+          out.push({ entry: hundredEntry, tag: 'حروف الجذر مطابقة للرسم فقط — الكلمة نفسها من ' + rRoot });
+          direct.forEach(function (item) {
+            if (item.entry !== hundredEntry && item.entry !== rEntry) out.push({ entry: item.entry, tag: null });
+          });
+          return out;
+        }
+
         function renderResults(query) {
           resultsEl.innerHTML = '';
           var q = compact(query);
@@ -2802,9 +2896,48 @@
             return;
           }
 
+          /* §36 بند ٣ — ترتيب بطاقة الجذر: لو الاستعلام كلمة واحدة
+             وجذر الكلمة R (من wordPageResolveWord) مختلف عن جذر
+             بطاقة الـ100، فبطاقة R أولًا بوسم «جذر كلمتك»، وبطاقة
+             الـ100 بعدها بالوسم التوضيحي. لو R مش في ROOTS، الوسم
+             على البطاقة بس. */
           var MAX_RESULTS = 40;
-          direct.slice(0, MAX_RESULTS).forEach(function (item) {
-            resultsEl.appendChild(rootCard(item.entry, 3, true));
+          var display = direct.slice(0, MAX_RESULTS).map(function (item) { return { entry: item.entry, tag: null }; });
+          if (wordIsSingleWord(query)) {
+            var hundredItem = null;
+            for (var hi = 0; hi < direct.length; hi++) { if (direct[hi].s === 100) { hundredItem = direct[hi]; break; } }
+            if (hundredItem) {
+              var qLit3 = wordLiteralSpelling(query.trim());
+              if (!analyzerRootIndex) buildAnalyzerRootIndex();
+              if (wordIndexData) {
+                try {
+                  var rr3 = wordPageResolveWord(qLit3, qLit3);
+                  if (rr3.root) {
+                    var rEntry = hyphenatedToEntry ? hyphenatedToEntry[rr3.root] : null;
+                    var reordered = searchReorder(direct.slice(0, MAX_RESULTS), hundredItem.entry, rEntry, rr3.root);
+                    if (reordered) display = reordered.slice(0, MAX_RESULTS);
+                  }
+                } catch (e) { /* بلا إعادة ترتيب عند أي خطأ */ }
+              } else {
+                /* الفهرس لسه ما اتحملش — حمّله (مع اللمّات) وأعد
+                   العرض بنفس الاستعلام لما ييجي؛ وإلا يبقى الترتيب
+                   الحالي بلا تغيير. */
+                var qNow = query;
+                var tok3 = ++searchReorderToken;
+                Promise.all([loadWordIndex().catch(function () { return null; }), loadAnalyzerLemmas().catch(function () { return null; })])
+                  .then(function () {
+                    if (tok3 !== searchReorderToken) return;
+                    if (!wordIndexData) return;
+                    if (input.value !== qNow) return;
+                    renderResults(qNow);
+                  });
+              }
+            }
+          }
+          display.forEach(function (it) {
+            var card = rootCard(it.entry, 3, true);
+            if (it.tag) card.appendChild(el('span', 'result-tag', it.tag));
+            resultsEl.appendChild(card);
           });
           if (direct.length > MAX_RESULTS) {
             resultsEl.appendChild(el('p', 'results-note', 'وُجد ' + arabicCount(direct.length, { one: 'جذر واحد مطابق', two: 'جذران مطابقان', few: 'جذور مطابقة', many: 'جذرًا مطابقًا' }) + ' — تُعرض أول ' + MAX_RESULTS + ' نتيجة؛ حدّد بحثك أكثر للوصول إلى جذر بعينه.'));
@@ -2847,6 +2980,7 @@
            إن كان نص الإدخال ما زال هو الاستعلام نفسه ولم يسبقه
            استعلام أحدث. */
         var searchFallbackToken = 0;
+        var searchReorderToken = 0; /* §36 بند ٣ — يُبطل إعادة عرض قديمة بعد تحميل فهرس الكلمات */
         function maybeAnalyzerFallback(query, noResultsBox) {
           var token = ++searchFallbackToken;
           var trimmed = query.trim();
@@ -3958,34 +4092,85 @@
           setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
         }
 
-        /* اقتراح تصحيح: يبني رسالة بريد جاهزة (mailto) باسم الجذر والحقل المختار */
-        function updateCorrectMailto() {
-          if (!currentRootEntry) return;
-          var d = currentRootEntry.data;
-          var rootLabel = d.letters.join('-') + ' («' + d.root + '»)';
-          var subject = 'اقتراح تصحيح — جذر ' + rootLabel;
-          var lines = [
-            'الجذر: ' + rootLabel,
-            'الحقل المراد تصحيحه: ' + correctField.value
-          ];
-          if (d.gloss) lines.push('المعنى الحالي: ' + d.gloss);
-          if (isBasicData(d)) lines.push('حالة الجذر: بيانات أساسية — المعاني لسه مش موثّقة');
-          lines.push(
-            '',
-            'التصحيح المقترح:',
-            correctNote.value.trim() || '(اكتب التصحيح هنا)',
-            '',
-            '— أُرسل من زر «اقترح تصحيح» في تطبيق أرومة'
-          );
-          correctSend.href = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+        /* اقتراح تصحيح (§36 بند ١): بلا mailto نهائيًا — الزر ينسخ نصًا
+           جاهزًا بالحافظة. الحقول: النوع (مطلوب)، الملاحظة (مطلوبة،
+           حد 500)، البريد (اختياري). */
+        function correctToday() {
+          var d = new Date();
+          function p2(n) { return (n < 10 ? '0' : '') + n; }
+          return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
         }
-
+        /* نص التصحيح حرفيًا — pure للاختبار. mail فارغ = السطر يُحذف. */
+        function buildCorrectText(d, field, note, mail, dateStr) {
+          var dashed = d.letters.join('-');
+          var lines = [
+            'تصحيح مقترح — أرومة',
+            'الجذر: ' + dashed + ' («' + d.root + '»)',
+            'نوع الخطأ: ' + field,
+            'الملاحظة: ' + note,
+            'الصفحة: https://arumah.vercel.app/ — الجذر: ' + dashed
+          ];
+          if (mail) lines.push('للمراسلة: ' + mail);
+          lines.push('التاريخ: ' + dateStr);
+          return lines.join('\n');
+        }
+        /* تحقق الحقول المطلوبة — pure للاختبار. null = صالح. */
+        function correctValidation(field, note) {
+          if (!field) return 'اختر نوع الخطأ أولًا.';
+          if (!note || !note.trim()) return 'اكتب الملاحظة أولًا.';
+          return null;
+        }
+        var correctMsgTimer = null;
+        function showCorrectMsg(text) {
+          correctMsg.textContent = text;
+          correctMsg.hidden = false;
+          if (correctMsgTimer) { clearTimeout(correctMsgTimer); correctMsgTimer = null; }
+        }
+        function hideCorrectMsgSoon(ms) {
+          if (correctMsgTimer) clearTimeout(correctMsgTimer);
+          correctMsgTimer = setTimeout(function () { correctMsg.hidden = true; correctMsgTimer = null; }, ms);
+        }
+        /* بديل النسخ: textarea محدَّدة + إرشاد يدوي — بلا أي طلب شبكة. */
+        function correctFallbackShow(text) {
+          correctFallback.hidden = false;
+          correctFallback.value = text;
+          correctFallback.focus();
+          correctFallback.select();
+          showCorrectMsg('النسخ التلقائي غير متاح — النص محدَّد، اضغط Ctrl+C لنسخه.');
+        }
+        function copyCorrectText() {
+          if (!currentRootEntry) return;
+          var err = correctValidation(correctField.value, correctNote.value);
+          if (err) { showCorrectMsg(err); return; }
+          var text = buildCorrectText(currentRootEntry.data, correctField.value, correctNote.value, correctMail.value.trim(), correctToday());
+          correctFallback.hidden = true;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              showCorrectMsg('اتنسخ ✓');
+              hideCorrectMsgSoon(3000);
+            }, function () { correctFallbackShow(text); });
+          } else {
+            correctFallbackShow(text);
+          }
+        }
+        function updateCorrectNoteCount() {
+          correctNoteCount.textContent = String(correctNote.value.length);
+        }
+        function closeCorrectPanel() {
+          correctPanel.hidden = true;
+          correctBtn.setAttribute('aria-expanded', 'false');
+          correctBtn.focus({ preventScroll: true });
+        }
         function resetCorrectPanel() {
           correctPanel.hidden = true;
           correctBtn.setAttribute('aria-expanded', 'false');
           correctField.selectedIndex = 0;
           correctNote.value = '';
-          updateCorrectMailto();
+          correctMail.value = '';
+          correctFallback.hidden = true;
+          correctFallback.value = '';
+          correctMsg.hidden = true;
+          updateCorrectNoteCount();
         }
 
         /* المقارنة بين جذرين — القائمة: كل جذر عنده أي محتوى
@@ -6719,13 +6904,13 @@
           var an = analyzerAnalyzeWord({ orig: orig, norm: norm }, wordIndexData, analyzerRootIndex, analyzerLemmasData);
           var idx = analyzerDirectWithHamza(norm, wordIndexData);
           if (idx && an.kind !== 'particle' && an.kind !== 'unknown') {
-            return { root: idx, via: 'a', key: null, weight: an.weight };
+            return { root: idx, via: 'a', key: null, weight: an.weight, kind: 'root' };
           }
           var bare = wordLiteralSpelling(literal);
           if (bare.length >= 2 && bare.slice(-2) === 'اة') {
             var cand = analyzerNormalize(bare.slice(0, -2) + 'وة');
             var idx2 = analyzerDirectWithHamza(cand, wordIndexData);
-            if (idx2) return { root: idx2, via: 'b', key: cand, weight: an.weight };
+            if (idx2) return { root: idx2, via: 'b', key: cand, weight: an.weight, kind: 'root' };
           }
           /* (د) — صفحة الكلمة فقط: الصيغة العارية بالرسم الحرفي
              تنتهي بـ«وة»؟ بدّل «وة» الأخيرة بـ«اة»، طبّع، وجرّب
@@ -6743,14 +6928,14 @@
             var twinLitD = bare.slice(0, -2) + 'اة';
             var candD = analyzerNormalize(twinLitD);
             var idxD = analyzerDirectWithHamza(candD, wordIndexData);
-            if (idxD) return { root: idxD, via: 'd', key: candD, weight: an.weight };
+            if (idxD) return { root: idxD, via: 'd', key: candD, weight: an.weight, kind: 'root' };
             if (wordCountMap && !wordCountMap.has(sentenceNormalize(literal))) {
               var twinAn = analyzerAnalyzeWord({ orig: twinLitD, norm: candD }, wordIndexData, analyzerRootIndex, analyzerLemmasData);
-              if (twinAn.kind === 'root') return { root: twinAn.recorded, via: 'd', key: candD, weight: an.weight };
+              if (twinAn.kind === 'root') return { root: twinAn.recorded, via: 'd', key: candD, weight: an.weight, kind: 'root' };
             }
           }
-          if (an.kind === 'root') return { root: an.recorded, via: 'c', key: null, weight: an.weight };
-          return { root: null, via: 'c', key: null, weight: an.weight };
+          if (an.kind === 'root') return { root: an.recorded, via: 'c', key: null, weight: an.weight, kind: an.kind };
+          return { root: null, via: 'c', key: null, weight: an.weight, kind: an.kind };
         }
 
         /* خريطة العدّ: صيغة مطبعة ← {count, verses, firstLit,
@@ -7024,6 +7209,15 @@
           }
         }
 
+        /* §36 بند ٢ — حبّة الجذر حين لا جذر (pure للاختبار). لو تحليل
+           الكلمة نفسها نوعه «حرف» فالحبة تعرض «حرف» والوزن «—»؛
+           وإلا «مش متأكد» كما قبل. weightText null = استخدم الوزن
+           المحسوب أو «مش متأكد». */
+        function wordNoRootMeta(resolved) {
+          if (resolved && resolved.kind === 'particle') return { rootText: 'حرف', weightText: '—' };
+          return { rootText: 'الجذر: مش متأكد', weightText: null };
+        }
+
         function renderWordPage(canon, resolved, token) {
           wordLoadingEl.hidden = true;
           var literal = canon.literal;
@@ -7034,6 +7228,8 @@
           wordCountEl.textContent = cd.line;
           wordCountNoteEl.hidden = !cd.showNote;
           wordMetaEl.innerHTML = '';
+          var wgt = wordDisplayWeight(literal, resolved);
+          var noRoot = resolved.root ? null : wordNoRootMeta(resolved);
           if (resolved.root) {
             var rootBtn = el('button', 'meta-pill word-root-link', 'الجذر: ' + resolved.root);
             rootBtn.type = 'button';
@@ -7070,11 +7266,10 @@
               };
             })(resolved.root);
           } else {
-            wordMetaEl.appendChild(el('span', 'meta-pill', 'الجذر: مش متأكد'));
+            wordMetaEl.appendChild(el('span', 'meta-pill', noRoot.rootText));
             wordLexiconsLinkWrap.hidden = true;
           }
-          var wgt = wordDisplayWeight(literal, resolved);
-          wordMetaEl.appendChild(el('span', 'meta-pill', 'الوزن: ' + (wgt || 'مش متأكد')));
+          wordMetaEl.appendChild(el('span', 'meta-pill', 'الوزن: ' + (noRoot && noRoot.weightText ? noRoot.weightText : (wgt || 'مش متأكد'))));
           wordLast = { refs: canon.verses, shown: 0 };
           if (canon.verses.length) {
             wordVersesSection.hidden = false;
@@ -7264,10 +7459,11 @@
           var willOpen = correctPanel.hidden;
           correctPanel.hidden = !willOpen;
           correctBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-          if (willOpen) { updateCorrectMailto(); correctField.focus({ preventScroll: true }); }
+          if (willOpen) { correctField.focus({ preventScroll: true }); }
         });
-        correctField.addEventListener('change', updateCorrectMailto);
-        correctNote.addEventListener('input', updateCorrectMailto);
+        correctCopy.addEventListener('click', copyCorrectText);
+        correctClose.addEventListener('click', closeCorrectPanel);
+        correctNote.addEventListener('input', updateCorrectNoteCount);
         compareSelectA.addEventListener('change', renderCompare);
         compareSelectB.addEventListener('change', renderCompare);
         Array.prototype.forEach.call(document.querySelectorAll('[data-go-home]'), function (btn) {

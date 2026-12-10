@@ -804,7 +804,7 @@ check(html.includes("if (bare.length >= 2 && bare.slice(-2) === 'وة')"), '(د)
 check(html.includes("var twinLitD = bare.slice(0, -2) + 'اة';"), '(د) في الحلّ: توأم «اة» من الصيغة العارية');
 check(html.includes("var candD = analyzerNormalize(twinLitD);"), '(د) في الحلّ: طبّع التوأم');
 check(html.includes("if (wordCountMap && !wordCountMap.has(sentenceNormalize(literal)))"), '(د) في الحلّ: تحليل التوأم مقيَّد بالكلمات خارج خريطة العدّ (عدّ صفر)');
-check(html.includes("if (idxD) return { root: idxD, via: 'd', key: candD, weight: an.weight };"), '(د) في الحلّ: وُجد فالجذر منه عبر via=d');
+check(html.includes("if (idxD) return { root: idxD, via: 'd', key: candD, weight: an.weight, kind: 'root' };"), '(د) في الحلّ: وُجد فالجذر منه عبر via=d (§36 بند ٢: الراجع يحمل kind)');
 check(html.includes("var twin = countMap.get(sentenceNormalize(bare.slice(0, -2) + 'اة'));"), '(د) في التقويم: توأم «اة» في خريطة الآيات');
 check(html.includes('مسار (أ)/(ب)/(د)/(ج)'), 'تعليق المسار يذكر الترتيب الجديد (أ)/(ب)/(د)/(ج)');
 check(!html.includes('الأشيع'), 'كلمة «الأشيع» غائبة من index.html كله');
@@ -886,6 +886,112 @@ for (const [w, c, v] of s4K) {
 // وليس الرسم الحرفي وحده (38). الفرق في تعريف العدّ، لا في البيانات.
 const malaFamily = ['الملائكة', 'والملائكة', 'للملائكة', 'بالملائكة'].reduce((s, w) => s + wordCanonicalize(w, countMap).count, 0);
 check(malaFamily === 62, `عيلة «الملائكة» (الـ4 صيغ بـ«ال»): ${malaFamily} توكنًا (المتوقع 62 = 38+14+9+1 — والرسم الحرفي وحده 38)`);
+
+// §36 (2026-12-10): البنود ١-٣ — (١) لوحة التصحيح: نسخ بدل mailto
+// (buildCorrectText/correctValidation الصرفتان + فحوص ساكنة)؛
+// (٢) الحروف في صفحة الكلمة: wordPageResolveWord يرجع kind،
+// وwordNoRootMeta يقرر حبة الجذر والوزن؛ (٣) ترتيب بطاقة الجذر
+// في البحث: searchReorder الصرفة + matchScore على الجذور الحقيقية.
+console.log('\n— §36 بند ١: زر التصحيح — النسخ بدل mailto —');
+check(!html.includes('mailto:'), '§36-1: لا «mailto:» في index.html كله (اللوحة بلا بريد)');
+check(!html.includes('correctSend'), '§36-1: لا أثر لـ correctSend (رابط البريد القديم)');
+check(!html.includes('updateCorrectMailto'), '§36-1: لا أثر لـ updateCorrectMailto');
+check(html.includes('navigator.clipboard.writeText'), '§36-1: النسخ بـ navigator.clipboard.writeText');
+check(html.includes('aria-live="polite"'), '§36-1: رسالة النسخ aria-live="polite"');
+check(html.includes('id="correctCopy"') && html.includes('انسخ التصحيح'), '§36-1: زر «انسخ التصحيح» موجود');
+check(html.includes('id="correctClose"'), '§36-1: زر «إغلاق» موجود');
+check(html.includes('type="email"') && html.includes('id="correctMail"'), '§36-1: حقل بريد اختياري type=email');
+check(html.includes('<select id="correctField" required>'), '§36-1: select النوع مطلوب');
+check(html.includes('<textarea id="correctNote" maxlength="500"'), '§36-1: textarea الملاحظة بحد 500');
+for (const opt of ['حروف الجذر', 'نوع الجذر', 'المعنى', 'الاقتباس أو المصدر', 'المشتقات', 'غير ذلك']) {
+  check(html.includes('value="' + opt + '"'), `§36-1: خيار النوع «${opt}» موجود`);
+}
+check(html.includes("correctCopy.addEventListener('click', copyCorrectText)"), '§36-1: زر «انسخ التصحيح» موصول بـ copyCorrectText');
+check(html.includes("correctClose.addEventListener('click', closeCorrectPanel)"), '§36-1: زر «إغلاق» موصول بـ closeCorrectPanel');
+check(html.includes("correctNote.addEventListener('input', updateCorrectNoteCount)"), '§36-1: عدّاد الملاحظة يتحدّث مع الكتابة');
+check(html.includes("correctField.focus({ preventScroll: true })"), '§36-1: التركيز يروح للنوع عند الفتح');
+check(html.includes("correctBtn.focus({ preventScroll: true })"), '§36-1: التركيز يرجع للزر عند الإغلاق');
+check(html.includes("showCorrectMsg('اتنسخ ✓')") && html.includes('hideCorrectMsgSoon(3000)'), '§36-1: رسالة «اتنسخ ✓» لمدة 3 ثوانٍ');
+check(html.includes('correctFallbackShow') && html.includes('اضغط Ctrl+C'), '§36-1: بديل النسخ: textarea محدَّدة + «اضغط Ctrl+C»');
+const copySrc = extractFunction(html, 'copyCorrectText');
+check(!copySrc.includes('fetch(') && !copySrc.includes('XMLHttpRequest'), '§36-1: النسخ بلا أي طلب شبكة (لا fetch ولا XHR في copyCorrectText)');
+check(!copySrc.includes('console.error'), '§36-1: مسار النسخ بلا console.error');
+vm.runInContext(extractFunction(html, 'buildCorrectText'), ctx);
+vm.runInContext(extractFunction(html, 'correctValidation'), ctx);
+const { buildCorrectText, correctValidation } = ctx;
+const ktbData = { root: 'كتب', letters: ['ك', 'ت', 'ب'] };
+const expectedWithMail = [
+  'تصحيح مقترح — أرومة',
+  'الجذر: ك-ت-ب («كتب»)',
+  'نوع الخطأ: المعنى',
+  'الملاحظة: المعنى الصحيح كذا',
+  'الصفحة: https://arumah.vercel.app/ — الجذر: ك-ت-ب',
+  'للمراسلة: a@b.com',
+  'التاريخ: 2026-12-10'
+].join('\n');
+check(buildCorrectText(ktbData, 'المعنى', 'المعنى الصحيح كذا', 'a@b.com', '2026-12-10') === expectedWithMail, '§36-1: النص المنسوخ حرفيًا مع البريد (7 سطور)');
+const noMail = buildCorrectText(ktbData, 'المعنى', 'نص', '', '2026-12-10');
+check(!noMail.includes('للمراسلة') && noMail.split('\n').length === 6, '§36-1: بلا بريد = سطر «للمراسلة» يُحذف (6 سطور)');
+check(correctValidation('', 'نص') === 'اختر نوع الخطأ أولًا.', '§36-1: بلا نوع = منع النسخ + رسالة');
+check(correctValidation('المعنى', '') === 'اكتب الملاحظة أولًا.', '§36-1: بلا ملاحظة = منع النسخ + رسالة');
+check(correctValidation('المعنى', '   ') === 'اكتب الملاحظة أولًا.', '§36-1: ملاحظة مسافات فقط = منع النسخ');
+check(correctValidation('المعنى', 'نص') === null, '§36-1: نوع + ملاحظة = صالح');
+
+console.log('\n— §36 بند ٢: الحروف في صفحة الكلمة —');
+vm.runInContext(extractFunction(html, 'wordNoRootMeta'), ctx);
+const { wordNoRootMeta } = ctx;
+for (const w of ['على', 'إلى', 'من', 'في', 'لما']) {
+  const r = wordPageResolveWord(w, w);
+  check(r.root === null && r.kind === 'particle', `§36-2: «${w}» → kind=particle بلا جذر`);
+}
+check(wordPageResolveWord('كان', 'كان').root === 'ك-و-ن' && wordPageResolveWord('كان', 'كان').kind === 'root', '§36-2: «كان» → ك-و-ن (جذر، لا حرف)');
+check(wordPageResolveWord('كنا', 'كنا').root === 'ك-و-ن' && wordPageResolveWord('كنا', 'كنا').kind === 'root', '§36-2: «كنا» → ك-و-ن (جذر، لا حرف)');
+const xyz = wordPageResolveWord('xyzabc', 'xyzabc');
+check(xyz.root === null && xyz.kind === 'unknown', '§36-2: «xyzabc» → kind=unknown بلا جذر');
+const pm = wordNoRootMeta({ root: null, kind: 'particle' });
+check(pm.rootText === 'حرف' && pm.weightText === '—', '§36-2: الحرف → حبة «حرف» والوزن «—»');
+const um = wordNoRootMeta({ root: null, kind: 'unknown' });
+check(um.rootText === 'الجذر: مش متأكد' && um.weightText === null, '§36-2: المجهول → «الجذر: مش متأكد» والوزن المحسوب');
+check(wordNoRootMeta({ root: null }).rootText === 'الجذر: مش متأكد', '§36-2: بلا kind → «مش متأكد»');
+check(html.includes('wordNoRootMeta(resolved'), '§36-2: renderWordPage يستخدم wordNoRootMeta');
+check(html.includes("kind: 'root'") && html.includes("kind: an.kind"), '§36-2: wordPageResolveWord يرجع kind في كل مساراته');
+
+console.log('\n— §36 بند ٣: ترتيب بطاقة الجذر في البحث —');
+vm.runInContext(extractFunction(html, 'normalizeArabic'), ctx);
+vm.runInContext(extractFunction(html, 'compact'), ctx);
+vm.runInContext(extractFunction(html, 'matchScore'), ctx);
+vm.runInContext(extractFunction(html, 'searchReorder'), ctx);
+const { normalizeArabic, compact, matchScore, searchReorder } = ctx;
+const s36Entries = roots.map((d) => ({ data: d, rootCompact: compact(d.root), normForms: (d.forms || []).map((f) => compact(f.word)), normGloss: normalizeArabic(d.gloss || '') }));
+const byHyph = {};
+s36Entries.forEach((e) => { byHyph[e.data.letters.join('-')] = e; });
+function directFor(q) {
+  const scored = [];
+  s36Entries.forEach((e) => { const s = matchScore(e, q); if (s > 0) scored.push({ entry: e, s }); });
+  scored.sort((a, b) => b.s - a.s);
+  return scored.filter((it) => it.s !== 40);
+}
+check(matchScore(byHyph['أ-ي-ه'], 'ايه') === 100, '§36-3: matchScore أ-ي-ه على «ايه» = 100');
+check(matchScore(byHyph['أ-ي-و'], 'ايه') === 0, '§36-3: matchScore أ-ي-و على «ايه» = 0 (لا بطاقة 100 له)');
+check(Math.max(...s36Entries.map((e) => matchScore(e, 'صلاه'))) === 0, '§36-3: لا جذر يسجّل 100 على «صلاه» (صلاة بلا بطاقة 100)');
+for (const w of ['آية', 'ايه', 'اية']) {
+  check(wordPageResolveWord(w, w).root === 'أ-ي-و', `§36-3: «${w}» → أ-ي-و (صفحة الكلمة)`);
+}
+const dAyah = directFor('ايه');
+const hundredAyah = dAyah.find((it) => it.s === 100);
+check(hundredAyah && hundredAyah.entry.data.root === 'أيه', '§36-3: بطاقة الـ100 لـ«آية» هي أ-ي-ه');
+const reAyah = searchReorder(dAyah.slice(0, 40), hundredAyah.entry, byHyph['أ-ي-و'], 'أ-ي-و');
+check(reAyah && reAyah.length === 2 && reAyah[0].entry.data.root === 'أيو' && reAyah[0].tag === 'جذر كلمتك', '§36-3: «آية» — بطاقة أ-ي-و أولًا بوسم «جذر كلمتك»');
+check(reAyah && reAyah[1].entry.data.root === 'أيه' && reAyah[1].tag === 'حروف الجذر مطابقة للرسم فقط — الكلمة نفسها من أ-ي-و', '§36-3: «آية» — بطاقة أ-ي-ه بعدها بالوسم التوضيحي');
+const dKtb = directFor('كتب');
+const hundredKtb = dKtb.find((it) => it.s === 100);
+check(searchReorder(dKtb.slice(0, 40), hundredKtb.entry, byHyph['ك-ت-ب'], 'ك-ت-ب') === null, '§36-3: «كتب» — R = جذر البطاقة نفسها → بلا إعادة ترتيب');
+check(wordPageResolveWord('ك-ت-ب', 'ك-ت-ب').root === null, '§36-3: «ك-ت-ب» → R null → البطاقة زي دلوقتي');
+check(searchReorder(dKtb.slice(0, 40), hundredKtb.entry, null, null) === null, '§36-3: R غائب → بلا إعادة ترتيب');
+check(wordPageResolveWord('صلاة', 'صلاة').root === 'ص-ل-و', '§36-3: «صلاة» → ص-ل-و (صفحة الكلمة)');
+check(searchReorder(directFor('صلاه').slice(0, 40), null, byHyph['ص-ل-و'], 'ص-ل-و') === null, '§36-3: «صلاة» — بلا بطاقة 100 → بلا إعادة ترتيب');
+check(html.includes('searchReorder(') && html.includes('.result-tag'), '§36-3: renderResults يستدعي searchReorder ويعرض الوسم .result-tag');
+check(html.includes('loadWordIndex().catch'), '§36-3: الفهرس غير محمّل → تحميل + إعادة عرض بنفس الاستعلام');
 
 console.log(`\n${checks} فحصًا — ${ok ? 'كلها ناجحة ✓' : 'يوجد فشل ✗'}`);
 process.exit(ok ? 0 : 1);
