@@ -65,13 +65,13 @@ function goldFullVowelKey(form) {
   return out.replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
 }
 // GOLD_FULL_VOWEL_TABLE: مولَّد حرفيًا من بيانات §58 (s60-table-gen.mjs — بلا كتابة يدوية).
-// 53 مدخلًا (46 مفتاح حرف ← 'PARTICLE' + 7 مفاتيح جذر ← جذرها)، بلا أي تصادم على الـ17,619 صيغة.
+// 53 مدخلًا (37 مفتاح حرف ← 'PARTICLE' + 16 مفتاح جذر ← جذرها بعد تصحيح §71 للـ9 المؤكدة)، بلا أي تصادم على الـ17,619 صيغة.
 // يُستشار في قياس gold فقط — صفر تغيير في العرض ولا في البيانات؛ المقام يفضل 13,935.
 const GOLD_FULL_VOWEL_TABLE = {
   "اَنَّي": "PARTICLE",
   "اَنِّي": "PARTICLE",
   "اِنِّي": "PARTICLE",
-  "بُكمٌ": "PARTICLE",
+  "بُكمٌ": "ب-ك-م",
   "بِكُم": "PARTICLE",
   "بِكُمُ": "PARTICLE",
   "عَلَي": "PARTICLE",
@@ -79,7 +79,7 @@ const GOLD_FULL_VOWEL_TABLE = {
   "عَلَيهِم": "PARTICLE",
   "عَلَيهِمُ": "PARTICLE",
   "عَلَيَّ": "PARTICLE",
-  "عَلِيٌّ": "PARTICLE",
+  "عَلِيٌّ": "ع-ل-و",
   "فَانٍ": "ف-ن-ي",
   "فَاَنَّ": "PARTICLE",
   "فَاِن": "PARTICLE",
@@ -94,12 +94,12 @@ const GOLD_FULL_VOWEL_TABLE = {
   "كَاَن": "PARTICLE",
   "كَاَنَّ": "PARTICLE",
   "كَلَّا": "PARTICLE",
-  "كُلًّا": "PARTICLE",
+  "كُلًّا": "ك-ل-ل",
   "لَعَلَي": "PARTICLE",
-  "لَعَلِيٌّ": "PARTICLE",
+  "لَعَلِيٌّ": "ع-ل-و",
   "لَعَلِّي": "PARTICLE",
   "لَمَا": "PARTICLE",
-  "لَمًّا": "PARTICLE",
+  "لَمًّا": "ل-م-م",
   "لَمَّا": "PARTICLE",
   "لِمَا": "PARTICLE",
   "مَن": "PARTICLE",
@@ -109,17 +109,17 @@ const GOLD_FULL_VOWEL_TABLE = {
   "مِن": "PARTICLE",
   "مِنَ": "PARTICLE",
   "مِنَّا": "PARTICLE",
-  "وَانهَ": "PARTICLE",
+  "وَانهَ": "ن-ه-ي",
   "وَاَنَّهُ": "PARTICLE",
   "وَاَنَّي": "PARTICLE",
   "وَاَنِّي": "PARTICLE",
   "وَاِنَّهُ": "PARTICLE",
   "وَاِنِّي": "PARTICLE",
-  "وَبُكمًا": "PARTICLE",
-  "وَبُكمٌ": "PARTICLE",
+  "وَبُكمًا": "ب-ك-م",
+  "وَبُكمٌ": "ب-ك-م",
   "وَفِي": "PARTICLE",
   "وَفَّي": "و-ف-ي",
-  "وَكُلَا": "PARTICLE",
+  "وَكُلَا": "أ-ك-ل",
   "وَكُلًّا": "ك-ل-ل",
 };
 // gold المتوقع للصيغة: الجدول أولًا (مفتاح حركات كاملة)، ثم خريطة §53، ثم الفهرس المعياري.

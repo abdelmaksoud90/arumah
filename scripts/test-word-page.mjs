@@ -515,7 +515,7 @@ check(slForms[0].lit === 'الصلاة' && slForms[0].count === 58, 'صلاة ت
 // — ل-ز-ك صفر توكنات —
 console.log('\n— ل-ز-ك —');
 check(!groups.has('ل-ز-ك'), 'ل-ز-ك: صفر توكنات تحت المسار الجديد (صيغته الوحيدة «الزكاة» 26 انتقلت إلى ز-ك-و)');
-check(oldRooted === 54848, `توكنات مربوطة بجذر عند المحلل: ${oldRooted} (المتوقع 54,848 — 55,266 من §46 ناقص 418 من §53: 40 صيغة «جذر + حرف» من «بجذر» إلى «حرف» — صح مش تراجع؛ والـ522 من §34 كما هي: الستة 476 ناقص فَانٍ 1 = 475، + 37 بان/بمن/كمن/لان، + 10 كَأَنْ/كَأَنَّ بهمزة؛ كلهم من «بجذر» إلى «حرف» — صح مش تراجع؛ والـ51 من مرحلة «ية» ما زالت: 47 «آية» + 4 «وآية» بجذر، والـ3 «أَيُّهَ» حرفًا)`);
+check(oldRooted === 54846, `توكنات مربوطة بجذر عند المحلل: ${oldRooted} (المتوقع 54,846 — 54,848 من §53 ناقص 17 من (ب) §69: فَأَنَّىٰ 11 + فَإِنِّي 6 صارتا حرفًا؛ زائد 15: بُكْمٌ 2 + وَبُكْمٌ 1 + وَبُكْمًا 1 + عَلِيٌّ 1 + لَعَلِيٌّ 1 + كُلًّا 5 + لَمًّا 1 + وَانْهَ 1 + وَكُلَا 1 + آنٍ 1 صارت جذورًا — 54,848 − 17 + 15 = 54,846 §71)`);
 
 // — المصادر الثلاثة لـ ك-ت-ب —
 console.log('\n— المصادر الثلاثة لـ ك-ت-ب —');
@@ -1259,8 +1259,8 @@ for (const [w, count, verses, root] of split44Bare) {
 // فحوصات ثابتة §44: الخريطة 5 مدخلات، والدالتان، ومفتاحا
 // بشرّ/بشّر، والحقول المدموجة كما هي.
 check(typeof analyzerSpellingMapLookup === 'function' && typeof analyzerSpellingMapKey === 'function'
-  && ANALYZER_SPELLING_MAP && Object.keys(ANALYZER_SPELLING_MAP).length === 16,
-  '§44/§46: خريطة الرسم الدقيق 16 مدخلًا والدالتان موجودتان');
+  && ANALYZER_SPELLING_MAP && Object.keys(ANALYZER_SPELLING_MAP).length === 28,
+  '§44/§46/§71: خريطة الرسم الدقيق 28 مدخلًا والدالتان موجودتان');
 check(analyzerSpellingMapKey('بِشَرٍّ') === 'بشرّ' && analyzerSpellingMapKey('بَشِّرِ') === 'بشّر'
   && analyzerSpellingMapLookup('بِشَرٍّ') === 'ش-ر-ر' && analyzerSpellingMapLookup('بَشِّرِ') === null,
   '§44: موضع الشدة يفرّق «بشرّ» عن «بشّر» في المفتاح والبحث');
@@ -1273,7 +1273,8 @@ check(countMap.get('قل').count === 294 && countMap.get('يرد').count === 14 
 // (wordSplitKeys صارت 22): هم 260+1، وهم 136+1، من 2759+4،
 // فمن 88+2، وكلا 1+9؛ وحيّ 2/2 ومننّا 2/2 والصيغة التالتة 1/1
 // بلا تقسيم (مفاتيح أحادية الصيغة: عدّها المدموج = صيغتها).
-// كُلًّا ×5 بلا جذر (مدموجة 38/38 حرف مع كَلَّا ×33 — قيد مسجل).
+// كُلًّا ×5 صارت جذرًا (مدموجة 38/38 مع كَلَّا ×33 — أول صيغة
+// كُلًّا فالجذر ك-ل-ل؛ القيد المسجل اتحل في §71).
 console.log('\n— نقطة الاستشارة المبكرة + تقسيم الخمسة (§46) —');
 const split46 = [
   // [المكتوبة، العدّ، الآيات، الجذر]
@@ -1296,20 +1297,26 @@ for (const [w, count, verses, root] of split46) {
   check(c.count === count && c.verses.length === verses && r.root === root,
     `§46: «${w}»: ${c.count} في ${c.verses.length} آية، جذر ${r.root} (المتوقع ${count}/${verses} ${root})`);
 }
-// الجوانب الغالبة: عدّها وآياتها ونوعها (بلا جذر).
+// الجوانب الغالبة: عدّها وآياتها ونوعها (بلا جذر) — إلا «وَكُلَا»
+// (§71: صارت جذر أ-ك-ل، تُفحص منفصلة بعد الحلقة).
 const split46Maj = [
   // [المكتوبة، العدّ، الآيات، النوع]
   ['هُمْ', 260, 256, 'unknown'],
   ['وَهُمْ', 136, 134, 'unknown'],
   ['مِنْ', 2759, 2023, 'particle'],
   ['فَمَنْ', 88, 82, 'particle'],
-  ['وَكُلَا', 1, 1, 'particle'],
 ];
 for (const [w, count, verses, kind] of split46Maj) {
   const c = wordCanonicalize(w, countMap);
   const r = wordPageResolveWord(c.literal, c.firstOrig);
   check(c.count === count && c.verses.length === verses && r.kind === kind && r.root === null,
     `§46 غالب: «${w}»: ${c.count} في ${c.verses.length} آية، نوع ${r.kind} (المتوقع ${count}/${verses} ${kind})`);
+}
+{
+  const cWk = wordCanonicalize('وَكُلَا', countMap);
+  const rWk = wordPageResolveWord(cWk.literal, cWk.firstOrig);
+  check(cWk.count === 1 && cWk.verses.length === 1 && rWk.root === 'أ-ك-ل' && rWk.kind === 'root',
+    `§71 غالب: «وَكُلَا»: ${cWk.count} في ${cWk.verses.length} آية، جذر ${rWk.root} (المتوقع 1/1 أ-ك-ل)`);
 }
 const split46Bare = [
   // [المكتوبة، العدّ، الآيات، الجذر، النوع]
@@ -1322,7 +1329,7 @@ const split46Bare = [
   ['فمنّ', 2, 2, 'م-ن-ن', 'root'],
   ['فمن', 88, 82, null, 'particle'],
   ['وكلّا', 9, 8, 'ك-ل-ل', 'root'],
-  ['وكلا', 1, 1, null, 'particle'],
+  ['وكلا', 1, 1, 'أ-ك-ل', 'root'],
   ['حيّ', 2, 2, 'ح-ي-ي', 'root'],
   ['مننّا', 2, 2, 'م-ن-ن', 'root'],
   ['اتحاجّونّي', 1, 1, 'ح-ج-ج', 'root'],
@@ -1336,19 +1343,20 @@ for (const [w, count, verses, root, kind] of split46Bare) {
   check(c.count === count && c.verses.length === verses && r.root === root && r.kind === kind,
     `§46 عارية: «${w}»: ${c.count} في ${c.verses.length} آية، جذر ${r.root}/${r.kind} (المتوقع ${count}/${verses} ${root}/${kind})`);
 }
-// فحوصات ثابتة §46: الخريطة 16 مدخلًا، ومفاتيح التقسيم 22،
-// والحقول المدموجة كما هي، وكُلًّا مدموجة 38/38 حرف بلا جذر.
+// فحوصات ثابتة §46/§71: الخريطة 28 مدخلًا، ومفاتيح التقسيم 22،
+// والحقول المدموجة كما هي، وكُلًّا مدموجة 38/38 جذرها الآن ك-ل-ل
+// عبر أول صيغة (كُلًّا) — القيد المسجل اتحل في §71.
 check(typeof analyzerSpellingMapLookup === 'function' && typeof analyzerSpellingMapKey === 'function'
-  && ANALYZER_SPELLING_MAP && Object.keys(ANALYZER_SPELLING_MAP).length === 16,
-  '§46: خريطة الرسم الدقيق 16 مدخلًا والدالتان موجودتان');
+  && ANALYZER_SPELLING_MAP && Object.keys(ANALYZER_SPELLING_MAP).length === 28,
+  '§46/§71: خريطة الرسم الدقيق 28 مدخلًا والدالتان موجودتان');
 check(countMap.get('هم').count === 261 && countMap.get('وهم').count === 137 && countMap.get('من').count === 2763
   && countMap.get('فمن').count === 90 && countMap.get('وكلا').count === 10,
   '§46: الحقول المدموجة كما هي (هم 261، وهم 137، من 2763، فمن 90، وكلا 10) — التقسيم يقرأها ولا يكتبها');
 {
   const ck = wordCanonicalize('كلّا', countMap);
   const rk = wordPageResolveWord(ck.literal, ck.firstOrig);
-  check(ck.count === 38 && ck.verses.length === 38 && rk.root === null && rk.kind === 'particle',
-    '§46: كُلًّا مدموجة 38/38 حرف بلا جذر (قيد مسجل — تصادم مع كَلَّا ×33)');
+  check(ck.count === 38 && ck.verses.length === 38 && rk.root === 'ك-ل-ل' && rk.kind === 'root',
+    '§71: كُلًّا مدموجة 38/38 جذرها ك-ل-ل عبر أول صيغة (كُلًّا) — القيد المسجل اتحل؛ كَلَّا نفسها ما زالت حرفًا');
 }
 
 // §48 — سقوط البحث لبطاقة الجذر (F2)، النطاق الأوسع
