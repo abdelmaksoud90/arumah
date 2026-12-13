@@ -1,0 +1,562 @@
+{
+ "meta": {
+  "phase": 26,
+  "name": "SENTENCE ANALYZER",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-13T21:36:50.026Z",
+  "declaration": "محلل جمل فوق محركات أرومة القائمة: تقطيع وتطبيع وجذر ولمّة ووزن وقسم كلام وصرف وتشكيل مسجل ومعنى موثق حيث سُجّل، كل حقل بحالته ومصدره وثقته المنهجية، والالتباس معلن بكل مرشحيه. الوظيفة النحوية والعلاقات التبعية غير مدعومة صراحة بصفر سجلات (Phase 24) فلا إعراب سياقي مخترع، وغير المعروف يبقى غير معروف بلا جذر قسري.",
+  "method": "القياس على آيات المصحف الستة آلاف ومئتين وست وثلاثين بوصفها جمل اختبار: نص كل آية يدخل نواة المحلل المشحونة نفسها (analyzeText المستخرجة حرفيًا من index.html) بفهرس الكلمات وخريطة الألفاظ وبحث السجل المعجمي نفسه في الواجهة. دقة الجذر مقيسة على التوكنات ذات الجذر التي لصيغتها المطبعة سجل معجمي بجذر مسجل: مطابقة الجذر الأساسي لذلك الجذر. لا ذهب خارجي؛ الذهب المسجل للمحلل من ملف التغطية.",
+  "sources": [
+   {
+    "id": "quran",
+    "file": "data/quran.json",
+    "sha256": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7"
+   },
+   {
+    "id": "word-index",
+    "file": "data/word-index.json",
+    "sha256": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8"
+   },
+   {
+    "id": "roots",
+    "file": "data/roots.json",
+    "sha256": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
+   },
+   {
+    "id": "analyzer-lemmas",
+    "file": "data/analyzer-lemmas.json",
+    "sha256": "a3b2278368fdc8bb612e9235c323a1d30d9413ee754eafda284cacf8db502e93"
+   },
+   {
+    "id": "meanings",
+    "file": "data/meanings.json",
+    "sha256": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2"
+   },
+   {
+    "id": "diacritization-index",
+    "file": "data/diacritization/index.json",
+    "sha256": "9b9ac9860420eb7c11460dc50c87c5e28b1e049e1997096dcae0ecdd2719a767"
+   },
+   {
+    "id": "lexical-index",
+    "file": "data/lexical/index.json",
+    "sha256": "33d271d75b54210e7a1a7f16c1e9fc28632bd7c7266bb1ce28cc5517386bfb25"
+   },
+   {
+    "id": "analyzer-coverage",
+    "file": "data/analyzer-coverage.json",
+    "sha256": "b8b9b3f0bdfd2b3ecf422e98fc03169cef6b0e72c71a5f196484c0dcb368e9f6"
+   }
+  ],
+  "inventory": {
+   "sentences": 6236,
+   "tokens": 78245,
+   "distinctForms": 14661,
+   "kinds": {
+    "root": 54960,
+    "particle": 20977,
+    "unknown": 2308
+   },
+   "morphStatus": {
+    "analyzed": 62691,
+    "ambiguous": 14722,
+    "unknown": 832
+   },
+   "versesFullyAnalyzed": 5507,
+   "versesWithUnknown": 729,
+   "avgTokensPerSentence": 12.55,
+   "avgDistinctRootsPerSentence": 7.87,
+   "meaningRoots": 307,
+   "diacKeys": 14691
+  },
+  "accuracy": {
+   "rootedComparedTokens": 44601,
+   "rootedMatchTokens": 44573,
+   "rootedMatchPct": 99.94,
+   "rootedAltHasTokens": 28,
+   "particleComparedTokens": 20977,
+   "particleNoRootTokens": 16556,
+   "unknownTokens": 832,
+   "unknownTokensPct": 1.06,
+   "unknownDistinctForms": 206,
+   "ambiguousTokens": 14760,
+   "ambiguousTokensPct": 18.86,
+   "gold": {
+    "correctDistinct": 14529,
+    "coveredDistinct": 14544,
+    "correctPct": 99.9,
+    "wrongDistinct": 12,
+    "wrongTokens": 27,
+    "particleOverrideDistinct": 0,
+    "particleOverrideTokens": 0
+   },
+   "coveragePct": 98.53
+  },
+  "completeness": {
+   "root": {
+    "tokens": 54960,
+    "pct": 70.24
+   },
+   "lemma": {
+    "tokens": 67759,
+    "pct": 86.6
+   },
+   "pattern": {
+    "tokens": 44531,
+    "pct": 56.91
+   },
+   "pos": {
+    "tokens": 77705,
+    "pct": 99.31
+   },
+   "diac": {
+    "tokens": 78245,
+    "pct": 100
+   },
+   "diacAmbiguous": {
+    "tokens": 39065,
+    "pct": 49.93
+   },
+   "meaning": {
+    "tokens": 40310,
+    "pct": 51.52
+   },
+   "confidence": {
+    "tokens": 77413,
+    "pct": 98.94
+   },
+   "segmentation": {
+    "tokens": 78245,
+    "pct": 100
+   },
+   "evidence": {
+    "tokens": 78245,
+    "pct": 100
+   }
+  },
+  "distinctCompleteness": {
+   "root": {
+    "forms": 14186,
+    "pct": 96.76
+   },
+   "lemma": {
+    "forms": 12378,
+    "pct": 84.43
+   },
+   "pattern": {
+    "forms": 11809,
+    "pct": 80.55
+   },
+   "pos": {
+    "forms": 14444,
+    "pct": 98.52
+   },
+   "ambiguous": {
+    "forms": 973,
+    "pct": 6.64
+   },
+   "unknown": {
+    "forms": 206,
+    "pct": 1.41
+   }
+  },
+  "features": [
+   {
+    "id": "tokenization",
+    "label": "التقطيع والتطبيع",
+    "status": "supported",
+    "method": "مقطّع المحلل القائم يحفظ رسم المستخدم للعرض، والتطبيع للمطابقة في الذاكرة فقط."
+   },
+   {
+    "id": "root",
+    "label": "الجذر",
+    "status": "supported",
+    "method": "نواة المحلل: فهرس صيغ ثم تجريد ثم إنقاذ ألفاظ ثم قاعدة وزن؛ الحرف والضمير بلا جذر، والمجهول بلا جذر قسري."
+   },
+   {
+    "id": "lemma-pattern-pos",
+    "label": "اللمّة والوزن وقسم الكلام",
+    "status": "partial",
+    "method": "من السجل المعجمي وخريطة الألفاظ والوزن المطابق؛ الغائب «غير مسجل/مش متأكد» صراحة."
+   },
+   {
+    "id": "morphology",
+    "label": "الصرف المفصل",
+    "status": "supported",
+    "method": "محركا المرحلتين 10–11: مرشحون مرتبون وتقطيع وسمات وأدلة لكل حقل، بلا AI inference."
+   },
+   {
+    "id": "diacritization",
+    "label": "التشكيل المسجل",
+    "status": "partial",
+    "method": "مرشحو Phase 25 المسجلون مرتبين بالتكرار؛ الملتبس معلن ولا حسم سياقي، وغير المسجل «غير مسجل»."
+   },
+   {
+    "id": "meaning",
+    "label": "المعنى الموثق",
+    "status": "partial",
+    "method": "ملخص موثق مسجل لجذر الكلمة من data/meanings.json حيث وُجد فقط؛ غيره «لا معنى موثق مختصر مسجل» بلا توليد."
+   },
+   {
+    "id": "syntax",
+    "label": "الوظيفة النحوية والتبعية",
+    "status": "unsupported",
+    "method": "غير مدعومة صراحة بصفر سجلات (Phase 24) حتى يدخل مصدر نحو موثق مرخّص بقاعدة المقام؛ لا إعراب مخترع."
+   },
+   {
+    "id": "confidence",
+    "label": "الثقة والمصادر",
+    "status": "supported",
+    "method": "درجة منهجية من مسار الوصول وقوة الأدلة مع سلسلة أدلة لكل مرشح؛ ليست احتمالًا إحصائيًا."
+   }
+  ],
+  "errorClasses": [
+   {
+    "id": "unknown",
+    "label": "توكن بلا تحليل موثوق",
+    "tokens": 832,
+    "distinct": 206
+   },
+   {
+    "id": "ambiguous",
+    "label": "توكن ملتبس بأكثر من مرشح",
+    "tokens": 14760,
+    "distinct": 973
+   },
+   {
+    "id": "no-lemma",
+    "label": "توكن بلا لمّة مسجلة",
+    "tokens": 10486,
+    "distinct": 2283
+   },
+   {
+    "id": "no-pattern",
+    "label": "توكن بلا وزن مثبت",
+    "tokens": 33714,
+    "distinct": 2852
+   },
+   {
+    "id": "no-pos",
+    "label": "توكن بلا قسم كلام",
+    "tokens": 540,
+    "distinct": 217
+   },
+   {
+    "id": "no-diac",
+    "label": "توكن بلا مرشح تشكيل مسجل",
+    "tokens": 0,
+    "distinct": null
+   },
+   {
+    "id": "diac-ambiguous",
+    "label": "توكن تشكيله ملتبس",
+    "tokens": 39065,
+    "distinct": null
+   },
+   {
+    "id": "no-meaning",
+    "label": "توكن بلا معنى موثق مختصر لجذره",
+    "tokens": 37935,
+    "distinct": null
+   },
+   {
+    "id": "syntax-unsupported",
+    "label": "وظيفة نحوية/تبعية — غير مدعومة",
+    "tokens": 78245,
+    "distinct": 14661
+   }
+  ],
+  "topUnknown": [
+   {
+    "form": "يومئذ",
+    "tokens": 65
+   },
+   {
+    "form": "ابراهيم",
+    "tokens": 62
+   },
+   {
+    "form": "مع",
+    "tokens": 58
+   },
+   {
+    "form": "هذه",
+    "tokens": 46
+   },
+   {
+    "form": "ذلكم",
+    "tokens": 44
+   },
+   {
+    "form": "اسرائيل",
+    "tokens": 42
+   },
+   {
+    "form": "هؤلاء",
+    "tokens": 41
+   },
+   {
+    "form": "معه",
+    "tokens": 34
+   },
+   {
+    "form": "ذو",
+    "tokens": 25
+   },
+   {
+    "form": "ذي",
+    "tokens": 19
+   },
+   {
+    "form": "ذا",
+    "tokens": 18
+   },
+   {
+    "form": "داوود",
+    "tokens": 14
+   }
+  ],
+  "samples": [
+   {
+    "ref": "1:2",
+    "text": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+    "tokens": [
+     {
+      "form": "الْحَمْدُ",
+      "norm": "الحمد",
+      "kind": "root",
+      "root": "ح-م-د",
+      "lemma": "حمد",
+      "pattern": "فعل",
+      "pos": "noun",
+      "confidence": 95,
+      "candidates": 1
+     },
+     {
+      "form": "لِلَّهِ",
+      "norm": "لله",
+      "kind": "root",
+      "root": "أ-ل-ه",
+      "lemma": "الله",
+      "pattern": null,
+      "pos": "proper-noun",
+      "confidence": 93,
+      "candidates": 1
+     },
+     {
+      "form": "رَبِّ",
+      "norm": "رب",
+      "kind": "root",
+      "root": "ر-ب-ب",
+      "lemma": "رب",
+      "pattern": "فعل",
+      "pos": "noun",
+      "confidence": 95,
+      "candidates": 2
+     },
+     {
+      "form": "الْعَالَمِينَ",
+      "norm": "العالمين",
+      "kind": "root",
+      "root": "ع-ل-م",
+      "lemma": "عالمين",
+      "pattern": "فاعلين",
+      "pos": "noun",
+      "confidence": 75,
+      "candidates": 1
+     }
+    ]
+   },
+   {
+    "ref": "112:1",
+    "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ قُلْ هُوَ اللَّهُ أَحَدٌ",
+    "tokens": [
+     {
+      "form": "بِسْمِ",
+      "norm": "بسم",
+      "kind": "root",
+      "root": "س-م-و",
+      "lemma": "اسم",
+      "pattern": null,
+      "pos": "noun",
+      "confidence": 93,
+      "candidates": 1
+     },
+     {
+      "form": "اللَّهِ",
+      "norm": "الله",
+      "kind": "root",
+      "root": "أ-ل-ه",
+      "lemma": "الله",
+      "pattern": null,
+      "pos": "proper-noun",
+      "confidence": 93,
+      "candidates": 1
+     },
+     {
+      "form": "الرَّحْمَٰنِ",
+      "norm": "الرحمن",
+      "kind": "root",
+      "root": "ر-ح-م",
+      "lemma": "رحمان",
+      "pattern": "فعلان",
+      "pos": "noun، adjective",
+      "confidence": 90,
+      "candidates": 1
+     },
+     {
+      "form": "الرَّحِيمِ",
+      "norm": "الرحيم",
+      "kind": "root",
+      "root": "ر-ح-م",
+      "lemma": "رحيم",
+      "pattern": "فعيل",
+      "pos": "adjective، noun",
+      "confidence": 90,
+      "candidates": 1
+     },
+     {
+      "form": "قُلْ",
+      "norm": "قل",
+      "kind": "root",
+      "root": "ق-و-ل",
+      "lemma": "قال",
+      "pattern": "فعل",
+      "pos": "verb",
+      "confidence": 90,
+      "candidates": 3
+     },
+     {
+      "form": "هُوَ",
+      "norm": "هو",
+      "kind": "unknown",
+      "root": null,
+      "lemma": "هو",
+      "pattern": null,
+      "pos": "pronoun",
+      "confidence": 90,
+      "candidates": 1
+     },
+     {
+      "form": "اللَّهُ",
+      "norm": "الله",
+      "kind": "root",
+      "root": "أ-ل-ه",
+      "lemma": "الله",
+      "pattern": null,
+      "pos": "proper-noun",
+      "confidence": 93,
+      "candidates": 1
+     },
+     {
+      "form": "أَحَدٌ",
+      "norm": "احد",
+      "kind": "root",
+      "root": "أ-ح-د",
+      "lemma": "احد",
+      "pattern": "فعل",
+      "pos": "noun",
+      "confidence": 95,
+      "candidates": 1
+     }
+    ]
+   },
+   {
+    "ref": "2:2",
+    "text": "ذَٰلِكَ الْكِتَابُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِلْمُتَّقِينَ",
+    "tokens": [
+     {
+      "form": "ذَٰلِكَ",
+      "norm": "ذلك",
+      "kind": "particle",
+      "root": null,
+      "lemma": "ذلك",
+      "pattern": null,
+      "pos": "demonstrative",
+      "confidence": 92,
+      "candidates": 1
+     },
+     {
+      "form": "الْكِتَابُ",
+      "norm": "الكتاب",
+      "kind": "root",
+      "root": "ك-ت-ب",
+      "lemma": "كتاب",
+      "pattern": "فعال",
+      "pos": "noun",
+      "confidence": 83,
+      "candidates": 1
+     },
+     {
+      "form": "لَا",
+      "norm": "لا",
+      "kind": "particle",
+      "root": null,
+      "lemma": "لا",
+      "pattern": null,
+      "pos": "negation، prohibition",
+      "confidence": 92,
+      "candidates": 1
+     },
+     {
+      "form": "رَيْبَ",
+      "norm": "ريب",
+      "kind": "root",
+      "root": "ر-ي-ب",
+      "lemma": "ريب",
+      "pattern": "فعل",
+      "pos": "noun",
+      "confidence": 95,
+      "candidates": 1
+     },
+     {
+      "form": "فِيهِ",
+      "norm": "فيه",
+      "kind": "particle",
+      "root": null,
+      "lemma": "فيه",
+      "pattern": null,
+      "pos": "preposition",
+      "confidence": 92,
+      "candidates": 1
+     },
+     {
+      "form": "هُدًى",
+      "norm": "هدي",
+      "kind": "root",
+      "root": "ه-د-ي",
+      "lemma": "هدى",
+      "pattern": "فعل",
+      "pos": "noun، verb",
+      "confidence": 90,
+      "candidates": 1
+     },
+     {
+      "form": "لِلْمُتَّقِينَ",
+      "norm": "للمتقين",
+      "kind": "root",
+      "root": "و-ق-ي",
+      "lemma": "متقين",
+      "pattern": null,
+      "pos": "noun",
+      "confidence": 93,
+      "candidates": 1
+     }
+    ]
+   }
+  ],
+  "limitations": [
+   "القياس على آيات المصحف بوصفها جمل اختبار؛ جملة عربية حديثة خارج مفردات المدوّنة قد تحوي مجهولًا أكثر، ولا تُدّعى لها الدقة نفسها.",
+   "دقة الجذر مقيسة ضد جذر السجل المعجمي للصيغة المطبعة، وهو مرجع مسجل لا ذهب خارجي مستقل؛ الحروف مستبعدة من المقام لأنها بلا جذر بالتصميم.",
+   "المعنى المعروض ملخص جذر موثق حيث سُجّل، لا معنى الكلمة في سياق جملة المستخدم؛ فض التباس المعنى بالسياق غير مدعوم.",
+   "التشكيل مرشحون مسجلون مرتبون بالتكرار، لا حسم نحوي أو سياقي؛ الأول الأكثر ورودًا لا «الصحيح» بالضرورة.",
+   "الوظيفة النحوية والعلاقات التبعية وشجرة الجملة غير مدعومة صراحة بصفر سجلات حتى يدخل مصدر موثق مرخّص.",
+   "الثقة درجة منهجية معلنة الأساس، ليست احتمال صحة إحصائيًا."
+  ],
+  "entryCriteria": [
+   "مصدر نحو/إعراب: مجموعة وطبعة ومصدر حكم مسمى وترخيص موثق يسمح بالاستعمال، يدخل بقاعدة مقام التغطية قبل أي وظيفة أو تبعية.",
+   "ذهب خارجي لدقة الجمل: مجموعة جمل محللة بترخيص موثق واتفاق معلنين، تُقاس عليها الدقة قبل ادعائها خارج المدوّنة.",
+   "معانٍ سياقية: مصدر معانٍ كلمات موثق مرخّص لكل لمّة، لا توليد من ملخص الجذر."
+  ]
+ }
+}
