@@ -127,7 +127,7 @@ for (const marker of ["fetch('data/patterns.json')", 'function canonicalPatternN
 check(!html.includes("fetch('data/weights.json')"), 'صفحة الأوزان لا تجلب weights.json القديم');
 check((html.match(/clickablePatterns: true/g) || []).length >= 2, 'شرائح الأوزان اليدوية والمشتقة قابلة للنقر');
 check(!html.includes('clickablePatterns: false'), 'لا شريحة وزن يدوية ميتة');
-check(sw.includes('arumah-static-v73') && swAssets.includes('arumah-static-v73'), 'SW v68 في المسارين (Phase 19)');
+check(sw.includes('arumah-static-v74') && swAssets.includes('arumah-static-v74'), 'SW v68 في المسارين (Phase 19)');
 check(!sw.includes('data/patterns.json') && !swAssets.includes('data/patterns.json'),
   'patterns.json غير محفوظة مسبقًا — تحميل كسول فقط');
 check(canonical('يَفْعُلُ') === 'يفعل (مضارع)', 'توحيد يفعل المشكول');

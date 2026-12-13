@@ -2116,8 +2116,8 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     if (sw.includes('data/meanings.json')) {
       errors.push(`${mWhere}: data/meanings.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!sw.includes('arumah-static-v73')) {
-      errors.push(`${mWhere}: Service Worker ليس v73 — لازم v73 بعد Phase 24`);
+    if (!sw.includes('arumah-static-v74')) {
+      errors.push(`${mWhere}: Service Worker ليس v74 — لازم v74 بعد Phase 25`);
     }
   } catch (e) {
     errors.push(`${mWhere}: تعذّر فحص واجهة المعاني/التوثيق (${e.message})`);
@@ -2340,8 +2340,8 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
     if (swjs.includes('data/analyzer-lemmas.json')) {
       errors.push(`${anWhere}: data/analyzer-lemmas.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!swjs.includes('arumah-static-v73')) {
-      errors.push(`${anWhere}: Service Worker ليس v73 — لازم v73 بعد Phase 24`);
+    if (!swjs.includes('arumah-static-v74')) {
+      errors.push(`${anWhere}: Service Worker ليس v74 — لازم v74 بعد Phase 25`);
     }
   } catch (e) {
     errors.push(`${anWhere}: تعذّر فحص واجهة/نواة المحلل في index.html (${e.message})`);
@@ -2689,8 +2689,8 @@ let derivationStats = { roots: 0, shards: 0, lemmas: 0, forms: 0, links: 0, cros
     if (sw.includes('data/derivation')) {
       errors.push(`${dvWhere}: شظايا الاشتقاق محفوظة مسبقًا في Service Worker — لازم كسولة عند فتح الجذر/الكلمة فقط`);
     }
-    if (!sw.includes('arumah-static-v73')) {
-      errors.push(`${dvWhere}: Service Worker ليس v73 — لازم v73 بعد Phase 24`);
+    if (!sw.includes('arumah-static-v74')) {
+      errors.push(`${dvWhere}: Service Worker ليس v74 — لازم v74 بعد Phase 25`);
     }
     derivationStats = {
       roots: seenRoots.size, shards: (idx.shards || []).length,
@@ -2799,8 +2799,8 @@ let semanticStats = { roots: 0, shards: 0, senses: 0, fields: 0, relations: 0, c
     if (sw.includes('data/semantic')) {
       errors.push(`${smWhere}: شظايا الدلالة محفوظة مسبقًا في Service Worker — لازم كسولة عند فتح الجذر/الكلمة فقط`);
     }
-    if (!sw.includes('arumah-static-v73')) {
-      errors.push(`${smWhere}: Service Worker ليس v73 — لازم v73 بعد Phase 24`);
+    if (!sw.includes('arumah-static-v74')) {
+      errors.push(`${smWhere}: Service Worker ليس v74 — لازم v74 بعد Phase 25`);
     }
     semanticStats = {
       roots: seenRoots.size, shards: (idx.shards || []).length,
@@ -2955,8 +2955,8 @@ let evolutionStats = { roots: 0, shards: 0, entries: 0, attested: 0,
       if (sw.includes('data/evolution')) {
         errors.push(`${evWhere}: شظايا التطور محفوظة مسبقًا في ${swFile} — لازم كسولة عند الاقتراب من القسم فقط`);
       }
-      if (!sw.includes('arumah-static-v73')) {
-        errors.push(`${evWhere}: Service Worker في ${swFile} ليس v73 — لازم v73 بعد Phase 24`);
+      if (!sw.includes('arumah-static-v74')) {
+        errors.push(`${evWhere}: Service Worker في ${swFile} ليس v74 — لازم v74 بعد Phase 25`);
       }
     }
     evolutionStats = {
@@ -3110,8 +3110,8 @@ let dictionaryStats = { roots: 0, shards: 0, entries: 0, definitions: 0, example
       if (sw.includes('data/dictionary')) {
         errors.push(`${dcWhere}: شظايا المعاجم محفوظة مسبقًا في ${swFile} — لازم كسولة عند فتح الجذر/الكلمة فقط`);
       }
-      if (!sw.includes('arumah-static-v73')) {
-        errors.push(`${dcWhere}: Service Worker في ${swFile} ليس v73 — لازم v73 بعد Phase 24`);
+      if (!sw.includes('arumah-static-v74')) {
+        errors.push(`${dcWhere}: Service Worker في ${swFile} ليس v74 — لازم v74 بعد Phase 25`);
       }
     }
     dictionaryStats = {
@@ -3270,8 +3270,8 @@ let comparisonStats = { roots: 0, shards: 0, compared: 0, definitionPairs: 0, di
       if (sw.includes('data/comparison')) {
         errors.push(`${cdWhere}: شظايا المقارنة محفوظة مسبقًا في ${swFile} — لازم كسولة عند فتح الجذر فقط`);
       }
-      if (!sw.includes('arumah-static-v73')) {
-        errors.push(`${cdWhere}: Service Worker في ${swFile} ليس v73 — لازم v73 بعد Phase 24`);
+      if (!sw.includes('arumah-static-v74')) {
+        errors.push(`${cdWhere}: Service Worker في ${swFile} ليس v74 — لازم v74 بعد Phase 25`);
       }
     }
     comparisonStats = {
@@ -3423,8 +3423,8 @@ let evidenceStats = { roots: 0, shards: 0, records: 0, quran: 0, dictionary: 0, 
       if (sw.includes('data/evidence')) {
         errors.push(`${evWhere}: شظايا الأدلة محفوظة مسبقًا في ${swFile} — لازم كسولة عند الاقتراب من القسم فقط`);
       }
-      if (!sw.includes('arumah-static-v73')) {
-        errors.push(`${evWhere}: Service Worker في ${swFile} ليس v73 — لازم v73 بعد Phase 24`);
+      if (!sw.includes('arumah-static-v74')) {
+        errors.push(`${evWhere}: Service Worker في ${swFile} ليس v74 — لازم v74 بعد Phase 25`);
       }
     }
     evidenceStats = {
@@ -3499,8 +3499,8 @@ let corpusStats = { roots: 0, shards: 0, forms: 0, lemmas: 0, dictionary: 0 };
       if (sw.includes('data/corpus')) {
         errors.push(`${coWhere}: شظايا المدونات محفوظة مسبقًا في ${swFile} — لازم كسولة عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v73')) {
-        errors.push(`${coWhere}: Service Worker في ${swFile} ليس v73 — لازم v73 بعد Phase 24`);
+      if (!sw.includes('arumah-static-v74')) {
+        errors.push(`${coWhere}: Service Worker في ${swFile} ليس v74 — لازم v74 بعد Phase 25`);
       }
     }
     corpusStats = { roots: seenRoots, shards: (idx.shards || []).length,
@@ -3568,8 +3568,8 @@ let classicalStats = { categories: 0, present: 0, empty: 0, fullTexts: 0, books:
       if (sw.includes('data/classical')) {
         errors.push(`${clWhere}: سجل النصوص الكلاسيكية محفوظ مسبقًا في ${swFile} — لازم كسول عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v73')) {
-        errors.push(`${clWhere}: Service Worker في ${swFile} ليس v73 — لازم v73 بعد Phase 24`);
+      if (!sw.includes('arumah-static-v74')) {
+        errors.push(`${clWhere}: Service Worker في ${swFile} ليس v74 — لازم v74 بعد Phase 25`);
       }
     }
     classicalStats = { categories: cats.length, present: present.length,
@@ -3636,8 +3636,8 @@ let verificationStats = { verses: 0, links: 0, paths: 0, hadithSlices: 0 };
       if (sw.includes('data/verification')) {
         errors.push(`${vfWhere}: سجل التحقق محفوظ مسبقًا في ${swFile} — لازم كسول عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v73')) {
-        errors.push(`${vfWhere}: Service Worker في ${swFile} ليس v73 — لازم v73 بعد Phase 24`);
+      if (!sw.includes('arumah-static-v74')) {
+        errors.push(`${vfWhere}: Service Worker في ${swFile} ليس v74 — لازم v74 بعد Phase 25`);
       }
     }
     verificationStats = { verses: q.byteIdentical || 0, links: q.links || 0,
@@ -3691,8 +3691,8 @@ let nlpStats = { stages: 0, supported: 0, unsupported: 0, goldCorrect: 0, goldCo
       if (sw.includes('data/nlp')) {
         errors.push(`${nlpWhere}: سجل معالجة اللغة محفوظ مسبقًا في ${swFile} — لازم كسول عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v73')) {
-        errors.push(`${nlpWhere}: Service Worker في ${swFile} ليس v73 — لازم v73 بعد Phase 24`);
+      if (!sw.includes('arumah-static-v74')) {
+        errors.push(`${nlpWhere}: Service Worker في ${swFile} ليس v74 — لازم v74 بعد Phase 25`);
       }
     }
     nlpStats = { stages: stages.length,
@@ -3749,8 +3749,8 @@ let syntaxStats = { features: 0, supported: 0, partial: 0, unsupported: 0, token
       if (sw.includes('data/syntax')) {
         errors.push(`${syntaxWhere}: سجل النحو محفوظ مسبقًا في ${swFile} — لازم كسول عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v73')) {
-        errors.push(`${syntaxWhere}: Service Worker في ${swFile} ليس v73 — لازم v73 بعد Phase 24`);
+      if (!sw.includes('arumah-static-v74')) {
+        errors.push(`${syntaxWhere}: Service Worker في ${swFile} ليس v74 — لازم v74 بعد Phase 25`);
       }
     }
     syntaxStats = { features: features.length,
@@ -3760,6 +3760,63 @@ let syntaxStats = { features: 0, supported: 0, partial: 0, unsupported: 0, token
       tokens: inv.rawTokens || 0 };
   } catch (e) {
     errors.push(`${syntaxWhere}: تعذّر فحص data/syntax (${e.message})`);
+  }
+}
+
+// — Phase 25: التشكيل (Diacritization) —
+// استرجاع من الصيغ المشكولة المسجلة فقط؛ الالتباس معروض كله،
+// وغير المسجل «غير مسجل»، والتوليد غير مدعوم صراحة.
+let diacStats = { keys: 0, candidates: 0, majorityPct: 0, ambiguousPct: 0 };
+{
+  const diacWhere = 'data/diacritization (Phase 25)';
+  try {
+    const idx = JSON.parse(readFileSync(join(__dirname, '..', 'data', 'diacritization', 'index.json'), 'utf8'));
+    const meta = idx.meta || {};
+    const inv = meta.inventory || {};
+    const cov = meta.coverage || {};
+    const acc = meta.accuracy || {};
+    const features = meta.features || [];
+    const feature = (id) => features.find((f) => f.id === id) || {};
+    if (meta.phase !== 25 || features.length !== 5 ||
+        inv.verses !== 6236 || inv.corpusTokens !== 78245 ||
+        inv.surfaceSpellings !== 17619 || inv.keys !== 14691 ||
+        inv.candidates !== 17677 || inv.handOnlyCandidates !== 58 ||
+        inv.lexicalOnlyCandidates !== 0 || inv.lexicalKeyMismatch !== 0 ||
+        inv.handVariants !== 31 || inv.shards !== 28 ||
+        cov.wordIndexKeys !== 13988 || cov.wordIndexCovered !== 12020 ||
+        cov.lexicalKeys !== 16629 || cov.lexicalKeysCovered !== 14661 ||
+        acc.majorityPct !== 84.05 || acc.uniqueKeyTokensPct !== 50.07 ||
+        acc.maxCandidates !== 9 ||
+        (meta.ambiguity || []).reduce((sum, r) => sum + r.keys, 0) !== inv.keys ||
+        (meta.ambiguity || []).reduce((sum, r) => sum + r.tokens, 0) !== inv.corpusTokens ||
+        feature('generated-vocalization').status !== 'unsupported' ||
+        feature('context-disambiguation').status !== 'partial' ||
+        !(meta.declaration || '').includes('لا توليد ولا تخمين') ||
+        !(meta.declaration || '').includes('نص المصحف لا يُمس')) {
+      errors.push(`${diacWhere}: سجل/مجاميع التشكيل لا تطابق خط الأساس المقيس`);
+    }
+    let bad = 0;
+    for (const f of features) if (!f.id || !f.label || !f.status || !f.method) bad++;
+    if (bad !== 0) errors.push(`${diacWhere}: ${bad} قدرة ناقصة الطريقة أو الحالة`);
+    const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
+    for (const marker of ['diacView', 'diacBtn', 'function openDiac', 'function runDiac',
+      'التشكيل', "fetch('data/diacritization/index.json')",
+      'غير المسجل يبقى «غير مسجل» بلا تخمين']) {
+      if (!html.includes(marker)) errors.push(`${diacWhere}: علامة «${marker}» مفقودة من index.html`);
+    }
+    for (const swFile of ['sw.js', 'assets/sw.js']) {
+      const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
+      if (sw.includes('data/diacritization')) {
+        errors.push(`${diacWhere}: سجل التشكيل محفوظ مسبقًا في ${swFile} — لازم كسول عند فتح الصفحة فقط`);
+      }
+      if (!sw.includes('arumah-static-v74')) {
+        errors.push(`${diacWhere}: Service Worker في ${swFile} ليس v74 — لازم v74 بعد Phase 25`);
+      }
+    }
+    diacStats = { keys: inv.keys || 0, candidates: inv.candidates || 0,
+      majorityPct: acc.majorityPct || 0, ambiguousPct: acc.ambiguousTokensPct || 0 };
+  } catch (e) {
+    errors.push(`${diacWhere}: تعذّر فحص data/diacritization (${e.message})`);
   }
 }
 
@@ -3801,5 +3858,6 @@ console.log(`  النصوص الكلاسيكية (Phase 21): ${classicalStats.ca
 console.log(`  التحقق من المصحف والحديث (Phase 22): ${verificationStats.verses} آية مطابقة حرفيًا للخام بمسح كامل المجموعة، و${verificationStats.links} رابط جذر–آية محلولًا كلها، و${verificationStats.paths} مسارات عرض مدققة بنص حرفي أو مرجع قابل للرجوع؛ الحديث صفر سجلات وصفر أحكام بلا مصدر موثق مرخّص، وشرائح «وفي الحديث» المعجمية ${verificationStats.hadithSlices} موسومة مقتطفات لا توثيقًا، ونسبة كاذبة صفر.`);
 console.log(`  معالجة اللغة الطبيعية (Phase 23): ${nlpStats.stages} مراحل — مدعومة ومقيسة ${nlpStats.supported} (تقطيع وتطبيع واستخراج جذر وردّ لمّة ووسم أقسام كلام وتحليل صرفي) وجزئية معلنة فض الالتباس وغير مدعومة صراحة ${nlpStats.unsupported} (كيانات وتبعية وفض التباس معنى) بصفر سجلات؛ دقة الجذر على الذهب ${nlpStats.goldCorrect}/${nlpStats.goldCovered} مقيسة، وأصناف الخطأ مصنفة بعدّها، ولا نموذج خارجي ولا ذكاء اصطناعي.`);
 console.log(`  النحو والإعراب (Phase 24): ${syntaxStats.features} قدرات — مسجلة ${syntaxStats.supported} (أصناف حروف وضمائر) وجزئية معلنة ${syntaxStats.partial} (حالة اسم وصيغة فعل وتتابع أقسام كلام) وغير مدعومة صراحة ${syntaxStats.unsupported} (وظيفة وتبعية ومطابقة) بصفر سجلات؛ الخام ${syntaxStats.tokens} توكنًا بلا حقول نحو، ولا إعراب سياقي مخترع.`);
+console.log(`  التشكيل (Phase 25): ${diacStats.keys} مفتاحًا بلا تشكيل و${diacStats.candidates} صيغة مشكولة مسجلة من رسوم المدوّنة والسجل المعجمي وأمثلة الأوزان اليدوية؛ الالتباس معروض بكل مرشحيه مرتبين بالتكرار، ودقة الأغلبية على توكنات المدوّنة ${diacStats.majorityPct}% مقيسة بتعريف معلن، وتوكنات الملتبس ${diacStats.ambiguousPct}%؛ غير المسجل «غير مسجل» بلا تخمين، والتوليد غير مدعوم صراحة، ونص المصحف لا يُمس.`);
 console.log('✓ صفر أخطاء — الجذور الموثّقة مكتملة: root و gloss، و3 senses (source/text/quote/quoteType) لكل جذر، وكل form مكتمل، وtimeline من 4 محطات (era/meaning/source/quote/quoteType)، وquranCount رقم، ولا حقل فارغ، ولا معنى أو محطة منسوبة لمعجم بدون quote، وكل quoteType قيمته «حرفي» أو «بالمعنى» ولا ادّعاء حرفي بلا نصّ. والجذور الأساسية سليمة البنية (root وletters وkind) بلا أي محتوى مولّد — وquranCount فيها، حيث وُجد، رقم مستورد من «المدوّنة القرآنية».');
 process.exit(0);

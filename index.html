@@ -2453,6 +2453,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v5M12 9L6 14M12 9l6 5M6 14v6M18 14v6"></path><circle cx="12" cy="4" r="1.6"></circle><circle cx="6" cy="14" r="1.6"></circle><circle cx="18" cy="14" r="1.6"></circle></svg>
             النحو والإعراب
           </button>
+          <button type="button" class="browse-btn" id="diacBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20c4-1 5-4 5-8V5"></path><path d="M14 20c4-1 5-4 5-8V5"></path><circle cx="5" cy="5" r="1.4"></circle><circle cx="14" cy="5" r="1.4"></circle></svg>
+            التشكيل
+          </button>
           <button type="button" class="browse-btn" id="weightsBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M7 7l-2.5 6a2.5 2.5 0 0 0 5 0L7 7z"></path><path d="M17 7l-2.5 6a2.5 2.5 0 0 0 5 0L17 7z"></path></svg>
             الأوزان
@@ -2983,6 +2987,26 @@
         <div id="syntaxAmbiguity"></div>
       </section>
 
+      <section class="corpus-view" id="diacView" hidden aria-labelledby="diacTitle">
+        <div class="view-head">
+          <button type="button" class="back-btn" data-go-home>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            رجوع إلى الرئيسية
+          </button>
+        </div>
+        <h2 class="view-title" id="diacTitle">التشكيل</h2>
+        <p class="view-sub">استرجاع التشكيل من الصيغ المشكولة المسجلة فقط — رسوم مدوّنة المصحف كما هي حرفيًا، والصيغة المشكولة في السجل المعجمي، وأمثلة الأوزان اليدوية. الملتبس يُعرض بكل مرشحيه مرتبين بالتكرار المسجل بلا حسم سياقي، وغير المسجل يبقى «غير مسجل» بلا تخمين؛ نص المصحف لا يُمس</p>
+        <textarea class="analyzer-input" id="diacInput" rows="3" placeholder="اكتب كلمة أو نصًا بلا تشكيل — مثال: الكتاب والعلم والحكم" aria-label="النص المراد تشكيله"></textarea>
+        <div class="analyzer-actions">
+          <button type="button" class="download-btn" id="diacRunBtn">شكّل من المسجل</button>
+        </div>
+        <p class="analyzer-status" id="diacStatus" hidden>جارٍ تحميل سجل التشكيل…</p>
+        <p class="analyzer-error" id="diacError" hidden></p>
+        <div id="diacResult"></div>
+        <div id="diacStats"></div>
+        <div id="diacAmbiguity"></div>
+      </section>
+
       <section class="weights-view" id="weightsView" hidden aria-labelledby="weightsTitle">
         <div class="view-head">
           <button type="button" class="back-btn" data-go-home>
@@ -3244,6 +3268,15 @@
         var syntaxDistributionEl = document.getElementById('syntaxDistribution');
         var syntaxSamplesEl = document.getElementById('syntaxSamples');
         var syntaxAmbiguityEl = document.getElementById('syntaxAmbiguity');
+        var diacView = document.getElementById('diacView');
+        var diacBtn = document.getElementById('diacBtn');
+        var diacInput = document.getElementById('diacInput');
+        var diacRunBtn = document.getElementById('diacRunBtn');
+        var diacStatus = document.getElementById('diacStatus');
+        var diacError = document.getElementById('diacError');
+        var diacResultEl = document.getElementById('diacResult');
+        var diacStatsEl = document.getElementById('diacStats');
+        var diacAmbiguityEl = document.getElementById('diacAmbiguity');
         var compareSelectA = document.getElementById('compareSelectA');
         var compareSelectB = document.getElementById('compareSelectB');
         var compareGrid = document.getElementById('compareGrid');
@@ -3852,6 +3885,7 @@
           verificationView.hidden = view !== verificationView;
           nlpView.hidden = view !== nlpView;
           syntaxView.hidden = view !== syntaxView;
+          diacView.hidden = view !== diacView;
           weightsView.hidden = view !== weightsView;
           docsView.hidden = view !== docsView;
           aboutView.hidden = view !== aboutView;
@@ -6887,7 +6921,7 @@
         }
 
         function anyViewOpen() {
-          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !classicalView.hidden || !verificationView.hidden || !nlpView.hidden || !syntaxView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
+          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !classicalView.hidden || !verificationView.hidden || !nlpView.hidden || !syntaxView.hidden || !diacView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
         }
 
         /* صفحتا عن المشروع والمصادر */
@@ -12113,6 +12147,140 @@
           ap.appendChild(details);
           syntaxAmbiguityEl.appendChild(ap);
         }
+        /* ——— التشكيل (Phase 25) ——— */
+        /* استرجاع من الصيغ المشكولة المسجلة فقط؛ الالتباس
+           معروض كله، وغير المسجل «غير مسجل» بلا تخمين. */
+        var diacIndexPromise = null;
+        var diacIndexData = null;
+        var diacShardCache = {};
+        function loadDiacIndex() {
+          if (diacIndexData) return Promise.resolve(diacIndexData);
+          if (diacIndexPromise) return diacIndexPromise;
+          diacIndexPromise = fetch('data/diacritization/index.json').then(function (res) {
+            if (!res.ok) throw new Error('diacritization index ' + res.status);
+            return res.json();
+          }).then(function (data) {
+            diacIndexData = data;
+            return data;
+          }).catch(function (err) { diacIndexPromise = null; throw err; });
+          return diacIndexPromise;
+        }
+        function loadDiacShard(letter) {
+          if (diacShardCache[letter]) return diacShardCache[letter];
+          diacShardCache[letter] = fetch('data/diacritization/' + encodeURIComponent(letter) + '.json')
+            .then(function (res) {
+              if (!res.ok) throw new Error('diacritization shard ' + res.status);
+              return res.json();
+            }).catch(function (err) { delete diacShardCache[letter]; throw err; });
+          return diacShardCache[letter];
+        }
+        function openDiac() {
+          showOnly(diacView);
+          window.scrollTo(0, 0);
+          diacError.hidden = true;
+          if (diacIndexData) return;
+          diacStatus.hidden = false;
+          loadDiacIndex().then(function (data) {
+            diacStatus.hidden = true;
+            renderDiacStats(data);
+          }).catch(function () {
+            diacStatus.hidden = true;
+            diacError.hidden = false;
+            diacError.textContent = 'تعذّر تحميل سجل التشكيل — تحقق من الاتصال ثم أعد فتح الصفحة.';
+          });
+        }
+        function diacSourceLabel(s) {
+          return s === 'quran-corpus' ? 'رسم مدوّنة المصحف'
+            : (s === 'lexical' ? 'السجل المعجمي' : 'مثال وزن يدوي');
+        }
+        function runDiac() {
+          var text = diacInput.value || '';
+          var words = text.split(/[^\u0621-\u064A\u064B-\u065F\u0670\u0671-\u06D3\u0640]+/)
+            .filter(function (t) { return t.length > 0; });
+          diacResultEl.innerHTML = '';
+          if (!words.length) {
+            diacResultEl.appendChild(el('p', 'corpus-note', 'اكتب كلمة أو نصًا عربيًا أولًا.'));
+            return;
+          }
+          diacError.hidden = true;
+          diacStatus.hidden = false;
+          var jobs = words.map(function (w) {
+            var key = analyzerNormalize(w);
+            if (!key) return Promise.resolve({ word: w, key: key, rec: null });
+            return loadDiacShard(key[0]).then(function (shard) {
+              return { word: w, key: key, rec: shard.records[key] || null };
+            }).catch(function () { return { word: w, key: key, rec: null, failed: true }; });
+          });
+          Promise.all(jobs).then(function (results) {
+            diacStatus.hidden = true;
+            var panel = el('div', 'corpus-panel');
+            panel.appendChild(el('h3', 'corpus-panel-title', 'التشكيلات المسجلة — كل المرشحين بلا حسم سياقي'));
+            results.forEach(function (r) {
+              if (r.failed) {
+                panel.appendChild(el('p', 'corpus-note', r.word + ' — تعذّر تحميل شظية حرفها؛ أعد المحاولة.'));
+                return;
+              }
+              if (!r.rec) {
+                panel.appendChild(el('p', 'corpus-note', r.word + ' — غير مسجل: لا صيغة مشكولة لهذا المفتاح في المصادر المسجلة، فلا تخمين.'));
+                return;
+              }
+              var head = r.word + (r.rec.root ? ' — الجذر المسجل ' + r.rec.root : '')
+                + ' — ' + corpusNum(r.rec.candidates.length) + ' مرشح مسجل'
+                + (r.rec.candidates.length > 1 ? ' (ملتبس: الترتيب بالتكرار لا بالسياق)' : '');
+              panel.appendChild(el('p', 'corpus-line', head));
+              panel.appendChild(corpusTable(['الصيغة كما سُجلت', 'التكرار في المدوّنة', 'أول موضع', 'المصدر', 'الجذر/الوزن'],
+                r.rec.candidates.map(function (c) {
+                  return [c.form,
+                    c.freq == null ? 'بلا تكرار مدوّنة' : corpusNum(c.freq),
+                    c.firstVerse || '—',
+                    c.sources.map(diacSourceLabel).join(' + '),
+                    [c.root, c.pattern].filter(Boolean).join(' — ') || '—'];
+                })));
+            });
+            diacResultEl.appendChild(panel);
+          });
+        }
+        function renderDiacStats(data) {
+          var meta = data.meta;
+          var inv = meta.inventory;
+          var cov = meta.coverage;
+          var acc = meta.accuracy;
+          diacStatsEl.innerHTML = '';
+          var sp = el('div', 'corpus-panel');
+          sp.appendChild(el('h3', 'corpus-panel-title', 'سجل التشكيل — التغطية والدقة المقيسة'));
+          sp.appendChild(el('p', 'corpus-note', meta.declaration));
+          sp.appendChild(corpusTable(['البند', 'المقيس'], [
+            ['مفاتيح بلا تشكيل لها مرشح مسجل', corpusNum(inv.keys)],
+            ['صيغ مشكولة مسجلة (مرشحون)', corpusNum(inv.candidates)],
+            ['رسوم مدوّنة المصحف / توكناتها', corpusNum(inv.surfaceSpellings) + ' / ' + corpusNum(inv.corpusTokens)],
+            ['مرشحون يدويون فقط بلا رسم مدوّنة', corpusNum(inv.handOnlyCandidates)],
+            ['تغطية مفاتيح فهرس الكلمات', corpusNum(cov.wordIndexCovered) + ' / ' + corpusNum(cov.wordIndexKeys) + ' (' + corpusNum(cov.wordIndexCoveredPct) + '%)'],
+            ['تغطية مفاتيح السجل المعجمي', corpusNum(cov.lexicalKeysCovered) + ' / ' + corpusNum(cov.lexicalKeys) + ' (' + corpusNum(cov.lexicalKeysCoveredPct) + '%)'],
+            ['دقة الأغلبية على توكنات المدوّنة', corpusNum(acc.majorityPct) + '% — ' + acc.definition],
+            ['توكنات مفاتيح وحيدة المرشح', corpusNum(acc.uniqueKeyTokensPct) + '%'],
+            ['توكنات مفاتيح ملتبسة', corpusNum(acc.ambiguousTokensPct) + '%'],
+            ['أقصى مرشحين لمفتاح واحد', corpusNum(acc.maxCandidates) + ' — المفتاح «' + acc.maxKey + '»']
+          ]));
+          sp.appendChild(corpusTable(['القدرة', 'الحالة', 'الطريقة'], meta.features.map(function (f) {
+            return [f.label, syntaxStatusLabel(f.status), f.method];
+          })));
+          diacStatsEl.appendChild(sp);
+
+          diacAmbiguityEl.innerHTML = '';
+          var ap = el('div', 'corpus-panel');
+          ap.appendChild(el('h3', 'corpus-panel-title', 'توزيع الالتباس — مرشحون لكل مفتاح'));
+          ap.appendChild(corpusTable(['مرشحون', 'مفاتيح', 'نسبة المفاتيح', 'توكنات مدوّنة', 'نسبة التوكنات'],
+            meta.ambiguity.map(function (r) {
+              return [corpusNum(r.candidates), corpusNum(r.keys), corpusNum(r.keysPct) + '%',
+                corpusNum(r.tokens), corpusNum(r.tokensPct) + '%'];
+            })));
+          var details = el('details', 'corpus-methods');
+          details.appendChild(el('summary', '', 'الحدود المعلنة ومعايير الدخول'));
+          meta.limitations.forEach(function (t) { details.appendChild(el('p', 'corpus-note', t)); });
+          meta.entryCriteria.forEach(function (t) { details.appendChild(el('p', 'corpus-line', t)); });
+          ap.appendChild(details);
+          diacAmbiguityEl.appendChild(ap);
+        }
         function corpusChips(items, type) {
           var wrap = el('div', 'corpus-chips');
           items.forEach(function (item) {
@@ -13352,6 +13520,8 @@
         verificationBtn.addEventListener('click', openVerification);
         nlpBtn.addEventListener('click', openNlp);
         syntaxBtn.addEventListener('click', openSyntax);
+        diacBtn.addEventListener('click', openDiac);
+        diacRunBtn.addEventListener('click', runDiac);
         nlpRunBtn.addEventListener('click', runNlp);
         corpusRunBtn.addEventListener('click', runCorpusSearch);
         corpusMoreBtn.addEventListener('click', renderCorpusMore);
