@@ -1,0 +1,3929 @@
+{
+ "meta": {
+  "phase": 9,
+  "name": "LEXICAL DATABASE",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-13T16:00:59.352Z",
+  "lemmas": 4284,
+  "derivativeLemmas": 4253,
+  "verifiedEnriched": 39,
+  "verifiedAdded": 31,
+  "forms": 16629,
+  "formsCorpus": 14661,
+  "formsWordIndexOnly": 1968,
+  "formsWithRoot": 13988,
+  "formsRootWordIndex": 13988,
+  "formsRootMorphology": 0,
+  "formsLemmaLinked": 11835,
+  "formsLemmaAmbiguous": 265,
+  "corpusTokens": 78245,
+  "morphologyTokens": 77429,
+  "morphologyLemmaLinked": 39157,
+  "morphologyLemmaUnmatched": 10673,
+  "morphologyLemmaBad": 137,
+  "classCounts": {
+   "derived": 13988,
+   "unknown": 2182,
+   "particle": 229,
+   "proper-name": 87,
+   "pronoun": 143
+  },
+  "arabized": {
+   "excerptsScanned": 34799,
+   "candidateCount": 319,
+   "candidateRoots": 242,
+   "confirmedCount": 0
+  },
+  "unmappedLegacyPosTokens": [],
+  "sources": [
+   "SRC-QURAN-TEXT-SIMPLE",
+   "SRC-QURAN-CORPUS-DD",
+   "SRC-LEXICON-DATASET-HF",
+   "SRC-PROJECT-ORIGINAL"
+  ],
+  "frequencyMethod": "عدّ توكنات آيات data/quran.json المطابقة للصيغة بعد تطبيع المحلل؛ سطر عدّ صفحة الكلمة يستخدم تطبيع الجملة فيختلف في 11 مفتاحًا مدمجًا (ؤ/ئ) فقط",
+  "provenanceNotes": {
+   "SRC-QURAN-TEXT-SIMPLE": "صيغة مثبتة في توكنات آيات المصحف؛ النص حرفي والتطبيع للمفتاح فقط",
+   "SRC-QURAN-CORPUS-DD": "إسناد جذر/لمّة/قسم كلام من مدوّنة التحليل القرآنية؛ الطبعة والموضع لكل سجل غير مسجلين",
+   "SRC-LEXICON-DATASET-HF": "مقتطفات معاجم من مجموعة GPL-3.0؛ الطبعة لكل كتاب غير معروفة",
+   "SRC-PROJECT-ORIGINAL": "محتوى أصلي للمشروع (صيغ الجذور الموثّقة العشرة اليدوية)"
+  },
+  "shardRule": "اللمّات بحرف الجذر الأول؛ الصيغ بأول حرفين للصيغة المطبّعة",
+  "evidenceVersesCap": "evidence.verses أول 50 آية كحد أقصى مع versesTruncated وverseCount الكلي؛ القائمة الكاملة تُشتق من data/quran.json"
+ },
+ "posTaxonomy": {
+  "noun": {
+   "labelAr": "اسم",
+   "sourceTags": [
+    "N",
+    "اسم"
+   ]
+  },
+  "verb": {
+   "labelAr": "فعل",
+   "sourceTags": [
+    "V",
+    "فعل"
+   ]
+  },
+  "adjective": {
+   "labelAr": "صفة",
+   "sourceTags": [
+    "ADJ",
+    "صفة"
+   ]
+  },
+  "proper-noun": {
+   "labelAr": "علم",
+   "sourceTags": [
+    "PN",
+    "علم"
+   ]
+  },
+  "pronoun": {
+   "labelAr": "ضمير",
+   "sourceTags": [
+    "PRON"
+   ]
+  },
+  "relative-pronoun": {
+   "labelAr": "اسم موصول",
+   "sourceTags": [
+    "REL"
+   ]
+  },
+  "demonstrative": {
+   "labelAr": "اسم إشارة",
+   "sourceTags": [
+    "DEM"
+   ]
+  },
+  "preposition": {
+   "labelAr": "حرف جر",
+   "sourceTags": [
+    "P"
+   ]
+  },
+  "negation": {
+   "labelAr": "حرف نفي",
+   "sourceTags": [
+    "NEG"
+   ]
+  },
+  "prohibition": {
+   "labelAr": "حرف نهي",
+   "sourceTags": [
+    "PRO"
+   ]
+  },
+  "accusative-particle": {
+   "labelAr": "حرف ناسخ",
+   "sourceTags": [
+    "ACC"
+   ]
+  },
+  "conditional": {
+   "labelAr": "أداة شرط",
+   "sourceTags": [
+    "COND"
+   ]
+  },
+  "conjunction": {
+   "labelAr": "حرف عطف",
+   "sourceTags": [
+    "CONJ"
+   ]
+  },
+  "subordinating": {
+   "labelAr": "حرف مصدري",
+   "sourceTags": [
+    "SUB"
+   ]
+  },
+  "restriction": {
+   "labelAr": "أداة استثناء وحصر",
+   "sourceTags": [
+    "RES"
+   ]
+  },
+  "certainty": {
+   "labelAr": "حرف تحقيق",
+   "sourceTags": [
+    "CERT"
+   ]
+  },
+  "interrogative": {
+   "labelAr": "استفهام",
+   "sourceTags": [
+    "INTG"
+   ]
+  },
+  "exhortation": {
+   "labelAr": "حرف تحضيض",
+   "sourceTags": [
+    "EXH"
+   ]
+  },
+  "surprise": {
+   "labelAr": "حرف مفاجأة",
+   "sourceTags": [
+    "SUR"
+   ]
+  },
+  "inceptive": {
+   "labelAr": "حرف استفتاح",
+   "sourceTags": [
+    "INC"
+   ]
+  },
+  "amendment": {
+   "labelAr": "حرف استدراك",
+   "sourceTags": [
+    "AMD"
+   ]
+  },
+  "retraction": {
+   "labelAr": "حرف إضراب",
+   "sourceTags": [
+    "RET"
+   ]
+  },
+  "detail": {
+   "labelAr": "حرف تفصيل",
+   "sourceTags": [
+    "EXL"
+   ]
+  },
+  "answer": {
+   "labelAr": "حرف جواب",
+   "sourceTags": [
+    "ANS"
+   ]
+  },
+  "aversion": {
+   "labelAr": "حرف ردع",
+   "sourceTags": [
+    "AVR"
+   ]
+  },
+  "future": {
+   "labelAr": "حرف استقبال",
+   "sourceTags": [
+    "FUT"
+   ]
+  },
+  "explanation-exp": {
+   "labelAr": "حرف تفسير (EXP في المصدر)",
+   "sourceTags": [
+    "EXP"
+   ]
+  },
+  "interpretation-int": {
+   "labelAr": "حرف تفسير (INT في المصدر)",
+   "sourceTags": [
+    "INT"
+   ]
+  },
+  "supplemental": {
+   "labelAr": "حرف زائد",
+   "sourceTags": [
+    "SUP"
+   ]
+  },
+  "place-adverb": {
+   "labelAr": "ظرف مكان",
+   "sourceTags": [
+    "LOC",
+    "مكان"
+   ]
+  },
+  "time-adverb": {
+   "labelAr": "ظرف زمان",
+   "sourceTags": [
+    "T"
+   ]
+  },
+  "imperative-noun": {
+   "labelAr": "اسم فعل أمر",
+   "sourceTags": [
+    "IMPN"
+   ]
+  },
+  "quranic-initials": {
+   "labelAr": "حروف مقطعة",
+   "sourceTags": [
+    "INL"
+   ]
+  },
+  "active-participle": {
+   "labelAr": "اسم فاعل",
+   "sourceTags": [
+    "اسم فاعل"
+   ]
+  },
+  "passive-participle": {
+   "labelAr": "اسم مفعول",
+   "sourceTags": [
+    "اسم مفعول"
+   ]
+  },
+  "verbal-noun": {
+   "labelAr": "مصدر",
+   "sourceTags": [
+    "مصدر"
+   ]
+  },
+  "place-noun": {
+   "labelAr": "اسم مكان",
+   "sourceTags": [
+    "اسم مكان"
+   ]
+  },
+  "instrument-noun": {
+   "labelAr": "اسم آلة",
+   "sourceTags": [
+    "اسم آلة"
+   ]
+  },
+  "instance-noun": {
+   "labelAr": "اسم مرّة",
+   "sourceTags": [
+    "اسم مرّة"
+   ]
+  },
+  "intensive-form": {
+   "labelAr": "صيغة مبالغة",
+   "sourceTags": [
+    "صيغة مبالغة"
+   ]
+  },
+  "plural": {
+   "labelAr": "جمع",
+   "sourceTags": [
+    "جمع"
+   ]
+  },
+  "past-verb": {
+   "labelAr": "فعل ماضٍ",
+   "sourceTags": [
+    "فعل ماضٍ"
+   ]
+  },
+  "present-verb": {
+   "labelAr": "فعل مضارع",
+   "sourceTags": [
+    "فعل مضارع"
+   ]
+  },
+  "resembling-adjective": {
+   "labelAr": "صفة مشبّهة",
+   "sourceTags": [
+    "صفة مشبّهة"
+   ]
+  }
+ },
+ "legacyPosMapping": [
+  {
+   "legacy": "اسم",
+   "count": 2375,
+   "codes": [
+    "noun"
+   ]
+  },
+  {
+   "legacy": "فعل",
+   "count": 1222,
+   "codes": [
+    "verb"
+   ]
+  },
+  {
+   "legacy": "صفة",
+   "count": 191,
+   "codes": [
+    "adjective"
+   ]
+  },
+  {
+   "legacy": "اسم وصفة",
+   "count": 189,
+   "codes": [
+    "noun",
+    "adjective"
+   ]
+  },
+  {
+   "legacy": "فعل · اسم",
+   "count": 118,
+   "codes": [
+    "verb",
+    "noun"
+   ]
+  },
+  {
+   "legacy": "اسم · فعل",
+   "count": 44,
+   "codes": [
+    "noun",
+    "verb"
+   ]
+  },
+  {
+   "legacy": "N/T",
+   "count": 17,
+   "codes": [
+    "noun",
+    "time-adverb"
+   ]
+  },
+  {
+   "legacy": "علم",
+   "count": 15,
+   "codes": [
+    "proper-noun"
+   ]
+  },
+  {
+   "legacy": "اسم وصفة · اسم",
+   "count": 13,
+   "codes": [
+    "noun",
+    "adjective"
+   ]
+  },
+  {
+   "legacy": "اسم وصفة · فعل",
+   "count": 8,
+   "codes": [
+    "noun",
+    "adjective",
+    "verb"
+   ]
+  },
+  {
+   "legacy": "N/LOC",
+   "count": 7,
+   "codes": [
+    "noun",
+    "place-adverb"
+   ]
+  },
+  {
+   "legacy": "اسم · اسم وصفة",
+   "count": 5,
+   "codes": [
+    "noun",
+    "adjective"
+   ]
+  },
+  {
+   "legacy": "N/T · اسم",
+   "count": 4,
+   "codes": [
+    "noun",
+    "time-adverb"
+   ]
+  },
+  {
+   "legacy": "PN/N",
+   "count": 4,
+   "codes": [
+    "proper-noun",
+    "noun"
+   ]
+  },
+  {
+   "legacy": "T",
+   "count": 4,
+   "codes": [
+    "time-adverb"
+   ]
+  },
+  {
+   "legacy": "فعل · اسم وصفة",
+   "count": 4,
+   "codes": [
+    "verb",
+    "noun",
+    "adjective"
+   ]
+  },
+  {
+   "legacy": "INTG/N",
+   "count": 2,
+   "codes": [
+    "interrogative",
+    "noun"
+   ]
+  },
+  {
+   "legacy": "LOC/N",
+   "count": 2,
+   "codes": [
+    "place-adverb",
+    "noun"
+   ]
+  },
+  {
+   "legacy": "N/ADJ/T",
+   "count": 2,
+   "codes": [
+    "noun",
+    "adjective",
+    "time-adverb"
+   ]
+  },
+  {
+   "legacy": "N/T · فعل",
+   "count": 2,
+   "codes": [
+    "noun",
+    "time-adverb",
+    "verb"
+   ]
+  },
+  {
+   "legacy": "T/N",
+   "count": 2,
+   "codes": [
+    "time-adverb",
+    "noun"
+   ]
+  },
+  {
+   "legacy": "اسم · صفة",
+   "count": 2,
+   "codes": [
+    "noun",
+    "adjective"
+   ]
+  },
+  {
+   "legacy": "اسم وصفة · اسم · فعل",
+   "count": 2,
+   "codes": [
+    "noun",
+    "adjective",
+    "verb"
+   ]
+  },
+  {
+   "legacy": "صفة · فعل",
+   "count": 2,
+   "codes": [
+    "adjective",
+    "verb"
+   ]
+  },
+  {
+   "legacy": "فعل · صفة",
+   "count": 2,
+   "codes": [
+    "verb",
+    "adjective"
+   ]
+  },
+  {
+   "legacy": "IMPN",
+   "count": 1,
+   "codes": [
+    "imperative-noun"
+   ]
+  },
+  {
+   "legacy": "LOC/N · فعل · صفة",
+   "count": 1,
+   "codes": [
+    "place-adverb",
+    "noun",
+    "verb",
+    "adjective"
+   ]
+  },
+  {
+   "legacy": "N/ADJ/T · اسم",
+   "count": 1,
+   "codes": [
+    "noun",
+    "adjective",
+    "time-adverb"
+   ]
+  },
+  {
+   "legacy": "N/ADJ/T · اسم وصفة",
+   "count": 1,
+   "codes": [
+    "noun",
+    "adjective",
+    "time-adverb"
+   ]
+  },
+  {
+   "legacy": "N/LOC · فعل",
+   "count": 1,
+   "codes": [
+    "noun",
+    "place-adverb",
+    "verb"
+   ]
+  },
+  {
+   "legacy": "N/LOC/ADJ",
+   "count": 1,
+   "codes": [
+    "noun",
+    "place-adverb",
+    "adjective"
+   ]
+  },
+  {
+   "legacy": "N/LOC/T · اسم",
+   "count": 1,
+   "codes": [
+    "noun",
+    "place-adverb",
+    "time-adverb"
+   ]
+  },
+  {
+   "legacy": "N/PN",
+   "count": 1,
+   "codes": [
+    "noun",
+    "proper-noun"
+   ]
+  },
+  {
+   "legacy": "N/PN · اسم",
+   "count": 1,
+   "codes": [
+    "noun",
+    "proper-noun"
+   ]
+  },
+  {
+   "legacy": "N/PN/ADJ",
+   "count": 1,
+   "codes": [
+    "noun",
+    "proper-noun",
+    "adjective"
+   ]
+  },
+  {
+   "legacy": "N/T · LOC/N · اسم",
+   "count": 1,
+   "codes": [
+    "noun",
+    "time-adverb",
+    "place-adverb"
+   ]
+  },
+  {
+   "legacy": "فعل · اسم · صفة",
+   "count": 1,
+   "codes": [
+    "verb",
+    "noun",
+    "adjective"
+   ]
+  },
+  {
+   "legacy": "فعل · اسم · علم",
+   "count": 1,
+   "codes": [
+    "verb",
+    "noun",
+    "proper-noun"
+   ]
+  },
+  {
+   "legacy": "فعل · علم · اسم",
+   "count": 1,
+   "codes": [
+    "verb",
+    "proper-noun",
+    "noun"
+   ]
+  },
+  {
+   "legacy": "مكان",
+   "count": 1,
+   "codes": [
+    "place-adverb"
+   ]
+  }
+ ],
+ "fieldCompleteness": {
+  "lemmas": {
+   "originalForm": {
+    "present": 4284,
+    "total": 4284,
+    "pct": 100
+   },
+   "normalizedForm": {
+    "present": 4284,
+    "total": 4284,
+    "pct": 100
+   },
+   "vocalizedForm": {
+    "present": 60,
+    "total": 4284,
+    "pct": 1.4
+   },
+   "lemma": {
+    "present": 4284,
+    "total": 4284,
+    "pct": 100
+   },
+   "root": {
+    "present": 4284,
+    "total": 4284,
+    "pct": 100
+   },
+   "pattern": {
+    "present": 3043,
+    "total": 4284,
+    "pct": 71.03
+   },
+   "pos": {
+    "present": 4284,
+    "total": 4284,
+    "pct": 100
+   },
+   "morphology": {
+    "present": 4284,
+    "total": 4284,
+    "pct": 100
+   },
+   "sense": {
+    "present": 0,
+    "total": 4284,
+    "pct": 0
+   },
+   "meaning": {
+    "present": 60,
+    "total": 4284,
+    "pct": 1.4
+   },
+   "source": {
+    "present": 4284,
+    "total": 4284,
+    "pct": 100
+   },
+   "evidence": {
+    "present": 4253,
+    "total": 4284,
+    "pct": 99.28
+   },
+   "frequency": {
+    "present": 4253,
+    "total": 4284,
+    "pct": 99.28
+   },
+   "context": {
+    "present": 4253,
+    "total": 4284,
+    "pct": 99.28
+   },
+   "historicalPeriod": {
+    "present": 0,
+    "total": 4284,
+    "pct": 0
+   },
+   "register": {
+    "present": 0,
+    "total": 4284,
+    "pct": 0
+   }
+  },
+  "forms": {
+   "originalForm": {
+    "present": 14661,
+    "total": 16629,
+    "pct": 88.17
+   },
+   "normalizedForm": {
+    "present": 16629,
+    "total": 16629,
+    "pct": 100
+   },
+   "vocalizedForm": {
+    "present": 14661,
+    "total": 16629,
+    "pct": 88.17
+   },
+   "lemma": {
+    "present": 11835,
+    "total": 16629,
+    "pct": 71.17
+   },
+   "root": {
+    "present": 13988,
+    "total": 16629,
+    "pct": 84.12
+   },
+   "pattern": {
+    "present": 9562,
+    "total": 16629,
+    "pct": 57.5
+   },
+   "pos": {
+    "present": 14548,
+    "total": 16629,
+    "pct": 87.49
+   },
+   "morphology": {
+    "present": 14548,
+    "total": 16629,
+    "pct": 87.49
+   },
+   "sense": {
+    "present": 0,
+    "total": 16629,
+    "pct": 0
+   },
+   "meaning": {
+    "present": 0,
+    "total": 16629,
+    "pct": 0
+   },
+   "source": {
+    "present": 16629,
+    "total": 16629,
+    "pct": 100
+   },
+   "evidence": {
+    "present": 14661,
+    "total": 16629,
+    "pct": 88.17
+   },
+   "frequency": {
+    "present": 14661,
+    "total": 16629,
+    "pct": 88.17
+   },
+   "context": {
+    "present": 14661,
+    "total": 16629,
+    "pct": 88.17
+   },
+   "historicalPeriod": {
+    "present": 0,
+    "total": 16629,
+    "pct": 0
+   },
+   "register": {
+    "present": 0,
+    "total": 16629,
+    "pct": 0
+   }
+  }
+ },
+ "shards": {
+  "lemmas": {
+   "أ": {
+    "count": 173,
+    "bytes": 165047,
+    "sha256": "106cb389275927e6a0e01dc6d1dc2d65890d1f20c6f63f731b3a0e83a050151b"
+   },
+   "ب": {
+    "count": 231,
+    "bytes": 221624,
+    "sha256": "830aa9c9646ec8257d910b61b4ad3fafc59fc132bfd648afdd99007ed3011789"
+   },
+   "ت": {
+    "count": 49,
+    "bytes": 46946,
+    "sha256": "8222cfd6fabc30271c09e2243fa946326498ad4f4a16f75ce851b594f71d1c96"
+   },
+   "ث": {
+    "count": 57,
+    "bytes": 54682,
+    "sha256": "2933f43b7cd1e0d2401f559220b81aa1b1ea49d356c5f67e0fd802439b3e4df2"
+   },
+   "ج": {
+    "count": 147,
+    "bytes": 140690,
+    "sha256": "d68ec26b843cc7a6121cfe0c8831d8f45b5df72d2119f1285e95a0e7a7d41e31"
+   },
+   "ح": {
+    "count": 268,
+    "bytes": 258888,
+    "sha256": "253bee703d512038e4f6ffde80bbdc81534c1ab77c2724a8f4e3376c1d827bd1"
+   },
+   "خ": {
+    "count": 207,
+    "bytes": 198754,
+    "sha256": "f78bb0872a70c262d39b10579dab484ea71acfbdeef003a70bf3a78d0d38af2a"
+   },
+   "د": {
+    "count": 105,
+    "bytes": 101192,
+    "sha256": "fd357498a6cd9964066ccab3bd573c469c07f5add2e1fadd0a3402c09f293b8a"
+   },
+   "ذ": {
+    "count": 54,
+    "bytes": 51624,
+    "sha256": "3ffac2193b32653c70ba8b7515e46b2072c470904feba0945baa7a1c1c1aee3b"
+   },
+   "ر": {
+    "count": 236,
+    "bytes": 227210,
+    "sha256": "b462cbf6f29c3f40c4194b17deda3161cc5dca2e9a7b8f361291abbbcba1092b"
+   },
+   "ز": {
+    "count": 80,
+    "bytes": 76262,
+    "sha256": "abb846b979b85ecb3fbe334695f672d81a6ee4013b7c919693d45bb1eefd783f"
+   },
+   "س": {
+    "count": 290,
+    "bytes": 278956,
+    "sha256": "5d8d9cf5735a769fc2651d27d997cb9ba199a43100ea6b2a5c1c2945c3c245f4"
+   },
+   "ش": {
+    "count": 148,
+    "bytes": 142831,
+    "sha256": "c51b14acdd279f02fe7372fa65cad28fe1b91e4d194a630a37382e8e62a5595c"
+   },
+   "ص": {
+    "count": 166,
+    "bytes": 159063,
+    "sha256": "8faee570a03f338bcb7c566401f4751886f154b06866a5d20c347af06c151a95"
+   },
+   "ض": {
+    "count": 59,
+    "bytes": 56567,
+    "sha256": "e2efaab2eec865433e9ee09c403897e0aca4c708b300c155f48eac5f26b6fe88"
+   },
+   "ط": {
+    "count": 106,
+    "bytes": 101593,
+    "sha256": "7b305d7c42514466e91a83a83ae641e30ebab1f803e3825d95975c371f2e727b"
+   },
+   "ظ": {
+    "count": 29,
+    "bytes": 27903,
+    "sha256": "916b2fe272ec4e45c9c9404ed5dab981022805b03a24f1c818518590044f52ea"
+   },
+   "ع": {
+    "count": 301,
+    "bytes": 290463,
+    "sha256": "83dd4c9fd41644f9d139d00aebc52f59aa7433659eb2e38d95d354e3b6dd0dc4"
+   },
+   "غ": {
+    "count": 130,
+    "bytes": 124595,
+    "sha256": "32ce9394dd4038d5dba3a38bf159f172d85888686fd7643d9751e2cce2248af9"
+   },
+   "ف": {
+    "count": 185,
+    "bytes": 178315,
+    "sha256": "51b1f85ef194bac176b8a4587f1229c8b372f8c001d021aa31a3194c73595f11"
+   },
+   "ق": {
+    "count": 244,
+    "bytes": 235089,
+    "sha256": "307b4e63908a6bc1ea41b2ab62e17dfd87111202b6f00c2456d041254e3bb8d1"
+   },
+   "ك": {
+    "count": 151,
+    "bytes": 146712,
+    "sha256": "bc898c81a15e51ab4593df7fdbf275cd35fd6881b7d7b97f2e822073b8d13161"
+   },
+   "ل": {
+    "count": 112,
+    "bytes": 107037,
+    "sha256": "6413b7231237afbb4cbc20c2113a13882a5ca6058ec6d29dfa6812d244b2f93b"
+   },
+   "م": {
+    "count": 164,
+    "bytes": 157010,
+    "sha256": "3039722d2c0db4a50c059ad2b652a73af0575ae0097f290ed5f94799ea3098a4"
+   },
+   "ن": {
+    "count": 265,
+    "bytes": 255500,
+    "sha256": "597c741e6da4703e61a67cb0a5ba04749cd732035aaa01b7608a927a999aef92"
+   },
+   "ه": {
+    "count": 80,
+    "bytes": 76611,
+    "sha256": "7c729ebcf8499c74ab1722952a51a62962b0fb7fd58a1e69113f28752d9a7600"
+   },
+   "و": {
+    "count": 218,
+    "bytes": 208787,
+    "sha256": "f975015424f584c70c4f449eca3f851b13b146929062d60fa0a1f2a183daa762"
+   },
+   "ي": {
+    "count": 29,
+    "bytes": 28003,
+    "sha256": "a478955ddfaf69fa87a56e1fa7c1d34bad949708fabb3e1e679d65092f7ba8b7"
+   }
+  },
+  "forms": {
+   "ءا": {
+    "count": 107,
+    "bytes": 90593,
+    "sha256": "98677976090bda7642df561f3ea8966b4aa6d03cfb463d1be5415abd0e05f20b"
+   },
+   "اء": {
+    "count": 3,
+    "bytes": 2615,
+    "sha256": "e39ef7d6f9496b3d337df5b327f9a2e72d7e4e55627eced5db4c7cfcf902e1cd"
+   },
+   "اؤ": {
+    "count": 2,
+    "bytes": 2106,
+    "sha256": "cc4287b53e3311db4e2731f5208833e08b472661f3887a43201df6a109f11434"
+   },
+   "ائ": {
+    "count": 12,
+    "bytes": 12565,
+    "sha256": "09da8981b1da241b70c0a38bf9dfcdb1dd9589e63ae02aa43412bbcaad65c2c3"
+   },
+   "اا": {
+    "count": 20,
+    "bytes": 17748,
+    "sha256": "bbb459ac388860bbdf515fb789d0038a5fe0f4cbac95491f05c95aa48521d73e"
+   },
+   "اب": {
+    "count": 98,
+    "bytes": 100606,
+    "sha256": "bb31d82ba8839a052298a4e1f2d31849c508c2e7a15e085025d027d91e2c627c"
+   },
+   "ات": {
+    "count": 125,
+    "bytes": 128461,
+    "sha256": "322f045f5fae54878dcc00d912ce6c5199ecac54577c8c298f0790d0fc698ca3"
+   },
+   "اث": {
+    "count": 30,
+    "bytes": 30998,
+    "sha256": "b6e174b2042f20e6c7bc6262cafca20ec1e612bdd8c5cf0d7a28fa86a5b87e55"
+   },
+   "اج": {
+    "count": 52,
+    "bytes": 56306,
+    "sha256": "d5e85c117540a54f104c68677ba9673d59c6f477408b27f7d524c3e1020bf85c"
+   },
+   "اح": {
+    "count": 74,
+    "bytes": 77676,
+    "sha256": "0e1afbea74d0682e538df1e5278fb622b50aec7f29d756a5b71480bf486e4cfa"
+   },
+   "اخ": {
+    "count": 112,
+    "bytes": 113823,
+    "sha256": "5fdfbede0712506164d564c5aac632a4b2d417b301dda02f6acc7babf5e37210"
+   },
+   "اد": {
+    "count": 41,
+    "bytes": 43587,
+    "sha256": "229c260afb41d07934bd90124d1ecba2e1d5e9db9f0fabfb6bbf1e3fe0ed1f5a"
+   },
+   "اذ": {
+    "count": 33,
+    "bytes": 34627,
+    "sha256": "34c7d0fe27f102ec930e63cac19962eb6d42f9763a968873369144bbf926736e"
+   },
+   "ار": {
+    "count": 94,
+    "bytes": 97649,
+    "sha256": "1b777a018a296e87454450cdb9dd01b02267d97054c239e30e714c8bc6bff107"
+   },
+   "از": {
+    "count": 25,
+    "bytes": 24010,
+    "sha256": "c967d01d2be4c9de1a91833471a16f1a0bcfc7b07f8d9b979f9925df3fb52bb2"
+   },
+   "اس": {
+    "count": 150,
+    "bytes": 158015,
+    "sha256": "d350ada6b735a66027772f7b86af0e08caf0e039cfe5d84f1b0abcfae2b21616"
+   },
+   "اش": {
+    "count": 39,
+    "bytes": 42497,
+    "sha256": "477372283e675399bb49a4908abad11924219e868ff1ee46da8a368d916c1b6f"
+   },
+   "اص": {
+    "count": 69,
+    "bytes": 69248,
+    "sha256": "bf7ff7afdafbf84315e31a3cf181f6d404e1cdb08b2846fe9b9c7e8fdf7611e7"
+   },
+   "اض": {
+    "count": 27,
+    "bytes": 28505,
+    "sha256": "120fc3b38966203394b72ec3d6e994ae1a1df56072ee89c0903c87c48742d620"
+   },
+   "اط": {
+    "count": 24,
+    "bytes": 26535,
+    "sha256": "b460fa7f5516a14bfab28a35473ffa0233bd4d7f3b316a3af850926c01b5b63e"
+   },
+   "اظ": {
+    "count": 3,
+    "bytes": 3539,
+    "sha256": "54d9c6d08423652eb02e9097cef6f7acae7f9b112f467775e1f94a83e3fe90c9"
+   },
+   "اع": {
+    "count": 83,
+    "bytes": 89923,
+    "sha256": "3a22fd1838dad666b2f4dc6aec0d1e26c33631e9458defb6fa2ffee9c40cf846"
+   },
+   "اغ": {
+    "count": 21,
+    "bytes": 21524,
+    "sha256": "33a7e1a8c73507ce441082b355c4e4d156cb066ded98bf01eb662d8592504dfa"
+   },
+   "اف": {
+    "count": 81,
+    "bytes": 84467,
+    "sha256": "b9a916074f5e1c65d5372fd772bc474a8ec4fc3b75cabd61b3a944f6f17f9655"
+   },
+   "اق": {
+    "count": 52,
+    "bytes": 56446,
+    "sha256": "0ff3b265cb0b8ea2e16928172e47f56843dbcd3ee6211a71b19c09a592505396"
+   },
+   "اك": {
+    "count": 46,
+    "bytes": 50267,
+    "sha256": "c90b066cc4ba5afad462d4d8812f8968fdee5004629e5de9c317c2d222f05d82"
+   },
+   "ال": {
+    "count": 1462,
+    "bytes": 1567571,
+    "sha256": "a97d4fe875e3e9471be4f58e273b51f2567ef836745712541d140cb4a99b0897"
+   },
+   "ام": {
+    "count": 100,
+    "bytes": 104435,
+    "sha256": "a54a7a98f51b0856e382adc38c6c46dc9c023ce019312e5d81e9fdcc56c5866e"
+   },
+   "ان": {
+    "count": 166,
+    "bytes": 177462,
+    "sha256": "fc82dc4732cb620b116bd1a47c44e060bf1d8d17d89c7ad59d2796c8de7e0255"
+   },
+   "اه": {
+    "count": 43,
+    "bytes": 46803,
+    "sha256": "db92f84feb6d7d6f4164723979242d93ae31b11d5f089df57b0b7e0cf791cfef"
+   },
+   "او": {
+    "count": 78,
+    "bytes": 82765,
+    "sha256": "453cbe4724ea29282996129408a7f97efbc5f82e421dabf1dd4e6256df66fc4f"
+   },
+   "اي": {
+    "count": 63,
+    "bytes": 66014,
+    "sha256": "47e336bf6e8c6b9c3e9fec048b00523ca132e778f3659ba9d6c5a2c2957b281e"
+   },
+   "بئ": {
+    "count": 3,
+    "bytes": 2968,
+    "sha256": "2613faf03659b51a6c688fb507d03ab60eed9244cd2ea602809b015411587a83"
+   },
+   "با": {
+    "count": 300,
+    "bytes": 312164,
+    "sha256": "4850ada4bddadab94a68108d8fa6e36ccb396d8a40253152bee8fa3a83d57d22"
+   },
+   "بب": {
+    "count": 22,
+    "bytes": 22502,
+    "sha256": "13964420fc2897e22dcb7d5999c0c6d57d12119db7c0f7b0107a412b4c14458f"
+   },
+   "بت": {
+    "count": 5,
+    "bytes": 5466,
+    "sha256": "79a2173289e93f7c5feacb47944df46711004b53df9537432ca7ef7dac7f90eb"
+   },
+   "بث": {
+    "count": 7,
+    "bytes": 7293,
+    "sha256": "606735a40aef216f266cdb57c169caa247b7c5ccb84bd872d715abfb5eb97ff4"
+   },
+   "بج": {
+    "count": 13,
+    "bytes": 14015,
+    "sha256": "29262e6cf15b826df9b7af12b80ce0d527818dcbf4e5678898d9f2e3aa0c9ee3"
+   },
+   "بح": {
+    "count": 16,
+    "bytes": 17401,
+    "sha256": "5b0824a04e7a8b82a8cc13ea1f06f75c1da2ee61199e3b77da9947b70f5d8978"
+   },
+   "بخ": {
+    "count": 22,
+    "bytes": 22590,
+    "sha256": "5087b637acab2fa0982f7e880719c78c5a34816d43598f9ad4eea1865d908c09"
+   },
+   "بد": {
+    "count": 21,
+    "bytes": 22488,
+    "sha256": "e5ea3fa62963c74424347332f32e0b3986509a6824fea7f50288329b3d46111d"
+   },
+   "بذ": {
+    "count": 11,
+    "bytes": 12204,
+    "sha256": "76c9089c3cb472b5cb7d6155e1d6f9698fe99f1c9247038872dfbe9615919006"
+   },
+   "بر": {
+    "count": 62,
+    "bytes": 64218,
+    "sha256": "ef713b13a143e79ea1299dbae283cf8d1a2a1e11aab501a8cd1e397f15bfe0a3"
+   },
+   "بز": {
+    "count": 2,
+    "bytes": 2276,
+    "sha256": "bdf3ca1c7c4c0456d2d29711cd2037f49c7811dd16601cabfa8a7d07dfc9ff85"
+   },
+   "بس": {
+    "count": 27,
+    "bytes": 28314,
+    "sha256": "07fb8cb695533b90c37ac5f44011d526959e6c8041927cc83dbbb79de7abacd7"
+   },
+   "بش": {
+    "count": 20,
+    "bytes": 21143,
+    "sha256": "ec433c4ad60e52ac2696ac6c25fe727737738064d1875ceb19ec1f49956c443e"
+   },
+   "بص": {
+    "count": 15,
+    "bytes": 16765,
+    "sha256": "ee5de01464ad7d8c4da1699240c97e691b5f78345369a152c67a05463eb2ddfa"
+   },
+   "بض": {
+    "count": 12,
+    "bytes": 12006,
+    "sha256": "3ea3f7a42af7a33c89328e1da28631844337b393de7f78f13326bb24626eb661"
+   },
+   "بط": {
+    "count": 20,
+    "bytes": 21581,
+    "sha256": "0f79e3f672a633d402108673a9c8d8ef6bfe6d701fdf244fb5da9f09743e8e6e"
+   },
+   "بظ": {
+    "count": 5,
+    "bytes": 5263,
+    "sha256": "ef02d777a7c2a324b1c9ba503a48278a12f896b1859c992bd67d11ff31886900"
+   },
+   "بع": {
+    "count": 63,
+    "bytes": 70588,
+    "sha256": "22a621ce5d511ffdab674b0510e1014fad51776d68708120921121d88d27c762"
+   },
+   "بغ": {
+    "count": 16,
+    "bytes": 17063,
+    "sha256": "a3217aecd9edf4c34d196b5995ea311cfb26d3920aa716a634b13eee105cee13"
+   },
+   "بف": {
+    "count": 7,
+    "bytes": 6601,
+    "sha256": "c91843e8ff1b4b903406b61acdc17becf82d6d646f547740ed65ab110a5fe33e"
+   },
+   "بق": {
+    "count": 24,
+    "bytes": 25447,
+    "sha256": "2da91708bd8ee6c0d6835079c3e3e6af85641e22b875c9d21a5cfa542d19c121"
+   },
+   "بك": {
+    "count": 25,
+    "bytes": 25687,
+    "sha256": "49da0f7323107e19d073f0b1bce5a5b593f5ab0c7cdfd54fdfe436288cd4784c"
+   },
+   "بل": {
+    "count": 28,
+    "bytes": 29880,
+    "sha256": "938b5c63f51a69ce4285059f22ee4e254478adeff606bda02e67d6b2846e0139"
+   },
+   "بم": {
+    "count": 43,
+    "bytes": 47178,
+    "sha256": "6664ce328ec9966fc0e5181577013fb024615bbe43014b1ec467e5f6bb4cdeec"
+   },
+   "بن": {
+    "count": 38,
+    "bytes": 39691,
+    "sha256": "6fc60c5e8223c0df86957f240eca50a1f6aa5c10564094cc9d7571501350f184"
+   },
+   "به": {
+    "count": 19,
+    "bytes": 19934,
+    "sha256": "bec3c40b94722aa916020ff9f5098c82b04c45363cb0a6e7e90e2025b14c4f1f"
+   },
+   "بو": {
+    "count": 16,
+    "bytes": 16494,
+    "sha256": "dbd7e671c1983bc313197b1cbcfec891dd94415f8af434e6bd9929e19ee4b898"
+   },
+   "بي": {
+    "count": 44,
+    "bytes": 50581,
+    "sha256": "2c8bafdbff422fbe1f020c6e3b8cf5c2ef15ecfe8d530b1515ac664dc3334807"
+   },
+   "تؤ": {
+    "count": 19,
+    "bytes": 19549,
+    "sha256": "c5d73f18c04035067fa7c88e95e412b8c34e28ce8f3735269dabe31773930288"
+   },
+   "تئ": {
+    "count": 1,
+    "bytes": 964,
+    "sha256": "8a5c8b12a36044cc679a4ef84461fee8dbf3daf850fa241a039106e80c39af6d"
+   },
+   "تا": {
+    "count": 49,
+    "bytes": 51061,
+    "sha256": "ae21abf5bf49c0d45cf68701a43dcad2d189c745dfba8121c5491d935c407d90"
+   },
+   "تب": {
+    "count": 70,
+    "bytes": 74437,
+    "sha256": "36c72595ed00a9a9aed5608a65bd986212ac4b5f68bbaf90601b7b4c2b4cb6d7"
+   },
+   "تت": {
+    "count": 39,
+    "bytes": 42066,
+    "sha256": "68259ac8dd357d380fe8cdef25b42825b60b3e1ecf8ed5676d4326edd29d1582"
+   },
+   "تث": {
+    "count": 4,
+    "bytes": 4502,
+    "sha256": "a8a808b70a21f486331cdc34177bc7ad4db0c04648c7982a3f160a204bc791a8"
+   },
+   "تج": {
+    "count": 35,
+    "bytes": 36463,
+    "sha256": "3dadc2c23498b1853b423e1e2d784f2ba36d44509f0c72ab20fc5207cc4e3d48"
+   },
+   "تح": {
+    "count": 66,
+    "bytes": 73221,
+    "sha256": "05ff68750c2c26a2004d84de138254d6a126b130e19cf0c28d59d9f550e8b905"
+   },
+   "تخ": {
+    "count": 54,
+    "bytes": 59062,
+    "sha256": "7641eeb041efe4fa983f2da709f8c4d1bb2e65749b7a1e65316c35be9b6212a6"
+   },
+   "تد": {
+    "count": 27,
+    "bytes": 29870,
+    "sha256": "01bd076e04fefb001e538b6a263c0faa3f0d75b2fb61d3ea71197861c3a4993c"
+   },
+   "تذ": {
+    "count": 16,
+    "bytes": 18046,
+    "sha256": "fe6f5728899aa97f6d1ef5241a0eb02a1d75b5f8185cd68ad7fee53ed5a495f2"
+   },
+   "تر": {
+    "count": 82,
+    "bytes": 85689,
+    "sha256": "1d7b3633d8f48bd4cda0c4e76cc7a8db0bc3ed45716571622bd1ec4ca0452828"
+   },
+   "تز": {
+    "count": 16,
+    "bytes": 17359,
+    "sha256": "4a2c0bb2ca804d9fb18d933dda388a54829a77fae53ad9be3900910fff764185"
+   },
+   "تس": {
+    "count": 81,
+    "bytes": 85745,
+    "sha256": "1017f0c7597af9f041c74a834e13ebfcb8ec823c92fc12856fce45d7085c4b19"
+   },
+   "تش": {
+    "count": 25,
+    "bytes": 26624,
+    "sha256": "6a0fc67699583a195f762769d8577c6ace1fdfabc3be2694aa41e3d5699d6b7e"
+   },
+   "تص": {
+    "count": 32,
+    "bytes": 35045,
+    "sha256": "65c02ccca56069e270fd335b35cf4f521a6a9c61d216c60719339eaf203e6c68"
+   },
+   "تض": {
+    "count": 15,
+    "bytes": 16740,
+    "sha256": "39b0ad3bc710d29716a4b224053e9028c9fd0f454d52f4935e73efd959ad5754"
+   },
+   "تط": {
+    "count": 19,
+    "bytes": 20272,
+    "sha256": "fc9b3d929b04d04f9809d6c86e8a2f20d1932bd9312d0651bb4c84e3c3289d2b"
+   },
+   "تظ": {
+    "count": 10,
+    "bytes": 10119,
+    "sha256": "df9f424fafd48244d1aa93b1de859844edc68abcfc6673f973bec1843fb07924"
+   },
+   "تع": {
+    "count": 58,
+    "bytes": 65398,
+    "sha256": "c0b3ef8b34e763d7cde92281273b61a4d72a4e27f719047e38949a96f4165fc9"
+   },
+   "تغ": {
+    "count": 14,
+    "bytes": 15010,
+    "sha256": "df757ce46ea7d0ba87fabddfa6d9998cb2be42c7f01f476719c3daef3dcc637e"
+   },
+   "تف": {
+    "count": 43,
+    "bytes": 46475,
+    "sha256": "255ddc553125603f390018e14942de1f3b7fbecfda00e83906b17a81e5620587"
+   },
+   "تق": {
+    "count": 66,
+    "bytes": 71870,
+    "sha256": "3240c3c8067f116b909967bd8d1d3cf95b0bfb4f4d1a21d440472e86e3aed459"
+   },
+   "تك": {
+    "count": 31,
+    "bytes": 35652,
+    "sha256": "71222b24dcc3936b9c40b99cc532c3d2cd68161e54a9c639a092da1cbb1111a5"
+   },
+   "تل": {
+    "count": 32,
+    "bytes": 33404,
+    "sha256": "3848a69488bce0c8b38d0310cba7dec33b6ef5bbc2a0dc0fae4943c883ada4be"
+   },
+   "تم": {
+    "count": 41,
+    "bytes": 45534,
+    "sha256": "878a3dce41bbb0e547cc9c6e09a30539be5dbd0c01a8ff2c2e3c81d94a083b33"
+   },
+   "تن": {
+    "count": 64,
+    "bytes": 69571,
+    "sha256": "3934bc951e66c5f9705e774d8a46ebbce00940c8d1c2d107b9f5ee1dfdb17312"
+   },
+   "ته": {
+    "count": 8,
+    "bytes": 8953,
+    "sha256": "64f1c83d01ccccbf6464bceea7d65b5e8a6d81ab49bd08fecaa03f49e27f6be8"
+   },
+   "تو": {
+    "count": 41,
+    "bytes": 45591,
+    "sha256": "9b7bab3c5e492c987a42fc4d9b7a8115bd462f11bbca617a9cfba5aa38db382a"
+   },
+   "تي": {
+    "count": 3,
+    "bytes": 3147,
+    "sha256": "69e922ebb01f1f88b2643c9f11dfca244c95b2f6c82d04bf1bd395c6b2549cf1"
+   },
+   "ثا": {
+    "count": 5,
+    "bytes": 5449,
+    "sha256": "66ea985efcb15e3acea12bb15a4d126f4133120563484bac401e626f54dabfa1"
+   },
+   "ثب": {
+    "count": 5,
+    "bytes": 5083,
+    "sha256": "85a3590c0a97999cf036a08c9fcad2283f28e8a88ccfed53c5b603822e5f4f76"
+   },
+   "ثج": {
+    "count": 1,
+    "bytes": 1170,
+    "sha256": "29dd94f00fd7908246883b8e6d3387c0cfb3c92e264013709f3e1313f8495720"
+   },
+   "ثع": {
+    "count": 1,
+    "bytes": 1167,
+    "sha256": "e2b2fc30aaab4654e18eca0945e2aaf832e8912026d586a633d06bae0f56cf49"
+   },
+   "ثق": {
+    "count": 5,
+    "bytes": 5643,
+    "sha256": "a7fd7264df33a3954d4f564f06d8118f66e1cb21e40fa7dfc05d86116e071099"
+   },
+   "ثل": {
+    "count": 11,
+    "bytes": 10728,
+    "sha256": "dffa41ed816b0a5d9ba1741b7a454eca1f9a5859aac9d9ec9ef1b9aab21d19c1"
+   },
+   "ثم": {
+    "count": 13,
+    "bytes": 13192,
+    "sha256": "9b7435710d6cc0c430bed4d10d4393d3b8eb34ac07c73eab4b476f4df2f8ce42"
+   },
+   "ثو": {
+    "count": 3,
+    "bytes": 3383,
+    "sha256": "5b8a33d497ad51bf30e4962559dbe10c74bb18f17dfbb1b8972617cea7f72bd1"
+   },
+   "ثي": {
+    "count": 7,
+    "bytes": 7413,
+    "sha256": "2bef97267e31092f1cf85896958f09b007985ce21e65b4ceac32edaa4edd9399"
+   },
+   "جئ": {
+    "count": 14,
+    "bytes": 13438,
+    "sha256": "a6192c27445e98239fdfcca9b268d80f28d4d1458d576c71a15943a8f43b3fcf"
+   },
+   "جا": {
+    "count": 43,
+    "bytes": 45170,
+    "sha256": "e4a3201d1fd3f82132a5f31ced8f0e2009805f979637f8afe0c09f0cb8e965f0"
+   },
+   "جب": {
+    "count": 7,
+    "bytes": 7915,
+    "sha256": "2410217e822a3083787ccb157f40eec1d7e337103dd7c4425d721dfe2b89dbf3"
+   },
+   "جث": {
+    "count": 2,
+    "bytes": 2081,
+    "sha256": "7217d1d8c67efae99d268e435d9fce7873aa40c12523cdb10d5b223cfe27c7b6"
+   },
+   "جح": {
+    "count": 2,
+    "bytes": 2245,
+    "sha256": "39cfcf1eade5c06f65610a042e834e6b877d41c90cc7371f22b28a7d54c2a9b5"
+   },
+   "جد": {
+    "count": 13,
+    "bytes": 13413,
+    "sha256": "9f5dcff10b29c8ba0ed70aca03296294a6144829a068946a4e1545331e892061"
+   },
+   "جذ": {
+    "count": 5,
+    "bytes": 5093,
+    "sha256": "240d4f7bdb953df1101725b23ff322a5f38ff98854a2f9356ff8e69c24eef6ef"
+   },
+   "جر": {
+    "count": 5,
+    "bytes": 5536,
+    "sha256": "181b9d5191c8419616c8ace4886f35c2ab9a0936d0ff98e85a5b94d5c1347630"
+   },
+   "جز": {
+    "count": 12,
+    "bytes": 12375,
+    "sha256": "26d96e3d57d165ac655140c7f6f993f1ae642731cce5f9cfe13984af07cc50cb"
+   },
+   "جس": {
+    "count": 1,
+    "bytes": 1226,
+    "sha256": "94334ef5e07856972b1a2625c1d0b8c8e91c6f01816aa1e6c7b6dcb818c8cb34"
+   },
+   "جع": {
+    "count": 19,
+    "bytes": 19582,
+    "sha256": "b3ed96798ae4d9737b69d29d9a7a39fd9a5e23890c3ccc2bb36a3fd4f49882b6"
+   },
+   "جف": {
+    "count": 1,
+    "bytes": 1052,
+    "sha256": "287f9195ddd79efd46e7a11a867d650097f6cfe77a1035331dd8f42741a03067"
+   },
+   "جل": {
+    "count": 9,
+    "bytes": 9198,
+    "sha256": "aa63658193951f1e4f114e4ca042a3dae30f5b9d94ea605a037a3f81b7e68faf"
+   },
+   "جم": {
+    "count": 19,
+    "bytes": 20131,
+    "sha256": "eed9448739616c544deace2a084ac5925d1dcb09dcaa2112c843b89c221c6257"
+   },
+   "جن": {
+    "count": 25,
+    "bytes": 27868,
+    "sha256": "ffa2e0edad6a79048cb813439c064b5a77e3afde002f25e2f92446e86b744d40"
+   },
+   "جه": {
+    "count": 14,
+    "bytes": 15203,
+    "sha256": "c31129ec36a9ed4ac99436f7a12e4bb7464c04adfc0b5bba914119d2c43934f4"
+   },
+   "جو": {
+    "count": 4,
+    "bytes": 4402,
+    "sha256": "6d29a6df810bbc88f143a69ba10706a40766e4c39f2442ce08dd6c8e498d7ae6"
+   },
+   "جي": {
+    "count": 3,
+    "bytes": 3349,
+    "sha256": "11e3e8c548273751b86a110ba36865b28c9860adca3343b9a646c3f4068c257c"
+   },
+   "حا": {
+    "count": 27,
+    "bytes": 27378,
+    "sha256": "fcbe6839d7bdc4559c1c41f16c79832745ca864039bc71dd9e3593b21a6a699f"
+   },
+   "حب": {
+    "count": 8,
+    "bytes": 8903,
+    "sha256": "3aaa9900fa45f645ed1022652ff0bb0de52112ecaa46c09b48f2db2d598ab07f"
+   },
+   "حت": {
+    "count": 2,
+    "bytes": 2581,
+    "sha256": "c5252cd7f0bb4fe641ec4513950ee719f686132dcdd376866a5178691c6fd05e"
+   },
+   "حث": {
+    "count": 1,
+    "bytes": 1144,
+    "sha256": "54fe6d7ce019943804a5133a933e18c6316fc87295a38cef7fa3277a90b93bb1"
+   },
+   "حج": {
+    "count": 13,
+    "bytes": 14187,
+    "sha256": "03cc27b6f31c0b047cedf6363ce3da4a2690efe77b4fb8d9d3e45acb6f847cc3"
+   },
+   "حد": {
+    "count": 9,
+    "bytes": 10126,
+    "sha256": "1eee9ad986953f213456633379a96ecaf07fb7e9d27ec0a3f28723387a675d54"
+   },
+   "حذ": {
+    "count": 4,
+    "bytes": 4273,
+    "sha256": "4e74d899e112551174b43cfb12164adfcfc43fddba41507ac87d7cc222bb033d"
+   },
+   "حر": {
+    "count": 25,
+    "bytes": 27844,
+    "sha256": "5c241d737f3c650e0d5adf04979b7a52c6ac00187560a195dd518b7903409447"
+   },
+   "حز": {
+    "count": 3,
+    "bytes": 3326,
+    "sha256": "75fc6a785c15cda9b8fd58d6c31770b15ada737006e55ebf6593cf35da16a3e0"
+   },
+   "حس": {
+    "count": 36,
+    "bytes": 39427,
+    "sha256": "891aef3be3f833240392b7556c9edc110767ce93c43336861eb5f50daeeca560"
+   },
+   "حش": {
+    "count": 5,
+    "bytes": 5219,
+    "sha256": "e49a83d6455c930af30dbcdf3a575510bc00c511a75f33cb8608985f93991687"
+   },
+   "حص": {
+    "count": 8,
+    "bytes": 8759,
+    "sha256": "58ab2f05389488395aa5b14a500bafea45604dcf12eeb4690a7c98505b5c2061"
+   },
+   "حض": {
+    "count": 2,
+    "bytes": 2250,
+    "sha256": "5ec488d52e8542869a6b5e7146e786dbb2289f117fe8b80e6c193a831e19c7fa"
+   },
+   "حط": {
+    "count": 4,
+    "bytes": 4018,
+    "sha256": "23ef6b4f062cb80f40d04761545e61f8f34dac9a6b50d4f305eeaf60c3605392"
+   },
+   "حظ": {
+    "count": 2,
+    "bytes": 2218,
+    "sha256": "81486ff43030639edd8f66cf8f36b32458cf68346d32078e9a129d0ddf3ebcf4"
+   },
+   "حف": {
+    "count": 13,
+    "bytes": 13539,
+    "sha256": "abd6db88eafde09ff41c09d2e10ac15bd38e947dd5d4c9d9fabfb193a29ca5f0"
+   },
+   "حق": {
+    "count": 6,
+    "bytes": 7089,
+    "sha256": "cddc20fa8d0bacffaacc379968992a26ca3593895b10978e45ee4a6ee716c8f1"
+   },
+   "حك": {
+    "count": 7,
+    "bytes": 8447,
+    "sha256": "bfaaeb0d990035f699949b7f02ac8290038474afe3f3727af917e39a09a73880"
+   },
+   "حل": {
+    "count": 13,
+    "bytes": 13682,
+    "sha256": "0f636ce9ec97524b59ada90cde91721ed163ab43852fe4764b2602dbdfdd0bb5"
+   },
+   "حم": {
+    "count": 23,
+    "bytes": 25262,
+    "sha256": "a04b3b378ac0606aec0b695bae414fa87607043092dda314bb7f3f153ed67da8"
+   },
+   "حن": {
+    "count": 4,
+    "bytes": 4481,
+    "sha256": "957f2a7863d6124dcdc50481b5b639984ccec38faba7d2bac52df805660cbe29"
+   },
+   "حو": {
+    "count": 11,
+    "bytes": 12407,
+    "sha256": "fea46bcefe23a06b7b21266e32ad8b3e8f3d10ee2ccc152c2d70c9245e9d4abf"
+   },
+   "حي": {
+    "count": 15,
+    "bytes": 16832,
+    "sha256": "60d1a9297a54796394fe37ea801d42533f7db18ab246c05bc89b120dc539cf4b"
+   },
+   "خا": {
+    "count": 39,
+    "bytes": 39683,
+    "sha256": "336877517ae4ac064a4a7bc529cbcfb6f9fbd3d749b9eb74a2d9b1862a3fa1e9"
+   },
+   "خب": {
+    "count": 8,
+    "bytes": 9233,
+    "sha256": "f4068c8e46cb89f3db5a0f2eb303a8f019b9622c0a1e5bf58df40f2d8ca2ea7b"
+   },
+   "خت": {
+    "count": 4,
+    "bytes": 4020,
+    "sha256": "f9f9830522137793a1418ad9ebf06abdd75ecbd17331f2068d59d210e0f944c8"
+   },
+   "خد": {
+    "count": 2,
+    "bytes": 2035,
+    "sha256": "d10cf932a5f12b85246a93c1d32730c162760b8a9451174913726e9bf9860fd5"
+   },
+   "خذ": {
+    "count": 5,
+    "bytes": 5246,
+    "sha256": "46a658dc4b24a2973194f1682fb37a1bdcbb67c7606e055eb6e5996f24d83372"
+   },
+   "خر": {
+    "count": 11,
+    "bytes": 12149,
+    "sha256": "ffd4b6c2885278030fb62f1c60b89f9bc8039da0d0f9e1db1ef7ce17b6393b0e"
+   },
+   "خز": {
+    "count": 4,
+    "bytes": 4495,
+    "sha256": "6f3c5db595f38543385129fb667ff4268b14e1fc31e4f9c9e0fa78ffd6230607"
+   },
+   "خس": {
+    "count": 8,
+    "bytes": 8586,
+    "sha256": "9f3c0bb2820dea46872c80fd49ec8af3c862b37a79b31b15b472eddf1f4007ac"
+   },
+   "خش": {
+    "count": 10,
+    "bytes": 10498,
+    "sha256": "d558ee89482f2de8f8e504f5aa9308cb02708a68fe29c32978b4421837c62c01"
+   },
+   "خص": {
+    "count": 5,
+    "bytes": 5598,
+    "sha256": "c35f7750b2ee042fce943769e6771570e25df6798e24e0a4a5509ff7dd741f53"
+   },
+   "خض": {
+    "count": 3,
+    "bytes": 3252,
+    "sha256": "258b88105caeca1d1129914a9822663cbbbcf99b5679a4b3e697ac377e76d76e"
+   },
+   "خط": {
+    "count": 28,
+    "bytes": 25967,
+    "sha256": "9db37c69e889a20f5eb047b7b70079015741fe9d325543906e0987f480813d79"
+   },
+   "خف": {
+    "count": 8,
+    "bytes": 8923,
+    "sha256": "ad44e2b203c17e6749a620305359ddf72ab3488518a88ac751865b8b02314d37"
+   },
+   "خل": {
+    "count": 62,
+    "bytes": 64235,
+    "sha256": "2bec109207673aacecaad6f4410669076c765527fbbf921dabdbc60686368f5f"
+   },
+   "خم": {
+    "count": 7,
+    "bytes": 7466,
+    "sha256": "59622eb5730ec9cb33b6e8fec6c61d0ab4a09cdce169fb59da783b785171007f"
+   },
+   "خن": {
+    "count": 1,
+    "bytes": 1152,
+    "sha256": "b9171cbf4fda461827e419611d0be6b2fbe5566159fade72997f4749185c777c"
+   },
+   "خو": {
+    "count": 13,
+    "bytes": 13667,
+    "sha256": "88cce39b796ff60f1300e03f63758d521ed487f2d3f947d7d5bd19d187e00ab2"
+   },
+   "خي": {
+    "count": 9,
+    "bytes": 10329,
+    "sha256": "bfed19fd5480875404495de7b7ae03fb024738f22ec9fc1411b2b21718364456"
+   },
+   "دا": {
+    "count": 23,
+    "bytes": 24882,
+    "sha256": "96f9328556af14e58569bd4c8f9c062c9c28bdc212f02f6fefe227254df315f3"
+   },
+   "دب": {
+    "count": 2,
+    "bytes": 2226,
+    "sha256": "726fa18d15e7a5f9fa1dc709c4f38448f4425317428e0c60e52ebea56d58f18a"
+   },
+   "دح": {
+    "count": 3,
+    "bytes": 2916,
+    "sha256": "72313c7abb8365ed2654daf4a581ceb06924463970049695f63075caccc7d732"
+   },
+   "دخ": {
+    "count": 12,
+    "bytes": 12813,
+    "sha256": "42b4b335495e8896d024dd41729d122de7aac9cf9a3e50b053bc8ccd2ba2f7f1"
+   },
+   "در": {
+    "count": 9,
+    "bytes": 9219,
+    "sha256": "11ede9464949f8c5f87fa220e3fff17775758554aa78cfa52635cf2ecacd43d4"
+   },
+   "دس": {
+    "count": 2,
+    "bytes": 1813,
+    "sha256": "2f7abd5d839976ede28fb816d3e929675fb1906e6565254d74f1a7000686faa0"
+   },
+   "دع": {
+    "count": 24,
+    "bytes": 25778,
+    "sha256": "9f599e77cde9c3a0537ca022153e39d12cbf6ed37fd1c16299341350e560dfcb"
+   },
+   "دف": {
+    "count": 3,
+    "bytes": 3227,
+    "sha256": "cd76876a87acffd6b6b06217f8fa18a7a0e1157f0d0829f38eddced493bf59b5"
+   },
+   "دك": {
+    "count": 4,
+    "bytes": 4377,
+    "sha256": "8964e77cd64d11e305d36761ff90f74a6fc196cb0daa65ffb6cacf964c88c881"
+   },
+   "دل": {
+    "count": 3,
+    "bytes": 3327,
+    "sha256": "b746334ddd9a82c97b9e2b4f40e980c9b4847fa78397411e530404bba584e63e"
+   },
+   "دم": {
+    "count": 9,
+    "bytes": 9299,
+    "sha256": "05174427206c6de36c7b6461ffb6251acfbab5d174bf779c5df20314e597a44f"
+   },
+   "دن": {
+    "count": 1,
+    "bytes": 1116,
+    "sha256": "0ad52ac7f5637eb62c60d50546963550950643f7627830c0a56ed589db0d473b"
+   },
+   "ده": {
+    "count": 1,
+    "bytes": 1164,
+    "sha256": "5fb2bf6d7880f63dcda5065e977879dd2933d50b3263e37cc59e2bc6de7737ac"
+   },
+   "دو": {
+    "count": 10,
+    "bytes": 11789,
+    "sha256": "771edf15c6c94e2565ff7be4582fe25f6a16c1a56b240678a7080bd789efb590"
+   },
+   "دي": {
+    "count": 13,
+    "bytes": 13359,
+    "sha256": "f144605d492ccbd459b9b6325156a95f4f2d140c87207cd5af7839b763b4aab5"
+   },
+   "ذا": {
+    "count": 6,
+    "bytes": 6850,
+    "sha256": "d8389288042113dc696144f2b68a11a2a6e7b95242c33bdd0e794b609ad6ac3e"
+   },
+   "ذب": {
+    "count": 2,
+    "bytes": 2223,
+    "sha256": "07262de6ca36f9d04a25cda5bed31469b142e64ea97792cfaf2c63d7e01de6d5"
+   },
+   "ذر": {
+    "count": 20,
+    "bytes": 21995,
+    "sha256": "9532f9cb81c8182c717cba85c2eb56f6048a2e0eb92c865887c584dc6fd26693"
+   },
+   "ذق": {
+    "count": 1,
+    "bytes": 1111,
+    "sha256": "0d19f5d742b24bdd8f11314f9838a755a734557409588f6502a7806199e8e766"
+   },
+   "ذك": {
+    "count": 17,
+    "bytes": 18498,
+    "sha256": "99fac96cafe25fe478bac287108a40b5f5fce343372a01554f6157ce57f67eea"
+   },
+   "ذل": {
+    "count": 7,
+    "bytes": 8227,
+    "sha256": "6600de6e2713d3aa202ab6f3d98cad2768bff4d0bc63165174bca4cf2a7c2ced"
+   },
+   "ذم": {
+    "count": 1,
+    "bytes": 1128,
+    "sha256": "91b42bc2eef34abd66e262c8f0057134029f446c4c04eb295bcf20133b6033d8"
+   },
+   "ذن": {
+    "count": 8,
+    "bytes": 8907,
+    "sha256": "89d56e327aa91278ac7b7e1b3b0a3d69905d68a9a8a216fbd3fa881bebfd90cd"
+   },
+   "ذه": {
+    "count": 6,
+    "bytes": 6735,
+    "sha256": "fa516d0e5f02b99f34083b9da9d578a822580a76ad327f47c37dd29e36bfcf70"
+   },
+   "ذو": {
+    "count": 6,
+    "bytes": 6363,
+    "sha256": "17f12ec633d5489c4526132e6bbff3a2e3c98a8f8bac3a0dd1c56b7bbce7c079"
+   },
+   "ذي": {
+    "count": 1,
+    "bytes": 1224,
+    "sha256": "468cf986a2184c26e0887c04be626440b281e59939b5c9a77832c6b9076df425"
+   },
+   "رء": {
+    "count": 10,
+    "bytes": 9267,
+    "sha256": "3d18af71e7db2ef47f3f84f6ab75ccbf198795c4be5172b5bdcf84b51df268f2"
+   },
+   "رؤ": {
+    "count": 2,
+    "bytes": 1781,
+    "sha256": "1e684ef9a01306112d2199b65b419f3cee69935f2dae85400678699c441e572d"
+   },
+   "رئ": {
+    "count": 1,
+    "bytes": 1059,
+    "sha256": "b078de09c4fa75bb4ec4d4f4f1a6859993ca2f20637e0e604105249c85566bcc"
+   },
+   "را": {
+    "count": 39,
+    "bytes": 38898,
+    "sha256": "6771b3a659800ead2d2cb166ef8569d09ef1c76549f5d6aebf7a61781e6cbe52"
+   },
+   "رب": {
+    "count": 20,
+    "bytes": 24394,
+    "sha256": "e13fe9d8a1ebc9ac10dfa3c5307bba377351f194ecf30e6e17663a6eb4937572"
+   },
+   "رت": {
+    "count": 1,
+    "bytes": 1129,
+    "sha256": "6124167b21d188fc39cb6170f512128e8259239f81220a23fa92c2bc05d9daa5"
+   },
+   "رج": {
+    "count": 25,
+    "bytes": 27693,
+    "sha256": "e86aec27d0de3df08e5d4b749d84ca3bd9aa5e4dbbd175dc76c26c0c1c07d082"
+   },
+   "رح": {
+    "count": 19,
+    "bytes": 21992,
+    "sha256": "e778f6ff0d200f210d2c9b8d5a43790ffa0cd5d12312d278d35912c38a69c97f"
+   },
+   "رخ": {
+    "count": 1,
+    "bytes": 1139,
+    "sha256": "83b40c51f4e855a1da1e0673fbe905c63e1fec0500d41c802c71a635a501fe95"
+   },
+   "رد": {
+    "count": 12,
+    "bytes": 12620,
+    "sha256": "eeed556a380556f435ba3efda6c2cbfc365758031758a517fb0943de98016eaa"
+   },
+   "رز": {
+    "count": 15,
+    "bytes": 15790,
+    "sha256": "7a686e914e5999ea83df772107d79a42aaea827b269d50f1e5fa48468459663a"
+   },
+   "رس": {
+    "count": 19,
+    "bytes": 21776,
+    "sha256": "e2ebce56e1b0bcf91ed7d1bb18e63654dfb3868a69d70015b9e4031aeefb0ac9"
+   },
+   "رش": {
+    "count": 3,
+    "bytes": 3380,
+    "sha256": "8bc3756eea476a56bf9e822d45005453bd5cf5c23cf9663d2918297335b2de83"
+   },
+   "رص": {
+    "count": 1,
+    "bytes": 1208,
+    "sha256": "b16119db8d0c6f61eae4fb3037fafaf976cd10a0c3b9b90207a766c36f517d7c"
+   },
+   "رض": {
+    "count": 8,
+    "bytes": 7561,
+    "sha256": "83462224fd65720558f74ab7f54b231c8b7f4b595c154c2b0cbd701f88e48285"
+   },
+   "رط": {
+    "count": 2,
+    "bytes": 2208,
+    "sha256": "a282134882c5b2ec93c99bad75d2c357ccbdb0c391b8f39dee522ff139d9ff43"
+   },
+   "رع": {
+    "count": 5,
+    "bytes": 5141,
+    "sha256": "8705e958efe5c76ac873b45c9b518f0bd7d0c92a0fd1719fabf0a2a1cede8d63"
+   },
+   "رغ": {
+    "count": 3,
+    "bytes": 3224,
+    "sha256": "418083602296459f901c14b54ca52f59a1582f632ab3f1a6814903cde2e38225"
+   },
+   "رف": {
+    "count": 8,
+    "bytes": 8712,
+    "sha256": "f873656595ec8c29059e21a7dcf6a9cd540fb824621b1feb76e294a5c4bda318"
+   },
+   "رق": {
+    "count": 5,
+    "bytes": 5543,
+    "sha256": "8f27dfdbe565a53ace670cb6480dbf61a63e295d8e1a80db38fec49aee0d2a82"
+   },
+   "رك": {
+    "count": 11,
+    "bytes": 11964,
+    "sha256": "7a16105ffd6335fbdb8600d7141237cbeca6d43dc4913a78fb8c56c0beade355"
+   },
+   "رم": {
+    "count": 5,
+    "bytes": 5425,
+    "sha256": "e05464d07396db8d99696bd97d6a90fc55408f4bcd762d79a03a59b883993e4b"
+   },
+   "ره": {
+    "count": 7,
+    "bytes": 7704,
+    "sha256": "bfc008252e3ebfeb3155db7d8e32fdc21655c0007c9345ff16fd50ceb4329fa7"
+   },
+   "رو": {
+    "count": 15,
+    "bytes": 15464,
+    "sha256": "b3f854dec6d6560a6fbe178be78c8f476728c42ba2ea699e82e2c2477dcc68ff"
+   },
+   "ري": {
+    "count": 7,
+    "bytes": 7831,
+    "sha256": "4d95f6c845a94c24a0e0af95388ec5ee23e18069b90c43ef089553048e3582d5"
+   },
+   "زا": {
+    "count": 13,
+    "bytes": 14319,
+    "sha256": "90705e33cf322b3323cb15e89b0b7bcc22a7e1438f02508c8c9cecb2cb7fe8c6"
+   },
+   "زب": {
+    "count": 5,
+    "bytes": 5530,
+    "sha256": "877d341f029ff709191fcb6bd41ddad3c109b62fa040ae894150943536d950fc"
+   },
+   "زج": {
+    "count": 3,
+    "bytes": 3356,
+    "sha256": "4b168562ba33e384a63a90551f288ed867ca536cbfaf304a88dc31798521252b"
+   },
+   "زح": {
+    "count": 2,
+    "bytes": 2225,
+    "sha256": "a1844c9fe42f21b58c26e01acb765e60b11277c8c6902504d66e982677daea65"
+   },
+   "زخ": {
+    "count": 2,
+    "bytes": 2263,
+    "sha256": "3e774ef45284e4576e2ed4341d0a3f673051456ea8146743ea84ce4371b4837e"
+   },
+   "زد": {
+    "count": 4,
+    "bytes": 3995,
+    "sha256": "93f19845f0179b6b3760c42bd0f385b461a546306e25dd5ca3b154be8268d554"
+   },
+   "زر": {
+    "count": 4,
+    "bytes": 4398,
+    "sha256": "d25dc4353ac8f6b7f3a6dd0238efeddd20ecabb47ad3330b5d060e8585757fdc"
+   },
+   "زع": {
+    "count": 4,
+    "bytes": 4456,
+    "sha256": "fa99b64724075b06c9497bae1fb18971e93a807e3971ec675782f7b9c262c524"
+   },
+   "زف": {
+    "count": 1,
+    "bytes": 1151,
+    "sha256": "2e295bfb7a1ffc42f8da4dbf13be9f3fedc57ad3f85251d390b14b50f9859968"
+   },
+   "زق": {
+    "count": 1,
+    "bytes": 1151,
+    "sha256": "41cbd8d444ad25d84291e5d8d7f46099dcaf1b59b374b3429bc3705c0c0c6cb1"
+   },
+   "زك": {
+    "count": 8,
+    "bytes": 7924,
+    "sha256": "d5bdba1f0425a5e41a381b9f2b8eacf87b83a2c630296ba999c209c6a1234220"
+   },
+   "زل": {
+    "count": 9,
+    "bytes": 9577,
+    "sha256": "7a987397c138695244b438dfa05e658d1e5bec36e216d4840983e9a0e9ec4682"
+   },
+   "زم": {
+    "count": 2,
+    "bytes": 2274,
+    "sha256": "3aa71930dc21df62bbd22c134d6f733dae232e249f0874288c3f8d38903fed41"
+   },
+   "زن": {
+    "count": 2,
+    "bytes": 2166,
+    "sha256": "b6f91362d17371e3a4787b580edb6c40738c216b25f73a1307d0f294063f13b1"
+   },
+   "زه": {
+    "count": 2,
+    "bytes": 2252,
+    "sha256": "3b9fcb4426d929a030199976353ce49977cdf357bad6487a6e68302f55218f30"
+   },
+   "زو": {
+    "count": 11,
+    "bytes": 11764,
+    "sha256": "25e895d26c1f5aa4d86c4ccd5803ad6e31694afeb0cd242f437ba34bc55945e5"
+   },
+   "زي": {
+    "count": 11,
+    "bytes": 12242,
+    "sha256": "2edafd3adf968c7be385e7e8267aaf4f4f352570a5ff33e5f10b2983935ddec8"
+   },
+   "سؤ": {
+    "count": 1,
+    "bytes": 1054,
+    "sha256": "93acbf2b6e0ad32ec4ae77cb16c7f5c0ffd4866546b316e9043a994c6fba5cad"
+   },
+   "سئ": {
+    "count": 4,
+    "bytes": 4002,
+    "sha256": "b81c08a85ff13059016d1443b7d95e612770554988f42bd509667573e6379edd"
+   },
+   "سا": {
+    "count": 55,
+    "bytes": 56301,
+    "sha256": "1a7d49f621ff7fe47c1239defbfad90913f0e6fe8b79df9c3de24014489e0d1c"
+   },
+   "سب": {
+    "count": 37,
+    "bytes": 40489,
+    "sha256": "9bc8c54a4884b7c3d307056b54912de8e564392a09a183b7e22f96594eb94d2a"
+   },
+   "ست": {
+    "count": 9,
+    "bytes": 10052,
+    "sha256": "8c2e42e6213643a89f89b80216d2cadab609d416f9e0ef12bffa9cc94aac0efb"
+   },
+   "سج": {
+    "count": 7,
+    "bytes": 7679,
+    "sha256": "a544553434c4c068838dc36df8c45c28387410f158752b60ccdb3e3393e47e80"
+   },
+   "سح": {
+    "count": 8,
+    "bytes": 9015,
+    "sha256": "c9f8214015db04caccb00eac756fff7972bec2d3bb572ad6c9728731f3c89099"
+   },
+   "سخ": {
+    "count": 8,
+    "bytes": 8498,
+    "sha256": "77b0a88d2e8148f92ffbb86e8a90eab564217f553002b756443b0eaace227724"
+   },
+   "سد": {
+    "count": 5,
+    "bytes": 5444,
+    "sha256": "7315f8b10374945812b356e35796d9d27bc32447f370fd9a3f79b625f6a21b18"
+   },
+   "سر": {
+    "count": 20,
+    "bytes": 21485,
+    "sha256": "9f7f4532c349e2564608fdc43e640cde3dd51077245134b139e01835c8bec408"
+   },
+   "سط": {
+    "count": 1,
+    "bytes": 1129,
+    "sha256": "5eb9ec071db772004a223e6246e7468f023a5e680c6fafddcbee10106f4a6a85"
+   },
+   "سع": {
+    "count": 13,
+    "bytes": 13538,
+    "sha256": "7a55004d22d37114c20a4d87bd33b7c2d09af96dabbacf7585d68d18b0c33cfe"
+   },
+   "سف": {
+    "count": 10,
+    "bytes": 10894,
+    "sha256": "2019a239815801643de2d170be481e054d68834a89cd089bca0134f5529ec8c9"
+   },
+   "سق": {
+    "count": 9,
+    "bytes": 9440,
+    "sha256": "c73b94182a320f6c0f07fe41c543fdc54bda08cadaa5f138879b04fcd0553607"
+   },
+   "سك": {
+    "count": 13,
+    "bytes": 13980,
+    "sha256": "a70bbeaaeecd192c523685265b4c50f08ec68a15db53d81b788a061c5e3c9437"
+   },
+   "سل": {
+    "count": 30,
+    "bytes": 29768,
+    "sha256": "b678feb4236c4131dd037a38d5dbb06c02f99f0c40c036cb451f4987af02143c"
+   },
+   "سم": {
+    "count": 31,
+    "bytes": 32962,
+    "sha256": "265029781521ac3790a4af4a0a46779b6251f136b7b13be8fb588ae1215339bb"
+   },
+   "سن": {
+    "count": 31,
+    "bytes": 33569,
+    "sha256": "dfad5d59c2e8e7a108864a9ecb805624c78806bf06b88fc608d69a0777a927f2"
+   },
+   "سه": {
+    "count": 1,
+    "bytes": 1154,
+    "sha256": "4c4618dfa674a7f783f2f15c29f30e79b2a9c407f637f1b3bfc522b5e7d0bd38"
+   },
+   "سو": {
+    "count": 26,
+    "bytes": 26173,
+    "sha256": "e519400c724f694dc7effb495bfd8d033e7c6a78538febe4fab62039b05a9b7e"
+   },
+   "سي": {
+    "count": 51,
+    "bytes": 53423,
+    "sha256": "1e16c18a1bf9fbe53903968bc58a8197411d22b030f878977d2d145eccd70ede"
+   },
+   "شئ": {
+    "count": 4,
+    "bytes": 4176,
+    "sha256": "6c73181987c70ba6a5cf4421ae9e14174f769e0be67723868fb218f13a788f72"
+   },
+   "شا": {
+    "count": 19,
+    "bytes": 19031,
+    "sha256": "b0ba3158392372ed128ca01cc6a7c391159c552cdf8fd21ceb218fd7b8355412"
+   },
+   "شب": {
+    "count": 1,
+    "bytes": 1127,
+    "sha256": "38e3cb28478673248bc1b2b6294fdf958bdd94cdb782499b505b0683b3a495f4"
+   },
+   "شت": {
+    "count": 1,
+    "bytes": 1203,
+    "sha256": "d391adfbd98f3b1cc63d5f302eb594081bc18d1f24ce61a349f4987afbf62f5f"
+   },
+   "شج": {
+    "count": 5,
+    "bytes": 5659,
+    "sha256": "59293ca38fd362c7e524454ccd182b503bc64bcac1e932c5820cbfcc11c959c6"
+   },
+   "شح": {
+    "count": 2,
+    "bytes": 2240,
+    "sha256": "45b1f2a6aa389bb89481949fda1503285ad257db088966fe8f52625540e401f9"
+   },
+   "شخ": {
+    "count": 1,
+    "bytes": 963,
+    "sha256": "640bab7b42c56557f833bc25e5729de552a42546393237c539103efaab6ca27b"
+   },
+   "شد": {
+    "count": 4,
+    "bytes": 4925,
+    "sha256": "2a5e30f9289eba67e82dcefba960b8326ae94c4b7020b7160656ef363be8aea0"
+   },
+   "شر": {
+    "count": 29,
+    "bytes": 31879,
+    "sha256": "4f33daee6a8d95a614494861bbc210bca3138e7d6a7b4146861a36c2496a04d8"
+   },
+   "شط": {
+    "count": 6,
+    "bytes": 5892,
+    "sha256": "390c25da9b99ce0e2f131d2cf4a8570162853f34ee8593b60cf9f8916ad64e74"
+   },
+   "شع": {
+    "count": 6,
+    "bytes": 6370,
+    "sha256": "aa840f55aa8e6553b2e74d1239828d3c17ac067112404c6157a9a623f680bf14"
+   },
+   "شغ": {
+    "count": 3,
+    "bytes": 3329,
+    "sha256": "4b64f1b20d90ced1fcf16f4bb1e2afefdba862cd29ecbf1dd24ac6532dc43469"
+   },
+   "شف": {
+    "count": 13,
+    "bytes": 12921,
+    "sha256": "4389e5b3c2ad23a081881e517f6e6aff57400d468f68cffcfe7bb55447ce17e6"
+   },
+   "شق": {
+    "count": 8,
+    "bytes": 8916,
+    "sha256": "f130e9c0556ca470bb0e0a6f73b8c5b54f7a286e74abf82a03c0167521c3b50c"
+   },
+   "شك": {
+    "count": 9,
+    "bytes": 9860,
+    "sha256": "db774dfec945b298e68675ee6fb0e5dab5024f973741e92c59b1bed0c8600caa"
+   },
+   "شم": {
+    "count": 3,
+    "bytes": 3197,
+    "sha256": "7f66431a8ed87460063f877dff5334ca1c0dc0a083c1de947d58fcb9042c702e"
+   },
+   "شن": {
+    "count": 1,
+    "bytes": 1052,
+    "sha256": "457217db90c1ca36186dce8d204e789a674cf2e05fff9c4f153c38db32fbd734"
+   },
+   "شه": {
+    "count": 29,
+    "bytes": 30679,
+    "sha256": "8694942251b8cb08ead6433bc3e297ff815e1c4df2c5eb4a0424e6c873fd52db"
+   },
+   "شو": {
+    "count": 2,
+    "bytes": 2233,
+    "sha256": "ec25f2b35e53cd918083664598f09e8fc2dc3c45747d678dac9bacde7bff9a5a"
+   },
+   "شي": {
+    "count": 20,
+    "bytes": 20569,
+    "sha256": "63090a5614b05bdbcc399b0c475d233df820d07c704616a2c418f6d768e60fce"
+   },
+   "ص": {
+    "count": 1,
+    "bytes": 1041,
+    "sha256": "bf2eb8def64dde197c3c8b081368a601fc5d609d4e00f122203f8a024a813e31"
+   },
+   "صا": {
+    "count": 22,
+    "bytes": 21617,
+    "sha256": "4f528f3d87dacf168f643036181de563eaa49a1ae2b5cb0b9de2f50463bbb075"
+   },
+   "صب": {
+    "count": 16,
+    "bytes": 17644,
+    "sha256": "7c617ad507eb2e6bb12c0d5d6e020ae99815856edd727bd3f496e4821368dc5c"
+   },
+   "صح": {
+    "count": 3,
+    "bytes": 3158,
+    "sha256": "7bfc09c05d25f0c7aa4ea6e3b35ff52e7d0f597273872c461f34eee03001fc93"
+   },
+   "صخ": {
+    "count": 1,
+    "bytes": 1141,
+    "sha256": "a86ae9154b93ee868205cf93c23170754b32756c8ff70575e1bdeb0b3d801ccf"
+   },
+   "صد": {
+    "count": 35,
+    "bytes": 36908,
+    "sha256": "15f2edf8d00c4937622ba26fed187f9b98daa2f1a40a0f071c28bcbe6e2525c5"
+   },
+   "صر": {
+    "count": 24,
+    "bytes": 24207,
+    "sha256": "a8d195fb53070d578c4489f6990b7d589364cedfbe1e27be5b5a30e35f6abcec"
+   },
+   "صع": {
+    "count": 5,
+    "bytes": 5394,
+    "sha256": "d0b1053b2d728e5d0f0b86118294bc9448c53748c7a71f58fac601215244aea0"
+   },
+   "صغ": {
+    "count": 7,
+    "bytes": 7488,
+    "sha256": "680da2a935f045bc45f8c95c09957471e6148717a7c52824ddebf78e736fe0fe"
+   },
+   "صف": {
+    "count": 7,
+    "bytes": 7504,
+    "sha256": "f23ee41d45ac48bbe51d70985a22bb24bc119519b63a9c60a0c3844b7e01b535"
+   },
+   "صل": {
+    "count": 20,
+    "bytes": 20614,
+    "sha256": "e77dfc6fa6968198514dd277b186ccf682e7bc98aa71121b9108ff54f178df53"
+   },
+   "صم": {
+    "count": 3,
+    "bytes": 3153,
+    "sha256": "befb1cb43e36b7b549d0f4a0c34a3b00fd9eb7339f273ebe9b7af5403bf98db0"
+   },
+   "صن": {
+    "count": 5,
+    "bytes": 5547,
+    "sha256": "9bbf79148b6670a9df4958b9f9ca0e57d1c31a2dc22d2bf0984757e9dcdfbe98"
+   },
+   "صو": {
+    "count": 12,
+    "bytes": 12406,
+    "sha256": "ab580d9be026e5549653706359104b35a1d32604a4fcf3e6e89746607fdf82fb"
+   },
+   "صي": {
+    "count": 5,
+    "bytes": 5586,
+    "sha256": "c1465d8a78f416beddc9eb69bdac5b7a1d4ec300f30fbeee4e01c0976bdf66bf"
+   },
+   "ضا": {
+    "count": 6,
+    "bytes": 6713,
+    "sha256": "1532cb8efbb32121233d1643890fe9173592c2324be5c0c34e352c0ed7eccef2"
+   },
+   "ضب": {
+    "count": 1,
+    "bytes": 1129,
+    "sha256": "3dceaa1b5f8d87cf0484a31f2d440f73171f900f584cab8c8a6dc34ab27d78e6"
+   },
+   "ضح": {
+    "count": 3,
+    "bytes": 2911,
+    "sha256": "0f19ffd0e175138d6144ae4166ee3ce6b08da20c8e11204fb5af1ae6589e53d9"
+   },
+   "ضد": {
+    "count": 1,
+    "bytes": 1115,
+    "sha256": "c7a3b3fca4d949df2736faa01c0f2b4866de67d3ac3bb04c2fe12a8a75818a86"
+   },
+   "ضر": {
+    "count": 13,
+    "bytes": 14468,
+    "sha256": "37f876e7a87b6801db1ea0ca10f729d7dba709d5e847778bef4a11e06959f9f2"
+   },
+   "ضع": {
+    "count": 7,
+    "bytes": 7839,
+    "sha256": "0d791739e34a957586bbbb12ec47d3acd7d2e8306641a9894d953e84ade8742f"
+   },
+   "ضغ": {
+    "count": 1,
+    "bytes": 1129,
+    "sha256": "b9dfece91c2b705e272c51c095fc7a5808eeb87e7e7fd3234646de51c01e8f65"
+   },
+   "ضل": {
+    "count": 14,
+    "bytes": 13768,
+    "sha256": "a3e5a57f7d9640d68d1f044c3d0f18e821e073ae13ae535c5615eece79df4d75"
+   },
+   "ضن": {
+    "count": 1,
+    "bytes": 1149,
+    "sha256": "c5fb1efdf7aeaff01b9865ff9c15d8857c1f9da6c3e582649291beccff851fc0"
+   },
+   "ضي": {
+    "count": 8,
+    "bytes": 8783,
+    "sha256": "c57ed190aa9088c4440521c03c6c96d522dd09e4d1a59a6f3e31fcf7b6505ce5"
+   },
+   "طئ": {
+    "count": 5,
+    "bytes": 4569,
+    "sha256": "cb43cd19d9be4177f59bf590a6d75a3d8f8eaf128ee027dbacd6bfecc658ecab"
+   },
+   "طا": {
+    "count": 17,
+    "bytes": 17924,
+    "sha256": "564a77be7488e4aa61b0970d2e6ab8a8878893a296ebd14cf8637b1662897100"
+   },
+   "طب": {
+    "count": 6,
+    "bytes": 6598,
+    "sha256": "4fa3c6b74f5a86a7f197c5aecf3d3cea063c71eb568b1e79d07b824509a251e7"
+   },
+   "طح": {
+    "count": 2,
+    "bytes": 1808,
+    "sha256": "5944807d67058e0027c2b9420effc15b3d7c226cd205bee74461de3b9bcc637c"
+   },
+   "طر": {
+    "count": 11,
+    "bytes": 12177,
+    "sha256": "b077394caa3ee6b4c386bbc237e11cd8fc8cb2c388e667c7a3d2fc710db98e35"
+   },
+   "طس": {
+    "count": 2,
+    "bytes": 2078,
+    "sha256": "27051287691211d11708c25f557a58a36b5fc21dcb2b4af6a1f67a9c23df193d"
+   },
+   "طع": {
+    "count": 7,
+    "bytes": 7835,
+    "sha256": "5638eef024bfc1ea361ed74c28fa9c6ebc4d8e1f9cf24517346e6c1419742104"
+   },
+   "طغ": {
+    "count": 8,
+    "bytes": 7800,
+    "sha256": "ef45f2dfd9e68bb9533eb0fc5f947d4853bcc8d437c0a4155c1f75ffc34b2c0d"
+   },
+   "طف": {
+    "count": 1,
+    "bytes": 1134,
+    "sha256": "280b048b7f294a00c8a44b873928b21150a98796db710dcabffebe81db62cec2"
+   },
+   "طل": {
+    "count": 9,
+    "bytes": 10016,
+    "sha256": "45565a9eb18e35c57b4455ae484e1940a1ed15d9a2bea26ae097bb98bb5c1349"
+   },
+   "طم": {
+    "count": 1,
+    "bytes": 1126,
+    "sha256": "a84032f41aed6b6e583611605f6748f81615a78d0a29f41330540e0e0b90e97f"
+   },
+   "طه": {
+    "count": 3,
+    "bytes": 3280,
+    "sha256": "f22bbf28888ccbd591b7d2fcb0b0130c6c8bd2c6ad5bdda8902c9d0a98bdb5be"
+   },
+   "طو": {
+    "count": 8,
+    "bytes": 8424,
+    "sha256": "4e9e6e3cfd6d7b82a4f24c75620121287abf8e7d844b6c8c0756eb936b3a5000"
+   },
+   "طي": {
+    "count": 11,
+    "bytes": 11485,
+    "sha256": "bca0917d5c434d32b9ccf0162b775d1f6106cd4af06e0cf5778e75e54dec890f"
+   },
+   "ظا": {
+    "count": 10,
+    "bytes": 9635,
+    "sha256": "e77db851ca105462d548f4f86ce17214512e2f4837f2bc28dd619a5451acca97"
+   },
+   "ظع": {
+    "count": 1,
+    "bytes": 1141,
+    "sha256": "6a0e336a9abfc57e7ac6751d9d149603494b9f522cb1ebf322ae0c38976e1e38"
+   },
+   "ظف": {
+    "count": 1,
+    "bytes": 1121,
+    "sha256": "21af91c20c15cc77ff1663ef46f01476df75473271e5a4c012bb84bf917d6706"
+   },
+   "ظل": {
+    "count": 30,
+    "bytes": 31398,
+    "sha256": "fcbd087cdb5fe252804866e7566987d55e8a97adc5bbd9e3832741f5e8610235"
+   },
+   "ظم": {
+    "count": 1,
+    "bytes": 1044,
+    "sha256": "3e4863c3f69a77d5334e9cc2b9b393afc2ed267e8944cca7b20ec66ea4797320"
+   },
+   "ظن": {
+    "count": 8,
+    "bytes": 8926,
+    "sha256": "407a0f9fbaef513d5e6336d705b2361dd9e6c31474819048117b904ff16dff01"
+   },
+   "ظه": {
+    "count": 15,
+    "bytes": 16356,
+    "sha256": "0f5047e0c6ae9c436b1ca59a8d0a19520d9bac82553a7083aade0ebee86142e7"
+   },
+   "عا": {
+    "count": 44,
+    "bytes": 45843,
+    "sha256": "b3d33c49c4f25c5ed4b548bd49ba0d5f6d1e42be0297bf63c3ce464b288faf29"
+   },
+   "عب": {
+    "count": 25,
+    "bytes": 27795,
+    "sha256": "16a3955341dd9cc136a377d75d03c1ae88101354285e4e08088de65559858787"
+   },
+   "عت": {
+    "count": 6,
+    "bytes": 6756,
+    "sha256": "271923238a1524fe86c491bab4badddad73af4bffffa7efa1b8e08df88202fe7"
+   },
+   "عث": {
+    "count": 1,
+    "bytes": 1121,
+    "sha256": "5ade4b9b7566e768150b5b1e21629e69e6025de1cf1d8b816860c09729962f64"
+   },
+   "عج": {
+    "count": 12,
+    "bytes": 13473,
+    "sha256": "40073d14a0602c1289e6eab8f1fedb9c1a8cf126f32edee5ade6ee0b479553ef"
+   },
+   "عد": {
+    "count": 20,
+    "bytes": 21477,
+    "sha256": "234fe24a3bbe6ac1514407d4e6fc9bdb9ca4e12309a272e012824ef0d7c025a2"
+   },
+   "عذ": {
+    "count": 9,
+    "bytes": 10715,
+    "sha256": "07232e04f66fd13081faaa3f17eccc2c952f62aabb22e38e85a3b368b3840ceb"
+   },
+   "عر": {
+    "count": 21,
+    "bytes": 23061,
+    "sha256": "139d6857dc8cd4e0e7697d03cf749e22fe550b90f3d365f5fc29104928e2df87"
+   },
+   "عز": {
+    "count": 11,
+    "bytes": 12429,
+    "sha256": "7abb2631c90e2ba4328d7a41887f6b06d9f6babbd7a2288b2d2c49951bdfd6f4"
+   },
+   "عس": {
+    "count": 10,
+    "bytes": 11014,
+    "sha256": "64d0dcc5910f2a7d5c1014198a2eaf8e4e2c16c4c49fd797f997f88ac0c0b2c1"
+   },
+   "عش": {
+    "count": 8,
+    "bytes": 9064,
+    "sha256": "398380b465b460a812a5c1d52107a79ed0694266ffa04e9e83ba34672b9e44a8"
+   },
+   "عص": {
+    "count": 13,
+    "bytes": 13598,
+    "sha256": "f1376328ebdccb61f5e71b9c0f4703b1e8997e089ae343a28161c9f09ba7b5ad"
+   },
+   "عض": {
+    "count": 4,
+    "bytes": 4393,
+    "sha256": "9adde117bf56bdae569f73b87fa8509ce8011d8d1db1a29cb657090dbddd1a8a"
+   },
+   "عط": {
+    "count": 4,
+    "bytes": 4454,
+    "sha256": "2519f18a4a8b5b1e9753e98c4aed3253c67eeeb24c7079c000fd3768374605e0"
+   },
+   "عظ": {
+    "count": 5,
+    "bytes": 5838,
+    "sha256": "4c6badc9ff2661e4c6688156037c1fb183c291ee605a0a73bb219e39daa9f35f"
+   },
+   "عف": {
+    "count": 5,
+    "bytes": 5659,
+    "sha256": "04c2a3fb0f14306f24e1d20415cd62da27b7c4c762af1979ccc80f89e68128cb"
+   },
+   "عق": {
+    "count": 14,
+    "bytes": 15001,
+    "sha256": "76d8df0c98016207c661d644391603a445ad9de76cdfe4204d07bed1207bc137"
+   },
+   "عك": {
+    "count": 2,
+    "bytes": 1875,
+    "sha256": "33b033db19de73622b00bc5d6e378dc1a99248a87966f5c8260543cb7741e6ec"
+   },
+   "عل": {
+    "count": 41,
+    "bytes": 48246,
+    "sha256": "94eb9a9a8f234866aeba407c73df94fe00d274befe129927d62c9941aef6a9c7"
+   },
+   "عم": {
+    "count": 31,
+    "bytes": 33552,
+    "sha256": "641e40dd4c435a7d4eea2c3999caed7876f508e68ef8437e2c7312673ba3cd81"
+   },
+   "عن": {
+    "count": 22,
+    "bytes": 26269,
+    "sha256": "8dc252dacf3f409e0730b3e0aa73a767eda5c0db6f6dff01c04992850288341a"
+   },
+   "عه": {
+    "count": 9,
+    "bytes": 9533,
+    "sha256": "918b3188176b5faf0c0bababdf9f6bbf8b2464bf659f691b8b25bb4e95ea776d"
+   },
+   "عو": {
+    "count": 8,
+    "bytes": 8476,
+    "sha256": "cc71c13568c654eab2e05e5de900f7cdf3a58a2a8c133f850c1185cf8d665257"
+   },
+   "عي": {
+    "count": 14,
+    "bytes": 15642,
+    "sha256": "eac64bf5887c9ef24189216bdc33eae8499de60203c3fa61cc872df6675a0d4d"
+   },
+   "غا": {
+    "count": 11,
+    "bytes": 10982,
+    "sha256": "456847431bb181f0735f22aec9bf1ce80eb27c3be595d50ededd7bcc0d5bce87"
+   },
+   "غب": {
+    "count": 1,
+    "bytes": 1141,
+    "sha256": "ec7a5e089119ad8f9c8fcc35ce680191d0aa8d09703ed0d015ad438acaa8382e"
+   },
+   "غث": {
+    "count": 1,
+    "bytes": 1146,
+    "sha256": "37f910015c728dd0b185417a9b1f92cf0fa25054569cca01432d0c9a27cfc799"
+   },
+   "غد": {
+    "count": 6,
+    "bytes": 6634,
+    "sha256": "26f1347dcf1dade7469a95b61507a72879aa9574ac1ca25826bc4cdbe7d12128"
+   },
+   "غر": {
+    "count": 13,
+    "bytes": 14333,
+    "sha256": "2a7a99df752419b26b935e2da7c3f9430edf3245579378c919df33c556265cf1"
+   },
+   "غز": {
+    "count": 2,
+    "bytes": 2213,
+    "sha256": "50d688e6d4a99417c854189a51f1a191e89f7947ec1e71f915a09e2d05ab1807"
+   },
+   "غس": {
+    "count": 2,
+    "bytes": 2225,
+    "sha256": "a9a123f5785bb4ae932fa315aa08e8465315055053836142550e2b3efb276c79"
+   },
+   "غش": {
+    "count": 5,
+    "bytes": 4949,
+    "sha256": "c36737b11f7d677f470158d7e61511b724326c18e1457d62d77fc123b991b07c"
+   },
+   "غص": {
+    "count": 2,
+    "bytes": 2217,
+    "sha256": "206f35a139476195696110b257991f612645ecf781f98cd2e782e6a58adc120d"
+   },
+   "غض": {
+    "count": 5,
+    "bytes": 5219,
+    "sha256": "11a3986b62a8f9c721889fe4d964858fc2beabbffeb066a65ee51b17e34ec185"
+   },
+   "غط": {
+    "count": 2,
+    "bytes": 2078,
+    "sha256": "508262a3462d4b45c7693774f6602104f8b1511e1c3bd5bd8528830cf3bf8d5e"
+   },
+   "غف": {
+    "count": 9,
+    "bytes": 10128,
+    "sha256": "b6705947addc6256a454868aaac23216e8204ade0bc02024ee07f0c5bcce40a7"
+   },
+   "غل": {
+    "count": 18,
+    "bytes": 18993,
+    "sha256": "4f5de4a7158b4740c1aed47d732c28b6df9d94d87fc615d14d264534fa1b2162"
+   },
+   "غم": {
+    "count": 7,
+    "bytes": 7276,
+    "sha256": "96be5a3cc68252dabf08eff77215aa238bada4a814aa4f788135f2b3f78ea901"
+   },
+   "غن": {
+    "count": 5,
+    "bytes": 5468,
+    "sha256": "e1e782d53e7f396ebf9a25b18513201aa73f11cc98be1abe0a496b0bd6570689"
+   },
+   "غو": {
+    "count": 6,
+    "bytes": 6409,
+    "sha256": "094a820a82bb17314a7c45449f6ea7ee633aba4bbd3be5cf9b240049edc875b5"
+   },
+   "غي": {
+    "count": 12,
+    "bytes": 13303,
+    "sha256": "5f5a07e2f7def1974c65d8cd2bfc5b4c64135b5d7aaa6cb05b0dafb81c2750c2"
+   },
+   "فؤ": {
+    "count": 2,
+    "bytes": 2086,
+    "sha256": "cc03a62972e518571e449d5ea12f086c60872f0722b4aaa63cb7d4bc21807462"
+   },
+   "فئ": {
+    "count": 3,
+    "bytes": 3132,
+    "sha256": "cc98cb6fb7fd6cd929ec30646a74df6f057e08ee099d6dd1dd16eb27af0e5590"
+   },
+   "فا": {
+    "count": 472,
+    "bytes": 501977,
+    "sha256": "0789fb314bb17266badcf0e04542c49e3fe9a59c94eec99e562927ba4da29c42"
+   },
+   "فب": {
+    "count": 31,
+    "bytes": 32389,
+    "sha256": "6e9d9dbe88d8a7c60b42fcac21104928195add0339f1ed919557ff0fd5cca4f6"
+   },
+   "فت": {
+    "count": 102,
+    "bytes": 110684,
+    "sha256": "52cdc29a6f84e0803ea6b88b8ab03891d9641654534db5a430881c8d738ce12b"
+   },
+   "فث": {
+    "count": 3,
+    "bytes": 3284,
+    "sha256": "9167822741866ec78ebdeb8ccabf0c2dca85a514bc5cff9c4a03fafff28a6720"
+   },
+   "فج": {
+    "count": 28,
+    "bytes": 28802,
+    "sha256": "eaad8907c43b94d4651345aa8d19782ebc4cf55742ad20c752a638ed19017510"
+   },
+   "فح": {
+    "count": 12,
+    "bytes": 12704,
+    "sha256": "4763f12552693b1f9ad59d74c813fa8631a38dabd58fba60a895a4601db91488"
+   },
+   "فخ": {
+    "count": 16,
+    "bytes": 17427,
+    "sha256": "2255d11d08ee69f8c05c769f03ca9b948010f756fd9653171041359d225a736a"
+   },
+   "فد": {
+    "count": 13,
+    "bytes": 13263,
+    "sha256": "a0da992f65de3b95993a485b4fe1efd9661a5e874561b98d848d226db02d540c"
+   },
+   "فذ": {
+    "count": 15,
+    "bytes": 16208,
+    "sha256": "6fb7345c92eeffb5e9c5ddeed4781c136959b7c4f018829312e9c0d3112134e7"
+   },
+   "فر": {
+    "count": 67,
+    "bytes": 70458,
+    "sha256": "0a13d93d2898092a0066d31fe774379fb3ac373e7a4d53ed4272d0339388b515"
+   },
+   "فز": {
+    "count": 9,
+    "bytes": 10062,
+    "sha256": "e9a5417bea063c7d49fbe2fc935f48034e92918a3a90fcd7082f0184c04aa504"
+   },
+   "فس": {
+    "count": 57,
+    "bytes": 58775,
+    "sha256": "6cb792c5eee09a76756f2dc35e78e3b6771e3f00ae472714397b462eb606e97b"
+   },
+   "فش": {
+    "count": 8,
+    "bytes": 8080,
+    "sha256": "bf9bbad817beb6c6cf8a398931f80088915621b44d240cc89a677f352f35ead2"
+   },
+   "فص": {
+    "count": 18,
+    "bytes": 19591,
+    "sha256": "5ef34a9c455717c88381ae2782af1bb9038f59bc550f2f8c29f64190886c2197"
+   },
+   "فض": {
+    "count": 11,
+    "bytes": 12841,
+    "sha256": "a099d015cb60aa7e18f0622fcbde2c206f4f10f7d730f034d0d874f254bd1192"
+   },
+   "فط": {
+    "count": 16,
+    "bytes": 17602,
+    "sha256": "731f9d6600d312c1101b9e8b0733ed419358311d5d171ffe25fd70040a182454"
+   },
+   "فظ": {
+    "count": 7,
+    "bytes": 7678,
+    "sha256": "18ca6d302c076f8e0a89874fefb1ada718bad73ccd826e1841fec22899ef1c34"
+   },
+   "فع": {
+    "count": 43,
+    "bytes": 46810,
+    "sha256": "d90d61742172094ccec678840cc7ebcac9deb6dc3321cb3c9485052dbea4672b"
+   },
+   "فغ": {
+    "count": 8,
+    "bytes": 8438,
+    "sha256": "803824b16d60e1164336e9dec2339d6cd7e2506e67596c1bd939be189f1d4a8f"
+   },
+   "فف": {
+    "count": 13,
+    "bytes": 13536,
+    "sha256": "3bfdbdf65224652ad9a2789e01191ae063107b05b7645ae50f9e50ac4d5ddc15"
+   },
+   "فق": {
+    "count": 37,
+    "bytes": 39799,
+    "sha256": "168423e9d38bafe2c533a56a18182609804edcbc9815cb085449b905028777f9"
+   },
+   "فك": {
+    "count": 39,
+    "bytes": 42377,
+    "sha256": "ad87a26d6b17e79aade0c5acb6dd7948e50a94865dc466953ab69c7ce89054d2"
+   },
+   "فل": {
+    "count": 84,
+    "bytes": 90926,
+    "sha256": "1bda89ce0d07a20e41a085ccaa185e4d55b319f547e870a94dff94f6c1823464"
+   },
+   "فم": {
+    "count": 25,
+    "bytes": 26320,
+    "sha256": "42ba7ba696603317505741bdf3f9ada2e3df58984ad15475cf0238c9738c532c"
+   },
+   "فن": {
+    "count": 41,
+    "bytes": 42587,
+    "sha256": "33c7ba18e889cd06bfd8f0084c585563b99d687caf9a14df1ed58c496778cc2a"
+   },
+   "فه": {
+    "count": 10,
+    "bytes": 10922,
+    "sha256": "5b99e5210763233c5a1f7dfd328b3116550c46c50c69eca7538499959c78f1a9"
+   },
+   "فو": {
+    "count": 36,
+    "bytes": 37663,
+    "sha256": "0da0a04daddc05deaf793b868df3022c966506fd628da9b081258c60442a6254"
+   },
+   "في": {
+    "count": 80,
+    "bytes": 88041,
+    "sha256": "2c2385a2ace23ac316bb9f780918d48cad0b5c2154aa037c05232d69a2125c47"
+   },
+   "ق": {
+    "count": 1,
+    "bytes": 1041,
+    "sha256": "c5edd83102f4831615758c3dd4af368edf7f05c82e78c815aedf7ad44d884fa8"
+   },
+   "قا": {
+    "count": 42,
+    "bytes": 43728,
+    "sha256": "9395fdf7321a67861f653cd3200969299b278219db2a0b3fc193308494ec42ba"
+   },
+   "قب": {
+    "count": 19,
+    "bytes": 22431,
+    "sha256": "b4641534d243efc80a980521a60055a0fb1f8aa59cd312fbc33cdf70ca1c15ad"
+   },
+   "قت": {
+    "count": 17,
+    "bytes": 18646,
+    "sha256": "50dbc9043de50223027c29c7dc2ccc2291ef34a0db42ffe0c7e34f57642aad1f"
+   },
+   "قد": {
+    "count": 23,
+    "bytes": 25326,
+    "sha256": "8e2f355052ed7959d142bca98f5b869bc791295d0798afc298a1deabe012eadc"
+   },
+   "قر": {
+    "count": 41,
+    "bytes": 43394,
+    "sha256": "e6cea7f0e16f859d4a7e062617bcc4a402174855687f7f4684ae3586279ba6d1"
+   },
+   "قس": {
+    "count": 8,
+    "bytes": 8652,
+    "sha256": "0b749f4a7c52986cfb2575b2b754e7c52ad180165c7ea4fdf6d5b84612f24c2d"
+   },
+   "قص": {
+    "count": 12,
+    "bytes": 12636,
+    "sha256": "13136aafbe6bf3314a5f5e803a9ec6aeaa7d97291df9839a5666f31dd5845ecd"
+   },
+   "قض": {
+    "count": 7,
+    "bytes": 7381,
+    "sha256": "33baf493abc01b8917c96dbfe659773295adcf8d87e03f964ec401d9ab01b4ad"
+   },
+   "قط": {
+    "count": 10,
+    "bytes": 11039,
+    "sha256": "351f5824498f08d292ccbf68717b9ad5ad6bee63df2d16c27412d5339225573c"
+   },
+   "قع": {
+    "count": 3,
+    "bytes": 3154,
+    "sha256": "b36e465e3dd292b7b7056b740c7411a5e6626c601f927af3fcc2195b86a8c7ce"
+   },
+   "قف": {
+    "count": 1,
+    "bytes": 1145,
+    "sha256": "4ee76ff44617e053b80b9d38a3e80da89939dd5c7e3c755a16fba94352cab9e5"
+   },
+   "قل": {
+    "count": 22,
+    "bytes": 25969,
+    "sha256": "c4d4486dc8c8f31244ffd15e53ce219dbf6919cf4cf6d12f46fa11b7964c898e"
+   },
+   "قم": {
+    "count": 4,
+    "bytes": 4497,
+    "sha256": "bed2c95c8b5f0c98b288c32e2da5517da2e9f95889a12448c4387a07260b82ab"
+   },
+   "قن": {
+    "count": 8,
+    "bytes": 8206,
+    "sha256": "ec8acba75d79406bab6458ff523d0f21697cd633f517338dad77ef3ca36cb20c"
+   },
+   "قه": {
+    "count": 1,
+    "bytes": 957,
+    "sha256": "f9140ccf7d7805ac155186d49b9493869e851241753e962cb23ca07e4469f9b7"
+   },
+   "قو": {
+    "count": 33,
+    "bytes": 36791,
+    "sha256": "120922f284068c4f1c6ea1bbca3a1c70423df4b92f3a96eb90f2506f30f38b4c"
+   },
+   "قي": {
+    "count": 6,
+    "bytes": 6801,
+    "sha256": "9400a2ecb057ac896ebc8b2427cba1cef1a3634635ddf4adb744ff2fe5bc4916"
+   },
+   "كا": {
+    "count": 76,
+    "bytes": 80610,
+    "sha256": "f6390e53e192b7facaffdd37a57e889744f333ef193bf54061103f7c3e012159"
+   },
+   "كب": {
+    "count": 15,
+    "bytes": 16324,
+    "sha256": "69f0085ed163a78a25ebf298f5704041a3e798810277400c9cd3cda7aa88dbd7"
+   },
+   "كت": {
+    "count": 22,
+    "bytes": 21614,
+    "sha256": "d5d753c3914ef42d147fac92a4d1825bdba0bf9e7a1a9cf0349ae898a49ea422"
+   },
+   "كث": {
+    "count": 8,
+    "bytes": 9499,
+    "sha256": "a999d0138f60c85b460d902057db1cf635b5c9aea773e0091538dfcc1fa25c29"
+   },
+   "كج": {
+    "count": 1,
+    "bytes": 1128,
+    "sha256": "57e62a3bdc20fb69bf628ffad763b0c5eeb31a63fb81a8d3fd42fa7393da06f4"
+   },
+   "كح": {
+    "count": 1,
+    "bytes": 1117,
+    "sha256": "0f500b75fe7c08702c850b68f03c8ca9f1c26e64e700688c10fa188ceca02f0d"
+   },
+   "كخ": {
+    "count": 3,
+    "bytes": 3380,
+    "sha256": "923d1a247c1a075f0f931ff16bd4c6a03702af09cdfc4155b74cf258871a5380"
+   },
+   "كد": {
+    "count": 5,
+    "bytes": 5442,
+    "sha256": "856584db74ff77cd7120147415bd5e6d0519bd1b801ef3f350ff3cfabca26c94"
+   },
+   "كذ": {
+    "count": 16,
+    "bytes": 19083,
+    "sha256": "349413ee8d34b75558b051ad93b35a122b2e5c85f8c57b34573275e0b29c067d"
+   },
+   "كر": {
+    "count": 16,
+    "bytes": 17920,
+    "sha256": "d69108b7f9a5630468223b1e3c1562c2433bbfbf8b7b6b60b1f22669751acf7e"
+   },
+   "كز": {
+    "count": 1,
+    "bytes": 1131,
+    "sha256": "f706a6a75e1ea8216887aded450294ffb605565fa661b735e768ad3a2b845a5f"
+   },
+   "كس": {
+    "count": 10,
+    "bytes": 11329,
+    "sha256": "bb2e80748fa80a2b5107471bc2fc91572aaafa49aef781a7518865a4326b878e"
+   },
+   "كش": {
+    "count": 5,
+    "bytes": 5726,
+    "sha256": "76af319a7b75066e36cfd1a52896c39c23aab453d79f41374e14c8b69a9dec11"
+   },
+   "كص": {
+    "count": 2,
+    "bytes": 2244,
+    "sha256": "1b706dee6ed2b26e3c3831712dfd89f7cbd0d03bdb33831aca6cb27d1a66b623"
+   },
+   "كط": {
+    "count": 1,
+    "bytes": 1112,
+    "sha256": "95cdf64ab0f241cd36be85bed913141873694cd37668d50d66c5912b1f395625"
+   },
+   "كظ": {
+    "count": 4,
+    "bytes": 3883,
+    "sha256": "bad285186d8a58f51a475348228df2de4a422426dee4e8de4da244f6e72db02d"
+   },
+   "كع": {
+    "count": 3,
+    "bytes": 3333,
+    "sha256": "42b2d3d6b0bb52f7c5af316dc68681b83f17dd58f86101a604c41c35e2276e96"
+   },
+   "كغ": {
+    "count": 1,
+    "bytes": 1054,
+    "sha256": "cdb75ff66bcf9ebd0ff887d1ef4f5990d772b60ff47c905e62fc5657a16af20d"
+   },
+   "كف": {
+    "count": 27,
+    "bytes": 30205,
+    "sha256": "610fcadfb036acc20d91d17c97d1da9b7e2cf7bee0bb06ac3e8bc65b52ae1ea6"
+   },
+   "كل": {
+    "count": 23,
+    "bytes": 25581,
+    "sha256": "6cd3fe085099852337ba369e7b467b398ea4e5eb99d90047a709b4f5bac12d2d"
+   },
+   "كم": {
+    "count": 8,
+    "bytes": 8925,
+    "sha256": "7abcaf33cc740f7f8b73d6c3c1085a37c2e01968bd40c5393a615920d9746967"
+   },
+   "كن": {
+    "count": 9,
+    "bytes": 11078,
+    "sha256": "e776c57be4744b53b0100a97c37257e482815aa09460c960c9692a069d198233"
+   },
+   "كه": {
+    "count": 5,
+    "bytes": 4997,
+    "sha256": "e62f2d7e0674b8db70edcec8230dce765e2cc67ac0f9d315c9fc66560ac97472"
+   },
+   "كو": {
+    "count": 5,
+    "bytes": 5572,
+    "sha256": "87c27eefea387868d5727df7459cbcfd38dc65cfaeb386f3b56d8aab8b9dd97d"
+   },
+   "كي": {
+    "count": 12,
+    "bytes": 13693,
+    "sha256": "6ec750ce00bff0dcd03c74c34e7933cd399661d937d3b2613dd0a7d9212a6713"
+   },
+   "لء": {
+    "count": 8,
+    "bytes": 6735,
+    "sha256": "8d54db6d92c74fe6c5a09cb02dc8eb59ff4eb4d332d32769809533f18225e975"
+   },
+   "لؤ": {
+    "count": 2,
+    "bytes": 2083,
+    "sha256": "498456d91a2d9abaf3a9d6ed3e638fa5a78d983ab27bf5f32ccf960e96e0a929"
+   },
+   "لئ": {
+    "count": 2,
+    "bytes": 2384,
+    "sha256": "44ee2be88d4c39f2e0b2be78e4ef7aef01a66554a1230518545196aecc63abae"
+   },
+   "لا": {
+    "count": 133,
+    "bytes": 134895,
+    "sha256": "a9d1ff0e647959e22119dc11825e83fb3c18199ab674e52d38683155547326f8"
+   },
+   "لب": {
+    "count": 32,
+    "bytes": 34812,
+    "sha256": "9d5b6bb3782ed3dba2c61f5a9b117ec1a549f72031a9c46bd3a1d706b8b2c47f"
+   },
+   "لت": {
+    "count": 88,
+    "bytes": 94162,
+    "sha256": "dbfaa2cff6cdc66f03c0e62e9a2de5bc7f9d782ce4d508a04e77b49f654d4f59"
+   },
+   "لث": {
+    "count": 1,
+    "bytes": 1074,
+    "sha256": "7fea6dda704661f2ea86169a934b5f39d16282ff535eab48934c4b7e04676248"
+   },
+   "لج": {
+    "count": 20,
+    "bytes": 21079,
+    "sha256": "678bce8109cc5ac15ff9ef3988e5980a86946bae30fc37eb12bca008fe16c53d"
+   },
+   "لح": {
+    "count": 20,
+    "bytes": 21302,
+    "sha256": "8e758ceeebebd1ff1f9c3b9836247ed44e2692307e859eb3d9eba4be60cffd09"
+   },
+   "لخ": {
+    "count": 9,
+    "bytes": 9115,
+    "sha256": "54b6d465f7c04e2ca2ceb8b2646aa48fd9d13d75ba68457164784e06ffc2f051"
+   },
+   "لد": {
+    "count": 12,
+    "bytes": 13037,
+    "sha256": "1db484513adf2749ce4fcf2eacf236449009567e766e8bb29c241d9b0471a41f"
+   },
+   "لذ": {
+    "count": 12,
+    "bytes": 12833,
+    "sha256": "d1769988863f32945020fe180d7e2834afb5599e03a5a135594341fa5e2a8c91"
+   },
+   "لر": {
+    "count": 20,
+    "bytes": 21157,
+    "sha256": "16472e75357625df3d6fcb380403f1a221d2910e9eb65f52da6479aab7dad23c"
+   },
+   "لز": {
+    "count": 2,
+    "bytes": 2266,
+    "sha256": "197ae265cc3c66c04c3197b5f674c27342a19dce6065af8aa890fb4e1628663f"
+   },
+   "لس": {
+    "count": 24,
+    "bytes": 25089,
+    "sha256": "ee10670d7d4dcda940ac957ea49702fda28f64e1269a79dcfff519e396b67a1e"
+   },
+   "لش": {
+    "count": 13,
+    "bytes": 13768,
+    "sha256": "1225f2a52adba5c865e409bde4fa152152608426da0c939e806779caf77f7603"
+   },
+   "لص": {
+    "count": 8,
+    "bytes": 7572,
+    "sha256": "e12585ed6b3b6b5aa8c915d94982cdfd989729d603937e28c82fb62bda6b8dc6"
+   },
+   "لض": {
+    "count": 1,
+    "bytes": 1149,
+    "sha256": "5cf56050f282122fa03c0675c236df4bc26e9fee24f0b918ba1befda28612ce1"
+   },
+   "لط": {
+    "count": 3,
+    "bytes": 3399,
+    "sha256": "1a598dece7604f6f5179e116886723ca79a4cc7c06f4baa1712d640ee5fa4b0f"
+   },
+   "لظ": {
+    "count": 8,
+    "bytes": 7968,
+    "sha256": "df7c5c02646e9bf6d43b13244950ad5cfea12bdfbe1e563b825314ba8763938f"
+   },
+   "لع": {
+    "count": 38,
+    "bytes": 42173,
+    "sha256": "2a286e7f9beabae0ef7ce668ada693655e49699a03dcdf9a4a01ab9eb835274f"
+   },
+   "لغ": {
+    "count": 17,
+    "bytes": 17416,
+    "sha256": "3b507ed0c76be265f99a91d8143d47535666cf804ee6435e8db61a7a9ae51581"
+   },
+   "لف": {
+    "count": 22,
+    "bytes": 22413,
+    "sha256": "6254c1f3f146a05d52a54c467d928a4daed61da520b12b12a49c868d55e35a42"
+   },
+   "لق": {
+    "count": 32,
+    "bytes": 34163,
+    "sha256": "993e32029e6343d757bb535676ecad8c6550940b44de73c83c1b4cc4c5e0ee71"
+   },
+   "لك": {
+    "count": 29,
+    "bytes": 30481,
+    "sha256": "fabf7a88539550adce5395cab0c8cbf7bc3598e04d8470d81cfa849968337453"
+   },
+   "لل": {
+    "count": 130,
+    "bytes": 133454,
+    "sha256": "a81186d3e927aee33c52dcf0fe0e31dd9c57d60648e8634f42a18f7663c98006"
+   },
+   "لم": {
+    "count": 58,
+    "bytes": 63908,
+    "sha256": "315a62e7ef85d9985fcf7579612ba9fc8c8d5f0ced3fc4912534a685237f5e38"
+   },
+   "لن": {
+    "count": 67,
+    "bytes": 72311,
+    "sha256": "9dc14cb3aadc1497d9c9bf2fd7629ea78bf8a162553d91faed2557da4a1ffafc"
+   },
+   "له": {
+    "count": 18,
+    "bytes": 19797,
+    "sha256": "2067b63340f65207ba377a41ab090d296abc84f62662ae8dfbc04b9ee15aef85"
+   },
+   "لو": {
+    "count": 25,
+    "bytes": 26584,
+    "sha256": "2e25470beb8dc1492312a0b6673ca83b4a667c4eb92aa7f1f1467c39fa7e086d"
+   },
+   "لي": {
+    "count": 170,
+    "bytes": 185386,
+    "sha256": "42f13653ba861548c13f643375643c7412dc3d56b48e886a3632ae12e8421b01"
+   },
+   "مؤ": {
+    "count": 10,
+    "bytes": 10889,
+    "sha256": "072d94a1ba9588eb32ee492fb8a82f3acf5813b136afdcd0fdf8a77291980923"
+   },
+   "ما": {
+    "count": 34,
+    "bytes": 36182,
+    "sha256": "be3ebd77ed50cb4cc1deb9c0a2d7e2dbcfc1330c11c56341b3c2585ccc2658b4"
+   },
+   "مب": {
+    "count": 32,
+    "bytes": 35033,
+    "sha256": "f2017c5d0184824872b2b93abaed4290372218ec7467418f5823bd9ff1749ec7"
+   },
+   "مت": {
+    "count": 65,
+    "bytes": 65943,
+    "sha256": "0640db5d91b1e134f44fbbd1e9dcf6e8678537ab90e9cda518a6c0def4d5539a"
+   },
+   "مث": {
+    "count": 24,
+    "bytes": 26264,
+    "sha256": "bc48ca721389dba92c8c3a97a93532d859f5a554898d643537b8cada2803566b"
+   },
+   "مج": {
+    "count": 13,
+    "bytes": 14343,
+    "sha256": "3a92d06ca1bea20481f449bbcad3ab7a01a4a22c6ef161317962177d8e0b9c22"
+   },
+   "مح": {
+    "count": 40,
+    "bytes": 43493,
+    "sha256": "c6ef00403f1e19058a7cd32551415d1e3befe23ab5f8a7fcfaa053066e834527"
+   },
+   "مخ": {
+    "count": 21,
+    "bytes": 23603,
+    "sha256": "7c98472383d3cf325f905bd0dbb8bd8df169439ac7a41424b5d3b416f347c312"
+   },
+   "مد": {
+    "count": 19,
+    "bytes": 20752,
+    "sha256": "d4a36f40b08134b340e3f22ddc9e987d1933257a776e7ecd5364a8da0166d0b6"
+   },
+   "مذ": {
+    "count": 7,
+    "bytes": 7722,
+    "sha256": "4c515e50b3cb1c6aa96accff94367b812f045e2002772c7188e3b5e0f434814c"
+   },
+   "مر": {
+    "count": 62,
+    "bytes": 67084,
+    "sha256": "863eae6c8d2f1c0e7d4dc7f5347b9ce48d6c4c645d9ea8368d32ef1b3bd5b88e"
+   },
+   "مز": {
+    "count": 6,
+    "bytes": 6264,
+    "sha256": "08b8d98b6338d378e4957ad456e10aa8b7b78fe260eef2054269de851f7cd463"
+   },
+   "مس": {
+    "count": 89,
+    "bytes": 95789,
+    "sha256": "558f41d65ab99a17434798287663b1cf89389051618565c6b8a63518bfd58962"
+   },
+   "مش": {
+    "count": 21,
+    "bytes": 23113,
+    "sha256": "9a71890e2e609e83e61d1625903983d850914a1ea72c6dfbdc7d77092d622098"
+   },
+   "مص": {
+    "count": 18,
+    "bytes": 20470,
+    "sha256": "7b39ceac6c0591fc6b24eea7a00336a27771a821d41569f6b118577cc23ca0c9"
+   },
+   "مض": {
+    "count": 8,
+    "bytes": 8475,
+    "sha256": "4c5937c1fce37cd38c890aa398c7b83ea3305963d8d664a70b90de5ab86ba3e6"
+   },
+   "مط": {
+    "count": 11,
+    "bytes": 11912,
+    "sha256": "c530441f8d92b043ba348c1967c1e2c85f9b79f9b00e45d90cdf2b9d9242559d"
+   },
+   "مظ": {
+    "count": 3,
+    "bytes": 3397,
+    "sha256": "28c089aa4b717f302ff6b9e0aecab06341e63af1756848357f74ae430d4b599b"
+   },
+   "مع": {
+    "count": 53,
+    "bytes": 58196,
+    "sha256": "a23d78beafd76166dd1694383cc4ca2ad42f09b312b6d87dc799d9cf2ad9ea07"
+   },
+   "مغ": {
+    "count": 15,
+    "bytes": 15981,
+    "sha256": "d02423c72377610098598852a2261dfbe8110a2efb5a5a988e9f2c919975fb17"
+   },
+   "مف": {
+    "count": 17,
+    "bytes": 17945,
+    "sha256": "6775915555898a598550c3fe92802e07aeb8dc26280f844382455138c69b14e0"
+   },
+   "مق": {
+    "count": 37,
+    "bytes": 40619,
+    "sha256": "e63a1c6f6e06bf9a4563c8cd4959b50e5e759bed7e6bf3397a2d0f6d40ad2b73"
+   },
+   "مك": {
+    "count": 34,
+    "bytes": 37000,
+    "sha256": "aef51f2a6e1e89ae593012af60a0af1c1798068fe8e78caa2a3575b43618ef05"
+   },
+   "مل": {
+    "count": 36,
+    "bytes": 37355,
+    "sha256": "73c5196a753f59e53f28265c48a02c5ac925b31c8c953e7b96a64de860bb9031"
+   },
+   "مم": {
+    "count": 16,
+    "bytes": 17829,
+    "sha256": "cb7b427cc746a155690c106fdb40ddeea855bdd4ba2225a3e9bdde891413e0f9"
+   },
+   "من": {
+    "count": 80,
+    "bytes": 89817,
+    "sha256": "4d9e28e81473154615526facdaddc12f1c9a17d02718536d9c50edbed8984b18"
+   },
+   "مه": {
+    "count": 24,
+    "bytes": 25986,
+    "sha256": "8e8e25abbea1f2c3ca332edb09c603d0c59a5ed4541a61aa880e6fe46aaa240b"
+   },
+   "مو": {
+    "count": 53,
+    "bytes": 56779,
+    "sha256": "205e997e501002a66198d76792796b6debb4eb3c4e78a2e63ee9a791214e0892"
+   },
+   "مي": {
+    "count": 27,
+    "bytes": 26546,
+    "sha256": "31e5e21d159e245a22cdd66760e8fcba9b7f37054f06604db0faa1f58de9ae00"
+   },
+   "ن": {
+    "count": 1,
+    "bytes": 1041,
+    "sha256": "88e7bc9c6138982089e7a987284d41a92995747e88cc32097370b1ab8d6074fa"
+   },
+   "نؤ": {
+    "count": 7,
+    "bytes": 7267,
+    "sha256": "a7f802f16ec390bb0d26b39e0bff5db174179af4ce7865970efd06da2695fa48"
+   },
+   "نا": {
+    "count": 37,
+    "bytes": 38350,
+    "sha256": "39b62c40cf1a7d9db8125af1e8549fe6f3fe39059cbdb86750eb8e02e9db9e17"
+   },
+   "نب": {
+    "count": 34,
+    "bytes": 35428,
+    "sha256": "fdc09458a56241b25e43bb5f79f3ec018c343299fa043e48918a797c26a96b03"
+   },
+   "نت": {
+    "count": 20,
+    "bytes": 21624,
+    "sha256": "b9d9ede0ed4073e39411cf5b7ec33f61edc697a6240bb7f7e325ccfadcdc1cb9"
+   },
+   "نث": {
+    "count": 1,
+    "bytes": 1140,
+    "sha256": "ea1c1c39496bcc5bbef3a55891b9cb8f146d4b25f2bf1db50577156106a980c9"
+   },
+   "نج": {
+    "count": 34,
+    "bytes": 33940,
+    "sha256": "67a0c9e3e63278514c1587fe7d5355bbf48126c71174138e81a1ed339bfd7405"
+   },
+   "نح": {
+    "count": 9,
+    "bytes": 9823,
+    "sha256": "e097fab35fec4a19c5ab2678af1cc1673033aa19fda22f828ae4fe6464165339"
+   },
+   "نخ": {
+    "count": 13,
+    "bytes": 14374,
+    "sha256": "b0c3601d01af52a066daccf9b13d888f0a6d12cb3930b588a1334824553368a5"
+   },
+   "ند": {
+    "count": 11,
+    "bytes": 11399,
+    "sha256": "616d9df8943ce2e56cdb532e2365bdac35ad83bac6e1818cba4b218294c2ce27"
+   },
+   "نذ": {
+    "count": 11,
+    "bytes": 12389,
+    "sha256": "4509b710787a5ddb534876e423ad156594da1a0717633e119d302b7a24b760fa"
+   },
+   "نر": {
+    "count": 14,
+    "bytes": 14975,
+    "sha256": "be4d5d26904b8232f483514f9d3290f9e4b570de4833fb2d711554e9d2a1c88e"
+   },
+   "نز": {
+    "count": 14,
+    "bytes": 15044,
+    "sha256": "07bbc2d2fc68b4e6b43dc13d1e08d32bee4e6c0e7141ad30e155775cc83f85d9"
+   },
+   "نس": {
+    "count": 44,
+    "bytes": 46793,
+    "sha256": "b530089a6b1ec8f89d4d5c0cdce6e94d797fc882a131cd6eb0bd6c4a6d3e12f8"
+   },
+   "نش": {
+    "count": 13,
+    "bytes": 14053,
+    "sha256": "401788fd01912797a2e9936727a4d5a7bc4be0deeb30d8cfaeac1605c4a793ce"
+   },
+   "نص": {
+    "count": 30,
+    "bytes": 32856,
+    "sha256": "da96ec8e4dfafde521e86af593b3126135db347d464e222bd041a3b435fbc351"
+   },
+   "نض": {
+    "count": 7,
+    "bytes": 7852,
+    "sha256": "fa158b70dd0b14fddf6a10b6ea220c1839a0392f146206b9407988ba1be5eb2c"
+   },
+   "نط": {
+    "count": 8,
+    "bytes": 8939,
+    "sha256": "65c3f0a453784e82af6a05862d5c1aa77a1d7c1a2add94de0dc70ba966ca16c3"
+   },
+   "نظ": {
+    "count": 6,
+    "bytes": 6501,
+    "sha256": "437ee9f9554422b39f4f04eb8794ef0d8661acaffdf8bdb8e02413fac701dad4"
+   },
+   "نع": {
+    "count": 34,
+    "bytes": 38193,
+    "sha256": "684995e51e34bd6986cce74a702c6eaa4a0d3610554aeb43ac283f52f1ccea34"
+   },
+   "نغ": {
+    "count": 3,
+    "bytes": 3378,
+    "sha256": "02fb1dab35f9926fa7272852071d94d55706bbf4525f3c1643b4db81392974fa"
+   },
+   "نف": {
+    "count": 30,
+    "bytes": 33616,
+    "sha256": "7a9942f4257f822911e216a29ffa7b0120e15df875bded63585f4c9bf6be2c0b"
+   },
+   "نق": {
+    "count": 22,
+    "bytes": 23740,
+    "sha256": "c5ada791969b18d2662899f95f2598aa49bd7ba034e3a67f6cfeeaa6e7c6bb1c"
+   },
+   "نك": {
+    "count": 26,
+    "bytes": 28239,
+    "sha256": "68c2fe2a741db96a4798d271b20e78faed47441368a5a9c45d8f058bb2246e0a"
+   },
+   "نل": {
+    "count": 1,
+    "bytes": 1148,
+    "sha256": "6a05492b9be9defdaff4c85db7ac5ac6c273fccfbf87f748eac6c9429dab051c"
+   },
+   "نم": {
+    "count": 8,
+    "bytes": 8804,
+    "sha256": "9cfb551d6e1649df6ef63482d6c0883cf09fe6810584f5a16e70d860ff56e314"
+   },
+   "نن": {
+    "count": 17,
+    "bytes": 17708,
+    "sha256": "748bc3b69b94af93a00ded696b244547a3c0c1f37bf2d353d3c943a114400896"
+   },
+   "نه": {
+    "count": 11,
+    "bytes": 11293,
+    "sha256": "0c4340b8407d2754f519ae9c8ef537e376163bfdc19698261fb7bc4b495f1eba"
+   },
+   "نو": {
+    "count": 18,
+    "bytes": 19938,
+    "sha256": "75e0279c3a83485859695f9c8c16fe9e09e172669f2c16e82f0e64fcbfb4faf3"
+   },
+   "ني": {
+    "count": 1,
+    "bytes": 1129,
+    "sha256": "bd7d393d6e731620fca7058b2b231d051b4debdbfb2d0384fa5118e52884fb53"
+   },
+   "هؤ": {
+    "count": 1,
+    "bytes": 1480,
+    "sha256": "43c85dbf582796741ffd9b9860bf999dbbd74a4a378a9400c829f14683ea20be"
+   },
+   "ها": {
+    "count": 19,
+    "bytes": 19664,
+    "sha256": "4163fd225f8239484a3975f97d22e0937eea062fccea8693d82452eb0777b7cb"
+   },
+   "هب": {
+    "count": 2,
+    "bytes": 2240,
+    "sha256": "7ce333787d1cea49b0d63d2eaa953e5c93c3316c1099a6ac918327768e82a704"
+   },
+   "هج": {
+    "count": 1,
+    "bytes": 1129,
+    "sha256": "2ad8a1e98e7d751ae1f5b02357a98ab78a9490a3432e1d28fee2af97173d2659"
+   },
+   "هد": {
+    "count": 20,
+    "bytes": 19581,
+    "sha256": "992b6daa203d6d3feafcabcb320e2b1be40cc4c22dc9df19307ae645f87753d7"
+   },
+   "هذ": {
+    "count": 3,
+    "bytes": 3839,
+    "sha256": "6f3bd6b1e4fec7ae2c94862fefdd2e6df02c5fae41a1bf7f817fad80807adf94"
+   },
+   "هر": {
+    "count": 1,
+    "bytes": 1129,
+    "sha256": "4e864817dd4bd4b911404685b77a78e715bb8b16dead0133af22270c7213695a"
+   },
+   "هز": {
+    "count": 1,
+    "bytes": 1129,
+    "sha256": "45aef8369127ae467f137a10d2641a6fa0eecb3bc81d9aaf3381c7740eb9d0e3"
+   },
+   "هش": {
+    "count": 1,
+    "bytes": 1147,
+    "sha256": "f422d7ed36f0b6d8b61da1818bca575a0dc0c7262f888ef6f1fdb6de6f734531"
+   },
+   "هض": {
+    "count": 2,
+    "bytes": 2252,
+    "sha256": "e439c90e05316f6115a819ba9473b129a79b1e8b4ba4abdd17dd2c70d7a01444"
+   },
+   "هل": {
+    "count": 4,
+    "bytes": 4738,
+    "sha256": "2bddc6cf329ca7d9aadbb5c988fa1e4366195ada1d2c7ad2b32c4e2fee033930"
+   },
+   "هم": {
+    "count": 8,
+    "bytes": 8716,
+    "sha256": "32452c7738ef9c60a3da39311da339f7d68dd48c984a5f33ea684f203c940e56"
+   },
+   "هن": {
+    "count": 4,
+    "bytes": 4030,
+    "sha256": "8d3909176fbe2e0c7f92ca80f5f4ed992778c602a44ade3449070726441584a1"
+   },
+   "هو": {
+    "count": 9,
+    "bytes": 9835,
+    "sha256": "67cd82242be7dabee49b59479d462bc7eb4022081229b7c02e2449c0a6aa2123"
+   },
+   "هي": {
+    "count": 6,
+    "bytes": 6679,
+    "sha256": "89dc38c866535e33d60efc31a0333b1416234ad64155f227cd3643336e799978"
+   },
+   "وء": {
+    "count": 34,
+    "bytes": 28519,
+    "sha256": "65b08ab244388e28cb9d51833f72172393e47c7deee7c025c71c77a7ed5f7a46"
+   },
+   "وا": {
+    "count": 1062,
+    "bytes": 1107020,
+    "sha256": "e14dc362903992cba0a57f34277d7a31e72ea4bd3a16af9168406d4647d124fb"
+   },
+   "وب": {
+    "count": 99,
+    "bytes": 103252,
+    "sha256": "54707d7c6069b54e008819869906b201af5a413d2354ddf62dcfac7c48cee74e"
+   },
+   "وت": {
+    "count": 154,
+    "bytes": 166986,
+    "sha256": "f9dca2b3e51e562f092b9158b7b7106cd4cbfb14b71b3f43c78400e9a985513a"
+   },
+   "وث": {
+    "count": 12,
+    "bytes": 12570,
+    "sha256": "6d931cb14d04ffba94cd0759890e4c76199a7e87400a8594002ef5683a3088a7"
+   },
+   "وج": {
+    "count": 93,
+    "bytes": 96859,
+    "sha256": "5caf1f632022322eaeb132558324ee42dc601344cf2f2b5dde64b4f870c8802c"
+   },
+   "وح": {
+    "count": 63,
+    "bytes": 66554,
+    "sha256": "1586179bb09deafc5d1fb2bf31b2db8b0626e7c7f641e06b8b9ebfc9b0d2e59d"
+   },
+   "وخ": {
+    "count": 27,
+    "bytes": 28771,
+    "sha256": "1abc06bccca8aea1211351ae9e7c308de707e717d37c09c918abb8b382581fef"
+   },
+   "ود": {
+    "count": 20,
+    "bytes": 21372,
+    "sha256": "e718e04c933a95c44b1905f105a1f28008bd137f2e42f99fa0f9de1142aa65ef"
+   },
+   "وذ": {
+    "count": 26,
+    "bytes": 27263,
+    "sha256": "ad50e5d3c844de835ad9c6c3a5629419b3e3bcd4eeb5c2fea1b907650aa45eae"
+   },
+   "ور": {
+    "count": 95,
+    "bytes": 98832,
+    "sha256": "0c267316261f567d0fea487d348a7c20159911586de1b78b991b380f9e316cdf"
+   },
+   "وز": {
+    "count": 36,
+    "bytes": 38205,
+    "sha256": "2722a257de1159c3cead1032cceb37b97de80137d2105fae963ac43c3d5b6754"
+   },
+   "وس": {
+    "count": 70,
+    "bytes": 73391,
+    "sha256": "9783f6baad7afb4108d9a06cb914a6ea066e2505ae311c6a1e743bcc586970d1"
+   },
+   "وش": {
+    "count": 22,
+    "bytes": 24458,
+    "sha256": "ff5bef2924f602f7f91b2b2ab8a0589890f2db21ecb0fbf9a7d0d707a3256515"
+   },
+   "وص": {
+    "count": 31,
+    "bytes": 32737,
+    "sha256": "616c171bced8b419cd1c0e049b462be8d4f7065587faa1835781f00f0ee7eee4"
+   },
+   "وض": {
+    "count": 16,
+    "bytes": 17174,
+    "sha256": "ac63dca03613a65b2f25052d3b2b695e1d8cf12c3d799915e0b603148b707452"
+   },
+   "وط": {
+    "count": 17,
+    "bytes": 18323,
+    "sha256": "a59e0dfeb37b46afc3cb4fd4beaac03fe44f90285bd64a484defd7c599a862ba"
+   },
+   "وظ": {
+    "count": 17,
+    "bytes": 17610,
+    "sha256": "6bb7d909ab00905015555477872e2df81aaf0566a3c2ff0b20bb98fae3026cef"
+   },
+   "وع": {
+    "count": 97,
+    "bytes": 104805,
+    "sha256": "738b905733232fcdf50cea4e739733b2fa2101f73908b431c3c3d42052386690"
+   },
+   "وغ": {
+    "count": 14,
+    "bytes": 15601,
+    "sha256": "a4bcffb042be9c2bcae221f05c701eaa3049a05ab93aa4ee92e6e9c321572c1b"
+   },
+   "وف": {
+    "count": 41,
+    "bytes": 42268,
+    "sha256": "f7ceb06ee06444fc9ee8eee98a0e1f7130d42dd5191b5cba5c2568f8f40a9858"
+   },
+   "وق": {
+    "count": 89,
+    "bytes": 96386,
+    "sha256": "7c459dc4552fbfb9a6e2e2a3cdfccf7749d68396a01ac56179df6862a70b6570"
+   },
+   "وك": {
+    "count": 59,
+    "bytes": 66739,
+    "sha256": "4619500a8cec92400d650db2bfc44bfca7963b40d401ba50b09afe98474d317b"
+   },
+   "ول": {
+    "count": 236,
+    "bytes": 255966,
+    "sha256": "a16312d20f286e553c785a717957483e27443f1967ef17d5491e9a3acec760b2"
+   },
+   "وم": {
+    "count": 100,
+    "bytes": 102717,
+    "sha256": "10cf545fb65d61ce49c4633b0a7e3a37858b47933fd0316d5057eaad814d78a8"
+   },
+   "ون": {
+    "count": 127,
+    "bytes": 134401,
+    "sha256": "50526fb97efca4c1a4e609ceb62c65deb3fd7d94e1627fda64fd87473c28932b"
+   },
+   "وه": {
+    "count": 32,
+    "bytes": 33805,
+    "sha256": "8f68d13cd727c67333a195f3c7d1ac47f4b840eaea1591fbcc804bd052ea9a88"
+   },
+   "وو": {
+    "count": 30,
+    "bytes": 31287,
+    "sha256": "e7954ed1e5d2ecbe75204baadacb7e736bccd51b32e8bb5c2725852bd3b274e2"
+   },
+   "وي": {
+    "count": 284,
+    "bytes": 307122,
+    "sha256": "92917bc4a304220ed061c21216fa5951b62823eb214c176a7111d38809176a48"
+   },
+   "يؤ": {
+    "count": 29,
+    "bytes": 30644,
+    "sha256": "ac6e853d622b25eb0a634aea470bfd351aba43974f6fe2fd28c06c48f0af3491"
+   },
+   "يئ": {
+    "count": 5,
+    "bytes": 4821,
+    "sha256": "0f8134389e3c090a9084a18e3beec4be403938a97dfea6801679954307bdd107"
+   },
+   "يا": {
+    "count": 68,
+    "bytes": 68653,
+    "sha256": "558507f0bb6659a568a438b36be110e0ff8849364212ce959f79d9fba3ebaa15"
+   },
+   "يب": {
+    "count": 60,
+    "bytes": 65655,
+    "sha256": "de874671874d7d3b25cf320323519ba0391f6bec8691e9abf2184a22da4be011"
+   },
+   "يت": {
+    "count": 108,
+    "bytes": 116476,
+    "sha256": "71652c65237ea45d5e8f16f318f7f0ace5602547821c6b0673b998a72946889f"
+   },
+   "يث": {
+    "count": 5,
+    "bytes": 5469,
+    "sha256": "a291b8c9337386c06a71dded7cdda60ab7907d79c93f4456fe2bda6d37deb343"
+   },
+   "يج": {
+    "count": 54,
+    "bytes": 56421,
+    "sha256": "f6f40f0a79d40001f4fdd89b2f39bf8799246461ebdc15b244d56aa1579c1353"
+   },
+   "يح": {
+    "count": 80,
+    "bytes": 89600,
+    "sha256": "5d2b62b66bb6ab14a332dbcc0e1789dc8990cf1960ff4acb99a9e727caf06ea1"
+   },
+   "يخ": {
+    "count": 60,
+    "bytes": 66741,
+    "sha256": "ed3c6dda12dab6b05473494837c62440274d02db8680b2ae6029b90c3af9c4f0"
+   },
+   "يد": {
+    "count": 40,
+    "bytes": 44132,
+    "sha256": "a66fa286fd09ba7ed48521160485296ce3c5af37427f3ae517279624a071339a"
+   },
+   "يذ": {
+    "count": 12,
+    "bytes": 13565,
+    "sha256": "cf8c2b68d4eeb52c92c95d4430e057af440a0005ac946e888b37b4c9172a2ec5"
+   },
+   "ير": {
+    "count": 75,
+    "bytes": 80702,
+    "sha256": "1bcca8c9be85c1489413904f4cc9b8c5435012f23ce1b774e07b78f7f31b286d"
+   },
+   "يز": {
+    "count": 19,
+    "bytes": 21070,
+    "sha256": "1119ed349ee7e475159889734add46bed8905f946049bd0cfab657f370376888"
+   },
+   "يس": {
+    "count": 133,
+    "bytes": 141585,
+    "sha256": "bd3fc7cc90d4c64dffd5ea7cfd28827e94ebe453bce5076769afea04d8bd4a51"
+   },
+   "يش": {
+    "count": 30,
+    "bytes": 33883,
+    "sha256": "e6795eda86e5c710d9be363b2bbe0abe89548267297552e7fe80e29c4ee59743"
+   },
+   "يص": {
+    "count": 46,
+    "bytes": 50705,
+    "sha256": "0286691b97630d2cdc7c15af773e8d546497e97db117d0641052a8c573846e03"
+   },
+   "يض": {
+    "count": 40,
+    "bytes": 43202,
+    "sha256": "e87652bae98ce6ea7cf7f82941f30f6f1eedd24b341e6a6bde87e6a8de14e5de"
+   },
+   "يط": {
+    "count": 26,
+    "bytes": 28109,
+    "sha256": "c93e9e16e53a39f4cdcb4f1579bf3d27e1d7f7c2aa253aa77431ba2f9062729b"
+   },
+   "يظ": {
+    "count": 10,
+    "bytes": 11015,
+    "sha256": "a461deb317229547ca14dd86201c01abf12b294b96d0c5043e807bbe91aa1bfd"
+   },
+   "يع": {
+    "count": 84,
+    "bytes": 93977,
+    "sha256": "b766e68c8ea191c95a9fd62fe192eb1f895d5b3f92a5ad7e02f14478ad96c633"
+   },
+   "يغ": {
+    "count": 41,
+    "bytes": 43615,
+    "sha256": "9fe0ec877778e8b2174e7aa5994902f624bcff2155beb670a9cd562e5fad7630"
+   },
+   "يف": {
+    "count": 36,
+    "bytes": 40667,
+    "sha256": "3d4aa40d1b45a358b1625aa568c45c541edce2f01db553c1c790d85abeb1b765"
+   },
+   "يق": {
+    "count": 55,
+    "bytes": 60443,
+    "sha256": "e1583bba12c013e9d9dee18faa81ccce46a5c842cbb3be5abb8d2bcd1f64a199"
+   },
+   "يك": {
+    "count": 48,
+    "bytes": 54189,
+    "sha256": "1bb43996de658a6318beb3a67ab1ed18b30d0de204ce4e77c2553d9d3bd8495b"
+   },
+   "يل": {
+    "count": 34,
+    "bytes": 35603,
+    "sha256": "5700e46210c367d38754645da6a17efb5d9a1358e61145ebbbea970f09fa5981"
+   },
+   "يم": {
+    "count": 42,
+    "bytes": 46332,
+    "sha256": "a3fd71b52da23f7b223d619a6dc2abffbea064090c4c811dcb0f1837b3778acf"
+   },
+   "ين": {
+    "count": 100,
+    "bytes": 108424,
+    "sha256": "bb44b8a89ead4e0f792378133bc39a35c60a5293bf9c569333fb5922b694e4e1"
+   },
+   "يه": {
+    "count": 27,
+    "bytes": 30339,
+    "sha256": "61dea36c5268ee3b61873aa670113262fc51da10ecf3fe466fe4b6efff0c3a30"
+   },
+   "يو": {
+    "count": 48,
+    "bytes": 53356,
+    "sha256": "5141145ca7a1020c1ee2e176e88f5b54253aeac5fbee5c38bf7f6866801ea9a2"
+   },
+   "يي": {
+    "count": 1,
+    "bytes": 907,
+    "sha256": "cd0c928b77995e5db00dcd5396efe2c9e88264a183379d934287f76443d36b38"
+   }
+  }
+ }
+}
