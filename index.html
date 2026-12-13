@@ -7321,6 +7321,231 @@
           F.definiteness = morphFeature(definiteness, pos.indexOf('proper-noun') !== -1 ? 'source-backed' : 'rule-based', defEv, definiteness ? 86 : 0);
           return F;
         }
+        /* ——— الصرف المتقدم (Phase 11) ———
+           تصنيف اشتقاقي وباب وعمليات صرفية فوق مرشح Phase 10،
+           بلا تغيير الجذر الأساسي وبلا توليد صيغ. كل تصنيف له
+           حالة صريحة: identified أو ambiguous أو unsupported،
+           وطريقة: source-backed (قسم كلام/وزن مسجل) أو
+           rule-based (مقابلة الجذع بالجذر/الوزن)؛ لا AI inference
+           إطلاقًا في هذه الطبقة. الأبواب IX وXI–XV والقلب
+           المكاني والشواذ لا سجل مصدري لها في بياناتنا الحالية،
+           فتُوسم unsupported ولا تُخترع لها أمثلة. */
+        var MORPH_RARE_PATTERNS = { 'انفعال': 2, 'مفاعلة': 2, 'أفاعل': 3, 'مفاعيل': 3,
+          'استفعال': 5, 'افتعال': 6, 'انفعل': 8, 'مستفعل': 9, 'فعائل': 9, 'أفعلاء': 0 };
+        function morphAdvanced(input) {
+          var root = input.root || null;
+          var pattern = input.pattern || null;
+          var pos = input.posCodes || [];
+          var seg = input.segmentation || { prefixes: [], stem: input.norm || '', suffixes: [], augments: [] };
+          var stem = analyzerNormalize(seg.stem || input.norm || '');
+          var orig = String(input.orig || '');
+          var letters = root ? root.split('-') : [];
+          var isVerb = pos.indexOf('verb') !== -1 || pos.indexOf('past-verb') !== -1 || pos.indexOf('present-verb') !== -1;
+          var isNominal = pos.some(function (c) { return ['noun','adjective','proper-noun','active-participle',
+            'passive-participle','verbal-noun','place-noun','instrument-noun','plural','intensive-form'].indexOf(c) !== -1; });
+          var items = [];
+          function add(id, group, label, status, method, evidence) {
+            items.push({ id: id, group: group, label: label, status: status, method: method, evidence: evidence });
+          }
+          /* الباب: من الوزن + قسم الكلام فقط؛ «فعل/أفعل/فاعل»
+             ملتبسة بلا قسم كلام حاسم فتبقى ambiguous. */
+          var verbForm = null;
+          var VF = [
+            [['يفعل (مضارع)','يَفْعُلُ','يَفْعِلُ','يَفْعَلُ'], 'I', 'الباب الأول (مجرّد ثلاثي)'],
+            [['فعّل','يفعّل'], 'II', 'الباب الثاني (فعّل)'],
+            [['يفاعل','يُفاعِلُ','فاعَلَ'], 'III', 'الباب الثالث (فاعل)'],
+            [['تفعّل','يتفعّل'], 'V', 'الباب الخامس (تفعّل)'],
+            [['تفاعل','يتفاعل'], 'VI', 'الباب السادس (تفاعل)'],
+            [['انفعل','ينفعل'], 'VII', 'الباب السابع (انفعل)'],
+            [['افتعل','يفتعل'], 'VIII', 'الباب الثامن (افتعل)'],
+            [['استفعل','يستفعل'], 'X', 'الباب العاشر (استفعل)'],
+            [['فعلل'], 'Q1', 'رباعي مجرّد (فعلل)'],
+            [['تفعلل'], 'Q2', 'رباعي مزيد (تفعلل)']
+          ];
+          if (pattern && letters.length === 3 && pos.indexOf('preposition') === -1 &&
+              pos.indexOf('negation') === -1 && pos.indexOf('prohibition') === -1) {
+            for (var vi = 0; vi < VF.length; vi++) {
+              if (VF[vi][0].indexOf(pattern) !== -1) {
+                verbForm = { code: VF[vi][1], label: VF[vi][2], status: 'identified',
+                  method: 'rule-based', evidence: 'الوزن المسجل «' + pattern + '»' };
+                break;
+              }
+            }
+            if (!verbForm && pattern === 'فعل') {
+              verbForm = isVerb && !isNominal
+                ? { code: 'I', label: 'الباب الأول (مجرّد ثلاثي)', status: 'identified', method: 'source-backed',
+                    evidence: 'وزن «فعل» مع قسم كلام فعل' }
+                : { code: null, label: 'باب غير محسوم: «فعل» قد يكون فعلًا مجرّدًا أو اسمًا/مصدرًا',
+                    status: 'ambiguous', method: 'rule-based', evidence: 'الوزن وحده لا يحسم الباب' };
+            }
+            if (!verbForm && pattern === 'أفعل') {
+              verbForm = isVerb && pos.indexOf('adjective') === -1
+                ? { code: 'IV', label: 'الباب الرابع (أفعل)', status: 'identified', method: 'source-backed',
+                    evidence: 'وزن «أفعل» مع قسم كلام فعل' }
+                : { code: null, label: '«أفعل» ملتبس: باب رابع أو اسم تفضيل/صفة',
+                    status: 'ambiguous', method: 'rule-based', evidence: 'الوزن «أفعل» مشترك بين الفعل المزيد والتفضيل/الصفة' };
+            }
+            if (!verbForm && pattern === 'تفعل') {
+              verbForm = { code: null, label: '«تفعل» ملتبس بلا شدة: خامس (تفعّل) أو مضارع',
+                status: 'ambiguous', method: 'rule-based', evidence: 'الرسم العاري لا يُظهر شدة العين' };
+            }
+          } else if (pattern && letters.length === 4) {
+            if (pattern === 'فعلل') verbForm = { code: 'Q1', label: 'رباعي مجرّد (فعلل)', status: 'identified',
+              method: 'rule-based', evidence: 'الوزن «فعلل» على جذر رباعي' };
+            if (pattern === 'تفعلل') verbForm = { code: 'Q2', label: 'رباعي مزيد (تفعلل)', status: 'identified',
+              method: 'rule-based', evidence: 'الوزن «تفعلل» على جذر رباعي' };
+          }
+          if (verbForm) add('verb-form-' + (verbForm.code || 'ambiguous'), 'verbForm', verbForm.label,
+            verbForm.status, verbForm.method, verbForm.evidence);
+          /* التصنيف الاشتقاقي من قسم الكلام المسجل أولًا، ثم الوزن. */
+          var BROKEN = ['أفعال','مفاعل','فواعل','فعائل','مفاعيل','أفاعل','أَفْعال'];
+          var MASDAR_PAT = ['تفعيل','تَفْعيل','افتعال','استفعال','مفاعلة','انفعال'];
+          if (pos.indexOf('active-participle') !== -1)
+            add('active-participle', 'derivation', 'اسم فاعل', 'identified', 'source-backed', 'قسم كلام مسجل: اسم فاعل');
+          else if (['فاعل','فاعلة','فاعلون','فاعلين','فاعِل'].indexOf(pattern) !== -1 && !isVerb)
+            add('active-participle', 'derivation', 'اسم فاعل', 'identified', 'rule-based', 'وزن «' + pattern + '» بلا قسم كلام فعل');
+          else if (pattern === 'مفعّل' || pattern === 'مُفَعِّل')
+            add('active-participle', 'derivation', 'اسم فاعل من الباب الثاني', 'identified', 'rule-based', 'وزن «' + pattern + '»');
+          if (pos.indexOf('passive-participle') !== -1)
+            add('passive-participle', 'derivation', 'اسم مفعول', 'identified', 'source-backed', 'قسم كلام مسجل: اسم مفعول');
+          else if (['مفعول','مفعولة','مَفْعول'].indexOf(pattern) !== -1)
+            add('passive-participle', 'derivation', 'اسم مفعول', 'identified', 'rule-based', 'وزن «' + pattern + '»');
+          if (pattern === 'مستفعل')
+            add('participle-x-ambiguous', 'derivation', '«مستفعل» ملتبس بلا تشكيل: اسم فاعل أو مفعول من الباب العاشر',
+              'ambiguous', 'rule-based', 'كسر/فتح ما قبل الآخر غير ظاهر في الرسم العاري');
+          if (pattern === 'مفعل' && isNominal)
+            add('mufal-ambiguous', 'derivation', '«مفعل» ملتبس: اسم فاعل رابع أو مكان/زمان/آلة أو مصدر ميمي',
+              'ambiguous', 'rule-based', 'الوزن وحده لا يحسم بين هذه الأصناف');
+          if (pos.indexOf('verbal-noun') !== -1)
+            add('masdar', 'derivation', 'مصدر', 'identified', 'source-backed', 'قسم كلام مسجل: مصدر');
+          else if (MASDAR_PAT.indexOf(pattern) !== -1)
+            add('masdar', 'derivation', 'مصدر' + (pattern === 'تفعيل' || pattern === 'تَفْعيل' ? ' الباب الثاني'
+              : pattern === 'افتعال' ? ' الباب الثامن' : pattern === 'استفعال' ? ' الباب العاشر'
+              : pattern === 'مفاعلة' ? ' الباب الثالث' : pattern === 'انفعال' ? ' الباب السابع' : ''),
+              'identified', 'rule-based', 'وزن مصدر معروف: «' + pattern + '»');
+          else if (pattern === 'فعالة' || pattern === 'فِعالة')
+            add('masdar-ambiguous', 'derivation', '«فعالة» قد تكون مصدرًا أو اسمًا — غير محسوم',
+              'ambiguous', 'rule-based', 'الوزن مشترك ولا قسم كلام مصدر مسجل');
+          if (BROKEN.indexOf(pattern) !== -1)
+            add('broken-plural', 'derivation', 'جمع تكسير', 'identified', 'rule-based', 'وزن جمع تكسير: «' + pattern + '»');
+          else if (pos.indexOf('plural') !== -1)
+            add('plural', 'derivation', 'جمع (نوعه غير مفصّل في المصدر)', 'identified', 'source-backed', 'قسم كلام مسجل: جمع');
+          if (['فاعلون','فاعلين'].indexOf(pattern) !== -1 ||
+              (isNominal && (seg.suffixes || []).some(function (s) { return s === 'ون' || s === 'ين' || s === 'ات'; })))
+            add('sound-plural', 'derivation', 'جمع سالم (علامة الجمع في آخر الصيغة)', 'identified', 'rule-based',
+              'نهاية جمع سالم في الوزن/التقطيع');
+          else if (isNominal && /ات$/.test(stem) && stem.length > 3)
+            add('sound-plural-ambiguous', 'derivation', 'نهاية «ات»: جمع مؤنث سالم غالبًا — غير محسوم بلا تقطيع/مصدر',
+              'ambiguous', 'rule-based', '«ات» في آخر الجذع ولم تُفصل لاحقةً في التقطيع');
+          if (pattern === 'فعيل' || pattern === 'فَعيل')
+            add('diminutive-ambiguous', 'derivation', '«فعيل» صفة/مبالغة في بياناتنا؛ التصغير محتمل صرفيًا وغير مثبت لهذه الصيغة',
+              'ambiguous', 'rule-based', 'لا سجل تصغير مصدري في البيانات الحالية');
+          if (/يّ(ة)?[ًٌٍَُِْ]?$/.test(orig) && isNominal)
+            add('nisba', 'derivation', 'نسب (ياء مشددة في آخر الصيغة)', 'identified', 'rule-based', 'ياء النسب المشددة ظاهرة في الرسم');
+          if (pattern === 'أفعل' && pos.indexOf('adjective') !== -1 && !isVerb)
+            add('elative-ambiguous', 'derivation', '«أفعل» صفة: اسم تفضيل أو صفة ألوان/عيوب — غير محسوم بلا سياق',
+              'ambiguous', 'source-backed', 'وزن «أفعل» مع قسم كلام صفة');
+          if (pos.indexOf('imperative-noun') !== -1)
+            add('imperative-noun', 'derivation', 'اسم فعل أمر', 'identified', 'source-backed', 'قسم كلام مسجل: اسم فعل أمر');
+          else if (input.features && input.features.mood && /أمر/.test(input.features.mood.value || ''))
+            add('imperative-ambiguous', 'derivation', 'أمر أو مضارع مجزوم — غير محسوم بلا سياق',
+              'ambiguous', 'rule-based', 'سكون آخر الفعل وحده لا يحسم الأمر');
+          if (pos.indexOf('prohibition') !== -1 && pos.indexOf('negation') !== -1)
+            add('prohibition-ambiguous', 'derivation', '«لا»: نفي أو نهي — السياق وحده يحسم',
+              'ambiguous', 'source-backed', 'المصدر يسجل قسمي النفي والنهي معًا لهذه الصيغة');
+          else if (pos.indexOf('prohibition') !== -1)
+            add('prohibition', 'derivation', 'حرف نهي (طلب ترك الفعل)', 'identified', 'source-backed', 'قسم كلام مسجل: حرف نهي');
+          var augmented = !!(verbForm && verbForm.code && verbForm.code !== 'I' && verbForm.code !== 'Q1') ||
+            (seg.augments && seg.augments.length > 0);
+          if (root && augmented)
+            add('augmented', 'derivation', 'صيغة مزيدة (فيها حروف زيادة على الأصول)', 'identified', 'rule-based',
+              verbForm && verbForm.code ? 'باب مزيد: ' + verbForm.label : 'زيادات الجذع بالمحاذاة');
+          /* العمليات الصرفية: مقابلة الجذع بالأصول، بلا ادعاء مصدر. */
+          var align = input.align || { augments: seg.augments || [], rootPositions: null, matched: false };
+          var weak = ['و','ي','ا'];
+          var hasWeak = letters.some(function (c) { return weak.indexOf(c) !== -1; });
+          var uniquePos = align.rootPositions ? align.rootPositions.filter(function (p, i, arr) {
+            return arr.indexOf(p) === i; }).length : null;
+          var gemDup = letters.filter(function (c, i) { return i > 0 && c === letters[i - 1]; }).length;
+          var missing = !!(root && align.matched && uniquePos !== null && uniquePos < letters.length - gemDup);
+          if (root && !align.matched && stem) {
+            /* المحاذاة تفشل أصلًا حين يُحذف أصل (قل/يعد): غياب
+               حرف أصل بعينه عن الجذع مع حضور بقيته دليل حذف. */
+            var absent = letters.filter(function (c) {
+              return stem.indexOf(c) === -1 &&
+                !(weak.indexOf(c) !== -1 && stem.indexOf('ا') !== -1);
+            });
+            if (absent.length && absent.length < letters.length) missing = true;
+          }
+          var weakSurfaceDiff = false;
+          if (hasWeak && stem) {
+            letters.forEach(function (c) {
+              if ((c === 'و' || c === 'ي') && stem.indexOf(c) === -1 && stem.indexOf('ا') !== -1) weakSurfaceDiff = true;
+            });
+          }
+          var mithalDeletion = !!(root && letters[0] === 'و' && stem &&
+            'يتنأ'.indexOf(stem.charAt(0)) !== -1 && stem.indexOf('و') === -1);
+          if (mithalDeletion) missing = true;
+          if (root && (weakSurfaceDiff || (missing && hasWeak)))
+            add('ilal', 'process', missing && !weakSurfaceDiff ? 'إعلال بالحذف (حرف العلة غير ظاهر في الجذع)'
+              : 'إعلال بالقلب (حرف العلة ظاهر ألفًا في الجذع)', 'identified', 'rule-based',
+              'مقابلة جذع «' + stem + '» بأصول الجذر ' + root);
+          if (root && missing && !hasWeak)
+            add('deletion', 'process', 'حذف أصل من ظاهر الجذع (أو إدغامه) — غير محسوم بينهما',
+              'ambiguous', 'rule-based', 'مواضع الأصول الظاهرة أقل من حروف الجذر');
+          var ibdalAug = (seg.augments || []).filter(function (x) {
+            return (x.text === 'ط' || x.text === 'د') && x.position > 0 &&
+              stem.charAt(x.position - 1) === letters[0] &&
+              ((x.text === 'ط' && 'صضطظ'.indexOf(letters[0] || '') !== -1) ||
+               (x.text === 'د' && 'دذز'.indexOf(letters[0] || '') !== -1));
+          })[0];
+          if (ibdalAug)
+            add('ibdal', 'process', 'إبدال تاء الافتعال (' + ibdalAug.text + ' بدل التاء)',
+              'identified', 'rule-based', 'زيادة «' + ibdalAug.text + '» بعد أول الجذر ' + letters[0] + ' في جذع «' + stem + '»');
+          var hasShadda = orig.indexOf('ّ') !== -1 ||
+            ['فعّل','تفعّل','فعّال','مفعّل','يفعّل','يتفعّل'].indexOf(pattern) !== -1;
+          var geminate = letters.some(function (c, i) { return i > 0 && c === letters[i - 1]; });
+          if (root && hasShadda && (geminate || ['فعّل','تفعّل','فعّال','مفعّل','يفعّل','يتفعّل'].indexOf(pattern) !== -1))
+            add('idgham', 'process', 'إدغام/تضعيف ظاهر بالشدة', 'identified', 'rule-based',
+              geminate ? 'جذر مضعف والشدة في الرسم/الوزن' : 'شدة عين الوزن');
+          if (root && seg.augments && seg.augments.length)
+            add('ziyada', 'process', 'زيادة: ' + seg.augments.map(function (x) { return x.text; }).join('، '),
+              'identified', 'rule-based', 'محاذاة أصول الجذر داخل الجذع');
+          if (letters.some(function (c) { return 'ءأإآؤئ'.indexOf(c) !== -1; }) ||
+              /[ءأإآؤئ]/.test(stem))
+            add('hamz', 'process', 'همز (همزة أصلية أو في الجذع؛ كرسيها رسم لا جذر مستقل)',
+              'identified', 'rule-based', 'حروف الجذر/الجذع');
+          if (root && geminate)
+            add('tadif', 'process', 'تضعيف: أصلان متماثلان في الجذر', 'identified', 'rule-based', 'حروف الجذر ' + root);
+          var rare = pattern && Object.prototype.hasOwnProperty.call(MORPH_RARE_PATTERNS, pattern) &&
+            MORPH_RARE_PATTERNS[pattern] > 0 && MORPH_RARE_PATTERNS[pattern] <= 10
+            ? { pattern: pattern, lemmaCount: MORPH_RARE_PATTERNS[pattern],
+                label: 'وزن نادر في بياناتنا: «' + pattern + '» — ' + MORPH_RARE_PATTERNS[pattern] + ' لمّة في بيانات الأوزان',
+                method: 'source-backed', evidence: 'عدّ لمّات الوزن في data/weights.json (عتبة الندرة: 10 لمّات فأقل)' }
+            : null;
+          if (rare) add('rare-pattern', 'rare', rare.label, 'identified', rare.method, rare.evidence);
+          var unsupported = [];
+          function unsup(id, label, evidence) {
+            unsupported.push({ id: id, label: label, status: 'unsupported', method: 'unsupported', evidence: evidence });
+          }
+          if (!items.some(function (x) { return x.id.indexOf('diminutive') === 0; }))
+            unsup('diminutive', 'التصغير', 'لا وزن تصغير مثبت بسجل مصدري في البيانات الحالية');
+          if (!items.some(function (x) { return x.id === 'nisba'; }))
+            unsup('nisba', 'النسب', 'لا ياء نسب مشددة ظاهرة ولا سجل نسب مصدري لهذه الصيغة');
+          if (!items.some(function (x) { return x.id.indexOf('imperative') === 0; }))
+            unsup('imperative', 'الأمر', 'لا قسم كلام أمر ولا سياق يحسمه في تحليل الكلمة المفردة');
+          unsup('verb-forms-ix-xi-xv', 'الأبواب IX وXI–XV', 'لا وزن لها في جدول الأوزان ولا سجل معجمي في بياناتنا');
+          unsup('metathesis', 'القلب المكاني', 'لا سجل مصدري للقلب المكاني في البيانات الحالية');
+          unsup('shadh', 'الشواذ الصرفية', 'لا سجل شواذ مصدري في البيانات الحالية؛ الخلافات المعروفة معروضة في مواضعها');
+          return { schemaVersion: 1, verbForm: verbForm,
+            derivations: items.filter(function (x) { return x.group === 'derivation'; }),
+            processes: items.filter(function (x) { return x.group === 'process'; }),
+            rarePattern: rare, unsupported: unsupported,
+            rootsAndAugments: root ? { roots: letters.slice(),
+              augments: (seg.augments || []).map(function (x) { return x.text; }),
+              prefixes: (seg.prefixes || []).slice(), suffixes: (seg.suffixes || []).slice() } : null,
+            methodNote: 'فصل صريح: source-backed من سجل مسجل، rule-based من الوزن/المحاذاة، unsupported موسوم، ولا AI inference في هذه الطبقة' };
+        }
         function morphologyAnalyzeWord(a, lemmaMap, lexical) {
           var candidates = [];
           var seen = {};
@@ -7342,6 +7567,15 @@
               suffixes: (c.segmentation && c.segmentation.suffixes) || [] };
             c.rootClass = morphRootClass(c.root);
             c.features = morphFeatures(a, c, lexical);
+            c.advanced = morphAdvanced({ orig: a.orig, norm: a.norm, root: c.root,
+              pattern: c.pattern, posCodes: c.posCodes, segmentation: c.segmentation,
+              features: c.features, align: align });
+            c.advanced.derivations.concat(c.advanced.processes).forEach(function (x) {
+              c.evidence = c.evidence || [];
+              c.evidence.push({ field: 'advanced:' + x.id, method: x.method,
+                source: x.method === 'source-backed' ? 'سجل Phase 9/قسم كلام مسجل' : 'قاعدة صرفية على الوزن/المحاذاة',
+                detail: x.label + ' — ' + x.evidence + ' (' + x.status + ')' });
+            });
             c.evidence = c.evidence || [];
             if (align.matched && align.augments.length) {
               c.evidence.push({ field: 'segmentation', method: 'rule-based',
@@ -7856,8 +8090,30 @@
               ['الزيادات الداخلية', seg.infixes && seg.infixes.length
                 ? seg.infixes.map(function (x) { return x.text; }).join('، ') : 'لا زيادة داخلية مثبتة بالمحاذاة'],
               ['تصنيف الجذر', c.rootClass && c.rootClass.classes.length
-                ? c.rootClass.lengthClass + ' — ' + c.rootClass.classes.join('، ') : 'لا جذر']
+                ? c.rootClass.lengthClass + ' — ' + c.rootClass.classes.join('، ') : 'لا جذر'],
+              ['الباب / المزيد', c.advanced && c.advanced.verbForm
+                ? c.advanced.verbForm.label + (c.advanced.verbForm.status === 'ambiguous' ? ' (غير محسوم)' : '')
+                : 'غير محسوم من الوزن/قسم الكلام'],
+              ['التصنيف الاشتقاقي', c.advanced && c.advanced.derivations.length
+                ? c.advanced.derivations.map(function (x) { return x.label; }).join('؛ ')
+                : 'لا تصنيف اشتقاقي مثبت لهذه الصيغة'],
+              ['العمليات الصرفية', c.advanced && c.advanced.processes.length
+                ? c.advanced.processes.map(function (x) { return x.label; }).join('؛ ')
+                : 'لا عملية صرفية ظاهرة بالمحاذاة'],
+              ['الأصول والزوائد', c.advanced && c.advanced.rootsAndAugments
+                ? 'الأصول ' + c.advanced.rootsAndAugments.roots.join('-') +
+                  (c.advanced.rootsAndAugments.augments.length
+                    ? '، زوائد الجذع ' + c.advanced.rootsAndAugments.augments.join('، ') : '، بلا زوائد جذع مثبتة')
+                : 'لا جذر'],
+              ['حدود الدعم', c.advanced
+                ? 'غير مدعوم/غير محسوم في بياناتنا: ' +
+                  c.advanced.unsupported.map(function (x) { return x.label; }).join('، ') +
+                  ' — بلا AI inference'
+                : 'غير متاح']
             ];
+            if (c.advanced && c.advanced.rarePattern) {
+              lines.push(['وزن نادر', c.advanced.rarePattern.label]);
+            }
             var grid = el('div', 'morphology-features');
             lines.forEach(function (line) {
               var item = el('span', 'morphology-feature');
@@ -8857,6 +9113,25 @@
               ? rec.posCodes.map(function (c) { return LEXICAL_POS_LABELS[c] || c; }).join('، ')
               : 'غير مسجل');
             row('التصنيف', LEXICAL_CLASS_LABELS[rec.lexicalClass] || rec.lexicalClass || 'غير مصنّفة');
+            /* Phase 11: تصنيف صرفي متقدم من سجل الصيغة نفسه
+               (جذر/وزن/قسم كلام مسجلة) — بلا توليد وبلا حسم
+               للملتبس، وغير المدعوم موسوم في التحليل المفصل. */
+            if (typeof morphAdvanced === 'function') {
+              var advSeg = { prefixes: [], stem: rec.normalizedForm, suffixes: [], augments: [] };
+              var advAlign = rec.root && typeof morphAlignStem === 'function'
+                ? morphAlignStem(rec.normalizedForm, rec.root) : null;
+              if (advAlign) advSeg.augments = advAlign.augments || [];
+              var adv = morphAdvanced({ orig: rec.vocalizedForm || rec.originalForm || rec.normalizedForm,
+                norm: rec.normalizedForm, root: rec.root, pattern: rec.pattern,
+                posCodes: rec.posCodes || [], segmentation: advSeg, features: null, align: advAlign });
+              var advParts = [];
+              if (adv.verbForm) advParts.push(adv.verbForm.label);
+              adv.derivations.forEach(function (x) { advParts.push(x.label); });
+              adv.processes.forEach(function (x) { advParts.push(x.label); });
+              if (adv.rarePattern) advParts.push(adv.rarePattern.label);
+              row('الصرف المتقدم', advParts.length ? advParts.join('؛ ')
+                : 'لا تصنيف متقدم مثبت من سجل هذه الصيغة');
+            }
             if (rec.frequency != null && rec.frequency === canonCount) {
               row('ورودها في المصحف', wordCountLine(rec.frequency, rec.evidence ? rec.evidence.verseCount : 0));
             }

@@ -2111,8 +2111,8 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     if (sw.includes('data/meanings.json')) {
       errors.push(`${mWhere}: data/meanings.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!sw.includes('arumah-static-v59')) {
-      errors.push(`${mWhere}: Service Worker ليس v59 — لازم v59 بعد Phase 10 (Morphology Engine)`);
+    if (!sw.includes('arumah-static-v60')) {
+      errors.push(`${mWhere}: Service Worker ليس v60 — لازم v60 بعد Phase 11 (Advanced Morphology)`);
     }
   } catch (e) {
     errors.push(`${mWhere}: تعذّر فحص واجهة المعاني/التوثيق (${e.message})`);
@@ -2276,6 +2276,9 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
       ["fetch('data/analyzer-lemmas.json')", 'تحميل data/analyzer-lemmas.json'],
       ['analyzeText(text, loaded[0], analyzerRootIndex, loaded[1], loaded[2])', 'تمرير خريطة الألفاظ والسجل المعجمي لـ analyzeText في runAnalysis'],
       ['function morphologyAnalyzeWord', 'محرك الصرف المنظم Phase 10'],
+      ['function morphAdvanced', 'الصرف المتقدم Phase 11'],
+      ['حدود الدعم', 'وسم غير المدعوم في الصرف المتقدم Phase 11'],
+      ['ولا AI inference', 'فصل rule/source عن AI inference في Phase 11'],
       ['function loadMorphologyLexical', 'جلب سجلات Phase 9 كسولًا لتحليل النص'],
       ['function renderMorphologyDetails', 'عرض التحليل الصرفي المفصل'],
       ['التحليل الصرفي المفصل', 'عنوان التحليل الصرفي المفصل'],
@@ -2332,8 +2335,8 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
     if (swjs.includes('data/analyzer-lemmas.json')) {
       errors.push(`${anWhere}: data/analyzer-lemmas.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!swjs.includes('arumah-static-v59')) {
-      errors.push(`${anWhere}: Service Worker ليس v59 — لازم v59 بعد Phase 10 (Morphology Engine)`);
+    if (!swjs.includes('arumah-static-v60')) {
+      errors.push(`${anWhere}: Service Worker ليس v60 — لازم v60 بعد Phase 11 (Advanced Morphology)`);
     }
   } catch (e) {
     errors.push(`${anWhere}: تعذّر فحص واجهة/نواة المحلل في index.html (${e.message})`);

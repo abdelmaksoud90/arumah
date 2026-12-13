@@ -75,5 +75,51 @@ for (const word of ['الكتاب', 'كتب', 'يبكون', 'وسوس', 'قرآ�
   check(a.morphology.candidates.every((c) => c.confidence && c.evidence.length && c.features && c.segmentation), word + ': ثقة وأدلة وسمات وتقطيع لكل مرشح');
 }
 
+// — Phase 11: الصرف المتقدم —
+function adv(word) { return primary(word).advanced; }
+function hasDer(word, id, status) {
+  return adv(word).derivations.some((x) => x.id === id && (!status || x.status === status));
+}
+function hasPro(word, id, status) {
+  return adv(word).processes.some((x) => x.id === id && (!status || x.status === status));
+}
+check(adv('يكتب').verbForm.code === 'I', 'يكتب: الباب الأول');
+check(adv('علّم').verbForm.code === 'II' && hasPro('علّم', 'idgham', 'identified'), 'علّم: الباب الثاني وإدغام/تضعيف');
+check(adv('يسافر').verbForm.code === 'III', 'يسافر: الباب الثالث');
+check(adv('أنزل').verbForm.code === 'IV', 'أنزل: الباب الرابع');
+check(adv('تكلّم').verbForm.code === 'V', 'تكلّم: الباب الخامس');
+check(adv('تفاعل').verbForm.code === 'VI', 'تفاعل: الباب السادس');
+check(adv('انكسر').verbForm.code === 'VII' && adv('انكسر').rarePattern.lemmaCount === 8, 'انكسر: الباب السابع ووزن نادر موثق العدد');
+check(adv('اجتمع').verbForm.code === 'VIII', 'اجتمع: الباب الثامن');
+check(adv('استغفر').verbForm.code === 'X', 'استغفر: الباب العاشر');
+check(adv('دحرج').verbForm.code === 'Q1', 'دحرج: رباعي مجرد');
+check(adv('كتب').verbForm.status === 'ambiguous', 'كتب: الباب غير محسوم بلا سياق');
+check(hasDer('كاتب', 'active-participle', 'identified'), 'كاتب: اسم فاعل');
+check(hasDer('مكتوب', 'passive-participle', 'identified'), 'مكتوب: اسم مفعول');
+check(hasDer('تعليم', 'masdar', 'identified'), 'تعليم: مصدر الباب الثاني');
+check(hasDer('كتابة', 'masdar-ambiguous', 'ambiguous'), 'كتابة: مصدر غير محسوم بلا سجل');
+check(hasDer('أرحام', 'broken-plural', 'identified'), 'أرحام: جمع تكسير');
+check(hasDer('مسلمون', 'sound-plural', 'identified'), 'مسلمون: جمع سالم');
+check(hasDer('عليم', 'diminutive-ambiguous', 'ambiguous'), 'عليم: التصغير غير مثبت');
+check(hasDer('أكبر', 'elative-ambiguous', 'ambiguous'), 'أكبر: تفضيل/صفة غير محسوم');
+check(hasDer('مساس', 'imperative-noun', 'identified'), 'مساس: اسم فعل أمر مسجل');
+check(hasDer('لا', 'prohibition-ambiguous', 'ambiguous'), 'لا: نفي أو نهي بالسياق');
+check(hasDer('استغفر', 'augmented', 'identified'), 'استغفر: صيغة مزيدة');
+check(hasPro('قال', 'ilal', 'identified'), 'قال: إعلال بالقلب');
+check(hasPro('قل', 'ilal', 'identified'), 'قل: إعلال بالحذف');
+check(hasPro('يعد', 'ilal', 'identified'), 'يعد: حذف فاء المثال');
+check(hasPro('واصطبر', 'ibdal', 'identified'), 'واصطبر: إبدال تاء الافتعال');
+check(hasPro('مدّ', 'idgham', 'identified') && hasPro('مدّ', 'tadif', 'identified'), 'مدّ: إدغام وتضعيف');
+check(hasPro('الكتاب', 'ziyada', 'identified'), 'الكتاب: زيادة ألف فعال');
+check(hasPro('قرآن', 'hamz', 'identified'), 'قرآن: همز');
+check(adv('انكسار').rarePattern.lemmaCount === 2, 'انكسار: وزن نادر بعدّ مصدري');
+check(adv('كمبيوتر').unsupported.some((x) => x.id === 'metathesis') &&
+  adv('كمبيوتر').unsupported.some((x) => x.id === 'verb-forms-ix-xi-xv'),
+  'كمبيوتر: القلب المكاني والأبواب IX/XI–XV موسومة غير مدعومة');
+check(adv('كاتب').unsupported.every((x) => x.status === 'unsupported' && x.method === 'unsupported'),
+  'غير المدعوم موسوم صراحة بلا ادعاء');
+check(/لا AI inference/.test(adv('كاتب').methodNote), 'فصل rule/source عن AI inference معلن');
+check(adv('منا').verbForm === null, 'منا: لا باب مفروض على حرف/اسم ملتبس');
+
 console.log(`test-morphology: ${checks} checks, ${failures} failures`);
 if (failures) process.exit(1);
