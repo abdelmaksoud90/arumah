@@ -1731,6 +1731,32 @@
         font-weight: 600;
         color: var(--brown);
       }
+      /* المدونات — سجل وكشاف وتكرار ومصاحبة؛ بياناتها كسولة
+         ولا تُجلب إلا عند فتح الصفحة */
+      .corpus-view { width: 100%; max-width: 860px; margin: auto 0; text-align: start; }
+      .corpus-view[hidden] { display: none; }
+      .corpus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 12px; margin-top: 18px; }
+      .corpus-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow-sm); overflow-wrap: break-word; }
+      .corpus-card.is-empty { border-style: dashed; background: var(--bg-soft); }
+      .corpus-card-title { margin: 0 0 6px; font-size: 18px; font-weight: 800; color: var(--text-strong); }
+      .corpus-line { margin: 4px 0; font-size: 14.5px; line-height: 1.9; color: var(--text); }
+      .corpus-note { margin: 6px 0; font-size: 13.5px; line-height: 1.9; color: var(--muted); }
+      .corpus-panel { margin-top: 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; box-shadow: var(--shadow-sm); }
+      .corpus-panel-title { margin: 0 0 8px; font-size: 19px; font-weight: 800; color: var(--text-strong); }
+      .corpus-form { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+      @media (min-width: 640px) { .corpus-form { grid-template-columns: 180px 1fr auto; } }
+      .corpus-form select, .corpus-form input { width: 100%; font: inherit; font-size: 16px; color: var(--text-strong); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; min-height: 52px; padding: 0 14px; box-sizing: border-box; }
+      .corpus-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+      .corpus-chip { font: inherit; font-size: 14.5px; font-weight: 700; color: var(--brown-deep); background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; overflow-wrap: anywhere; }
+      .corpus-chip:hover, .corpus-chip:focus-visible { border-color: var(--brown); }
+      .corpus-table-wrap { overflow-x: auto; margin-top: 10px; }
+      .corpus-table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.8; }
+      .corpus-table th, .corpus-table td { padding: 7px 9px; border-bottom: 1px solid var(--line); text-align: start; white-space: nowrap; }
+      .corpus-table th { color: var(--muted); font-weight: 700; }
+      .corpus-link-btn { font: inherit; font-weight: 700; color: var(--brown-deep); background: none; border: 0; padding: 0; cursor: pointer; }
+      .corpus-link-btn:hover { text-decoration: underline; }
+      .corpus-methods { margin-top: 18px; line-height: 1.9; color: var(--text); overflow-wrap: break-word; }
+      .corpus-methods summary { cursor: pointer; font-weight: 800; color: var(--brown-deep); }
       .compare-selects {
         margin-top: 26px;
         display: grid;
@@ -2407,6 +2433,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14"></path><path d="M5 10h14"></path><path d="M5 15h9"></path><path d="M5 20h6"></path></svg>
             البحث بالجملة
           </button>
+          <button type="button" class="browse-btn" id="corpusBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="3"></ellipse><path d="M5 5v14c0 1.7 3.1 3 7 3s7-1.3 7-3V5"></path><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"></path></svg>
+            المدونات
+          </button>
           <button type="button" class="browse-btn" id="weightsBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M7 7l-2.5 6a2.5 2.5 0 0 0 5 0L7 7z"></path><path d="M17 7l-2.5 6a2.5 2.5 0 0 0 5 0L17 7z"></path></svg>
             الأوزان
@@ -2826,6 +2856,45 @@
         </div>
       </section>
 
+
+      <section class="corpus-view" id="corpusView" hidden aria-labelledby="corpusTitle">
+        <div class="view-head">
+          <button type="button" class="back-btn" data-go-home>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            رجوع إلى الرئيسية
+          </button>
+        </div>
+        <h2 class="view-title" id="corpusTitle">المدونات</h2>
+        <p class="view-sub">كشاف وتكرار وتوزيع ومصاحبة مقيسة وبحث سياق — من مدونة المصحف ومقتطفات المعاجم المسجلة فقط، والمدونات بلا مصدر موثق مرخّص ظاهرة فارغة صراحة</p>
+        <p class="analyzer-status" id="corpusStatus" hidden>جارٍ تحميل سجل المدونات…</p>
+        <p class="analyzer-error" id="corpusError" hidden></p>
+        <div id="corpusRegistry"></div>
+        <div class="corpus-panel">
+          <h3 class="corpus-panel-title">الكشاف وبحث السياق</h3>
+          <p class="corpus-note">الصيغة والجذر واللمّة من طبقة المدونات الكسولة؛ والسياق يعيد استعمال بحث الجملة القائم نفسه بنص الآيات حرفيًا. الصيغة المطبّعة قد تجمع رسومًا متماثلة، ومواضع اللمّة مرتبطة بصيغها لا محلولة توكنًا توكنًا.</p>
+          <div class="corpus-form">
+            <select id="corpusType" aria-label="نوع بحث المدونات">
+              <option value="form">صيغة</option>
+              <option value="root">جذر</option>
+              <option value="lemma">لمّة</option>
+              <option value="context">سياق / جملة</option>
+            </select>
+            <input id="corpusInput" type="search" placeholder="مثال: الكتاب — أو ك-ت-ب — أو جملة كاملة" aria-label="بحث المدونات">
+            <button type="button" class="download-btn" id="corpusRunBtn">ابحث</button>
+          </div>
+          <label class="sentence-toggle" for="corpusAllWords">
+            <input type="checkbox" id="corpusAllWords">
+            <span>في بحث السياق: كل الكلمات بأي ترتيب</span>
+          </label>
+          <div id="corpusResults"></div>
+          <div class="more-wrap" id="corpusMoreWrap" hidden>
+            <button type="button" class="browse-btn" id="corpusMoreBtn">أظهر المزيد</button>
+          </div>
+        </div>
+        <div id="corpusFrequency"></div>
+        <div id="corpusMethods"></div>
+      </section>
+
       <section class="weights-view" id="weightsView" hidden aria-labelledby="weightsTitle">
         <div class="view-head">
           <button type="button" class="back-btn" data-go-home>
@@ -3039,6 +3108,20 @@
         var sentenceEmpty = document.getElementById('sentenceEmpty');
         var sentenceSingle = document.getElementById('sentenceSingle');
         var sentenceSingleBtn = document.getElementById('sentenceSingleBtn');
+        var corpusView = document.getElementById('corpusView');
+        var corpusBtn = document.getElementById('corpusBtn');
+        var corpusStatus = document.getElementById('corpusStatus');
+        var corpusError = document.getElementById('corpusError');
+        var corpusRegistryEl = document.getElementById('corpusRegistry');
+        var corpusType = document.getElementById('corpusType');
+        var corpusInput = document.getElementById('corpusInput');
+        var corpusAllWords = document.getElementById('corpusAllWords');
+        var corpusRunBtn = document.getElementById('corpusRunBtn');
+        var corpusResultsEl = document.getElementById('corpusResults');
+        var corpusMoreWrap = document.getElementById('corpusMoreWrap');
+        var corpusMoreBtn = document.getElementById('corpusMoreBtn');
+        var corpusFrequencyEl = document.getElementById('corpusFrequency');
+        var corpusMethodsEl = document.getElementById('corpusMethods');
         var compareSelectA = document.getElementById('compareSelectA');
         var compareSelectB = document.getElementById('compareSelectB');
         var compareGrid = document.getElementById('compareGrid');
@@ -3642,6 +3725,7 @@
           compareView.hidden = view !== compareView;
           analyzerView.hidden = view !== analyzerView;
           sentenceView.hidden = view !== sentenceView;
+          corpusView.hidden = view !== corpusView;
           weightsView.hidden = view !== weightsView;
           docsView.hidden = view !== docsView;
           aboutView.hidden = view !== aboutView;
@@ -6677,7 +6761,7 @@
         }
 
         function anyViewOpen() {
-          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
+          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
         }
 
         /* صفحتا عن المشروع والمصادر */
@@ -11323,6 +11407,453 @@
           return item;
         }
 
+        /* ——— المدونات (Phase 20) ——— */
+        /* طبقة كسولة: لا تُجلب بيانات المدونات إلا عند فتح
+           الصفحة، وشظية حرف واحد عند كل بحث صيغة/جذر/لمّة.
+           بحث السياق يعيد استعمال نواة بحث الجملة القائمة
+           (loadSentenceIndex/searchSentences) بلا تغيير سلوكها،
+           ونص الآيات حرفي من data/quran.json. المصاحبة تزامن
+           مقيس داخل الآية، وكشاف اللمّة مرتبط بالصيغة لأن
+           مواضع توكناتها الدقيقة غير محلولة في البيانات. */
+        var corpusIndexPromise = null;
+        var corpusIndexData = null;
+        var corpusShardCache = {};
+        var corpusLemmaById = {};
+        var corpusMoreState = null;
+        var corpusSearchToken = 0;
+        var CORPUS_BATCH = 20;
+
+        function corpusNum(n) {
+          return n == null ? 'غير مسجل' : Number(n).toLocaleString('en-US');
+        }
+        function corpusShardLetter(ch) {
+          if (!ch || ch === 'ء' || ch === 'أ' || ch === 'إ' || ch === 'آ' || ch === 'ٱ' || ch === 'ا') return 'أ';
+          if (ch === 'ؤ') return 'و';
+          if (ch === 'ئ' || ch === 'ى') return 'ي';
+          if (ch === 'ة') return 'ه';
+          return 'أبتثجحخدذرزسشصضطظعغفقكلمنهوي'.indexOf(ch) >= 0 ? ch : 'أ';
+        }
+        function loadCorpusIndex() {
+          if (corpusIndexData) return Promise.resolve(corpusIndexData);
+          if (corpusIndexPromise) return corpusIndexPromise;
+          corpusIndexPromise = fetch('data/corpus/index.json').then(function (res) {
+            if (!res.ok) throw new Error('corpus index ' + res.status);
+            return res.json();
+          }).then(function (data) {
+            corpusIndexData = data;
+            corpusLemmaById = {};
+            data.meta.lemmaDirectory.forEach(function (row) { corpusLemmaById[row[0]] = row; });
+            return data;
+          }).catch(function (err) { corpusIndexPromise = null; throw err; });
+          return corpusIndexPromise;
+        }
+        function loadCorpusShard(letter) {
+          if (corpusShardCache[letter]) return corpusShardCache[letter];
+          corpusShardCache[letter] = fetch('data/corpus/' + encodeURIComponent(letter) + '.json')
+            .then(function (res) {
+              if (!res.ok) throw new Error('corpus shard ' + res.status);
+              return res.json();
+            }).catch(function (err) { delete corpusShardCache[letter]; throw err; });
+          return corpusShardCache[letter];
+        }
+        function openCorpus() {
+          showOnly(corpusView);
+          window.scrollTo(0, 0);
+          corpusError.hidden = true;
+          if (corpusIndexData) { corpusInput.focus({ preventScroll: true }); return; }
+          corpusStatus.hidden = false;
+          loadCorpusIndex().then(function (data) {
+            corpusStatus.hidden = true;
+            renderCorpusRegistry(data);
+            renderCorpusFrequency(data);
+            renderCorpusMethods(data);
+            corpusInput.focus({ preventScroll: true });
+          }).catch(function () {
+            corpusStatus.hidden = true;
+            corpusError.hidden = false;
+            corpusError.textContent = 'تعذّر تحميل سجل المدونات — تحقق من الاتصال ثم أعد فتح الصفحة.';
+          });
+        }
+        function corpusSizeLine(size) {
+          var labels = {
+            verses: 'آية', whitespaceTokens: 'توكن بمسافات', wordTokens: 'توكن كلمة مطبّعة',
+            distinctWhitespaceSurfaces: 'رسم سطحي', normalizedForms: 'صيغة مطبّعة',
+            rootsLinked: 'جذر مرتبط بآيات', rootVerseLinks: 'رابط جذر/آية',
+            recordedRootCountSum: 'مجموع عدّات الجذور المسجلة',
+            indexedFormTokensWithRoot: 'توكن صيغة مفهرسة بجذر',
+            lemmas: 'لمّة', lemmaFrequencySum: 'مجموع تكرار اللمّات المسجل',
+            lemmaLinks: 'رابط صيغة/لمّة', lemmaAllocatedTokens: 'توكن مخصص لروابط اللمّات',
+            multiLemmaForms: 'صيغة متعددة اللمّات', entries: 'مدخل معجمي',
+            rootsWithEntries: 'جذر له مداخل', books: 'كتاب',
+            excerptChars: 'حرف مقتطف', excerptWhitespaceTokens: 'توكن مقتطف بمسافات',
+            truncatedExcerpts: 'مقتطف مقصوص', datedAuthorDeathEntries: 'مدخل مؤرخ بوفاة المؤلف',
+            undatedEntries: 'مدخل غير مؤرخ', documents: 'وثيقة', tokens: 'توكن', forms: 'صيغة'
+          };
+          return Object.keys(size).map(function (k) {
+            return corpusNum(size[k]) + ' ' + (labels[k] || k);
+          }).join('؛ ');
+        }
+        function renderCorpusRegistry(data) {
+          corpusRegistryEl.innerHTML = '';
+          var grid = el('div', 'corpus-grid');
+          data.meta.registry.forEach(function (c) {
+            var card = el('article', 'corpus-card' + (c.status.indexOf('unsupported') === 0 ? ' is-empty' : ''));
+            card.appendChild(el('h3', 'corpus-card-title', c.label));
+            card.appendChild(el('p', 'corpus-line',
+              c.status.indexOf('unsupported') === 0
+                ? 'لا مصدر موثق مرخّص بعد — مدونة فارغة صريحة'
+                : 'مدونة مسجلة على القرص'));
+            card.appendChild(el('p', 'corpus-line', corpusSizeLine(c.size)));
+            card.appendChild(el('p', 'corpus-note', 'الترخيص: ' + c.licenseStatus));
+            if (c.periodNote) card.appendChild(el('p', 'corpus-note', c.periodNote));
+            if (c.reason) card.appendChild(el('p', 'corpus-note', c.reason));
+            grid.appendChild(card);
+          });
+          corpusRegistryEl.appendChild(grid);
+        }
+        function corpusTable(headers, rows) {
+          var wrap = el('div', 'corpus-table-wrap');
+          var table = el('table', 'corpus-table');
+          var thead = el('thead'); var htr = el('tr');
+          headers.forEach(function (h) { htr.appendChild(el('th', '', h)); });
+          thead.appendChild(htr); table.appendChild(thead);
+          var tbody = el('tbody');
+          rows.forEach(function (row) {
+            var tr = el('tr');
+            row.forEach(function (cell) {
+              var td = el('td');
+              if (cell && cell.nodeType) td.appendChild(cell);
+              else td.textContent = cell == null ? 'غير مسجل' : String(cell);
+              tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+          });
+          table.appendChild(tbody); wrap.appendChild(table);
+          return wrap;
+        }
+        function corpusQueryButton(label, type, value) {
+          var b = el('button', 'corpus-link-btn', label);
+          b.type = 'button';
+          b.addEventListener('click', function () {
+            corpusType.value = type; corpusInput.value = value; runCorpusSearch();
+          });
+          return b;
+        }
+        function renderCorpusFrequency(data) {
+          corpusFrequencyEl.innerHTML = '';
+          var f = data.meta.frequency;
+          var panel = el('div', 'corpus-panel');
+          panel.appendChild(el('h3', 'corpus-panel-title', 'جداول التكرار'));
+          panel.appendChild(el('p', 'corpus-note',
+            'أعلى 50 صيغة وجذرًا ولمّة من العدّات المقيسة/المسجلة، وكل الأوزان القانونية المثبتة، ومداخل الكتب بترتيبها الحاكم.'));
+          panel.appendChild(el('h4', 'corpus-card-title', 'أعلى الصيغ المطبّعة تكرارًا'));
+          panel.appendChild(corpusTable(['الصيغة', 'التوكنات', 'الآيات', 'الجذر المفهرس'],
+            f.topForms.map(function (r) {
+              return [corpusQueryButton(r[0], 'form', r[0]), corpusNum(r[1]), corpusNum(r[2]),
+                r[3] ? corpusQueryButton(r[3], 'root', r[3]) : 'غير مفهرس'];
+            })));
+          panel.appendChild(el('h4', 'corpus-card-title', 'أعلى الجذور بعدّها المسجل'));
+          panel.appendChild(corpusTable(['الجذر', 'العدّ المسجل', 'الآيات المرتبطة'],
+            f.topRootsRecorded.map(function (r) {
+              return [corpusQueryButton(r[0], 'root', r[0]), corpusNum(r[1]), corpusNum(r[2])];
+            })));
+          panel.appendChild(el('h4', 'corpus-card-title', 'أعلى اللمّات تكرارًا'));
+          panel.appendChild(corpusTable(['اللمّة', 'الجذر', 'الوزن', 'التكرار المسجل'],
+            f.topLemmas.map(function (r) {
+              return [corpusQueryButton(r[1], 'lemma', r[1]),
+                corpusQueryButton(r[2], 'root', r[2]), r[3] || 'غير مسجل', corpusNum(r[4])];
+            })));
+          panel.appendChild(el('h4', 'corpus-card-title', 'تكرار الأوزان'));
+          panel.appendChild(corpusTable(['الوزن', 'اللمّات', 'الصيغ', 'توكنات اللمّات', 'توكنات الصيغ', 'الجذور'],
+            f.patternFrequency.map(function (r) {
+              return [r.name, corpusNum(r.lemmaCount), corpusNum(r.formCount),
+                corpusNum(r.lemmaTokenFrequency), corpusNum(r.formTokenFrequency), corpusNum(r.distinctRoots)];
+            })));
+          panel.appendChild(el('h4', 'corpus-card-title', 'توزيع مدونة المعاجم على الكتب وفترة وفاة المؤلف'));
+          panel.appendChild(corpusTable(['الكتاب', 'المؤلف', 'وفاة المؤلف', 'المداخل', 'الجذور', 'المقصوص'],
+            data.meta.dictionaryBooks.map(function (b) {
+              return [b.short, b.author, b.authorDeath || 'غير مؤرخ في سجل المصادر',
+                corpusNum(b.entries), corpusNum(b.roots), corpusNum(b.truncated)];
+            })));
+          corpusFrequencyEl.appendChild(panel);
+        }
+        function renderCorpusMethods(data) {
+          corpusMethodsEl.innerHTML = '';
+          var details = el('details', 'corpus-methods');
+          details.appendChild(el('summary', '', 'الطرق والحدود المعلنة'));
+          Object.keys(data.meta.methods).forEach(function (k) {
+            details.appendChild(el('p', 'corpus-line', data.meta.methods[k]));
+          });
+          data.meta.limitations.forEach(function (t) {
+            details.appendChild(el('p', 'corpus-note', t));
+          });
+          corpusMethodsEl.appendChild(details);
+        }
+        function corpusChips(items, type) {
+          var wrap = el('div', 'corpus-chips');
+          items.forEach(function (item) {
+            var b = el('button', 'corpus-chip', item[0] + ' (' + corpusNum(item[1]) + ')');
+            b.type = 'button';
+            b.addEventListener('click', function () {
+              corpusType.value = type; corpusInput.value = item[0]; runCorpusSearch();
+            });
+            wrap.appendChild(b);
+          });
+          return wrap;
+        }
+        function corpusVerseList(items, matchedOf) {
+          var list = el('ul', 'sentence-list');
+          corpusMoreState = { items: items, shown: 0, list: list, matchedOf: matchedOf };
+          renderCorpusMore();
+          return list;
+        }
+        function renderCorpusMore() {
+          if (!corpusMoreState) { corpusMoreWrap.hidden = true; return; }
+          var st = corpusMoreState;
+          var end = Math.min(st.shown + CORPUS_BATCH, st.items.length);
+          for (var i = st.shown; i < end; i++) {
+            var item = st.items[i];
+            st.list.appendChild(sentenceVerseCard({
+              ref: item.ref || item[0],
+              matched: st.matchedOf ? st.matchedOf(item) : (item.matched || [])
+            }));
+          }
+          st.shown = end;
+          var remaining = st.items.length - st.shown;
+          corpusMoreWrap.hidden = remaining <= 0;
+          if (remaining > 0) corpusMoreBtn.textContent = 'أظهر المزيد (' + corpusNum(remaining) + ')';
+        }
+        function corpusResultPanel(title) {
+          corpusResultsEl.innerHTML = '';
+          corpusMoreState = null; corpusMoreWrap.hidden = true;
+          var panel = el('div', 'corpus-panel');
+          panel.appendChild(el('h3', 'corpus-panel-title', title));
+          corpusResultsEl.appendChild(panel);
+          return panel;
+        }
+        function corpusDistributionTable(rows, tokenLabel) {
+          return corpusTable(['السورة', tokenLabel, 'الآيات'],
+            rows.map(function (r) { return [(SURAHS[r[0] - 1] || r[0]) + ' (' + r[0] + ')', corpusNum(r[1]), corpusNum(r[2])]; }));
+        }
+        function runCorpusSearch() {
+          var type = corpusType.value;
+          var query = corpusInput.value.trim();
+          corpusError.hidden = true;
+          if (!query) {
+            corpusError.hidden = false;
+            corpusError.textContent = 'اكتب صيغة أو جذرًا أو لمّة أو جملة أولًا.';
+            return;
+          }
+          var token = ++corpusSearchToken;
+          corpusStatus.hidden = false;
+          corpusStatus.textContent = 'جارٍ البحث في المدونات…';
+          loadCorpusIndex().then(function () {
+            if (type === 'context') return corpusContextSearch(query, token);
+            if (type === 'root') return corpusRootSearch(query, token);
+            if (type === 'lemma') return corpusLemmaSearch(query, token);
+            return corpusFormSearch(query, token);
+          }).then(function () {
+            if (token === corpusSearchToken) corpusStatus.hidden = true;
+          }).catch(function () {
+            if (token !== corpusSearchToken) return;
+            corpusStatus.hidden = true;
+            corpusError.hidden = false;
+            corpusError.textContent = 'تعذّر إتمام بحث المدونات — تحقق من الاتصال ثم أعد المحاولة.';
+          });
+        }
+        function corpusFormSearch(query, token) {
+          var words = sentenceTokenize(query);
+          if (words.length !== 1) {
+            var p0 = corpusResultPanel('بحث الصيغة يحتاج كلمة واحدة');
+            p0.appendChild(el('p', 'corpus-note', 'لأكثر من كلمة اختر «سياق / جملة».'));
+            return Promise.resolve();
+          }
+          var form = words[0];
+          return Promise.all([loadCorpusShard(corpusShardLetter(form[0])), loadSentenceIndex()])
+            .then(function (parts) {
+              if (token !== corpusSearchToken) return;
+              var rec = parts[0].forms[form];
+              if (!rec) {
+                var p1 = corpusResultPanel('لا مواضع لهذه الصيغة في مدونة المصحف');
+                p1.appendChild(el('p', 'corpus-note', 'الصيغة المطبّعة «' + form + '» غير موجودة في آيات المصحف المسجلة؛ لا نتيجة مخترعة.'));
+                return;
+              }
+              var panel = corpusResultPanel('كشاف الصيغة: ' + rec.form);
+              panel.appendChild(el('p', 'corpus-line',
+                corpusNum(rec.frequency) + ' توكن في ' + corpusNum(rec.verseCount) + ' آية؛ الجذر المفهرس لمفتاح الصيغة: ' +
+                (rec.root || 'غير مفهرس') + ' — نسبة فهرس لا حكم على كل موضع متماثل الرسم.'));
+              if (rec.surfaces.length) {
+                panel.appendChild(el('p', 'corpus-note', 'الرسوم السطحية: ' +
+                  rec.surfaces.map(function (x) { return x[0] + ' (' + corpusNum(x[1]) + ')'; }).join('؛ ')));
+              }
+              if (rec.patterns.length) panel.appendChild(el('p', 'corpus-note', 'الأوزان المسجلة للصيغ المعجمية المطابقة: ' + rec.patterns.join('، ')));
+              panel.appendChild(el('h4', 'corpus-card-title', 'المصاحبة المقيسة داخل الآية'));
+              panel.appendChild(el('p', 'corpus-note', 'عدد الآيات الحاوية للصيغتين معًا؛ قياس تزامن لا ادعاء دلالي.'));
+              panel.appendChild(corpusChips(rec.collocations, 'form'));
+              panel.appendChild(el('h4', 'corpus-card-title', 'التوزيع على السور'));
+              panel.appendChild(corpusDistributionTable(rec.distribution, 'التوكنات'));
+              panel.appendChild(el('h4', 'corpus-card-title', 'المواضع والسياق الحرفي'));
+              panel.appendChild(corpusVerseList(rec.locations, function (item) { return item[1]; }));
+            });
+        }
+        function corpusResolveRoot(query) {
+          var compactQuery = query.replace(/[-\s]/g, '');
+          var found = null;
+          (allEntries || []).forEach(function (entry) {
+            if (found) return;
+            if (entry.data.letters.join('-') === query ||
+                entry.data.letters.join('') === compactQuery ||
+                entry.data.root === compactQuery) found = entry.data.letters.join('-');
+          });
+          return found;
+        }
+        function corpusRootSearch(query, token) {
+          var root = corpusResolveRoot(query);
+          if (!root) {
+            var p0 = corpusResultPanel('لا جذر مسجل بهذا الرسم');
+            p0.appendChild(el('p', 'corpus-note', 'جرّب الجذر بحروفه أو مفصولًا بشرطات، مثل ك-ت-ب.'));
+            return Promise.resolve();
+          }
+          return Promise.all([loadCorpusShard(corpusShardLetter(root[0])), loadSentenceIndex()])
+            .then(function (parts) {
+              if (token !== corpusSearchToken) return;
+              var rec = parts[0].roots[root];
+              if (!rec) throw new Error('root record missing');
+              var panel = corpusResultPanel('كشاف الجذر: ' + rec.root);
+              panel.appendChild(el('p', 'corpus-line',
+                'العدّ المسجل للجذر: ' + corpusNum(rec.recordedQuranCount) +
+                '؛ الآيات المرتبطة: ' + corpusNum(rec.verseCount) +
+                '؛ توكنات الصيغ المفهرسة: ' + corpusNum(rec.indexedFormTokenFrequency) +
+                ' في ' + corpusNum(rec.indexedFormCount) + ' صيغة' +
+                '؛ مجموع تكرار اللمّات المسجل: ' + corpusNum(rec.lemmaFrequencySum) + '.'));
+              panel.appendChild(el('p', 'corpus-note', 'هذه عدّات مميزة المصدر لا تُخلط ولا تُجمع.'));
+              if (rec.forms.length) {
+                panel.appendChild(el('h4', 'corpus-card-title', 'الصيغ المفهرسة وتكرارها'));
+                panel.appendChild(corpusChips(rec.forms.slice(0, 60), 'form'));
+                if (rec.forms.length > 60) panel.appendChild(el('p', 'corpus-note', 'معروض أعلى 60 صيغة من ' + corpusNum(rec.forms.length) + '.'));
+              }
+              if (rec.lemmaIds.length) {
+                panel.appendChild(el('h4', 'corpus-card-title', 'اللمّات المسجلة'));
+                var lw = el('div', 'corpus-chips');
+                rec.lemmaIds.forEach(function (id) {
+                  var row = corpusLemmaById[id];
+                  if (!row) return;
+                  var b = el('button', 'corpus-chip', row[1] + ' (' + corpusNum(row[5]) + ')');
+                  b.type = 'button';
+                  b.addEventListener('click', function () { corpusShowLemma(id, token); });
+                  lw.appendChild(b);
+                });
+                panel.appendChild(lw);
+              }
+              panel.appendChild(el('h4', 'corpus-card-title', 'مصاحبة الجذور المقيسة داخل الآية'));
+              panel.appendChild(corpusChips(rec.collocations, 'root'));
+              panel.appendChild(el('h4', 'corpus-card-title', 'التوزيع على السور'));
+              panel.appendChild(corpusDistributionTable(rec.distribution, 'توكنات الصيغ المفهرسة'));
+              panel.appendChild(el('h4', 'corpus-card-title', 'مواضع مدونة المعاجم'));
+              panel.appendChild(el('p', 'corpus-note',
+                corpusNum(rec.dictionary.entryCount) + ' مدخل؛ مؤرخ بوفاة المؤلف: ' +
+                corpusNum(rec.dictionary.datedAuthorDeathEntries) + '؛ غير مؤرخ: ' +
+                corpusNum(rec.dictionary.undatedEntries) +
+                '. المقتطفات أفضل 4 كتب عربية + الإنجليزي وقد تكون مقصوصة؛ غياب كتاب هنا لا يعني غيابه من الكتاب نفسه.'));
+              if (rec.dictionary.locations.length) {
+                var bookShort = {};
+                corpusIndexData.meta.dictionaryBooks.forEach(function (b) { bookShort[b.id] = b.short; });
+                panel.appendChild(corpusTable(['الكتاب', 'الرأس', 'المقتطف', 'الرابط'],
+                  rec.dictionary.locations.map(function (loc) {
+                    var a = el('a', '', 'المصدر');
+                    a.href = loc[5]; a.target = '_blank'; a.rel = 'noopener';
+                    return [bookShort[loc[0]] || loc[0], loc[1],
+                      loc[4] ? 'مقصوص عند 400 حرف' : 'غير موسوم مقصوصًا', a];
+                  })));
+              }
+              panel.appendChild(el('h4', 'corpus-card-title', 'آيات الجذر والسياق الحرفي'));
+              if (rec.verses.length) {
+                panel.appendChild(corpusVerseList(rec.verses.map(function (ref) { return { ref: ref, matched: [] }; }), null));
+              } else {
+                panel.appendChild(el('p', 'corpus-note', 'لا آيات مرتبطة بهذا الجذر في مدونة المصحف المسجلة.'));
+              }
+            });
+        }
+        function corpusLemmaSearch(query, token) {
+          var norm = sentenceNormalize(query);
+          var matches = corpusIndexData.meta.lemmaDirectory.filter(function (row) {
+            return row[1] === query || row[2] === norm;
+          });
+          if (!matches.length) {
+            var p0 = corpusResultPanel('لا لمّة مسجلة بهذا الرسم');
+            p0.appendChild(el('p', 'corpus-note', 'اللمّات المسجلة من مدونة المصحف فقط؛ لا لمّة مخترعة.'));
+            return Promise.resolve();
+          }
+          if (matches.length > 1) {
+            var panel = corpusResultPanel('أكثر من لمّة مسجلة بهذا الرسم');
+            var wrap = el('div', 'corpus-chips');
+            matches.forEach(function (row) {
+              var b = el('button', 'corpus-chip', row[1] + ' — ' + row[3] + ' (' + corpusNum(row[5]) + ')');
+              b.type = 'button';
+              b.addEventListener('click', function () { corpusShowLemma(row[0], token); });
+              wrap.appendChild(b);
+            });
+            panel.appendChild(wrap);
+            return Promise.resolve();
+          }
+          return corpusShowLemma(matches[0][0], token);
+        }
+        function corpusShowLemma(id, token) {
+          var row = corpusLemmaById[id];
+          if (!row) return Promise.resolve();
+          return Promise.all([loadCorpusShard(corpusShardLetter(row[3][0])), loadSentenceIndex()])
+            .then(function (parts) {
+              if (token !== corpusSearchToken) return;
+              var rec = parts[0].lemmas[id];
+              if (!rec) throw new Error('lemma record missing');
+              var panel = corpusResultPanel('كشاف اللمّة: ' + rec.citationForm);
+              panel.appendChild(el('p', 'corpus-line',
+                'الجذر: ' + rec.root + '؛ الوزن: ' + (rec.pattern || 'غير مسجل') +
+                '؛ التكرار المسجل: ' + corpusNum(rec.frequency) +
+                '؛ التوكنات المخصصة عبر روابط الصيغ: ' + corpusNum(rec.allocatedTokens) +
+                '؛ آيات الصيغ المرتبطة: ' + corpusNum(rec.linkedFormVerseCount) + '.'));
+              panel.appendChild(el('p', 'corpus-note',
+                'مواضع توكنات اللمّة الدقيقة غير محلولة في البيانات؛ المعروض صيغ مرتبطة بتوكنات مخصصة، ولا يُدّعى أن كل مواضع الصيغة مواضع لهذه اللمّة، فلا مصاحبة لمّة دقيقة في هذه الطبقة.'));
+              panel.appendChild(el('h4', 'corpus-card-title', 'الصيغ المرتبطة'));
+              panel.appendChild(corpusTable(['الصيغة', 'توكنات مخصصة', 'تكرار الصيغة', 'الجذر', 'الوزن'],
+                rec.linkedForms.map(function (lf) {
+                  return [corpusQueryButton(lf.sentenceForm, 'form', lf.sentenceForm),
+                    corpusNum(lf.allocatedTokens), corpusNum(lf.formFrequency),
+                    lf.root || 'غير مسجل', lf.pattern || 'غير مسجل'];
+                })));
+              panel.appendChild(el('h4', 'corpus-card-title', 'توزيع آيات الصيغ المرتبطة على السور'));
+              panel.appendChild(corpusTable(['السورة', 'آيات الصيغ المرتبطة'],
+                rec.distributionFormLinked.map(function (r) {
+                  return [(SURAHS[r[0] - 1] || r[0]) + ' (' + r[0] + ')', corpusNum(r[1])];
+                })));
+              if (rec.firstVerse && sentenceByRef[rec.firstVerse]) {
+                panel.appendChild(el('h4', 'corpus-card-title', 'أول آية مسجلة'));
+                var list = el('ul', 'sentence-list');
+                list.appendChild(sentenceVerseCard({ ref: rec.firstVerse, matched: [] }));
+                panel.appendChild(list);
+              }
+            });
+        }
+        function corpusContextSearch(query, token) {
+          var qwords = sentenceTokenize(query);
+          if (!qwords.length) {
+            var p0 = corpusResultPanel('اكتب جملة أولًا');
+            return Promise.resolve();
+          }
+          if (qwords.length === 1) return corpusFormSearch(query, token);
+          return loadSentenceIndex().then(function (index) {
+            if (token !== corpusSearchToken) return;
+            var results = searchSentences(index, qwords, corpusAllWords.checked);
+            var panel = corpusResultPanel('بحث السياق');
+            panel.appendChild(el('p', 'corpus-line',
+              results.length
+                ? 'وُجدت ' + corpusNum(results.length) + ' آية ' +
+                  (corpusAllWords.checked ? 'فيها كل كلمات الجملة بأي ترتيب.' : 'تطابق الجملة بالترتيب.')
+                : 'مفيش آية فيها الجملة دي في مدونة المصحف.'));
+            if (results.length) panel.appendChild(corpusVerseList(results, null));
+          });
+        }
+
         /* ——— صفحة الكلمة (المرحلة 3) ——— */
         /* WORDPAGE-START */
         /* مفتاح الصفحة هو الرسم الحرفي للكلمة كما في نص الآية: تشكيل
@@ -11885,6 +12416,7 @@
           if (!rootView.hidden) return rootView;
           if (!analyzerView.hidden) return analyzerView;
           if (!sentenceView.hidden) return sentenceView;
+          if (!corpusView.hidden) return corpusView;
           if (!browseView.hidden) return browseView;
           if (!letterView.hidden) return letterView;
           if (!compareView.hidden) return compareView;
@@ -12290,6 +12822,10 @@
         docsBtn.addEventListener('click', function () { openDocs(); });
         analyzerRunBtn.addEventListener('click', runAnalysis);
         sentenceBtn.addEventListener('click', openSentence);
+        corpusBtn.addEventListener('click', openCorpus);
+        corpusRunBtn.addEventListener('click', runCorpusSearch);
+        corpusMoreBtn.addEventListener('click', renderCorpusMore);
+        corpusInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') runCorpusSearch(); });
         sentenceRunBtn.addEventListener('click', runSentenceSearch);
         sentenceMoreBtn.addEventListener('click', renderSentenceBatch);
         /* صفحة الكلمة (المرحلة 3): زر الرجوع يعود بتاريخ المتصفح
