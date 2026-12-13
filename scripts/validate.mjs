@@ -2115,8 +2115,8 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     if (sw.includes('data/meanings.json')) {
       errors.push(`${mWhere}: data/meanings.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!sw.includes('arumah-static-v61')) {
-      errors.push(`${mWhere}: Service Worker ليس v61 — لازم v61 بعد Phase 12 (Pattern System)`);
+    if (!sw.includes('arumah-static-v62')) {
+      errors.push(`${mWhere}: Service Worker ليس v62 — لازم v62 بعد Phase 13 (Morphological Generator)`);
     }
   } catch (e) {
     errors.push(`${mWhere}: تعذّر فحص واجهة المعاني/التوثيق (${e.message})`);
@@ -2339,8 +2339,8 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
     if (swjs.includes('data/analyzer-lemmas.json')) {
       errors.push(`${anWhere}: data/analyzer-lemmas.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!swjs.includes('arumah-static-v61')) {
-      errors.push(`${anWhere}: Service Worker ليس v61 — لازم v61 بعد Phase 12 (Pattern System)`);
+    if (!swjs.includes('arumah-static-v62')) {
+      errors.push(`${anWhere}: Service Worker ليس v62 — لازم v62 بعد Phase 13 (Morphological Generator)`);
     }
   } catch (e) {
     errors.push(`${anWhere}: تعذّر فحص واجهة/نواة المحلل في index.html (${e.message})`);
@@ -2601,7 +2601,7 @@ let patternStats = { patterns: 0, variants: 0, matrixEntries: 0, matrixRoots: 0,
       if (!e.lemmaCount && !e.formCount) errors.push(`${ptWhere}: إدخال مصفوفة بلا إثبات ${key}`);
     }
     const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
-    for (const marker of ["fetch('data/patterns.json')", 'function canonicalPatternName', 'weightsSummary', 'weightsFilter', 'مصفوفة جذر × وزن', 'إنتاجية الإثبات']) {
+    for (const marker of ["fetch('data/patterns.json')", 'function canonicalPatternName', 'weightsSummary', 'weightsFilter', 'مصفوفة جذر × وزن', 'إنتاجية الإثبات', 'function morphGenerate', 'GENERATOR-START', 'generatorPanel', 'مولّدة — غير مثبتة', 'مولّدة نظرية — غير مثبتة', 'مثبتة في البيانات', 'انسخ مع الوسم', 'ليست دليلًا معجميًا']) {
       if (!html.includes(marker)) errors.push(`${ptWhere}: علامة «${marker}» مفقودة من index.html`);
     }
     const sw = readFileSync(join(__dirname, '..', 'sw.js'), 'utf8');

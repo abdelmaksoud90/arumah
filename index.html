@@ -1767,6 +1767,49 @@
       .weight-root-link { color: var(--brown); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
       .weight-note { color: var(--muted); line-height: 1.85; }
 
+      /* مولّد الصيغ Phase 13 — الوسم جزء من العرض لا زخرفة:
+         المثبتة بلون، والمولّدة غير المثبتة بلون وحدّ متقطع،
+         والنظرية بتنبيه، والمرفوضة بلا صيغة أصلًا. */
+      .generator-panel {
+        margin: 22px 0 0; padding: 18px; background: var(--surface);
+        border: 1px solid var(--line-strong); border-radius: 16px;
+        box-shadow: var(--shadow-sm);
+      }
+      .generator-panel[hidden] { display: none; }
+      .generator-title { margin: 0; font-size: 21px; color: var(--text-strong); }
+      .generator-warning { margin: 8px 0 0; line-height: 1.9; color: var(--muted); }
+      .generator-form { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+      .generator-root, .generator-pattern {
+        flex: 1 1 180px; min-width: 0; box-sizing: border-box; padding: 12px 14px;
+        border: 1px solid var(--line-strong); border-radius: 12px;
+        background: var(--surface); color: var(--text-strong); font: inherit;
+      }
+      .generator-root:focus-visible, .generator-pattern:focus-visible,
+      .generator-btn:focus-visible, .generator-copy:focus-visible {
+        outline: 2px solid var(--brown); outline-offset: 2px;
+      }
+      .generator-btn, .generator-copy {
+        appearance: none; border: 1px solid var(--line-strong); border-radius: 12px;
+        background: var(--surface); color: var(--brown); font: inherit; font-weight: 700;
+        padding: 12px 18px; cursor: pointer; box-shadow: var(--shadow-sm);
+      }
+      .generator-result { margin: 16px 0 0; display: flex; flex-direction: column; gap: 12px; }
+      .generator-result[hidden] { display: none; }
+      .generator-candidate {
+        border: 1px dashed var(--line-strong); border-radius: 14px; padding: 14px 16px;
+      }
+      .generator-candidate.is-attested { border-style: solid; border-color: var(--brown); }
+      .generator-candidate.is-invalid { border-style: solid; }
+      .generator-form-word { font-size: 28px; font-weight: 700; color: var(--text-strong); }
+      .generator-label {
+        display: inline-block; margin-inline-start: 10px; padding: 2px 10px;
+        border: 1px solid var(--line-strong); border-radius: 999px;
+        font-size: 13px; font-weight: 700; color: var(--brown-deep); vertical-align: middle;
+      }
+      .generator-steps { margin: 8px 0 0; padding-inline-start: 20px; line-height: 1.9; color: var(--muted); }
+      .generator-source { margin: 8px 0 0; line-height: 1.9; color: var(--muted); }
+      .generator-copy { margin-top: 10px; padding: 8px 14px; font-size: 14px; }
+
       /* تجميع المشتقات حسب الوزن في صفحة الجذر — المجموعة برأسها
          (اسم الوزن + زر صغير يفتح صفحة الأوزان على الوزن ده)،
          ومجموعة «بدون وزن» في الآخر بلا زر */
@@ -2519,6 +2562,16 @@
         </div>
         <h2 class="view-title" id="weightsTitle">الأوزان</h2>
         <p class="view-sub">قاعدة الأوزان المثبتة في بيانات أرومة — القالب والباب والوظيفة والأمثلة والجذور والتكرار والإنتاجية والقيود والمصادر، والملتبس أو غير المعروف معلن بلا تخمين</p>
+        <div class="generator-panel" id="generatorPanel" hidden>
+          <h3 class="generator-title">مولّد الصيغ الصرفية</h3>
+          <p class="generator-warning">جذر + وزن ← صيغة مرشحة بخطوات اشتقاقها. كل صيغة موسومة: «مثبتة في البيانات» بمصدرها، أو «مولّدة — غير مثبتة» فليست دليلًا معجميًا ولا تُحسب في الاكتمال أو التغطية، أو «مولّدة نظرية» عند التباس القواعد، أو «مرفوضة» بلا صيغة عند مخالفة قيد موثق.</p>
+          <div class="generator-form">
+            <input class="generator-root" id="generatorRoot" type="search" placeholder="الجذر — مثال: ك-ت-ب" aria-label="جذر التوليد">
+            <select class="generator-pattern" id="generatorPattern" aria-label="وزن التوليد"></select>
+            <button type="button" class="generator-btn" id="generatorBtn">ولّد</button>
+          </div>
+          <div class="generator-result" id="generatorResult" hidden></div>
+        </div>
         <p class="weights-summary" id="weightsSummary" hidden></p>
         <input class="weights-filter" id="weightsFilter" type="search" placeholder="صفِّ بالوزن أو الجذر أو المثال أو الوظيفة…" aria-label="تصفية الأوزان" hidden>
         <p class="verses-loading" id="weightsLoading" hidden>جارٍ تحميل قاعدة الأوزان…</p>
@@ -3949,6 +4002,18 @@
             if (gaps.length) {
               card.appendChild(el('p', 'profile-gaps', 'لا توجد بيانات موثقة بعد في: ' + gaps.join('، ') + ' — تُستكمل في مراحلها بمصادرها، ولا تُخترع.'));
             }
+            /* مولّد الصيغ Phase 13: مدخل من ملف الجذر يفتح صفحة
+               الأوزان بالجذر مملوءًا؛ الصيغ المولّدة موسومة دائمًا
+               ولا تدخل مشتقات هذا الجذر أو شواهده أو اكتماله. */
+            var genRow = el('div', 'profile-row');
+            genRow.appendChild(el('span', 'profile-label', 'مولّد الصيغ:'));
+            var genBtn = el('button', 'pattern-chip', 'ولّد صيغًا مرشحة لهذا الجذر');
+            genBtn.type = 'button';
+            genBtn.setAttribute('aria-label', 'افتح مولّد الصيغ على جذر ' + hyphenated);
+            genBtn.addEventListener('click', function () { openWeights(null, hyphenated); });
+            genRow.appendChild(genBtn);
+            genRow.appendChild(el('span', null, 'المولّدة موسومة «غير مثبتة» وليست دليلًا معجميًا'));
+            card.appendChild(genRow);
             /* مصادر هذا الجذر */
             sourcesList.appendChild(sourceCard('إدراج الجذر',
               'مُدرج في قائمة جذور أرومة — أساسها فهرس جذور لسان العرب، وإضافات موثقة بمصادر معجمية مراجَعة. ' +
@@ -5182,6 +5247,545 @@
           });
         }
 
+        /* ——— مولّد الصيغ الصرفية Phase 13 ——— */
+        /* GENERATOR-START */
+        /* جذر + وزن ← صيغة مرشحة بخطواتها، فوق قاعدة أوزان
+           Phase 12 وعمليات Phase 11. الجدار المطلق: المولّدة
+           ليست مثبتة أبدًا؛ لا تُدمج في المشتقات أو الشواهد،
+           ولا تُحسب في الاكتمال أو التغطية. «مثبتة» تعني فقط أن
+           المرشح طابق سجل لمّة موجودًا لنفس الجذر والوزن في
+           بيانات Phase 12، ومصدره يُعرض معه. الالتباس بدائل
+           موسومة نظرية، والمخالف لقيد موثق مرفوض بلا صيغة. */
+        var GEN_SUPPORTED_PATTERNS = ['فعل','فعيل','فعال','أفعل','فعلة','فاعل','يفعل (مضارع)','مفعل','فعول','فاعلة','مفعول','تفعل','فعّل','أفعال','تفعيل','تفعّل','فاعلين','افتعل','استفعل','مفعلة','فعّال','فعلان','فعالة','تفاعل','فاعلون','يفعّل','مفاعل','مفعّل','مفعولة','مفعال','يفاعل','فواعل','مستفعل','فعائل','انفعل','افتعال','استفعال','مفاعيل','أفاعل','مفاعلة','انفعال'];
+        var GEN_UNSUPPORTED_PATTERNS = {
+          'أفعلاء': 'وزن صارم بلا لمّة مثبتة في بياناتنا (unsupported-unattested في Phase 12) — لا توليد على وزن غير مثبت',
+          'فعالية': 'مرشح غير مدرج في قاعدة الأوزان — النهاية «ية» وحدها لا تثبت قالبًا',
+          'افعلّ': 'الباب IX لا وزن له في قاعدة الأوزان ولا سجل معجمي في بياناتنا',
+          'IX': 'الباب IX لا وزن له في قاعدة الأوزان ولا سجل معجمي في بياناتنا',
+          'XI': 'الأبواب XI–XV لا وزن لها في قاعدة الأوزان ولا سجل معجمي في بياناتنا',
+          'XII': 'الأبواب XI–XV لا وزن لها في قاعدة الأوزان ولا سجل معجمي في بياناتنا',
+          'XIII': 'الأبواب XI–XV لا وزن لها في قاعدة الأوزان ولا سجل معجمي في بياناتنا',
+          'XIV': 'الأبواب XI–XV لا وزن لها في قاعدة الأوزان ولا سجل معجمي في بياناتنا',
+          'XV': 'الأبواب XI–XV لا وزن لها في قاعدة الأوزان ولا سجل معجمي في بياناتنا'
+        };
+        function genBare(s) {
+          return String(s || '').replace(/[ًٌٍَُِّْٰٓـۣۖۗۘۙۚۛۜ۟۠ۡۢۤۥۦۧۨ۩۪ۭ۫۬]/g, '');
+        }
+        function morphGenerate(rootInput, patternName, attestedRecords, opts) {
+          opts = opts || {};
+          var pattern = String(patternName || '').trim();
+          function invalid(reason) {
+            return { status: 'invalid', label: 'invalid', labelAr: 'مرفوضة',
+              root: String(rootInput || ''), pattern: pattern, candidates: [], reason: reason };
+          }
+          if (GEN_UNSUPPORTED_PATTERNS[pattern]) return invalid(GEN_UNSUPPORTED_PATTERNS[pattern]);
+          if (GEN_SUPPORTED_PATTERNS.indexOf(pattern) === -1) {
+            return invalid('وزن غير مدعوم في قاعدة الأوزان المثبتة (41 وزنًا) — لا توليد خارجها');
+          }
+          var letters = genBare(rootInput).replace(/[-\s]/g, '').split('');
+          if (!letters.length) return invalid('لا جذر مدخل');
+          if (letters.length !== 3) {
+            return invalid('أوزان قاعدة Phase 12 ثلاثية الخانات، والجذر المدخل ' + letters.length +
+              ' حروف — لا قالب رباعي/خماسي مثبت في القاعدة (استثناء «فعلان/ب-ر-ه-ن» المثبت لا يُعمَّم توليدًا)');
+          }
+          var ROOT_LETTERS = 'ابتثجحخدذرزسشصضطظعغفقكلمنهويةأ';
+          for (var li = 0; li < 3; li++) {
+            if (ROOT_LETTERS.indexOf(letters[li]) === -1) {
+              return invalid('حرف «' + letters[li] + '» ليس من حروف الجذور المسجلة في أرومة');
+            }
+          }
+          if (opts.rootKnown === false) {
+            return invalid('الجذر «' + letters.join('-') + '» غير مسجل في قائمة جذور أرومة — لا توليد على جذر بلا مصدر');
+          }
+          var L = letters, hyphenated = L.join('-');
+          var skeleton = pattern === 'يفعل (مضارع)' ? 'يفعل' : pattern;
+          /* رموز: حرف + دور (r0/r1/r2/aug) + شدة */
+          function initialTokens() {
+            var toks = [];
+            skeleton.split('').forEach(function (ch) {
+              if (ch === 'ّ') { if (toks.length) toks[toks.length - 1].shadda = true; return; }
+              if (ch === 'ف') toks.push({ ch: L[0], role: 'r0' });
+              else if (ch === 'ع') toks.push({ ch: L[1], role: 'r1' });
+              else if (ch === 'ل') toks.push({ ch: L[2], role: 'r2' });
+              else toks.push({ ch: ch, role: 'aug' });
+            });
+            return toks;
+          }
+          function clone(toks) {
+            return toks.map(function (t) { return { ch: t.ch, role: t.role, shadda: !!t.shadda }; });
+          }
+          function display(toks) {
+            return toks.map(function (t) { return t.ch + (t.shadda ? 'ّ' : ''); }).join('');
+          }
+          function find(toks, role) {
+            for (var i = 0; i < toks.length; i++) if (toks[i].role === role) return i;
+            return -1;
+          }
+          var cands = [{ toks: initialTokens(), steps: [
+            'إحلال حروف الجذر ' + hyphenated + ' في خانات الوزن «' + pattern + '»'], theoretical: false }];
+          /* قاعدة قد تفرّع: fn(toks) → [{toks, step, theoretical}] أو null */
+          function apply(fn) {
+            var out = [];
+            cands.forEach(function (c) {
+              var rs = fn(clone(c.toks));
+              if (!rs) { out.push(c); return; }
+              rs.forEach(function (r) {
+                out.push({ toks: r.toks, steps: c.steps.concat(r.step ? [r.step] : []),
+                  theoretical: c.theoretical || !!r.theoretical });
+              });
+            });
+            /* إزالة تكرار بالصورة العارية، الأول أولًا */
+            var seen = {}, dedup = [];
+            out.forEach(function (c) {
+              var k = genBare(display(c.toks));
+              if (seen[k]) return;
+              seen[k] = 1; dedup.push(c);
+            });
+            cands = dedup.slice(0, 4);
+          }
+          function one(toks, step) { return [{ toks: toks, step: step }]; }
+          function branch(toksA, stepA, toksB, stepB) {
+            return [{ toks: toksA, step: stepA, theoretical: true },
+                    { toks: toksB, step: stepB, theoretical: true }];
+          }
+          var weak1 = L[1] === 'و' || L[1] === 'ي';
+          var weak2 = L[2] === 'و' || L[2] === 'ي';
+          var geminate = L[1] === L[2];
+
+          /* همز: أ زائدة + فاء همزة ← آ (آمن)، وفاء همزة + ألف فاعل ← آ (آكل) */
+          apply(function (t) {
+            if (t[0].role === 'aug' && t[0].ch === 'أ' && t[1] && t[1].role === 'r0' && t[1].ch === 'أ') {
+              t[0].ch = 'آ'; t.splice(1, 1);
+              return one(t, 'همز/مدّ: أ + أ ← آ');
+            }
+            if (t[0].role === 'r0' && t[0].ch === 'أ' && t[1] && t[1].role === 'aug' && t[1].ch === 'ا' &&
+                /^فاعل/.test(pattern)) {
+              t[0].ch = 'آ'; t.splice(1, 1);
+              return one(t, 'همز/مدّ: أ + ا ← آ');
+            }
+            return null;
+          });
+          /* إبدال افتعل/افتعال: فاء و/ي/ت ← ت مدغمة، ص/ض ← ط، ز/د/ذ ← د، ط/ظ إدغام */
+          if (pattern === 'افتعل' || pattern === 'افتعال') {
+            apply(function (t) {
+              var ai = -1;
+              t.forEach(function (x, i) { if (x.role === 'aug' && x.ch === 'ت') ai = i; });
+              if (ai === -1) return null;
+              if (L[0] === 'و' || L[0] === 'ي' || L[0] === 'ت') {
+                var ri = find(t, 'r0');
+                t[ri].ch = 'ت'; t[ri].shadda = true; t.splice(ai, 1);
+                return one(t, 'إبدال وإدغام: فاء الجذر «' + L[0] + '» أُبدلت تاءً وأُدغمت في تاء الافتعال');
+              }
+              if (L[0] === 'ص' || L[0] === 'ض') {
+                t[ai].ch = 'ط';
+                return one(t, 'إبدال: تاء الافتعال بعد «' + L[0] + '» أُبدلت طاءً');
+              }
+              if (L[0] === 'ز' || L[0] === 'د' || L[0] === 'ذ') {
+                t[ai].ch = 'د';
+                return one(t, 'إبدال: تاء الافتعال بعد «' + L[0] + '» أُبدلت دالًا');
+              }
+              if (L[0] === 'ط' || L[0] === 'ظ') {
+                var rj = find(t, 'r0');
+                t[rj].ch = 'ط'; t[rj].shadda = true; t.splice(ai, 1);
+                return one(t, 'إبدال وإدغام: تاء الافتعال أُبدلت طاءً وأُدغمت');
+              }
+              return null;
+            });
+          }
+          /* مثال: مفعال و ← ي (ميثاق، ميزان) */
+          if (pattern === 'مفعال' && L[0] === 'و') {
+            apply(function (t) {
+              t[find(t, 'r0')].ch = 'ي';
+              return one(t, 'إعلال قلب: واو المثال في مفعال قُلبت ياءً');
+            });
+          }
+          /* أجوف: عين و/ي */
+          if (weak1 && !weak2) {
+            if (['فعل','أفعل','استفعل','افتعل','انفعل'].indexOf(pattern) !== -1) {
+              apply(function (t) {
+                var orig = clone(t);
+                t[find(t, 'r1')].ch = 'ا';
+                if (pattern === 'فعل') {
+                  return branch(t, 'إعلال قلب: عين الجذر «' + L[1] + '» قُلبت ألفًا (قراءة الفعل)',
+                    orig, 'بلا إعلال: عين الجذر باقية (قراءة الاسم/المصدر) — الرسم وحده لا يحسم');
+                }
+                if (pattern === 'أفعل' || pattern === 'استفعل') {
+                  var altY = clone(orig); altY[find(altY, 'r1')].ch = 'ي';
+                  return branch(t, 'إعلال قلب: عين الجذر «' + L[1] + '» قُلبت ألفًا',
+                    altY, 'إعلال بديل: العين ياءً (صيغة مبني للمجهول/اسم تفضيل في سجلات اللمّات) — الرسم لا يحسم')
+                    .concat([{ toks: orig, step: 'بلا إعلال بديل: العين باقية (استحوذ) — الرسم لا يحسم', theoretical: true }]);
+                }
+                return one(t, 'إعلال قلب: عين الجذر «' + L[1] + '» قُلبت ألفًا');
+              });
+            } else if (/^فاعل/.test(pattern) || pattern === 'فواعل') {
+              apply(function (t) {
+                var orig = clone(t);
+                t[find(t, 'r1')].ch = 'ئ';
+                if (pattern === 'فاعل') {
+                  return branch(t, 'همز: عين الجذر الضعيفة بعد ألف قُلبت همزة على نبرة (قائل)',
+                    orig, 'بلا همز بديل: العين باقية (راود/بايع — لمّات باب ثالث في السجلات) — الرسم لا يحسم');
+                }
+                return one(t, 'همز: عين الجذر الضعيفة بعد ألف قُلبت همزة على نبرة');
+              });
+            } else if (pattern === 'مفعول' || pattern === 'مفعولة') {
+              apply(function (t) {
+                if (L[1] === 'و') t.splice(find(t, 'r1'), 1);
+                else {
+                  var wi = -1;
+                  t.forEach(function (x, i) { if (x.role === 'aug' && x.ch === 'و') wi = i; });
+                  if (wi !== -1) t.splice(wi, 1);
+                }
+                return one(t, 'إعلال حذف: اجتمع حرفا علة فحُذف أحدهما');
+              });
+            } else if (pattern === 'مستفعل' && L[1] === 'و') {
+              apply(function (t) {
+                var alt = clone(t); alt[find(alt, 'r1')].ch = 'ا';
+                t[find(t, 'r1')].ch = 'ي';
+                return branch(t, 'إعلال قلب: واو العين قُلبت ياءً (مستقيم)',
+                  alt, 'إعلال قلب بديل: واو العين ألفًا (مستعان) — الرسم لا يحسم');
+              });
+            } else if (pattern === 'مفعل' && L[1] === 'و') {
+              apply(function (t) {
+                var orig = clone(t);
+                var altY = clone(t); altY[find(altY, 'r1')].ch = 'ي';
+                t[find(t, 'r1')].ch = 'ا';
+                return branch(t, 'إعلال قلب: واو العين قُلبت ألفًا (مقام)',
+                  orig, 'بلا إعلال: الواو باقية — الوظيفة (مكان/مصدر) لا تُحسم من الرسم')
+                  .concat([{ toks: altY, step: 'إعلال قلب بديل: واو العين ياءً (محيط/منيب — اسم فاعل) — الرسم لا يحسم', theoretical: true }]);
+              });
+            } else if (pattern === 'مفعل' && L[1] === 'ي') {
+              apply(function (t) {
+                var alt = clone(t); alt[find(alt, 'r1')].ch = 'ا';
+                return branch(t, 'بلا إعلال: ياء العين باقية (مبين)',
+                  alt, 'إعلال قلب بديل: ياء العين ألفًا (معاش) — الرسم لا يحسم');
+              });
+            } else if (pattern === 'فعلة') {
+              apply(function (t) {
+                var orig = clone(t);
+                t[find(t, 'r1')].ch = L[1] === 'و' ? 'ا' : 'ي';
+                var altY = clone(orig); altY[find(altY, 'r1')].ch = 'ي';
+                return branch(t, 'إعلال قلب: عين الجذر ألفًا/ياءً (ساعة/خيفة)',
+                  orig, 'بلا إعلال: العين باقية (دولة/سورة) — الرسم لا يحسم')
+                  .concat(L[1] === 'و' ? [{ toks: altY, step: 'إعلال قلب بديل: واو العين ياءً (ميتة) — الرسم لا يحسم', theoretical: true }] : []);
+              });
+            } else if (pattern === 'فعول' && L[1] === 'و') {
+              apply(function (t) {
+                var orig = clone(t);
+                t.splice(find(t, 'r1'), 1);
+                return branch(t, 'إعلال حذف: واو العين وواو فعول اجتمعتا فحُذفت إحداهما (أوّل/ثوب)',
+                  orig, 'بلا حذف بديل: الواوان باقيتان — الرسم لا يحسم');
+              });
+            } else if (pattern === 'فعيل') {
+              apply(function (t) {
+                var orig = clone(t);
+                t.splice(find(t, 'r1'), 1);
+                return branch(t, 'إعلال حذف: عين الجذر الضعيفة حُذفت قبل ياء فعيل (ميت/سيد/قيم)',
+                  orig, 'بلا حذف بديل: العين باقية (طويل) — الرسم لا يحسم');
+              });
+            } else if (pattern === 'فعلان' && L[1] === 'و') {
+              apply(function (t) {
+                var alt = clone(t); alt[find(alt, 'r1')].ch = 'ي';
+                return branch(t, 'بلا إعلال: واو العين باقية',
+                  alt, 'إعلال قلب بديل: واو العين ياءً (ريحان) — الرسم لا يحسم');
+              });
+            } else if (pattern === 'مفعلة' && L[1] === 'و') {
+              apply(function (t) {
+                var a = clone(t); a[find(a, 'r1')].ch = 'ي';
+                var b = clone(t); b[find(b, 'r1')].ch = 'ا';
+                return branch(a, 'إعلال قلب: واو العين قُلبت ياءً (مصيبة)',
+                  b, 'إعلال قلب بديل: واو العين قُلبت ألفًا (مقامة) — الرسم لا يحسم');
+              });
+            } else if ((pattern === 'فعال' || pattern === 'فعالة') && L[1] === 'و') {
+              apply(function (t) {
+                var orig = clone(t);
+                t[find(t, 'r1')].ch = 'ي';
+                return branch(t, 'إعلال قلب: واو العين قُلبت ياءً (صيام/قيامة)',
+                  orig, 'بلا إعلال: الواو باقية (قوام) — كلتاهما ممكنة والرسم لا يحسم');
+              });
+            } else if (pattern === 'يفعل (مضارع)' || pattern === 'تفعل') {
+              apply(function (t) {
+                var alt = clone(t);
+                alt[find(alt, 'r1')].ch = 'ا';
+                var altY = clone(t);
+                altY[find(altY, 'r1')].ch = 'ي';
+                return branch(t, 'بلا إعلال: عين الجذر باقية في المضارع (يقول/يبيع)',
+                  alt, 'إعلال قلب بديل: العين ألفًا (يخاف/يهاب) — باب المضارع لا يُحسم من الجذر وحده')
+                  .concat(L[1] === 'و' ? [{ toks: altY, step: 'إعلال قلب بديل: واو العين ياءً (يجير/تريح) — الرسم لا يحسم', theoretical: true }] : []);
+              });
+            } else if (pattern === 'تفعيل' && L[1] === 'ي') {
+              apply(function (t) {
+                var alt = clone(t);
+                alt.splice(find(alt, 'r1'), 1);
+                return branch(t, 'بلا حذف: ياء العين وياء التفعيل باقيتان (تبيين)',
+                  alt, 'إعلال حذف بديل: حُذفت إحدى الياءين (تبين) — الرسم لا يحسم');
+              });
+            }
+          }
+          /* ناقص: لام و/ي */
+          if (weak2 && !geminate) {
+            if (pattern === 'فعل' && !weak1) {
+              apply(function (t) {
+                if (L[2] === 'و') {
+                  var origW = clone(t);
+                  t[find(t, 'r2')].ch = 'ا';
+                  return branch(t, 'إعلال قلب: لام الجذر الواو قُلبت ألفًا (دعا)',
+                    origW, 'بلا إعلال بديل: الواو باقية (لهو/لغو — قراءة المصدر) — الرسم لا يحسم');
+                }
+                var orig = clone(t);
+                t[find(t, 'r2')].ch = 'ى';
+                return branch(t, 'إعلال قلب: لام الجذر الياء قُلبت ألفًا مقصورة (رمى)',
+                  orig, 'بلا إعلال: الياء باقية (رضي/نسي) — حركة العين لا تُعرف من الجذر وحده');
+              });
+            } else if (['أفعل','استفعل','افتعل','انفعل','تفاعل','فعّل','تفعّل'].indexOf(pattern) !== -1) {
+              apply(function (t) {
+                var altY = clone(t); altY[find(altY, 'r2')].ch = 'ي';
+                var altA = clone(t); altA[find(altA, 'r2')].ch = 'ا';
+                t[find(t, 'r2')].ch = 'ى';
+                return branch(t, 'إعلال قلب: لام الجذر «' + L[2] + '» قُلبت ألفًا مقصورة',
+                  altY, 'بديل رسم اللمّة: اللام ياءً (أسقي/تناجي — صيغة مضارع في السجلات) — الرسم لا يحسم')
+                  .concat([{ toks: altA, step: 'بديل رسم: اللام ألفًا ممدودة (أوصا) — الرسم لا يحسم', theoretical: true }]);
+              });
+            } else if (pattern === 'تفعل') {
+              apply(function (t) {
+                var orig = clone(t);
+                t[find(t, 'r2')].ch = 'ى';
+                return branch(t, 'إعلال قلب: اللام ألفًا مقصورة (تمنى)',
+                  orig, 'بلا إعلال: اللام باقية (تتلو) — الرسم لا يحسم');
+              });
+            } else if (pattern === 'يفعّل' || pattern === 'مفعّل') {
+              apply(function (t) {
+                if (L[2] === 'و') {
+                  var origW = clone(t);
+                  t[find(t, 'r2')].ch = 'ي';
+                  return branch(t, 'إعلال قلب: واو اللام قُلبت ياءً',
+                    origW, 'بلا إعلال بديل: الواو باقية (منجو/موفو في السجلات) — الرسم لا يحسم');
+                }
+                return null;
+              });
+            } else if (pattern === 'فاعل') {
+              apply(function (t) {
+                var orig = clone(t);
+                t.splice(find(t, 'r2'), 1);
+                if (L[2] === 'و') {
+                  var altY = clone(orig); altY[find(altY, 'r2')].ch = 'ي';
+                  return branch(t, 'إعلال حذف: لام الجذر الواو حُذفت (داعٍ)',
+                    altY, 'إعلال قلب بديل: واو اللام ياءً باقية (عالي/ناجي) — الرسم لا يحسم');
+                }
+                return branch(t, 'إعلال حذف: لام الجذر الياء حُذفت (قاضٍ)',
+                  orig, 'بلا حذف: الياء باقية (رامي) — الرسم لا يحسم');
+              });
+            } else if (pattern === 'فاعلة' || pattern === 'فاعلين' || pattern === 'فاعلون') {
+              apply(function (t) {
+                if (L[2] === 'و') {
+                  t[find(t, 'r2')].ch = 'ي';
+                  return one(t, 'إعلال قلب: واو اللام قُلبت ياءً');
+                }
+                return null;
+              });
+            } else if (pattern === 'مفعول' || pattern === 'مفعولة') {
+              apply(function (t) {
+                var wi = -1;
+                t.forEach(function (x, i) { if (x.role === 'aug' && x.ch === 'و') wi = i; });
+                if (wi !== -1) t.splice(wi, 1);
+                t[find(t, 'r2')].shadda = true;
+                return one(t, 'إعلال وإدغام: واو مفعول ولام الجذر اجتمعتا فأُدغمتا');
+              });
+            } else if (pattern === 'فعيل') {
+              apply(function (t) {
+                var yi = -1;
+                t.forEach(function (x, i) { if (x.role === 'aug' && x.ch === 'ي') yi = i; });
+                if (yi !== -1) t.splice(yi, 1);
+                t[find(t, 'r2')].ch = 'ي';
+                t[find(t, 'r2')].shadda = true;
+                return one(t, 'إعلال وإدغام: ياء فعيل ولام الجذر الضعيفة ياءً واحدة مدغمة (غنيّ/صبيّ)');
+              });
+            } else if (pattern === 'فعول' && L[2] === 'و') {
+              apply(function (t) {
+                var wi = -1;
+                t.forEach(function (x, i) { if (x.role === 'aug' && x.ch === 'و') wi = i; });
+                if (wi !== -1) t.splice(wi, 1);
+                t[find(t, 'r2')].shadda = true;
+                return one(t, 'إدغام: واو فعول وواو اللام مدغمتان (عدوّ)');
+              });
+            } else if (['فعال','افتعال','استفعال','أفعال'].indexOf(pattern) !== -1) {
+              apply(function (t) {
+                t[find(t, 'r2')].ch = 'ء';
+                return one(t, 'همز: لام الجذر الضعيفة بعد ألف قُلبت همزة');
+              });
+            } else if (pattern === 'فعالة') {
+              apply(function (t) {
+                var orig = clone(t);
+                if (L[2] === 'و') {
+                  t[find(t, 'r2')].ch = 'ا';
+                  var alt = clone(orig); alt[find(alt, 'r2')].ch = 'ي';
+                  return branch(t, 'إعلال قلب: واو اللام ألفًا (صلاة/زكاة)',
+                    alt, 'إعلال قلب بديل: واو اللام ياءً (دعاية) — الرسم لا يحسم')
+                    .concat([{ toks: orig, step: 'بلا إعلال بديل: واو اللام باقية (عداوة/غشاوة) — الرسم لا يحسم', theoretical: true }]);
+                }
+                var alt2 = clone(orig); alt2[find(alt2, 'r2')].ch = 'ا';
+                return branch(orig, 'بلا إعلال: ياء اللام باقية (هداية)',
+                  alt2, 'إعلال قلب بديل: ياء اللام ألفًا (حياة) — الرسم لا يحسم');
+              });
+            } else if (pattern === 'فعلان') {
+              apply(function (t) {
+                var alt = clone(t);
+                alt[find(alt, 'r2')].ch = L[2] === 'و' ? 'ي' : 'و';
+                return branch(t, 'بلا إعلال: لام الجذر باقية',
+                  alt, 'إعلال قلب بديل: اللام ' + (L[2] === 'و' ? 'ياءً (عصيان)' : 'واوًا (رضوان)') + ' — الرسم لا يحسم');
+              });
+            } else if (pattern === 'فعّال') {
+              apply(function (t) {
+                t[find(t, 'r2')].ch = 'ء';
+                return one(t, 'همز: لام الجذر الضعيفة بعد ألف قُلبت همزة (مشاء)');
+              });
+            } else if (pattern === 'مفعل' && L[2] === 'ي') {
+              apply(function (t) {
+                var orig = clone(t);
+                t[find(t, 'r2')].ch = 'ى';
+                return branch(t, 'إعلال قلب: ياء اللام ألفًا مقصورة (مأتى/مجرى)',
+                  orig, 'بلا إعلال: الياء باقية — الرسم لا يحسم');
+              });
+            }
+          }
+          /* لفيف مقرون في فعل: حذف أحد الضعيفين ملتبس (غي/لو/لي) */
+          if (weak1 && weak2 && pattern === 'فعل') {
+            apply(function (t) {
+              var a = clone(t); a.splice(find(a, 'r1'), 1);
+              var b = clone(t); b.splice(find(b, 'r2'), 1);
+              return branch(t, 'بلا حذف: الضعيفان باقيان (قوي/روي)',
+                a, 'إعلال حذف بديل: حُذفت عين الجذر (غي/لي) — الرسم لا يحسم')
+                .concat([{ toks: b, step: 'إعلال حذف بديل: حُذفت لام الجذر (لو) — الرسم لا يحسم', theoretical: true }]);
+            });
+          }
+          /* مثال: فاء واو في المضارع وفعلة — حذف ملتبس */
+          if (L[0] === 'و' && pattern === 'يفعل (مضارع)') {
+            apply(function (t) {
+              var orig = clone(t);
+              t.splice(find(t, 'r0'), 1);
+              return branch(t, 'إعلال حذف: واو المثال حُذفت في المضارع (يعد/يضع)',
+                orig, 'بلا حذف: الواو باقية (يوجل/يوسع) — باب المضارع لا يُحسم من الجذر وحده');
+            });
+          }
+          if (L[0] === 'ي' && pattern === 'يفعل (مضارع)') {
+            apply(function (t) {
+              var alt = clone(t); alt[find(alt, 'r0')].ch = 'و';
+              return branch(t, 'بلا إعلال: ياء المثال باقية',
+                alt, 'إعلال قلب بديل: ياء المثال واوًا (يوقن) — الرسم لا يحسم');
+            });
+          }
+          if (L[0] === 'و' && pattern === 'فعلة') {
+            apply(function (t) {
+              var alt = clone(t);
+              alt.splice(find(alt, 'r0'), 1);
+              return branch(t, 'بلا حذف: واو المثال باقية (وجهة/وردة)',
+                alt, 'إعلال حذف بديل: الواو محذوفة (عدة/صلة) — الرسم لا يحسم');
+            });
+          }
+          /* مضعف: عين = لام — إدغام في أوزان محددة */
+          if (geminate && ['فعل','أفعل','استفعل','افتعل','انفعل','مستفعل','مفعل','فاعل','فاعلة',
+              'فاعلين','فاعلون','يفعل (مضارع)','تفعل','فعلة','مفعلة','يفاعل'].indexOf(pattern) !== -1) {
+            apply(function (t) {
+              var i1 = find(t, 'r1'), i2 = find(t, 'r2');
+              if (i1 === -1 || i2 === -1) return null;
+              var origG = clone(t);
+              t[i1].shadda = true;
+              t.splice(i2, 1);
+              if (pattern === 'فعل') {
+                return branch(t, 'إدغام: عين الجذر ولامه متماثلتان فأُدغمتا (مدّ/شدّ)',
+                  origG, 'بلا إدغام بديل: المتماثلان ظاهران (سبب/شدد — قراءة المصدر) — الرسم لا يحسم');
+              }
+              return one(t, 'إدغام: عين الجذر ولامه متماثلتان فأُدغمتا');
+            });
+          }
+          /* همزات الكرسي */
+          apply(function (t) {
+            var changed = null;
+            var i1 = find(t, 'r1'), i2 = find(t, 'r2'), i0 = find(t, 'r0');
+            if (L[1] === 'أ' && /^فاعل/.test(pattern)) {
+              t[i1].ch = 'ئ'; changed = 'همز: همزة العين بعد ألف على نبرة (سائل/دائبين)';
+            } else if (L[1] === 'أ' && (pattern === 'مفعول' || pattern === 'مفعولة' || pattern === 'فعول')) {
+              t[i1].ch = 'ؤ'; changed = 'همز: همزة العين على واو (مسؤول)';
+            } else if (L[1] === 'أ' && pattern === 'فعيل') {
+              t[i1].ch = 'ئ'; changed = 'همز: همزة العين قبل ياء على نبرة (رئيس)';
+            } else if (L[1] === 'أ' && pattern === 'فعال') {
+              var altF = clone(t); altF[i1].ch = 'ؤ';
+              return branch(t, 'همز: همزة العين على ألف باقية',
+                altF, 'همز بديل: همزة العين على واو (فؤاد) — كرسي الهمزة لا يُحسم من الجذر وحده');
+            } else if (L[1] === 'أ' && pattern === 'فعل') {
+              var altE = clone(t); altE[i1].ch = 'ئ';
+              return branch(t, 'همز: همزة العين على ألف باقية (رأس/بأس)',
+                altE, 'همز بديل: همزة العين على نبرة (ذئب/بئر) — كرسي الهمزة لا يُحسم من الجذر وحده');
+            } else if (L[2] === 'أ' && /^فاعل/.test(pattern)) {
+              t[i2].ch = 'ئ'; changed = 'همز: همزة اللام في فاعل على نبرة (قارئ/خاطئة)';
+            } else if (L[2] === 'أ' && (pattern === 'فعيل' || pattern === 'مفعول' || pattern === 'مفعولة')) {
+              t[i2].ch = 'ء'; changed = 'همز: همزة اللام بعد حرف مدّ على السطر (بريء/مقروء)';
+            } else if (L[2] === 'أ' && i2 > 0 && t[i2 - 1].role === 'aug' && t[i2 - 1].ch === 'ا') {
+              t[i2].ch = 'ء'; changed = 'همز: همزة اللام بعد ألف على السطر (براء/جفاء/أساء)';
+            } else if (L[2] === 'أ' && ['يفاعل','استفعل','تفعل','يفعل (مضارع)'].indexOf(pattern) !== -1) {
+              var altH = clone(t); altH[i2].ch = 'ئ';
+              var altW = clone(t); altW[i2].ch = 'ؤ';
+              return branch(altH, 'همز: همزة اللام على نبرة (يضاهئ/استهزئ/يبدئ)',
+                t, 'همز بديل: همزة اللام على ألف باقية — كرسي الهمزة لا يُحسم من الجذر وحده')
+                .concat([{ toks: altW, step: 'همز بديل: همزة اللام على واو (يكلؤ) — الرسم لا يحسم', theoretical: true }]);
+            } else if (L[2] === 'أ' && pattern === 'فعل') {
+              var altS = clone(t); altS[i2].ch = 'ء';
+              return branch(t, 'همز: همزة اللام على ألف باقية (قرأ/بدأ)',
+                altS, 'همز بديل: همزة اللام على السطر (مرء/جزء) — كرسي الهمزة لا يُحسم من الجذر وحده');
+            } else if (L[0] === 'أ' && pattern === 'يفاعل') {
+              t[i0].ch = 'ؤ'; changed = 'همز: همزة الفاء بعد ياء المضارعة على واو (يؤاخذ)';
+            } else if (L[0] === 'أ' && pattern === 'افتعل') {
+              t[i0].ch = 'ؤ'; changed = 'همز: همزة الفاء بعد ألف الافتعال على واو (اؤتمن)';
+            }
+            return changed ? one(t, changed) : null;
+          });
+          if (L[0] === 'أ' && (pattern === 'مفعل' || pattern === 'يفعل (مضارع)' || pattern === 'مفاعل' ||
+              pattern === 'مفعّل' || pattern === 'مفعلة' || pattern === 'تفعل')) {
+            apply(function (t) {
+              var orig = clone(t);
+              t[find(t, 'r0')].ch = 'ؤ';
+              return branch(t, 'همز: همزة الفاء على واو (مؤمن/يؤمن)',
+                orig, 'همز بديل: الهمزة على ألف باقية (مأوى/يأمن) — الرسم لا يحسم');
+            });
+          }
+          if (L[0] === 'أ' && ['فعل','فعال','فعلة','فعلان'].indexOf(pattern) !== -1) {
+            apply(function (t) {
+              var i0 = find(t, 'r0');
+              if (i0 === -1 || t[i0].ch !== 'أ') return null;
+              var altI = clone(t); altI[i0].ch = 'إ';
+              var altA = clone(t); altA[i0].ch = 'آ';
+              return branch(t, 'همز: همزة الفاء على ألف (أكل/أمن)',
+                altI, 'همز بديل: همزة الفاء مكسورة على ألف (إثم/إلاه/إنسان) — حركة الهمزة لا تُعرف من الجذر وحده')
+                .concat([{ toks: altA, step: 'همز/مدّ بديل: همزة الفاء مدّا (آخر/آزفة) — الرسم لا يحسم', theoretical: true }]);
+            });
+          }
+          /* وسم الإثبات: مطابقة سجل لمّة لنفس الجذر والوزن فقط */
+          var records = (attestedRecords || []).filter(function (r) {
+            return r && r.root === hyphenated;
+          });
+          var outCands = cands.map(function (c) {
+            var form = display(c.toks);
+            var bare = genBare(form);
+            var hit = null;
+            records.forEach(function (r) {
+              if (hit) return;
+              if (genBare(r.word) === bare || (r.vocalizedForm && genBare(r.vocalizedForm) === bare)) hit = r;
+            });
+            var label, labelAr;
+            if (hit) { label = 'attested'; labelAr = 'مثبتة في البيانات'; }
+            else if (c.theoretical) { label = 'theoretical'; labelAr = 'مولّدة نظرية — غير مثبتة'; }
+            else { label = 'generated-unattested'; labelAr = 'مولّدة — غير مثبتة'; }
+            return { form: form, bare: bare, label: label, labelAr: labelAr,
+              theoretical: !!c.theoretical, steps: c.steps,
+              attested: hit ? { word: hit.word, vocalizedForm: hit.vocalizedForm || null,
+                source: hit.source || [], firstVerse: hit.firstVerse || null,
+                frequency: hit.frequency != null ? hit.frequency : null,
+                attestation: hit.attestation || null } : null };
+          });
+          return { status: 'ok', root: hyphenated, pattern: pattern, candidates: outCands,
+            note: 'التوليد قاعدي من الجذر والوزن؛ الإثبات وحده من سجل البيانات ومصدره، والمولّدة ليست دليلًا معجميًا ولا تُحسب في الاكتمال أو التغطية' };
+        }
+        /* GENERATOR-END */
+
         /* ——— صفحة «الأوزان» — قاعدة الأوزان Phase 12 ——— */
         /* تُجلب data/patterns.json كسولًا عند أول فتح فقط، لا عند
            فتح الرئيسية. القاعدة مبنية بـ scripts/build-patterns.mjs
@@ -5212,6 +5816,107 @@
             })
             .catch(function () { weightsPromise = null; return null; });
           return weightsPromise;
+        }
+        /* مولّد الصيغ Phase 13 — الواجهة: الوسم يرافق كل صيغة
+           في كل مسار عرض ونسخ؛ المولّدة لا تدخل قوائم المشتقات
+           أو الشواهد ولا تُحسب في أي اكتمال أو تغطية. */
+        var pendingGeneratorRoot = null;
+        function setupGenerator(data) {
+          var panel = document.getElementById('generatorPanel');
+          var rootInput = document.getElementById('generatorRoot');
+          var select = document.getElementById('generatorPattern');
+          var btn = document.getElementById('generatorBtn');
+          var result = document.getElementById('generatorResult');
+          if (!panel || !rootInput || !select || !btn || !result) return;
+          panel.hidden = false;
+          if (!select.dataset.bound) {
+            select.dataset.bound = '1';
+            var group = document.createElement('optgroup');
+            group.label = 'أوزان مثبتة (41)';
+            GEN_SUPPORTED_PATTERNS.forEach(function (name) {
+              var o = document.createElement('option');
+              o.value = name; o.textContent = name;
+              group.appendChild(o);
+            });
+            select.appendChild(group);
+            var bad = document.createElement('optgroup');
+            bad.label = 'غير مدعومة — تُرفض بلا صيغة';
+            ['أفعلاء', 'فعالية', 'افعلّ'].forEach(function (name) {
+              var o = document.createElement('option');
+              o.value = name; o.textContent = name + ' (غير مدعوم)';
+              bad.appendChild(o);
+            });
+            select.appendChild(bad);
+            btn.addEventListener('click', function () { runGenerator(data); });
+            rootInput.addEventListener('keydown', function (ev) {
+              if (ev.key === 'Enter') runGenerator(data);
+            });
+          }
+          if (pendingGeneratorRoot) {
+            rootInput.value = pendingGeneratorRoot;
+            pendingGeneratorRoot = null;
+          }
+        }
+        function runGenerator(data) {
+          var rootInput = document.getElementById('generatorRoot');
+          var select = document.getElementById('generatorPattern');
+          var result = document.getElementById('generatorResult');
+          if (!rootInput || !select || !result) return;
+          result.innerHTML = '';
+          result.hidden = false;
+          var patternName = select.value;
+          var pat = null;
+          (data.patterns || []).forEach(function (p) { if (p.name === patternName) pat = p; });
+          buildAnalyzerRootIndex();
+          var letters = genBare(rootInput.value).replace(/[-\s]/g, '').split('');
+          var hyphenated = letters.join('-');
+          var rootKnown = !!(hyphenatedToEntry && hyphenatedToEntry[hyphenated]);
+          var res = morphGenerate(rootInput.value, patternName,
+            pat ? pat.derivedForms : [], { rootKnown: rootKnown });
+          if (res.status === 'invalid') {
+            var box = el('div', 'generator-candidate is-invalid');
+            box.appendChild(el('span', 'generator-label', 'مرفوضة — Invalid'));
+            box.appendChild(el('p', 'generator-source', res.reason));
+            result.appendChild(box);
+            return;
+          }
+          result.appendChild(el('p', 'generator-warning', res.note));
+          res.candidates.forEach(function (c) {
+            var card = el('div', 'generator-candidate' + (c.label === 'attested' ? ' is-attested' : ''));
+            card.appendChild(el('span', 'generator-form-word', c.form));
+            card.appendChild(el('span', 'generator-label',
+              c.labelAr + (c.label === 'attested' ? ' — Attested' :
+                c.label === 'theoretical' ? ' — Theoretical' : ' — Generated/Unattested')));
+            var steps = el('ol', 'generator-steps');
+            c.steps.forEach(function (s) { steps.appendChild(el('li', null, s)); });
+            card.appendChild(steps);
+            if (c.attested) {
+              card.appendChild(el('p', 'generator-source',
+                'طابق سجل لمّة مثبتًا لنفس الجذر والوزن: «' + c.attested.word + '»' +
+                (c.attested.firstVerse ? '، أول آية ' + c.attested.firstVerse : '') +
+                (c.attested.frequency != null ? '، تكرار مسجل ' + c.attested.frequency : '') +
+                ' — المصدر: ' + (c.attested.source.join('، ') || 'غير مسجل') +
+                '. الإثبات من السجل ومصدره، لا من التوليد.'));
+            } else {
+              card.appendChild(el('p', 'generator-source',
+                'لا سجل لمّة لهذه الصيغة لنفس الجذر والوزن في بياناتنا — صيغة مولّدة قاعديًا، ليست دليلًا معجميًا.'));
+            }
+            var copyBtn = el('button', 'generator-copy', 'انسخ مع الوسم');
+            copyBtn.type = 'button';
+            copyBtn.addEventListener('click', function () {
+              var text = '[' + c.labelAr + '] ' + c.form +
+                ' (جذر ' + res.root + ' + وزن ' + res.pattern + ' — مولّد صيغ أرومة)';
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(function () {
+                  copyBtn.textContent = 'نُسخت مع الوسم ✓';
+                }).catch(function () { copyBtn.textContent = text; });
+              } else {
+                copyBtn.textContent = text;
+              }
+            });
+            card.appendChild(copyBtn);
+            result.appendChild(card);
+          });
         }
         function patternRootLink(root, label) {
           var a = el('a', 'weight-root-link', label || root);
@@ -5260,6 +5965,7 @@
             (unattested ? ' غير مثبت ولا بطاقة له: ' + unattested + '.' : '') +
             (unlisted ? ' ' + unlisted + ' — مرشح غير مدرج، لا وزن مخترع.' : '');
           filter.hidden = false;
+          setupGenerator(data);
           data.patterns.forEach(function (w) {
             var card = el('article', 'weight-card');
             card.id = 'weight-' + w.name;
@@ -5271,6 +5977,18 @@
               (w.derivedForms || []).map(function (x) { return x.word + ' ' + x.root; }).join(' ')
             ].filter(Boolean).join(' ');
             card.appendChild(el('h3', 'weight-name', w.name));
+            var genBtn = el('button', 'generator-copy', 'ولّد بهذا الوزن');
+            genBtn.type = 'button';
+            genBtn.setAttribute('aria-label', 'افتح مولّد الصيغ على وزن ' + w.name);
+            genBtn.addEventListener('click', function () {
+              var sel = document.getElementById('generatorPattern');
+              var panel = document.getElementById('generatorPanel');
+              var rootInput = document.getElementById('generatorRoot');
+              if (sel) sel.value = w.name;
+              if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              if (rootInput) rootInput.focus();
+            });
+            card.appendChild(genBtn);
             if (w.semanticFunction && w.semanticFunction.value) {
               card.appendChild(el('p', 'weight-meaning', w.semanticFunction.value));
             } else {
@@ -5378,7 +6096,8 @@
             }
           }
         }
-        function openWeights(anchorWeight) {
+        function openWeights(anchorWeight, generatorRoot) {
+          if (generatorRoot) pendingGeneratorRoot = generatorRoot;
           showOnly(weightsView);
           window.scrollTo(0, 0);
           var list = document.getElementById('weightsList');
