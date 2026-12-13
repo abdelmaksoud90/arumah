@@ -3,7 +3,7 @@
 // presence, definition/excerpt Jaccard overlap, unique additions,
 // disagreement completeness (35 variant + 9 attribution + 30 addad +
 // apparent definition differences), verbatim slices, book attribution,
-// UI markers, SW v67 lazy shards. Method reimplemented here from the
+// UI markers, SW v68 lazy shards. Method reimplemented here from the
 // declared spec, not imported from the builder.
 import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -224,7 +224,7 @@ check((html.match(/fetch\('data\/comparison\//g) || []).length === 1,
   'جلب شظية المقارنة في موضع كسول واحد فقط');
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = readFileSync(join(ROOT, swFile), 'utf8');
-  check(sw.includes('arumah-static-v67'), swFile + ' على v67');
+  check(sw.includes('arumah-static-v68'), swFile + ' على v68');
   check(!sw.includes('data/comparison'), swFile + ' لا يحفظ شظايا المقارنة مسبقًا');
 }
 

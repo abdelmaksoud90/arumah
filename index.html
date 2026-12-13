@@ -1079,6 +1079,51 @@
       .cross-chip.is-present { color: var(--brown-deep); border-color: var(--brown); }
       .cross-line { margin: 6px 0; font-size: 14.5px; line-height: 1.9; color: var(--text); overflow-wrap: break-word; }
       .cross-note { margin: 6px 0; font-size: 13.5px; line-height: 1.9; color: var(--muted); overflow-wrap: break-word; }
+
+      /* نظام الأدلة Phase 19: شواهد مجمعة بالنوع مع وسم
+         الأصالة والمصدر والموضع؛ الأنواع بلا مصدر موثق
+         مرخّص ظاهرة صراحة لا مخفية. ألوان السمة فقط
+         والتفاف كامل فلا تمرير أفقي. */
+      #evidenceSection[hidden], .word-evidence[hidden] { display: none; }
+      .evidence-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow-sm);
+        display: flex; flex-direction: column; gap: 10px; min-width: 0;
+      }
+      .evidence-line, .evidence-note {
+        margin: 0; font-size: 14.5px; line-height: 1.9; color: var(--muted);
+        overflow-wrap: break-word;
+      }
+      .evidence-line { color: var(--text); }
+      .evidence-group {
+        border: 1px solid var(--line); border-radius: 10px;
+        background: var(--bg-soft); padding: 8px 12px; min-width: 0;
+      }
+      .evidence-group-title {
+        margin: 0; font-weight: 700; color: var(--brown-deep);
+        line-height: 1.8; overflow-wrap: break-word;
+      }
+      .evidence-list { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+      .evidence-item {
+        border-inline-start: 3px solid var(--line-strong);
+        padding: 4px 10px; min-width: 0; overflow-wrap: break-word;
+        font-size: 15px; line-height: 1.9; color: var(--text);
+      }
+      .evidence-meta { margin: 2px 0 0; font-size: 13.5px; line-height: 1.9; color: var(--muted); overflow-wrap: break-word; }
+      .evidence-badge {
+        display: inline-block; margin-inline-start: 8px; padding: 1px 9px;
+        border: 1px solid var(--line-strong); border-radius: 999px;
+        font-size: 12.5px; font-weight: 700; color: var(--brown-deep);
+        background: var(--brown-soft); vertical-align: middle;
+      }
+      .evidence-badge.is-unsupported { background: var(--bg-soft); color: var(--muted); border-style: dashed; }
+      .evidence-more-btn {
+        font: inherit; cursor: pointer; border: 1px solid var(--line-strong);
+        background: var(--surface); color: var(--brown-deep); border-radius: 999px;
+        padding: 2px 12px; margin-top: 8px;
+      }
+      .evidence-more-btn:hover, .evidence-more-btn:focus-visible { border-color: var(--brown); }
+      .word-evidence { margin-top: 22px; }
       .examples-list {
         margin: 0;
         padding: 0;
@@ -2586,6 +2631,18 @@
           <div class="evolution-card" id="rootEvolution"></div>
           <p class="timeline-note">تعدد الشواهد يثبت الاستعمال أو التسجيل في مصادرها، ولا يثبت وحده نشأة معنى أو اتجاه تغيره؛ المحطات اليدوية فرضية/إعادة بناء حتى تُدعم بشواهد مؤرخة.</p>
         </div>
+        <!-- نظام الأدلة Phase 19: شواهد قرآنية ومعجمية
+             بسجل مصدر وموضع ووسم أصالة من شظية
+             data/evidence/ بحرف الجذر الأول تُجلب كسولًا
+             عند الاقتراب من القسم فقط. الحديث والشعر
+             والنثر والنقوش ظاهرة صراحة: لا مصدر موثق
+             مرخّص بعد، لا مخفية ولا مخترعة. -->
+        <div id="evidenceSection" hidden>
+          <h3 class="section-title">الأدلة والشواهد</h3>
+          <p class="section-sub">كل شاهد بمصدره وموضعه ووسم أصالته — وما لا مصدر موثق مرخّص له مكتوب صراحة</p>
+          <p class="verses-loading" id="evidenceLoading" hidden>جارٍ تحميل الأدلة…</p>
+          <div class="evidence-card" id="rootEvidence"></div>
+        </div>
         <!-- مصادر هذا الجذر (Phase 8): نسبة موحّدة مما هو مسجل
              فعلًا — كتاب المعنى، كتب المقتطفات، المدوّنة القرآنية،
              مصادر الصيغ الخلافية — والمجهول يُقال صراحة (الطبعة
@@ -2638,6 +2695,14 @@
         <div class="word-dictionary" id="wordDictionarySection" hidden>
           <h3 class="section-title">مدخل اللمّة المعجمي</h3>
           <div class="semantic-card" id="wordDictionaryCard"></div>
+        </div>
+        <!-- نظام الأدلة Phase 19 في صفحة الكلمة: شاهد
+             الصيغة القرآني من سجلها المعجمي حيث وُجد،
+             بوسم الأصالة وحالة قصّ قائمة الآيات،
+             والأنواع غير المدعومة صريحة. -->
+        <div class="word-evidence" id="wordEvidenceSection" hidden>
+          <h3 class="section-title">أدلة الصيغة</h3>
+          <div class="evidence-card" id="wordEvidenceCard"></div>
         </div>
         <p class="verses-loading" id="wordLoading" hidden>جارٍ تحميل الآيات…</p>
         <p class="word-empty-note" id="wordError" hidden>تعذّر تحميل آيات القرآن — حاول تحديث الصفحة.</p>
@@ -5436,6 +5501,286 @@
         }
         /* CROSS-DICTIONARY-END */
 
+        /* EVIDENCE-START */
+        /* نظام الأدلة Phase 19: شظية data/evidence/ بحرف
+           الجذر الأول تُجلب كسولًا عند الاقتراب من قسم
+           الجذر فقط، وتُحفظ في الذاكرة؛ لا حفظ مسبق ولا
+           تحميل في الرئيسية. العرض DOM/textContent فقط.
+           كل سجل بمصدره وموضعه وبصمته ووسم أصالته،
+           والأنواع بلا مصدر موثق مرخّص ظاهرة بعدد صفر
+           وسببها — لا تُخفى ولا تُخترع. */
+        var evidenceShardCache = {};
+        var evidenceObserver = null;
+        function loadEvidenceShard(letter) {
+          if (!letter) return Promise.resolve(null);
+          if (!evidenceShardCache[letter]) {
+            evidenceShardCache[letter] =
+              fetch('data/evidence/' + encodeURIComponent(letter) + '.json')
+                .then(function (r) { if (!r.ok) throw new Error('evidence shard'); return r.json(); })
+                .then(function (j) {
+                  var map = {};
+                  (j.roots || []).forEach(function (rec) { map[rec.root] = rec; });
+                  return { map: map, meta: j.meta || {} };
+                })
+                .catch(function () { return null; });
+          }
+          return evidenceShardCache[letter];
+        }
+        function evidenceSourceLabel(meta, sourceId) {
+          var names = {
+            'SRC-QURAN-TEXT-SIMPLE': 'نص المصحف',
+            'SRC-QURAN-CORPUS-DD': 'مدوّنة التحليل القرآنية',
+            'SRC-LEXICON-DATASET-HF': 'مجموعة مقتطفات المعاجم'
+          };
+          if (names[sourceId]) return names[sourceId];
+          var books = (meta && meta.books) || [];
+          for (var i = 0; i < books.length; i++) {
+            if (books[i].id === sourceId) return books[i].short;
+          }
+          return sourceId;
+        }
+        function evidenceGroup(card, title, count) {
+          var group = el('div', 'evidence-group');
+          var head = el('p', 'evidence-group-title', title + ' (' + count + ')');
+          group.appendChild(head);
+          card.appendChild(group);
+          return group;
+        }
+        function appendUnsupportedEvidence(card, meta, types) {
+          (types || []).forEach(function (type) {
+            var info = meta && meta.unsupportedTypes && meta.unsupportedTypes[type];
+            var label = info ? info.label : type;
+            var group = evidenceGroup(card, label, 0);
+            var line = el('p', 'evidence-line');
+            line.appendChild(el('span', 'evidence-badge is-unsupported',
+              'لا مصدر موثق مرخّص بعد'));
+            group.appendChild(line);
+            group.appendChild(el('p', 'evidence-note', info ? info.reason :
+              'لا مصدر موثق مرخّص بعد على القرص ولا مصدر معتمد لهذا النوع في سجل المصادر.'));
+          });
+        }
+        function evidenceMoreButton(list, items, renderItem, label) {
+          if (items.length <= 20) return null;
+          var btn = el('button', 'evidence-more-btn', label + ' (' + items.length + ')');
+          btn.type = 'button';
+          btn.setAttribute('aria-expanded', 'false');
+          btn.addEventListener('click', function () {
+            list.innerHTML = '';
+            items.forEach(function (item) { list.appendChild(renderItem(item)); });
+            btn.hidden = true;
+            btn.setAttribute('aria-expanded', 'true');
+          });
+          return btn;
+        }
+        function renderEvidenceRecord(card, record, meta) {
+          card.innerHTML = '';
+          var counts = record.counts || {};
+          card.appendChild(el('p', 'evidence-line',
+            'شواهد مسجلة لهذا الجذر: ' + (counts.total || 0) +
+            ' — قرآنية ' + (counts.quran || 0) +
+            '، معجمية ' + (counts.dictionary || 0) +
+            '، حديثية 0، شعرية 0، نثرية 0، نقشية 0.'));
+          if (record.emptyNote) card.appendChild(el('p', 'evidence-note', record.emptyNote));
+          var quranEvidence = (record.evidence || []).filter(function (e) { return e.type === 'quran'; });
+          var dictEntries = (record.evidence || []).filter(function (e) {
+            return e.type === 'dictionary' && e.subtype === 'entry';
+          });
+          var dictExamples = (record.evidence || []).filter(function (e) {
+            return e.type === 'dictionary' && e.subtype === 'example';
+          });
+          var qGroup = evidenceGroup(card, 'شواهد قرآنية', quranEvidence.length);
+          if (quranEvidence.length) {
+            qGroup.appendChild(el('p', 'evidence-note',
+              quranEvidence[0].authenticityLabel +
+              ' — الموضع سورة:آية، والنص مربوط ببصمته ومتحقق من ملف المصحف.'));
+            var qList = el('ul', 'evidence-list');
+            function qItem(e) {
+              var li = el('li', 'evidence-item', 'سورة ' + String(e.location).split(':')[0] +
+                ' آية ' + String(e.location).split(':')[1] + ' (' + e.location + ')');
+              li.appendChild(el('p', 'evidence-meta',
+                'المصدر: ' + e.provenance.map(function (id) {
+                  return evidenceSourceLabel(meta, id);
+                }).join(' ← ') + ' · بصمة النص: ' + e.quoteRef.textSha256.slice(0, 12) + '…'));
+              return li;
+            }
+            quranEvidence.slice(0, 20).forEach(function (e) { qList.appendChild(qItem(e)); });
+            qGroup.appendChild(qList);
+            var qBtn = evidenceMoreButton(qList, quranEvidence, qItem, 'عرض كل المراجع القرآنية');
+            if (qBtn) qGroup.appendChild(qBtn);
+          } else {
+            qGroup.appendChild(el('p', 'evidence-note',
+              'لا شاهد قرآني مسجل لهذا الجذر في روابط الجذر–الآية الحالية.'));
+          }
+          var dGroup = evidenceGroup(card, 'شواهد معجمية', dictEntries.length + dictExamples.length);
+          if (dictEntries.length) {
+            dGroup.appendChild(el('p', 'evidence-note',
+              'مداخل معجمية: ' + dictEntries.length +
+              ' · شرائح شاهد/مثال داخل المقتطفات: ' + dictExamples.length +
+              ' — الشريحة منسوبة لمعجمها وليست توثيقًا مستقلًا لحديث أو شعر أو نثر.'));
+            var dList = el('ul', 'evidence-list');
+            dictEntries.forEach(function (e) {
+              var li = el('li', 'evidence-item',
+                evidenceSourceLabel(meta, e.provenance[0]) + ' — مدخل «' +
+                (e.location.headword || record.root) + '»');
+              var metaLine = 'الموضع المسجل: مقتطف رقم ' + e.location.excerptIndex +
+                ' · الطبعة: غير مسجل · المجلد: غير مسجل · الصفحة: غير مسجل' +
+                (e.datingAuthorDeath ? ' · وفاة المؤلف: ' + e.datingAuthorDeath : ' · غير مؤرخ في سجل المصادر') +
+                (e.quoteRef.truncated ? ' · مقتطف مقصوص عند 400 حرف' : ' · مقتطف كما هو مسجل') +
+                ' · بصمة المقتطف: ' + e.quoteRef.textSha256.slice(0, 12) + '…';
+              li.appendChild(el('p', 'evidence-meta', metaLine));
+              li.appendChild(el('p', 'evidence-meta', 'الأصالة: ' + e.authenticityLabel));
+              if (e.location.sourceUrl) {
+                var src = el('p', 'evidence-meta');
+                src.appendChild(document.createTextNode('المصدر: '));
+                var a = el('a', null, evidenceSourceLabel(meta, e.provenance[0]));
+                a.href = e.location.sourceUrl;
+                a.target = '_blank';
+                a.rel = 'noopener';
+                src.appendChild(a);
+                li.appendChild(src);
+              }
+              dList.appendChild(li);
+            });
+            dGroup.appendChild(dList);
+          } else {
+            dGroup.appendChild(el('p', 'evidence-note',
+              'لا مدخل معجمي مسجل لهذا الجذر في بيانات المعاجم الحالية — غيابه هنا لا يعني غيابه من الكتب نفسها.'));
+          }
+          if (dictExamples.length) {
+            dGroup.appendChild(el('p', 'evidence-line', 'شرائح الشواهد/الأمثلة داخل المقتطفات:'));
+            var exList = el('ul', 'evidence-list');
+            function exItem(e) {
+              var li = el('li', 'evidence-item');
+              var text = e.quoteRef.text || '';
+              li.appendChild(document.createTextNode(text + (e.quoteRef.truncated ? '…' : '')));
+              applyBidi(li, text);
+              li.appendChild(el('p', 'evidence-meta',
+                evidenceSourceLabel(meta, e.provenance[0]) + ' · علامة صريحة: ' +
+                (e.location.marker || 'غير مسجلة') + ' · الأصالة: ' + e.authenticityLabel));
+              return li;
+            }
+            dictExamples.slice(0, 20).forEach(function (e) { exList.appendChild(exItem(e)); });
+            dGroup.appendChild(exList);
+            var exBtn = evidenceMoreButton(exList, dictExamples, exItem, 'عرض كل الشرائح');
+            if (exBtn) dGroup.appendChild(exBtn);
+          }
+          appendUnsupportedEvidence(card, meta, record.unsupportedTypes);
+          var formSummary = record.formEvidenceSummary || {};
+          if (formSummary.forms) {
+            card.appendChild(el('p', 'evidence-note',
+              'أدلة صيغ هذا الجذر في السجل المعجمي: ' + formSummary.forms +
+              ' صيغة، آياتها المسجلة ' + formSummary.verseCountTotal +
+              ' (قوائم الصيغة مقصوصة عند 50 آية حيث وُسمت؛ المقطوعة ' +
+              formSummary.truncatedForms + ').'));
+          }
+          if ((record.claimLinks || []).length) {
+            var linked = record.claimLinks.filter(function (c) { return c.evidenceIds.length; }).length;
+            card.appendChild(el('p', 'evidence-note',
+              'روابط الحسس بالأدلة: ' + record.claimLinks.length + ' حسًا، منها ' + linked +
+              ' مرتبط بشاهد محلول، و' + (record.claimLinks.length - linked) +
+              ' بلا سجل شاهد ويبقى بوسمه كما هو (مسودة/شرح مشروع/معنى لمّة).'));
+          }
+          if (record.excludedNonEvidence &&
+              (record.excludedNonEvidence.illustrativeExamples ||
+               record.excludedNonEvidence.timelineStations)) {
+            card.appendChild(el('p', 'evidence-note',
+              'غير محسوب شاهدًا: أمثلة توضيحية ' +
+              record.excludedNonEvidence.illustrativeExamples +
+              ' ومحطات خط زمني ' + record.excludedNonEvidence.timelineStations +
+              ' — ليست شواهد منقولة.'));
+          }
+        }
+        function renderRootEvidence(entry) {
+          var d = entry.data;
+          var hyphenated = (d.letters || []).join('-');
+          var section = document.getElementById('evidenceSection');
+          var loading = document.getElementById('evidenceLoading');
+          var card = document.getElementById('rootEvidence');
+          if (!section || !card) return;
+          if (evidenceObserver) { evidenceObserver.disconnect(); evidenceObserver = null; }
+          section.hidden = false;
+          section.setAttribute('data-root', hyphenated);
+          loading.hidden = true;
+          card.innerHTML = '';
+          card.appendChild(el('p', 'evidence-note',
+            'الأدلة والشواهد تُحمَّل عند الاقتراب من هذا القسم…'));
+          var started = false;
+          function start() {
+            if (started) return;
+            started = true;
+            if (evidenceObserver) { evidenceObserver.disconnect(); evidenceObserver = null; }
+            if (!currentRootEntry || currentRootEntry.data !== d) return;
+            loading.hidden = false;
+            card.innerHTML = '';
+            loadEvidenceShard((d.letters || [])[0]).then(function (shard) {
+              if (!currentRootEntry || currentRootEntry.data !== d) return;
+              loading.hidden = true;
+              var record = shard && shard.map[hyphenated];
+              if (!record) {
+                card.appendChild(el('p', 'evidence-note',
+                  'تعذّر تحقق الأدلة الآن — لا يُعرض شاهد مخترع، ولا يعني هذا أنه لا توجد بيانات.'));
+                return;
+              }
+              renderEvidenceRecord(card, record, shard.meta);
+            });
+          }
+          if (typeof IntersectionObserver === 'function') {
+            evidenceObserver = new IntersectionObserver(function (obsEntries) {
+              obsEntries.forEach(function (oe) {
+                if (oe.isIntersecting &&
+                    section.getAttribute('data-root') === hyphenated) start();
+              });
+            }, { rootMargin: '600px' });
+            evidenceObserver.observe(section);
+          } else {
+            start();
+          }
+        }
+        function renderWordEvidence(rec, token) {
+          var section = document.getElementById('wordEvidenceSection');
+          var card = document.getElementById('wordEvidenceCard');
+          if (!section || !card) return;
+          section.hidden = true;
+          card.innerHTML = '';
+          if (!rec || !rec.evidence) return;
+          if (token !== wordPageToken) return;
+          var group = evidenceGroup(card, 'شواهد قرآنية', rec.evidence.verseCount || 0);
+          group.appendChild(el('p', 'evidence-line',
+            'الصيغة «' + (rec.vocalizedForm || rec.originalForm || rec.normalizedForm) +
+            '» مسجلة في ' + (rec.evidence.verseCount || 0) + ' آية' +
+            (rec.root ? '، وجذرها المسجل ' + rec.root : '، بلا جذر مسجل') +
+            (rec.lemma ? '، ولمّتها ' + rec.lemma : '') + '.'));
+          if (rec.evidence.firstVerse) {
+            group.appendChild(el('p', 'evidence-note',
+              'أول ورود مسجل: سورة ' + rec.evidence.firstVerse.split(':')[0] +
+              ' آية ' + rec.evidence.firstVerse.split(':')[1] +
+              ' (' + rec.evidence.firstVerse + ').'));
+          }
+          if ((rec.evidence.verses || []).length) {
+            group.appendChild(el('p', 'evidence-note',
+              'مراجع الآيات المدرجة في سجل الصيغة: ' + rec.evidence.verses.join('، ') +
+              (rec.evidence.versesTruncated
+                ? ' — القائمة مقصوصة عند 50 مرجعًا في السجل، والعدد الكلي أعلاه كما هو مسجل.'
+                : '.')));
+          }
+          group.appendChild(el('p', 'evidence-meta',
+            'الأصالة: نص قرآني حرفي؛ نسبة الصيغة/الجذر من المدوّنة' +
+            ' · المصدر: ' + (rec.source || []).map(function (id) {
+              return evidenceSourceLabel(null, id);
+            }).join(' ← ')));
+          appendUnsupportedEvidence(card, {
+            unsupportedTypes: {
+              hadith: { label: 'شواهد حديثية', reason: 'لا مصدر موثق مرخّص بعد على القرص ولا مصدر معتمد لهذا النوع في سجل المصادر؛ يدخل فقط بقاعدة مقام التغطية في مرحلته بعد إثبات الهوية والترخيص والمصدر.' },
+              poetry: { label: 'شواهد شعرية', reason: 'لا مصدر موثق مرخّص بعد على القرص ولا مصدر معتمد لهذا النوع في سجل المصادر؛ يدخل فقط بقاعدة مقام التغطية في مرحلته بعد إثبات الهوية والترخيص والمصدر.' },
+              prose: { label: 'شواهد نثرية', reason: 'لا مصدر موثق مرخّص بعد على القرص ولا مصدر معتمد لهذا النوع في سجل المصادر؛ يدخل فقط بقاعدة مقام التغطية في مرحلته بعد إثبات الهوية والترخيص والمصدر.' },
+              inscription: { label: 'شواهد نقشية', reason: 'لا مصدر موثق مرخّص بعد على القرص ولا مصدر معتمد لهذا النوع في سجل المصادر؛ يدخل فقط بقاعدة مقام التغطية في مرحلته بعد إثبات الهوية والترخيص والمصدر.' }
+            }
+          }, ['hadith', 'poetry', 'prose', 'inscription']);
+          section.hidden = false;
+        }
+        /* EVIDENCE-END */
+
+
         /* المشتقات (data/derivatives/): نفس نمط المعاجم الكسول —
            فهرس data/derivatives/index.json عند فتح أول جذر له
            مشتقات، وملف الحرف عند فتح أول جذر منه، لا مع الصفحة
@@ -6318,6 +6663,9 @@
              وموثّق وعارٍ — يُجلب كسولًا عند الاقتراب منه،
              والمحطات اليدوية داخله بوسمها لا عرضًا منفصلًا. */
           renderRootEvolution(entry);
+          /* نظام الأدلة Phase 19: قسم لكل جذر يُجلب كسولًا
+             عند الاقتراب منه، والأنواع غير المدعومة صريحة. */
+          renderRootEvidence(entry);
 
           showOnly(rootView);
           window.scrollTo(0, 0);
@@ -11655,6 +12003,7 @@
         }
         function renderWordLexical(literal, canonCount, token) {
           wordLexicalSection.hidden = true;
+          document.getElementById('wordEvidenceSection').hidden = true;
           document.getElementById('wordDerivationSection').hidden = true;
           document.getElementById('wordSemanticSection').hidden = true;
           document.getElementById('wordDictionarySection').hidden = true;
@@ -11718,6 +12067,8 @@
             renderWordSemantic(rec, token);
             /* مدخل اللمّة Phase 17 إن سُجّل فقط */
             renderWordDictionary(rec, token);
+            /* أدلة الصيغة Phase 19 حيث وُجد شاهد مسجل */
+            renderWordEvidence(rec, token);
           }).catch(function () {
             if (token !== wordPageToken) return;
             wordLexicalSection.hidden = true;
@@ -11850,6 +12201,7 @@
           wordMetaEl.innerHTML = '';
           wordLexiconsLinkWrap.hidden = true;
           wordLexicalSection.hidden = true;
+          document.getElementById('wordEvidenceSection').hidden = true;
           document.getElementById('wordDerivationSection').hidden = true;
           document.getElementById('wordSemanticSection').hidden = true;
           wordFormsSection.hidden = true;
