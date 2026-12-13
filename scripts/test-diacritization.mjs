@@ -158,9 +158,9 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 check('UI markers', ['diacView', 'diacBtn', 'function openDiac', 'function runDiac',
   "fetch('data/diacritization/index.json')", 'غير المسجل يبقى «غير مسجل» بلا تخمين']
   .every((m) => html.includes(m)));
-check('SW v75 both, diacritization not precached', ['sw.js', 'assets/sw.js'].every((f) => {
+check('SW v76 both, diacritization not precached', ['sw.js', 'assets/sw.js'].every((f) => {
   const sw = fs.readFileSync(path.join(root, f), 'utf8');
-  return sw.includes('arumah-static-v75') && !sw.includes('data/diacritization');
+  return sw.includes('arumah-static-v76') && !sw.includes('data/diacritization');
 }));
 check('homepage does not fetch shards eagerly',
   !html.includes("loadDiacShard('") && html.includes('diacShardCache'));

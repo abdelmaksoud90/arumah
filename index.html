@@ -2461,6 +2461,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h10"></path><path d="M4 18h13"></path><circle cx="19" cy="12" r="2"></circle></svg>
             محلل الجمل
           </button>
+          <button type="button" class="browse-btn" id="rootFinderBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.8-3.8"></path><path d="M11 8v6M8 11h6"></path></svg>
+            باحث الجذور
+          </button>
           <button type="button" class="browse-btn" id="weightsBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M7 7l-2.5 6a2.5 2.5 0 0 0 5 0L7 7z"></path><path d="M17 7l-2.5 6a2.5 2.5 0 0 0 5 0L17 7z"></path></svg>
             الأوزان
@@ -3031,6 +3035,26 @@
         <div id="sentAnErrors"></div>
       </section>
 
+      <section class="corpus-view" id="rootFinderView" hidden aria-labelledby="rootFinderTitle">
+        <div class="view-head">
+          <button type="button" class="back-btn" data-go-home>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            رجوع إلى الرئيسية
+          </button>
+        </div>
+        <h2 class="view-title" id="rootFinderTitle">باحث الجذور</h2>
+        <p class="view-sub">اكتب كلمة أو صيغة فيعرض النظام مرشحي جذرها مرتبين — أفضل مرشح وبدائله كلها بأدلتها وشرحها وثقتها المنهجية، والالتباس معلن لا مخفي. الحرف والضمير بلا جذر، والمجهول بلا جذر قسري، وروابط الصيغ الخلافية وملاحظات النسبة تظهر حيث سُجّلت</p>
+        <input class="analyzer-input" id="rootFinderInput" type="search" placeholder="اكتب كلمة — مثال: المكتبة" aria-label="الكلمة المراد بحث جذرها">
+        <div class="analyzer-actions">
+          <button type="button" class="download-btn" id="rootFinderRunBtn">ابحث عن الجذر</button>
+        </div>
+        <p class="analyzer-status" id="rootFinderStatus" hidden>جارٍ تحميل سجل باحث الجذور…</p>
+        <p class="analyzer-error" id="rootFinderError" hidden></p>
+        <div id="rootFinderResult"></div>
+        <div id="rootFinderStats"></div>
+        <div id="rootFinderErrors"></div>
+      </section>
+
       <section class="weights-view" id="weightsView" hidden aria-labelledby="weightsTitle">
         <div class="view-head">
           <button type="button" class="back-btn" data-go-home>
@@ -3310,6 +3334,15 @@
         var sentAnResultEl = document.getElementById('sentAnResult');
         var sentAnStatsEl = document.getElementById('sentAnStats');
         var sentAnErrorsEl = document.getElementById('sentAnErrors');
+        var rootFinderView = document.getElementById('rootFinderView');
+        var rootFinderBtn = document.getElementById('rootFinderBtn');
+        var rootFinderInput = document.getElementById('rootFinderInput');
+        var rootFinderRunBtn = document.getElementById('rootFinderRunBtn');
+        var rootFinderStatus = document.getElementById('rootFinderStatus');
+        var rootFinderError = document.getElementById('rootFinderError');
+        var rootFinderResultEl = document.getElementById('rootFinderResult');
+        var rootFinderStatsEl = document.getElementById('rootFinderStats');
+        var rootFinderErrorsEl = document.getElementById('rootFinderErrors');
         var compareSelectA = document.getElementById('compareSelectA');
         var compareSelectB = document.getElementById('compareSelectB');
         var compareGrid = document.getElementById('compareGrid');
@@ -3920,6 +3953,7 @@
           syntaxView.hidden = view !== syntaxView;
           diacView.hidden = view !== diacView;
           sentAnView.hidden = view !== sentAnView;
+          rootFinderView.hidden = view !== rootFinderView;
           weightsView.hidden = view !== weightsView;
           docsView.hidden = view !== docsView;
           aboutView.hidden = view !== aboutView;
@@ -6955,7 +6989,7 @@
         }
 
         function anyViewOpen() {
-          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !classicalView.hidden || !verificationView.hidden || !nlpView.hidden || !syntaxView.hidden || !diacView.hidden || !sentAnView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
+          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !classicalView.hidden || !verificationView.hidden || !nlpView.hidden || !syntaxView.hidden || !diacView.hidden || !sentAnView.hidden || !rootFinderView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
         }
 
         /* صفحتا عن المشروع والمصادر */
@@ -12508,6 +12542,202 @@
             sentAnError.textContent = 'تعذّر تحميل بيانات التحليل — تحقق من الاتصال ثم حاول مرة أخرى.';
           });
         }
+
+        /* ——— باحث الجذور (Phase 27) ——— */
+        /* كلمة ← مرشحو جذر مرتبون بأدلتهم وشرحهم وثقتهم؛
+           البدائل معلنة، والحرف والضمير بلا جذر، والمجهول
+           بلا جذر قسري. §73-ب لم تُنفذ لتغير أرقامها. */
+        var rootFinderIndexPromise = null;
+        var rootFinderIndexData = null;
+        function loadRootFinderIndex() {
+          if (rootFinderIndexData) return Promise.resolve(rootFinderIndexData);
+          if (rootFinderIndexPromise) return rootFinderIndexPromise;
+          rootFinderIndexPromise = fetch('data/root-finder/index.json').then(function (res) {
+            if (!res.ok) throw new Error('root finder index ' + res.status);
+            return res.json();
+          }).then(function (data) {
+            rootFinderIndexData = data;
+            return data;
+          }).catch(function (err) { rootFinderIndexPromise = null; throw err; });
+          return rootFinderIndexPromise;
+        }
+        function openRootFinder() {
+          showOnly(rootFinderView);
+          window.scrollTo(0, 0);
+          rootFinderError.hidden = true;
+          if (rootFinderIndexData) return;
+          rootFinderStatus.hidden = false;
+          loadRootFinderIndex().then(function (data) {
+            rootFinderStatus.hidden = true;
+            renderRootFinderStats(data);
+          }).catch(function () {
+            rootFinderStatus.hidden = true;
+            rootFinderError.hidden = false;
+            rootFinderError.textContent = 'تعذّر تحميل سجل باحث الجذور — تحقق من الاتصال ثم أعد فتح الصفحة.';
+          });
+        }
+        function renderRootFinderStats(data) {
+          var meta = data.meta;
+          var inv = meta.inventory;
+          var acc = meta.accuracy;
+          rootFinderStatsEl.innerHTML = '';
+          var sp = el('div', 'corpus-panel');
+          sp.appendChild(el('h3', 'corpus-panel-title', 'سجل باحث الجذور — الدقة المقيسة على توكنات المصحف وصيغه'));
+          sp.appendChild(el('p', 'corpus-note', meta.declaration));
+          sp.appendChild(el('p', 'corpus-note', meta.method));
+          sp.appendChild(corpusTable(['البند', 'المقيس'], [
+            ['جذور مسجلة / توكنات / صيغ مختلفة',
+              corpusNum(inv.roots) + ' / ' + corpusNum(inv.tokens) + ' / ' + corpusNum(inv.distinctForms)],
+            ['توكنات ذات جذر / حروف / مجهولة النوع',
+              corpusNum(inv.kinds.root) + ' / ' + corpusNum(inv.kinds.particle) + ' / ' + corpusNum(inv.kinds.unknown)],
+            ['دقة المرشح الأساسي (توكنات)',
+              corpusNum(acc.primaryMatchTokens) + ' / ' + corpusNum(acc.comparedTokens) +
+              ' (' + corpusNum(acc.primaryMatchPct) + '%)'],
+            ['وجود جذر السجل بين أي مرشح (توكنات)',
+              corpusNum(acc.anyCandidateMatchTokens) + ' / ' + corpusNum(acc.comparedTokens) +
+              ' (' + corpusNum(acc.anyCandidateMatchPct) + '%)'],
+            ['دقة المرشح الأساسي (صيغ مختلفة)',
+              corpusNum(acc.primaryMatchDistinct) + ' / ' + corpusNum(acc.comparedDistinct) +
+              ' (' + corpusNum(acc.primaryMatchDistinctPct) + '%)'],
+            ['ذهب المحلل المسجل', corpusNum(acc.gold.correctDistinct) + ' / ' + corpusNum(acc.gold.coveredDistinct) +
+              ' — خاطئ ' + corpusNum(acc.gold.wrongDistinct) + '/' + corpusNum(acc.gold.wrongTokens) +
+              '، تجاوز حرف ' + corpusNum(acc.gold.particleOverrideDistinct) + '/' + corpusNum(acc.gold.particleOverrideTokens)],
+            ['تغطية المحلل المعروضة', corpusNum(acc.coveragePct) + '%'],
+            ['مجهول بلا جذر محسوم', corpusNum(acc.unknownTokens) + ' توكنًا (' +
+              corpusNum(acc.unknownTokensPct) + '%) على ' + corpusNum(acc.unknownDistinct) + ' صيغة'],
+            ['ملتبس بأكثر من مرشح', corpusNum(acc.ambiguousTokens) + ' توكنًا (' +
+              corpusNum(acc.ambiguousTokensPct) + '%)'],
+            ['بأكثر من جذر مرشح', corpusNum(acc.multiRootTokens) + ' توكنًا (' +
+              corpusNum(acc.multiRootTokensPct) + '%)'],
+            ['صيغ خلافية / ملاحظات نسبة مسجلة',
+              corpusNum(inv.variantRecords) + ' / ' + corpusNum(inv.attributionRecords)]
+          ]));
+          sp.appendChild(corpusTable(['القدرة', 'الحالة', 'الطريقة'], meta.features.map(function (f) {
+            return [f.label, syntaxStatusLabel(f.status), f.method];
+          })));
+          rootFinderStatsEl.appendChild(sp);
+          rootFinderErrorsEl.innerHTML = '';
+          var ep = el('div', 'corpus-panel');
+          ep.appendChild(el('h3', 'corpus-panel-title', 'أصناف الخطأ والغياب المقيسة'));
+          ep.appendChild(corpusTable(['الصنف', 'توكنات', 'صيغ مختلفة'], meta.errorClasses.map(function (e) {
+            return [e.label, corpusNum(e.tokens), corpusNum(e.distinct)];
+          })));
+          ep.appendChild(el('p', 'corpus-note', '§73-ب (إخفاء اقتراحات الحروف): ' + meta.s73b.note +
+            ' إعادة القياس الحالية: مفاتيح عارية باقتراحات ' + corpusNum(meta.s73b.remeasured.bareKeys.suggest) +
+            ' (حروف ' + corpusNum(meta.s73b.remeasured.bareKeys.particle) + '، مجهول ' +
+            corpusNum(meta.s73b.remeasured.bareKeys.unknown) + ')، وصيغ مشكولة ' +
+            corpusNum(meta.s73b.remeasured.diacForms.suggest) + ' (حروف ' +
+            corpusNum(meta.s73b.remeasured.diacForms.particle) + '، مجهول ' +
+            corpusNum(meta.s73b.remeasured.diacForms.unknown) + ')، وصفر صيغة جذرية.'));
+          var details = el('details', 'corpus-methods');
+          details.appendChild(el('summary', '', 'الحدود المعلنة ومعايير الدخول'));
+          meta.limitations.forEach(function (t) { details.appendChild(el('p', 'corpus-note', t)); });
+          meta.entryCriteria.forEach(function (t) { details.appendChild(el('p', 'corpus-line', t)); });
+          ep.appendChild(details);
+          rootFinderErrorsEl.appendChild(ep);
+        }
+        function runRootFinder() {
+          var text = (rootFinderInput.value || '').trim();
+          rootFinderError.hidden = true;
+          if (!text) {
+            rootFinderError.hidden = false;
+            rootFinderError.textContent = 'اكتب كلمة أولًا ثم اضغط «ابحث عن الجذر».';
+            return;
+          }
+          if (!wordIsSingleWord(text)) {
+            rootFinderError.hidden = false;
+            rootFinderError.textContent = 'باحث الجذور لكلمة واحدة — للجملة استعمل «محلل الجمل».';
+            return;
+          }
+          if (!ROOTS || !ROOTS.length) {
+            rootFinderError.hidden = false;
+            rootFinderError.textContent = 'بيانات الجذور لم تُحمَّل بعد — حدّث الصفحة ثم حاول مرة أخرى.';
+            return;
+          }
+          rootFinderStatus.hidden = false;
+          rootFinderStatus.textContent = 'جارٍ بحث الجذر…';
+          Promise.all([loadWordIndex(), loadAnalyzerLemmas(), loadMorphologyLexical(text),
+            loadMeanings()]).then(function (loaded) {
+            rootFinderStatus.hidden = true;
+            buildAnalyzerRootIndex();
+            var result = analyzeText(text, loaded[0], analyzerRootIndex, loaded[1], loaded[2]);
+            var meaningByRoot = {};
+            if (loaded[3] && loaded[3].meanings) {
+              loaded[3].meanings.forEach(function (mm) { meaningByRoot[mm.root] = mm; });
+            }
+            var a = (result.analyses || [])[0];
+            rootFinderResultEl.innerHTML = '';
+            var panel = el('div', 'corpus-panel');
+            panel.appendChild(el('h3', 'corpus-panel-title', 'مرشحو جذر «' + text + '» مرتبين'));
+            if (!a) {
+              panel.appendChild(el('p', 'corpus-note', 'لا توجد كلمة عربية في الإدخال.'));
+              rootFinderResultEl.appendChild(panel);
+              return;
+            }
+            var cands = a.morphology.candidates;
+            var lex = a.morphology.lexicalRecord;
+            panel.appendChild(el('p', 'corpus-note',
+              'النوع: ' + a.kind + ' — الحالة: ' + a.morphology.status +
+              ' — مرشحون: ' + corpusNum(cands.length) +
+              (lex ? ' — تكرار الصيغة المسجل في المدوّنة: ' + corpusNum(lex.frequency) +
+                (lex.firstVerse ? '، أول ورود ' + lex.firstVerse : '') : ' — لا سجل معجمي لهذه الصيغة') +
+              '. البدائل كلها معلنة؛ الثقة درجة منهجية لا احتمال إحصائي.'));
+            panel.appendChild(corpusTable(
+              ['الترتيب', 'الجذر / النوع', 'اللمّة', 'الوزن', 'قسم الكلام', 'الثقة', 'الحالة'],
+              cands.map(function (c) {
+                return [corpusNum(c.rank),
+                  c.root || (c.kind === 'particle' ? 'حرف بلا جذر' :
+                    c.kind === 'pronoun' ? 'ضمير بلا جذر' : 'غير معروف — لا جذر قسري'),
+                  c.lemma || 'غير مسجلة',
+                  c.pattern || 'مش متأكد',
+                  (c.posCodes || []).map(function (code) { return MORPH_POS_LABELS[code] || code; }).join('، ') || 'غير مسجل',
+                  corpusNum(c.confidence.score) + '/100 (' + c.confidence.level + ')',
+                  c.status];
+              })));
+            cands.forEach(function (c) {
+              var seg = c.segmentation || {};
+              var segText = [].concat(seg.prefixes || [], [seg.stem || a.norm], seg.suffixes || []).join(' | ');
+              var entry = c.root && hyphenatedToEntry ? hyphenatedToEntry[c.root] : null;
+              var meaning = c.root && meaningByRoot[c.root] ? meaningByRoot[c.root] : null;
+              var lines = [
+                corpusNum(c.rank) + '. ' + (c.root || c.kind) + ' — شرح: تقطيع ' + segText +
+                  (c.rootClass && c.rootClass.classes.length
+                    ? '؛ تصنيف الجذر ' + c.rootClass.lengthClass + ' ' + c.rootClass.classes.join('، ') : '') +
+                  '؛ أساس الثقة: ' + c.confidence.basis,
+                'أدلة: ' + (c.evidence || []).map(function (e) {
+                    return e.field + ': ' + e.source + ' — ' + e.detail + ' (' + e.method + ')';
+                  }).join('؛ '),
+                'معنى موثق: ' + (meaning && meaning.summary
+                  ? meaning.summary + (meaning.book ? ' (' + meaning.book + ')' : '')
+                  : 'لا معنى موثق مختصر مسجل لهذا الجذر')
+              ];
+              if (entry && entry.data.variants && entry.data.variants.length) {
+                entry.data.variants.forEach(function (v) {
+                  lines.push('صيغة خلافية مرتبطة: ' + v.form + ' — ' + (v.note || 'خلاف نسبة مسجل'));
+                });
+              }
+              if (entry && entry.data.attributionNotes && entry.data.attributionNotes.length) {
+                entry.data.attributionNotes.forEach(function (n) {
+                  lines.push('ملاحظة نسبة: ' + (typeof n === 'string' ? n : (n.note || JSON.stringify(n))));
+                });
+              }
+              lines.forEach(function (t) { panel.appendChild(el('p', 'corpus-line', t)); });
+              if (c.root && entry) {
+                var openBtn = el('button', 'analyzer-fallback-btn', 'افتح صفحة جذر ' + c.root);
+                openBtn.type = 'button';
+                openBtn.addEventListener('click', (function (en) {
+                  return function () { openRoot(en); };
+                })(entry));
+                panel.appendChild(openBtn);
+              }
+            });
+            rootFinderResultEl.appendChild(panel);
+          }).catch(function () {
+            rootFinderStatus.hidden = true;
+            rootFinderError.hidden = false;
+            rootFinderError.textContent = 'تعذّر تحميل بيانات بحث الجذر — تحقق من الاتصال ثم حاول مرة أخرى.';
+          });
+        }
         function corpusChips(items, type) {
           var wrap = el('div', 'corpus-chips');
           items.forEach(function (item) {
@@ -13751,6 +13981,9 @@
         diacRunBtn.addEventListener('click', runDiac);
         sentAnBtn.addEventListener('click', openSentAn);
         sentAnRunBtn.addEventListener('click', runSentAn);
+        rootFinderBtn.addEventListener('click', openRootFinder);
+        rootFinderRunBtn.addEventListener('click', runRootFinder);
+        rootFinderInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') runRootFinder(); });
         nlpRunBtn.addEventListener('click', runNlp);
         corpusRunBtn.addEventListener('click', runCorpusSearch);
         corpusMoreBtn.addEventListener('click', renderCorpusMore);

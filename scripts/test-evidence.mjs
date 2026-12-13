@@ -268,7 +268,7 @@ check((html.match(/fetch\('data\/evidence\//g) || []).length === 1,
   'جلب شظية الأدلة في موضع كسول واحد فقط');
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = readFileSync(join(ROOT, swFile), 'utf8');
-  check(sw.includes('arumah-static-v75'), swFile + ' على v68');
+  check(sw.includes('arumah-static-v76'), swFile + ' على v68');
   check(!sw.includes('data/evidence'), swFile + ' لا يحفظ شظايا الأدلة مسبقًا');
 }
 
