@@ -2474,6 +2474,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path><circle cx="18" cy="18" r="3"></circle></svg>
             باحث الكلمات
           </button>
+          <button type="button" class="browse-btn" id="advancedSearchBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21M8 10.5h5M10.5 8v5"></path></svg>
+            البحث المتقدم
+          </button>
           <button type="button" class="browse-btn" id="weightsBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M7 7l-2.5 6a2.5 2.5 0 0 0 5 0L7 7z"></path><path d="M17 7l-2.5 6a2.5 2.5 0 0 0 5 0L17 7z"></path></svg>
             الأوزان
@@ -3099,6 +3103,46 @@
         <div id="wordFinderStats"></div>
       </section>
 
+      <section class="corpus-view" id="advancedSearchView" hidden aria-labelledby="advancedSearchTitle">
+        <div class="view-head">
+          <button type="button" class="back-btn" data-go-home>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            رجوع إلى الرئيسية
+          </button>
+        </div>
+        <h2 class="view-title" id="advancedSearchTitle">البحث المتقدم</h2>
+        <p class="view-sub">بحث واحد بمعايير مركبة فوق الجذور واللمّات والصيغ المسجلة فقط: الجذر والكلمة واللمّة والمعنى والوزن والمصدر والمعجم والشاهد والسياق والفترة التاريخية والحقل الدلالي، بأنماط مطابقة تامة وجزئية وتقريبية وواعية بالتشكيل وبلا تشكيل ومطبّعة. العدد الكلي دقيق والترتيب معلن والتصفح بالصفحات يستوعب الكل بلا إسقاط صامت، وكل نتيجة بمصدرها، والفارغ فارغ صادق. بحث الرئيسية القائم بلا مساس</p>
+        <div class="word-finder-form">
+          <div><label for="advancedSearchQuery">نص البحث</label><input id="advancedSearchQuery" type="search" placeholder="مثال: كتاب أو الكتابة" aria-label="نص البحث"></div>
+          <div><label for="advancedSearchScope">مجال النص</label><select id="advancedSearchScope" aria-label="مجال النص"><option value="all">كل المجالات</option><option value="root">الجذر</option><option value="word">الكلمة</option><option value="lemma">اللمّة</option><option value="meaning">المعنى</option><option value="pattern">الوزن</option><option value="source">المصدر</option><option value="dictionary">المعجم</option><option value="evidence">الشاهد</option><option value="context">السياق</option></select></div>
+          <div><label for="advancedSearchMode">نمط المطابقة</label><select id="advancedSearchMode" aria-label="نمط المطابقة"><option value="partial">جزئية مطبّعة</option><option value="exact">مطابقة تامة</option><option value="fuzzy">تقريبية بمسافة تحرير معلنة</option><option value="diacritics">واعية بالتشكيل</option><option value="unvocalized">بلا تشكيل</option><option value="normalized">مطبّعة بالكلمات</option></select></div>
+          <div><label for="advancedSearchType">النوع</label><select id="advancedSearchType" aria-label="النوع"><option value="">الكل</option><option value="root">جذر</option><option value="lemma">لمّة</option><option value="form">صيغة</option></select></div>
+          <div><label for="advancedSearchRoot">الجذر</label><input id="advancedSearchRoot" type="search" placeholder="مثال: ك-ت-ب" aria-label="الجذر"></div>
+          <div><label for="advancedSearchPattern">الوزن</label><select id="advancedSearchPattern" aria-label="الوزن"></select></div>
+          <div><label for="advancedSearchPos">قسم الكلام</label><select id="advancedSearchPos" aria-label="قسم الكلام"></select></div>
+          <div><label for="advancedSearchClass">الصنف</label><select id="advancedSearchClass" aria-label="الصنف"></select></div>
+          <div><label for="advancedSearchSource">المصدر</label><select id="advancedSearchSource" aria-label="المصدر"></select></div>
+          <div><label for="advancedSearchDictionary">المعجم الحاضر فيه الجذر</label><select id="advancedSearchDictionary" aria-label="المعجم"></select></div>
+          <div><label for="advancedSearchEvidence">نوع الشاهد للجذر</label><select id="advancedSearchEvidence" aria-label="نوع الشاهد"></select></div>
+          <div><label for="advancedSearchField">الحقل الدلالي التحريري</label><select id="advancedSearchField" aria-label="الحقل الدلالي"></select></div>
+          <div><label for="advancedSearchPeriod">الفترة التاريخية المسجلة</label><select id="advancedSearchPeriod" aria-label="الفترة التاريخية"></select></div>
+          <div><label for="advancedSearchFreq">شريط التكرار</label><select id="advancedSearchFreq" aria-label="شريط التكرار"></select></div>
+          <div><label for="advancedSearchMinFreq">أقل تكرار مسجل</label><input id="advancedSearchMinFreq" type="number" min="0" aria-label="أقل تكرار"></div>
+          <div><label for="advancedSearchMaxFreq">أكبر تكرار مسجل</label><input id="advancedSearchMaxFreq" type="number" min="0" aria-label="أكبر تكرار"></div>
+          <div><label for="advancedSearchVerse">ورود آية</label><select id="advancedSearchVerse" aria-label="ورود آية"><option value="">الكل</option><option value="has">بأول ورود مسجل</option><option value="none">بلا ورود مسجل</option></select></div>
+          <div><label for="advancedSearchVerseRef">أول ورود بعينه</label><input id="advancedSearchVerseRef" type="search" placeholder="مثال: 2:2" aria-label="أول ورود"></div>
+          <div><label for="advancedSearchMeaning">المعنى المسجل</label><select id="advancedSearchMeaning" aria-label="المعنى"><option value="">الكل</option><option value="has">بمعنى مسجل</option><option value="none">بلا معنى مسجل</option></select></div>
+        </div>
+        <div class="analyzer-actions">
+          <button type="button" class="download-btn" id="advancedSearchRunBtn">ابحث بحثًا متقدمًا</button>
+          <button type="button" class="download-btn" id="advancedSearchResetBtn">صفّر المعايير</button>
+        </div>
+        <p class="analyzer-status" id="advancedSearchStatus" hidden>جارٍ تحميل سجل البحث المتقدم…</p>
+        <p class="analyzer-error" id="advancedSearchError" hidden></p>
+        <div id="advancedSearchResult"></div>
+        <div id="advancedSearchStats"></div>
+      </section>
+
       <section class="weights-view" id="weightsView" hidden aria-labelledby="weightsTitle">
         <div class="view-head">
           <button type="button" class="back-btn" data-go-home>
@@ -3409,6 +3453,33 @@
         var wordFinderError = document.getElementById('wordFinderError');
         var wordFinderResultEl = document.getElementById('wordFinderResult');
         var wordFinderStatsEl = document.getElementById('wordFinderStats');
+        var advancedSearchView = document.getElementById('advancedSearchView');
+        var advancedSearchBtn = document.getElementById('advancedSearchBtn');
+        var advancedSearchQuery = document.getElementById('advancedSearchQuery');
+        var advancedSearchScope = document.getElementById('advancedSearchScope');
+        var advancedSearchMode = document.getElementById('advancedSearchMode');
+        var advancedSearchType = document.getElementById('advancedSearchType');
+        var advancedSearchRoot = document.getElementById('advancedSearchRoot');
+        var advancedSearchPattern = document.getElementById('advancedSearchPattern');
+        var advancedSearchPos = document.getElementById('advancedSearchPos');
+        var advancedSearchClass = document.getElementById('advancedSearchClass');
+        var advancedSearchSource = document.getElementById('advancedSearchSource');
+        var advancedSearchDictionary = document.getElementById('advancedSearchDictionary');
+        var advancedSearchEvidence = document.getElementById('advancedSearchEvidence');
+        var advancedSearchField = document.getElementById('advancedSearchField');
+        var advancedSearchPeriod = document.getElementById('advancedSearchPeriod');
+        var advancedSearchFreq = document.getElementById('advancedSearchFreq');
+        var advancedSearchMinFreq = document.getElementById('advancedSearchMinFreq');
+        var advancedSearchMaxFreq = document.getElementById('advancedSearchMaxFreq');
+        var advancedSearchVerse = document.getElementById('advancedSearchVerse');
+        var advancedSearchVerseRef = document.getElementById('advancedSearchVerseRef');
+        var advancedSearchMeaning = document.getElementById('advancedSearchMeaning');
+        var advancedSearchRunBtn = document.getElementById('advancedSearchRunBtn');
+        var advancedSearchResetBtn = document.getElementById('advancedSearchResetBtn');
+        var advancedSearchStatus = document.getElementById('advancedSearchStatus');
+        var advancedSearchError = document.getElementById('advancedSearchError');
+        var advancedSearchResultEl = document.getElementById('advancedSearchResult');
+        var advancedSearchStatsEl = document.getElementById('advancedSearchStats');
         var compareSelectA = document.getElementById('compareSelectA');
         var compareSelectB = document.getElementById('compareSelectB');
         var compareGrid = document.getElementById('compareGrid');
@@ -4021,6 +4092,7 @@
           sentAnView.hidden = view !== sentAnView;
           rootFinderView.hidden = view !== rootFinderView;
           wordFinderView.hidden = view !== wordFinderView;
+          advancedSearchView.hidden = view !== advancedSearchView;
           weightsView.hidden = view !== weightsView;
           docsView.hidden = view !== docsView;
           aboutView.hidden = view !== aboutView;
@@ -7056,7 +7128,7 @@
         }
 
         function anyViewOpen() {
-          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !classicalView.hidden || !verificationView.hidden || !nlpView.hidden || !syntaxView.hidden || !diacView.hidden || !sentAnView.hidden || !rootFinderView.hidden || !wordFinderView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
+          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !classicalView.hidden || !verificationView.hidden || !nlpView.hidden || !syntaxView.hidden || !diacView.hidden || !sentAnView.hidden || !rootFinderView.hidden || !wordFinderView.hidden || !advancedSearchView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
         }
 
         /* صفحتا عن المشروع والمصادر */
@@ -13060,6 +13132,414 @@
             wordFinderError.textContent = 'تعذّر تحميل سجل باحث الكلمات — تحقق من الاتصال ثم حاول مرة أخرى.';
           });
         }
+        /* ——— البحث المتقدم (Phase 29) ——— */
+        /* معايير مركبة وأنماط مطابقة معلنة فوق جذور ولمّات
+           وصيغ مسجلة فقط؛ العدد الكلي دقيق والترتيب حتمي
+           والصفحات تستوعب الكل بلا إسقاط صامت. بحث الرئيسية
+           القائم بلا مساس. */
+        var advancedSearchPromise = null;
+        var advancedSearchData = null;
+        var advancedSearchDecoded = null;
+        var advancedSearchRootAttrs = null;
+        var advancedSearchPage = 0;
+        var ADVANCED_SEARCH_PAGE = 50;
+        function loadAdvancedSearch() {
+          if (advancedSearchData) return Promise.resolve(advancedSearchData);
+          if (advancedSearchPromise) return advancedSearchPromise;
+          advancedSearchPromise = fetch('data/advanced-search/index.json').then(function (res) {
+            if (!res.ok) throw new Error('advanced search ' + res.status);
+            return res.json();
+          }).then(function (data) {
+            return Promise.all(data.shards.map(function (sh) {
+              return fetch('data/advanced-search/' + sh.file).then(function (res) {
+                if (!res.ok) throw new Error('advanced search shard ' + res.status);
+                return res.json();
+              });
+            })).then(function (shards) {
+              advancedSearchData = data;
+              advancedSearchRootAttrs = {};
+              var encoded = [];
+              shards.forEach(function (sh) {
+                encoded = encoded.concat(sh.records);
+                Object.keys(sh.rootAttrs).forEach(function (r) {
+                  advancedSearchRootAttrs[r] = sh.rootAttrs[r];
+                });
+              });
+              var d = data.dictionaries;
+              advancedSearchDecoded = encoded.map(function (r) {
+                var root = r[3] >= 0 ? d.roots[r[3]] : null;
+                var type = r[0] === 0 ? 'root' : (r[0] === 1 ? 'lemma' : 'form');
+                var normalized = r[2] || normalizeArabic(r[1]);
+                return {
+                  id: type === 'root' ? 'root:' + root :
+                    (type === 'lemma' ? 'lemma:' + root + ':' + r[4] : 'form:' + normalized),
+                  type: type, display: r[1], normalized: normalized, root: root, lemma: r[4],
+                  pattern: r[5] >= 0 ? d.patterns[r[5]] : null,
+                  posCodes: d.pos[r[6]] ? d.pos[r[6]].split('+') : [],
+                  frequency: r[7], firstVerse: r[8], verseCount: r[9],
+                  meaning: r[10], meaningBook: r[11], meaningStatus: r[12],
+                  sources: d.sources[r[13]] ? d.sources[r[13]].split('+') : [],
+                  attestation: d.attestations[r[14]], lexicalClass: d.classes[r[15]]
+                };
+              });
+              return data;
+            });
+          }).catch(function (err) { advancedSearchPromise = null; throw err; });
+          return advancedSearchPromise;
+        }
+        function advancedSearchFillOptions(data) {
+          if (advancedSearchPattern.options.length) return;
+          function fill(sel, rows) {
+            rows.forEach(function (row) {
+              var o = document.createElement('option');
+              o.value = row[0]; o.textContent = row[1];
+              sel.appendChild(o);
+            });
+          }
+          var o = data.meta.options;
+          fill(advancedSearchPattern, [['', 'كل الأوزان'], ['__none__', 'بلا وزن مسجل']]
+            .concat(o.patterns.map(function (x) { return [x[0], x[0] + ' (' + corpusNum(x[1]) + ')']; })));
+          fill(advancedSearchPos, [['', 'كل أقسام الكلام'], ['__none__', 'بلا قسم كلام مسجل']]
+            .concat(o.pos.map(function (x) { return [x[0], x[1] + ' (' + corpusNum(x[2]) + ')']; })));
+          var classLabels = { root: 'جذر', derived: 'مشتقة ذات جذر', particle: 'حرف/أداة',
+            pronoun: 'ضمير', 'proper-name': 'علم', unknown: 'غير مصنفة' };
+          fill(advancedSearchClass, [['', 'كل الأصناف']].concat(o.classes.map(function (x) {
+            return [x[0], (classLabels[x[0]] || x[0]) + ' (' + corpusNum(x[1]) + ')'];
+          })));
+          fill(advancedSearchSource, [['', 'كل المصادر']].concat(o.sources.map(function (x) {
+            return [x[0], advancedSearchSourceLabel(x[0]) + ' (' + corpusNum(x[1]) + ')'];
+          })));
+          fill(advancedSearchDictionary, [['', 'كل المعاجم']].concat(o.dictionaries.map(function (x) {
+            return [x[0], x[1] + ' (' + corpusNum(x[2]) + ')'];
+          })));
+          fill(advancedSearchEvidence, [['', 'كل أنواع الشواهد']].concat(o.evidenceTypes.map(function (x) {
+            return [x[0], x[1] + ' (' + corpusNum(x[2]) + ')'];
+          })));
+          fill(advancedSearchField, [['', 'كل الحقول']].concat(o.fields.map(function (x) {
+            return [x[0], x[1] + ' (' + corpusNum(x[2]) + ')'];
+          })));
+          fill(advancedSearchPeriod, [['', 'كل الفترات']].concat(o.periods.map(function (x) {
+            return [x[0], x[1] + ' (' + corpusNum(x[2]) + ')'];
+          })));
+          fill(advancedSearchFreq, [['', 'كل شرائط التكرار']].concat(o.freqBands.map(function (x) {
+            return [x[0], x[1] + ' (' + corpusNum(x[2]) + ')'];
+          })));
+        }
+        function advancedSearchSourceLabel(id) {
+          var labels = {
+            'SRC-QURAN-CORPUS-DD': 'المدوّنة القرآنية',
+            'SRC-QURAN-TEXT-SIMPLE': 'نص المصحف البسيط',
+            'SRC-LEXICON-DATASET-HF': 'مجموعة مقتطفات المعاجم',
+            'SRC-PROJECT-ORIGINAL': 'محتوى مشروع أرومة',
+            'SRC-PROJECT-VERIFIED': 'جذور أرومة الموثّقة يدويًا',
+            'SRC-PROJECT-MEANING-SUMMARIES': 'ملخصات معاني أرومة الموثّقة'
+          };
+          return labels[id] || id;
+        }
+        function openAdvancedSearch() {
+          showOnly(advancedSearchView);
+          window.scrollTo(0, 0);
+          advancedSearchError.hidden = true;
+          if (advancedSearchData) return;
+          advancedSearchStatus.hidden = false;
+          advancedSearchStatus.textContent = 'جارٍ تحميل سجل البحث المتقدم…';
+          loadAdvancedSearch().then(function (data) {
+            advancedSearchStatus.hidden = true;
+            advancedSearchFillOptions(data);
+            renderAdvancedSearchStats(data);
+          }).catch(function () {
+            advancedSearchStatus.hidden = true;
+            advancedSearchError.hidden = false;
+            advancedSearchError.textContent = 'تعذّر تحميل سجل البحث المتقدم — تحقق من الاتصال ثم أعد فتح الصفحة.';
+          });
+        }
+        function renderAdvancedSearchStats(data) {
+          var meta = data.meta;
+          var inv = meta.inventory;
+          advancedSearchStatsEl.innerHTML = '';
+          var sp = el('div', 'corpus-panel');
+          sp.appendChild(el('h3', 'corpus-panel-title', 'سجل البحث المتقدم — الاكتمال والدقة المقيسان'));
+          sp.appendChild(el('p', 'corpus-note', meta.declaration));
+          sp.appendChild(el('p', 'corpus-note', meta.method));
+          sp.appendChild(el('p', 'corpus-note', 'الترتيب: ' + meta.ranking));
+          sp.appendChild(corpusTable(['البند', 'المقيس'], [
+            ['سجلات / جذور / لمّات / صيغ', corpusNum(inv.records) + ' / ' + corpusNum(inv.roots) +
+              ' / ' + corpusNum(inv.lemmas) + ' / ' + corpusNum(inv.forms)],
+            ['بلا جذر مسجل', corpusNum(inv.rootless)],
+            ['بوزن / بقسم كلام / بتكرار', corpusNum(inv.withPattern) + ' / ' +
+              corpusNum(inv.withPos) + ' / ' + corpusNum(inv.withFrequency)],
+            ['بأول ورود آية / بمعنى مسجل', corpusNum(inv.withVerse) + ' / ' + corpusNum(inv.withMeaning)],
+            ['جذور بمعجم حاضر / بشاهد قرآني / بحقل دلالي', corpusNum(inv.rootsWithDictionary) +
+              ' / ' + corpusNum(inv.rootsWithQuranEvidence) + ' / ' + corpusNum(inv.rootsWithField)],
+            ['مداخل معاجم / سجلات شواهد', corpusNum(inv.dictionaryEntries) + ' / ' + corpusNum(inv.evidenceRecords)],
+            ['ذهب المحلل المسجل', corpusNum(inv.gold.correctDistinct) + ' / ' + corpusNum(inv.gold.coveredDistinct) +
+              ' — خاطئ ' + corpusNum(inv.gold.wrongDistinct) + '/' + corpusNum(inv.gold.wrongTokens) +
+              '، تجاوز حرف ' + corpusNum(inv.gold.particleOverrideDistinct) + '/' + corpusNum(inv.gold.particleOverrideTokens)],
+            ['تغطية المحلل المعروضة', corpusNum(inv.coveragePct) + '%']
+          ]));
+          sp.appendChild(el('h4', 'corpus-card-title', 'مجموعة الاستعلامات المعلنة — أعدادها الدقيقة'));
+          sp.appendChild(corpusTable(['الاستعلام', 'العدد الكلي'], meta.querySet.map(function (q) {
+            return [q.label, corpusNum(q.count)];
+          })));
+          sp.appendChild(corpusTable(['القدرة', 'الحالة', 'الطريقة'], meta.features.map(function (f) {
+            return [f.label, syntaxStatusLabel(f.status), f.method];
+          })));
+          var details = el('details', 'corpus-methods');
+          details.appendChild(el('summary', '', 'الحدود المعلنة ومعايير الدخول'));
+          meta.limitations.forEach(function (t) { details.appendChild(el('p', 'corpus-note', t)); });
+          meta.entryCriteria.forEach(function (t) { details.appendChild(el('p', 'corpus-line', t)); });
+          sp.appendChild(details);
+          advancedSearchStatsEl.appendChild(sp);
+        }
+        function advancedStripMarks(s) {
+          return String(s == null ? '' : s).normalize('NFC')
+            .replace(/[ً-ٰٟـۖ-ۭ]/g, '').trim();
+        }
+        function advancedTokens(s) {
+          return normalizeArabic(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+        }
+        function advancedLev(a, b) {
+          var x = Array.from(a), y = Array.from(b);
+          var prev = y.map(function (_, j) { return j + 1; }); prev.unshift(0);
+          for (var i = 1; i <= x.length; i++) {
+            var cur = [i];
+            for (var j = 1; j <= y.length; j++) {
+              cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1,
+                prev[j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1));
+            }
+            prev = cur;
+          }
+          return prev[y.length];
+        }
+        function advancedRootAttrs(r) {
+          return r.root && advancedSearchRootAttrs ? advancedSearchRootAttrs[r.root] : null;
+        }
+        function advancedFieldValues(r, scope, verses) {
+          var d = advancedSearchData.dictionaries;
+          var a = advancedRootAttrs(r);
+          var bookLabels = a ? a[0].map(function (i) { return d.books[i][1]; }) : [];
+          var evLabels = a ? d.evidenceTypes.filter(function (x, i) { return a[1][i] > 0; })
+            .map(function (x) { return x[1]; }) : [];
+          var all = {
+            root: [r.root, r.root ? r.root.replace(/-/g, '') : null],
+            word: [r.display, r.normalized],
+            lemma: [r.lemma],
+            meaning: [r.meaning, r.meaningBook],
+            pattern: [r.pattern],
+            source: r.sources.concat(a ? a[4] : []),
+            dictionary: bookLabels.concat(a ? a[0].map(function (i) { return d.books[i][0]; }) : []),
+            evidence: evLabels,
+            context: [r.firstVerse, r.firstVerse && verses ? verses[r.firstVerse] : null]
+          };
+          var vals = scope && scope !== 'all' ? (all[scope] || []) :
+            Object.keys(all).reduce(function (acc, k) { return acc.concat(all[k]); }, []);
+          return vals.filter(Boolean);
+        }
+        function advancedMatchScore(r, c, verses) {
+          if (!c.query) return 0;
+          var q = String(c.query).trim();
+          var vals = advancedFieldValues(r, c.scope || 'all', verses);
+          var best = -1;
+          vals.forEach(function (v) {
+            var raw = String(v).normalize('NFC');
+            var qRaw = q.normalize('NFC');
+            var score = -1;
+            if (c.mode === 'exact') {
+              if (raw === qRaw || compact(raw) === compact(q)) score = 100;
+            } else if (c.mode === 'diacritics') {
+              if (raw.indexOf(qRaw) >= 0) score = raw === qRaw ? 100 : (raw.indexOf(qRaw) === 0 ? 80 : 60);
+            } else if (c.mode === 'unvocalized') {
+              var a = advancedStripMarks(raw), b = advancedStripMarks(q);
+              if (b && a.indexOf(b) >= 0) score = a === b ? 100 : (a.indexOf(b) === 0 ? 80 : 60);
+            } else if (c.mode === 'normalized') {
+              var aT = advancedTokens(raw), qT = advancedTokens(q);
+              if (qT.length && qT.every(function (t) { return aT.indexOf(t) >= 0; })) {
+                score = normalizeArabic(raw) === normalizeArabic(q) ? 100 : 70;
+              }
+            } else if (c.mode === 'fuzzy') {
+              var qn = normalizeArabic(q);
+              var limit = Array.from(qn).length >= 8 ? 2 : 1;
+              if (Array.from(qn).length >= 4) {
+                advancedTokens(raw).concat([normalizeArabic(raw).replace(/\s+/g, '')])
+                  .forEach(function (t) {
+                    var dist = advancedLev(qn, t);
+                    if (dist <= limit) score = Math.max(score, dist === 0 ? 100 : 40);
+                  });
+              }
+            } else {
+              var na = normalizeArabic(raw), nb = normalizeArabic(q);
+              if (nb && na.indexOf(nb) >= 0) score = na === nb ? 100 : (na.indexOf(nb) === 0 ? 80 : 60);
+            }
+            if (score > best) best = score;
+          });
+          return best;
+        }
+        function advancedCriteria() {
+          return {
+            query: advancedSearchQuery.value.trim(), scope: advancedSearchScope.value,
+            mode: advancedSearchMode.value, type: advancedSearchType.value,
+            root: advancedSearchRoot.value.trim(), pattern: advancedSearchPattern.value,
+            pos: advancedSearchPos.value, lexicalClass: advancedSearchClass.value,
+            source: advancedSearchSource.value, dictionary: advancedSearchDictionary.value,
+            evidence: advancedSearchEvidence.value, field: advancedSearchField.value,
+            period: advancedSearchPeriod.value, freqBand: advancedSearchFreq.value,
+            minFreq: advancedSearchMinFreq.value === '' ? '' : parseInt(advancedSearchMinFreq.value, 10),
+            maxFreq: advancedSearchMaxFreq.value === '' ? '' : parseInt(advancedSearchMaxFreq.value, 10),
+            verse: advancedSearchVerse.value, verseRef: advancedSearchVerseRef.value.trim(),
+            meaning: advancedSearchMeaning.value
+          };
+        }
+        function advancedMatches(r, c, verses) {
+          var d = advancedSearchData.dictionaries;
+          var a = advancedRootAttrs(r);
+          if (c.type && r.type !== c.type) return false;
+          if (c.root && compact(r.root || '') !== compact(c.root)) return false;
+          if (c.pattern === '__none__' ? r.pattern : (c.pattern && r.pattern !== c.pattern)) return false;
+          if (c.pos === '__none__' ? r.posCodes.length : (c.pos && r.posCodes.indexOf(c.pos) < 0)) return false;
+          if (c.lexicalClass && r.lexicalClass !== c.lexicalClass) return false;
+          if (c.freqBand && wordFinderFreqBand(r.frequency) !== c.freqBand) return false;
+          if (c.minFreq !== '' && c.minFreq != null && (r.frequency == null || r.frequency < c.minFreq)) return false;
+          if (c.maxFreq !== '' && c.maxFreq != null && (r.frequency == null || r.frequency > c.maxFreq)) return false;
+          if (c.verse === 'has' && !r.firstVerse) return false;
+          if (c.verse === 'none' && r.firstVerse) return false;
+          if (c.verseRef && r.firstVerse !== c.verseRef) return false;
+          if (c.meaning === 'has' && !r.meaning) return false;
+          if (c.meaning === 'none' && r.meaning) return false;
+          if (c.source && r.sources.concat(a ? a[4] : []).indexOf(c.source) < 0) return false;
+          if (c.dictionary && !(a && a[0].some(function (i) { return d.books[i][0] === c.dictionary; }))) return false;
+          if (c.evidence && !(a && a[1][d.evidenceTypes.findIndex(function (x) {
+            return x[0] === c.evidence;
+          })] > 0)) return false;
+          if (c.field && !(a && a[2].some(function (i) { return d.fields[i][0] === c.field; }))) return false;
+          if (c.period && !(a && a[3].some(function (i) { return d.periods[i][0] === c.period; }))) return false;
+          return advancedMatchScore(r, c, verses) >= 0;
+        }
+        function resetAdvancedSearch() {
+          [advancedSearchQuery, advancedSearchRoot, advancedSearchMinFreq,
+            advancedSearchMaxFreq, advancedSearchVerseRef].forEach(function (i) { i.value = ''; });
+          [advancedSearchType, advancedSearchPattern, advancedSearchPos, advancedSearchClass,
+            advancedSearchSource, advancedSearchDictionary, advancedSearchEvidence,
+            advancedSearchField, advancedSearchPeriod, advancedSearchFreq,
+            advancedSearchVerse, advancedSearchMeaning].forEach(function (s) { s.value = ''; });
+          advancedSearchScope.value = 'all';
+          advancedSearchMode.value = 'partial';
+          advancedSearchResultEl.innerHTML = '';
+          advancedSearchError.hidden = true;
+        }
+        function runAdvancedSearch(page) {
+          advancedSearchError.hidden = true;
+          advancedSearchStatus.hidden = false;
+          advancedSearchStatus.textContent = 'جارٍ البحث المتقدم…';
+          var c = advancedCriteria();
+          var needVerses = !!c.query && (c.scope === 'all' || c.scope === 'context');
+          Promise.all([loadAdvancedSearch(), needVerses ? loadQuranData() : Promise.resolve(null)])
+            .then(function (loaded) {
+              var data = loaded[0];
+              var verses = loaded[1] ? loaded[1].verses : null;
+              if (needVerses && !verses) throw new Error('context verses unavailable');
+              advancedSearchStatus.hidden = true;
+              advancedSearchFillOptions(data);
+              if (!advancedSearchStatsEl.innerHTML) renderAdvancedSearchStats(data);
+              var typeOrder = { root: 0, lemma: 1, form: 2 };
+              var hits = advancedSearchDecoded
+                .filter(function (r) { return advancedMatches(r, c, verses); })
+                .map(function (r) { return { r: r, score: advancedMatchScore(r, c, verses) }; })
+                .sort(function (x, y) {
+                  return y.score - x.score || ((y.r.frequency || 0) - (x.r.frequency || 0)) ||
+                    typeOrder[x.r.type] - typeOrder[y.r.type] ||
+                    x.r.display.localeCompare(y.r.display, 'ar') ||
+                    (x.r.id < y.r.id ? -1 : (x.r.id > y.r.id ? 1 : 0));
+                }).map(function (x) { return x.r; });
+              var pages = Math.max(1, Math.ceil(hits.length / ADVANCED_SEARCH_PAGE));
+              advancedSearchPage = Math.min(Math.max(0, page || 0), pages - 1);
+              var start = advancedSearchPage * ADVANCED_SEARCH_PAGE;
+              var slice = hits.slice(start, start + ADVANCED_SEARCH_PAGE);
+              advancedSearchResultEl.innerHTML = '';
+              var panel = el('div', 'corpus-panel');
+              panel.appendChild(el('h3', 'corpus-panel-title',
+                'نتائج البحث المتقدم — العدد الكلي ' + corpusNum(hits.length)));
+              if (!hits.length) {
+                panel.appendChild(el('p', 'corpus-note',
+                  'لا توجد نتيجة مسجلة تطابق هذه المعايير — نتيجة فارغة صادقة بعدد صفر، بلا نتيجة مولّدة.'));
+              } else {
+                panel.appendChild(el('p', 'corpus-note',
+                  'صفحة ' + corpusNum(advancedSearchPage + 1) + ' من ' + corpusNum(pages) +
+                  ' — تعرض ' + corpusNum(start + 1) + '–' + corpusNum(start + slice.length) +
+                  ' من ' + corpusNum(hits.length) + '، والترتيب معلن والتصفح يستوعب الكل بلا إسقاط صامت.'));
+                var d = data.dictionaries;
+                var typeLabels = { root: 'جذر', lemma: 'لمّة', form: 'صيغة' };
+                var meaningLabels = { 'documented-summary': 'ملخص موثق',
+                  'project-gloss': 'موجز مشروع', 'lemma-meaning-recorded': 'معنى لمّة مسجل' };
+                panel.appendChild(corpusTable(
+                  ['النتيجة', 'النوع', 'الجذر', 'اللمّة', 'الوزن', 'قسم الكلام', 'المعنى المسجل',
+                    'معاجم الجذر', 'شواهد الجذر', 'الحقل الدلالي', 'الفترة', 'التكرار',
+                    'أول ورود / آيات', 'المصدر', 'السياق'],
+                  slice.map(function (r) {
+                    var a = advancedRootAttrs(r);
+                    var rootCell = r.root || 'بلا جذر مسجل';
+                    var entry = r.root && hyphenatedToEntry ? hyphenatedToEntry[r.root] : null;
+                    if (entry) {
+                      rootCell = el('button', 'corpus-link-btn', r.root);
+                      rootCell.type = 'button';
+                      rootCell.addEventListener('click', (function (en) {
+                        return function () { openRoot(en); };
+                      })(entry));
+                    }
+                    var ctxCell = 'غير مسجل';
+                    if (r.firstVerse) {
+                      ctxCell = el('button', 'corpus-link-btn', 'آية ' + r.firstVerse);
+                      ctxCell.type = 'button';
+                      ctxCell.addEventListener('click', (function (ref, btn) {
+                        return function () {
+                          btn.disabled = true;
+                          loadQuranData().then(function (q) {
+                            btn.textContent = ref + ': ' + ((q && q.verses || {})[ref] || 'غير موجودة');
+                          }).catch(function () {
+                            btn.textContent = 'تعذّر تحميل نص الآية';
+                            btn.disabled = false;
+                          });
+                        };
+                      })(r.firstVerse, ctxCell));
+                    }
+                    var sources = r.sources.concat(a ? a[4] : [])
+                      .filter(function (x, i, arr) { return arr.indexOf(x) === i; });
+                    return [r.display, typeLabels[r.type], rootCell, r.lemma || 'غير مسجلة',
+                      r.pattern || 'غير مسجل',
+                      r.posCodes.map(function (code) { return d.posLabels[code] || code; }).join('، ') || 'غير مسجل',
+                      r.meaning ? r.meaning + ' (' + (meaningLabels[r.meaningStatus] || r.meaningStatus || 'مسجل') +
+                        (r.meaningBook ? ' — ' + r.meaningBook : '') + ')' : 'لا معنى مسجل',
+                      a && a[0].length ? a[0].map(function (i) { return d.books[i][1]; }).join('، ') : 'لا مقتطف مسجل',
+                      a ? d.evidenceTypes.map(function (x, i) {
+                        return x[1].split(' — ')[0] + ' ' + corpusNum(a[1][i]);
+                      }).join('، ') : 'غير مسجل',
+                      a && a[2].length ? a[2].map(function (i) { return d.fields[i][1]; }).join('، ') +
+                        ' (تحريري)' : 'غير مصنف',
+                      a && a[3].length ? a[3].map(function (i) { return d.periods[i][1]; }).join('، ') : 'غير مسجلة',
+                      r.frequency == null ? 'غير مسجل' : corpusNum(r.frequency),
+                      r.firstVerse ? r.firstVerse + (r.verseCount != null ? ' / ' + corpusNum(r.verseCount) : '') : 'غير مسجل',
+                      sources.map(advancedSearchSourceLabel).join('، ') || 'غير مسجل',
+                      ctxCell];
+                  })));
+                var pager = el('div', 'word-finder-pager');
+                var prev = el('button', 'download-btn', 'السابق');
+                prev.type = 'button'; prev.disabled = advancedSearchPage <= 0;
+                prev.addEventListener('click', function () { runAdvancedSearch(advancedSearchPage - 1); });
+                var next = el('button', 'download-btn', 'التالي');
+                next.type = 'button'; next.disabled = advancedSearchPage >= pages - 1;
+                next.addEventListener('click', function () { runAdvancedSearch(advancedSearchPage + 1); });
+                pager.appendChild(prev);
+                pager.appendChild(el('span', 'corpus-note',
+                  'صفحة ' + corpusNum(advancedSearchPage + 1) + ' / ' + corpusNum(pages)));
+                pager.appendChild(next);
+                panel.appendChild(pager);
+              }
+              advancedSearchResultEl.appendChild(panel);
+            }).catch(function () {
+              advancedSearchStatus.hidden = true;
+              advancedSearchError.hidden = false;
+              advancedSearchError.textContent = 'تعذّر إتمام البحث المتقدم — تحقق من الاتصال ثم حاول مرة أخرى، ولم تُعرض نتيجة ناقصة كأنها كاملة.';
+            });
+        }
         function corpusChips(items, type) {
           var wrap = el('div', 'corpus-chips');
           items.forEach(function (item) {
@@ -14309,6 +14789,10 @@
         wordFinderBtn.addEventListener('click', openWordFinder);
         wordFinderRunBtn.addEventListener('click', function () { runWordFinder(0); });
         wordFinderResetBtn.addEventListener('click', resetWordFinder);
+        advancedSearchBtn.addEventListener('click', openAdvancedSearch);
+        advancedSearchRunBtn.addEventListener('click', function () { runAdvancedSearch(0); });
+        advancedSearchResetBtn.addEventListener('click', resetAdvancedSearch);
+        advancedSearchQuery.addEventListener('keydown', function (e) { if (e.key === 'Enter') runAdvancedSearch(0); });
         wordFinderRoot.addEventListener('keydown', function (e) { if (e.key === 'Enter') runWordFinder(0); });
         nlpRunBtn.addEventListener('click', runNlp);
         corpusRunBtn.addEventListener('click', runCorpusSearch);
