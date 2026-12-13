@@ -1750,6 +1750,22 @@
         text-underline-offset: 3px;
         cursor: pointer;
       }
+      .weights-summary { margin: 14px 0 0; line-height: 1.9; color: var(--muted); }
+      .weights-filter {
+        width: 100%; box-sizing: border-box; margin: 16px 0 0; padding: 12px 14px;
+        border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface);
+        color: var(--text-strong); font: inherit;
+      }
+      .weights-filter:focus-visible { outline: 2px solid var(--brown); outline-offset: 2px; }
+      .weight-meta { display: flex; flex-direction: column; gap: 7px; margin: 14px 0 0; }
+      .weight-meta-row { display: flex; flex-wrap: wrap; gap: 6px 10px; line-height: 1.8; }
+      .weight-meta-label { font-weight: 700; color: var(--brown); }
+      .weight-details { margin: 14px 0 0; border-top: 1px solid var(--line); padding-top: 10px; }
+      .weight-details summary { cursor: pointer; color: var(--brown-deep); font-weight: 700; line-height: 1.8; }
+      .weight-details-list { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+      .weight-details-list li { display: flex; flex-wrap: wrap; gap: 5px 9px; line-height: 1.75; }
+      .weight-root-link { color: var(--brown); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+      .weight-note { color: var(--muted); line-height: 1.85; }
 
       /* تجميع المشتقات حسب الوزن في صفحة الجذر — المجموعة برأسها
          (اسم الوزن + زر صغير يفتح صفحة الأوزان على الوزن ده)،
@@ -2502,8 +2518,10 @@
           </button>
         </div>
         <h2 class="view-title" id="weightsTitle">الأوزان</h2>
-        <p class="view-sub">أوزان الكلمات المشتقة في الموقع — الأكثر كلمات أولًا، وكل وزن بمعناه العام وعدد كلماته وأمثلة حقيقية منه</p>
-        <p class="verses-loading" id="weightsLoading" hidden>جارٍ تحميل الأوزان…</p>
+        <p class="view-sub">قاعدة الأوزان المثبتة في بيانات أرومة — القالب والباب والوظيفة والأمثلة والجذور والتكرار والإنتاجية والقيود والمصادر، والملتبس أو غير المعروف معلن بلا تخمين</p>
+        <p class="weights-summary" id="weightsSummary" hidden></p>
+        <input class="weights-filter" id="weightsFilter" type="search" placeholder="صفِّ بالوزن أو الجذر أو المثال أو الوظيفة…" aria-label="تصفية الأوزان" hidden>
+        <p class="verses-loading" id="weightsLoading" hidden>جارٍ تحميل قاعدة الأوزان…</p>
         <p class="analyzer-error" id="weightsError" hidden></p>
         <div class="weights-list" id="weightsList"></div>
       </section>
@@ -4027,7 +4045,7 @@
                 state.derivatives = {
                   count: forms.length,
                   patterns: patternSummary(forms, function (f) { return f.pattern || ''; }),
-                  clickablePatterns: false
+                  clickablePatterns: true
                 };
                 render();
               }
@@ -5164,63 +5182,196 @@
           });
         }
 
-        /* ——— صفحة «الأوزان» ——— */
-        /* تُجلب data/weights.json كسولًا عند أول فتح فقط — الملف
-           المجمّع الصغير (بُني بـ scripts/build-weights.mjs من
-           ملفات المشتقات)، لا ملفات المشتقات الـ28. تُحفظ البيانات
-           بعد أول جلب. كل كارت: الوزن، معناه العام (إن وُجد — الوزن
-           بلا معنى مؤكد يُعرض بلا سطر معنى)، عدد كلماته، و3 أمثلة
-           حقيقية (الكلمة + جذرها) كل مثال لينك يفتح صفحة جذره.
-           openWeights(weight) تفتح الصفحة على كارت وزن بعينه
-           (من زر «الأوزان» جنب مجموعة الوزن في صفحة الجذر). */
+        /* ——— صفحة «الأوزان» — قاعدة الأوزان Phase 12 ——— */
+        /* تُجلب data/patterns.json كسولًا عند أول فتح فقط، لا عند
+           فتح الرئيسية. القاعدة مبنية بـ scripts/build-patterns.mjs
+           من المطابِق الصارم وسجلات Phase 9: 41 وزنًا قانونيًا
+           مثبتًا بلمّة واحدة على الأقل، متغيرات مشكولة يدوية تحت
+           وزنها الهيكلي، ومصفوفة جذر × وزن sparse من روابط مثبتة.
+           «أفعلاء» في الجدول الصارم بلا مثال مثبت فلا بطاقة لها.
+           openWeights(weight) تفتح على بطاقة الوزن؛ التسمية
+           المشكولة اليدوية تُوحَّد هيكليًا مع حفظ الشدة. */
         var weightsData = null;
         var weightsPromise = null;
+        function canonicalPatternName(label) {
+          if (!label) return null;
+          var skeleton = String(label).replace(/[ًٌٍَُِْٰٓـ]/g, '');
+          return skeleton === 'يفعل' ? 'يفعل (مضارع)' : skeleton;
+        }
         function loadWeights() {
           if (weightsData) return Promise.resolve(weightsData);
           if (weightsPromise) return weightsPromise;
-          weightsPromise = fetch('data/weights.json')
-            .then(function (res) { if (!res.ok) throw new Error('weights load failed'); return res.json(); })
+          weightsPromise = fetch('data/patterns.json')
+            .then(function (res) { if (!res.ok) throw new Error('patterns load failed'); return res.json(); })
             .then(function (data) {
-              if (!data || !Array.isArray(data.weights)) throw new Error('weights invalid');
+              if (!data || !Array.isArray(data.patterns) || !data.meta || !data.matrix) {
+                throw new Error('patterns invalid');
+              }
               weightsData = data;
               return data;
             })
             .catch(function () { weightsPromise = null; return null; });
           return weightsPromise;
         }
+        function patternRootLink(root, label) {
+          var a = el('a', 'weight-root-link', label || root);
+          a.href = '#';
+          a.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            buildAnalyzerRootIndex();
+            var entry = hyphenatedToEntry && hyphenatedToEntry[root];
+            if (entry) openRoot(entry);
+          });
+          return a;
+        }
+        function patternMetaRow(label, text) {
+          var row = el('div', 'weight-meta-row');
+          row.appendChild(el('span', 'weight-meta-label', label));
+          row.appendChild(el('span', null, text));
+          return row;
+        }
+        function patternDetails(title, populate) {
+          var details = el('details', 'weight-details');
+          details.appendChild(el('summary', null, title));
+          var list = el('ul', 'weight-details-list');
+          details.appendChild(list);
+          var filled = false;
+          details.addEventListener('toggle', function () {
+            if (!details.open || filled) return;
+            filled = true;
+            populate(list);
+          });
+          return details;
+        }
         function renderWeights(data, anchorWeight) {
           var list = document.getElementById('weightsList');
+          var summary = document.getElementById('weightsSummary');
+          var filter = document.getElementById('weightsFilter');
           list.innerHTML = '';
-          data.weights.forEach(function (w) {
+          var meta = data.meta || {};
+          var unattested = (data.unattestedStrictPatterns || []).map(function (p) { return p.name; }).join('، ');
+          var unlisted = (meta.unlistedPatternCandidates || []).map(function (c) {
+            return c.kind === 'lemmas' ? 'لمّات بلا وزن تنتهي بـ«ية»: ' + c.count : null;
+          }).filter(Boolean).join('؛ ');
+          summary.hidden = false;
+          summary.textContent = 'أوزان قانونية مثبتة: ' + meta.canonicalPatterns +
+            ' من جدول صارم ' + meta.strictPatterns + '؛ متغيرات مشكولة يدوية: ' + meta.vocalizedVariants +
+            '؛ مصفوفة جذر × وزن: ' + data.matrix.entryCount + ' رابطًا مثبتًا على ' + data.matrix.rootCount + ' جذرًا.' +
+            (unattested ? ' غير مثبت ولا بطاقة له: ' + unattested + '.' : '') +
+            (unlisted ? ' ' + unlisted + ' — مرشح غير مدرج، لا وزن مخترع.' : '');
+          filter.hidden = false;
+          data.patterns.forEach(function (w) {
             var card = el('article', 'weight-card');
-            card.id = 'weight-' + w.weight;
-            card.appendChild(el('h3', 'weight-name', w.weight));
-            if (typeof w.meaning === 'string' && w.meaning.trim() !== '') {
-              card.appendChild(el('p', 'weight-meaning', w.meaning));
+            card.id = 'weight-' + w.name;
+            card.dataset.search = [
+              w.name,
+              w.semanticFunction && w.semanticFunction.value,
+              (w.variants || []).map(function (v) { return v.label; }).join(' '),
+              (w.pos.distribution || []).map(function (p) { return p.labelAr; }).join(' '),
+              (w.derivedForms || []).map(function (x) { return x.word + ' ' + x.root; }).join(' ')
+            ].filter(Boolean).join(' ');
+            card.appendChild(el('h3', 'weight-name', w.name));
+            if (w.semanticFunction && w.semanticFunction.value) {
+              card.appendChild(el('p', 'weight-meaning', w.semanticFunction.value));
+            } else {
+              card.appendChild(el('p', 'weight-meaning', 'الوظيفة الدلالية العامة: غير محسومة — الوزن متعدد الوظائف ولا معنى عام واحد مؤكد له.'));
             }
-            card.appendChild(el('p', 'weight-count', arabicCount(w.count, COUNT_FORMS.word)));
+            var metaBox = el('div', 'weight-meta');
+            metaBox.appendChild(patternMetaRow('القالب والبنية:',
+              w.structure.skeleton + ' — خانات جذر ' + w.structure.rootSlots +
+              (w.structure.augments.length ? '، زيادات ثابتة: ' + w.structure.augments.join('، ') : '، بلا زيادات ثابتة') +
+              '؛ أطوال جذور مثبتة: ' + w.rootLength.observed.join('، ')));
+            metaBox.appendChild(patternMetaRow('الباب:',
+              w.verbForms.map(function (v) {
+                return v.label + (v.status === 'ambiguous' ? ' (غير محسوم)' : v.status === 'not-applicable' ? '' : '');
+              }).join('؛ ')));
+            metaBox.appendChild(patternMetaRow('أقسام الكلام المثبتة:',
+              w.pos.distribution.slice(0, 6).map(function (p) {
+                return p.labelAr + ' (' + p.lemmaCount + ' لمّة)';
+              }).join('، ')));
+            metaBox.appendChild(patternMetaRow('التكرار:',
+              arabicCount(w.frequency.lemmaCount, COUNT_FORMS.word) + ' لمّة، ' +
+              arabicCount(w.frequency.formCount, COUNT_FORMS.word) + ' صيغة، ' +
+              arabicCount(w.frequency.distinctRoots, COUNT_FORMS.root) +
+              '؛ تكرار اللمّات المسجل ' + w.frequency.lemmaTokenFrequency +
+              ' وتكرار الصيغ المسجل ' + w.frequency.formTokenFrequency));
+            metaBox.appendChild(patternMetaRow('إنتاجية الإثبات:',
+              w.productivity.pct + '% — ' + w.productivity.attestedTriliteralRoots +
+              ' جذرًا ثلاثيًا مثبتًا من ' + w.productivity.applicableRoots +
+              '؛ مقياس إثبات في المدونة لا قبول دلالي لكل جذر'));
+            if (w.ambiguity && w.ambiguity.reasons.length) {
+              metaBox.appendChild(patternMetaRow('الغموض الموثق:', w.ambiguity.reasons.join('؛ ')));
+            }
+            metaBox.appendChild(patternMetaRow('القيود:',
+              w.restrictions.map(function (r) { return r.label + ': ' + r.evidence; }).join('؛ ')));
+            if (w.exceptions && w.exceptions.length) {
+              metaBox.appendChild(patternMetaRow('الاستثناءات:',
+                w.exceptions.map(function (x) { return x.label + ' — ' + x.root + '؛ ' + x.evidence; }).join('؛ ')));
+            }
+            metaBox.appendChild(patternMetaRow('المصادر:',
+              w.sources.map(function (src) { return src.sourceId + ' (' + src.role + ')'; }).join('، ')));
+            card.appendChild(metaBox);
             if (w.examples && w.examples.length) {
-              card.appendChild(el('p', 'weight-examples-label', 'أمثلة:'));
+              card.appendChild(el('p', 'weight-examples-label', 'أمثلة مثبتة:'));
               var exList = el('ul', 'weight-examples');
-              w.examples.forEach(function (ex) {
+              w.examples.slice(0, 6).forEach(function (ex) {
                 var li = document.createElement('li');
-                var a = el('a', 'weight-example', ex.word + ' — ' + ex.root);
-                a.href = '#';
-                a.addEventListener('click', function (ev) {
-                  ev.preventDefault();
-                  buildAnalyzerRootIndex();
-                  var entry = hyphenatedToEntry && hyphenatedToEntry[ex.root];
-                  if (entry) openRoot(entry);
-                });
-                li.appendChild(a);
+                li.appendChild(patternRootLink(ex.root,
+                  (ex.vocalizedForm || ex.word) + ' — ' + ex.root +
+                  (ex.firstVerse ? ' (' + ex.firstVerse + ')' : '')));
                 exList.appendChild(li);
               });
               card.appendChild(exList);
             }
+            if (w.variants && w.variants.length) {
+              card.appendChild(patternDetails('المتغيرات المشكولة اليدوية (' + w.variants.length + ')', function (ul) {
+                w.variants.forEach(function (v) {
+                  var li = document.createElement('li');
+                  li.appendChild(el('span', null, v.label + ' — ' + v.types.join('، ') + ' (' + v.count + '): '));
+                  v.examples.forEach(function (ex, i) {
+                    if (i) li.appendChild(el('span', null, '، '));
+                    li.appendChild(patternRootLink(ex.root, ex.word + ' — ' + ex.root));
+                  });
+                  ul.appendChild(li);
+                });
+              }));
+            }
+            card.appendChild(patternDetails('الجذور المثبتة على الوزن (' + w.roots.length + ')', function (ul) {
+              w.roots.forEach(function (r) {
+                var li = document.createElement('li');
+                li.appendChild(patternRootLink(r.root));
+                li.appendChild(el('span', 'weight-note',
+                  r.rootClasses.join('، ') + ' — لمّات ' + r.lemmaCount + '، صيغ ' + r.formCount));
+                ul.appendChild(li);
+              });
+            }));
+            card.appendChild(patternDetails('كل المشتقات المثبتة (' + w.derivedForms.length + ')', function (ul) {
+              w.derivedForms.forEach(function (x) {
+                var li = document.createElement('li');
+                li.appendChild(patternRootLink(x.root, (x.vocalizedForm || x.word) + ' — ' + x.root));
+                li.appendChild(el('span', 'weight-note',
+                  [x.patternLabel !== w.name ? 'تسمية مسجلة: ' + x.patternLabel : null,
+                   x.frequency != null ? arabicCount(x.frequency, COUNT_FORMS.time) : null,
+                   x.firstVerse ? 'أول آية ' + x.firstVerse : null,
+                   x.meaning || null].filter(Boolean).join(' · ')));
+                ul.appendChild(li);
+              });
+            }));
+            if (w.meanings && w.meanings.exampleMeanings.length) {
+              card.appendChild(patternDetails('معاني أمثلة موثقة (' + w.meanings.lemmasWithMeaning + ')', function (ul) {
+                w.meanings.exampleMeanings.forEach(function (x) {
+                  var li = document.createElement('li');
+                  li.appendChild(patternRootLink(x.root, (x.vocalizedForm || x.word) + ' — ' + x.root));
+                  li.appendChild(el('span', null, x.meaning));
+                  ul.appendChild(li);
+                });
+              }));
+            }
             list.appendChild(card);
           });
-          if (anchorWeight) {
-            var target = document.getElementById('weight-' + anchorWeight);
+          var anchor = canonicalPatternName(anchorWeight);
+          if (anchor) {
+            var target = document.getElementById('weight-' + anchor);
             if (target) {
               target.classList.add('is-target');
               target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -5233,8 +5384,18 @@
           var list = document.getElementById('weightsList');
           var loading = document.getElementById('weightsLoading');
           var err = document.getElementById('weightsError');
+          var filter = document.getElementById('weightsFilter');
           err.hidden = true;
           buildAnalyzerRootIndex();
+          if (!filter.dataset.bound) {
+            filter.dataset.bound = '1';
+            filter.addEventListener('input', function () {
+              var q = filter.value.trim();
+              Array.prototype.forEach.call(list.children, function (card) {
+                card.hidden = !!q && (card.dataset.search || '').indexOf(q) === -1;
+              });
+            });
+          }
           if (weightsData) { renderWeights(weightsData, anchorWeight); return; }
           loading.hidden = false;
           list.innerHTML = '';
@@ -5242,14 +5403,14 @@
             loading.hidden = true;
             if (!data) {
               err.hidden = false;
-              err.textContent = 'تعذّر تحميل الأوزان — تحقق من الاتصال بالإنترنت ثم أعد فتح الصفحة.';
+              err.textContent = 'تعذّر تحميل قاعدة الأوزان — تحقق من الاتصال بالإنترنت ثم أعد فتح الصفحة.';
               return;
             }
             renderWeights(data, anchorWeight);
           }).catch(function () {
             loading.hidden = true;
             err.hidden = false;
-            err.textContent = 'تعذّر تحميل الأوزان — تحقق من الاتصال بالإنترنت ثم أعد فتح الصفحة.';
+            err.textContent = 'تعذّر تحميل قاعدة الأوزان — تحقق من الاتصال بالإنترنت ثم أعد فتح الصفحة.';
           });
         }
 
