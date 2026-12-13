@@ -1,0 +1,375 @@
+{
+  "meta": {
+    "phase": 16,
+    "name": "SEMANTIC EVOLUTION",
+    "schemaVersion": 1,
+    "builtAt": "2026-12-13T17:31:15.430Z",
+    "shardKey": "first root letter",
+    "roots": 9281,
+    "entries": 36901,
+    "rootsWithEntries": 9269,
+    "rootsWithoutEntries": 12,
+    "byClass": {
+      "reconstruction": 41,
+      "attested": 36786,
+      "hypothesis": 74
+    },
+    "byKind": {
+      "timeline-reconstruction": 1,
+      "quran-attestation": 1624,
+      "lemma-contextual-sense": 29,
+      "dictionary-attestation": 34799,
+      "hand-sense": 1,
+      "timeline-draft": 39,
+      "semantic-core": 40,
+      "lemma-recorded-sense": 31,
+      "hand-sense-draft": 29,
+      "documented-meaning": 301,
+      "editorial-meaning": 6,
+      "quran-occurrence-unlinked": 1
+    },
+    "byPeriod": {
+      "قبل الإسلام — إعادة بناء موسومة": 1,
+      "النص القرآني": 1624,
+      "النص القرآني — حس سياقي": 29,
+      "سجل معجمي بحلول 1066م": 5469,
+      "سجل معجمي بحلول 711هـ/1311م": 8774,
+      "سجل معجمي بحلول 1790م": 8867,
+      "حس مسجل بحلول 711هـ/1311م": 1,
+      "العصر الوسيط — فترة مقترحة في مسودة": 10,
+      "العصر الحديث — فترة مقترحة في مسودة": 10,
+      "المعاصر — فترة مقترحة في مسودة": 10,
+      "سجل معجمي غير مؤرخ": 11689,
+      "إعادة بناء دلالية غير مؤرخة": 40,
+      "حس لمّة مسجل غير مؤرخ": 31,
+      "حس يدوي مسودة غير مؤرخ": 29,
+      "قبل الإسلام — فترة مقترحة في مسودة": 9,
+      "معنى مسجل بحلول 711هـ/1311م": 192,
+      "معنى مسجل غير مؤرخ": 71,
+      "معنى مسجل بحلول 1066م": 12,
+      "معنى مسجل بحلول 1790م": 32,
+      "النص القرآني — ورود غير مربوط بآية": 1
+    },
+    "byDating": {
+      "reconstruction-from-later-source": 1,
+      "period-text": 1653,
+      "dated-by-author-death": 23347,
+      "proposed-period-undated": 39,
+      "undated": 11791,
+      "undated-reconstruction": 40,
+      "undated-draft": 29,
+      "period-text-unlinked": 1
+    },
+    "quranAttestedRoots": 1624,
+    "quranUnlinkedRoots": 1,
+    "dictionaryEntries": 34799,
+    "dictionaryDated": 23110,
+    "dictionaryUndated": 11689,
+    "documentedMeanings": 301,
+    "editorialMeanings": 6,
+    "lemmaContextual": 29,
+    "lemmaUndated": 31,
+    "cores": 40,
+    "timelineStations": 40,
+    "draftStations": 39,
+    "reconstructionStations": 1,
+    "handSenses": 30,
+    "draftHandSenses": 29,
+    "rootsWithHypothesisTimeline": 10,
+    "rootsAttestedOnly": 9259,
+    "schema": {
+      "entry": "id, k=kind, c=claimClass, p=periodLabel, o=periodOrder, t=title, x=text, s=source, d=dating, e=evidence",
+      "source": "id, n=name, a=author, death, u=url",
+      "dating": "st=status, l=label, y=sortYear (author death year, sorting only)",
+      "evidence": "sn=snippet, tr=truncated, qt=quoteType, vr=verseRef",
+      "note": "dictionary-attestation entries omit t/x and source url (url lives in data/lexicons): title, period label, dating label/basis, uncertainty and method are generated in UI from k + d.st + shard meta.books per definitions below; p stored only for timeline entries"
+    },
+    "datingBasis": {
+      "dated-by-author-death": "وفاة المؤلف في سجل المصادر؛ طبعة النسخة الرقمية وتاريخها غير معروفين، فالتأريخ حدّ أقصى لتسجيل المدخل لا تاريخ نشأة المعنى",
+      "undated": "سجل المصادر لا يثبت وفاة المؤلف ولا طبعة النسخة الرقمية، فلا يُنسب السجل إلى قرن أو عصر",
+      "period-text": "الشاهد وربطه مسجلان في بياناتنا؛ لا سنة أو قرن مضاف من خارج سجل المصادر",
+      "period-text-unlinked": "العدد والصيغ مسجلة؛ لا آية مربوطة فلا يُعرض موضع غير مثبت",
+      "proposed-period-undated": "المحطة مسودة مشروع؛ اسم العصر إطار عرض مقترح لا تأريخ مثبت",
+      "reconstruction-from-later-source": "الاقتباس من لسان العرب (وفاة المؤلف 711هـ/1311م في سجل المصادر)؛ لا شاهد مباشر على الفترة المقترحة في بياناتنا",
+      "undated-reconstruction": "النواة مستخرجة/موجزة في Phase 15؛ تاريخ مصدر الملخص لا يجعلها شاهد استعمال في ذلك التاريخ",
+      "undated-draft": "حس يدوي بلا اقتباس؛ لا مصدر ولا تاريخ"
+    },
+    "definitions": {
+      "attested": "استعمال أو تسجيل مثبت بنص/مقتطف ومصدر مسجل؛ لا يعني نشأة المعنى في تاريخ المصدر",
+      "reconstruction": "إعادة بناء موسومة بطريقتها من شاهد أو ملخص؛ ليست شاهد استعمال مباشر في الفترة المقترحة",
+      "hypothesis": "فرضية أو مسودة أو ملخص تحريري موسوم؛ يحتاج شاهدًا مؤرخًا قبل اعتماده تاريخًا",
+      "dating": "التأريخ فقط بوفاة مؤلف يثبتها سجل المصادر أو بكون الشاهد نصًا قرآنيًا؛ الطبعات غير معروفة وباقي الكتب غير مؤرخة",
+      "change": "تعدد الشواهد لا يثبت وحده اتجاه تغير دلالي؛ لا ادعاء تغير بلا محطات موسومة وشواهد مؤرخة"
+    },
+    "sources": [
+      "SRC-QURAN-TEXT-SIMPLE",
+      "SRC-QURAN-CORPUS-DD",
+      "SRC-LEXICON-DATASET-HF",
+      "SRC-PROJECT-VERIFIED",
+      "SRC-PROJECT-MEANING-SUMMARIES"
+    ],
+    "bookDating": {
+      "المفردات في غريب القرآن للراغب الأصفهاني": {
+        "id": "SRC-DICT-MUFRADAT",
+        "author": "الراغب الأصفهاني",
+        "death": null,
+        "deathBasis": null,
+        "edition": "غير معروف"
+      },
+      "تاج العروس لمرتضى الزبيدي": {
+        "id": "SRC-DICT-TAJ",
+        "author": "مرتضى الزبيدي",
+        "death": "1790م",
+        "deathBasis": "وفاة المؤلف 1790م في شاهد §33 كما سجلها سجل المصادر",
+        "edition": "غير معروف"
+      },
+      "لسان العرب لابن منظور": {
+        "id": "SRC-DICT-LISAN",
+        "author": "محمد بن مكرم بن علي بن منظور الأنصاري",
+        "death": "711هـ/1311م",
+        "deathBasis": "وفاة المؤلف 711هـ/1311م في صفحة المصادر كما سجلها سجل المصادر",
+        "edition": "غير معروف"
+      },
+      "المحكم والمحيط الأعظم لابن سيده الأندلسي": {
+        "id": "SRC-DICT-MUHKAM",
+        "author": "ابن سيده الأندلسي",
+        "death": "1066م",
+        "deathBasis": "وفاة المؤلف 1066م في شاهد §33 كما سجلها سجل المصادر",
+        "edition": "غير معروف"
+      },
+      "تاج اللغة وصِحاح العربية للجوهري": {
+        "id": "SRC-DICT-SIHAH",
+        "author": "الجوهري",
+        "death": null,
+        "deathBasis": null,
+        "edition": "غير معروف"
+      },
+      "أساس البلاغة للزمخشري": {
+        "id": "SRC-DICT-ASAS",
+        "author": "الزمخشري",
+        "death": null,
+        "deathBasis": null,
+        "edition": "غير معروف"
+      },
+      "القاموس المحيط للفيروزآبادي": {
+        "id": "SRC-DICT-QAMUS",
+        "author": "الفيروزآبادي",
+        "death": null,
+        "deathBasis": null,
+        "edition": "غير معروف"
+      },
+      "كتاب العين للخليل بن أحمد الفراهيدي": {
+        "id": "SRC-DICT-AYN",
+        "author": "الخليل بن أحمد الفراهيدي",
+        "death": null,
+        "deathBasis": null,
+        "edition": "غير معروف"
+      },
+      "المعجم العربي الإنجليزي": {
+        "id": "SRC-DICT-ENGLISH",
+        "author": null,
+        "death": null,
+        "deathBasis": null,
+        "edition": "غير معروف"
+      }
+    }
+  },
+  "shards": [
+    {
+      "letter": "أ",
+      "file": "أ.json",
+      "roots": 281,
+      "bytes": 580408,
+      "sha256": "bc4b64662d47d8068700bb59cfbe1cb0015d21f5b5502a4f7508241167459dad"
+    },
+    {
+      "letter": "ب",
+      "file": "ب.json",
+      "roots": 473,
+      "bytes": 905131,
+      "sha256": "af037b56ae88b10aabe279583adac0623c953e92c937586d3258c7de1801a208"
+    },
+    {
+      "letter": "ت",
+      "file": "ت.json",
+      "roots": 191,
+      "bytes": 332774,
+      "sha256": "42fbda30f2188fc002e46577834f4ab8211eee347ea2a405458fe8e525458244"
+    },
+    {
+      "letter": "ث",
+      "file": "ث.json",
+      "roots": 153,
+      "bytes": 279987,
+      "sha256": "a69fc13d231ac563cd4846f997963bc84bdf0f41eb29c1f26684cbdbcab52f19"
+    },
+    {
+      "letter": "ج",
+      "file": "ج.json",
+      "roots": 439,
+      "bytes": 804607,
+      "sha256": "f280b9a90929541c899e034839cbe8cce16bdbcc6626bf3357c8b7f7d419a784"
+    },
+    {
+      "letter": "ح",
+      "file": "ح.json",
+      "roots": 461,
+      "bytes": 894728,
+      "sha256": "e0903dbffea3c0427ab1081c55defba15f0f3b7d633ced333abd93b2d49d0119"
+    },
+    {
+      "letter": "خ",
+      "file": "خ.json",
+      "roots": 399,
+      "bytes": 741866,
+      "sha256": "8d8cf3ae1fc98a2ef013eb1d6a1a559b6d83f7149a922de5910287548296e68f"
+    },
+    {
+      "letter": "د",
+      "file": "د.json",
+      "roots": 450,
+      "bytes": 792879,
+      "sha256": "8dffc60669e8810428597a2ad415ea349ed6294f196d11eb76e8d4cb194a9e10"
+    },
+    {
+      "letter": "ذ",
+      "file": "ذ.json",
+      "roots": 125,
+      "bytes": 234481,
+      "sha256": "8767b4d3a9299fa49365fd80af0361552cf4e26b7e272e2ab33fdac368fb181b"
+    },
+    {
+      "letter": "ر",
+      "file": "ر.json",
+      "roots": 373,
+      "bytes": 788161,
+      "sha256": "8f451585d409d01c4dfaad0bced8960313b9bb2af10b3bb7dc59d5c5541e0369"
+    },
+    {
+      "letter": "ز",
+      "file": "ز.json",
+      "roots": 302,
+      "bytes": 546914,
+      "sha256": "d164a6bff18012e7b4fa0a2885482e474e69976c2ac57fc85bbb64bedf04341c"
+    },
+    {
+      "letter": "س",
+      "file": "س.json",
+      "roots": 439,
+      "bytes": 878212,
+      "sha256": "b8456ce26439e68ae7db77ab52f527826be83f41677ff4c0c9c84c83ba5ad06a"
+    },
+    {
+      "letter": "ش",
+      "file": "ش.json",
+      "roots": 417,
+      "bytes": 776906,
+      "sha256": "e50bfc10c570ced41efda5f6e446a5ba2ae9d2dd9fc770db7783ba8276d332c9"
+    },
+    {
+      "letter": "ص",
+      "file": "ص.json",
+      "roots": 264,
+      "bytes": 519733,
+      "sha256": "e4bfb993642533b4fa571fbb3d4bd1f34c1b9f377d0d7f058c85bd718a247ed3"
+    },
+    {
+      "letter": "ض",
+      "file": "ض.json",
+      "roots": 197,
+      "bytes": 357172,
+      "sha256": "6889b0103878f9ca714a04ddf3c241315155bb1e8d586c8d837967045464eaa6"
+    },
+    {
+      "letter": "ط",
+      "file": "ط.json",
+      "roots": 249,
+      "bytes": 450876,
+      "sha256": "5b8a5b72004716c5426b003aecb606229afb902b4d7160c1913c5891d2b22b50"
+    },
+    {
+      "letter": "ظ",
+      "file": "ظ.json",
+      "roots": 38,
+      "bytes": 73688,
+      "sha256": "1269e6ececc1da4134fd31f2f87115dcd79ff46f2f6cd313d27156f7b156ccfd"
+    },
+    {
+      "letter": "ع",
+      "file": "ع.json",
+      "roots": 601,
+      "bytes": 1133775,
+      "sha256": "cf322bf4380e7350bdae408862932b654245494edb4c66d07a997d4c1ba758b3"
+    },
+    {
+      "letter": "غ",
+      "file": "غ.json",
+      "roots": 224,
+      "bytes": 450437,
+      "sha256": "5d280a9b6d0f03cf1a95276e4c90dd66d373c096e8bdb3aaa44f6a1f4e0c0253"
+    },
+    {
+      "letter": "ف",
+      "file": "ف.json",
+      "roots": 362,
+      "bytes": 724631,
+      "sha256": "922d909d38647de32118ae32a24fc21d889b17103ffa7ccd115c6602c6da61d8"
+    },
+    {
+      "letter": "ق",
+      "file": "ق.json",
+      "roots": 547,
+      "bytes": 995449,
+      "sha256": "c2968facac27232d5e657fb45bf5c775623d3747fc0a0024c528f04dd4bc11ff"
+    },
+    {
+      "letter": "ك",
+      "file": "ك.json",
+      "roots": 402,
+      "bytes": 745214,
+      "sha256": "94076b0d7ed817ffac0b62feb8f6a86b0f1c5e7b0bf63df028e97e6a3ebb77b1"
+    },
+    {
+      "letter": "ل",
+      "file": "ل.json",
+      "roots": 296,
+      "bytes": 581663,
+      "sha256": "6f9a36748e252f160b52536dcc870978efce22af0ba7ae0ac7ff44842602e513"
+    },
+    {
+      "letter": "م",
+      "file": "م.json",
+      "roots": 342,
+      "bytes": 691956,
+      "sha256": "e22f6da19536bda0d358350f9f9fae093f4f0411d6ba42f74507088e83feed64"
+    },
+    {
+      "letter": "ن",
+      "file": "ن.json",
+      "roots": 439,
+      "bytes": 938729,
+      "sha256": "984c07c72909fe81f760cc45b487e4b53fe66d094c70f84844885682d0460008"
+    },
+    {
+      "letter": "ه",
+      "file": "ه.json",
+      "roots": 381,
+      "bytes": 683489,
+      "sha256": "cf47a70a992472a328d2b85c95011706a8cc2aade208b06beb6934cb0b83ecbd"
+    },
+    {
+      "letter": "و",
+      "file": "و.json",
+      "roots": 364,
+      "bytes": 770297,
+      "sha256": "bb557cf9ff61fd1039c1e0b78f7c10c72245b7d0e346bac3e1b8802f07118d72"
+    },
+    {
+      "letter": "ي",
+      "file": "ي.json",
+      "roots": 72,
+      "bytes": 136828,
+      "sha256": "d51141425cc55db8297213b3d59695b3e6874a0d173a6eb0fb80a35b6ca21891"
+    }
+  ]
+}
