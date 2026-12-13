@@ -2449,6 +2449,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><circle cx="12" cy="18" r="2.5"></circle><path d="M8 7.5l2.5 8M16 7.5l-2.5 8M8.5 6h7"></path></svg>
             معالجة اللغة
           </button>
+          <button type="button" class="browse-btn" id="syntaxBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v5M12 9L6 14M12 9l6 5M6 14v6M18 14v6"></path><circle cx="12" cy="4" r="1.6"></circle><circle cx="6" cy="14" r="1.6"></circle><circle cx="18" cy="14" r="1.6"></circle></svg>
+            النحو والإعراب
+          </button>
           <button type="button" class="browse-btn" id="weightsBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M7 7l-2.5 6a2.5 2.5 0 0 0 5 0L7 7z"></path><path d="M17 7l-2.5 6a2.5 2.5 0 0 0 5 0L17 7z"></path></svg>
             الأوزان
@@ -2961,6 +2965,24 @@
         <div id="nlpErrors"></div>
       </section>
 
+      <section class="corpus-view" id="syntaxView" hidden aria-labelledby="syntaxTitle">
+        <div class="view-head">
+          <button type="button" class="back-btn" data-go-home>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            رجوع إلى الرئيسية
+          </button>
+        </div>
+        <h2 class="view-title" id="syntaxTitle">النحو والإعراب</h2>
+        <p class="view-sub">طبقة نحوية مقيسة فوق قسم الكلام المسجل ومحرك الصرف القائم، مرتبطة بالجذر واللمّة والصرف — أصناف حروف وضمائر مسجلة، وعلامات حالة وصيغة قاعدية جزئية، وتتابع أقسام كلام مشاهد. الوظيفة النحوية والعلاقات التبعية وشجرة الجملة غير مدعومة صراحة بلا مصدر موثق مرخّص، فلا إعراب سياقي مخترع</p>
+        <p class="analyzer-status" id="syntaxStatus" hidden>جارٍ تحميل سجل النحو…</p>
+        <p class="analyzer-error" id="syntaxError" hidden></p>
+        <div id="syntaxInventory"></div>
+        <div id="syntaxFeatures"></div>
+        <div id="syntaxDistribution"></div>
+        <div id="syntaxSamples"></div>
+        <div id="syntaxAmbiguity"></div>
+      </section>
+
       <section class="weights-view" id="weightsView" hidden aria-labelledby="weightsTitle">
         <div class="view-head">
           <button type="button" class="back-btn" data-go-home>
@@ -3213,6 +3235,15 @@
         var nlpResultEl = document.getElementById('nlpResult');
         var nlpStagesEl = document.getElementById('nlpStages');
         var nlpErrorsEl = document.getElementById('nlpErrors');
+        var syntaxView = document.getElementById('syntaxView');
+        var syntaxBtn = document.getElementById('syntaxBtn');
+        var syntaxStatus = document.getElementById('syntaxStatus');
+        var syntaxError = document.getElementById('syntaxError');
+        var syntaxInventoryEl = document.getElementById('syntaxInventory');
+        var syntaxFeaturesEl = document.getElementById('syntaxFeatures');
+        var syntaxDistributionEl = document.getElementById('syntaxDistribution');
+        var syntaxSamplesEl = document.getElementById('syntaxSamples');
+        var syntaxAmbiguityEl = document.getElementById('syntaxAmbiguity');
         var compareSelectA = document.getElementById('compareSelectA');
         var compareSelectB = document.getElementById('compareSelectB');
         var compareGrid = document.getElementById('compareGrid');
@@ -3820,6 +3851,7 @@
           classicalView.hidden = view !== classicalView;
           verificationView.hidden = view !== verificationView;
           nlpView.hidden = view !== nlpView;
+          syntaxView.hidden = view !== syntaxView;
           weightsView.hidden = view !== weightsView;
           docsView.hidden = view !== docsView;
           aboutView.hidden = view !== aboutView;
@@ -6855,7 +6887,7 @@
         }
 
         function anyViewOpen() {
-          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !classicalView.hidden || !verificationView.hidden || !nlpView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
+          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !classicalView.hidden || !verificationView.hidden || !nlpView.hidden || !syntaxView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
         }
 
         /* صفحتا عن المشروع والمصادر */
@@ -11974,6 +12006,113 @@
             nlpError.textContent = 'تعذّر تحميل فهرس الكلمات — تحقق من الاتصال ثم أعد المحاولة.';
           });
         }
+
+        /* ——— النحو والإعراب (Phase 24) ——— */
+        /* أصناف مسجلة وعلامات قاعدية جزئية وتتابع مشاهد؛
+           الوظيفة والتبعية والشجرة غير مدعومة صراحة. */
+        var syntaxIndexPromise = null;
+        var syntaxIndexData = null;
+        function loadSyntaxIndex() {
+          if (syntaxIndexData) return Promise.resolve(syntaxIndexData);
+          if (syntaxIndexPromise) return syntaxIndexPromise;
+          syntaxIndexPromise = fetch('data/syntax/index.json').then(function (res) {
+            if (!res.ok) throw new Error('syntax index ' + res.status);
+            return res.json();
+          }).then(function (data) {
+            syntaxIndexData = data;
+            return data;
+          }).catch(function (err) { syntaxIndexPromise = null; throw err; });
+          return syntaxIndexPromise;
+        }
+        function openSyntax() {
+          showOnly(syntaxView);
+          window.scrollTo(0, 0);
+          syntaxError.hidden = true;
+          if (syntaxIndexData) return;
+          syntaxStatus.hidden = false;
+          loadSyntaxIndex().then(function (data) {
+            syntaxStatus.hidden = true;
+            renderSyntax(data);
+          }).catch(function () {
+            syntaxStatus.hidden = true;
+            syntaxError.hidden = false;
+            syntaxError.textContent = 'تعذّر تحميل سجل النحو — تحقق من الاتصال ثم أعد فتح الصفحة.';
+          });
+        }
+        function syntaxStatusLabel(s) {
+          return s === 'supported' ? 'مدعومة ومسجلة' : (s === 'partial' ? 'جزئية معلنة' : 'غير مدعومة صراحة');
+        }
+        function renderSyntax(data) {
+          var meta = data.meta;
+          var inv = meta.inventory;
+          syntaxInventoryEl.innerHTML = '';
+          var ip = el('div', 'corpus-panel');
+          ip.appendChild(el('h3', 'corpus-panel-title', 'جرد بيانات النحو الفعلية'));
+          ip.appendChild(el('p', 'corpus-note', meta.declaration));
+          ip.appendChild(corpusTable(['البند', 'المقيس'], [
+            ['ملفات الخام الصرفي', corpusNum(inv.rawMorphologyFiles)],
+            ['آيات / توكنات خام', corpusNum(inv.rawVerses) + ' / ' + corpusNum(inv.rawTokens)],
+            ['حقول كل سجل', inv.fields.join('، ')],
+            ['حقول نحو غائبة', inv.absentSyntaxFields.join('، ') + ' — سجلاتها ' + corpusNum(inv.absentSyntaxFieldRecords)],
+            ['توكن بلا جذر / بلا لمّة', corpusNum(inv.rootEmptyTokens) + ' / ' + corpusNum(inv.lemmaEmptyTokens)],
+            ['الترخيص', inv.licenseStatus]
+          ]));
+          syntaxInventoryEl.appendChild(ip);
+
+          syntaxFeaturesEl.innerHTML = '';
+          var fp = el('div', 'corpus-panel');
+          fp.appendChild(el('h3', 'corpus-panel-title', 'قدرات النحو — الحالة والطريقة والأرقام المقيسة'));
+          fp.appendChild(corpusTable(['القدرة', 'الحالة', 'الطريقة'], meta.features.map(function (f) {
+            return [f.label, syntaxStatusLabel(f.status), f.method];
+          })));
+          meta.features.forEach(function (f) {
+            var m = f.measured || {};
+            var parts = [];
+            Object.keys(m).forEach(function (k) {
+              if (k === 'note') return;
+              parts.push(k + ': ' + (m[k] == null ? 'غير مقيس' : (typeof m[k] === 'number' ? corpusNum(m[k]) : m[k])));
+            });
+            fp.appendChild(el('p', 'corpus-note', f.label + ' — ' + parts.join('؛ ') + (m.note ? '. ' + m.note : '')));
+          });
+          syntaxFeaturesEl.appendChild(fp);
+
+          syntaxDistributionEl.innerHTML = '';
+          var dp = el('div', 'corpus-panel');
+          dp.appendChild(el('h3', 'corpus-panel-title', 'توزيع أقسام الكلام المسجلة وتتابعها المشاهد'));
+          dp.appendChild(corpusTable(['الوسم', 'قسم الكلام', 'توكنات', 'النسبة'],
+            meta.posDistribution.map(function (r) {
+              return [r.tag, r.label, corpusNum(r.tokens), corpusNum(r.pct) + '%'];
+            })));
+          dp.appendChild(el('p', 'corpus-note', 'أعلى تتابعات مجاورة داخل الآية — تتابع مشاهد فقط، لا علاقة نحوية:'));
+          dp.appendChild(corpusTable(['من', 'إلى', 'توكنات'], meta.topBigrams.map(function (r) {
+            return [r.fromLabel + ' (' + r.fromTag + ')', r.toLabel + ' (' + r.toTag + ')', corpusNum(r.tokens)];
+          })));
+          syntaxDistributionEl.appendChild(dp);
+
+          syntaxSamplesEl.innerHTML = '';
+          var sp = el('div', 'corpus-panel');
+          sp.appendChild(el('h3', 'corpus-panel-title', 'عينات حقيقية من السجلات — بلا وظيفة مضافة'));
+          sp.appendChild(corpusTable(['الموضع سورة:آية:كلمة', 'الصيغة كما في الخام', 'قسم الكلام المسجل', 'الجذر/اللمّة بباكوالتر'],
+            meta.samples.map(function (r) {
+              return [r.ref, r.form, r.posLabel + ' (' + r.posTag + ')',
+                (r.rootBuckwalter || 'بلا جذر') + ' / ' + (r.lemmaBuckwalter || 'بلا لمّة')];
+            })));
+          syntaxSamplesEl.appendChild(sp);
+
+          syntaxAmbiguityEl.innerHTML = '';
+          var ap = el('div', 'corpus-panel');
+          ap.appendChild(el('h3', 'corpus-panel-title', 'الالتباس والحدود ومعايير دخول مصدر نحو'));
+          ap.appendChild(corpusTable(['الصنف', 'صيغ مختلفة', 'توكنات'], meta.ambiguity.map(function (r) {
+            return [r.label, r.distinct == null ? 'غير مقيس بالصيغة' : corpusNum(r.distinct),
+              r.tokens == null ? 'غير مقيس بالتوكن' : corpusNum(r.tokens)];
+          })));
+          var details = el('details', 'corpus-methods');
+          details.appendChild(el('summary', '', 'الحدود المعلنة ومعايير الدخول'));
+          meta.limitations.forEach(function (t) { details.appendChild(el('p', 'corpus-note', t)); });
+          meta.entryCriteria.forEach(function (t) { details.appendChild(el('p', 'corpus-line', t)); });
+          ap.appendChild(details);
+          syntaxAmbiguityEl.appendChild(ap);
+        }
         function corpusChips(items, type) {
           var wrap = el('div', 'corpus-chips');
           items.forEach(function (item) {
@@ -13212,6 +13351,7 @@
         classicalBtn.addEventListener('click', openClassical);
         verificationBtn.addEventListener('click', openVerification);
         nlpBtn.addEventListener('click', openNlp);
+        syntaxBtn.addEventListener('click', openSyntax);
         nlpRunBtn.addEventListener('click', runNlp);
         corpusRunBtn.addEventListener('click', runCorpusSearch);
         corpusMoreBtn.addEventListener('click', renderCorpusMore);
