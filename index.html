@@ -1458,6 +1458,13 @@
         color: var(--muted);
         font-weight: 600;
       }
+      .morphology-details { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
+      .morphology-details summary { cursor: pointer; color: var(--brown-deep); font-weight: 700; line-height: 1.8; }
+      .morphology-candidate { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow-wrap: break-word; }
+      .morphology-candidate-title { font-weight: 800; color: var(--text-strong); line-height: 1.9; }
+      .morphology-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 6px 14px; margin-top: 8px; font-size: 14.5px; line-height: 1.8; }
+      .morphology-feature .meta-label { color: var(--muted); font-weight: 600; }
+      .morphology-evidence { margin: 8px 0 0; padding-inline-start: 20px; color: var(--muted); font-size: 13.5px; line-height: 1.9; overflow-wrap: break-word; }
       .analyzer-empty {
         margin-top: 12px;
         font-size: 15px;
@@ -7128,6 +7135,363 @@
           };
         }
 
+        /* ——— محرك الصرف المنظم (Phase 10) ———
+           طبقة فوق نتيجة المحلل القائمة، لا تستبدلها ولا تغيّر
+           الجذر الأساسي: تحوّل كل تحليل إلى مرشحين مرتبين
+           بسمات وتقطيع وثقة منهجية وسلسلة أدلة لكل حقل.
+           المصادر: نتيجة المحلل (فهرس/تجريد/قاعدة/رسم)،
+           خريطة ألفاظ المشتقات، وسجل Phase 9 المعجمي إن جُلب.
+           السمات غير المثبتة تبقى null صراحة؛ لا تحليل قسري
+           للمجهول أو المعرّب، ولا احتمال إحصائي مدّعى. */
+        var MORPH_POS_LABELS = {
+          'noun': 'اسم', 'verb': 'فعل', 'adjective': 'صفة', 'proper-noun': 'علم',
+          'pronoun': 'ضمير', 'relative-pronoun': 'اسم موصول', 'demonstrative': 'اسم إشارة',
+          'preposition': 'حرف جر', 'negation': 'حرف نفي', 'prohibition': 'حرف نهي',
+          'accusative-particle': 'حرف ناسخ', 'conditional': 'أداة شرط', 'conjunction': 'حرف عطف',
+          'subordinating': 'حرف مصدري', 'restriction': 'أداة استثناء وحصر', 'certainty': 'حرف تحقيق',
+          'interrogative': 'استفهام', 'exhortation': 'حرف تحضيض', 'surprise': 'حرف مفاجأة',
+          'inceptive': 'حرف استفتاح', 'amendment': 'حرف استدراك', 'retraction': 'حرف إضراب',
+          'detail': 'حرف تفصيل', 'answer': 'حرف جواب', 'aversion': 'حرف ردع',
+          'future': 'حرف استقبال', 'explanation-exp': 'حرف تفسير (EXP في المصدر)',
+          'interpretation-int': 'حرف تفسير (INT في المصدر)', 'supplemental': 'حرف زائد',
+          'place-adverb': 'ظرف مكان', 'time-adverb': 'ظرف زمان', 'imperative-noun': 'اسم فعل أمر',
+          'quranic-initials': 'حروف مقطعة', 'active-participle': 'اسم فاعل',
+          'passive-participle': 'اسم مفعول', 'verbal-noun': 'مصدر', 'place-noun': 'اسم مكان',
+          'instrument-noun': 'اسم آلة', 'instance-noun': 'اسم مرّة', 'intensive-form': 'صيغة مبالغة',
+          'plural': 'جمع', 'past-verb': 'فعل ماضٍ', 'present-verb': 'فعل مضارع',
+          'resembling-adjective': 'صفة مشبّهة', 'particle': 'حرف'
+        };
+        function morphFeature(value, method, evidence, confidence) {
+          return { value: value || null, method: value ? method : 'unknown',
+            evidence: value ? evidence : 'لا دليل كافٍ في البيانات أو القواعد الحالية',
+            confidence: value ? confidence : 0 };
+        }
+        function morphRootClass(root) {
+          if (!root) return { lengthClass: null, classes: [], handling: [] };
+          var letters = root.split('-');
+          var weak = ['و', 'ي', 'ا'];
+          var hamza = ['ء', 'أ', 'إ', 'آ', 'ؤ', 'ئ'];
+          var classes = [];
+          var handling = [];
+          var lengthClass = letters.length === 3 ? 'ثلاثي' : letters.length === 4 ? 'رباعي' : letters.length === 5 ? 'خماسي' : 'غير قياسي الطول';
+          if (letters.length === 4) classes.push(letters[0] === letters[2] && letters[1] === letters[3] ? 'رباعي مكرر' : 'رباعي مجرد');
+          if (letters.length === 5) classes.push('خماسي');
+          if (letters.some(function (c) { return hamza.indexOf(c) !== -1; })) { classes.push('مهموز'); handling.push('معالجة همزة: كراسي الهمزة متغيرات رسم لا جذور مستقلة'); }
+          var geminate = false;
+          for (var i = 1; i < letters.length; i++) if (letters[i] === letters[i - 1]) geminate = true;
+          if (geminate) { classes.push('مضعف'); handling.push('معالجة تضعيف: الحرف المكرر أصلان، والشدة في الرسم دليل لا حرف زائد'); }
+          if (letters.length === 3) {
+            var w0 = weak.indexOf(letters[0]) !== -1, w1 = weak.indexOf(letters[1]) !== -1, w2 = weak.indexOf(letters[2]) !== -1;
+            if (w0 && w2) classes.push('لفيف مفروق');
+            else if (w1 && w2) classes.push('لفيف مقرون');
+            else if (w0) classes.push('مثال');
+            else if (w1) classes.push('أجوف');
+            else if (w2) classes.push('ناقص');
+            else if (!geminate && !classes.length) classes.push('صحيح سالم');
+            if (w0 || w1 || w2) handling.push('معالجة حرف علة: الأصل الضعيف يُربط بالجذر المسجل ولا يُستبدل تخمينًا');
+          }
+          return { lengthClass: lengthClass, classes: classes, handling: handling };
+        }
+        function morphAlignStem(stem, root) {
+          var stemNorm = analyzerNormalize(stem || '');
+          var letters = root ? root.split('-') : [];
+          if (!stemNorm || !letters.length) return { infixes: [], augments: [], matched: false };
+          function equiv(a, b) {
+            if (a === b) return 3;
+            if ('ءأإآؤئ'.indexOf(a) !== -1 && 'ءأإآؤئا'.indexOf(b) !== -1) return 2;
+            if ('وياى'.indexOf(a) !== -1 && 'وياى'.indexOf(b) !== -1) return 2;
+            if ((a === 'ة' && b === 'ت') || (a === 'ت' && b === 'ة')) return 1;
+            return 0;
+          }
+          var best = null;
+          function walk(ri, si, pos, score) {
+            if (ri === letters.length) {
+              if (!best || score > best.score || (score === best.score && pos.length < best.pos.length)) {
+                best = { pos: pos.slice(), score: score };
+              }
+              return;
+            }
+            /* التضعيف قد يظهر حرفًا واحدًا مشددًا في الرسم. */
+            if (ri > 0 && letters[ri] === letters[ri - 1] && pos.length) {
+              walk(ri + 1, si, pos, score + 1);
+            }
+            for (var j = si; j < stemNorm.length; j++) {
+              var s = equiv(letters[ri], stemNorm.charAt(j));
+              if (s) walk(ri + 1, j + 1, pos.concat([j]), score + s - (j - si) * 0.1);
+            }
+          }
+          walk(0, 0, [], 0);
+          if (!best) return { infixes: [], augments: [], matched: false };
+          var used = {};
+          best.pos.forEach(function (p) { used[p] = true; });
+          var first = Math.min.apply(null, best.pos), last = Math.max.apply(null, best.pos);
+          var infixes = [], augments = [];
+          for (var k = 0; k < stemNorm.length; k++) {
+            if (!used[k]) {
+              var item = { text: stemNorm.charAt(k), position: k,
+                role: k < first ? 'زيادة قبل الأصول في الجذع' : k > last ? 'زيادة بعد الأصول في الجذع' : 'زيادة داخلية (infix)' };
+              augments.push(item);
+              if (k > first && k < last) infixes.push(item);
+            }
+          }
+          return { infixes: infixes, augments: augments, matched: true, rootPositions: best.pos };
+        }
+        function morphFeatures(a, cand, lexical) {
+          var seg = cand.segmentation || a.segmentation || { prefixes: [], stem: a.norm, suffixes: [] };
+          var prefixes = seg.prefixes || [], suffixes = seg.suffixes || [];
+          var suffix = suffixes.length ? suffixes[suffixes.length - 1] : '';
+          var allSuffix = suffixes.join('');
+          var stem = seg.stem || '';
+          var pattern = cand.pattern || null;
+          var pos = cand.posCodes || [];
+          var isVerb = pos.indexOf('verb') !== -1 || pos.indexOf('past-verb') !== -1 || pos.indexOf('present-verb') !== -1;
+          var isNominal = pos.some(function (c) { return ['noun','adjective','proper-noun','active-participle','passive-participle','verbal-noun','place-noun','instrument-noun'].indexOf(c) !== -1; });
+          var orig = String(a.orig || '').replace(/[ۖ-ۭـ]/g, '');
+          var finalMark = '';
+          for (var i = orig.length - 1; i >= 0; i--) {
+            if ('ًٌٍَُِْ'.indexOf(orig.charAt(i)) !== -1) { finalMark = orig.charAt(i); break; }
+            if (/[\u0621-\u064A]/.test(orig.charAt(i))) break;
+          }
+          var F = {};
+          F.pos = morphFeature(pos.length ? pos.map(function (c) { return MORPH_POS_LABELS[c] || c; }).join(' / ') : null,
+            cand.posMethod || 'rule-based', cand.posEvidence || 'نوع المحلل أو الوزن', cand.posConfidence || 70);
+          var gender = null, genderEv = '';
+          if (isVerb && /ون$/.test(a.norm)) { gender = 'مذكر'; genderEv = 'نهاية «ون» في صيغة الفعل'; }
+          else if (isVerb && /وا$/.test(a.norm)) { gender = 'مذكر'; genderEv = 'واو الجماعة في نهاية الفعل'; }
+          else if (suffix === 'ات' || allSuffix.slice(-2) === 'ات') { gender = 'مؤنث'; genderEv = 'لاحقة جمع المؤنث «ات»'; }
+          else if (suffix === 'ون' || suffix === 'ين') { gender = 'مذكر'; genderEv = 'لاحقة «' + suffix + '» في التقطيع'; }
+          else if (suffix === 'وا') { gender = 'مذكر'; genderEv = 'واو الجماعة في التقطيع'; }
+          else if (/ة$/.test(stem) && isNominal) { gender = 'مؤنث'; genderEv = 'تاء التأنيث في آخر الجذع'; }
+          else if (pattern && /ة$/.test(pattern)) { gender = 'مؤنث'; genderEv = 'وزن مؤنث بالتاء: ' + pattern; }
+          F.gender = morphFeature(gender, 'rule-based', genderEv, gender ? 82 : 0);
+          var number = null, numberEv = '';
+          if (isVerb && /(ون|وا)$/.test(a.norm)) { number = 'جمع'; numberEv = 'نهاية جمع في صيغة الفعل'; }
+          else if (suffixes.some(function (x) { return ['نا','تم','تن'].indexOf(x) !== -1; })) { number = 'جمع'; numberEv = 'ضمير جمع في اللواحق'; }
+          else if (suffix === 'ان') { number = 'مثنى'; numberEv = 'لاحقة المثنى «ان»'; }
+          else if (suffix === 'ات' || allSuffix.slice(-2) === 'ات') { number = 'جمع'; numberEv = 'لاحقة جمع المؤنث «ات»'; }
+          else if (suffix === 'ون' || suffix === 'وا') { number = 'جمع'; numberEv = 'لاحقة جمع «' + suffix + '»'; }
+          else if (suffix === 'ين') { number = 'مثنى أو جمع مذكر سالم (غير محسوم)'; numberEv = '«ين» مشتركة بين المثنى والجمع في النصب والجر'; }
+          else if (suffix === 'تم' || suffix === 'تن' || suffix === 'نا') { number = 'جمع'; numberEv = 'ضمير جمع «' + suffix + '»'; }
+          else if (pattern && ['أفعال','مفاعل','فعالل','فعائل','أفعلاء'].indexOf(pattern) !== -1) { number = 'جمع'; numberEv = 'وزن جمع معروف: ' + pattern; }
+          else if (pos.indexOf('plural') !== -1) { number = 'جمع'; numberEv = 'قسم كلام مسجل: جمع'; }
+          F.number = morphFeature(number, 'rule-based', numberEv, number && number.indexOf('غير محسوم') === -1 ? 82 : 55);
+          var person = null, personEv = '';
+          if (isVerb && suffix === 'تم') { person = 'المخاطب'; personEv = 'ضمير «تم»'; }
+          else if (isVerb && suffix === 'تن') { person = 'المخاطب'; personEv = 'ضمير «تن»'; }
+          else if (isVerb && suffixes.indexOf('نا') !== -1) { person = 'المتكلم'; personEv = 'ضمير «نا» في لواحق الفعل'; }
+          else if (isVerb && suffix === 'وا') { person = 'الغائب'; personEv = 'واو الجماعة'; }
+          else if (isVerb && /^أ/.test(stem) && pattern && pattern.indexOf('مضارع') !== -1) { person = 'المتكلم'; personEv = 'همزة المضارعة'; }
+          else if (isVerb && /^ن/.test(stem) && pattern && pattern.indexOf('مضارع') !== -1) { person = 'المتكلم'; personEv = 'نون المضارعة'; }
+          else if (isVerb && /^ي/.test(stem)) { person = 'الغائب'; personEv = 'ياء المضارعة في أول الجذع'; }
+          F.person = morphFeature(person, 'rule-based', personEv, person ? 78 : 0);
+          var tense = null, tenseEv = '';
+          if (pos.indexOf('past-verb') !== -1) { tense = 'ماضٍ'; tenseEv = 'قسم كلام مسجل في السجل المعجمي'; }
+          else if (pos.indexOf('present-verb') !== -1 || (pattern && pattern.indexOf('مضارع') !== -1)) { tense = 'مضارع'; tenseEv = 'وزن/قسم مضارع: ' + (pattern || 'فعل مضارع'); }
+          else if (isVerb && ['يستفعل','يفتعل','يتفعّل','يتفاعل','ينفعل','يفعل','يفاعل','يفعّل'].indexOf(pattern) !== -1) { tense = 'مضارع'; tenseEv = 'وزن مضارع: ' + pattern; }
+          else if (isVerb && suffixes.some(function (x) { return ['ت','نا','تم','تن','وا'].indexOf(x) !== -1; })) { tense = 'ماضٍ'; tenseEv = 'ضمير رفع متصل بالفعل في اللواحق'; }
+          else if (isVerb && /^[يتنأ]/.test(stem) && /(ون|ين|ان)$/.test(a.norm)) { tense = 'مضارع'; tenseEv = 'حرف مضارعة ونهاية إعرابية في الصيغة'; }
+          else if (isVerb && pattern === 'فعل' && finalMark === 'َ') { tense = 'ماضٍ'; tenseEv = 'وزن فعل وفتحة آخر الرسم المشكول'; }
+          else if (prefixes.indexOf('س') !== -1 || a.norm.indexOf('سوف') === 0) { tense = 'مستقبل'; tenseEv = 'سين/سوف الاستقبال'; }
+          F.tense = morphFeature(tense, pos.indexOf('past-verb') !== -1 || pos.indexOf('present-verb') !== -1 ? 'source-backed' : 'rule-based', tenseEv, tense ? 80 : 0);
+          var voice = null, voiceEv = '';
+          if (pattern === 'مفعول' || pattern === 'مفعولة' || pos.indexOf('passive-participle') !== -1) { voice = 'اسم مفعول'; voiceEv = 'الوزن/قسم الكلام يدل على المفعولية'; }
+          else if (isVerb && /^[^ً-ٟ]ُ[^ً-ٟ]ِ/.test(orig)) { voice = 'مبني للمجهول'; voiceEv = 'ضم أول الفعل وكسر ما قبل آخره في الرسم المشكول'; }
+          else if (isVerb && /^يُ/.test(orig) && /َ[^ً-ٟ]*ُ$/.test(orig)) { voice = 'مبني للمجهول'; voiceEv = 'صيغة مضارع مبني للمجهول في الرسم المشكول'; }
+          F.voice = morphFeature(voice, 'rule-based', voiceEv, voice ? 84 : 0);
+          var caseVal = null, caseEv = '';
+          if (isNominal && !isVerb && (finalMark === 'ُ' || finalMark === 'ٌ')) { caseVal = 'مرفوع'; caseEv = 'علامة الرفع في آخر الرسم المشكول'; }
+          else if (isNominal && !isVerb && (finalMark === 'َ' || finalMark === 'ً')) { caseVal = 'منصوب'; caseEv = 'علامة النصب في آخر الرسم المشكول'; }
+          else if (isNominal && !isVerb && (finalMark === 'ِ' || finalMark === 'ٍ')) { caseVal = 'مجرور'; caseEv = 'علامة الجر في آخر الرسم المشكول'; }
+          else if (isNominal && suffix === 'ون') { caseVal = 'مرفوع'; caseEv = '«ون» علامة رفع جمع المذكر السالم'; }
+          else if (isNominal && suffix === 'ان') { caseVal = 'مرفوع'; caseEv = '«ان» علامة رفع المثنى'; }
+          else if (isNominal && suffix === 'ين') { caseVal = 'منصوب أو مجرور (غير محسوم)'; caseEv = '«ين» للنصب والجر معًا'; }
+          else if (isNominal && prefixes.some(function (p) { return ['ب','ل','ك'].indexOf(p) !== -1; })) { caseVal = 'مجرور'; caseEv = 'حرف جر سابق في التقطيع'; }
+          F.case = morphFeature(caseVal, 'rule-based', caseEv, caseVal && caseVal.indexOf('غير محسوم') === -1 ? 86 : 55);
+          var mood = null, moodEv = '';
+          if (isVerb && tense === 'مضارع' && finalMark === 'ُ') { mood = 'مرفوع'; moodEv = 'ضمة آخر المضارع'; }
+          else if (isVerb && tense === 'مضارع' && finalMark === 'َ') { mood = 'منصوب'; moodEv = 'فتحة آخر المضارع'; }
+          else if (isVerb && tense === 'مضارع' && finalMark === 'ْ') { mood = 'مجزوم أو أمر (غير محسوم)'; moodEv = 'سكون آخر الفعل بلا سياق'; }
+          else if (isVerb && (suffix === 'ون' || /ون$/.test(a.norm))) { mood = 'مرفوع'; moodEv = 'ثبوت النون'; }
+          F.mood = morphFeature(mood, 'rule-based', moodEv, mood && mood.indexOf('غير محسوم') === -1 ? 84 : 50);
+          var definiteness = null, defEv = '';
+          if (prefixes.some(function (p) { return /ال$/.test(p); }) || a.norm === 'الله' || a.norm === 'لله') { definiteness = 'معرفة'; defEv = 'أداة التعريف «ال» في التقطيع/الرسم'; }
+          else if (finalMark && 'ًٌٍ'.indexOf(finalMark) !== -1) { definiteness = 'نكرة'; defEv = 'تنوين في آخر الرسم المشكول'; }
+          else if (pos.indexOf('proper-noun') !== -1) { definiteness = 'معرفة'; defEv = 'قسم كلام مسجل: علم'; }
+          else if (isNominal && (['ها','هم','هن','كم','كن','نا','ه'].indexOf(suffix) !== -1 || (suffix === 'ي' && /ة$/.test(stem)))) { definiteness = 'معرفة'; defEv = 'إضافة إلى ضمير «' + suffix + '»'; }
+          F.definiteness = morphFeature(definiteness, pos.indexOf('proper-noun') !== -1 ? 'source-backed' : 'rule-based', defEv, definiteness ? 86 : 0);
+          return F;
+        }
+        function morphologyAnalyzeWord(a, lemmaMap, lexical) {
+          var candidates = [];
+          var seen = {};
+          var stemNorm = analyzerNormalize((a.segmentation && a.segmentation.stem) || a.norm || '');
+          var lexicalExact = !!(lexical && lexical.normalizedForm === a.norm);
+          var lexicalAlVariant = !!(lexical && !lexicalExact && a.norm.indexOf('ال') === 0 &&
+            lexical.normalizedForm === a.norm.slice(2));
+          if (lexical && !lexicalExact && !lexicalAlVariant) lexical = null;
+          function posFromTypes(types) {
+            var map = { 'اسم': 'noun', 'فعل': 'verb', 'صفة': 'adjective', 'حرف': 'particle', 'علم': 'proper-noun' };
+            return (types || []).map(function (t) { return map[t]; }).filter(Boolean);
+          }
+          function addCandidate(c) {
+            c.segmentation = c.segmentation || a.segmentation;
+            var align = morphAlignStem(c.segmentation && c.segmentation.stem, c.root);
+            c.segmentation = { prefixes: (c.segmentation && c.segmentation.prefixes) || [],
+              stem: (c.segmentation && c.segmentation.stem) || a.norm,
+              infixes: align.infixes, augments: align.augments,
+              suffixes: (c.segmentation && c.segmentation.suffixes) || [] };
+            c.rootClass = morphRootClass(c.root);
+            c.features = morphFeatures(a, c, lexical);
+            c.evidence = c.evidence || [];
+            if (align.matched && align.augments.length) {
+              c.evidence.push({ field: 'segmentation', method: 'rule-based',
+                source: 'محاذاة أصول الجذر داخل الجذع',
+                detail: 'زيادات الجذع: ' + align.augments.map(function (x) { return x.text + ' (' + x.role + ')'; }).join('، ') });
+            }
+            c.rootClass.handling.forEach(function (h) {
+              c.evidence.push({ field: 'rootClass', method: 'rule-based', source: 'حروف الجذر المسجل', detail: h });
+            });
+            var key = [c.kind, c.root || '', c.lemma || '', c.pattern || '', (c.posCodes || []).join(',')].join('|');
+            if (seen[key]) return;
+            seen[key] = true;
+            candidates.push(c);
+          }
+          if (a.kind === 'root') {
+            var primaryPos = lexical && (lexicalExact || lexicalAlVariant) && lexical.posCodes && lexical.posCodes.length
+              ? lexical.posCodes.slice() : posFromTypes(a.types);
+            var primaryLemma = null, lemmaEvidence = null;
+            if (lexical && lexical.lemma && lexical.root === a.recorded) {
+              primaryLemma = lexical.lemma;
+              lemmaEvidence = 'سجل Phase 9 المعجمي للصيغة';
+            } else if (lemmaMap && lemmaMap.keys && lemmaMap.keys[stemNorm]) {
+              var matching = lemmaMap.keys[stemNorm].filter(function (r) { return r[2] === a.recorded; });
+              if (matching.length) { primaryLemma = stemNorm; lemmaEvidence = 'خريطة ألفاظ المشتقات على الجذع'; }
+            }
+            var baseScore = a.via === 'index' ? 84 : a.via === 'strip' ? 78 : a.via === 'rescue' ? 74 : a.via === 'rule' ? 70 : 66;
+            if (lexicalExact && lexical.root === a.recorded) baseScore += 6;
+            if (primaryLemma) baseScore += 2;
+            if (a.weight) baseScore += 2;
+            if (primaryPos.length) baseScore += 1;
+            if (lexical && ((lexical.lemmaLinks && lexical.lemmaLinks.length > 1) || primaryPos.length > 1)) baseScore -= 5;
+            addCandidate({ kind: 'root', root: a.recorded, displayRoot: a.root, lemma: primaryLemma,
+              form: a.orig, normalizedForm: a.norm, pattern: a.weight || (lexical && lexical.root === a.recorded ? lexical.pattern : null),
+              posCodes: primaryPos, posMethod: lexical && lexical.posCodes && lexical.posCodes.length ? 'source-backed' : 'rule-based',
+              posEvidence: lexical && lexical.posCodes && lexical.posCodes.length ? 'أقسام كلام سجل Phase 9 المعجمي' : 'نوع المحلل/الوزن',
+              posConfidence: lexical && lexical.posCodes && lexical.posCodes.length ? 92 : 72,
+              confidence: { score: Math.min(95, baseScore), level: baseScore >= 90 ? 'عالية' : baseScore >= 78 ? 'متوسطة' : 'منخفضة',
+                basis: 'درجة منهجية من مسار الوصول وقوة الأدلة، ليست احتمالًا إحصائيًا' },
+              status: 'primary', method: a.via === 'rule' ? 'rule-based' : 'source-backed',
+              evidence: [
+                { field: 'root', method: a.via === 'rule' ? 'rule-based' : 'source-backed',
+                  source: a.via === 'index' ? 'فهرس الصيغ/خريطة الرسم/متغير الجذر' : a.via === 'strip' ? 'تجريد السوابق واللواحق ثم فهرس الصيغ' : a.via === 'rescue' ? 'إنقاذ بالألفاظ المعجمية' : 'مطابقة وزن قواعدي مع جذر مسجل',
+                  detail: 'الجذر المسجل ' + a.recorded + ' عبر مسار ' + (a.via || 'غير مسمى') },
+                { field: 'pattern', method: a.weight ? 'rule-based' : 'unknown',
+                  source: a.weight ? 'المطابق الصارم/لفظ المشتقات' : 'لا وزن مثبت',
+                  detail: a.weight || 'الوزن مش متأكد' },
+                { field: 'lemma', method: primaryLemma ? 'source-backed' : 'unknown',
+                  source: lemmaEvidence || 'لا لمّة مربوطة لهذه الصيغة',
+                  detail: primaryLemma || 'اللمّة غير مسجلة' }
+              ] });
+          } else if (a.kind === 'particle') {
+            addCandidate({ kind: 'particle', root: null, displayRoot: null, lemma: lexical && lexical.lemma ? lexical.lemma : a.norm,
+              form: a.orig, normalizedForm: a.norm, pattern: null,
+              posCodes: lexical && lexical.posCodes && lexical.posCodes.length ? lexical.posCodes.slice() : ['particle'],
+              posMethod: lexical && lexical.posCodes && lexical.posCodes.length ? 'source-backed' : 'rule-based',
+              posEvidence: lexical && lexical.posCodes && lexical.posCodes.length ? 'سجل Phase 9 المعجمي' : 'قائمة الحروف وقواعد المحلل',
+              posConfidence: 90,
+              confidence: { score: 92, level: 'عالية', basis: 'تصنيف حرف بلا جذر؛ درجة منهجية لا احتمال إحصائي' },
+              status: 'primary', method: 'rule-based',
+              evidence: [{ field: 'root', method: 'rule-based', source: 'قواعد الحروف في المحلل', detail: 'حرف بلا جذر، ولا يُفرض عليه جذر' }] });
+          } else if (a.via === 'pronoun') {
+            addCandidate({ kind: 'pronoun', root: null, displayRoot: null, lemma: a.norm,
+              form: a.orig, normalizedForm: a.norm, pattern: null, posCodes: ['pronoun'],
+              posMethod: 'rule-based', posEvidence: 'قائمة الضمائر المنفصلة في المحلل', posConfidence: 90,
+              confidence: { score: 90, level: 'عالية', basis: 'ضمير بلا جذر؛ درجة منهجية لا احتمال إحصائي' },
+              status: 'primary', method: 'rule-based',
+              evidence: [{ field: 'root', method: 'rule-based', source: 'قواعد الضمائر في المحلل', detail: 'ضمير منفصل بلا جذر' }] });
+          }
+          if (a.kind === 'unknown' && a.via !== 'pronoun') {
+            var unknownClass = lexical && lexical.lexicalClass;
+            addCandidate({ kind: unknownClass === 'arabized' || unknownClass === 'loanword' ? unknownClass : 'unknown',
+              root: null, displayRoot: null, lemma: null, form: a.orig, normalizedForm: a.norm,
+              pattern: null, posCodes: lexical && lexical.posCodes ? lexical.posCodes.slice() : [],
+              posMethod: lexical && lexical.posCodes && lexical.posCodes.length ? 'source-backed' : 'unknown',
+              posEvidence: lexical && lexical.posCodes && lexical.posCodes.length ? 'سجل Phase 9 المعجمي' : 'لا قسم كلام مثبت',
+              posConfidence: lexical && lexical.posCodes && lexical.posCodes.length ? 85 : 0,
+              confidence: { score: 0, level: 'لا تحليل', basis: 'المحلل لم يحسم جذرًا؛ الروابط المعجمية احتمالات بديلة فقط' },
+              status: 'unknown', method: 'unknown',
+              evidence: [{ field: 'root', method: 'unknown', source: 'المحلل', detail: 'مش متعرّف عليها؛ لا جذر قسري' }] });
+          }
+          if (lexical && lexical.lemmaLinks) {
+            lexical.lemmaLinks.forEach(function (link) {
+              var parts = String(link.lemmaId || '').split(':');
+              if (parts.length < 3) return;
+              var root = parts[1], lemma = parts.slice(2).join(':');
+              if (a.kind === 'root' && root === a.recorded && candidates[0] && candidates[0].lemma === lemma) return;
+              var share = lexical.frequency ? Math.min(1, (link.tokens || 0) / Math.max(1, lexical.frequency)) : 0;
+              addCandidate({ kind: 'root', root: root, displayRoot: root, lemma: lemma,
+                form: a.orig, normalizedForm: a.norm, pattern: null,
+                posCodes: (lexical.posCodes || []).slice(), posMethod: 'source-backed',
+                posEvidence: 'أقسام كلام سجل Phase 9 المعجمي', posConfidence: 88,
+                confidence: { score: Math.round(58 + share * 30), level: share >= 0.5 ? 'متوسطة' : 'منخفضة',
+                  basis: 'مرشح لمّة من مدوّنة المصحف؛ الدرجة من حصة توكنات الربط، لا احتمال سياقي' },
+                status: 'alternative', method: 'source-backed',
+                evidence: [{ field: 'lemma', method: 'source-backed', source: 'SRC-QURAN-CORPUS-DD عبر سجل Phase 9',
+                  detail: 'ربط لمّة ' + lemma + ' بعدد ' + (link.tokens || 0) + ' توكنًا في المدوّنة' }] });
+            });
+          }
+          if (lemmaMap && lemmaMap.keys) {
+            [stemNorm, a.norm].forEach(function (key) {
+              (lemmaMap.keys[key] || []).forEach(function (rec) {
+                if (a.kind === 'root' && rec[2] === a.recorded && (!rec[1] || rec[1] === a.weight)) return;
+                addCandidate({ kind: 'root', root: rec[2], displayRoot: rec[2], lemma: key,
+                  form: a.orig, normalizedForm: a.norm, pattern: rec[1] || null,
+                  posCodes: posFromTypes(String(rec[0] || '').split(/[·\/]/).map(function (x) { return x.trim(); })),
+                  posMethod: 'source-backed', posEvidence: 'خريطة ألفاظ المشتقات', posConfidence: 82,
+                  confidence: { score: rec[2] === a.recorded ? 68 : 62, level: 'منخفضة',
+                    basis: 'مرشح لفظ معجمي بديل؛ لا يغيّر الجذر الأساسي' },
+                  status: 'alternative', method: 'source-backed',
+                  evidence: [{ field: 'lemma', method: 'source-backed', source: 'data/analyzer-lemmas.json',
+                    detail: 'لفظ «' + key + '» مسجل على ' + rec[2] + (rec[1] ? ' بوزن ' + rec[1] : ' بلا وزن') }] });
+              });
+            });
+          }
+          if (a.maybeParticle) {
+            addCandidate({ kind: 'particle', root: null, displayRoot: null, lemma: a.norm,
+              form: a.orig, normalizedForm: a.norm, pattern: null, posCodes: ['particle'],
+              posMethod: 'rule-based', posEvidence: 'احتمال حرف مسجل في المحلل', posConfidence: 55,
+              confidence: { score: 45, level: 'منخفضة', basis: 'احتمال ثانٍ معلن، لا حسم بلا سياق' },
+              status: 'alternative', method: 'rule-based',
+              evidence: [{ field: 'root', method: 'rule-based', source: 'مسار الإنقاذ بالألفاظ', detail: 'ممكن تكون حرف؛ السياق وحده يحسم' }] });
+          }
+          if (!candidates.length) {
+            var cls = lexical && lexical.lexicalClass;
+            addCandidate({ kind: cls === 'arabized' || cls === 'loanword' ? cls : 'unknown',
+              root: null, displayRoot: null, lemma: lexical && lexical.lemma ? lexical.lemma : null,
+              form: a.orig, normalizedForm: a.norm, pattern: lexical && lexical.pattern ? lexical.pattern : null,
+              posCodes: lexical && lexical.posCodes ? lexical.posCodes.slice() : [],
+              posMethod: lexical && lexical.posCodes && lexical.posCodes.length ? 'source-backed' : 'unknown',
+              posEvidence: lexical && lexical.posCodes && lexical.posCodes.length ? 'سجل Phase 9 المعجمي' : 'لا قسم كلام مثبت',
+              posConfidence: lexical && lexical.posCodes && lexical.posCodes.length ? 85 : 0,
+              confidence: { score: 0, level: 'لا تحليل', basis: 'لا مرشح موثوق؛ لا تحليل قسري' },
+              status: 'unknown', method: 'unknown',
+              evidence: [{ field: 'root', method: 'unknown', source: 'المحلل والسجل المعجمي',
+                detail: cls === 'arabized' || cls === 'loanword' ? 'تصنيف معرّب/دخيل مسجل بلا جذر مفروض' : 'مش متعرّف عليها؛ لا جذر مخترع' }] });
+          }
+          candidates.sort(function (x, y) {
+            var xp = x.status === 'primary' || x.status === 'unknown' ? 0 : 1, yp = y.status === 'primary' || y.status === 'unknown' ? 0 : 1;
+            return xp - yp || y.confidence.score - x.confidence.score;
+          });
+          candidates.forEach(function (c, i) { c.rank = i + 1; });
+          return { schemaVersion: 1, form: a.orig, normalizedForm: a.norm,
+            status: candidates[0].status === 'unknown' ? 'unknown' : candidates.length > 1 ? 'ambiguous' : 'analyzed',
+            lexicalRecord: lexical ? { id: lexical.id, exact: lexicalExact, alVariant: lexicalAlVariant,
+              lexicalClass: lexical.lexicalClass, frequency: lexical.frequency,
+              firstVerse: lexical.evidence && lexical.evidence.firstVerse ? lexical.evidence.firstVerse : null,
+              sources: lexical.source || [] } : null,
+            candidates: candidates };
+        }
+
         /* خط الأنابيب كاملًا: (٠) ضمير منفصل ← unknown؛ (١) حرف ←
            particle؛ وفي (٠) و(١) تُجرَّب أولًا الإنقاذ بالألفاظ
            (analyzerLemmaRescue) فتُحلَّل الكلمة الحقيقية كلمةً
@@ -7145,7 +7509,7 @@
            (التقطيع والجذر والوزن والنوع). كل جذر يحمل root
            (للعرض) وrecorded (للرابط — قد يختلفان في الحرف
            الأخير فقط) وvia وweight (وزن أول كلمة في المجموعة). */
-        function analyzeText(text, wordIndex, rootIndex, lemmaMap) {
+        function analyzeText(text, wordIndex, rootIndex, lemmaMap, lexicalByNorm) {
           var tokens = analyzerTokenize(text);
           var groups = {};
           var order = [];
@@ -7156,6 +7520,8 @@
           var analyses = [];
           tokens.forEach(function (pair) {
             var a = analyzerAnalyzeWord(pair, wordIndex, rootIndex, lemmaMap);
+            a.morphology = morphologyAnalyzeWord(a, lemmaMap,
+              lexicalByNorm ? lexicalByNorm[a.norm] || null : null);
             analyses.push(a);
             if (a.kind === 'particle') {
               if (!particlesSeen[a.orig]) { particlesSeen[a.orig] = true; particles.push(a.orig); }
@@ -7414,10 +7780,10 @@
           }
           analyzerStatus.hidden = false;
           analyzerStatus.textContent = 'جارٍ تحميل فهرس الكلمات…';
-          Promise.all([loadWordIndex(), loadAnalyzerLemmas()]).then(function (loaded) {
+          Promise.all([loadWordIndex(), loadAnalyzerLemmas(), loadMorphologyLexical(text)]).then(function (loaded) {
             analyzerStatus.hidden = true;
             buildAnalyzerRootIndex();
-            var result = analyzeText(text, loaded[0], analyzerRootIndex, loaded[1]);
+            var result = analyzeText(text, loaded[0], analyzerRootIndex, loaded[1], loaded[2]);
             renderAnalyzerResults(result);
             analyzerResults.hidden = false;
             analyzerResults.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -7426,6 +7792,104 @@
             analyzerError.hidden = false;
             analyzerError.textContent = 'تعذّر تحميل فهرس الكلمات — تحقق من الاتصال بالإنترنت ثم حاول مرة أخرى.';
           });
+        }
+
+        /* Phase 10: جلب سجلات Phase 9 المعجمية لصيغ النص فقط،
+           كسولًا عند ضغط «حلّل»؛ الشظايا نفسها المستعملة في
+           صفحة الكلمة وتُحفَظ في الذاكرة. فشل أي شظية يعني
+           غياب دليل معجمي لتلك الصيغة، لا فشل التحليل. */
+        function loadMorphologyLexical(text) {
+          var tokens = analyzerTokenize(text);
+          var wanted = {};
+          tokens.forEach(function (pair) {
+            var key = pair.norm;
+            if (!key) return;
+            wanted[key] = [key];
+            if (key.indexOf('ال') === 0 && key.length > 2) wanted[key].push(key.slice(2));
+            else wanted[key].push('ال' + key);
+          });
+          var shards = {};
+          Object.keys(wanted).forEach(function (key) {
+            wanted[key].forEach(function (cand) { shards[cand.slice(0, 2)] = true; });
+          });
+          return Promise.all(Object.keys(shards).map(function (shard) {
+            return loadLexicalShard(shard).then(function (map) { return { shard: shard, map: map }; });
+          })).then(function (loaded) {
+            var byShard = {};
+            loaded.forEach(function (x) { byShard[x.shard] = x.map; });
+            var out = {};
+            Object.keys(wanted).forEach(function (key) {
+              for (var i = 0; i < wanted[key].length; i++) {
+                var cand = wanted[key][i];
+                var map = byShard[cand.slice(0, 2)];
+                if (map && map[cand]) { out[key] = map[cand]; break; }
+              }
+            });
+            return out;
+          }).catch(function () { return {}; });
+        }
+
+        function renderMorphologyDetails(a) {
+          var morph = a.morphology;
+          if (!morph || !morph.candidates || !morph.candidates.length) return null;
+          var details = el('details', 'morphology-details');
+          details.appendChild(el('summary', '', 'التحليل الصرفي المفصل' +
+            (morph.candidates.length > 1 ? ' — ' + morph.candidates.length + ' احتمالات مرتبة' : '')));
+          var featureLabels = { pos: 'قسم الكلام', gender: 'الجنس', number: 'العدد', person: 'الشخص',
+            tense: 'الزمن', voice: 'البناء/المفعولية', case: 'الإعراب', mood: 'صيغة الفعل', definiteness: 'التعريف' };
+          morph.candidates.forEach(function (c) {
+            var box = el('div', 'morphology-candidate');
+            var title = 'احتمال ' + c.rank + ': ';
+            if (c.kind === 'root') title += 'جذر ' + (c.displayRoot || c.root);
+            else if (c.kind === 'particle') title += 'حرف بلا جذر';
+            else if (c.kind === 'pronoun') title += 'ضمير بلا جذر';
+            else if (c.kind === 'arabized' || c.kind === 'loanword') title += 'معرّب/دخيل بلا جذر مفروض';
+            else title += 'لا تحليل موثوق — مش متأكد';
+            title += ' — ثقة منهجية ' + c.confidence.score + '/100 (' + c.confidence.level + ')';
+            box.appendChild(el('div', 'morphology-candidate-title', title));
+            var seg = c.segmentation || {};
+            var segText = [].concat(seg.prefixes || [], [seg.stem || a.norm], seg.suffixes || []).join(' | ');
+            var lines = [
+              ['اللمّة', c.lemma || 'غير مسجلة'],
+              ['الوزن', c.pattern || 'مش متأكد'],
+              ['التقطيع', segText],
+              ['الزيادات الداخلية', seg.infixes && seg.infixes.length
+                ? seg.infixes.map(function (x) { return x.text; }).join('، ') : 'لا زيادة داخلية مثبتة بالمحاذاة'],
+              ['تصنيف الجذر', c.rootClass && c.rootClass.classes.length
+                ? c.rootClass.lengthClass + ' — ' + c.rootClass.classes.join('، ') : 'لا جذر']
+            ];
+            var grid = el('div', 'morphology-features');
+            lines.forEach(function (line) {
+              var item = el('span', 'morphology-feature');
+              item.appendChild(el('span', 'meta-label', line[0] + ': '));
+              item.appendChild(document.createTextNode(line[1]));
+              grid.appendChild(item);
+            });
+            Object.keys(featureLabels).forEach(function (key) {
+              var f = c.features && c.features[key];
+              var item = el('span', 'morphology-feature');
+              item.appendChild(el('span', 'meta-label', featureLabels[key] + ': '));
+              item.appendChild(document.createTextNode(f && f.value ? f.value : 'غير محسوم'));
+              grid.appendChild(item);
+            });
+            box.appendChild(grid);
+            var evidence = el('ul', 'morphology-evidence');
+            (c.evidence || []).forEach(function (e) {
+              evidence.appendChild(el('li', '', e.field + ': ' + e.detail + ' — ' + e.source + ' (' + e.method + ')'));
+            });
+            Object.keys(featureLabels).forEach(function (key) {
+              var f = c.features && c.features[key];
+              if (f && f.value) evidence.appendChild(el('li', '', featureLabels[key] + ': ' + f.evidence + ' (' + f.method + ')'));
+            });
+            evidence.appendChild(el('li', '', 'الثقة: ' + c.confidence.basis));
+            if (morph.lexicalRecord && morph.lexicalRecord.firstVerse) {
+              evidence.appendChild(el('li', '', 'شاهد السجل المعجمي: أول ورود ' + morph.lexicalRecord.firstVerse +
+                (morph.lexicalRecord.frequency != null ? '، تكرار الصيغة ' + morph.lexicalRecord.frequency : '')));
+            }
+            box.appendChild(evidence);
+            details.appendChild(box);
+          });
+          return details;
         }
 
         function renderAnalyzerResults(result) {
@@ -7447,7 +7911,7 @@
           analyzerWordsEl.appendChild(el('h3', 'section-title', 'تحليل الكلمات'));
           var unknownList = [];
           analyses.forEach(function (a) {
-            if (a.kind === 'unknown') { unknownList.push(a.orig); return; }
+            if (a.kind === 'unknown') unknownList.push(a.orig);
             var card = el('div', 'analyzer-word');
             /* عنوان الكلمة زر يفتح صفحة الكلمة (المرحلة 3) — بنفس
                الصيغة المعروضة كما كتبها المستخدم. */
@@ -7495,6 +7959,8 @@
               meta.appendChild(el('span', 'analyzer-word-meta-item analyzer-word-uncertain', 'مش متأكد'));
             }
             card.appendChild(meta);
+            var morphDetails = renderMorphologyDetails(a);
+            if (morphDetails) card.appendChild(morphDetails);
             analyzerWordsEl.appendChild(card);
           });
           if (unknownList.length) {

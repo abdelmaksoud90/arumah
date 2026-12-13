@@ -2111,8 +2111,8 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     if (sw.includes('data/meanings.json')) {
       errors.push(`${mWhere}: data/meanings.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!sw.includes('arumah-static-v58')) {
-      errors.push(`${mWhere}: Service Worker ليس v58 — لازم v58 بعد Phase 9 (Lexical Database)`);
+    if (!sw.includes('arumah-static-v59')) {
+      errors.push(`${mWhere}: Service Worker ليس v59 — لازم v59 بعد Phase 10 (Morphology Engine)`);
     }
   } catch (e) {
     errors.push(`${mWhere}: تعذّر فحص واجهة المعاني/التوثيق (${e.message})`);
@@ -2274,7 +2274,12 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
       ['id="analyzerNote"', 'سطر التغطية الديناميكي «analyzerNote»'],
       ['function loadAnalyzerLemmas', 'دالة loadAnalyzerLemmas (جلب كسول لخريطة الألفاظ)'],
       ["fetch('data/analyzer-lemmas.json')", 'تحميل data/analyzer-lemmas.json'],
-      ['analyzeText(text, loaded[0], analyzerRootIndex, loaded[1])', 'تمرير خريطة الألفاظ وسيطًا رابعًا لـ analyzeText في runAnalysis'],
+      ['analyzeText(text, loaded[0], analyzerRootIndex, loaded[1], loaded[2])', 'تمرير خريطة الألفاظ والسجل المعجمي لـ analyzeText في runAnalysis'],
+      ['function morphologyAnalyzeWord', 'محرك الصرف المنظم Phase 10'],
+      ['function loadMorphologyLexical', 'جلب سجلات Phase 9 كسولًا لتحليل النص'],
+      ['function renderMorphologyDetails', 'عرض التحليل الصرفي المفصل'],
+      ['التحليل الصرفي المفصل', 'عنوان التحليل الصرفي المفصل'],
+      ['لا تحليل قسري', 'قاعدة عدم فرض تحليل على المجهول'],
       ['analyzer-word', 'بطاقة الكلمة الواحدة «analyzer-word»'],
       ['analyzer-seg-pre', 'لون السوابق في التقطيع'],
       ['analyzer-seg-stem', 'لون الجذع في التقطيع'],
@@ -2327,8 +2332,8 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
     if (swjs.includes('data/analyzer-lemmas.json')) {
       errors.push(`${anWhere}: data/analyzer-lemmas.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!swjs.includes('arumah-static-v58')) {
-      errors.push(`${anWhere}: Service Worker ليس v58 — لازم v58 بعد Phase 9 (Lexical Database)`);
+    if (!swjs.includes('arumah-static-v59')) {
+      errors.push(`${anWhere}: Service Worker ليس v59 — لازم v59 بعد Phase 10 (Morphology Engine)`);
     }
   } catch (e) {
     errors.push(`${anWhere}: تعذّر فحص واجهة/نواة المحلل في index.html (${e.message})`);
