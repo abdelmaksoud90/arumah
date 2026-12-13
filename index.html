@@ -1062,6 +1062,23 @@
       }
       .dictionary-root-btn:hover, .dictionary-root-btn:focus-visible { border-color: var(--brown); }
       .word-dictionary { margin-top: 22px; }
+      /* المقارنة بين المعاجم Phase 18: حضور وتقاطع مقيس
+         وإضافات منفردة وخلافات معروضة — بلا حكم اتفاق. */
+      #crossDictionaryWrap[hidden] { display: none; }
+      .cross-dictionary-card {
+        margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--line);
+        border-radius: 12px; background: var(--surface);
+      }
+      .cross-dictionary-head { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: var(--text-strong); overflow-wrap: break-word; }
+      .cross-presence { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+      .cross-chip {
+        border: 1px solid var(--line-strong); border-radius: 999px;
+        padding: 1px 10px; font-size: 13.5px; color: var(--muted);
+        overflow-wrap: break-word;
+      }
+      .cross-chip.is-present { color: var(--brown-deep); border-color: var(--brown); }
+      .cross-line { margin: 6px 0; font-size: 14.5px; line-height: 1.9; color: var(--text); overflow-wrap: break-word; }
+      .cross-note { margin: 6px 0; font-size: 13.5px; line-height: 1.9; color: var(--muted); overflow-wrap: break-word; }
       .examples-list {
         margin: 0;
         padding: 0;
@@ -2500,6 +2517,13 @@
           <p class="lexicons-badge-wrap"><span class="meta-pill">موثّق من المصادر</span></p>
           <p class="verses-loading" id="lexiconsLoading" hidden>جارٍ تحميل المعاجم…</p>
           <div id="dictionarySummary" hidden></div>
+          <!-- المقارنة بين المعاجم Phase 18: نفس الجذر عبر الكتب —
+               حضور وتقاطع مقيس بطريقة معلنة وإضافات منفردة
+               وخلافات معروضة بطرفيها، لا تُخفى ولا تُخترع. -->
+          <div id="crossDictionaryWrap" hidden>
+            <h4 class="lexicon-en-title">المقارنة بين المعاجم</h4>
+            <div id="crossDictionaryList"></div>
+          </div>
           <div class="senses-list" id="rootLexicons"></div>
           <div id="rootLexiconsEnglish" hidden>
             <h4 class="lexicon-en-title">ترجمة إنجليزي</h4>
@@ -5252,6 +5276,166 @@
         }
         /* DICTIONARY-END */
 
+        /* CROSS-DICTIONARY-START */
+        /* المقارنة بين المعاجم Phase 18: شظية data/comparison/
+           بحرف الجذر الأول تُجلب كسولًا عند فتح الجذر فقط.
+           التقاطع مقيس بطريقة معلنة في البيانات (كلمات محتوى
+           وجاكار) لا حكم اتفاق علمي؛ الإضافات المنفردة لفظية
+           بالطريقة نفسها؛ الخلافات الموثقة والاختلاف الظاهري
+           معروضة بطرفيها — لا تُخفى ولا تُخترع. فشل الجلب =
+           إخفاء القسم بهدوء بلا معلومة مخترعة. */
+        var comparisonShardCache = {};
+        function loadComparisonShard(letter) {
+          if (!letter) return Promise.resolve(null);
+          if (!comparisonShardCache[letter]) {
+            comparisonShardCache[letter] =
+              fetch('data/comparison/' + encodeURIComponent(letter) + '.json')
+                .then(function (r) { if (!r.ok) throw new Error('comparison shard'); return r.json(); })
+                .then(function (j) {
+                  var map = {};
+                  (j.roots || []).forEach(function (rec) { map[rec.root] = rec; });
+                  return { map: map, meta: j.meta || {} };
+                })
+                .catch(function () { return null; });
+          }
+          return comparisonShardCache[letter];
+        }
+        function crossBookShort(meta, bookId) {
+          var books = (meta && meta.books) || [];
+          for (var i = 0; i < books.length; i++) {
+            if (books[i].id === bookId) return books[i].short;
+          }
+          return bookId;
+        }
+        function crossPct(v) {
+          return v == null ? 'غير مقيس' : Math.round(v * 1000) / 10 + '٪';
+        }
+        function renderCrossDictionary(record, meta) {
+          var wrap = document.getElementById('crossDictionaryWrap');
+          var list = document.getElementById('crossDictionaryList');
+          if (!wrap || !list || !record) return;
+          list.innerHTML = '';
+          var card = el('div', 'cross-dictionary-card');
+          card.appendChild(el('p', 'cross-dictionary-head',
+            'نفس الجذر عبر المعاجم — تقاطع مقيس بطريقة معلنة، لا حكم اتفاق'));
+          if (record.emptyNote) {
+            card.appendChild(el('p', 'cross-note', record.emptyNote));
+          }
+          var presence = el('div', 'cross-presence');
+          (record.presence || []).forEach(function (p) {
+            var chip = el('span', 'cross-chip' + (p.present ? ' is-present' : ''),
+              crossBookShort(meta, p.bookId) + (p.present ? ' ✓' : ' — بلا مدخل مسجل عندنا'));
+            presence.appendChild(chip);
+          });
+          card.appendChild(presence);
+          card.appendChild(el('p', 'cross-note',
+            'الحضور في مقتطفاتنا الحالية (أفضل 4 كتب عربية لكل جذر + الإنجليزي)؛ ' +
+            'غياب كتاب هنا لا يعني غياب مدخله في الكتاب نفسه.'));
+          if ((record.definitionPairs || []).length) {
+            card.appendChild(el('p', 'dictionary-label', 'تقاطع التعريفات المستخرجة (جاكار كلمات المحتوى):'));
+            record.definitionPairs.forEach(function (p) {
+              var line = crossBookShort(meta, p.books[0]) + ' × ' + crossBookShort(meta, p.books[1]) +
+                ': تقاطع مقيس ' + crossPct(p.jaccard) +
+                ' (مشتركة ' + p.sharedCount + ' من ' + p.unionCount + ')' +
+                (p.sharedWords.length ? ' — المشتركة: ' + p.sharedWords.join('، ') : ' — بلا كلمة محتوى مشتركة');
+              card.appendChild(el('p', 'cross-line', line));
+            });
+          } else if (record.status === 'compared') {
+            card.appendChild(el('p', 'cross-note',
+              'مقارنة التعريفات غير متاحة: أقل من تعريفين مستخرجين بقاعدة صريحة لهذا الجذر — لا اتفاق مخترع.'));
+          }
+          if ((record.excerptPairs || []).length) {
+            card.appendChild(el('p', 'dictionary-label', 'تقاطع مفردات المقتطفات كما هي مخزنة (مقصوصة عند 400 حرف):'));
+            record.excerptPairs.forEach(function (p) {
+              var line = crossBookShort(meta, p.books[0]) + ' × ' + crossBookShort(meta, p.books[1]) +
+                ': ' + crossPct(p.jaccard) + ' (مشتركة ' + p.sharedCount + ' من ' + p.unionCount + ')' +
+                (p.sharedWords.length ? ' — منها: ' + p.sharedWords.join('، ') : '');
+              card.appendChild(el('p', 'cross-line', line));
+            });
+          }
+          if ((record.uniqueAdditions || []).length) {
+            card.appendChild(el('p', 'dictionary-label', 'إضافات منفردة بالطريقة المعلنة (لفظية، لا ادعاء معنى فريد):'));
+            record.uniqueAdditions.forEach(function (u) {
+              var parts = [];
+              if (u.uniqueDefinitionWords.length) {
+                parts.push('كلمات تعريف منفردة: ' + u.uniqueDefinitionWords.join('، '));
+              }
+              if (u.uniqueExcerptWordCount) {
+                parts.push('كلمات محتوى منفردة في المقتطف: ' + u.uniqueExcerptWordCount +
+                  (u.uniqueExcerptWords.length ? ' (منها: ' + u.uniqueExcerptWords.join('، ') + ')' : ''));
+              }
+              card.appendChild(el('p', 'cross-line',
+                crossBookShort(meta, u.bookId) + ' — ' + parts.join(' · ')));
+              if (u.definition) {
+                var def = el('p', 'dictionary-definition');
+                def.appendChild(el('span', 'dictionary-label', 'تعريفه الحرفي المستخرج: '));
+                def.appendChild(document.createTextNode(u.definition));
+                applyBidi(def, u.definition);
+                card.appendChild(def);
+              }
+              (u.uniqueMarkers || []).forEach(function (m) {
+                var p = el('p', 'dictionary-example');
+                p.appendChild(el('span', 'dictionary-label',
+                  'شاهد بعلامة لا عند غيره (' + m.marker + '): '));
+                p.appendChild(document.createTextNode(m.text + (m.truncated ? '…' : '')));
+                applyBidi(p, m.text);
+                card.appendChild(p);
+              });
+            });
+          }
+          if ((record.disagreements || []).length) {
+            card.appendChild(el('p', 'dictionary-label', 'الخلافات والاختلافات — معروضة لا مخفية:'));
+            record.disagreements.forEach(function (d) {
+              if (d.kind === 'apparent-definition-difference') {
+                card.appendChild(el('p', 'cross-line',
+                  'اختلاف ظاهري يحتاج مراجعة بين ' + crossBookShort(meta, d.books[0]) +
+                  ' و' + crossBookShort(meta, d.books[1]) + ' — ' + d.note));
+                (d.definitions || []).forEach(function (text, i) {
+                  var def = el('p', 'dictionary-definition');
+                  def.appendChild(el('span', 'dictionary-label',
+                    crossBookShort(meta, d.books[i]) + ': '));
+                  def.appendChild(document.createTextNode(text));
+                  applyBidi(def, text);
+                  card.appendChild(def);
+                });
+              } else {
+                var label = DICTIONARY_RELATION_LABELS[d.kind] || d.kind;
+                var p = el('p', 'cross-line', label + ': ' + d.targetText +
+                  (d.note ? ' — ' + d.note : ''));
+                card.appendChild(p);
+                var src = d.sources;
+                if (src && !Array.isArray(src)) {
+                  var bits = [];
+                  if (src.corpus) bits.push(src.corpus);
+                  if (src.dictionaries) bits.push(src.dictionaries);
+                  if (bits.length) card.appendChild(el('p', 'cross-note', 'المصادر: ' + bits.join(' · ')));
+                } else if (Array.isArray(src)) {
+                  src.forEach(function (s) {
+                    if (s && s.evidenceSnippet) {
+                      card.appendChild(el('p', 'cross-note',
+                        (s.book || 'مصدر') + ' — الدليل: «' + s.evidenceSnippet + '»'));
+                    }
+                  });
+                }
+              }
+            });
+          }
+          list.appendChild(card);
+          var lxSection = document.getElementById('lexiconsSection');
+          if (lxSection) lxSection.hidden = false;
+          wrap.hidden = false;
+        }
+        function loadCrossDictionary(entry) {
+          var d = entry.data;
+          var hyphenated = (d.letters || []).join('-');
+          loadComparisonShard((d.letters || [])[0]).then(function (shard) {
+            if (!currentRootEntry || currentRootEntry.data !== d || !shard) return;
+            var record = shard.map[hyphenated];
+            if (record) renderCrossDictionary(record, shard.meta);
+          });
+        }
+        /* CROSS-DICTIONARY-END */
+
         /* المشتقات (data/derivatives/): نفس نمط المعاجم الكسول —
            فهرس data/derivatives/index.json عند فتح أول جذر له
            مشتقات، وملف الحرف عند فتح أول جذر منه، لا مع الصفحة
@@ -6061,8 +6245,13 @@
           document.getElementById('dictionarySummary').hidden = true;
           document.getElementById('dictionaryLemmaWrap').hidden = true;
           document.getElementById('dictionaryXrefWrap').hidden = true;
+          document.getElementById('crossDictionaryWrap').hidden = true;
+          document.getElementById('crossDictionaryList').innerHTML = '';
           lxLoading.hidden = true;
           lxSection.hidden = true;
+          /* المقارنة بين المعاجم Phase 18: شظية كسولة مستقلة،
+             تظهر حتى لو فشل جلب شظية المداخل. */
+          loadCrossDictionary(entry);
           loadLexiconsIndex().then(function (idx) {
             if (!currentRootEntry || currentRootEntry.data !== d) return;
             if (!idx || !idx.roots) { profile.setLexicons('unknown'); return; }

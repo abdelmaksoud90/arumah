@@ -140,7 +140,7 @@ for (const marker of ['derivationSection', 'شجرة الاشتقاق', 'wordDer
   check(html.includes(marker), 'علامة واجهة الاشتقاق: ' + marker);
 }
 const sw = readFileSync(join(ROOT, 'sw.js'), 'utf8');
-check(sw.includes('arumah-static-v66'), 'SW v66');
+check(sw.includes('arumah-static-v67'), 'SW v67');
 check(!sw.includes('data/derivation'), 'شظايا الاشتقاق غير محفوظة مسبقًا — كسولة فقط');
 
 console.log('test-derivation: ' + passed + '/' + (passed + failed));

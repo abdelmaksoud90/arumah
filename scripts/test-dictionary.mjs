@@ -2,7 +2,7 @@
 // Independent checks over data/dictionary + data/lexicons + UI markers:
 // entry completeness, quotation substring proof, source attribution,
 // governing order, explicit null edition/volume/page, cross-reference
-// resolution, lemma entries, bare-root empty state, SW v66 lazy shards.
+// resolution, lemma entries, bare-root empty state, SW v67 lazy shards.
 import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -127,7 +127,7 @@ check((html.match(/fetch\('data\/dictionary\//g) || []).length === 1,
   'جلب شظية المعاجم في موضع كسول واحد فقط');
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = readFileSync(join(ROOT, swFile), 'utf8');
-  check(sw.includes('arumah-static-v66'), swFile + ' على v66');
+  check(sw.includes('arumah-static-v67'), swFile + ' على v67');
   check(!sw.includes('data/dictionary'), swFile + ' لا يحفظ شظايا المعاجم مسبقًا');
 }
 
