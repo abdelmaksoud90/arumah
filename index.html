@@ -2457,6 +2457,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20c4-1 5-4 5-8V5"></path><path d="M14 20c4-1 5-4 5-8V5"></path><circle cx="5" cy="5" r="1.4"></circle><circle cx="14" cy="5" r="1.4"></circle></svg>
             التشكيل
           </button>
+          <button type="button" class="browse-btn" id="sentAnBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h10"></path><path d="M4 18h13"></path><circle cx="19" cy="12" r="2"></circle></svg>
+            محلل الجمل
+          </button>
           <button type="button" class="browse-btn" id="weightsBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M7 7l-2.5 6a2.5 2.5 0 0 0 5 0L7 7z"></path><path d="M17 7l-2.5 6a2.5 2.5 0 0 0 5 0L17 7z"></path></svg>
             الأوزان
@@ -3007,6 +3011,26 @@
         <div id="diacAmbiguity"></div>
       </section>
 
+      <section class="corpus-view" id="sentAnView" hidden aria-labelledby="sentAnTitle">
+        <div class="view-head">
+          <button type="button" class="back-btn" data-go-home>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            رجوع إلى الرئيسية
+          </button>
+        </div>
+        <h2 class="view-title" id="sentAnTitle">محلل الجمل</h2>
+        <p class="view-sub">الصق جملة فيُحلَّل كل توكن فيها بمحركات أرومة القائمة: الجذر واللمّة والوزن وقسم الكلام والصرف والتشكيل المسجل والمعنى الموثق حيث سُجّل، كل حقل بحالته ومصدره وثقته المنهجية، والالتباس معلن بكل مرشحيه. الوظيفة النحوية والعلاقات التبعية غير مدعومة صراحة بصفر سجلات، فلا إعراب سياقي مخترع، وغير المعروف يبقى غير معروف بلا جذر قسري</p>
+        <textarea class="analyzer-input" id="sentAnInput" rows="3" placeholder="الصق جملة عربية — مثال: كتب الطالب الدرس في المكتبة" aria-label="الجملة المراد تحليلها"></textarea>
+        <div class="analyzer-actions">
+          <button type="button" class="download-btn" id="sentAnRunBtn">حلّل الجملة</button>
+        </div>
+        <p class="analyzer-status" id="sentAnStatus" hidden>جارٍ تحميل سجل محلل الجمل…</p>
+        <p class="analyzer-error" id="sentAnError" hidden></p>
+        <div id="sentAnResult"></div>
+        <div id="sentAnStats"></div>
+        <div id="sentAnErrors"></div>
+      </section>
+
       <section class="weights-view" id="weightsView" hidden aria-labelledby="weightsTitle">
         <div class="view-head">
           <button type="button" class="back-btn" data-go-home>
@@ -3277,6 +3301,15 @@
         var diacResultEl = document.getElementById('diacResult');
         var diacStatsEl = document.getElementById('diacStats');
         var diacAmbiguityEl = document.getElementById('diacAmbiguity');
+        var sentAnView = document.getElementById('sentAnView');
+        var sentAnBtn = document.getElementById('sentAnBtn');
+        var sentAnInput = document.getElementById('sentAnInput');
+        var sentAnRunBtn = document.getElementById('sentAnRunBtn');
+        var sentAnStatus = document.getElementById('sentAnStatus');
+        var sentAnError = document.getElementById('sentAnError');
+        var sentAnResultEl = document.getElementById('sentAnResult');
+        var sentAnStatsEl = document.getElementById('sentAnStats');
+        var sentAnErrorsEl = document.getElementById('sentAnErrors');
         var compareSelectA = document.getElementById('compareSelectA');
         var compareSelectB = document.getElementById('compareSelectB');
         var compareGrid = document.getElementById('compareGrid');
@@ -3886,6 +3919,7 @@
           nlpView.hidden = view !== nlpView;
           syntaxView.hidden = view !== syntaxView;
           diacView.hidden = view !== diacView;
+          sentAnView.hidden = view !== sentAnView;
           weightsView.hidden = view !== weightsView;
           docsView.hidden = view !== docsView;
           aboutView.hidden = view !== aboutView;
@@ -6921,7 +6955,7 @@
         }
 
         function anyViewOpen() {
-          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !classicalView.hidden || !verificationView.hidden || !nlpView.hidden || !syntaxView.hidden || !diacView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
+          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !classicalView.hidden || !verificationView.hidden || !nlpView.hidden || !syntaxView.hidden || !diacView.hidden || !sentAnView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
         }
 
         /* صفحتا عن المشروع والمصادر */
@@ -12281,6 +12315,199 @@
           ap.appendChild(details);
           diacAmbiguityEl.appendChild(ap);
         }
+        /* ——— محلل الجمل (Phase 26) ——— */
+        /* تحليل كل توكن بمحركات أرومة القائمة؛ النحو الوظيفي
+           والتبعي غير مدعوم صراحة، والمعنى موثق حيث سُجّل فقط. */
+        var sentAnIndexPromise = null;
+        var sentAnIndexData = null;
+        function loadSentAnIndex() {
+          if (sentAnIndexData) return Promise.resolve(sentAnIndexData);
+          if (sentAnIndexPromise) return sentAnIndexPromise;
+          sentAnIndexPromise = fetch('data/sentence-analyzer/index.json').then(function (res) {
+            if (!res.ok) throw new Error('sentence analyzer index ' + res.status);
+            return res.json();
+          }).then(function (data) {
+            sentAnIndexData = data;
+            return data;
+          }).catch(function (err) { sentAnIndexPromise = null; throw err; });
+          return sentAnIndexPromise;
+        }
+        function openSentAn() {
+          showOnly(sentAnView);
+          window.scrollTo(0, 0);
+          sentAnError.hidden = true;
+          if (sentAnIndexData) return;
+          sentAnStatus.hidden = false;
+          loadSentAnIndex().then(function (data) {
+            sentAnStatus.hidden = true;
+            renderSentAnStats(data);
+          }).catch(function () {
+            sentAnStatus.hidden = true;
+            sentAnError.hidden = false;
+            sentAnError.textContent = 'تعذّر تحميل سجل محلل الجمل — تحقق من الاتصال ثم أعد فتح الصفحة.';
+          });
+        }
+        function renderSentAnStats(data) {
+          var meta = data.meta;
+          var inv = meta.inventory;
+          var acc = meta.accuracy;
+          sentAnStatsEl.innerHTML = '';
+          var sp = el('div', 'corpus-panel');
+          sp.appendChild(el('h3', 'corpus-panel-title', 'سجل محلل الجمل — الدقة والاكتمال المقيسان على آيات المصحف كجمل اختبار'));
+          sp.appendChild(el('p', 'corpus-note', meta.declaration));
+          sp.appendChild(el('p', 'corpus-note', meta.method));
+          sp.appendChild(corpusTable(['البند', 'المقيس'], [
+            ['جمل اختبار (آيات) / توكنات', corpusNum(inv.sentences) + ' / ' + corpusNum(inv.tokens)],
+            ['توكنات ذات جذر / حروف / مجهولة النوع',
+              corpusNum(inv.kinds.root) + ' / ' + corpusNum(inv.kinds.particle) + ' / ' + corpusNum(inv.kinds.unknown)],
+            ['جمل حُلّلت كاملة بلا مجهول', corpusNum(inv.versesFullyAnalyzed) + ' من ' + corpusNum(inv.sentences)],
+            ['دقة الجذر الأساسي ضد جذر السجل المعجمي',
+              corpusNum(acc.rootedMatchTokens) + ' / ' + corpusNum(acc.rootedComparedTokens) +
+              ' (' + corpusNum(acc.rootedMatchPct) + '%)'],
+            ['ذهب المحلل المسجل', corpusNum(acc.gold.correctDistinct) + ' / ' + corpusNum(acc.gold.coveredDistinct) +
+              ' — خاطئ ' + corpusNum(acc.gold.wrongDistinct) + '/' + corpusNum(acc.gold.wrongTokens) +
+              '، تجاوز حرف ' + corpusNum(acc.gold.particleOverrideDistinct) + '/' + corpusNum(acc.gold.particleOverrideTokens)],
+            ['تغطية المحلل المعروضة', corpusNum(acc.coveragePct) + '%'],
+            ['توكنات مجهولة التحليل', corpusNum(acc.unknownTokens) + ' (' + corpusNum(acc.unknownTokensPct) +
+              '%) على ' + corpusNum(acc.unknownDistinctForms) + ' صيغة'],
+            ['توكنات ملتبسة بأكثر من مرشح', corpusNum(acc.ambiguousTokens) + ' (' + corpusNum(acc.ambiguousTokensPct) + '%)']
+          ]));
+          var fieldLabels = { root: 'الجذر', lemma: 'اللمّة', pattern: 'الوزن', pos: 'قسم الكلام',
+            diac: 'مرشح تشكيل مسجل', diacAmbiguous: 'تشكيل ملتبس', meaning: 'معنى موثق مختصر',
+            confidence: 'ثقة منهجية موجبة', segmentation: 'تقطيع صرفي', evidence: 'سلسلة أدلة' };
+          sp.appendChild(corpusTable(['الحقل', 'توكنات حاضرة', 'النسبة'],
+            Object.keys(fieldLabels).map(function (k) {
+              var f = meta.completeness[k] || { tokens: 0, pct: 0 };
+              return [fieldLabels[k], corpusNum(f.tokens), corpusNum(f.pct) + '%'];
+            })));
+          sp.appendChild(corpusTable(['القدرة', 'الحالة', 'الطريقة'], meta.features.map(function (f) {
+            return [f.label, syntaxStatusLabel(f.status), f.method];
+          })));
+          sentAnStatsEl.appendChild(sp);
+
+          sentAnErrorsEl.innerHTML = '';
+          var ep = el('div', 'corpus-panel');
+          ep.appendChild(el('h3', 'corpus-panel-title', 'أصناف الخطأ والغياب المقيسة'));
+          ep.appendChild(corpusTable(['الصنف', 'توكنات', 'صيغ مختلفة'], meta.errorClasses.map(function (e) {
+            return [e.label, corpusNum(e.tokens), e.distinct == null ? 'غير مقيس بالصيغة' : corpusNum(e.distinct)];
+          })));
+          ep.appendChild(el('p', 'corpus-note', 'أعلى الصيغ المجهولة تكرارًا في جمل الاختبار: ' +
+            meta.topUnknown.map(function (u) { return u.form + ' (' + corpusNum(u.tokens) + ')'; }).join('، ')));
+          var details = el('details', 'corpus-methods');
+          details.appendChild(el('summary', '', 'الحدود المعلنة ومعايير الدخول'));
+          meta.limitations.forEach(function (t) { details.appendChild(el('p', 'corpus-note', t)); });
+          meta.entryCriteria.forEach(function (t) { details.appendChild(el('p', 'corpus-line', t)); });
+          ep.appendChild(details);
+          sentAnErrorsEl.appendChild(ep);
+        }
+        function runSentAn() {
+          var text = sentAnInput.value || '';
+          sentAnError.hidden = true;
+          if (!text.trim()) {
+            sentAnError.hidden = false;
+            sentAnError.textContent = 'الصق جملة عربية أولًا ثم اضغط «حلّل الجملة».';
+            return;
+          }
+          if (!ROOTS || !ROOTS.length) {
+            sentAnError.hidden = false;
+            sentAnError.textContent = 'بيانات الجذور لم تُحمَّل بعد — حدّث الصفحة ثم حاول مرة أخرى.';
+            return;
+          }
+          sentAnStatus.hidden = false;
+          sentAnStatus.textContent = 'جارٍ تحليل الجملة…';
+          var pairs = analyzerTokenize(text);
+          var diacJobs = pairs.map(function (p) {
+            if (!p.norm) return Promise.resolve(null);
+            return loadDiacShard(p.norm[0]).then(function (shard) {
+              return shard.records[p.norm] || null;
+            }).catch(function () { return null; });
+          });
+          Promise.all([loadWordIndex(), loadAnalyzerLemmas(), loadMorphologyLexical(text),
+            loadMeanings(), Promise.all(diacJobs)]).then(function (loaded) {
+            sentAnStatus.hidden = true;
+            buildAnalyzerRootIndex();
+            var result = analyzeText(text, loaded[0], analyzerRootIndex, loaded[1], loaded[2]);
+            var meaningByRoot = {};
+            if (loaded[3] && loaded[3].meanings) {
+              loaded[3].meanings.forEach(function (mm) { meaningByRoot[mm.root] = mm; });
+            }
+            var diacRecs = loaded[4];
+            sentAnResultEl.innerHTML = '';
+            var analyses = result.analyses || [];
+            var panel = el('div', 'corpus-panel');
+            panel.appendChild(el('h3', 'corpus-panel-title', 'تحليل جملتك — كل توكن بحقوله ومصدره'));
+            if (!analyses.length) {
+              panel.appendChild(el('p', 'corpus-note', 'لا توجد كلمات عربية في الجملة.'));
+              sentAnResultEl.appendChild(panel);
+              return;
+            }
+            var rooted = 0, particles = 0, unknown = 0, ambiguous = 0;
+            var rootSet = {};
+            analyses.forEach(function (a) {
+              var c = a.morphology.candidates[0];
+              if (c.root) { rooted++; rootSet[c.root] = true; }
+              if (a.kind === 'particle') particles++;
+              if (a.morphology.status === 'unknown') unknown++;
+              if (a.morphology.candidates.length > 1) ambiguous++;
+            });
+            panel.appendChild(el('p', 'corpus-note',
+              'ملخص الجملة: ' + corpusNum(analyses.length) + ' توكنًا — ذات جذر ' + corpusNum(rooted) +
+              '، حروف ' + corpusNum(particles) + '، مجهولة التحليل ' + corpusNum(unknown) +
+              '، ملتبسة ' + corpusNum(ambiguous) + '. الجذور الحاضرة: ' +
+              (Object.keys(rootSet).join('، ') || 'لا جذر') +
+              '. الوظيفة النحوية والتبعية غير مدعومة صراحة لكل توكن.'));
+            panel.appendChild(corpusTable(
+              ['التوكن كما كتبته', 'الجذر / النوع', 'اللمّة', 'الوزن', 'قسم الكلام', 'التشكيل المسجل', 'الثقة'],
+              analyses.map(function (a, i) {
+                var c = a.morphology.candidates[0];
+                var rec = diacRecs[i];
+                var diacText = rec && rec.candidates.length
+                  ? rec.candidates[0].form + (rec.candidates.length > 1
+                      ? ' (+' + corpusNum(rec.candidates.length - 1) + ' مرشح ملتبس)' : '')
+                  : 'غير مسجل';
+                return [a.orig,
+                  c.root || (a.kind === 'particle' ? 'حرف بلا جذر' : 'غير معروف — لا جذر قسري'),
+                  c.lemma || 'غير مسجلة',
+                  c.pattern || 'مش متأكد',
+                  (c.posCodes || []).map(function (code) { return MORPH_POS_LABELS[code] || code; }).join('، ') || 'غير مسجل',
+                  diacText,
+                  corpusNum(c.confidence.score) + '/100 (' + c.confidence.level + ')'];
+              })));
+            analyses.forEach(function (a, i) {
+              var c = a.morphology.candidates[0];
+              var rec = diacRecs[i];
+              var seg = c.segmentation || {};
+              var segText = [].concat(seg.prefixes || [], [seg.stem || a.norm], seg.suffixes || []).join(' | ');
+              var meaning = c.root && meaningByRoot[c.root] ? meaningByRoot[c.root] : null;
+              var alts = a.morphology.candidates.slice(1).map(function (x) {
+                return (x.root || x.kind) + ' (ثقة ' + corpusNum(x.confidence.score) + ')';
+              });
+              var lines = [
+                a.orig + ' — صرف: تقطيع ' + segText +
+                  (c.rootClass && c.rootClass.classes.length
+                    ? '؛ تصنيف الجذر ' + c.rootClass.lengthClass + ' ' + c.rootClass.classes.join('، ') : ''),
+                'تشكيل مسجل: ' + (rec && rec.candidates.length
+                  ? rec.candidates.map(function (x) { return x.form; }).join('، ') +
+                    (rec.candidates.length > 1 ? ' — ملتبس، الترتيب بالتكرار لا بالسياق' : '')
+                  : 'غير مسجل بلا تخمين'),
+                'معنى موثق: ' + (meaning && meaning.summary
+                  ? meaning.summary + (meaning.book ? ' (' + meaning.book + ')' : '')
+                  : 'لا معنى موثق مختصر مسجل لهذا الجذر'),
+                'نحو: الوظيفة والتبعية غير مدعومة صراحة — لا إعراب مخترع',
+                'مصدر/أدلة: ' + (c.evidence || []).map(function (e) {
+                    return e.field + ': ' + e.source + ' (' + e.method + ')';
+                  }).join('؛ ') + '؛ الثقة: ' + c.confidence.basis,
+                alts.length ? 'بدائل معلنة: ' + alts.join('، ') : 'لا بديل مسجل'
+              ];
+              lines.forEach(function (t) { panel.appendChild(el('p', 'corpus-line', t)); });
+            });
+            sentAnResultEl.appendChild(panel);
+          }).catch(function () {
+            sentAnStatus.hidden = true;
+            sentAnError.hidden = false;
+            sentAnError.textContent = 'تعذّر تحميل بيانات التحليل — تحقق من الاتصال ثم حاول مرة أخرى.';
+          });
+        }
         function corpusChips(items, type) {
           var wrap = el('div', 'corpus-chips');
           items.forEach(function (item) {
@@ -13522,6 +13749,8 @@
         syntaxBtn.addEventListener('click', openSyntax);
         diacBtn.addEventListener('click', openDiac);
         diacRunBtn.addEventListener('click', runDiac);
+        sentAnBtn.addEventListener('click', openSentAn);
+        sentAnRunBtn.addEventListener('click', runSentAn);
         nlpRunBtn.addEventListener('click', runNlp);
         corpusRunBtn.addEventListener('click', runCorpusSearch);
         corpusMoreBtn.addEventListener('click', renderCorpusMore);
