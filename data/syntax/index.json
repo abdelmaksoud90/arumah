@@ -1,0 +1,649 @@
+{
+ "meta": {
+  "phase": 24,
+  "name": "SYNTAX / NAHW",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-13T21:02:00.153Z",
+  "declaration": "طبقة نحوية مقيسة فوق قسم الكلام المسجل ومحرك الصرف القائم، مرتبطة بالجذر واللمّة والصرف — لا إعراب سياقي مخترع، ولا وظيفة نحوية أو علاقة تبعية أو شجرة جملة بلا مصدر موثق مرخّص.",
+  "inventory": {
+   "rawMorphologyFiles": 114,
+   "rawVerses": 6236,
+   "rawTokens": 77429,
+   "fields": [
+    "ar",
+    "gloss",
+    "lemma",
+    "pos",
+    "root",
+    "w"
+   ],
+   "fieldCounts": {
+    "ar": 77429,
+    "gloss": 77429,
+    "lemma": 77429,
+    "pos": 77429,
+    "root": 77429,
+    "w": 77429
+   },
+   "fieldNonEmpty": {
+    "ar": 77429,
+    "lemma": 74122,
+    "pos": 77429,
+    "root": 49967,
+    "w": 77429
+   },
+   "absentSyntaxFields": [
+    "head",
+    "deprel",
+    "dependency",
+    "grammaticalFunction",
+    "case",
+    "mood",
+    "tree",
+    "constituency"
+   ],
+   "absentSyntaxFieldRecords": 0,
+   "rootEmptyTokens": 27462,
+   "lemmaEmptyTokens": 3307,
+   "glossNonEmptyTokens": 0,
+   "distinctRawSurfaces": 18993,
+   "multiPosRawSurfaces": 377,
+   "licenseStatus": "Unknown للنسخة الرقمية (SRC-QURAN-CORPUS-DD) — Legacy-active، لا توسيع ولا ادعاء قانونية"
+  },
+  "features": [
+   {
+    "id": "irab-case",
+    "label": "الإعراب — حالة الاسم (Case)",
+    "status": "partial",
+    "method": "علامة حالة قاعدية في محرك الصرف القائم (المرحلة 10) من علامة آخر الرسم المشكول ونهايات الجمع/المثنى وحرف الجر السابق في التقطيع؛ ليست وظيفة نحوية سياقية، ولا ذهب إعراب لقياس الدقة.",
+    "measured": {
+     "engineFormsWithCase": 6340,
+     "engineFormsTotal": 17619,
+     "engineFormsPct": 35.98,
+     "rawNominalTokens": 31007,
+     "rawNominalFinalClusterVowel": 25344,
+     "rawNominalFinalClusterVowelPct": 81.74,
+     "rawNominalTanwinTokens": 8735,
+     "goldIrabRecords": 0,
+     "accuracy": null,
+     "note": "حضور علامة آخر ظاهرة قياس سطحي فقط؛ قد تكون لضمير لاحق أو بناء، فلا تُسمى حالة مؤكدة وحدها."
+    }
+   },
+   {
+    "id": "verb-mood",
+    "label": "إعراب الفعل — الصيغة (Mood)",
+    "status": "partial",
+    "method": "علامة صيغة قاعدية في محرك الصرف القائم من حركة آخر المضارع وثبوت النون؛ السكون ملتبس بين الجزم والأمر بلا سياق.",
+    "measured": {
+     "engineFormsWithMood": 1716,
+     "engineFormsTotal": 17619,
+     "engineFormsPct": 9.74,
+     "rawVerbTokens": 19356,
+     "rawVerbFinalClusterVowel": 12415,
+     "rawVerbFinalClusterVowelPct": 64.14,
+     "goldMoodRecords": 0,
+     "accuracy": null
+    }
+   },
+   {
+    "id": "particle-classes",
+    "label": "أصناف الحروف والأدوات",
+    "status": "supported",
+    "method": "وسم قسم الكلام المسجل في الخام الصرفي وتصنيفه الموحد في السجل المعجمي؛ الصنف المعجمي لا يحسم وظيفة كل موضع سياقيًا.",
+    "measured": {
+     "particleTags": 22,
+     "particleTokens": 17518,
+     "particleTokensPct": 22.62,
+     "particleForms": 229,
+     "particleFormsMultiPos": 40
+    }
+   },
+   {
+    "id": "pronoun-classes",
+    "label": "الضمائر والموصولات والإشارة",
+    "status": "supported",
+    "method": "وسم قسم الكلام المسجل PRON/REL/DEM وتصنيف السجل المعجمي؛ لا إحالة أو مرجع ضمير مدّعى.",
+    "measured": {
+     "pronounTags": 3,
+     "pronounTokens": 7681,
+     "pronounTokensPct": 9.92,
+     "pronounForms": 143,
+     "pronounFormsMultiPos": 11
+    }
+   },
+   {
+    "id": "pos-sequence",
+    "label": "بنية الجملة — تتابع أقسام الكلام المشاهد",
+    "status": "partial",
+    "method": "عدّ تتابع وسوم قسم الكلام داخل الآية كما سُجلت؛ تتابع مشاهد فقط، لا شجرة مكوّنات ولا علاقة رأس وتابع.",
+    "measured": {
+     "verses": 6236,
+     "tokens": 77429,
+     "verseTokenMin": 1,
+     "verseTokenMax": 128,
+     "verseTokenAvg": 12.42,
+     "adjacentPairs": 71193,
+     "distinctBigrams": 405,
+     "treeRecords": 0
+    }
+   },
+   {
+    "id": "grammatical-function",
+    "label": "الوظيفة النحوية (فاعل/مفعول/مبتدأ/خبر…)",
+    "status": "unsupported",
+    "method": "لا حقل وظيفة في الخام ولا مدونة إعراب موثقة مرخّصة على القرص؛ لا تُستنتج الوظيفة من قسم الكلام أو علامة الآخر وحدها.",
+    "measured": {
+     "records": 0
+    }
+   },
+   {
+    "id": "dependency-relations",
+    "label": "العلاقات بين الكلمات والتبعية",
+    "status": "unsupported",
+    "method": "لا حقل رأس أو نوع علاقة في الخام ولا مدونة تبعية موثقة مرخّصة؛ التتابع المجاور لا يُسمى علاقة نحوية.",
+    "measured": {
+     "records": 0
+    }
+   },
+   {
+    "id": "agreement",
+    "label": "المطابقة النحوية بين عناصر الجملة",
+    "status": "unsupported",
+    "method": "سمات الجنس والعدد والشخص الصرفية موجودة جزئيًا في محرك الصرف، لكن لا روابط مطابقة بين كلمات مسجلة؛ لا تُخترع علاقة من تشابه السمات.",
+    "measured": {
+     "records": 0
+    }
+   }
+  ],
+  "posDistribution": [
+   {
+    "tag": "N",
+    "code": "noun",
+    "label": "اسم",
+    "tokens": 25135,
+    "pct": 32.46
+   },
+   {
+    "tag": "V",
+    "code": "verb",
+    "label": "فعل",
+    "tokens": 19356,
+    "pct": 25
+   },
+   {
+    "tag": "P",
+    "code": "preposition",
+    "label": "حرف جر",
+    "tokens": 7679,
+    "pct": 9.92
+   },
+   {
+    "tag": "PN",
+    "code": "proper-noun",
+    "label": "علم",
+    "tokens": 3911,
+    "pct": 5.05
+   },
+   {
+    "tag": "REL",
+    "code": "relative-pronoun",
+    "label": "اسم موصول",
+    "tokens": 3321,
+    "pct": 4.29
+   },
+   {
+    "tag": "PRON",
+    "code": "pronoun",
+    "label": "ضمير",
+    "tokens": 3301,
+    "pct": 4.26
+   },
+   {
+    "tag": "NEG",
+    "code": "negation",
+    "label": "حرف نفي",
+    "tokens": 2643,
+    "pct": 3.41
+   },
+   {
+    "tag": "ACC",
+    "code": "accusative-particle",
+    "label": "حرف ناسخ",
+    "tokens": 2283,
+    "pct": 2.95
+   },
+   {
+    "tag": "ADJ",
+    "code": "adjective",
+    "label": "صفة",
+    "tokens": 1961,
+    "pct": 2.53
+   },
+   {
+    "tag": "T",
+    "code": "time-adverb",
+    "label": "ظرف زمان",
+    "tokens": 1166,
+    "pct": 1.51
+   },
+   {
+    "tag": "DEM",
+    "code": "demonstrative",
+    "label": "اسم إشارة",
+    "tokens": 1059,
+    "pct": 1.37
+   },
+   {
+    "tag": "COND",
+    "code": "conditional",
+    "label": "أداة شرط",
+    "tokens": 1048,
+    "pct": 1.35
+   },
+   {
+    "tag": "CONJ",
+    "code": "conjunction",
+    "label": "حرف عطف",
+    "tokens": 756,
+    "pct": 0.98
+   },
+   {
+    "tag": "SUB",
+    "code": "subordinating",
+    "label": "حرف مصدري",
+    "tokens": 680,
+    "pct": 0.88
+   },
+   {
+    "tag": "LOC",
+    "code": "place-adverb",
+    "label": "ظرف مكان",
+    "tokens": 669,
+    "pct": 0.86
+   },
+   {
+    "tag": "RES",
+    "code": "restriction",
+    "label": "أداة استثناء وحصر",
+    "tokens": 558,
+    "pct": 0.72
+   },
+   {
+    "tag": "INTG",
+    "code": "interrogative",
+    "label": "استفهام",
+    "tokens": 433,
+    "pct": 0.56
+   },
+   {
+    "tag": "CERT",
+    "code": "certainty",
+    "label": "حرف تحقيق",
+    "tokens": 414,
+    "pct": 0.53
+   },
+   {
+    "tag": "PRO",
+    "code": "prohibition",
+    "label": "حرف نهي",
+    "tokens": 327,
+    "pct": 0.42
+   },
+   {
+    "tag": "RET",
+    "code": "retraction",
+    "label": "حرف إضراب",
+    "tokens": 122,
+    "pct": 0.16
+   },
+   {
+    "tag": "EXP",
+    "code": "explanation-exp",
+    "label": "حرف تفسير (EXP في المصدر)",
+    "tokens": 104,
+    "pct": 0.13
+   },
+   {
+    "tag": "INC",
+    "code": "inceptive",
+    "label": "حرف استفتاح",
+    "tokens": 90,
+    "pct": 0.12
+   },
+   {
+    "tag": "EXL",
+    "code": "detail",
+    "label": "حرف تفصيل",
+    "tokens": 66,
+    "pct": 0.09
+   },
+   {
+    "tag": "AMD",
+    "code": "amendment",
+    "label": "حرف استدراك",
+    "tokens": 65,
+    "pct": 0.08
+   },
+   {
+    "tag": "INT",
+    "code": "interpretation-int",
+    "label": "حرف تفسير (INT في المصدر)",
+    "tokens": 47,
+    "pct": 0.06
+   },
+   {
+    "tag": "FUT",
+    "code": "future",
+    "label": "حرف استقبال",
+    "tokens": 42,
+    "pct": 0.05
+   },
+   {
+    "tag": "ANS",
+    "code": "answer",
+    "label": "حرف جواب",
+    "tokens": 40,
+    "pct": 0.05
+   },
+   {
+    "tag": "EXH",
+    "code": "exhortation",
+    "label": "حرف تحضيض",
+    "tokens": 40,
+    "pct": 0.05
+   },
+   {
+    "tag": "SUR",
+    "code": "surprise",
+    "label": "حرف مفاجأة",
+    "tokens": 35,
+    "pct": 0.05
+   },
+   {
+    "tag": "AVR",
+    "code": "aversion",
+    "label": "حرف ردع",
+    "tokens": 33,
+    "pct": 0.04
+   },
+   {
+    "tag": "INL",
+    "code": "quranic-initials",
+    "label": "حروف مقطعة",
+    "tokens": 30,
+    "pct": 0.04
+   },
+   {
+    "tag": "SUP",
+    "code": "supplemental",
+    "label": "حرف زائد",
+    "tokens": 13,
+    "pct": 0.02
+   },
+   {
+    "tag": "IMPN",
+    "code": "imperative-noun",
+    "label": "اسم فعل أمر",
+    "tokens": 2,
+    "pct": 0
+   }
+  ],
+  "topBigrams": [
+   {
+    "fromTag": "N",
+    "fromLabel": "اسم",
+    "toTag": "N",
+    "toLabel": "اسم",
+    "tokens": 6966
+   },
+   {
+    "fromTag": "V",
+    "fromLabel": "فعل",
+    "toTag": "N",
+    "toLabel": "اسم",
+    "tokens": 6206
+   },
+   {
+    "fromTag": "P",
+    "fromLabel": "حرف جر",
+    "toTag": "N",
+    "toLabel": "اسم",
+    "tokens": 5498
+   },
+   {
+    "fromTag": "N",
+    "fromLabel": "اسم",
+    "toTag": "V",
+    "toLabel": "فعل",
+    "tokens": 3804
+   },
+   {
+    "fromTag": "V",
+    "fromLabel": "فعل",
+    "toTag": "P",
+    "toLabel": "حرف جر",
+    "tokens": 3464
+   },
+   {
+    "fromTag": "REL",
+    "fromLabel": "اسم موصول",
+    "toTag": "V",
+    "toLabel": "فعل",
+    "tokens": 2683
+   },
+   {
+    "fromTag": "N",
+    "fromLabel": "اسم",
+    "toTag": "P",
+    "toLabel": "حرف جر",
+    "tokens": 2254
+   },
+   {
+    "fromTag": "NEG",
+    "fromLabel": "حرف نفي",
+    "toTag": "V",
+    "toLabel": "فعل",
+    "tokens": 1957
+   },
+   {
+    "fromTag": "V",
+    "fromLabel": "فعل",
+    "toTag": "V",
+    "toLabel": "فعل",
+    "tokens": 1829
+   },
+   {
+    "fromTag": "PRON",
+    "fromLabel": "ضمير",
+    "toTag": "N",
+    "toLabel": "اسم",
+    "tokens": 1621
+   },
+   {
+    "fromTag": "N",
+    "fromLabel": "اسم",
+    "toTag": "ADJ",
+    "toLabel": "صفة",
+    "tokens": 1616
+   },
+   {
+    "fromTag": "V",
+    "fromLabel": "فعل",
+    "toTag": "PN",
+    "toLabel": "علم",
+    "tokens": 1415
+   }
+  ],
+  "lexicalForms": {
+   "total": 16629,
+   "classCounts": {
+    "derived": 13988,
+    "unknown": 2182,
+    "particle": 229,
+    "proper-name": 87,
+    "pronoun": 143
+   },
+   "posPresent": 14548,
+   "posUnknown": 2081,
+   "posMulti": 580,
+   "posPresentPct": 87.49,
+   "posMultiPct": 3.49
+  },
+  "ambiguity": [
+   {
+    "label": "رسم خام واحد بأكثر من وسم قسم كلام",
+    "distinct": 377,
+    "tokens": null
+   },
+   {
+    "label": "صيغة معجمية بأكثر من رمز قسم كلام",
+    "distinct": 580,
+    "tokens": null
+   },
+   {
+    "label": "صيغة معجمية بلا قسم كلام مسجل",
+    "distinct": 2081,
+    "tokens": null
+   },
+   {
+    "label": "توكن خام بلا جذر مسجل",
+    "distinct": null,
+    "tokens": 27462
+   },
+   {
+    "label": "توكن خام بلا لمّة مسجلة",
+    "distinct": null,
+    "tokens": 3307
+   },
+   {
+    "label": "سجلات وظيفة نحوية",
+    "distinct": 0,
+    "tokens": 0
+   },
+   {
+    "label": "سجلات علاقة تبعية",
+    "distinct": 0,
+    "tokens": 0
+   }
+  ],
+  "samples": [
+   {
+    "ref": "1:7:4",
+    "form": "عَلَيْهِمْ",
+    "posTag": "P",
+    "posLabel": "حرف جر",
+    "rootBuckwalter": null,
+    "lemmaBuckwalter": "EalaY`",
+    "source": "data/raw/morphology/1.json"
+   },
+   {
+    "ref": "1:7:8",
+    "form": "وَلَا",
+    "posTag": "NEG",
+    "posLabel": "حرف نفي",
+    "rootBuckwalter": null,
+    "lemmaBuckwalter": "laA",
+    "source": "data/raw/morphology/1.json"
+   },
+   {
+    "ref": "2:6:1",
+    "form": "إِنَّ",
+    "posTag": "ACC",
+    "posLabel": "حرف ناسخ",
+    "rootBuckwalter": null,
+    "lemmaBuckwalter": "<in~",
+    "source": "data/raw/morphology/2.json"
+   },
+   {
+    "ref": "2:20:14",
+    "form": "وَلَوْ",
+    "posTag": "COND",
+    "posLabel": "أداة شرط",
+    "rootBuckwalter": null,
+    "lemmaBuckwalter": "law",
+    "source": "data/raw/morphology/2.json"
+   },
+   {
+    "ref": "1:5:1",
+    "form": "إِيَّاكَ",
+    "posTag": "PRON",
+    "posLabel": "ضمير",
+    "rootBuckwalter": null,
+    "lemmaBuckwalter": "<iy~aA",
+    "source": "data/raw/morphology/1.json"
+   },
+   {
+    "ref": "1:7:2",
+    "form": "ٱلَّذِينَ",
+    "posTag": "REL",
+    "posLabel": "اسم موصول",
+    "rootBuckwalter": null,
+    "lemmaBuckwalter": "{l~a*iY",
+    "source": "data/raw/morphology/1.json"
+   },
+   {
+    "ref": "2:2:1",
+    "form": "ذَٰلِكَ",
+    "posTag": "DEM",
+    "posLabel": "اسم إشارة",
+    "rootBuckwalter": null,
+    "lemmaBuckwalter": "*a`lik",
+    "source": "data/raw/morphology/2.json"
+   },
+   {
+    "ref": "1:1:1",
+    "form": "بِسْمِ",
+    "posTag": "N",
+    "posLabel": "اسم",
+    "rootBuckwalter": "smw",
+    "lemmaBuckwalter": "{som",
+    "source": "data/raw/morphology/1.json"
+   },
+   {
+    "ref": "1:5:2",
+    "form": "نَعْبُدُ",
+    "posTag": "V",
+    "posLabel": "فعل",
+    "rootBuckwalter": "Ebd",
+    "lemmaBuckwalter": "Eabada",
+    "source": "data/raw/morphology/1.json"
+   }
+  ],
+  "entryCriteria": [
+   "مدونة نحو/إعراب أو تبعية موثقة بمصدر وطبعة/إصدار وترخيص ليس Unknown وليس Restricted بلا إذن، عبر قاعدة مقام التغطية.",
+   "كل سجل بموضع قابل للرجوع (نص/آية/كلمة) ووظيفة أو رأس وعلاقة كما في المصدر، وخلافات الإعراب ظاهرة لا محسومة صامتًا.",
+   "ربط كل سجل بالجذر واللمّة والصرف القائمين دون تغيير الجذر الأساسي، ووسم الطريقة والمصدر لكل ادعاء.",
+   "ذهب تقييم مستقل لقياس دقة الوظيفة والعلاقة قبل أي ادعاء دقة؛ التغطية وحدها ليست دقة."
+  ],
+  "limitations": [
+   "الخام الصرفي وسم قسم كلام وجذر ولمّة فقط؛ لا رأس ولا علاقة ولا وظيفة ولا حقل حالة/صيغة.",
+   "حالة الاسم وصيغة الفعل علامات قاعدية جزئية من الرسم والتقطيع، بلا ذهب إعراب لقياس الدقة وبلا وظيفة سياقية.",
+   "أصناف الحروف والضمائر مسجلة معجميًا؛ وظيفة الموضع الواحد وإحالة الضمير غير محسومتين.",
+   "تتابع أقسام الكلام بنية مشاهدة داخل الآية، لا شجرة جملة ولا تحليل تبعي.",
+   "ترخيص النسخة الرقمية للمدوّنة Unknown؛ استعمال قائم Legacy-active بلا توسيع ولا ادعاء قانونية."
+  ],
+  "sources": [
+   {
+    "file": "data/raw/morphology/*.json",
+    "files": 114,
+    "sha256": "d32ab93adec0b5dbfe02a257131e4926a810fc4c38dda64a26771aef1a7bb76a"
+   },
+   {
+    "file": "data/lexical/index.json",
+    "sha256": "33d271d75b54210e7a1a7f16c1e9fc28632bd7c7266bb1ce28cc5517386bfb25"
+   },
+   {
+    "file": "data/nlp/index.json",
+    "sha256": "c236bea3a5c99b6f9762470e29716f6dc01f43681925b9dcea337a8e444c5284"
+   },
+   {
+    "file": "data/quran.json",
+    "sha256": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7"
+   },
+   {
+    "file": "data/analyzer-coverage.json",
+    "sha256": "b8b9b3f0bdfd2b3ecf422e98fc03169cef6b0e72c71a5f196484c0dcb368e9f6"
+   }
+  ]
+ }
+}
