@@ -1,0 +1,375 @@
+{
+  "meta": {
+    "phase": 18,
+    "name": "CROSS-DICTIONARY COMPARISON",
+    "schemaVersion": 1,
+    "builtAt": "2026-12-13T17:59:17.230Z",
+    "shardKey": "first root letter",
+    "governingOrder": [
+      "المفردات في غريب القرآن",
+      "تاج العروس",
+      "لسان العرب",
+      "المحكم والمحيط الأعظم",
+      "تاج اللغة وصحاح العربية",
+      "أساس البلاغة",
+      "القاموس المحيط",
+      "كتاب العين",
+      "المعجم العربي الإنجليزي"
+    ],
+    "books": [
+      {
+        "id": "SRC-DICT-MUFRADAT",
+        "short": "المفردات في غريب القرآن",
+        "governingOrder": 1
+      },
+      {
+        "id": "SRC-DICT-TAJ",
+        "short": "تاج العروس",
+        "governingOrder": 2
+      },
+      {
+        "id": "SRC-DICT-LISAN",
+        "short": "لسان العرب",
+        "governingOrder": 3
+      },
+      {
+        "id": "SRC-DICT-MUHKAM",
+        "short": "المحكم والمحيط الأعظم",
+        "governingOrder": 4
+      },
+      {
+        "id": "SRC-DICT-SIHAH",
+        "short": "تاج اللغة وصحاح العربية",
+        "governingOrder": 5
+      },
+      {
+        "id": "SRC-DICT-ASAS",
+        "short": "أساس البلاغة",
+        "governingOrder": 6
+      },
+      {
+        "id": "SRC-DICT-QAMUS",
+        "short": "القاموس المحيط",
+        "governingOrder": 7
+      },
+      {
+        "id": "SRC-DICT-AYN",
+        "short": "كتاب العين",
+        "governingOrder": 8
+      },
+      {
+        "id": "SRC-DICT-ENGLISH",
+        "short": "المعجم العربي الإنجليزي",
+        "governingOrder": 9
+      }
+    ],
+    "roots": 9281,
+    "rootsCompared": 8987,
+    "rootsSingleEntry": 282,
+    "rootsNoEntry": 12,
+    "rootsWithDefinitionComparison": 482,
+    "definitionPairs": 508,
+    "definitionPairsShared": 348,
+    "definitionPairsZeroShared": 160,
+    "excerptPairs": 39347,
+    "excerptPairsShared": 38537,
+    "uniqueDefinitionWords": 3968,
+    "rootsWithUniqueDefinitionWords": 431,
+    "uniqueExcerptWords": 470431,
+    "uniqueMarkerKinds": 2190,
+    "disagreements": 234,
+    "variantDisputes": 35,
+    "attributionNotes": 9,
+    "addad": 30,
+    "apparentDefinitionDifferences": 160,
+    "definitionOverlapBuckets": {
+      "0": 160,
+      "1": 52,
+      "0-0.1": 51,
+      "0.1-0.2": 57,
+      "0.2-0.5": 133,
+      "0.5-1": 55
+    },
+    "methods": {
+      "contentWords": "content-words-v1: نزع التشكيل والتطويل، توحيد الهمزات إلى ا وى إلى ي وة إلى ه وؤ إلى و وئ إلى ي، كلمات عربية فقط، حذف ال التعريف إن بقيت الكلمة أطول من 4، إبقاء كلمات طولها 3 فأكثر خارج قائمة كلمات الوقف المعلنة في meta.stopwords",
+      "definitionOverlap": "definition-jaccard-v1: تقاطع جاكار بين مجموعتي كلمات محتوى التعريفين المستخرجين (جزء ما بعد النقطتين) — تقاطع لفظي مقيس، لا حكم اتفاق علمي",
+      "excerptOverlap": "excerpt-jaccard-v1: تقاطع جاكار بين مجموعتي كلمات محتوى نصي المقتطفين كما هما مخزنان (مقصوصان عند 400 حرف) — تقاطع مفردات المقتطفات التي عندنا، لا المداخل الكاملة",
+      "unique": "unique-content-v1: كلمات محتوى في سجل كتاب وغائبة من سجلات باقي الكتب العربية للجذر نفسه بالطريقة نفسها، مع شريحة التعريف/الشاهد الحرفية حيث وُجدت",
+      "disagreement": "disagreement-v1: خلافات صيغة/نسبة وأضداد موثقة منسوخة بمصادرها، وأزواج تعريفات مستخرجة بلا كلمة محتوى مشتركة موسومة اختلافًا ظاهريًا يحتاج مراجعة — لا حكم تعارض",
+      "presence": "presence-v1: مدخل مسجل في مقتطفاتنا الحالية (أفضل 4 كتب عربية لكل جذر + الإنجليزي)؛ الغياب هنا لا يعني الغياب من الكتاب نفسه"
+    },
+    "stopwords": [
+      "في",
+      "من",
+      "إلى",
+      "على",
+      "عن",
+      "أن",
+      "إن",
+      "ما",
+      "لا",
+      "لم",
+      "لن",
+      "هو",
+      "هي",
+      "كان",
+      "يكون",
+      "ذلك",
+      "هذا",
+      "هذه",
+      "التي",
+      "الذي",
+      "مع",
+      "بعد",
+      "قبل",
+      "عند",
+      "بين",
+      "غير",
+      "كل",
+      "أي",
+      "أيضا",
+      "قد",
+      "لقد",
+      "ثم",
+      "أو"
+    ],
+    "limitations": [
+      "المقارنة على المقتطفات المخزنة (أفضل 4 كتب عربية لكل جذر + الإنجليزي، مقصوصة عند 400 حرف) لا على المداخل الكاملة في الكتب",
+      "مقارنة التعريفات متاحة فقط حيث تعريفان مستخرجان فأكثر بقاعدة Phase 17 الصارمة؛ غيابها لا يعني غياب المعنى من المقتطف",
+      "التقاطع المقيس تقاطع كلمات محتوى بطريقة معلنة، لا حكم اتفاق أو اختلاف علمي؛ الاختلاف الظاهري موسوم يحتاج مراجعة",
+      "الكلمات المنفردة إضافات لفظية في المقتطف/التعريف بالطريقة المعلنة، لا ادعاء معنى فريد بلا مراجعة",
+      "المعجم الإنجليزي في الحضور فقط ومستبعد من تقاطع الكلمات العربية"
+    ],
+    "sources": [
+      "SRC-LEXICON-DATASET-HF",
+      "SRC-HAWRAMANI",
+      "SRC-PROJECT-ORIGINAL"
+    ]
+  },
+  "shards": [
+    {
+      "letter": "أ",
+      "file": "أ.json",
+      "roots": 281,
+      "compared": 268,
+      "bytes": 939322,
+      "sha256": "2d3c396c0617bd4176833b8b70d8a614e07692216900fad54898d9e1d8f3ceb8"
+    },
+    {
+      "letter": "ب",
+      "file": "ب.json",
+      "roots": 473,
+      "compared": 461,
+      "bytes": 1545706,
+      "sha256": "415d340dd9b4bd5d9675e12fce29ada1d7d5d20a04a03fb2a81a923e2f9b1738"
+    },
+    {
+      "letter": "ت",
+      "file": "ت.json",
+      "roots": 191,
+      "compared": 176,
+      "bytes": 579800,
+      "sha256": "7dad9175c1ad37fc5a14c86c2306b52e68bc2731fbf5e4f7cb80e8461cc4a71d"
+    },
+    {
+      "letter": "ث",
+      "file": "ث.json",
+      "roots": 153,
+      "compared": 145,
+      "bytes": 491244,
+      "sha256": "bb94a9ac13dc3ba8d8b6934f71539ccac6506c77b4304869a5ea53ed152b2736"
+    },
+    {
+      "letter": "ج",
+      "file": "ج.json",
+      "roots": 439,
+      "compared": 421,
+      "bytes": 1394882,
+      "sha256": "b37ab72ffbb07e781963c02ab45f53cf86e52d1f15b41170bb9d5fba0026680c"
+    },
+    {
+      "letter": "ح",
+      "file": "ح.json",
+      "roots": 461,
+      "compared": 445,
+      "bytes": 1500703,
+      "sha256": "e3250c3b14ffae01354291f65b9826470c4191d8114e178f44642608ba24c050"
+    },
+    {
+      "letter": "خ",
+      "file": "خ.json",
+      "roots": 399,
+      "compared": 387,
+      "bytes": 1271081,
+      "sha256": "0ff28e85b25229f40377b48506f6119918d2e88517a266c57c358d3eb8d2884a"
+    },
+    {
+      "letter": "د",
+      "file": "د.json",
+      "roots": 450,
+      "compared": 438,
+      "bytes": 1399694,
+      "sha256": "eb63b9fe85ce0520c3da352c19db9cc48feecf67776413ff09abe696196111c7"
+    },
+    {
+      "letter": "ذ",
+      "file": "ذ.json",
+      "roots": 125,
+      "compared": 117,
+      "bytes": 391108,
+      "sha256": "6b70ad01f65a53505c37aa21ef17e9ac67918098a6673ff32fe53cee190f453d"
+    },
+    {
+      "letter": "ر",
+      "file": "ر.json",
+      "roots": 373,
+      "compared": 369,
+      "bytes": 1328925,
+      "sha256": "2fcd6faf402f25ef9c0beac15d8107eefc7f4f71df9dd5c6a544fa9ee33304b4"
+    },
+    {
+      "letter": "ز",
+      "file": "ز.json",
+      "roots": 302,
+      "compared": 293,
+      "bytes": 961319,
+      "sha256": "750426ac52452908a353a3cdbe45f9f7412cd6b349394484b6e8a47bb4b6abb1"
+    },
+    {
+      "letter": "س",
+      "file": "س.json",
+      "roots": 439,
+      "compared": 420,
+      "bytes": 1450288,
+      "sha256": "4c63abbfc707d218e3d57fa2227b3f31a8be472347442f895c98fa5161665556"
+    },
+    {
+      "letter": "ش",
+      "file": "ش.json",
+      "roots": 417,
+      "compared": 402,
+      "bytes": 1344525,
+      "sha256": "a6438e202c8f166371c3201d31e11c64e43cb36c48af327051727ae599afa40f"
+    },
+    {
+      "letter": "ص",
+      "file": "ص.json",
+      "roots": 264,
+      "compared": 253,
+      "bytes": 868359,
+      "sha256": "08b665693b13ac5b2ed5a26d93c50c88a9071f68dd56219e201975eb7f44f36e"
+    },
+    {
+      "letter": "ض",
+      "file": "ض.json",
+      "roots": 197,
+      "compared": 188,
+      "bytes": 629669,
+      "sha256": "f1e3f9e51ce74dc0df3e2c7752df405f2ce78f87fb3fb1ed9b6f025b23d55cab"
+    },
+    {
+      "letter": "ط",
+      "file": "ط.json",
+      "roots": 249,
+      "compared": 235,
+      "bytes": 785073,
+      "sha256": "be8cbe0d2601822e4f14b9344e8e9e954c1b57ccaf2db7a9d8a37bcaa3b2a1c6"
+    },
+    {
+      "letter": "ظ",
+      "file": "ظ.json",
+      "roots": 38,
+      "compared": 34,
+      "bytes": 119909,
+      "sha256": "aa64b4b17ae5568a43abc1ded6e88a54c2257c0eab969109c880650dfffc86a5"
+    },
+    {
+      "letter": "ع",
+      "file": "ع.json",
+      "roots": 601,
+      "compared": 580,
+      "bytes": 1985624,
+      "sha256": "0570b291ddb8d0ad81572b7f833218bc827127a8723331a13c057078f9b7a326"
+    },
+    {
+      "letter": "غ",
+      "file": "غ.json",
+      "roots": 224,
+      "compared": 222,
+      "bytes": 759653,
+      "sha256": "b4bcaacc30e0e6e60095c94ed03bfad93e86f931e0c449eac489683fd03ac0ea"
+    },
+    {
+      "letter": "ف",
+      "file": "ف.json",
+      "roots": 362,
+      "compared": 353,
+      "bytes": 1214701,
+      "sha256": "2919ac201628f546a3d701a4a0d4cc0f949750ef807e7f6638f4d2035b41e118"
+    },
+    {
+      "letter": "ق",
+      "file": "ق.json",
+      "roots": 547,
+      "compared": 533,
+      "bytes": 1728052,
+      "sha256": "bd23858ef77d98f974987c7b2371744b0b604291c0735881692dae044d9aee2b"
+    },
+    {
+      "letter": "ك",
+      "file": "ك.json",
+      "roots": 402,
+      "compared": 391,
+      "bytes": 1250232,
+      "sha256": "48aaa1aca2b5fcabbc44871b607352bd0f995415259d189f59476bb5671a8626"
+    },
+    {
+      "letter": "ل",
+      "file": "ل.json",
+      "roots": 296,
+      "compared": 286,
+      "bytes": 986536,
+      "sha256": "5361a8899ac8ecea3c86606cbf45750f3e4f6fd5e7022071228731dcbcf65782"
+    },
+    {
+      "letter": "م",
+      "file": "م.json",
+      "roots": 342,
+      "compared": 330,
+      "bytes": 1192854,
+      "sha256": "067d97e2edae004f2467a60d69f0cffa8d2c4e23448e5c44b34252bcdb71e1cd"
+    },
+    {
+      "letter": "ن",
+      "file": "ن.json",
+      "roots": 439,
+      "compared": 429,
+      "bytes": 1587435,
+      "sha256": "2c40890d3b162338ba5a70e5a54323300d73f8dccd2f719366d47f4cf901a7ea"
+    },
+    {
+      "letter": "ه",
+      "file": "ه.json",
+      "roots": 381,
+      "compared": 378,
+      "bytes": 1224539,
+      "sha256": "e092d7ad46e51fc5373a4574e1e3af1febabb8fe84c663cd10ab5410f5202159"
+    },
+    {
+      "letter": "و",
+      "file": "و.json",
+      "roots": 364,
+      "compared": 363,
+      "bytes": 1296819,
+      "sha256": "0a540c66d3603914e4c87382ae0abaa0f56aaf5ce544dddaf564cd23652aa35f"
+    },
+    {
+      "letter": "ي",
+      "file": "ي.json",
+      "roots": 72,
+      "compared": 70,
+      "bytes": 229960,
+      "sha256": "d200d36e60b80b8e2120bc20ee3946d7ebcbe4c1fee32b80aa4732a4f446e020"
+    }
+  ]
+}
