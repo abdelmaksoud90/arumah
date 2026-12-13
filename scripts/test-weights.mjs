@@ -373,6 +373,8 @@ for (const entry of storedByRoot.values()) {
   simCtx.dvMore = makeStubEl('button');
   simCtx.goToFirstVerse = () => {};
   simCtx.openWeights = () => {};
+  // Phase 8: كود التجميع المستخرج يُعلم ملف الجذر بالمشتقات — stub بلا أثر
+  simCtx.profile = { setDerivatives() {} };
   vm.runInContext(dvBlock, simCtx);
   const collapsed = collectRows(simCtx.dvList);
   const headerCollapsed = simCtx.dvTitle.textContent;

@@ -826,6 +826,62 @@
         opacity: .9;
       }
       .senses-section[hidden], .senses-section-draft[hidden] { display: none; }
+      /* ملف الجذر (Phase 8 — Root Profile Engine): نظرة شاملة
+         واكتمال ومصادر، من البيانات الموجودة فقط. الألوان كلها
+         من متغيرات السمة فيعمل الوضع الليلي بلا قواعد إضافية،
+         والصفوف تلتف (flex-wrap) فلا تمرير أفقي على الموبايل. */
+      .profile-section[hidden], .root-sources-section[hidden] { display: none; }
+      .profile-title { margin-top: 28px; }
+      .profile-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px 16px;
+        box-shadow: var(--shadow-sm);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .profile-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 10px;
+        font-size: 15px;
+        line-height: 1.8;
+        color: var(--text);
+      }
+      .profile-label { font-weight: 700; color: var(--brown); white-space: nowrap; }
+      .profile-checks { display: flex; flex-wrap: wrap; gap: 8px; }
+      .profile-check {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 13.5px;
+        font-weight: 600;
+        line-height: 1.7;
+        color: var(--muted);
+        background: var(--bg-soft);
+      }
+      .profile-check.is-present { color: var(--brown-deep); background: var(--brown-soft); border-color: var(--line-strong); }
+      .profile-check.is-pending { opacity: .75; }
+      .pattern-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+      .pattern-chip {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 13.5px;
+        font-weight: 600;
+        line-height: 1.7;
+        color: var(--brown-deep);
+        background: var(--brown-soft);
+        font-family: inherit;
+      }
+      button.pattern-chip { cursor: pointer; }
+      button.pattern-chip:hover, button.pattern-chip:focus-visible { border-color: var(--brown); }
+      .pattern-chip.is-plain { color: var(--muted); background: var(--bg-soft); }
+      .profile-gaps { margin: 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
+      .profile-row[hidden], .profile-gaps[hidden] { display: none; }
       .examples-list {
         margin: 0;
         padding: 0;
@@ -2115,6 +2171,15 @@
           <span class="verify-badge is-pending" id="rootVerifyBadge">مراجعة أولية</span>
           <p class="verify-note" id="rootVerifyNote">البيانات دي لسه محتاجة مراجعة لغوية</p>
         </div>
+        <!-- ملف الجذر (Phase 8 — Root Profile Engine): نظرة شاملة
+             وتصنيف صرفي وتكرار واكتمال وأوزان وطبقات لم تُوثَّق
+             بعد — من البيانات الموجودة فقط، بلا أي محتوى مخترع.
+             الحالات الكسولة تظهر «جارٍ التحقق…» حتى يحسم الجلب،
+             فلا تظهر معلومة خاطئة ولو لحظة. -->
+        <div class="profile-section" id="profileSection">
+          <h3 class="section-title profile-title">ملف الجذر</h3>
+          <div class="profile-card" id="rootProfile"></div>
+        </div>
         <div class="correct-wrap">
           <button type="button" class="correct-btn" id="correctBtn" aria-expanded="false" aria-controls="correctPanel">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
@@ -2247,6 +2312,14 @@
           <h3 class="section-title">تطوّر المعنى</h3>
           <div class="timeline" id="rootTimeline"></div>
           <p class="timeline-note">المحطات مبنية على المعاجم وقابلة للتحديث</p>
+        </div>
+        <!-- مصادر هذا الجذر (Phase 8): نسبة موحّدة مما هو مسجل
+             فعلًا — كتاب المعنى، كتب المقتطفات، المدوّنة القرآنية،
+             مصادر الصيغ الخلافية — والمجهول يُقال صراحة (الطبعة
+             والمجلد والصفحة غير مسجلة)، لا يُخترع. -->
+        <div class="root-sources-section" id="rootSourcesSection">
+          <h3 class="section-title">مصادر هذا الجذر</h3>
+          <div class="senses-list" id="rootSources"></div>
         </div>
       </section>
 
@@ -3640,6 +3713,296 @@
           });
         }
 
+        /* ——— ملف الجذر (Phase 8 — Root Profile Engine) ———
+           نظرة شاملة لكل جذر من البيانات الموجودة فقط: تصنيف
+           صرفي مشتق من الحروف، تكرار مقيس، اكتمال مقابل معيار
+           الاكتمال النهائي (معنى موثّق + معاجم + مشتقات +
+           شواهد)، أوزان من المشتقات المحمّلة أصلًا، خلافات
+           وروابط مسجلة، وطبقات لم تُوثَّق بعد تُقال صراحة —
+           لا محتوى مخترع ولا قسم فارغ يبدو مكسورًا. الحالات
+           الكسولة «جارٍ التحقق…» حتى يحسم الجلب القائم أصلًا
+           في openRoot (بلا جلب إضافي وبلا تحميل قاعدة كاملة)،
+           وفشل الجلب «تعذّر التحقق» لا «لا يوجد». ترتيب
+           الأقسام: ملف الجذر بعد شارة التوثيق، ومصادر هذا
+           الجذر في آخر الصفحة؛ وباقي الأقسام كما هي. */
+        function rootMorphClassify(letters) {
+          var L = letters || [];
+          var WEAK = { 'و': 1, 'ي': 1, 'ا': 1 };
+          var HAMZA = { 'أ': 1, 'إ': 1, 'آ': 1, 'ؤ': 1, 'ئ': 1, 'ء': 1 };
+          if (L.length === 4) {
+            var redup = L[0] === L[2] && L[1] === L[3];
+            return { lengthClass: 'رباعي', primary: redup ? 'رباعي مكرر' : 'رباعي مجرد', tags: [redup ? 'رباعي مكرر' : 'رباعي مجرد'] };
+          }
+          if (L.length === 5) return { lengthClass: 'خماسي', primary: 'خماسي', tags: ['خماسي'] };
+          if (L.length !== 3) return { lengthClass: 'غير قياسي', primary: 'غير قياسي', tags: [] };
+          var a = L[0], b = L[1], c = L[2];
+          var tags = [];
+          if (WEAK[a] && WEAK[c]) tags.push('لفيف مفروق');
+          if (WEAK[b] && WEAK[c]) tags.push('لفيف مقرون');
+          if (b === c) tags.push('مضعف');
+          if (WEAK[a]) tags.push('مثال');
+          if (WEAK[b]) tags.push('أجوف');
+          if (WEAK[c]) tags.push('ناقص');
+          if (L.some(function (x) { return HAMZA[x]; })) tags.push('مهموز');
+          var primary;
+          if (WEAK[a] && WEAK[c]) primary = 'لفيف مفروق';
+          else if (WEAK[b] && WEAK[c]) primary = 'لفيف مقرون';
+          else if (b === c) primary = 'مضعف';
+          else if (WEAK[a]) primary = 'مثال';
+          else if (WEAK[b]) primary = 'أجوف';
+          else if (WEAK[c]) primary = 'ناقص';
+          else if (L.some(function (x) { return HAMZA[x]; })) primary = 'مهموز';
+          else primary = 'صحيح سالم';
+          if (!tags.length) tags.push('صحيح سالم');
+          return { lengthClass: 'ثلاثي', primary: primary, tags: tags };
+        }
+
+        function startRootProfile(entry) {
+          var d = entry.data;
+          var isBasic = isBasicData(d);
+          var hyphenated = (d.letters || []).join('-');
+          var card = document.getElementById('rootProfile');
+          var sourcesList = document.getElementById('rootSources');
+          var senses = d.senses || [];
+          var forms = d.forms || [];
+          var timeline = d.timeline || [];
+          var variantRecords = (d.variants || []).concat(d.attributionNotes || []);
+          /* حالة كل طبقة: undefined = جارٍ التحقق (جلب كسول قائم)،
+             null = لا يوجد بعد، 'unknown' = تعذّر التحقق،
+             وغير ذلك = موجود بتفصيله. */
+          var state = {
+            meaning: isBasic ? undefined : { verified: true },
+            quotedBook: null,
+            lexicons: undefined,
+            derivatives: (!isBasic && forms.length) ? { handForms: forms } : undefined,
+            verses: rootHasVerses(hyphenated) ? undefined : null
+          };
+          function patternSummary(items, getPattern) {
+            var counts = {};
+            var order = [];
+            var noPattern = 0;
+            items.forEach(function (it) {
+              var p = getPattern(it);
+              if (!p) { noPattern++; return; }
+              if (!counts[p]) { counts[p] = 0; order.push(p); }
+              counts[p]++;
+            });
+            var list = order.map(function (p) { return { pattern: p, count: counts[p] }; });
+            list.sort(function (x, y) { return y.count - x.count; });
+            return { list: list, noPattern: noPattern };
+          }
+          function checkChip(label, layerState, presentDetail) {
+            var chip = el('span', 'profile-check');
+            if (layerState === undefined) {
+              chip.className += ' is-pending';
+              chip.textContent = label + ' — جارٍ التحقق…';
+            } else if (layerState === 'unknown') {
+              chip.className += ' is-pending';
+              chip.textContent = label + ' — تعذّر التحقق الآن';
+            } else if (layerState === null) {
+              chip.textContent = label + ' — لا يوجد بعد';
+            } else {
+              chip.className += ' is-present';
+              chip.textContent = label + ' ✓' + (presentDetail ? ' ' + presentDetail : '');
+            }
+            return chip;
+          }
+          function profileRow(label, text) {
+            var row = el('div', 'profile-row');
+            row.appendChild(el('span', 'profile-label', label));
+            row.appendChild(el('span', null, text));
+            return row;
+          }
+          function sourceCard(title, text) {
+            var c = el('div', 'sense-card');
+            c.appendChild(el('p', 'sense-text', title));
+            c.appendChild(el('p', 'sense-source', text));
+            return c;
+          }
+          function render() {
+            if (!currentRootEntry || currentRootEntry.data !== d) return;
+            card.innerHTML = '';
+            sourcesList.innerHTML = '';
+            var mc = rootMorphClassify(d.letters || []);
+            var classText = mc.lengthClass + ' · ' + mc.primary;
+            var extraTags = mc.tags.filter(function (t) { return t !== mc.primary; });
+            if (extraTags.length) classText += ' (' + extraTags.join('، ') + ')';
+            card.appendChild(profileRow('التصنيف الصرفي:', classText + ' — تصنيف مشتق من حروف الجذر'));
+            /* التكرار المقيس */
+            var freq = [];
+            if (typeof d.quranCount === 'number') freq.push('ورد في القرآن ' + arabicCount(d.quranCount, COUNT_FORMS.time));
+            else freq.push('لا ورود قرآني مسجل في المدوّنة');
+            if ((d.quranWords || []).length) freq.push('صيغ قرآنية: ' + arabicCount(d.quranWords.length, COUNT_FORMS.word));
+            if (typeof state.verses === 'number') freq.push('آيات مربوطة: ' + arabicCount(state.verses, COUNT_FORMS.verse));
+            if (state.derivatives && state.derivatives.count != null) freq.push('مشتقات: ' + arabicCount(state.derivatives.count, COUNT_FORMS.derivative));
+            card.appendChild(profileRow('الورود والتكرار:', freq.join(' · ')));
+            /* الاكتمال مقابل معيار الاكتمال النهائي */
+            var checksRow = el('div', 'profile-row');
+            checksRow.appendChild(el('span', 'profile-label', 'اكتمال الملف:'));
+            var checks = el('span', 'profile-checks');
+            var meaningDetail = '';
+            if (state.meaning && state.meaning.book) meaningDetail = '(' + (LEXICON_BOOK_SHORT[state.meaning.book] || state.meaning.book) + ')';
+            else if (state.meaning && state.meaning.verified) meaningDetail = '(موثّق بإيد)';
+            checks.appendChild(checkChip('معنى موثّق', state.meaning, meaningDetail));
+            var lexDetail = '';
+            if (state.lexicons && state.lexicons.books) lexDetail = '(' + arabicCount(state.lexicons.books.length, COUNT_FORMS.lexicon) + ')';
+            checks.appendChild(checkChip('معاجم', state.lexicons, lexDetail));
+            var dvDetail = '';
+            if (state.derivatives && state.derivatives.count != null) dvDetail = '(' + state.derivatives.count + ')';
+            checks.appendChild(checkChip('مشتقات', state.derivatives, dvDetail));
+            var verseDetail = '';
+            if (typeof state.verses === 'number') verseDetail = '(' + arabicCount(state.verses, COUNT_FORMS.verse) + ')';
+            else if (state.verses === null && typeof d.quranCount === 'number' && d.quranCount > 0) verseDetail = '';
+            checks.appendChild(checkChip('شواهد قرآنية', state.verses, verseDetail));
+            checksRow.appendChild(checks);
+            card.appendChild(checksRow);
+            if (state.verses === null && typeof d.quranCount === 'number' && d.quranCount > 0) {
+              card.appendChild(el('p', 'profile-gaps', 'المدوّنة تسجل ورود هذا الجذر ' + arabicCount(d.quranCount, COUNT_FORMS.time) + '، وآياته غير مربوطة في بياناتنا بعد — الصيغ الواردة في قسم «صيغ وردت في القرآن» أدناه.'));
+            }
+            if (!state.meaning && state.quotedBook) {
+              card.appendChild(el('p', 'profile-gaps', 'المعنى الظاهر أعلى الصفحة مقتبس من ' + (LEXICON_BOOK_SHORT[state.quotedBook] || state.quotedBook) + ' — والمعنى الموثّق المحرَّر لم يُكتب لهذا الجذر بعد.'));
+            }
+            /* الأوزان من المشتقات المحمّلة أصلًا */
+            if (state.derivatives && state.derivatives.patterns) {
+              var patRow = el('div', 'profile-row');
+              patRow.appendChild(el('span', 'profile-label', 'الأوزان:'));
+              var chips = el('span', 'pattern-chips');
+              state.derivatives.patterns.list.forEach(function (p) {
+                var chip;
+                if (state.derivatives.clickablePatterns) {
+                  chip = el('button', 'pattern-chip', p.pattern + ' (' + p.count + ')');
+                  chip.type = 'button';
+                  chip.setAttribute('aria-label', 'افتح صفحة الأوزان على وزن ' + p.pattern);
+                  chip.addEventListener('click', function () { openWeights(p.pattern); });
+                } else {
+                  chip = el('span', 'pattern-chip', p.pattern + ' (' + p.count + ')');
+                }
+                chips.appendChild(chip);
+              });
+              if (state.derivatives.patterns.noPattern) {
+                chips.appendChild(el('span', 'pattern-chip is-plain', 'بدون وزن محدد (' + state.derivatives.patterns.noPattern + ')'));
+              }
+              patRow.appendChild(chips);
+              card.appendChild(patRow);
+            }
+            /* خلافات وروابط مسجلة */
+            if (variantRecords.length) {
+              var formsList = variantRecords.map(function (r) { return r.form; }).join('، ');
+              card.appendChild(profileRow('خلافات وروابط:', formsList + ' — التفاصيل والمصادر في قسم «صيغ مرتبطة وملاحظات نسبة» أدناه، والخلاف يُعرض لا يُخفى.'));
+            }
+            /* طبقات لم تُوثَّق بعد — بصراحة، بلا قسم فارغ */
+            var gaps = [];
+            if (!senses.length) gaps.push('حسس دلالية مفصّلة');
+            gaps.push('حقول دلالية');
+            if (!variantRecords.length) gaps.push('جذور مرتبطة');
+            if (!timeline.length) gaps.push('تطوّر المعنى التاريخي');
+            if (gaps.length) {
+              card.appendChild(el('p', 'profile-gaps', 'لا توجد بيانات موثقة بعد في: ' + gaps.join('، ') + ' — تُستكمل في مراحلها بمصادرها، ولا تُخترع.'));
+            }
+            /* مصادر هذا الجذر */
+            sourcesList.appendChild(sourceCard('إدراج الجذر',
+              'مُدرج في قائمة جذور أرومة — أساسها فهرس جذور لسان العرب، وإضافات موثقة بمصادر معجمية مراجَعة. ' +
+              (isBasic ? 'حالته: بيانات أساسية — لم تُراجَع لغويًا بعد.' : 'حالته: جذر موثّق بإيد ضمن العشرة الموثّقة.')));
+            if (typeof d.quranCount === 'number' || (d.quranWords || []).length || typeof state.verses === 'number') {
+              var corpusText = 'المدوّنة القرآنية — إحصاء الورود وربط الآيات والصيغ.';
+              if (typeof d.quranCount === 'number') corpusText += ' الورود المسجل: ' + arabicCount(d.quranCount, COUNT_FORMS.time) + '.';
+              if (typeof state.verses === 'number') corpusText += ' الآيات المربوطة: ' + arabicCount(state.verses, COUNT_FORMS.verse) + '.';
+              sourcesList.appendChild(sourceCard('الشواهد القرآنية', corpusText));
+            }
+            if (state.meaning === undefined) {
+              sourcesList.appendChild(sourceCard('المعنى الموثّق', 'جارٍ التحقق من بيانات المعاني…'));
+            } else if (state.meaning === 'unknown') {
+              sourcesList.appendChild(sourceCard('المعنى الموثّق', 'تعذّر التحقق من بيانات المعاني الآن.'));
+            } else if (state.meaning && state.meaning.book) {
+              sourcesList.appendChild(sourceCard('المعنى الموثّق',
+                'منقول من ' + (LEXICON_BOOK_SHORT[state.meaning.book] || state.meaning.book) +
+                (state.meaning.editorial ? '، وملخّصه تحريري — لم يُراجَع لغويًا.' : '، وملخّصه بالمعنى من النقل الحرفي.')));
+            } else if (state.meaning && state.meaning.verified) {
+              var senseSources = [];
+              senses.forEach(function (s) { if (s.source && senseSources.indexOf(s.source) === -1) senseSources.push(s.source); });
+              sourcesList.appendChild(sourceCard('المعنى الموثّق',
+                'معانٍ موثّقة بإيد' + (senseSources.length ? ' — مصادرها المسجلة: ' + senseSources.join('، ') + '.' : '.') +
+                ' وما لا نقل حرفي له منها موسوم «مسودة — لم تُراجَع».'));
+            } else if (state.quotedBook) {
+              sourcesList.appendChild(sourceCard('المعنى الموثّق',
+                'لا معنى موثّق محرَّر بعد؛ المعنى الظاهر مقتبس من ' + (LEXICON_BOOK_SHORT[state.quotedBook] || state.quotedBook) + '.'));
+            } else {
+              sourcesList.appendChild(sourceCard('المعنى الموثّق', 'لا معنى موثّق محرَّر لهذا الجذر بعد.'));
+            }
+            if (state.lexicons === undefined) {
+              sourcesList.appendChild(sourceCard('المعاجم', 'جارٍ التحقق من مقتطفات المعاجم…'));
+            } else if (state.lexicons === 'unknown') {
+              sourcesList.appendChild(sourceCard('المعاجم', 'تعذّر التحقق من مقتطفات المعاجم الآن.'));
+            } else if (state.lexicons && state.lexicons.books) {
+              sourcesList.appendChild(sourceCard('المعاجم',
+                'مقتطفات حرفية من: ' + state.lexicons.books.join('، ') +
+                ' (' + arabicCount(state.lexicons.count, { one: 'مقتطف واحد', two: 'مقتطفان', twoGen: 'مقتطفين', few: 'مقتطفات', many: 'مقتطفًا' }) + ') — نقل آلي موثّق من المصادر، ليست مراجعة بشرية.'));
+            } else {
+              sourcesList.appendChild(sourceCard('المعاجم', 'لا مقتطفات معجمية لهذا الجذر في بياناتنا الحالية.'));
+            }
+            if (variantRecords.length) {
+              var vBooks = [];
+              variantRecords.forEach(function (r) {
+                var src = r.sources || {};
+                (src.variantBooks || []).concat(src.targetBooks || []).forEach(function (bk) {
+                  if (vBooks.indexOf(bk) === -1) vBooks.push(bk);
+                });
+              });
+              sourcesList.appendChild(sourceCard('الصيغ الخلافية وملاحظات النسبة',
+                'المدوّنة القرآنية' + (vBooks.length ? ' ومعاجم حاكمة: ' + vBooks.join('، ') : '') +
+                ' — التفاصيل في قسم «صيغ مرتبطة وملاحظات نسبة».'));
+            }
+            sourcesList.appendChild(sourceCard('حدود النسبة',
+              'الطبعة والمجلد والصفحة غير مسجلة في بياناتنا الحالية — النسبة على مستوى الكتاب والمصدر، وتُستكمل في مراحل التوثيق.'));
+          }
+          render();
+          function update(fn) {
+            return function (value) {
+              if (!currentRootEntry || currentRootEntry.data !== d) return;
+              fn(value);
+              render();
+            };
+          }
+          return {
+            setMeaning: update(function (found) {
+              if (found === 'unknown') { state.meaning = 'unknown'; return; }
+              state.meaning = found ? { book: found.book, editorial: found.summaryType === 'editorial' } : null;
+            }),
+            setQuoted: update(function (book) { state.quotedBook = book; }),
+            setLexicons: update(function (excerpts) {
+              if (excerpts === 'unknown') { state.lexicons = 'unknown'; return; }
+              if (!excerpts || !excerpts.length) { state.lexicons = null; return; }
+              var books = [];
+              excerpts.forEach(function (ex) {
+                var name = LEXICON_BOOK_SHORT[ex.book] || ex.book;
+                if (name && books.indexOf(name) === -1) books.push(name);
+              });
+              state.lexicons = { count: excerpts.length, books: books };
+            }),
+            setDerivatives: update(function (lemmas) {
+              if (lemmas === 'unknown') { state.derivatives = 'unknown'; return; }
+              if (!lemmas || !lemmas.length) { state.derivatives = null; return; }
+              state.derivatives = {
+                count: lemmas.length,
+                patterns: patternSummary(lemmas, function (lm) { return lm.pattern || ''; }),
+                clickablePatterns: true
+              };
+            }),
+            setVerses: update(function (count) { state.verses = count; }),
+            /* المشتقات اليدوية للجذور الموثّقة: محسوبة عند البدء */
+            initHandForms: function () {
+              if (state.derivatives && state.derivatives.handForms) {
+                state.derivatives = {
+                  count: forms.length,
+                  patterns: patternSummary(forms, function (f) { return f.pattern || ''; }),
+                  clickablePatterns: false
+                };
+                render();
+              }
+            }
+          };
+        }
+
         function openRoot(entry) {
           var d = entry.data;
           var isBasic = isBasicData(d);
@@ -3710,6 +4073,10 @@
           } else {
             setTierBadge('documented');
           }
+          /* ملف الجذر (Phase 8): يبدأ بما هو معروف فورًا من
+             بيانات الجذر، ويتحدث مع حسم الجلب الكسول القائم. */
+          var profile = startRootProfile(entry);
+          profile.initHandForms();
 
           /* المعاني: تقسيم صارم حسب quote — موثّقة (لها quote) مقابل مبدئية (مسودة) */
           var sensesAll = d.senses || [];
@@ -3777,6 +4144,7 @@
               mnLoading.hidden = true;
               if (!mdata || !mdata.meanings) {
                 mnSection.hidden = true;
+                profile.setMeaning('unknown');
                 /* بانر «بيانات أساسية» يظهر فقط إن لم يُعرض معنى
                    مقتبس (المرحلة 2) — المقتبس يُخفي البانر ولو
                    حُسمت المعاني قبل المعاجم. */
@@ -3789,6 +4157,7 @@
               }
               if (!found) {
                 mnSection.hidden = true;
+                profile.setMeaning(null);
                 if (quotedShown) { basicNoticeEl.hidden = true; documentedNoticeEl.hidden = true; } else { basicNoticeEl.hidden = false; documentedNoticeEl.hidden = true; }
                 setTierBadge('basic'); return;
               }
@@ -3800,6 +4169,7 @@
               setTierBadge(tierForMeaningsEntry(found));
               document.getElementById('documentedNoticeText').textContent = 'لهذا الجذر معنى موثّق من المعاجم في قسم «المعاني» أدناه — نقل حرفي وملخّص ' + (found.summaryType === 'editorial' ? 'تحريري' : 'بالمعنى') + '.';
               renderMeaning(found, mnList);
+              profile.setMeaning(found);
             });
           }
           document.getElementById('formsSection').hidden = isBasic;
@@ -3897,9 +4267,10 @@
               /* المستخدم قد يكون انتقل لجذر آخر أثناء الجلب — لا تعرض آيات جذر قديم */
               if (!currentRootEntry || currentRootEntry.data !== d) return;
               vsLoading.hidden = true;
-              if (!qdata) { vsSection.hidden = true; return; }
+              if (!qdata) { vsSection.hidden = true; profile.setVerses('unknown'); return; }
               var keys = qdata.byRoot[rootHyphenated] || [];
-              if (!keys.length) { vsSection.hidden = true; return; }
+              if (!keys.length) { vsSection.hidden = true; profile.setVerses(null); return; }
+              profile.setVerses(keys.length);
               var expanded = false;
               var renderVerses = function () {
                 vsList.innerHTML = '';
@@ -3958,20 +4329,20 @@
           dvSection.hidden = true;
           if (!hasForms) loadDerivativesIndex().then(function (idx) {
             if (!currentRootEntry || currentRootEntry.data !== d) return;
-            if (!idx || !idx.roots) return;
+            if (!idx || !idx.roots) { profile.setDerivatives('unknown'); return; }
             var file = idx.roots[rootHyphenated];
-            if (!file) return;
+            if (!file) { profile.setDerivatives(null); return; }
             dvSection.hidden = false;
             dvLoading.hidden = false;
             loadDerivativeFile(file).then(function (entries) {
               if (!currentRootEntry || currentRootEntry.data !== d) return;
               dvLoading.hidden = true;
-              if (!entries) { dvSection.hidden = true; return; }
+              if (!entries) { dvSection.hidden = true; profile.setDerivatives('unknown'); return; }
               var found = null;
               for (var i = 0; i < entries.length; i++) {
                 if (entries[i].root === rootHyphenated) { found = entries[i]; break; }
               }
-              if (!found || !found.lemmas || !found.lemmas.length) { dvSection.hidden = true; return; }
+              if (!found || !found.lemmas || !found.lemmas.length) { dvSection.hidden = true; profile.setDerivatives(null); return; }
               var hasVerses = rootHasVerses(rootHyphenated);
               var expandedDv = false;
               /* تجميع المشتقات حسب وزنها (pattern) — بالمطابِق الصارم:
@@ -3991,6 +4362,7 @@
               found.lemmas.forEach(function (lm) {
                 if (!seenWords[lm.word]) { seenWords[lm.word] = true; dedupedLemmas.push(lm); }
               });
+              profile.setDerivatives(dedupedLemmas);
               var renderDerivatives = function () {
                 dvList.innerHTML = '';
                 dvTitle.textContent = 'المشتقات (' + dedupedLemmas.length + ')';
@@ -4083,20 +4455,21 @@
           lxSection.hidden = true;
           loadLexiconsIndex().then(function (idx) {
             if (!currentRootEntry || currentRootEntry.data !== d) return;
-            if (!idx || !idx.roots) return;
+            if (!idx || !idx.roots) { profile.setLexicons('unknown'); return; }
             var file = idx.roots[rootHyphenated];
-            if (!file) return;
+            if (!file) { profile.setLexicons(null); return; }
             lxSection.hidden = false;
             lxLoading.hidden = false;
             loadLexiconFile(file).then(function (entries) {
               if (!currentRootEntry || currentRootEntry.data !== d) return;
               lxLoading.hidden = true;
-              if (!entries) { lxSection.hidden = true; return; }
+              if (!entries) { lxSection.hidden = true; profile.setLexicons('unknown'); return; }
               var found = null;
               for (var i = 0; i < entries.length; i++) {
                 if (entries[i].root === rootHyphenated) { found = entries[i]; break; }
               }
-              if (!found || !found.excerpts || !found.excerpts.length) { lxSection.hidden = true; return; }
+              if (!found || !found.excerpts || !found.excerpts.length) { lxSection.hidden = true; profile.setLexicons(null); return; }
+              profile.setLexicons(found.excerpts);
               found.excerpts.forEach(function (ex, i) {
                 var card = renderLexiconCard(ex);
                 card.id = 'lexicon-card-' + i;
@@ -4118,6 +4491,7 @@
                     }
                   }
                   if (!hasEdited) quotedShown = renderQuotedMeaning(extractQuotedMeaning(found.excerpts));
+                  if (quotedShown) profile.setQuoted(document.getElementById('quotedMeaningBook').textContent);
                 });
               }
             });

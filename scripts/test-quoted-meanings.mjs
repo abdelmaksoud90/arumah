@@ -301,7 +301,7 @@ for (const [marker, label] of [
   check(html.includes(marker), 'ربط الواجهة: ' + label + ' مفقود (' + marker + ')');
 }
 for (const f of ['sw.js', 'assets/sw.js']) {
-  check(readFileSync(join(ROOT, f), 'utf8').includes('arumah-static-v56'), f + ' على v56 (Phase 7)');
+  check(readFileSync(join(ROOT, f), 'utf8').includes('arumah-static-v57'), f + ' على v57 (Phase 8)');
 }
 
 console.log(`test-quoted-meanings: ${checks} checks, ${failures} failures`);
