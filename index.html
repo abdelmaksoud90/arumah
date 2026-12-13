@@ -1036,6 +1036,32 @@
         cursor: pointer; font-weight: 700; color: var(--brown-deep);
         line-height: 1.8; overflow-wrap: break-word;
       }
+
+      /* نظام المعاجم Phase 17: مداخل منظمة بالترتيب الحاكم —
+         النقل الحرفي مميز عن الملخص والتعريف المستخرج،
+         والإحالة زر جذر فقط عند حلّ هدفها. */
+      #dictionarySummary[hidden], .word-dictionary[hidden] { display: none; }
+      .dictionary-summary, .dictionary-note {
+        margin: 0 0 12px; font-size: 14.5px; line-height: 1.9; color: var(--muted);
+      }
+      .dictionary-entry-head { margin: 0 0 6px; font-size: 17px; font-weight: 700; color: var(--text-strong); overflow-wrap: break-word; }
+      .dictionary-meta { margin: 0 0 8px; font-size: 13.5px; line-height: 1.9; color: var(--muted); }
+      .dictionary-definition {
+        margin: 8px 0; padding: 10px 12px; border: 1px solid var(--line);
+        border-inline-start: 3px solid var(--brown); border-radius: 10px;
+        background: var(--surface); font-size: 16px; line-height: 1.9; color: var(--text);
+        overflow-wrap: break-word;
+      }
+      .dictionary-label { font-weight: 700; color: var(--brown-deep); }
+      .dictionary-example { margin: 6px 0; font-size: 15px; line-height: 1.9; color: var(--text); overflow-wrap: break-word; }
+      .dictionary-xref { margin: 6px 0; font-size: 14.5px; line-height: 1.9; color: var(--muted); overflow-wrap: break-word; }
+      .dictionary-root-btn {
+        font: inherit; cursor: pointer; border: 1px solid var(--line-strong);
+        background: var(--surface); color: var(--brown-deep); border-radius: 999px;
+        padding: 1px 10px; margin-inline-start: 4px;
+      }
+      .dictionary-root-btn:hover, .dictionary-root-btn:focus-visible { border-color: var(--brown); }
+      .word-dictionary { margin-top: 22px; }
       .examples-list {
         margin: 0;
         padding: 0;
@@ -2470,12 +2496,22 @@
         <!-- المعاجم — بداية: اقتباسات حرفية من معاجم عربية (نقل آلي موثّق من المصادر، ليست مراجعة بشرية) -->
         <div id="lexiconsSection" hidden>
           <h3 class="section-title">المعاجم</h3>
+          <p class="section-sub">مداخل معجمية منظمة بالترتيب الحاكم — النقل الحرفي مميز عن الملخص، والطبعة والمجلد والصفحة «غير مسجل» حيث لا دليل</p>
           <p class="lexicons-badge-wrap"><span class="meta-pill">موثّق من المصادر</span></p>
           <p class="verses-loading" id="lexiconsLoading" hidden>جارٍ تحميل المعاجم…</p>
+          <div id="dictionarySummary" hidden></div>
           <div class="senses-list" id="rootLexicons"></div>
           <div id="rootLexiconsEnglish" hidden>
             <h4 class="lexicon-en-title">ترجمة إنجليزي</h4>
             <div class="senses-list" id="rootLexiconsEnglishList"></div>
+          </div>
+          <div id="dictionaryLemmaWrap" hidden>
+            <h4 class="lexicon-en-title">مداخل اللمّات المسجلة</h4>
+            <div class="senses-list" id="dictionaryLemmaList"></div>
+          </div>
+          <div id="dictionaryXrefWrap" hidden>
+            <h4 class="lexicon-en-title">إحالات الجذر المسجلة</h4>
+            <div id="dictionaryXrefList"></div>
           </div>
         </div>
         <!-- المعاجم — نهاية -->
@@ -2571,6 +2607,13 @@
         <div class="word-semantic" id="wordSemanticSection" hidden>
           <h3 class="section-title">الدلالة</h3>
           <div class="semantic-card" id="wordSemanticCard"></div>
+        </div>
+        <!-- نظام المعاجم Phase 17 في صفحة الكلمة: مدخل اللمّة
+             المسجل إن وجد فقط؛ بلا مدخل مسجل يبقى القسم مخفيًا
+             بلا معنى مخترع. -->
+        <div class="word-dictionary" id="wordDictionarySection" hidden>
+          <h3 class="section-title">مدخل اللمّة المعجمي</h3>
+          <div class="semantic-card" id="wordDictionaryCard"></div>
         </div>
         <p class="verses-loading" id="wordLoading" hidden>جارٍ تحميل الآيات…</p>
         <p class="word-empty-note" id="wordError" hidden>تعذّر تحميل آيات القرآن — حاول تحديث الصفحة.</p>
@@ -4984,6 +5027,231 @@
           });
         }
 
+
+        /* DICTIONARY-START */
+        /* نظام المعاجم Phase 17: مداخل منظمة من شظية
+           data/dictionary/ بحرف الجذر الأول تُجلب كسولًا عند
+           فتح الجذر/الكلمة فقط. نص المقتطف نفسه من شظية
+           المعاجم المحملة أصلًا (لا تكرار نص)؛ التعريف
+           والشواهد والإحالات شرائح حرفية بقواعد مسماة في
+           البيانات، والملخص موسوم ملخصًا لا نقلًا. فشل
+           جلب الشظية = العرض القديم للمقتطفات كما هو،
+           بلا معلومة مخترعة. */
+        var dictionaryShardCache = {};
+        function loadDictionaryShard(letter) {
+          if (!letter) return Promise.resolve(null);
+          if (!dictionaryShardCache[letter]) {
+            dictionaryShardCache[letter] =
+              fetch('data/dictionary/' + encodeURIComponent(letter) + '.json')
+                .then(function (r) { if (!r.ok) throw new Error('dictionary shard'); return r.json(); })
+                .then(function (j) {
+                  var map = {};
+                  (j.roots || []).forEach(function (rec) { map[rec.root] = rec; });
+                  return { map: map, meta: j.meta || {} };
+                })
+                .catch(function () { return null; });
+          }
+          return dictionaryShardCache[letter];
+        }
+        function dictionaryRootButton(hyphenated, label) {
+          var btn = el('button', 'dictionary-root-btn', label || hyphenated);
+          btn.type = 'button';
+          btn.addEventListener('click', function () {
+            var entry = hyphenatedToEntry && hyphenatedToEntry[hyphenated];
+            if (entry) openRoot(entry);
+          });
+          return btn;
+        }
+        var DICTIONARY_RELATION_LABELS = {
+          'variant-dispute': 'صيغة خلافية', 'attribution-note': 'ملاحظة نسبة',
+          'antonym': 'ضد', 'synonym': 'مرادف صريح', 'hypernym': 'أعمّ',
+          'hyponym': 'أخصّ', 'addad': 'أضداد', 'related-attribution': 'نسبة مرتبطة',
+          'near-meaning': 'معنى قريب مشتق'
+        };
+        function dictionarySenseLine(sense) {
+          var label = sense.status === 'draft-unreviewed' ? 'مسودة — لم تُراجَع'
+            : sense.status === 'editorial-summary' ? 'ملخّص تحريري'
+            : sense.status === 'hand-sense-quoted' ? 'حس منقول بالمعنى'
+            : sense.status === 'project-gloss' ? 'شرح المشروع'
+            : 'ملخّص بالمعنى';
+          var p = el('p', 'dictionary-example');
+          p.appendChild(el('span', 'dictionary-label', label + ': '));
+          p.appendChild(document.createTextNode(sense.text));
+          return p;
+        }
+        function renderDictionaryEntry(entry, excerpt, booksById, sensesById) {
+          var book = booksById[entry.bookId] || {};
+          var card = el('div', 'sense-card');
+          card.id = 'lexicon-card-' + entry.excerptRef.excerptIndex;
+          card.appendChild(el('p', 'dictionary-entry-head',
+            (entry.headword || '') + ' — ' + (book.short || entry.bookId)));
+          var meta = [];
+          meta.push('المؤلف: ' + (book.author || 'غير مسجل'));
+          meta.push(book.authorDeath ? 'وفاة المؤلف: ' + book.authorDeath : 'غير مؤرخ في سجل المصادر');
+          meta.push('الطبعة: غير مسجل');
+          meta.push('المجلد: غير مسجل');
+          meta.push('الصفحة: غير مسجل');
+          card.appendChild(el('p', 'dictionary-meta', meta.join(' · ')));
+          if (entry.definition) {
+            var def = el('p', 'dictionary-definition');
+            def.appendChild(el('span', 'dictionary-label', 'تعريف مستخرج حرفيًا بقاعدة صريحة: '));
+            def.appendChild(document.createTextNode(entry.definition.text + (entry.definition.truncated ? '…' : '')));
+            applyBidi(def, entry.definition.text);
+            card.appendChild(def);
+          } else {
+            card.appendChild(el('p', 'dictionary-note',
+              'التعريف: غير مستخرج بقاعدة صريحة من هذا المقتطف — النص الحرفي كاملًا أدناه كما هو مسجل.'));
+          }
+          (entry.senseIds || []).forEach(function (id) {
+            if (sensesById[id]) card.appendChild(dictionarySenseLine(sensesById[id]));
+          });
+          var quoteLabel = entry.excerptRef.truncated
+            ? 'نقل حرفي (مقتطف مقصوص عند 400 حرف كحد أقصى):'
+            : 'نقل حرفي كما هو مسجل:';
+          card.appendChild(el('p', 'dictionary-label', quoteLabel));
+          var textEl = el('p', 'sense-text', excerpt ? excerpt.text : '');
+          if (excerpt) applyBidi(textEl, excerpt.text);
+          card.appendChild(textEl);
+          (entry.examples || []).forEach(function (ex) {
+            var p = el('p', 'dictionary-example');
+            p.appendChild(el('span', 'dictionary-label', 'شاهد/مثال بعلامة صريحة (' + ex.marker + '): '));
+            p.appendChild(document.createTextNode(ex.text + (ex.truncated ? '…' : '')));
+            applyBidi(p, ex.text);
+            card.appendChild(p);
+          });
+          (entry.crossReferences || []).forEach(function (xr) {
+            var p = el('p', 'dictionary-xref');
+            p.appendChild(document.createTextNode('إحالة في نص المدخل: «' + xr.targetText + '»'));
+            if (xr.targetRoot) p.appendChild(dictionaryRootButton(xr.targetRoot));
+            else p.appendChild(document.createTextNode(' — هدفها غير محلول كجذر مسجل، بلا تخمين'));
+            p.appendChild(el('span', null, ' · الدليل: «' + xr.evidence + '»'));
+            card.appendChild(p);
+          });
+          var src = el('p', 'sense-source');
+          src.appendChild(el('span', 'src-label', 'المصدر: '));
+          var a = el('a', null, book.short || entry.bookId);
+          a.href = entry.sourceUrl;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          src.appendChild(a);
+          card.appendChild(src);
+          return card;
+        }
+        function renderDictionaryLemmaEntry(lemmaEntry) {
+          var card = el('div', 'sense-card');
+          card.appendChild(el('p', 'dictionary-entry-head',
+            (lemmaEntry.vocalizedForm || lemmaEntry.lemma) + ' — لمّة ' + lemmaEntry.root));
+          card.appendChild(el('p', 'dictionary-meta',
+            'الوزن: ' + (lemmaEntry.pattern || 'غير مسجل') +
+            ' · الطبعة: غير مسجل · المجلد: غير مسجل · الصفحة: غير مسجل'));
+          var p = el('p', 'dictionary-example');
+          p.appendChild(el('span', 'dictionary-label', 'معنى لمّة مسجل: '));
+          p.appendChild(document.createTextNode(lemmaEntry.meaning));
+          card.appendChild(p);
+          var srcNames = {
+            'SRC-QURAN-CORPUS-DD': 'مدوّنة التحليل القرآنية',
+            'SRC-PROJECT-ORIGINAL': 'محتوى المشروع الموثّق'
+          };
+          card.appendChild(el('p', 'sense-source', 'المصدر: ' +
+            (lemmaEntry.source || []).map(function (x) { return srcNames[x] || x; }).join('، ')));
+          return card;
+        }
+        function renderDictionaryRecord(record, meta, excerpts) {
+          var summary = document.getElementById('dictionarySummary');
+          var list = document.getElementById('rootLexicons');
+          var enWrap = document.getElementById('rootLexiconsEnglish');
+          var enList = document.getElementById('rootLexiconsEnglishList');
+          var lemmaWrap = document.getElementById('dictionaryLemmaWrap');
+          var lemmaList = document.getElementById('dictionaryLemmaList');
+          var xrefWrap = document.getElementById('dictionaryXrefWrap');
+          var xrefList = document.getElementById('dictionaryXrefList');
+          var booksById = {};
+          (meta.books || []).forEach(function (b) { booksById[b.id] = b; });
+          var sensesById = {};
+          (record.senses || []).forEach(function (s) { sensesById[s.id] = s; });
+          summary.innerHTML = '';
+          list.innerHTML = '';
+          enList.innerHTML = '';
+          lemmaList.innerHTML = '';
+          xrefList.innerHTML = '';
+          var c = record.completeness || {};
+          var present = (c.booksPresent || []).map(function (id) {
+            return booksById[id] ? booksById[id].short : id;
+          });
+          var missing = (c.booksMissing || []).map(function (id) {
+            return booksById[id] ? booksById[id].short : id;
+          });
+          var lines = [];
+          if (record.entries.length) {
+            lines.push('مداخل مسجلة: ' + record.entries.length + ' في ' + present.length +
+              ' من 9 معاجم (' + present.join('، ') + ').');
+            if (missing.length) lines.push('بلا مدخل مسجل في بياناتنا الحالية من: ' + missing.join('، ') +
+              ' — غياب المدخل هنا لا يعني غيابه من الكتاب نفسه.');
+            lines.push('تعريفات مستخرجة بقاعدة صريحة: ' + (c.definitionsExtracted || 0) +
+              ' · شواهد/أمثلة بعلامة صريحة: ' + (c.examples || 0) +
+              ' · إحالات نصية: ' + (c.textualCrossReferences || 0) +
+              ' · الطبعة والمجلد والصفحة: غير مسجل لأي مدخل.');
+          } else {
+            lines.push(record.emptyNote || 'لا مدخل معجم مسجل لهذا الجذر في بيانات المعاجم الحالية.');
+          }
+          lines.forEach(function (line) {
+            summary.appendChild(el('p', 'dictionary-summary', line));
+          });
+          summary.hidden = false;
+          record.entries.forEach(function (entry) {
+            var excerpt = excerpts && excerpts[entry.excerptRef.excerptIndex];
+            var card = renderDictionaryEntry(entry, excerpt, booksById, sensesById);
+            if (entry.bookId === 'SRC-DICT-ENGLISH') enList.appendChild(card);
+            else list.appendChild(card);
+          });
+          enWrap.hidden = enList.childNodes.length === 0;
+          (record.lemmaEntries || []).forEach(function (lemmaEntry) {
+            lemmaList.appendChild(renderDictionaryLemmaEntry(lemmaEntry));
+          });
+          if (!(record.lemmaEntries || []).length) {
+            lemmaList.appendChild(el('p', 'dictionary-note',
+              'لا مدخل لمّة مسجل لهذا الجذر — مداخل اللمّات حيث سُجّل معنى لمّة فقط.'));
+          }
+          lemmaWrap.hidden = false;
+          (record.rootCrossReferences || []).forEach(function (xr) {
+            var p = el('p', 'dictionary-xref');
+            p.appendChild(document.createTextNode(
+              (DICTIONARY_RELATION_LABELS[xr.kind] || xr.kind) + ': ' + xr.targetText));
+            if (xr.targetRoot) p.appendChild(dictionaryRootButton(xr.targetRoot));
+            if (xr.note) p.appendChild(el('span', null, ' — ' + xr.note));
+            (xr.sources || []).forEach(function (src) {
+              if (src && src.evidenceSnippet) {
+                p.appendChild(el('span', null, ' · الدليل: «' + src.evidenceSnippet + '»'));
+              }
+            });
+            xrefList.appendChild(p);
+          });
+          xrefWrap.hidden = !(record.rootCrossReferences || []).length;
+        }
+        function renderWordDictionary(rec, token) {
+          var section = document.getElementById('wordDictionarySection');
+          var card = document.getElementById('wordDictionaryCard');
+          if (!section || !card) return;
+          section.hidden = true;
+          card.innerHTML = '';
+          if (!rec || !rec.root) return;
+          loadDictionaryShard(rec.root.split('-')[0]).then(function (shard) {
+            if (token !== wordPageToken || !shard) return;
+            var record = shard.map[rec.root];
+            if (!record) return;
+            var lemmaIds = (rec.lemmaLinks || []).map(function (x) { return x.lemmaId; });
+            var matches = (record.lemmaEntries || []).filter(function (entry) {
+              return lemmaIds.indexOf(entry.lemmaId) !== -1 || entry.lemma === rec.lemma;
+            });
+            if (!matches.length) return;
+            matches.forEach(function (entry) {
+              card.appendChild(renderDictionaryLemmaEntry(entry));
+            });
+            section.hidden = false;
+          });
+        }
+        /* DICTIONARY-END */
+
         /* المشتقات (data/derivatives/): نفس نمط المعاجم الكسول —
            فهرس data/derivatives/index.json عند فتح أول جذر له
            مشتقات، وملف الحرف عند فتح أول جذر منه، لا مع الصفحة
@@ -5790,13 +6058,26 @@
           lxList.innerHTML = '';
           lxEnList.innerHTML = '';
           lxEnWrap.hidden = true;
+          document.getElementById('dictionarySummary').hidden = true;
+          document.getElementById('dictionaryLemmaWrap').hidden = true;
+          document.getElementById('dictionaryXrefWrap').hidden = true;
           lxLoading.hidden = true;
           lxSection.hidden = true;
           loadLexiconsIndex().then(function (idx) {
             if (!currentRootEntry || currentRootEntry.data !== d) return;
             if (!idx || !idx.roots) { profile.setLexicons('unknown'); return; }
             var file = idx.roots[rootHyphenated];
-            if (!file) { profile.setLexicons(null); return; }
+            if (!file) {
+              profile.setLexicons(null);
+              loadDictionaryShard((d.letters || [])[0]).then(function (shard) {
+                if (!currentRootEntry || currentRootEntry.data !== d) return;
+                var record = shard && shard.map[rootHyphenated];
+                if (!record) return;
+                lxSection.hidden = false;
+                renderDictionaryRecord(record, shard.meta, []);
+              });
+              return;
+            }
             lxSection.hidden = false;
             lxLoading.hidden = false;
             loadLexiconFile(file).then(function (entries) {
@@ -5809,13 +6090,21 @@
               }
               if (!found || !found.excerpts || !found.excerpts.length) { lxSection.hidden = true; profile.setLexicons(null); return; }
               profile.setLexicons(found.excerpts);
-              found.excerpts.forEach(function (ex, i) {
-                var card = renderLexiconCard(ex);
-                card.id = 'lexicon-card-' + i;
-                if (ex.book === ENGLISH_BOOK_NAME) lxEnList.appendChild(card);
-                else lxList.appendChild(card);
+              loadDictionaryShard((d.letters || [])[0]).then(function (shard) {
+                if (!currentRootEntry || currentRootEntry.data !== d) return;
+                var record = shard && shard.map[rootHyphenated];
+                if (record && record.entries.length === found.excerpts.length) {
+                  renderDictionaryRecord(record, shard.meta, found.excerpts);
+                  return;
+                }
+                found.excerpts.forEach(function (ex, i) {
+                  var card = renderLexiconCard(ex);
+                  card.id = 'lexicon-card-' + i;
+                  if (ex.book === ENGLISH_BOOK_NAME) lxEnList.appendChild(card);
+                  else lxList.appendChild(card);
+                });
+                lxEnWrap.hidden = lxEnList.childNodes.length === 0;
               });
-              lxEnWrap.hidden = lxEnList.childNodes.length === 0;
               /* المعنى المقتبس (المرحلة 2): من المقتبسات المحمّلة
                  أصلًا — بلا جلب جديد. للجذر الأساسي فقط، وإن كان
                  له معنى محرَّر في data/meanings.json (المحفوظة
@@ -11179,6 +11468,7 @@
           wordLexicalSection.hidden = true;
           document.getElementById('wordDerivationSection').hidden = true;
           document.getElementById('wordSemanticSection').hidden = true;
+          document.getElementById('wordDictionarySection').hidden = true;
           lexicalLookup(literal).then(function (rec) {
             if (token !== wordPageToken || !rec) return;
             wordLexicalCard.innerHTML = '';
@@ -11237,6 +11527,8 @@
             renderWordDerivation(rec, token);
             /* الدلالة Phase 15 من شظية جذر الصيغة كسولًا */
             renderWordSemantic(rec, token);
+            /* مدخل اللمّة Phase 17 إن سُجّل فقط */
+            renderWordDictionary(rec, token);
           }).catch(function () {
             if (token !== wordPageToken) return;
             wordLexicalSection.hidden = true;

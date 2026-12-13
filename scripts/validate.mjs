@@ -2116,8 +2116,8 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     if (sw.includes('data/meanings.json')) {
       errors.push(`${mWhere}: data/meanings.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!sw.includes('arumah-static-v65')) {
-      errors.push(`${mWhere}: Service Worker ليس v65 — لازم v65 بعد Phase 16 (Semantic Evolution)`);
+    if (!sw.includes('arumah-static-v66')) {
+      errors.push(`${mWhere}: Service Worker ليس v66 — لازم v66 بعد Phase 17 (Dictionary System)`);
     }
   } catch (e) {
     errors.push(`${mWhere}: تعذّر فحص واجهة المعاني/التوثيق (${e.message})`);
@@ -2340,8 +2340,8 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
     if (swjs.includes('data/analyzer-lemmas.json')) {
       errors.push(`${anWhere}: data/analyzer-lemmas.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!swjs.includes('arumah-static-v65')) {
-      errors.push(`${anWhere}: Service Worker ليس v65 — لازم v65 بعد Phase 16 (Semantic Evolution)`);
+    if (!swjs.includes('arumah-static-v66')) {
+      errors.push(`${anWhere}: Service Worker ليس v66 — لازم v66 بعد Phase 17 (Dictionary System)`);
     }
   } catch (e) {
     errors.push(`${anWhere}: تعذّر فحص واجهة/نواة المحلل في index.html (${e.message})`);
@@ -2689,8 +2689,8 @@ let derivationStats = { roots: 0, shards: 0, lemmas: 0, forms: 0, links: 0, cros
     if (sw.includes('data/derivation')) {
       errors.push(`${dvWhere}: شظايا الاشتقاق محفوظة مسبقًا في Service Worker — لازم كسولة عند فتح الجذر/الكلمة فقط`);
     }
-    if (!sw.includes('arumah-static-v65')) {
-      errors.push(`${dvWhere}: Service Worker ليس v65 — لازم v65 بعد Phase 16 (Semantic Evolution)`);
+    if (!sw.includes('arumah-static-v66')) {
+      errors.push(`${dvWhere}: Service Worker ليس v66 — لازم v66 بعد Phase 17 (Dictionary System)`);
     }
     derivationStats = {
       roots: seenRoots.size, shards: (idx.shards || []).length,
@@ -2799,8 +2799,8 @@ let semanticStats = { roots: 0, shards: 0, senses: 0, fields: 0, relations: 0, c
     if (sw.includes('data/semantic')) {
       errors.push(`${smWhere}: شظايا الدلالة محفوظة مسبقًا في Service Worker — لازم كسولة عند فتح الجذر/الكلمة فقط`);
     }
-    if (!sw.includes('arumah-static-v65')) {
-      errors.push(`${smWhere}: Service Worker ليس v65 — لازم v65 بعد Phase 16 (Semantic Evolution)`);
+    if (!sw.includes('arumah-static-v66')) {
+      errors.push(`${smWhere}: Service Worker ليس v66 — لازم v66 بعد Phase 17 (Dictionary System)`);
     }
     semanticStats = {
       roots: seenRoots.size, shards: (idx.shards || []).length,
@@ -2955,8 +2955,8 @@ let evolutionStats = { roots: 0, shards: 0, entries: 0, attested: 0,
       if (sw.includes('data/evolution')) {
         errors.push(`${evWhere}: شظايا التطور محفوظة مسبقًا في ${swFile} — لازم كسولة عند الاقتراب من القسم فقط`);
       }
-      if (!sw.includes('arumah-static-v65')) {
-        errors.push(`${evWhere}: Service Worker في ${swFile} ليس v65 — لازم v65 بعد Phase 16 (Semantic Evolution)`);
+      if (!sw.includes('arumah-static-v66')) {
+        errors.push(`${evWhere}: Service Worker في ${swFile} ليس v66 — لازم v66 بعد Phase 17 (Dictionary System)`);
       }
     }
     evolutionStats = {
@@ -2969,6 +2969,161 @@ let evolutionStats = { roots: 0, shards: 0, entries: 0, attested: 0,
     errors.push(`${evWhere}: تعذّر فحص data/evolution (${e.message})`);
   }
 }
+
+
+// — نظام المعاجم Phase 17 (Dictionary System): مداخل منظمة فوق
+// مقتطفات data/lexicons بلا تكرار نصها؛ كل مدخل بكتابه ومصدره
+// ومرجع مقتطفه وبصمته، والتعريف والشواهد ودليل الإحالة شرائح
+// حرفية من المقتطف، والطبعة والمجلد والصفحة null صريح — لا
+// طبعة أو صفحة مخترعة، ولا إحالة هدفها جذر غير موجود.
+let dictionaryStats = { roots: 0, shards: 0, entries: 0, definitions: 0, examples: 0, lemmaEntries: 0 };
+{
+  const dcWhere = 'نظام المعاجم Phase 17';
+  try {
+    const { createHash } = await import('node:crypto');
+    const idx = JSON.parse(readFileSync(join(__dirname, '..', 'data', 'dictionary', 'index.json'), 'utf8'));
+    const rootHyphSet = new Set(roots.map((r) => (r.letters || []).join('-')));
+    const lexiconByRoot = new Map();
+    for (const file of readdirSync(join(__dirname, '..', 'data', 'lexicons')).filter((f) => f.endsWith('.json') && f !== 'index.json')) {
+      for (const rec of JSON.parse(readFileSync(join(__dirname, '..', 'data', 'lexicons', file), 'utf8'))) {
+        lexiconByRoot.set(rec.root, rec.excerpts || []);
+      }
+    }
+    const books = idx.meta?.books || [];
+    if (books.length !== 9 || books.some((b) => b.edition !== null || b.volume !== null || b.page !== null)) {
+      errors.push(`${dcWhere}: كتب meta ليست 9 أو فيها طبعة/مجلد/صفحة غير null`);
+    }
+    if (books.filter((b) => b.authorDeath).length !== 3) {
+      errors.push(`${dcWhere}: وفاة مؤلف مثبتة ليست 3 كتب فقط`);
+    }
+    const seenRoots = new Set();
+    let entryTotal = 0, definitionTotal = 0, exampleTotal = 0, lemmaTotal = 0, senseTotal = 0;
+    let xrefTotal = 0, xrefResolved = 0, emptyRoots = 0;
+    for (const shardMeta of idx.shards || []) {
+      const raw = readFileSync(join(__dirname, '..', 'data', 'dictionary', shardMeta.file), 'utf8');
+      if (createHash('sha256').update(raw, 'utf8').digest('hex') !== shardMeta.sha256) {
+        errors.push(`${dcWhere}: بصمة شظية ${shardMeta.file} لا تطابق فهرسها`);
+      }
+      const shard = JSON.parse(raw);
+      if (shard.letter !== shardMeta.letter || shard.count !== shardMeta.roots ||
+          shard.roots?.length !== shardMeta.roots) {
+        errors.push(`${dcWhere}: شظية ${shardMeta.file} لا تطابق فهرسها`);
+      }
+      for (const rec of shard.roots || []) {
+        if (seenRoots.has(rec.root)) errors.push(`${dcWhere}: جذر مكرر ${rec.root}`);
+        seenRoots.add(rec.root);
+        if (!rootHyphSet.has(rec.root)) errors.push(`${dcWhere}: جذر غير موجود ${rec.root}`);
+        if ((rec.letters || [])[0] !== shardMeta.letter) {
+          errors.push(`${dcWhere}: جذر ${rec.root} في شظية حرف غير حرفه الأول`);
+        }
+        if (!(rec.entries || []).length) {
+          emptyRoots++;
+          if (rec.status !== 'no-dictionary-entry-recorded' || !rec.emptyNote) {
+            errors.push(`${dcWhere}: جذر بلا مداخل وبلا حالة صريحة ${rec.root}`);
+          }
+        }
+        senseTotal += (rec.senses || []).length;
+        lemmaTotal += (rec.lemmaEntries || []).length;
+        for (const lemmaEntry of rec.lemmaEntries || []) {
+          if (!lemmaEntry.meaning || lemmaEntry.edition !== null ||
+              lemmaEntry.volume !== null || lemmaEntry.page !== null) {
+            errors.push(`${dcWhere}: مدخل لمّة بلا معنى أو بموضع مخترع ${rec.root}/${lemmaEntry.id}`);
+          }
+        }
+        let lastOrder = 0;
+        for (const e of rec.entries || []) {
+          entryTotal++;
+          const book = books.find((b) => b.id === e.bookId);
+          if (!book) { errors.push(`${dcWhere}: مدخل بكتاب غير معروف ${rec.root}/${e.id}`); continue; }
+          if (book.governingOrder < lastOrder) {
+            errors.push(`${dcWhere}: مداخل ${rec.root} ليست بالترتيب الحاكم`);
+          }
+          lastOrder = book.governingOrder;
+          if (e.edition !== null || e.volume !== null || e.page !== null) {
+            errors.push(`${dcWhere}: طبعة/مجلد/صفحة مخترعة في ${rec.root}/${e.id}`);
+          }
+          if (!e.sourceUrl || !e.headword) {
+            errors.push(`${dcWhere}: مدخل بلا مصدر/رأس ${rec.root}/${e.id}`);
+          }
+          const excerpts = lexiconByRoot.get(rec.root) || [];
+          const excerpt = excerpts[e.excerptRef?.excerptIndex];
+          if (!excerpt || excerpt.book !== book.book || excerpt.source !== e.sourceUrl) {
+            errors.push(`${dcWhere}: مرجع مقتطف لا يطابق بيانات المعاجم ${rec.root}/${e.id}`);
+            continue;
+          }
+          if (createHash('sha256').update(excerpt.text, 'utf8').digest('hex') !== e.excerptRef.textSha256 ||
+              excerpt.text.length !== e.excerptRef.textLength) {
+            errors.push(`${dcWhere}: بصمة/طول مقتطف لا يطابق ${rec.root}/${e.id}`);
+          }
+          if (e.definition) {
+            definitionTotal++;
+            if (!excerpt.text.includes(e.definition.text)) {
+              errors.push(`${dcWhere}: تعريف ليس شريحة حرفية من مقتطفه ${rec.root}/${e.id}`);
+            }
+          }
+          for (const ex of e.examples || []) {
+            exampleTotal++;
+            if (!excerpt.text.includes(ex.text)) {
+              errors.push(`${dcWhere}: شاهد ليس شريحة حرفية من مقتطفه ${rec.root}/${e.id}`);
+            }
+          }
+          for (const xr of e.crossReferences || []) {
+            xrefTotal++;
+            if (!excerpt.text.includes(xr.evidence)) {
+              errors.push(`${dcWhere}: دليل إحالة ليس شريحة حرفية ${rec.root}/${e.id}`);
+            }
+            if (xr.targetRoot) {
+              xrefResolved++;
+              if (!rootHyphSet.has(xr.targetRoot)) {
+                errors.push(`${dcWhere}: إحالة لجذر غير موجود ${rec.root}/${e.id}`);
+              }
+            }
+          }
+        }
+        for (const xr of rec.rootCrossReferences || []) {
+          if (xr.targetRoot && !rootHyphSet.has(xr.targetRoot)) {
+            errors.push(`${dcWhere}: إحالة جذر لجذر غير موجود ${rec.root}`);
+          }
+        }
+      }
+    }
+    if (seenRoots.size !== roots.length || entryTotal !== idx.meta?.entries ||
+        definitionTotal !== idx.meta?.definitionsExtracted ||
+        exampleTotal !== idx.meta?.examples ||
+        lemmaTotal !== 60 || senseTotal !== 407 || emptyRoots !== 12 ||
+        xrefTotal !== idx.meta?.textualCrossReferences ||
+        xrefResolved !== idx.meta?.textualCrossReferencesResolved) {
+      errors.push(`${dcWhere}: مجاميع الشظايا لا تطابق meta (جذور ${seenRoots.size}، مداخل ${entryTotal}، تعريفات ${definitionTotal}، شواهد ${exampleTotal}، لمّات ${lemmaTotal}، حسس ${senseTotal}، فارغة ${emptyRoots})`);
+    }
+    const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
+    for (const marker of ['DICTIONARY-START', 'function loadDictionaryShard',
+      'function renderDictionaryRecord', 'function renderWordDictionary',
+      'dictionarySummary', 'wordDictionarySection', 'مداخل اللمّات المسجلة',
+      'تعريف مستخرج حرفيًا بقاعدة صريحة', 'الطبعة: غير مسجل',
+      "fetch('data/dictionary/'"]) {
+      if (!html.includes(marker)) {
+        errors.push(`${dcWhere}: علامة «${marker}» مفقودة من index.html`);
+      }
+    }
+    for (const swFile of ['sw.js', 'assets/sw.js']) {
+      const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
+      if (sw.includes('data/dictionary')) {
+        errors.push(`${dcWhere}: شظايا المعاجم محفوظة مسبقًا في ${swFile} — لازم كسولة عند فتح الجذر/الكلمة فقط`);
+      }
+      if (!sw.includes('arumah-static-v66')) {
+        errors.push(`${dcWhere}: Service Worker في ${swFile} ليس v66 — لازم v66 بعد Phase 17 (Dictionary System)`);
+      }
+    }
+    dictionaryStats = {
+      roots: seenRoots.size, shards: (idx.shards || []).length,
+      entries: entryTotal, definitions: definitionTotal,
+      examples: exampleTotal, lemmaEntries: lemmaTotal,
+    };
+  } catch (e) {
+    errors.push(`${dcWhere}: تعذّر فحص data/dictionary (${e.message})`);
+  }
+}
+
 
 
 
@@ -3002,5 +3157,6 @@ console.log(`  قاعدة الأوزان (Phase 12): ${patternStats.patterns} و
 console.log(`  نظام الاشتقاق (Phase 14): ${derivationStats.roots} جذرًا في ${derivationStats.shards} شظية كسولة — ${derivationStats.lemmas} لمّة و${derivationStats.forms} صيغة ذات جذر و${derivationStats.links} رابط لمّة محلولًا كلها داخل سجل جذر الصيغة، منها لمّات عابرة للجذر ${derivationStats.crossLinks} سجلًا كخلاف نسبة موثق؛ لا صيغ مولّدة في البيانات، والمولّدة أوراق واجهة موسومة غير مثبتة لا تُحسب.`);
 console.log(`  النظام الدلالي (Phase 15): ${semanticStats.roots} جذرًا في ${semanticStats.shards} شظية كسولة — ${semanticStats.senses} حسًا بمصدر ووسم، و${semanticStats.cores} نواة مسجلة، و${semanticStats.fields} إسناد حقل تحريري بدليل حرفي، و${semanticStats.relations} علاقة بدليل وكتاب وقاعدة مسماة؛ الجزء/الكل صفر غير مدعوم، ولا علاقة أو حس مخترع.`);
 console.log(`  التطور الدلالي (Phase 16): ${evolutionStats.roots} جذرًا في ${evolutionStats.shards} شظية كسولة — ${evolutionStats.entries} سجلًا (مثبت ${evolutionStats.attested}، إعادة بناء ${evolutionStats.reconstruction}، فرضية ${evolutionStats.hypothesis})، محطات مسودة ${evolutionStats.draftStations} بوسمها، وجذور فارغة ${evolutionStats.emptyRoots} بحالة صريحة؛ كل سجل بمصدر وصنف وأساس تأريخ، ولا سنة خارج وفاة مؤلف مثبتة في سجل المصادر، ولا «العصر العباسي».`);
+console.log(`  نظام المعاجم (Phase 17): ${dictionaryStats.roots} جذرًا في ${dictionaryStats.shards} شظية كسولة — ${dictionaryStats.entries} مدخلًا منظمًا بالترتيب الحاكم، ${dictionaryStats.definitions} تعريفًا مستخرجًا حرفيًا بقاعدة صريحة، ${dictionaryStats.examples} شاهدًا/مثالًا بعلامة صريحة، و${dictionaryStats.lemmaEntries} مدخل لمّة مسجلًا؛ كل مدخل بمصدره ومرجع مقتطفه وبصمته، والطبعة والمجلد والصفحة null صريح، ولا إحالة لجذر غير موجود.`);
 console.log('✓ صفر أخطاء — الجذور الموثّقة مكتملة: root و gloss، و3 senses (source/text/quote/quoteType) لكل جذر، وكل form مكتمل، وtimeline من 4 محطات (era/meaning/source/quote/quoteType)، وquranCount رقم، ولا حقل فارغ، ولا معنى أو محطة منسوبة لمعجم بدون quote، وكل quoteType قيمته «حرفي» أو «بالمعنى» ولا ادّعاء حرفي بلا نصّ. والجذور الأساسية سليمة البنية (root وletters وkind) بلا أي محتوى مولّد — وquranCount فيها، حيث وُجد، رقم مستورد من «المدوّنة القرآنية».');
 process.exit(0);
