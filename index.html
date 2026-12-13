@@ -1746,6 +1746,11 @@
       .corpus-form { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
       @media (min-width: 640px) { .corpus-form { grid-template-columns: 180px 1fr auto; } }
       .corpus-form select, .corpus-form input { width: 100%; font: inherit; font-size: 16px; color: var(--text-strong); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; min-height: 52px; padding: 0 14px; box-sizing: border-box; }
+      .word-finder-form { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+      @media (min-width: 640px) { .word-finder-form { grid-template-columns: 1fr 1fr 1fr; } }
+      .word-finder-form label { display: block; font-size: 14px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+      .word-finder-form select, .word-finder-form input { width: 100%; font: inherit; font-size: 16px; color: var(--text-strong); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; min-height: 52px; padding: 0 14px; box-sizing: border-box; }
+      .word-finder-pager { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin-top: 14px; }
       .corpus-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
       .corpus-chip { font: inherit; font-size: 14.5px; font-weight: 700; color: var(--brown-deep); background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; overflow-wrap: anywhere; }
       .corpus-chip:hover, .corpus-chip:focus-visible { border-color: var(--brown); }
@@ -2465,6 +2470,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.8-3.8"></path><path d="M11 8v6M8 11h6"></path></svg>
             باحث الجذور
           </button>
+          <button type="button" class="browse-btn" id="wordFinderBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"></path><circle cx="18" cy="18" r="3"></circle></svg>
+            باحث الكلمات
+          </button>
           <button type="button" class="browse-btn" id="weightsBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M7 7l-2.5 6a2.5 2.5 0 0 0 5 0L7 7z"></path><path d="M17 7l-2.5 6a2.5 2.5 0 0 0 5 0L17 7z"></path></svg>
             الأوزان
@@ -3055,6 +3064,41 @@
         <div id="rootFinderErrors"></div>
       </section>
 
+      <section class="corpus-view" id="wordFinderView" hidden aria-labelledby="wordFinderTitle">
+        <div class="view-head">
+          <button type="button" class="back-btn" data-go-home>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            رجوع إلى الرئيسية
+          </button>
+        </div>
+        <h2 class="view-title" id="wordFinderTitle">باحث الكلمات</h2>
+        <p class="view-sub">من الجذر إلى كلماته وبمعايير مسجلة فقط: كل نتيجة لمّة أو صيغة حقيقية من السجل المعجمي بوزنها ومعناها الموثق حيث سُجّل وتكرارها ومصدرها وسياق أول وروده حيث سُجّل. العدد الكلي دقيق والتصفح بالصفحات يستوعب الكل بلا إسقاط صامت، والفارغ فارغ صادق</p>
+        <div class="word-finder-form">
+          <div><label for="wordFinderRoot">الجذر</label><input id="wordFinderRoot" type="search" placeholder="مثال: ك-ت-ب" aria-label="الجذر"></div>
+          <div><label for="wordFinderPattern">الوزن</label><select id="wordFinderPattern" aria-label="الوزن"></select></div>
+          <div><label for="wordFinderPos">قسم الكلام</label><select id="wordFinderPos" aria-label="قسم الكلام"></select></div>
+          <div><label for="wordFinderType">النوع</label><select id="wordFinderType" aria-label="النوع"><option value="">الكل</option><option value="lemma">لمّة</option><option value="form">صيغة</option></select></div>
+          <div><label for="wordFinderClass">الصنف</label><select id="wordFinderClass" aria-label="الصنف"></select></div>
+          <div><label for="wordFinderFreq">شريط التكرار</label><select id="wordFinderFreq" aria-label="شريط التكرار"></select></div>
+          <div><label for="wordFinderVerse">ورود آية</label><select id="wordFinderVerse" aria-label="ورود آية"><option value="">الكل</option><option value="has">بأول ورود مسجل</option><option value="none">بلا ورود مسجل</option></select></div>
+          <div><label for="wordFinderMeaning">المعنى الموثق</label><select id="wordFinderMeaning" aria-label="المعنى الموثق"><option value="">الكل</option><option value="has">بمعنى موثق</option><option value="none">بلا معنى موثق</option></select></div>
+          <div><label for="wordFinderSort">الترتيب</label><select id="wordFinderSort" aria-label="الترتيب"><option value="freq">التكرار تنازليًا</option><option value="alpha">أبجديًا</option><option value="root">بالجذر</option></select></div>
+          <div><label for="wordFinderStarts">تبدأ بـ</label><input id="wordFinderStarts" type="search" placeholder="حرف أو أكثر" aria-label="تبدأ بـ"></div>
+          <div><label for="wordFinderEnds">تنتهي بـ</label><input id="wordFinderEnds" type="search" placeholder="حرف أو أكثر" aria-label="تنتهي بـ"></div>
+          <div><label for="wordFinderContains">تحتوي</label><input id="wordFinderContains" type="search" placeholder="حروف" aria-label="تحتوي"></div>
+          <div><label for="wordFinderMinLen">أقل طول (حروف مطبعة)</label><input id="wordFinderMinLen" type="number" min="1" max="30" aria-label="أقل طول"></div>
+          <div><label for="wordFinderMaxLen">أكبر طول (حروف مطبعة)</label><input id="wordFinderMaxLen" type="number" min="1" max="30" aria-label="أكبر طول"></div>
+        </div>
+        <div class="analyzer-actions">
+          <button type="button" class="download-btn" id="wordFinderRunBtn">ابحث عن الكلمات</button>
+          <button type="button" class="download-btn" id="wordFinderResetBtn">صفّر المعايير</button>
+        </div>
+        <p class="analyzer-status" id="wordFinderStatus" hidden>جارٍ تحميل سجل باحث الكلمات…</p>
+        <p class="analyzer-error" id="wordFinderError" hidden></p>
+        <div id="wordFinderResult"></div>
+        <div id="wordFinderStats"></div>
+      </section>
+
       <section class="weights-view" id="weightsView" hidden aria-labelledby="weightsTitle">
         <div class="view-head">
           <button type="button" class="back-btn" data-go-home>
@@ -3343,6 +3387,28 @@
         var rootFinderResultEl = document.getElementById('rootFinderResult');
         var rootFinderStatsEl = document.getElementById('rootFinderStats');
         var rootFinderErrorsEl = document.getElementById('rootFinderErrors');
+        var wordFinderView = document.getElementById('wordFinderView');
+        var wordFinderBtn = document.getElementById('wordFinderBtn');
+        var wordFinderRoot = document.getElementById('wordFinderRoot');
+        var wordFinderPattern = document.getElementById('wordFinderPattern');
+        var wordFinderPos = document.getElementById('wordFinderPos');
+        var wordFinderType = document.getElementById('wordFinderType');
+        var wordFinderClass = document.getElementById('wordFinderClass');
+        var wordFinderFreq = document.getElementById('wordFinderFreq');
+        var wordFinderVerse = document.getElementById('wordFinderVerse');
+        var wordFinderMeaning = document.getElementById('wordFinderMeaning');
+        var wordFinderSort = document.getElementById('wordFinderSort');
+        var wordFinderStarts = document.getElementById('wordFinderStarts');
+        var wordFinderEnds = document.getElementById('wordFinderEnds');
+        var wordFinderContains = document.getElementById('wordFinderContains');
+        var wordFinderMinLen = document.getElementById('wordFinderMinLen');
+        var wordFinderMaxLen = document.getElementById('wordFinderMaxLen');
+        var wordFinderRunBtn = document.getElementById('wordFinderRunBtn');
+        var wordFinderResetBtn = document.getElementById('wordFinderResetBtn');
+        var wordFinderStatus = document.getElementById('wordFinderStatus');
+        var wordFinderError = document.getElementById('wordFinderError');
+        var wordFinderResultEl = document.getElementById('wordFinderResult');
+        var wordFinderStatsEl = document.getElementById('wordFinderStats');
         var compareSelectA = document.getElementById('compareSelectA');
         var compareSelectB = document.getElementById('compareSelectB');
         var compareGrid = document.getElementById('compareGrid');
@@ -3954,6 +4020,7 @@
           diacView.hidden = view !== diacView;
           sentAnView.hidden = view !== sentAnView;
           rootFinderView.hidden = view !== rootFinderView;
+          wordFinderView.hidden = view !== wordFinderView;
           weightsView.hidden = view !== weightsView;
           docsView.hidden = view !== docsView;
           aboutView.hidden = view !== aboutView;
@@ -6989,7 +7056,7 @@
         }
 
         function anyViewOpen() {
-          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !classicalView.hidden || !verificationView.hidden || !nlpView.hidden || !syntaxView.hidden || !diacView.hidden || !sentAnView.hidden || !rootFinderView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
+          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !classicalView.hidden || !verificationView.hidden || !nlpView.hidden || !syntaxView.hidden || !diacView.hidden || !sentAnView.hidden || !rootFinderView.hidden || !wordFinderView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
         }
 
         /* صفحتا عن المشروع والمصادر */
@@ -12738,6 +12805,261 @@
             rootFinderError.textContent = 'تعذّر تحميل بيانات بحث الجذر — تحقق من الاتصال ثم حاول مرة أخرى.';
           });
         }
+        /* ——— باحث الكلمات (Phase 28) ——— */
+        /* معايير مسجلة فقط على لمّات وصيغ السجل المعجمي؛
+           العدد الكلي دقيق والصفحات تستوعب الكل بلا إسقاط. */
+        var wordFinderPromise = null;
+        var wordFinderData = null;
+        var wordFinderDecoded = null;
+        var wordFinderPage = 0;
+        var WORD_FINDER_PAGE = 50;
+        function loadWordFinder() {
+          if (wordFinderData) return Promise.resolve(wordFinderData);
+          if (wordFinderPromise) return wordFinderPromise;
+          wordFinderPromise = fetch('data/word-finder/index.json').then(function (res) {
+            if (!res.ok) throw new Error('word finder ' + res.status);
+            return res.json();
+          }).then(function (data) {
+            wordFinderData = data;
+            var d = data.dictionaries;
+            wordFinderDecoded = data.records.map(function (r) {
+              var root = r[3] >= 0 ? d.roots[r[3]] : null;
+              var meaning = r[10] || (root && d.meanings[root] ? d.meanings[root][0] : null);
+              return {
+                type: r[0] === 0 ? 'lemma' : 'form', display: r[1],
+                normalized: r[2] || normalizeArabic(r[1]), root: root, lemma: r[4],
+                pattern: r[5] >= 0 ? d.patterns[r[5]] : null,
+                posCodes: d.pos[r[6]] ? d.pos[r[6]].split('+') : [],
+                frequency: r[7], firstVerse: r[8], verseCount: r[9],
+                meaning: meaning,
+                meaningBook: !r[10] && root && d.meanings[root] ? d.meanings[root][1] : null,
+                sources: d.sources[r[11]] ? d.sources[r[11]].split('+') : [],
+                attestation: d.attestations[r[12]], lexicalClass: d.classes[r[13]]
+              };
+            });
+            return data;
+          }).catch(function (err) { wordFinderPromise = null; throw err; });
+          return wordFinderPromise;
+        }
+        function wordFinderFillOptions(data) {
+          if (wordFinderPattern.options.length) return;
+          function fill(sel, rows) {
+            rows.forEach(function (row) {
+              var o = document.createElement('option');
+              o.value = row[0]; o.textContent = row[1];
+              sel.appendChild(o);
+            });
+          }
+          fill(wordFinderPattern, [['', 'كل الأوزان'], ['__none__', 'بلا وزن مسجل']]
+            .concat(data.meta.options.patterns.map(function (x) {
+              return [x[0], x[0] + ' (' + corpusNum(x[1]) + ')'];
+            })));
+          fill(wordFinderPos, [['', 'كل أقسام الكلام'], ['__none__', 'بلا قسم كلام مسجل']]
+            .concat(data.meta.options.pos.map(function (x) {
+              return [x[0], x[1] + ' (' + corpusNum(x[2]) + ')'];
+            })));
+          var classLabels = { derived: 'مشتقة ذات جذر', particle: 'حرف/أداة', pronoun: 'ضمير',
+            'proper-name': 'علم', unknown: 'غير مصنفة' };
+          fill(wordFinderClass, [['', 'كل الأصناف']].concat(data.meta.options.classes.map(function (x) {
+            return [x[0], (classLabels[x[0]] || x[0]) + ' (' + corpusNum(x[1]) + ')'];
+          })));
+          fill(wordFinderFreq, [['', 'كل شرائط التكرار']].concat(data.meta.options.freqBands.map(function (x) {
+            return [x[0], x[1] + ' (' + corpusNum(x[2]) + ')'];
+          })));
+        }
+        function openWordFinder() {
+          showOnly(wordFinderView);
+          window.scrollTo(0, 0);
+          wordFinderError.hidden = true;
+          if (wordFinderData) return;
+          wordFinderStatus.hidden = false;
+          loadWordFinder().then(function (data) {
+            wordFinderStatus.hidden = true;
+            wordFinderFillOptions(data);
+            renderWordFinderStats(data);
+          }).catch(function () {
+            wordFinderStatus.hidden = true;
+            wordFinderError.hidden = false;
+            wordFinderError.textContent = 'تعذّر تحميل سجل باحث الكلمات — تحقق من الاتصال ثم أعد فتح الصفحة.';
+          });
+        }
+        function renderWordFinderStats(data) {
+          var meta = data.meta;
+          var inv = meta.inventory;
+          wordFinderStatsEl.innerHTML = '';
+          var sp = el('div', 'corpus-panel');
+          sp.appendChild(el('h3', 'corpus-panel-title', 'سجل باحث الكلمات — الاكتمال والدقة المقيسان'));
+          sp.appendChild(el('p', 'corpus-note', meta.declaration));
+          sp.appendChild(el('p', 'corpus-note', meta.method));
+          sp.appendChild(corpusTable(['البند', 'المقيس'], [
+            ['سجلات / لمّات / صيغ', corpusNum(inv.records) + ' / ' + corpusNum(inv.lemmas) + ' / ' + corpusNum(inv.forms)],
+            ['جذور في السجلات / بلا جذر', corpusNum(inv.rootsInRecords) + ' / ' + corpusNum(inv.rootless)],
+            ['بوزن مسجل / بقسم كلام', corpusNum(inv.withPattern) + ' / ' + corpusNum(inv.withPos)],
+            ['بتكرار وأول ورود آية', corpusNum(inv.withFrequency)],
+            ['بمعنى موثق', corpusNum(inv.withMeaning) + ' (معاني لمّات مسجلة ' + corpusNum(inv.lemmaMeanings) + ')'],
+            ['ذهب المحلل المسجل', corpusNum(inv.gold.correctDistinct) + ' / ' + corpusNum(inv.gold.coveredDistinct) +
+              ' — خاطئ ' + corpusNum(inv.gold.wrongDistinct) + '/' + corpusNum(inv.gold.wrongTokens) +
+              '، تجاوز حرف ' + corpusNum(inv.gold.particleOverrideDistinct) + '/' + corpusNum(inv.gold.particleOverrideTokens)],
+            ['تغطية المحلل المعروضة', corpusNum(inv.coveragePct) + '%']
+          ]));
+          sp.appendChild(el('h4', 'corpus-card-title', 'مجموعة الاستعلامات المعلنة — أعدادها الدقيقة'));
+          sp.appendChild(corpusTable(['الاستعلام', 'العدد الكلي'], meta.querySet.map(function (q) {
+            return [q.label, corpusNum(q.count)];
+          })));
+          sp.appendChild(corpusTable(['القدرة', 'الحالة', 'الطريقة'], meta.features.map(function (f) {
+            return [f.label, syntaxStatusLabel(f.status), f.method];
+          })));
+          var details = el('details', 'corpus-methods');
+          details.appendChild(el('summary', '', 'الحدود المعلنة ومعايير الدخول'));
+          meta.limitations.forEach(function (t) { details.appendChild(el('p', 'corpus-note', t)); });
+          meta.entryCriteria.forEach(function (t) { details.appendChild(el('p', 'corpus-line', t)); });
+          sp.appendChild(details);
+          wordFinderStatsEl.appendChild(sp);
+        }
+        function wordFinderFreqBand(f) {
+          if (f == null) return 'unrecorded';
+          if (f === 0) return 'zero';
+          if (f === 1) return '1';
+          if (f <= 5) return '2-5';
+          if (f <= 20) return '6-20';
+          if (f <= 100) return '21-100';
+          return '101+';
+        }
+        function wordFinderCriteria() {
+          return {
+            root: wordFinderRoot.value.trim(), pattern: wordFinderPattern.value,
+            pos: wordFinderPos.value, type: wordFinderType.value,
+            lexicalClass: wordFinderClass.value, freqBand: wordFinderFreq.value,
+            verse: wordFinderVerse.value, meaning: wordFinderMeaning.value,
+            starts: wordFinderStarts.value.trim(), ends: wordFinderEnds.value.trim(),
+            contains: wordFinderContains.value.trim(),
+            minLen: parseInt(wordFinderMinLen.value, 10) || 0,
+            maxLen: parseInt(wordFinderMaxLen.value, 10) || 0,
+            sort: wordFinderSort.value
+          };
+        }
+        function wordFinderMatches(r, c) {
+          if (c.type && r.type !== c.type) return false;
+          if (c.root && normalizeArabic(String(r.root || '').replace(/[-\s]/g, '')) !==
+              normalizeArabic(c.root.replace(/[-\s]/g, ''))) return false;
+          if (c.pattern === '__none__' ? r.pattern : (c.pattern && r.pattern !== c.pattern)) return false;
+          if (c.pos === '__none__' ? r.posCodes.length : (c.pos && r.posCodes.indexOf(c.pos) < 0)) return false;
+          if (c.lexicalClass && r.lexicalClass !== c.lexicalClass) return false;
+          if (c.freqBand && wordFinderFreqBand(r.frequency) !== c.freqBand) return false;
+          if (c.verse === 'has' && !r.firstVerse) return false;
+          if (c.verse === 'none' && r.firstVerse) return false;
+          if (c.meaning === 'has' && !r.meaning) return false;
+          if (c.meaning === 'none' && r.meaning) return false;
+          if (c.starts && r.normalized.indexOf(normalizeArabic(c.starts)) !== 0) return false;
+          if (c.ends && r.normalized.slice(-normalizeArabic(c.ends).length) !== normalizeArabic(c.ends)) return false;
+          if (c.contains && r.normalized.indexOf(normalizeArabic(c.contains)) < 0) return false;
+          var len = Array.from(r.normalized).length;
+          if (c.minLen && len < c.minLen) return false;
+          if (c.maxLen && len > c.maxLen) return false;
+          return true;
+        }
+        function resetWordFinder() {
+          [wordFinderRoot, wordFinderStarts, wordFinderEnds, wordFinderContains,
+            wordFinderMinLen, wordFinderMaxLen].forEach(function (i) { i.value = ''; });
+          [wordFinderPattern, wordFinderPos, wordFinderType, wordFinderClass, wordFinderFreq,
+            wordFinderVerse, wordFinderMeaning].forEach(function (s) { s.value = ''; });
+          wordFinderSort.value = 'freq';
+          wordFinderResultEl.innerHTML = '';
+          wordFinderError.hidden = true;
+        }
+        function runWordFinder(page) {
+          wordFinderError.hidden = true;
+          wordFinderStatus.hidden = false;
+          wordFinderStatus.textContent = 'جارٍ بحث الكلمات…';
+          loadWordFinder().then(function (data) {
+            wordFinderStatus.hidden = true;
+            wordFinderFillOptions(data);
+            if (!wordFinderStatsEl.innerHTML) renderWordFinderStats(data);
+            var c = wordFinderCriteria();
+            var hits = wordFinderDecoded.filter(function (r) { return wordFinderMatches(r, c); });
+            hits.sort(function (a, b) {
+              if (c.sort === 'alpha') return a.display.localeCompare(b.display, 'ar');
+              if (c.sort === 'root') return String(a.root || '').localeCompare(String(b.root || ''), 'ar') ||
+                (b.frequency || 0) - (a.frequency || 0);
+              return (b.frequency || 0) - (a.frequency || 0) ||
+                a.display.localeCompare(b.display, 'ar');
+            });
+            var pages = Math.max(1, Math.ceil(hits.length / WORD_FINDER_PAGE));
+            wordFinderPage = Math.min(Math.max(0, page || 0), pages - 1);
+            var start = wordFinderPage * WORD_FINDER_PAGE;
+            var slice = hits.slice(start, start + WORD_FINDER_PAGE);
+            wordFinderResultEl.innerHTML = '';
+            var panel = el('div', 'corpus-panel');
+            panel.appendChild(el('h3', 'corpus-panel-title',
+              'نتائج باحث الكلمات — العدد الكلي ' + corpusNum(hits.length)));
+            if (!hits.length) {
+              panel.appendChild(el('p', 'corpus-note',
+                'لا توجد كلمة مسجلة تطابق هذه المعايير — نتيجة فارغة صادقة بعدد صفر، بلا كلمة مولّدة.'));
+            } else {
+              panel.appendChild(el('p', 'corpus-note',
+                'صفحة ' + corpusNum(wordFinderPage + 1) + ' من ' + corpusNum(pages) +
+                ' — تعرض ' + corpusNum(start + 1) + '–' + corpusNum(start + slice.length) +
+                ' من ' + corpusNum(hits.length) + '، والتصفح يستوعب الكل بلا إسقاط صامت.'));
+              var d = data.dictionaries;
+              panel.appendChild(corpusTable(
+                ['الكلمة', 'النوع', 'الجذر', 'اللمّة', 'الوزن', 'قسم الكلام', 'التكرار',
+                  'أول ورود / آيات', 'المعنى الموثق', 'المصدر', 'السياق'],
+                slice.map(function (r) {
+                  var rootCell = r.root || 'بلا جذر مسجل';
+                  var entry = r.root && hyphenatedToEntry ? hyphenatedToEntry[r.root] : null;
+                  if (entry) {
+                    rootCell = el('button', 'corpus-link-btn', r.root);
+                    rootCell.type = 'button';
+                    rootCell.addEventListener('click', (function (en) {
+                      return function () { openRoot(en); };
+                    })(entry));
+                  }
+                  var ctxCell = 'غير مسجل';
+                  if (r.firstVerse) {
+                    ctxCell = el('button', 'corpus-link-btn', 'آية ' + r.firstVerse);
+                    ctxCell.type = 'button';
+                    ctxCell.addEventListener('click', (function (ref, btn) {
+                      return function () {
+                        btn.disabled = true;
+                        loadQuranData().then(function (q) {
+                          btn.textContent = ref + ': ' + ((q.verses || {})[ref] || 'غير موجودة');
+                        }).catch(function () {
+                          btn.textContent = 'تعذّر تحميل نص الآية';
+                          btn.disabled = false;
+                        });
+                      };
+                    })(r.firstVerse, ctxCell));
+                  }
+                  return [r.display, r.type === 'lemma' ? 'لمّة' : 'صيغة', rootCell,
+                    r.lemma || 'غير مسجلة', r.pattern || 'غير مسجل',
+                    r.posCodes.map(function (code) { return d.posLabels[code] || code; }).join('، ') || 'غير مسجل',
+                    r.frequency == null ? 'غير مسجل' : corpusNum(r.frequency),
+                    r.firstVerse ? r.firstVerse + (r.verseCount != null ? ' / ' + corpusNum(r.verseCount) : '') : 'غير مسجل',
+                    r.meaning ? r.meaning + (r.meaningBook ? ' (' + r.meaningBook + ')' : '')
+                      : 'لا معنى موثق مسجل',
+                    r.sources.map(function (s) { return d.sourceLabels[s] || s; }).join('، ') || 'غير مسجل',
+                    ctxCell];
+                })));
+              var pager = el('div', 'word-finder-pager');
+              var prev = el('button', 'download-btn', 'السابق');
+              prev.type = 'button'; prev.disabled = wordFinderPage <= 0;
+              prev.addEventListener('click', function () { runWordFinder(wordFinderPage - 1); });
+              var next = el('button', 'download-btn', 'التالي');
+              next.type = 'button'; next.disabled = wordFinderPage >= pages - 1;
+              next.addEventListener('click', function () { runWordFinder(wordFinderPage + 1); });
+              pager.appendChild(prev);
+              pager.appendChild(el('span', 'corpus-note',
+                'صفحة ' + corpusNum(wordFinderPage + 1) + ' / ' + corpusNum(pages)));
+              pager.appendChild(next);
+              panel.appendChild(pager);
+            }
+            wordFinderResultEl.appendChild(panel);
+          }).catch(function () {
+            wordFinderStatus.hidden = true;
+            wordFinderError.hidden = false;
+            wordFinderError.textContent = 'تعذّر تحميل سجل باحث الكلمات — تحقق من الاتصال ثم حاول مرة أخرى.';
+          });
+        }
         function corpusChips(items, type) {
           var wrap = el('div', 'corpus-chips');
           items.forEach(function (item) {
@@ -13984,6 +14306,10 @@
         rootFinderBtn.addEventListener('click', openRootFinder);
         rootFinderRunBtn.addEventListener('click', runRootFinder);
         rootFinderInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') runRootFinder(); });
+        wordFinderBtn.addEventListener('click', openWordFinder);
+        wordFinderRunBtn.addEventListener('click', function () { runWordFinder(0); });
+        wordFinderResetBtn.addEventListener('click', resetWordFinder);
+        wordFinderRoot.addEventListener('keydown', function (e) { if (e.key === 'Enter') runWordFinder(0); });
         nlpRunBtn.addEventListener('click', runNlp);
         corpusRunBtn.addEventListener('click', runCorpusSearch);
         corpusMoreBtn.addEventListener('click', renderCorpusMore);
