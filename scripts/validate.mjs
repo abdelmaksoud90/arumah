@@ -2111,8 +2111,8 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     if (sw.includes('data/meanings.json')) {
       errors.push(`${mWhere}: data/meanings.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!sw.includes('arumah-static-v57')) {
-      errors.push(`${mWhere}: Service Worker ليس v57 — لازم v57 بعد Phase 8 (Root Profile Engine)`);
+    if (!sw.includes('arumah-static-v58')) {
+      errors.push(`${mWhere}: Service Worker ليس v58 — لازم v58 بعد Phase 9 (Lexical Database)`);
     }
   } catch (e) {
     errors.push(`${mWhere}: تعذّر فحص واجهة المعاني/التوثيق (${e.message})`);
@@ -2327,8 +2327,8 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
     if (swjs.includes('data/analyzer-lemmas.json')) {
       errors.push(`${anWhere}: data/analyzer-lemmas.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!swjs.includes('arumah-static-v57')) {
-      errors.push(`${anWhere}: Service Worker ليس v57 — لازم v57 بعد Phase 8 (Root Profile Engine)`);
+    if (!swjs.includes('arumah-static-v58')) {
+      errors.push(`${anWhere}: Service Worker ليس v58 — لازم v58 بعد Phase 9 (Lexical Database)`);
     }
   } catch (e) {
     errors.push(`${anWhere}: تعذّر فحص واجهة/نواة المحلل في index.html (${e.message})`);
@@ -2395,6 +2395,127 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
   }
 }
 
+// — قاعدة الكلمات المعجمية (Phase 9 — LEXICAL DATABASE) —
+// سجلات لمّات وصيغ مبنية من البيانات الموجودة فقط
+// (scripts/build-lexical.mjs): كل جذر موجود أو null بتصنيف
+// صريح، كل لمّة مرتبطة موجودة، كل مصدر من سجل Phase 5،
+// رموز قسم الكلام داخل التصنيف الموثّق، تحويل القيم القديمة
+// الأربعين كامل بلا قيمة ساقطة، والمعرّب المؤكد جذره null
+// دائمًا ولا تأكيد آلي من مقتطف.
+let lexicalStats = { lemmas: 0, forms: 0, candidates: 0, confirmed: 0 };
+{
+  const lxWhere = 'قاعدة الكلمات المعجمية (Phase 9)';
+  const LEXICAL_SOURCES = new Set(['SRC-QURAN-TEXT-SIMPLE', 'SRC-QURAN-CORPUS-DD', 'SRC-LEXICON-DATASET-HF', 'SRC-PROJECT-ORIGINAL']);
+  const LEXICAL_CLASSES = new Set(['derived', 'particle', 'pronoun', 'proper-name', 'arabized', 'loanword', 'unknown']);
+  try {
+    const lxDir = join(__dirname, '..', 'data', 'lexical');
+    const lxIndex = JSON.parse(readFileSync(join(lxDir, 'index.json'), 'utf8'));
+    const taxonomy = lxIndex.posTaxonomy || {};
+    const rootHyphSet = new Set(roots.map((r) => (r.letters || []).join('-')));
+    const lemmaIds = new Set();
+    let lemmaTotal = 0;
+    for (const [letter, shardMeta] of Object.entries(lxIndex.shards.lemmas)) {
+      const shard = JSON.parse(readFileSync(join(lxDir, 'lemmas', letter + '.json'), 'utf8'));
+      if (shard.count !== shard.records.length || shard.count !== shardMeta.count) {
+        errors.push(`${lxWhere}: شظية لمّات «${letter}» عددها لا يطابق الفهرس`);
+      }
+      for (const rec of shard.records) {
+        lemmaTotal++;
+        if (lemmaIds.has(rec.id)) errors.push(`${lxWhere}: معرّف لمّة مكرر ${rec.id}`);
+        lemmaIds.add(rec.id);
+        if (!rootHyphSet.has(rec.root)) errors.push(`${lxWhere}: لمّة ${rec.id} جذرها «${rec.root}» غير موجود`);
+        if (rec.root.split('-')[0] !== letter) errors.push(`${lxWhere}: لمّة ${rec.id} في شظية حرف غلط`);
+        for (const c of rec.posCodes || []) {
+          if (!taxonomy[c]) errors.push(`${lxWhere}: لمّة ${rec.id} رمز قسم كلام خارج التصنيف «${c}»`);
+        }
+        if (!Array.isArray(rec.source) || !rec.source.length) errors.push(`${lxWhere}: لمّة ${rec.id} بلا مصدر`);
+        for (const s of rec.source || []) {
+          if (!LEXICAL_SOURCES.has(s)) errors.push(`${lxWhere}: لمّة ${rec.id} مصدر غير مسجل «${s}»`);
+        }
+        if (!LEXICAL_CLASSES.has(rec.lexicalClass)) errors.push(`${lxWhere}: لمّة ${rec.id} تصنيف غير معروف «${rec.lexicalClass}»`);
+      }
+    }
+    if (lemmaTotal !== lxIndex.meta.lemmas) {
+      errors.push(`${lxWhere}: مجموع اللمّات ${lemmaTotal} لا يطابق meta.lemmas ${lxIndex.meta.lemmas}`);
+    }
+    const formIds = new Set();
+    let formTotal = 0;
+    for (const [shardKey, shardMeta] of Object.entries(lxIndex.shards.forms)) {
+      const shard = JSON.parse(readFileSync(join(lxDir, 'forms', shardKey + '.json'), 'utf8'));
+      if (shard.count !== shard.records.length || shard.count !== shardMeta.count) {
+        errors.push(`${lxWhere}: شظية صيغ «${shardKey}» عددها لا يطابق الفهرس`);
+      }
+      for (const rec of shard.records) {
+        formTotal++;
+        if (formIds.has(rec.id)) errors.push(`${lxWhere}: معرّف صيغة مكرر ${rec.id}`);
+        formIds.add(rec.id);
+        if (rec.normalizedForm.slice(0, 2) !== shardKey) errors.push(`${lxWhere}: صيغة ${rec.id} في شظية غلط`);
+        if (rec.root !== null && !rootHyphSet.has(rec.root)) {
+          errors.push(`${lxWhere}: صيغة ${rec.id} جذرها «${rec.root}» غير موجود`);
+        }
+        if (rec.root === null && !LEXICAL_CLASSES.has(rec.lexicalClass)) {
+          errors.push(`${lxWhere}: صيغة ${rec.id} بلا جذر وبلا تصنيف صريح`);
+        }
+        if (rec.lemmaId !== null && !lemmaIds.has(rec.lemmaId)) {
+          errors.push(`${lxWhere}: صيغة ${rec.id} لمّتها ${rec.lemmaId} غير موجودة`);
+        }
+        for (const link of rec.lemmaLinks || []) {
+          if (!lemmaIds.has(link.lemmaId)) errors.push(`${lxWhere}: صيغة ${rec.id} رابط لمّة يتيم ${link.lemmaId}`);
+        }
+        for (const c of rec.posCodes || []) {
+          if (!taxonomy[c]) errors.push(`${lxWhere}: صيغة ${rec.id} رمز قسم كلام خارج التصنيف «${c}»`);
+        }
+        if (!Array.isArray(rec.source) || !rec.source.length) errors.push(`${lxWhere}: صيغة ${rec.id} بلا مصدر`);
+        for (const s of rec.source || []) {
+          if (!LEXICAL_SOURCES.has(s)) errors.push(`${lxWhere}: صيغة ${rec.id} مصدر غير مسجل «${s}»`);
+        }
+        if (rec.attestation === 'quran-corpus' && !(rec.frequency > 0 && rec.evidence && rec.evidence.firstVerse)) {
+          errors.push(`${lxWhere}: صيغة ${rec.id} مثبتة قرآنيًا بلا عدّ/دليل`);
+        }
+        if (rec.attestation === 'word-index-only' && rec.frequency !== null) {
+          errors.push(`${lxWhere}: صيغة ${rec.id} من الفهرس فقط وعدّها غير null — عدّ مخترع ممنوع`);
+        }
+      }
+    }
+    if (formTotal !== lxIndex.meta.forms) {
+      errors.push(`${lxWhere}: مجموع الصيغ ${formTotal} لا يطابق meta.forms ${lxIndex.meta.forms}`);
+    }
+    if (!Array.isArray(lxIndex.legacyPosMapping) || lxIndex.legacyPosMapping.length !== 40) {
+      errors.push(`${lxWhere}: جدول تحويل pos القديمة ليس 40 قيمة`);
+    }
+    for (const m of lxIndex.legacyPosMapping || []) {
+      if (!m.codes || !m.codes.length) errors.push(`${lxWhere}: قيمة pos قديمة «${m.legacy}» بلا تحويل`);
+    }
+    if ((lxIndex.meta.unmappedLegacyPosTokens || []).length) {
+      errors.push(`${lxWhere}: رموز pos قديمة غير محوّلة: ${lxIndex.meta.unmappedLegacyPosTokens.join('، ')}`);
+    }
+    const arabized = JSON.parse(readFileSync(join(lxDir, 'arabized.json'), 'utf8'));
+    for (const rec of arabized.confirmed || []) {
+      if (rec.root !== null) errors.push(`${lxWhere}: معرّب مؤكد ${rec.id} جذره ليس null`);
+      if (!rec.source || !rec.source.length) errors.push(`${lxWhere}: معرّب مؤكد ${rec.id} بلا مصدر`);
+    }
+    for (const cand of arabized.candidates || []) {
+      if (cand.status !== 'candidate' || cand.classification !== null) {
+        errors.push(`${lxWhere}: مرشح معرّب ${cand.id} حالته/تصنيفه غير صريح`);
+      }
+    }
+    const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
+    for (const marker of ['wordLexicalSection', 'LEXICAL_POS_LABELS', 'data/lexical/forms/', 'السجل المعجمي']) {
+      if (!html.includes(marker)) errors.push(`${lxWhere}: علامة «${marker}» مفقودة من index.html`);
+    }
+    for (const code of Object.keys(taxonomy)) {
+      if (!html.includes("'" + code + "'")) errors.push(`${lxWhere}: رمز قسم الكلام «${code}» بلا تسمية في index.html`);
+    }
+    lexicalStats = {
+      lemmas: lemmaTotal, forms: formTotal,
+      candidates: (arabized.candidates || []).length,
+      confirmed: (arabized.confirmed || []).length,
+    };
+  } catch (e) {
+    errors.push(`${lxWhere}: تعذّر فحص data/lexical (${e.message})`);
+  }
+}
+
 // — التقرير —
 console.log(`فحص جودة البيانات — data/roots.json`);
 console.log(`عدد الجذور المفحوصة: ${roots.length}`);
@@ -2420,5 +2541,6 @@ console.log(`  المحلل الصرفي: ${analyzerStats.lemmas} لفظًا ف�
 console.log(`  صياغة الأعداد واتجاه النص: دالة arabicCount واحدة تحكم كل الأعداد في الموقع (1 «X واحد»، 2 «Xان»، 3–10 جمع، 11+ مفرد منصوب)، ولا صياغة قديمة خاطئة في index.html — وكل اقتباس يُمرَّر عبر applyBidi: اللاتيني الأغلب dir="ltr" ومحاذاة يسار، والعربي يبقى RTL.`);
 console.log(`  البحث بالجملة: زر «البحث بالجملة» بجانب البحث بالكلمة يفتح خانة كبيرة وتبديل «كل الكلمات» — الفهرس يُبنى مرة واحدة عند أول بحث من data/quran.json (6,236 آية) ويُحفظ في الذاكرة؛ التطبيع للمطابقة فقط في الذاكرة (تشكيل/شدة/وقف/ترقيم تُزال، همزات موحّدة) والنص المعروض والمحفوظ يبقى حرفيًا بالتشكيل؛ كل نتيجة آية بنصها الأصلي والكلمات المطابقة متظللة ومرجعها بصيغة قسم الآيات، وأول 20 آية مع «أظهر المزيد»؛ كل كلمة لها جذر قابلة للضغط عبر المحلل نفسه؛ والكلمة الواحدة تُحوَّل على البحث بالكلمة، والنتيجة الفارغة «مفيش آية فيها الجملة دي» مع اقتراح كلمات أقل.`);
 console.log(`  صفحة الكلمة: هاش #word/<الرسم الحرفي> (تشكيل منزوع، ة محفوظة) — مسار (أ)/(ب)/(د)/(ج) في الصفحة فقط بلا لمس للمحلل أو الأوزان — سطر الصيغ «صيغ من نفس الجذر في المصحف» يظهر دون 5 فقط، وبلا كلمة «الأشيع» إطلاقًا — والعدّ مباشر على نص الآيات من data/quran.json، وأول 20 آية مع «المزيد» — والعدّ صفر يعرض «مش واردة في المصحف بالرسم ده» بلا رقم وبلا رسالة مكررة — والوزن «فعلة (بعد شيل ال)» للكلمات البادئة بـ«ال» حين ينطبق الشرط — وصيغ «صيغ وردت في القرآن» بعدّ 0 نص عادي لا لينك.`);
+console.log(`  قاعدة الكلمات المعجمية (Phase 9): ${lexicalStats.lemmas} لمّة و${lexicalStats.forms} صيغة — كل جذر موجود أو null بتصنيف صريح، وكل رابط لمّة محلول، وكل مصدر مسجل، ورموز قسم الكلام داخل التصنيف الموثّق، وتحويل pos القديمة الأربعين كامل، والمعرّب: ${lexicalStats.confirmed} مؤكد و${lexicalStats.candidates} مرشح كشف بأدلة بلا تأكيد آلي.`);
 console.log('✓ صفر أخطاء — الجذور الموثّقة مكتملة: root و gloss، و3 senses (source/text/quote/quoteType) لكل جذر، وكل form مكتمل، وtimeline من 4 محطات (era/meaning/source/quote/quoteType)، وquranCount رقم، ولا حقل فارغ، ولا معنى أو محطة منسوبة لمعجم بدون quote، وكل quoteType قيمته «حرفي» أو «بالمعنى» ولا ادّعاء حرفي بلا نصّ. والجذور الأساسية سليمة البنية (root وletters وkind) بلا أي محتوى مولّد — وquranCount فيها، حيث وُجد، رقم مستورد من «المدوّنة القرآنية».');
 process.exit(0);

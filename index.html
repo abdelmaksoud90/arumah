@@ -1180,6 +1180,27 @@
       }
       .word-root-link { font: inherit; cursor: pointer; }
       .word-lexicons-link { margin-top: 16px; text-align: center; }
+      .word-lexical { margin-top: 22px; }
+      .word-lexical[hidden] { display: none; }
+      .word-lexical-card {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+        padding: 14px 16px;
+      }
+      .word-lexical-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+        padding: 6px 0;
+        border-bottom: 1px dashed var(--line);
+        font-size: 15.5px;
+        line-height: 1.9;
+      }
+      .word-lexical-row:last-child { border-bottom: 0; }
+      .word-lexical-key { color: var(--muted); min-width: 110px; }
+      .word-lexical-val { color: var(--text-strong); font-weight: 600; overflow-wrap: break-word; }
+      .word-lexical-source { margin: 10px 0 0; font-size: 13.5px; line-height: 1.9; color: var(--muted); }
       .word-forms-list, .word-verses-list {
         margin: 0;
         padding: 0;
@@ -2340,6 +2361,10 @@
         <p class="word-count-note" id="wordCountNote">عدّ مباشر على نص الآيات</p>
         <div class="word-meta" id="wordMeta"></div>
         <p class="word-lexicons-link" id="wordLexiconsLinkWrap" hidden><button type="button" class="quoted-link" id="wordLexiconsLink">المعاجم</button></p>
+        <div class="word-lexical" id="wordLexicalSection" hidden>
+          <h3 class="section-title">السجل المعجمي</h3>
+          <div class="word-lexical-card" id="wordLexicalCard"></div>
+        </div>
         <p class="verses-loading" id="wordLoading" hidden>جارٍ تحميل الآيات…</p>
         <p class="word-empty-note" id="wordError" hidden>تعذّر تحميل آيات القرآن — حاول تحديث الصفحة.</p>
         <div id="wordFormsSection" hidden>
@@ -7720,6 +7745,8 @@
         var wordVersesSection = document.getElementById('wordVersesSection');
         var wordVersesList = document.getElementById('wordVersesList');
         var wordMoreBtn = document.getElementById('wordMoreBtn');
+        var wordLexicalSection = document.getElementById('wordLexicalSection');
+        var wordLexicalCard = document.getElementById('wordLexicalCard');
 
         /* الرسم الحرفي: شيل التشكيل وعلامات الوقف والتطويل فقط —
            نفس مجموعتَي الاستبدال الأوليين في sentenceNormalize،
@@ -8286,6 +8313,108 @@
           return { rootText: 'الجذر: مش متأكد', weightText: null };
         }
 
+        /* — السجل المعجمي (Phase 9): سجل الصيغة من قاعدة الكلمات
+           المعجمية data/lexical/forms/ مشظّاة بأول حرفين للصيغة
+           المطبّعة، تُجلب كسولًا عند فتح صفحة الكلمة فقط وتُحفَظ
+           في الذاكرة. يعرض المنسوب لمصدر فقط، والمجهول مكتوب
+           «غير مسجل» بلا أي توليد. فشل الجلب أو غياب السجل =
+           القسم مخفي، وصفحة الكلمة كما هي بلا أي تغيير. */
+        var LEXICAL_POS_LABELS = {
+          'noun': 'اسم', 'verb': 'فعل', 'adjective': 'صفة', 'proper-noun': 'علم',
+          'pronoun': 'ضمير', 'relative-pronoun': 'اسم موصول', 'demonstrative': 'اسم إشارة',
+          'preposition': 'حرف جر', 'negation': 'حرف نفي', 'prohibition': 'حرف نهي',
+          'accusative-particle': 'حرف ناسخ', 'conditional': 'أداة شرط', 'conjunction': 'حرف عطف',
+          'subordinating': 'حرف مصدري', 'restriction': 'أداة استثناء وحصر', 'certainty': 'حرف تحقيق',
+          'interrogative': 'استفهام', 'exhortation': 'حرف تحضيض', 'surprise': 'حرف مفاجأة',
+          'inceptive': 'حرف استفتاح', 'amendment': 'حرف استدراك', 'retraction': 'حرف إضراب',
+          'detail': 'حرف تفصيل', 'answer': 'حرف جواب', 'aversion': 'حرف ردع',
+          'future': 'حرف استقبال', 'explanation-exp': 'حرف تفسير (EXP في المصدر)',
+          'interpretation-int': 'حرف تفسير (INT في المصدر)', 'supplemental': 'حرف زائد',
+          'place-adverb': 'ظرف مكان', 'time-adverb': 'ظرف زمان', 'imperative-noun': 'اسم فعل أمر',
+          'quranic-initials': 'حروف مقطعة', 'active-participle': 'اسم فاعل',
+          'passive-participle': 'اسم مفعول', 'verbal-noun': 'مصدر', 'place-noun': 'اسم مكان',
+          'instrument-noun': 'اسم آلة', 'instance-noun': 'اسم مرّة', 'intensive-form': 'صيغة مبالغة',
+          'plural': 'جمع', 'past-verb': 'فعل ماضٍ', 'present-verb': 'فعل مضارع',
+          'resembling-adjective': 'صفة مشبّهة'
+        };
+        var LEXICAL_CLASS_LABELS = {
+          'derived': 'مشتقة من جذر', 'particle': 'حرف', 'pronoun': 'ضمير',
+          'proper-name': 'علم', 'arabized': 'معرّبة', 'loanword': 'دخيلة', 'unknown': 'غير مصنّفة'
+        };
+        var lexicalShardCache = {};
+        function loadLexicalShard(shard) {
+          if (!lexicalShardCache[shard]) {
+            lexicalShardCache[shard] = fetch('data/lexical/forms/' + encodeURIComponent(shard) + '.json')
+              .then(function (r) { if (!r.ok) throw new Error('lexical shard'); return r.json(); })
+              .then(function (j) {
+                var map = {};
+                (j.records || []).forEach(function (rec) { map[rec.normalizedForm] = rec; });
+                return map;
+              })
+              .catch(function () { return null; });
+          }
+          return lexicalShardCache[shard];
+        }
+        function lexicalLookup(literal) {
+          var key = analyzerNormalize(literal);
+          if (!key) return Promise.resolve(null);
+          var candidates = [key];
+          if (key.indexOf('ال') === 0 && key.length > 2) candidates.push(key.slice(2));
+          else candidates.push('ال' + key);
+          var chain = Promise.resolve(null);
+          candidates.forEach(function (cand) {
+            chain = chain.then(function (found) {
+              if (found) return found;
+              return loadLexicalShard(cand.slice(0, 2)).then(function (map) {
+                return (map && map[cand]) || null;
+              });
+            });
+          });
+          return chain;
+        }
+        function renderWordLexical(literal, canonCount, token) {
+          wordLexicalSection.hidden = true;
+          lexicalLookup(literal).then(function (rec) {
+            if (token !== wordPageToken || !rec) return;
+            wordLexicalCard.innerHTML = '';
+            function row(key, val) {
+              var r = el('div', 'word-lexical-row');
+              r.appendChild(el('span', 'word-lexical-key', key));
+              r.appendChild(el('span', 'word-lexical-val', val));
+              wordLexicalCard.appendChild(r);
+            }
+            row('الصيغة المثبتة', rec.vocalizedForm || rec.originalForm || rec.normalizedForm);
+            row('اللمّة', rec.lemma || 'غير مسجلة');
+            row('الجذر', rec.root || 'بلا جذر مسجل');
+            row('الوزن', rec.pattern || 'غير مسجل');
+            row('قسم الكلام', rec.posCodes && rec.posCodes.length
+              ? rec.posCodes.map(function (c) { return LEXICAL_POS_LABELS[c] || c; }).join('، ')
+              : 'غير مسجل');
+            row('التصنيف', LEXICAL_CLASS_LABELS[rec.lexicalClass] || rec.lexicalClass || 'غير مصنّفة');
+            if (rec.frequency != null && rec.frequency === canonCount) {
+              row('ورودها في المصحف', wordCountLine(rec.frequency, rec.evidence ? rec.evidence.verseCount : 0));
+            }
+            if (rec.evidence && rec.evidence.firstVerse) {
+              row('أول ورود', 'سورة ' + rec.evidence.firstVerse.split(':')[0] + ' آية ' + rec.evidence.firstVerse.split(':')[1]);
+            }
+            row('المعنى', rec.meaning || 'غير مسجل في السجل المعجمي');
+            var srcNames = {
+              'SRC-QURAN-TEXT-SIMPLE': 'نص المصحف',
+              'SRC-QURAN-CORPUS-DD': 'مدوّنة التحليل القرآنية',
+              'SRC-LEXICON-DATASET-HF': 'مقتطفات المعاجم',
+              'SRC-PROJECT-ORIGINAL': 'محتوى المشروع الموثّق'
+            };
+            var srcLine = (rec.source || []).map(function (s) { return srcNames[s] || s; }).join('، ');
+            if (srcLine) {
+              wordLexicalCard.appendChild(el('p', 'word-lexical-source', 'المصدر: ' + srcLine + ' — والمجهول مكتوب «غير مسجل» بلا توليد.'));
+            }
+            wordLexicalSection.hidden = false;
+          }).catch(function () {
+            if (token !== wordPageToken) return;
+            wordLexicalSection.hidden = true;
+          });
+        }
+
         function renderWordPage(canon, resolved, token) {
           wordLoadingEl.hidden = true;
           var literal = canon.literal;
@@ -8375,6 +8504,9 @@
           } else {
             wordFormsSection.hidden = true;
           }
+          /* السجل المعجمي: جلب كسول لشظية الصيغة، بلا لمس العدّ
+             أو الجذر أو الآيات أعلاه. */
+          renderWordLexical(literal, canon.count, token);
           /* الهاش بالرسم الحرفي — دفع عند الفتح من التطبيق، وتصحيح
              بلا إدخال جديد عند الفتح من هاش (مثل #word/زكاه). */
           var h = wordHashFor(literal);
@@ -8408,6 +8540,7 @@
           wordCountNoteEl.hidden = false;
           wordMetaEl.innerHTML = '';
           wordLexiconsLinkWrap.hidden = true;
+          wordLexicalSection.hidden = true;
           wordFormsSection.hidden = true;
           wordVersesSection.hidden = true;
           wordErrorEl.hidden = true;
