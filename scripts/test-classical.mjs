@@ -150,8 +150,8 @@ check('بيانات النصوص الكلاسيكية كسولة: جلب واح�
   (html.match(/loadClassicalIndex\(\)/g) || []).length === 2);
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = readFileSync(join(ROOT, swFile), 'utf8');
-  check('SW v70 وبلا حفظ مسبق للنصوص الكلاسيكية: ' + swFile,
-    sw.includes('arumah-static-v70') && !sw.includes('data/classical'));
+  check('SW v71 وبلا حفظ مسبق للنصوص الكلاسيكية: ' + swFile,
+    sw.includes('arumah-static-v71') && !sw.includes('data/classical'));
 }
 
 console.log(`\ntest-classical: ${passed} passed, ${failed} failed`);

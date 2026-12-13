@@ -2441,6 +2441,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
             النصوص الكلاسيكية
           </button>
+          <button type="button" class="browse-btn" id="verificationBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
+            التحقق
+          </button>
           <button type="button" class="browse-btn" id="weightsBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M7 7l-2.5 6a2.5 2.5 0 0 0 5 0L7 7z"></path><path d="M17 7l-2.5 6a2.5 2.5 0 0 0 5 0L17 7z"></path></svg>
             الأوزان
@@ -2916,6 +2920,23 @@
         <div id="classicalCriteria"></div>
       </section>
 
+      <section class="corpus-view" id="verificationView" hidden aria-labelledby="verificationTitle">
+        <div class="view-head">
+          <button type="button" class="back-btn" data-go-home>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            رجوع إلى الرئيسية
+          </button>
+        </div>
+        <h2 class="view-title" id="verificationTitle">التحقق من المصحف والحديث</h2>
+        <p class="view-sub">كل تحليل متعلق بالمصحف أو الحديث: منسوب لمصدر، دقيق، قابل للرجوع — مسح كامل يقارن كل آية منشورة بالنص الخام حرفيًا ويحلّ كل رابط جذر–آية، والحديث فارغ صريح بلا حكم مخترع حتى يدخل مصدر موثق مرخّص</p>
+        <p class="analyzer-status" id="verificationStatus" hidden>جارٍ تحميل سجل التحقق…</p>
+        <p class="analyzer-error" id="verificationError" hidden></p>
+        <div id="verificationQuran"></div>
+        <div id="verificationPaths"></div>
+        <div id="verificationHadith"></div>
+        <div id="verificationCriteria"></div>
+      </section>
+
       <section class="weights-view" id="weightsView" hidden aria-labelledby="weightsTitle">
         <div class="view-head">
           <button type="button" class="back-btn" data-go-home>
@@ -3151,6 +3172,14 @@
         var classicalBooksEl = document.getElementById('classicalBooks');
         var classicalClaimedEl = document.getElementById('classicalClaimed');
         var classicalCriteriaEl = document.getElementById('classicalCriteria');
+        var verificationView = document.getElementById('verificationView');
+        var verificationBtn = document.getElementById('verificationBtn');
+        var verificationStatus = document.getElementById('verificationStatus');
+        var verificationError = document.getElementById('verificationError');
+        var verificationQuranEl = document.getElementById('verificationQuran');
+        var verificationPathsEl = document.getElementById('verificationPaths');
+        var verificationHadithEl = document.getElementById('verificationHadith');
+        var verificationCriteriaEl = document.getElementById('verificationCriteria');
         var compareSelectA = document.getElementById('compareSelectA');
         var compareSelectB = document.getElementById('compareSelectB');
         var compareGrid = document.getElementById('compareGrid');
@@ -3756,6 +3785,7 @@
           sentenceView.hidden = view !== sentenceView;
           corpusView.hidden = view !== corpusView;
           classicalView.hidden = view !== classicalView;
+          verificationView.hidden = view !== verificationView;
           weightsView.hidden = view !== weightsView;
           docsView.hidden = view !== docsView;
           aboutView.hidden = view !== aboutView;
@@ -6791,7 +6821,7 @@
         }
 
         function anyViewOpen() {
-          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !classicalView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
+          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !classicalView.hidden || !verificationView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
         }
 
         /* صفحتا عن المشروع والمصادر */
@@ -11716,6 +11746,105 @@
           });
           classicalCriteriaEl.appendChild(details);
         }
+
+        /* ——— التحقق من المصحف والحديث (Phase 22) ——— */
+        /* طبقة كسولة: لا تُجلب إلا عند فتح الصفحة. المسح كامل
+           المجموعة: كل آية منشورة مطابقة حرفيًا للخام، وكل
+           رابط جذر–آية محلول، ومسارات العرض مدققة، والحديث
+           فارغ صريح بلا حكم مخترع — شرائح المعاجم ليست توثيقًا. */
+        var verificationIndexPromise = null;
+        var verificationIndexData = null;
+        function loadVerificationIndex() {
+          if (verificationIndexData) return Promise.resolve(verificationIndexData);
+          if (verificationIndexPromise) return verificationIndexPromise;
+          verificationIndexPromise = fetch('data/verification/index.json').then(function (res) {
+            if (!res.ok) throw new Error('verification index ' + res.status);
+            return res.json();
+          }).then(function (data) {
+            verificationIndexData = data;
+            return data;
+          }).catch(function (err) { verificationIndexPromise = null; throw err; });
+          return verificationIndexPromise;
+        }
+        function openVerification() {
+          showOnly(verificationView);
+          window.scrollTo(0, 0);
+          verificationError.hidden = true;
+          if (verificationIndexData) return;
+          verificationStatus.hidden = false;
+          loadVerificationIndex().then(function (data) {
+            verificationStatus.hidden = true;
+            renderVerification(data);
+          }).catch(function () {
+            verificationStatus.hidden = true;
+            verificationError.hidden = false;
+            verificationError.textContent = 'تعذّر تحميل سجل التحقق — تحقق من الاتصال ثم أعد فتح الصفحة.';
+          });
+        }
+        function renderVerification(data) {
+          var meta = data.meta;
+          var q = meta.quran;
+          verificationQuranEl.innerHTML = '';
+          var grid = el('div', 'corpus-grid');
+          var card = el('article', 'corpus-card');
+          card.appendChild(el('h3', 'corpus-card-title', 'المصحف — ' + q.statusLabel));
+          card.appendChild(el('p', 'corpus-line',
+            'آيات منشورة ' + corpusNum(q.verses) + ' في ' + corpusNum(q.suras) + ' سورة، مطابقة حرفيًا للخام ' +
+            corpusNum(q.byteIdentical) + '، مختلفة ' + corpusNum(q.mismatch) + '، مفقودة من الخام ' + corpusNum(q.missingInRaw) + '.'));
+          card.appendChild(el('p', 'corpus-line',
+            'روابط جذر–آية ' + corpusNum(q.links) + ' على ' + corpusNum(q.linkRoots) + ' جذرًا، غير المحلول ' +
+            corpusNum(q.unresolvedLinks) + ' والمكرر داخل الجذر ' + corpusNum(q.duplicateLinks) +
+            ' (ك-ت-ب ' + corpusNum(q.ktbVerses) + ' آية، ع-ل-م ' + corpusNum(q.elmVerses) + ' آية).'));
+          card.appendChild(el('p', 'corpus-note', 'النسبة: ' + q.attribution));
+          card.appendChild(el('p', 'corpus-note', 'الترخيص: ' + q.licenseStatus));
+          card.appendChild(el('p', 'corpus-note',
+            'الملف المنشور ' + q.publishedFile + ' بصمته ' + q.publishedSha256.slice(0, 16) +
+            '… والخام ' + q.rawFile + ' بصمته ' + q.rawSha256.slice(0, 16) + '…'));
+          grid.appendChild(card);
+          var h = meta.hadith;
+          var hcard = el('article', 'corpus-card is-empty');
+          hcard.appendChild(el('h3', 'corpus-card-title', 'الحديث — ' + h.statusLabel));
+          hcard.appendChild(el('p', 'corpus-line',
+            'سجلات حديث ' + corpusNum(h.records) + '، سجلات حكم/تخريج ' + corpusNum(h.gradingRecords) + ' — لا حكم مخترع أبدًا.'));
+          hcard.appendChild(el('p', 'corpus-note',
+            'شرائح «وفي الحديث» داخل مقتطفات المعاجم: ' + corpusNum(h.dictionarySlicesHadithMarker) +
+            ' شريحة من ' + corpusNum(h.dictionarySlicesTotal) + '. ' + h.sliceLabel));
+          hcard.appendChild(el('p', 'corpus-note', h.reason));
+          grid.appendChild(hcard);
+          verificationQuranEl.appendChild(grid);
+
+          verificationPathsEl.innerHTML = '';
+          var panel = el('div', 'corpus-panel');
+          panel.appendChild(el('h3', 'corpus-panel-title', 'مسارات عرض الآيات المدققة — نص حرفي أو مرجع قابل للرجوع'));
+          panel.appendChild(corpusTable(['المسار', 'المصدر', 'الحالة'],
+            meta.displayPaths.map(function (p) {
+              return [p.label, p.source, p.status === 'verified-verbatim' ? 'متحقق حرفيًا' : 'مرجع متحقق'];
+            })));
+          meta.displayPaths.forEach(function (p) {
+            panel.appendChild(el('p', 'corpus-note', p.label + ': ' + p.note));
+          });
+          verificationPathsEl.appendChild(panel);
+
+          verificationHadithEl.innerHTML = '';
+          var suraPanel = el('div', 'corpus-panel');
+          suraPanel.appendChild(el('h3', 'corpus-panel-title', 'آيات كل سورة كما في الخام (114 سورة)'));
+          suraPanel.appendChild(corpusTable(['السورة', 'الآيات'],
+            q.perSuraVerses.map(function (r) {
+              return [(SURAHS[r[0] - 1] || r[0]) + ' (' + r[0] + ')', corpusNum(r[1])];
+            })));
+          verificationHadithEl.appendChild(suraPanel);
+
+          verificationCriteriaEl.innerHTML = '';
+          var details = el('details', 'corpus-methods');
+          details.appendChild(el('summary', '', 'معايير دخول مصدر حديثي مستقبلي والحدود المعلنة'));
+          h.entryCriteria.forEach(function (t) {
+            details.appendChild(el('p', 'corpus-line', t));
+          });
+          meta.limitations.forEach(function (t) {
+            details.appendChild(el('p', 'corpus-note', t));
+          });
+          verificationCriteriaEl.appendChild(details);
+        }
         function corpusChips(items, type) {
           var wrap = el('div', 'corpus-chips');
           items.forEach(function (item) {
@@ -12952,6 +13081,7 @@
         sentenceBtn.addEventListener('click', openSentence);
         corpusBtn.addEventListener('click', openCorpus);
         classicalBtn.addEventListener('click', openClassical);
+        verificationBtn.addEventListener('click', openVerification);
         corpusRunBtn.addEventListener('click', runCorpusSearch);
         corpusMoreBtn.addEventListener('click', renderCorpusMore);
         corpusInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') runCorpusSearch(); });

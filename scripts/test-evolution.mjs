@@ -136,7 +136,7 @@ check(!html.includes('وعليه اعتمدنا في محطة'), 'نسبة ال�
 check(!html.includes('العصر العباسي'), 'لا «العصر العباسي» في الواجهة');
 const sw = readFileSync(join(ROOT, 'sw.js'), 'utf8');
 const swAssets = readFileSync(join(ROOT, 'assets/sw.js'), 'utf8');
-check(sw.includes('arumah-static-v70') && swAssets.includes('arumah-static-v70'),
+check(sw.includes('arumah-static-v71') && swAssets.includes('arumah-static-v71'),
   'SW v68 في المسارين (Phase 19)');
 check(!sw.includes('data/evolution') && !swAssets.includes('data/evolution'),
   'شظايا التطور غير محفوظة مسبقًا');
