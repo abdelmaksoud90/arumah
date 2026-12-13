@@ -1,0 +1,388 @@
+{
+ "meta": {
+  "phase": 25,
+  "name": "DIACRITIZATION",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-13T21:15:13.877Z",
+  "declaration": "التشكيل يُسترجع من الصيغ المشكولة المسجلة فقط: رسوم مدوّنة المصحف كما هي حرفيًا، والصيغة المشكولة في السجل المعجمي، وأمثلة الأوزان اليدوية. لا توليد ولا تخمين؛ المفتاح غير المسجل «غير مسجل» صراحة، والملتبس يُعرض بكل مرشحيه مرتبين بالتكرار المسجل في المدوّنة بلا حسم سياقي. نص المصحف لا يُمس: التطبيع لمفتاح البحث في الذاكرة فقط، والصيغة المعروضة هي الرسم المسجل نفسه.",
+  "keyMethod": "مفتاح البحث = تطبيع المحلل القائم (حذف التشكيل والوقف والتطويل، أإآٱ ← ا، ى ← ي، ة ← ه) على إدخال المستخدم فقط؛ الصيغ المرشحة مخزنة ومعروضة كما سُجلت حرفيًا.",
+  "sources": [
+   {
+    "id": "quran-corpus",
+    "label": "رسوم مدوّنة المصحف",
+    "file": "data/quran.json",
+    "sha256": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7"
+   },
+   {
+    "id": "lexical",
+    "label": "الصيغة المشكولة في السجل المعجمي",
+    "file": "data/lexical/index.json",
+    "sha256": "33d271d75b54210e7a1a7f16c1e9fc28632bd7c7266bb1ce28cc5517386bfb25"
+   },
+   {
+    "id": "hand-pattern",
+    "label": "أمثلة الأوزان اليدوية المشكولة",
+    "file": "data/patterns.json",
+    "sha256": "c87f2e79ee77aa77f8dc413ffe91a5e65e64e4f66a349c4dcc158a07c6251571"
+   },
+   {
+    "id": "word-index",
+    "label": "فهرس الكلمات — جذر المفتاح",
+    "file": "data/word-index.json",
+    "sha256": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8"
+   }
+  ],
+  "inventory": {
+   "verses": 6236,
+   "spaceTokens": 82823,
+   "waqfTokens": 4578,
+   "corpusTokens": 78245,
+   "surfaceSpellings": 17619,
+   "keys": 14691,
+   "candidates": 17677,
+   "sourceCandidateCounts": {
+    "quran-corpus": 17619,
+    "lexical": 14661,
+    "hand-pattern": 70
+   },
+   "handOnlyCandidates": 58,
+   "lexicalOnlyCandidates": 0,
+   "handVariants": 31,
+   "handExamples": 70,
+   "lexicalForms": 16629,
+   "lexicalVocalized": 14661,
+   "lexicalKeyMismatch": 0,
+   "shards": 28
+  },
+  "coverage": {
+   "wordIndexKeys": 13988,
+   "wordIndexCovered": 12020,
+   "wordIndexCoveredPct": 85.93,
+   "lexicalKeys": 16629,
+   "lexicalKeysCovered": 14661,
+   "lexicalKeysCoveredPct": 88.17,
+   "lexicalUnvocalizedKeys": 1968,
+   "lexicalUnvocalizedCovered": 0
+  },
+  "ambiguity": [
+   {
+    "candidates": 1,
+    "keys": 12597,
+    "keysPct": 85.75,
+    "tokens": 39180,
+    "tokensPct": 50.07
+   },
+   {
+    "candidates": 2,
+    "keys": 1494,
+    "keysPct": 10.17,
+    "tokens": 16048,
+    "tokensPct": 20.51
+   },
+   {
+    "candidates": 3,
+    "keys": 420,
+    "keysPct": 2.86,
+    "tokens": 8863,
+    "tokensPct": 11.33
+   },
+   {
+    "candidates": 4,
+    "keys": 106,
+    "keysPct": 0.72,
+    "tokens": 6318,
+    "tokensPct": 8.07
+   },
+   {
+    "candidates": 5,
+    "keys": 48,
+    "keysPct": 0.33,
+    "tokens": 4954,
+    "tokensPct": 6.33
+   },
+   {
+    "candidates": 6,
+    "keys": 19,
+    "keysPct": 0.13,
+    "tokens": 1012,
+    "tokensPct": 1.29
+   },
+   {
+    "candidates": 7,
+    "keys": 3,
+    "keysPct": 0.02,
+    "tokens": 1671,
+    "tokensPct": 2.14
+   },
+   {
+    "candidates": 8,
+    "keys": 3,
+    "keysPct": 0.02,
+    "tokens": 181,
+    "tokensPct": 0.23
+   },
+   {
+    "candidates": 9,
+    "keys": 1,
+    "keysPct": 0.01,
+    "tokens": 18,
+    "tokensPct": 0.02
+   }
+  ],
+  "accuracy": {
+   "definition": "دقة الأغلبية على توكنات المدوّنة: لكل مفتاح يُختار المرشح الأعلى تكرارًا مسجلًا، والدقة = مجموع تكرارات المرشحين المختارين ÷ كل توكنات المدوّنة. قياس داخل المدوّنة نفسها لا ذهب خارجي؛ المرشح اليدوي/المعجمي بلا تكرار مدوّنة لا يدخل البسط.",
+   "majorityTokens": 65766,
+   "corpusTokens": 78245,
+   "majorityPct": 84.05,
+   "uniqueKeyTokens": 39180,
+   "uniqueKeyTokensPct": 50.07,
+   "ambiguousTokens": 39065,
+   "ambiguousTokensPct": 49.93,
+   "maxCandidates": 9,
+   "maxKey": "جنه"
+  },
+  "features": [
+   {
+    "id": "recorded-restore",
+    "label": "استرجاع التشكيل من صيغ مسجلة",
+    "status": "supported",
+    "method": "مفتاح مطبّع ← كل الصيغ المشكولة المسجلة له بمصدرها وتكرارها وأول موضعها"
+   },
+   {
+    "id": "multiple-analyses",
+    "label": "التحليلات المتعددة والالتباس",
+    "status": "supported",
+    "method": "كل المرشحين معروضون مرتبين بالتكرار؛ لا اختيار صامت عند التعدد"
+   },
+   {
+    "id": "context-disambiguation",
+    "label": "فض الالتباس بالسياق",
+    "status": "partial",
+    "method": "ترتيب بالتكرار المسجل فقط؛ لا نموذج سياقي ولا حسم نحوي — المرشح الأول الأكثر ورودًا لا «الصحيح» بالضرورة"
+   },
+   {
+    "id": "generated-vocalization",
+    "label": "تشكيل مولّد لغير المسجل",
+    "status": "unsupported",
+    "method": "غير مدعوم صراحة: غير المسجل يبقى «غير مسجل»؛ أي توليد مستقبلي يجب أن يُوسم مولّدًا غير مثبت ولا يُحسب دليلًا"
+   },
+   {
+    "id": "validation",
+    "label": "التحقق",
+    "status": "supported",
+    "method": "إعادة حساب مستقلة: كل مرشح قرآني رسم موجود في آيته الأولى، ومفتاحه يطابق تطبيعه، والالتباس والدقة معاد حسابهما من الآيات"
+   }
+  ],
+  "limitations": [
+   "التغطية مدوّنة المصحف والسجل المعجمي والأمثلة اليدوية فقط؛ كلمة عربية خارجها «غير مسجل» ولو كانت صحيحة التشكيل في معجم آخر.",
+   "دقة الأغلبية قياس داخل المدوّنة نفسها بلا ذهب خارجي؛ لا تُدّعى دقة على نصوص خارج المدوّنة.",
+   "الترتيب بالتكرار لا يفض الالتباس سياقيًا: المرشح الأول الأكثر ورودًا في المصحف، وقد يكون غيره هو المقصود في جملة المستخدم.",
+   "المفتاح يطوي أإآٱ وى/ي وة/ه، فمفاتيح مختلفة الرسم قد تجتمع ومرشحوها يظهرون معًا موسومين بمصدرهم.",
+   "المرشح اليدوي من أمثلة الأوزان بلا تكرار مدوّنة ولا موضع آية؛ موسوم بمصدره ووزنه.",
+   "ترخيص النسخة الرقمية للمدوّنة Unknown كما في سجل المصادر؛ استعمال قائم بلا توسيع ولا ادعاء قانونية."
+  ],
+  "entryCriteria": [
+   "مصدر تشكيل جديد يدخل بقاعدة مقام التغطية فقط: مصدر مسمى وترخيص موثق ونسخة رقمية محددة قبل أي استيراد.",
+   "نموذج فض التباس سياقي يدخل بذهب قياس مستقل معلن ودقة مقيسة عليه، ويبقى المرشحون المسجلون معروضين بلا إخفاء.",
+   "أي تشكيل مولّد يُوسم «مولّد — غير مثبت» في كل مسار عرض ونسخ، ولا يُحسب في التغطية أو الدقة."
+  ],
+  "shards": [
+   {
+    "letter": "ا",
+    "file": "ا.json",
+    "keys": 2793,
+    "bytes": 601220,
+    "sha256": "2be4617311bc8c447f06f5fa3f1d447c52d1b7499376b669097edbc4b638ffc3"
+   },
+   {
+    "letter": "ب",
+    "file": "ب.json",
+    "keys": 786,
+    "bytes": 150845,
+    "sha256": "2ff91cff533e5fb1270ad4964bcabcf048c6656a4302254a71028d7cea04e5b7"
+   },
+   {
+    "letter": "ت",
+    "file": "ت.json",
+    "keys": 993,
+    "bytes": 190507,
+    "sha256": "05cbece0ad1ac914294144a5dacf9f8acd2784e6d7d6956b7313da72bc19dea1"
+   },
+   {
+    "letter": "ث",
+    "file": "ث.json",
+    "keys": 41,
+    "bytes": 9017,
+    "sha256": "81b9008aed44e215cdec7961a6c4df70c6d8075de1be08b6eec9d8d2a1065025"
+   },
+   {
+    "letter": "ج",
+    "file": "ج.json",
+    "keys": 170,
+    "bytes": 33836,
+    "sha256": "427f2ae6c2b1732d0281422b7c8c0e4b1bfaab4c50d7623929836773eeb8883d"
+   },
+   {
+    "letter": "ح",
+    "file": "ح.json",
+    "keys": 225,
+    "bytes": 46110,
+    "sha256": "e9665284107d9395675b3817e455768ae526e02fcb376e5482058035c5297c96"
+   },
+   {
+    "letter": "خ",
+    "file": "خ.json",
+    "keys": 188,
+    "bytes": 37738,
+    "sha256": "2813e3dc41ff5cf83f3edc0aee0531756b0008b8b4a2c21bdf645d15d31a5893"
+   },
+   {
+    "letter": "د",
+    "file": "د.json",
+    "keys": 108,
+    "bytes": 22703,
+    "sha256": "3b857ffb36508e18aa67553f416879da795875221444b220509fd7ec5ae1b27f"
+   },
+   {
+    "letter": "ذ",
+    "file": "ذ.json",
+    "keys": 73,
+    "bytes": 15197,
+    "sha256": "2f9fcdd7598de541b8c6681859ec53e21c98778b5a294500a83c72f0ff3c367b"
+   },
+   {
+    "letter": "ر",
+    "file": "ر.json",
+    "keys": 220,
+    "bytes": 47574,
+    "sha256": "7c7b3468db3df97a80dd172607f7a3ff9e379aa77d867d1451f2365f497eb6e6"
+   },
+   {
+    "letter": "ز",
+    "file": "ز.json",
+    "keys": 80,
+    "bytes": 15064,
+    "sha256": "19d427e1fa41bed93e4e82a5ae9a23102d86bbe2644421fa76834a87cbf34947"
+   },
+   {
+    "letter": "س",
+    "file": "س.json",
+    "keys": 327,
+    "bytes": 63880,
+    "sha256": "a4664d218a825b0d910367ce74e83ea8b9ce48615f2b53fb51bf95267cd275d9"
+   },
+   {
+    "letter": "ش",
+    "file": "ش.json",
+    "keys": 142,
+    "bytes": 29667,
+    "sha256": "512cc0ade1b84c8f962857e1b75dfc1df1e8b065f3c61e120fab2e0217628044"
+   },
+   {
+    "letter": "ص",
+    "file": "ص.json",
+    "keys": 141,
+    "bytes": 27273,
+    "sha256": "9583235d0c9d0f562ad3f4db000176cfd4d2ae415f3f0656479bc1153162811c"
+   },
+   {
+    "letter": "ض",
+    "file": "ض.json",
+    "keys": 49,
+    "bytes": 9313,
+    "sha256": "8468d608d2bc364d34e11353bd257655054d48e1e710c4eadc225f07aa41833f"
+   },
+   {
+    "letter": "ط",
+    "file": "ط.json",
+    "keys": 78,
+    "bytes": 14940,
+    "sha256": "9a0456e8ce4e5a12515f7570dc77513da35af0de89a23f8fc645c8b9b9363b7d"
+   },
+   {
+    "letter": "ظ",
+    "file": "ظ.json",
+    "keys": 57,
+    "bytes": 11545,
+    "sha256": "e605b3089438274127c68db4f1abc431e9e761a168352b7951bebe77e77559d7"
+   },
+   {
+    "letter": "ع",
+    "file": "ع.json",
+    "keys": 320,
+    "bytes": 68465,
+    "sha256": "b5e1f3c61f1a97eb0d74ae827c383c792e707eb8766118ae66f85a911643d995"
+   },
+   {
+    "letter": "غ",
+    "file": "غ.json",
+    "keys": 95,
+    "bytes": 18259,
+    "sha256": "d07e9eaa1c199d18843b1f7fde7ff9da35ad084af01ebfa9fa36b181f83d3aa3"
+   },
+   {
+    "letter": "ف",
+    "file": "ف.json",
+    "keys": 1176,
+    "bytes": 224238,
+    "sha256": "40fe60a8051e2b480fb52d08f42dc17bb4274f5569a79a33df061a80fac96959"
+   },
+   {
+    "letter": "ق",
+    "file": "ق.json",
+    "keys": 234,
+    "bytes": 50835,
+    "sha256": "4c38be5aa575e0641b99caf53aa033c8888c973f2320412133f384218cc26582"
+   },
+   {
+    "letter": "ك",
+    "file": "ك.json",
+    "keys": 252,
+    "bytes": 52301,
+    "sha256": "f4b73d016ccd1113d03e963a0c21e26f0521a43e21df8351e7c2dd698cea2dcd"
+   },
+   {
+    "letter": "ل",
+    "file": "ل.json",
+    "keys": 898,
+    "bytes": 171234,
+    "sha256": "f1cd94314f625a7741765fc9fe5a6b51df40c9502c038feb6f25399eb26273bd"
+   },
+   {
+    "letter": "م",
+    "file": "م.json",
+    "keys": 793,
+    "bytes": 159111,
+    "sha256": "d97b5ae6ed6377310bc44fc4b074083da854fbe415fa2e78c161cf7c90347c2e"
+   },
+   {
+    "letter": "ن",
+    "file": "ن.json",
+    "keys": 451,
+    "bytes": 89365,
+    "sha256": "0c4993c2ac6827b5308f11538d082d67a91004879bff026e32e575e7bee38ed7"
+   },
+   {
+    "letter": "ه",
+    "file": "ه.json",
+    "keys": 73,
+    "bytes": 13530,
+    "sha256": "6681a9701b02ec0d9955f8f928efd7ff38baaa2b29e740869f4a8f4d16bd5fec"
+   },
+   {
+    "letter": "و",
+    "file": "و.json",
+    "keys": 2608,
+    "bytes": 518866,
+    "sha256": "da07119b8c58ed9db1927988bb469c8ca05d655e404e14a41f1381cb1b400197"
+   },
+   {
+    "letter": "ي",
+    "file": "ي.json",
+    "keys": 1320,
+    "bytes": 268327,
+    "sha256": "625c2c41da49f29b5990a69ee4c53a1ba0e7432e0c75586ff81dcdac02feb44d"
+   }
+  ]
+ }
+}
