@@ -69,7 +69,7 @@ for (const marker of ['wordFinderView', 'wordFinderBtn', 'function openWordFinde
 }
 check('SW v77 both, word-finder not precached', ['sw.js', 'assets/sw.js'].every((f) => {
   const sw = fs.readFileSync(path.join(root, f), 'utf8');
-  return sw.includes('arumah-static-v78') && !sw.includes('data/word-finder');
+  return sw.includes('arumah-static-v79') && !sw.includes('data/word-finder');
 }));
 check('gold recorded', meta.inventory.gold.correctDistinct === 14529 &&
   meta.inventory.gold.coveredDistinct === 14544 &&

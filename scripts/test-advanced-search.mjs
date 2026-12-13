@@ -136,9 +136,9 @@ for (const marker of ['advancedSearchView', 'advancedSearchBtn', 'function openA
   'العدد الكلي', 'بلا إسقاط صامت', 'نتيجة فارغة صادقة', 'نمط المطابقة']) {
   check('marker ' + marker, html.includes(marker));
 }
-check('SW v78 both, advanced-search not precached', ['sw.js', 'assets/sw.js'].every((f) => {
+check('SW v79 both, advanced-search not precached', ['sw.js', 'assets/sw.js'].every((f) => {
   const sw = fs.readFileSync(path.join(root, f), 'utf8');
-  return sw.includes('arumah-static-v78') && !sw.includes('data/advanced-search');
+  return sw.includes('arumah-static-v79') && !sw.includes('data/advanced-search');
 }));
 check('gold recorded', meta.inventory.gold.correctDistinct === 14529 &&
   meta.inventory.gold.coveredDistinct === 14544 &&

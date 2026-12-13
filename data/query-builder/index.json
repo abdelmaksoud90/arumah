@@ -1,0 +1,1462 @@
+{
+ "meta": {
+  "phase": 30,
+  "name": "QUERY BUILDER",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-13T23:29:27.226Z",
+  "declaration": "منشئ استعلامات منطقي فوق سجلات البحث المتقدم المسجلة نفسها (30,194 سجلًا): مجموعات «و/أو» متداخلة ونفي على الشرط أو المجموعة، بعدد كلي دقيق وترتيب حتمي معلن وتصفح يستوعب الكل بلا إسقاط صامت، وكل نتيجة بمصدرها، وحالة الاستعلام قابلة للمشاركة في هاش الرابط. الاستعلام الفارغ أو غير الصالح خطأ معلن لا نتيجة، والفارغ الصادق صفر بلا نتيجة مولّدة. بحث الرئيسية والبحث المتقدم بلا مساس.",
+  "method": "كل شرط يقابل معيارًا مسجلًا في طبقة البحث المتقدم (نوع، جذر، نوع جذر بعدد حروفه المسجلة أو بلا جذر، وزن، قسم كلام، صنف، مصدر، معجم حاضر فيه الجذر، نوع شاهد للجذر، حقل دلالي تحريري، فترة مسجلة/مقترحة، شريط/حدا تكرار، ورود آية وأول ورود، معنى مسجل، أو نص بمجال ونمط مطابقة معلنين). المجموعة «و» تتطلب كل أبنائها و«أو» أيًّا منهم، والنفي يعكس الشرط أو المجموعة، والتقييم على كل سجل مسجل بلا حذف وبلا توليد. خصائص المعجم/الشاهد/الحقل/الفترة خصائص جذر السجل كما في البحث المتقدم، لا ادعاء ورود كل صيغة في كل كتاب أو شاهد.",
+  "ranking": "مجموع درجات شروط النص الموجبة تنازليًا (تام 100، بادئة 80، كلمات مطبّعة 70، جزئي 60، تقريبي 40 لكل شرط)، ثم التكرار المسجل تنازليًا، ثم النوع جذر/لمّة/صيغة، ثم العرض أبجديًا، ثم المعرف.",
+  "sources": [
+   {
+    "id": "advanced-search-index",
+    "file": "data/advanced-search/index.json",
+    "sha256": "78693a75c4289f71b1019c97177df6ea3af18dd6cc6f716d048daf0dc5730f70"
+   }
+  ],
+  "inventory": {
+   "records": 30194,
+   "roots": 9281,
+   "lemmas": 4284,
+   "forms": 16629,
+   "rootless": 2641,
+   "rootTypes": {
+    "3": 24722,
+    "4": 2648,
+    "5": 183
+   },
+   "gold": {
+    "correctDistinct": 14529,
+    "coveredDistinct": 14544,
+    "wrongDistinct": 12,
+    "wrongTokens": 27,
+    "particleOverrideDistinct": 0,
+    "particleOverrideTokens": 0
+   },
+   "coveragePct": 98.53
+  },
+  "fields": [
+   {
+    "id": "text",
+    "label": "نص بمجال ونمط مطابقة",
+    "kind": "text"
+   },
+   {
+    "id": "type",
+    "label": "النوع",
+    "kind": "select",
+    "values": [
+     [
+      "root",
+      "جذر"
+     ],
+     [
+      "lemma",
+      "لمّة"
+     ],
+     [
+      "form",
+      "صيغة"
+     ]
+    ]
+   },
+   {
+    "id": "root",
+    "label": "الجذر",
+    "kind": "input"
+   },
+   {
+    "id": "rootType",
+    "label": "نوع الجذر",
+    "kind": "select",
+    "values": [
+     [
+      "3",
+      "ثلاثي"
+     ],
+     [
+      "4",
+      "رباعي"
+     ],
+     [
+      "5",
+      "خماسي"
+     ],
+     [
+      "rootless",
+      "بلا جذر مسجل"
+     ]
+    ]
+   },
+   {
+    "id": "pattern",
+    "label": "الوزن",
+    "kind": "select",
+    "values": [
+     [
+      "__none__",
+      "بلا وزن مسجل"
+     ],
+     [
+      "أفاعل",
+      "أفاعل (7)"
+     ],
+     [
+      "أفعال",
+      "أفعال (128)"
+     ],
+     [
+      "أفعل",
+      "أفعل (1117)"
+     ],
+     [
+      "أَفْعال",
+      "أَفْعال (2)"
+     ],
+     [
+      "استفعال",
+      "استفعال (10)"
+     ],
+     [
+      "استفعل",
+      "استفعل (173)"
+     ],
+     [
+      "افتعال",
+      "افتعال (13)"
+     ],
+     [
+      "افتعل",
+      "افتعل (197)"
+     ],
+     [
+      "انفعال",
+      "انفعال (4)"
+     ],
+     [
+      "انفعل",
+      "انفعل (36)"
+     ],
+     [
+      "تفاعل",
+      "تفاعل (69)"
+     ],
+     [
+      "تفعل",
+      "تفعل (135)"
+     ],
+     [
+      "تفعيل",
+      "تفعيل (108)"
+     ],
+     [
+      "تفعّل",
+      "تفعّل (149)"
+     ],
+     [
+      "تَفْعيل",
+      "تَفْعيل (1)"
+     ],
+     [
+      "فاعل",
+      "فاعل (649)"
+     ],
+     [
+      "فاعلة",
+      "فاعلة (192)"
+     ],
+     [
+      "فاعلون",
+      "فاعلون (69)"
+     ],
+     [
+      "فاعلين",
+      "فاعلين (107)"
+     ],
+     [
+      "فاعَلَ",
+      "فاعَلَ (1)"
+     ],
+     [
+      "فاعِل",
+      "فاعِل (5)"
+     ],
+     [
+      "فعائل",
+      "فعائل (20)"
+     ],
+     [
+      "فعال",
+      "فعال (616)"
+     ],
+     [
+      "فعالة",
+      "فعالة (85)"
+     ],
+     [
+      "فعل",
+      "فعل (5313)"
+     ],
+     [
+      "فعلان",
+      "فعلان (95)"
+     ],
+     [
+      "فعلة",
+      "فعلة (510)"
+     ],
+     [
+      "فعول",
+      "فعول (271)"
+     ],
+     [
+      "فعيل",
+      "فعيل (665)"
+     ],
+     [
+      "فعّال",
+      "فعّال (84)"
+     ],
+     [
+      "فعّل",
+      "فعّل (340)"
+     ],
+     [
+      "فواعل",
+      "فواعل (23)"
+     ],
+     [
+      "فَعالة",
+      "فَعالة (1)"
+     ],
+     [
+      "فَعيل",
+      "فَعيل (1)"
+     ],
+     [
+      "فَعْلان",
+      "فَعْلان (1)"
+     ],
+     [
+      "فَعْلة",
+      "فَعْلة (1)"
+     ],
+     [
+      "فِعالة",
+      "فِعالة (2)"
+     ],
+     [
+      "مستفعل",
+      "مستفعل (29)"
+     ],
+     [
+      "مفاعل",
+      "مفاعل (57)"
+     ],
+     [
+      "مفاعلة",
+      "مفاعلة (5)"
+     ],
+     [
+      "مفاعيل",
+      "مفاعيل (6)"
+     ],
+     [
+      "مفعال",
+      "مفعال (49)"
+     ],
+     [
+      "مفعل",
+      "مفعل (351)"
+     ],
+     [
+      "مفعلة",
+      "مفعلة (82)"
+     ],
+     [
+      "مفعول",
+      "مفعول (179)"
+     ],
+     [
+      "مفعولة",
+      "مفعولة (36)"
+     ],
+     [
+      "مفعّل",
+      "مفعّل (55)"
+     ],
+     [
+      "مَفْعول",
+      "مَفْعول (1)"
+     ],
+     [
+      "مَفْعَلة",
+      "مَفْعَلة (2)"
+     ],
+     [
+      "مُفاعِل",
+      "مُفاعِل (1)"
+     ],
+     [
+      "مُفَعِّل",
+      "مُفَعِّل (1)"
+     ],
+     [
+      "مِفْعال",
+      "مِفْعال (1)"
+     ],
+     [
+      "مِفْعَلة",
+      "مِفْعَلة (1)"
+     ],
+     [
+      "يفاعل",
+      "يفاعل (32)"
+     ],
+     [
+      "يفعل (مضارع)",
+      "يفعل (مضارع) (444)"
+     ],
+     [
+      "يفعّل",
+      "يفعّل (64)"
+     ],
+     [
+      "يَفْعَلُ",
+      "يَفْعَلُ (4)"
+     ],
+     [
+      "يَفْعُلُ",
+      "يَفْعُلُ (3)"
+     ],
+     [
+      "يَفْعِلُ",
+      "يَفْعِلُ (1)"
+     ],
+     [
+      "يُفاعِلُ",
+      "يُفاعِلُ (1)"
+     ]
+    ]
+   },
+   {
+    "id": "pos",
+    "label": "قسم الكلام",
+    "kind": "select",
+    "values": [
+     [
+      "__none__",
+      "بلا قسم كلام مسجل"
+     ],
+     [
+      "noun",
+      "اسم (9551)"
+     ],
+     [
+      "verb",
+      "فعل (8460)"
+     ],
+     [
+      "adjective",
+      "صفة (996)"
+     ],
+     [
+      "proper-noun",
+      "علم (190)"
+     ],
+     [
+      "pronoun",
+      "ضمير (78)"
+     ],
+     [
+      "relative-pronoun",
+      "اسم موصول (41)"
+     ],
+     [
+      "demonstrative",
+      "اسم إشارة (43)"
+     ],
+     [
+      "preposition",
+      "حرف جر (103)"
+     ],
+     [
+      "negation",
+      "حرف نفي (26)"
+     ],
+     [
+      "prohibition",
+      "حرف نهي (3)"
+     ],
+     [
+      "accusative-particle",
+      "حرف ناسخ (72)"
+     ],
+     [
+      "conditional",
+      "أداة شرط (35)"
+     ],
+     [
+      "conjunction",
+      "حرف عطف (8)"
+     ],
+     [
+      "subordinating",
+      "حرف مصدري (19)"
+     ],
+     [
+      "restriction",
+      "أداة استثناء وحصر (2)"
+     ],
+     [
+      "certainty",
+      "حرف تحقيق (8)"
+     ],
+     [
+      "interrogative",
+      "استفهام (41)"
+     ],
+     [
+      "exhortation",
+      "حرف تحضيض (3)"
+     ],
+     [
+      "surprise",
+      "حرف مفاجأة (3)"
+     ],
+     [
+      "inceptive",
+      "حرف استفتاح (3)"
+     ],
+     [
+      "amendment",
+      "حرف استدراك (2)"
+     ],
+     [
+      "retraction",
+      "حرف إضراب (1)"
+     ],
+     [
+      "detail",
+      "حرف تفصيل (3)"
+     ],
+     [
+      "answer",
+      "حرف جواب (6)"
+     ],
+     [
+      "aversion",
+      "حرف ردع (1)"
+     ],
+     [
+      "future",
+      "حرف استقبال (6)"
+     ],
+     [
+      "explanation-exp",
+      "حرف تفسير (EXP في المصدر) (2)"
+     ],
+     [
+      "interpretation-int",
+      "حرف تفسير (INT في المصدر) (3)"
+     ],
+     [
+      "supplemental",
+      "حرف زائد (2)"
+     ],
+     [
+      "place-adverb",
+      "ظرف مكان (95)"
+     ],
+     [
+      "time-adverb",
+      "ظرف زمان (105)"
+     ],
+     [
+      "imperative-noun",
+      "اسم فعل أمر (3)"
+     ],
+     [
+      "quranic-initials",
+      "حروف مقطعة (14)"
+     ],
+     [
+      "active-participle",
+      "اسم فاعل (11)"
+     ],
+     [
+      "passive-participle",
+      "اسم مفعول (3)"
+     ],
+     [
+      "verbal-noun",
+      "مصدر (11)"
+     ],
+     [
+      "place-noun",
+      "اسم مكان (4)"
+     ],
+     [
+      "instrument-noun",
+      "اسم آلة (2)"
+     ],
+     [
+      "instance-noun",
+      "اسم مرّة (1)"
+     ],
+     [
+      "intensive-form",
+      "صيغة مبالغة (4)"
+     ],
+     [
+      "plural",
+      "جمع (4)"
+     ],
+     [
+      "past-verb",
+      "فعل ماضٍ (10)"
+     ],
+     [
+      "present-verb",
+      "فعل مضارع (10)"
+     ],
+     [
+      "resembling-adjective",
+      "صفة مشبّهة (1)"
+     ]
+    ]
+   },
+   {
+    "id": "lexicalClass",
+    "label": "الصنف",
+    "kind": "select",
+    "values": [
+     [
+      "root",
+      "root (9281)"
+     ],
+     [
+      "derived",
+      "derived (18272)"
+     ],
+     [
+      "particle",
+      "particle (229)"
+     ],
+     [
+      "pronoun",
+      "pronoun (143)"
+     ],
+     [
+      "unknown",
+      "unknown (2182)"
+     ],
+     [
+      "proper-name",
+      "proper-name (87)"
+     ]
+    ]
+   },
+   {
+    "id": "source",
+    "label": "المصدر",
+    "kind": "select",
+    "values": [
+     [
+      "SRC-DICT-ASAS",
+      "SRC-DICT-ASAS (4388)"
+     ],
+     [
+      "SRC-DICT-AYN",
+      "SRC-DICT-AYN (1571)"
+     ],
+     [
+      "SRC-DICT-ENGLISH",
+      "SRC-DICT-ENGLISH (20233)"
+     ],
+     [
+      "SRC-DICT-LISAN",
+      "SRC-DICT-LISAN (24810)"
+     ],
+     [
+      "SRC-DICT-MUFRADAT",
+      "SRC-DICT-MUFRADAT (373)"
+     ],
+     [
+      "SRC-DICT-MUHKAM",
+      "SRC-DICT-MUHKAM (21524)"
+     ],
+     [
+      "SRC-DICT-QAMUS",
+      "SRC-DICT-QAMUS (5298)"
+     ],
+     [
+      "SRC-DICT-SIHAH",
+      "SRC-DICT-SIHAH (17401)"
+     ],
+     [
+      "SRC-DICT-TAJ",
+      "SRC-DICT-TAJ (26766)"
+     ],
+     [
+      "SRC-LEXICON-DATASET-HF",
+      "SRC-LEXICON-DATASET-HF (27541)"
+     ],
+     [
+      "SRC-PROJECT-MEANING-SUMMARIES",
+      "SRC-PROJECT-MEANING-SUMMARIES (10762)"
+     ],
+     [
+      "SRC-PROJECT-ORIGINAL",
+      "SRC-PROJECT-ORIGINAL (9341)"
+     ],
+     [
+      "SRC-PROJECT-VERIFIED",
+      "SRC-PROJECT-VERIFIED (470)"
+     ],
+     [
+      "SRC-QURAN-CORPUS-DD",
+      "SRC-QURAN-CORPUS-DD (20466)"
+     ],
+     [
+      "SRC-QURAN-TEXT-SIMPLE",
+      "SRC-QURAN-TEXT-SIMPLE (22537)"
+     ]
+    ]
+   },
+   {
+    "id": "dictionary",
+    "label": "المعجم الحاضر فيه الجذر",
+    "kind": "select",
+    "values": [
+     [
+      "SRC-DICT-MUFRADAT",
+      "المفردات في غريب القرآن (373)"
+     ],
+     [
+      "SRC-DICT-TAJ",
+      "تاج العروس (26766)"
+     ],
+     [
+      "SRC-DICT-LISAN",
+      "لسان العرب (24810)"
+     ],
+     [
+      "SRC-DICT-MUHKAM",
+      "المحكم والمحيط الأعظم (21524)"
+     ],
+     [
+      "SRC-DICT-SIHAH",
+      "تاج اللغة وصحاح العربية (17401)"
+     ],
+     [
+      "SRC-DICT-ASAS",
+      "أساس البلاغة (4388)"
+     ],
+     [
+      "SRC-DICT-QAMUS",
+      "القاموس المحيط (5298)"
+     ],
+     [
+      "SRC-DICT-AYN",
+      "كتاب العين (1571)"
+     ],
+     [
+      "SRC-DICT-ENGLISH",
+      "المعجم العربي الإنجليزي (20233)"
+     ]
+    ]
+   },
+   {
+    "id": "evidence",
+    "label": "نوع الشاهد للجذر",
+    "kind": "select",
+    "values": [
+     [
+      "quran",
+      "شواهد قرآنية (19891)"
+     ],
+     [
+      "dictionary",
+      "شواهد معجمية (27541)"
+     ],
+     [
+      "hadith",
+      "شواهد حديثية — لا مصدر موثق مرخّص بعد (0)"
+     ],
+     [
+      "poetry",
+      "شواهد شعرية — لا مصدر موثق مرخّص بعد (0)"
+     ],
+     [
+      "prose",
+      "شواهد نثرية — لا مصدر موثق مرخّص بعد (0)"
+     ],
+     [
+      "inscription",
+      "شواهد نقشية — لا مصدر موثق مرخّص بعد (0)"
+     ]
+    ]
+   },
+   {
+    "id": "field",
+    "label": "الحقل الدلالي التحريري",
+    "kind": "select",
+    "values": [
+     [
+      "religion",
+      "العبادة والدين (1566)"
+     ],
+     [
+      "knowledge",
+      "العلم والمعرفة (722)"
+     ],
+     [
+      "speech",
+      "الكلام والقول والكتابة (689)"
+     ],
+     [
+      "human-body",
+      "الإنسان والجسد (1597)"
+     ],
+     [
+      "nature",
+      "الطبيعة والماء والأرض (441)"
+     ],
+     [
+      "motion",
+      "الحركة والانتقال (682)"
+     ],
+     [
+      "power-war",
+      "القوة والسلطة والحرب (457)"
+     ],
+     [
+      "wealth",
+      "المال والكسب (143)"
+     ],
+     [
+      "ethics",
+      "الأخلاق والصفات (666)"
+     ],
+     [
+      "time",
+      "الزمن (225)"
+     ],
+     [
+      "place",
+      "المكان والموضع (391)"
+     ],
+     [
+      "gathering",
+      "الجمع والفرقة (213)"
+     ],
+     [
+      "life-death",
+      "الحياة والموت (357)"
+     ],
+     [
+      "food-drink",
+      "الطعام والشراب (109)"
+     ]
+    ]
+   },
+   {
+    "id": "period",
+    "label": "الفترة التاريخية المسجلة",
+    "kind": "select",
+    "values": [
+     [
+      "quran-text",
+      "النص القرآني (19894)"
+     ],
+     [
+      "dict-1066",
+      "سجل معجمي بحلول 1066م (وفاة المؤلف) (21524)"
+     ],
+     [
+      "dict-1311",
+      "سجل معجمي بحلول 711هـ/1311م (وفاة المؤلف) (24810)"
+     ],
+     [
+      "dict-1790",
+      "سجل معجمي بحلول 1790م (وفاة المؤلف) (26766)"
+     ],
+     [
+      "dict-undated",
+      "سجل معجمي غير مؤرخ في سجل المصادر (24795)"
+     ],
+     [
+      "proposed-pre-islam",
+      "قبل الإسلام — فترة مقترحة/إعادة بناء موسومة (470)"
+     ],
+     [
+      "proposed-medieval",
+      "العصر الوسيط — فترة مقترحة في مسودة (470)"
+     ],
+     [
+      "proposed-modern",
+      "العصر الحديث — فترة مقترحة في مسودة (470)"
+     ],
+     [
+      "proposed-contemporary",
+      "المعاصر — فترة مقترحة في مسودة (470)"
+     ],
+     [
+      "undated-other",
+      "سجل آخر غير مؤرخ (5056)"
+     ]
+    ]
+   },
+   {
+    "id": "freqBand",
+    "label": "شريط التكرار",
+    "kind": "select",
+    "values": [
+     [
+      "unrecorded",
+      "غير مسجل (1999)"
+     ],
+     [
+      "zero",
+      "صفر ورود آية للجذر (7657)"
+     ],
+     [
+      "1",
+      "1 (10720)"
+     ],
+     [
+      "2-5",
+      "2–5 (6293)"
+     ],
+     [
+      "6-20",
+      "6–20 (2270)"
+     ],
+     [
+      "21-100",
+      "21–100 (976)"
+     ],
+     [
+      "101+",
+      "101+ (279)"
+     ]
+    ]
+   },
+   {
+    "id": "minFreq",
+    "label": "أقل تكرار مسجل",
+    "kind": "number"
+   },
+   {
+    "id": "maxFreq",
+    "label": "أكبر تكرار مسجل",
+    "kind": "number"
+   },
+   {
+    "id": "verse",
+    "label": "ورود آية",
+    "kind": "select",
+    "values": [
+     [
+      "has",
+      "بأول ورود مسجل"
+     ],
+     [
+      "none",
+      "بلا ورود مسجل"
+     ]
+    ]
+   },
+   {
+    "id": "verseRef",
+    "label": "أول ورود بعينه",
+    "kind": "input"
+   },
+   {
+    "id": "meaning",
+    "label": "المعنى المسجل",
+    "kind": "select",
+    "values": [
+     [
+      "has",
+      "بمعنى مسجل"
+     ],
+     [
+      "none",
+      "بلا معنى مسجل"
+     ]
+    ]
+   }
+  ],
+  "querySet": [
+   {
+    "label": "مثال المرحلة: ثلاثي وفاعل وحقل الحركة",
+    "tree": {
+     "kind": "group",
+     "op": "and",
+     "children": [
+      {
+       "kind": "condition",
+       "field": "rootType",
+       "value": "3"
+      },
+      {
+       "kind": "condition",
+       "field": "pattern",
+       "value": "فاعل"
+      },
+      {
+       "kind": "condition",
+       "field": "field",
+       "value": "motion"
+      }
+     ]
+    },
+    "count": 8,
+    "idsSha256": "dbb78efacab26b1ebdc1b6d81999fc5fd650d897cc05852746f1895562cdf882"
+   },
+   {
+    "label": "ك-ت-ب أو ب-ك-و",
+    "tree": {
+     "kind": "group",
+     "op": "or",
+     "children": [
+      {
+       "kind": "condition",
+       "field": "root",
+       "value": "ك-ت-ب"
+      },
+      {
+       "kind": "condition",
+       "field": "root",
+       "value": "ب-ك-و"
+      }
+     ]
+    },
+    "count": 64,
+    "idsSha256": "578de4293f571be07350d6b7c008b68266c05abdfb59c28462e7508d4635fcd5"
+   },
+   {
+    "label": "فاعل وليس حقل الكلام",
+    "tree": {
+     "kind": "group",
+     "op": "and",
+     "children": [
+      {
+       "kind": "condition",
+       "field": "pattern",
+       "value": "فاعل"
+      },
+      {
+       "kind": "condition",
+       "field": "field",
+       "value": "speech",
+       "not": true
+      }
+     ]
+    },
+    "count": 624,
+    "idsSha256": "f540d34f004cefea6f205949e54aa82e4f4e6cf50c922a05a50da7dbc4e5e55c"
+   },
+   {
+    "label": "ليس (حرف أو ضمير)",
+    "tree": {
+     "kind": "group",
+     "op": "or",
+     "children": [
+      {
+       "kind": "condition",
+       "field": "lexicalClass",
+       "value": "particle"
+      },
+      {
+       "kind": "condition",
+       "field": "lexicalClass",
+       "value": "pronoun"
+      }
+     ],
+     "not": true
+    },
+    "count": 29822,
+    "idsSha256": "4d94415d8ab8e226313b70a0207add06dbb9841a4c780e90f20f01acce85fa2e"
+   },
+   {
+    "label": "(ك-ت-ب على فاعل) أو (ب-ك-و بمعنى)",
+    "tree": {
+     "kind": "group",
+     "op": "or",
+     "children": [
+      {
+       "kind": "group",
+       "op": "and",
+       "children": [
+        {
+         "kind": "condition",
+         "field": "root",
+         "value": "ك-ت-ب"
+        },
+        {
+         "kind": "condition",
+         "field": "pattern",
+         "value": "فاعل"
+        }
+       ]
+      },
+      {
+       "kind": "group",
+       "op": "and",
+       "children": [
+        {
+         "kind": "condition",
+         "field": "root",
+         "value": "ب-ك-و"
+        },
+        {
+         "kind": "condition",
+         "field": "meaning",
+         "value": "has"
+        }
+       ]
+      }
+     ]
+    },
+    "count": 6,
+    "idsSha256": "93b98e89c913683c09f2e1f160d8be65eb4b4ec2f7a18eba66b1a5baca119071"
+   },
+   {
+    "label": "جذور رباعية بشاهد قرآني",
+    "tree": {
+     "kind": "group",
+     "op": "and",
+     "children": [
+      {
+       "kind": "condition",
+       "field": "type",
+       "value": "root"
+      },
+      {
+       "kind": "condition",
+       "field": "rootType",
+       "value": "4"
+      },
+      {
+       "kind": "condition",
+       "field": "evidence",
+       "value": "quran"
+      }
+     ]
+    },
+    "count": 31,
+    "idsSha256": "052028cc2f2073a363894bc77e22c6d41839950fb339ee3b496127197390de63"
+   },
+   {
+    "label": "خماسي أو بلا جذر",
+    "tree": {
+     "kind": "group",
+     "op": "or",
+     "children": [
+      {
+       "kind": "condition",
+       "field": "rootType",
+       "value": "5"
+      },
+      {
+       "kind": "condition",
+       "field": "rootType",
+       "value": "rootless"
+      }
+     ]
+    },
+    "count": 2824,
+    "idsSha256": "a95141f10ef64a0de438a2af6e90fd9d92bd2cb95f2f50b77207bfb28909012c"
+   },
+   {
+    "label": "نص كلمة كتاب تام أو وزن مفعول",
+    "tree": {
+     "kind": "group",
+     "op": "or",
+     "children": [
+      {
+       "kind": "condition",
+       "field": "text",
+       "value": "كتاب",
+       "scope": "word",
+       "mode": "exact"
+      },
+      {
+       "kind": "condition",
+       "field": "pattern",
+       "value": "مفعول"
+      }
+     ]
+    },
+    "count": 181,
+    "idsSha256": "26f42ea493e316bc62ad34e571936a8f9f89fb86c0fd63bde7b044ea0b02f13d"
+   },
+   {
+    "label": "معنى جزئي الكتابة وليس نوع جذر",
+    "tree": {
+     "kind": "group",
+     "op": "and",
+     "children": [
+      {
+       "kind": "condition",
+       "field": "text",
+       "value": "الكتابة",
+       "scope": "meaning",
+       "mode": "partial"
+      },
+      {
+       "kind": "condition",
+       "field": "type",
+       "value": "root",
+       "not": true
+      }
+     ]
+    },
+    "count": 72,
+    "idsSha256": "24213b86199bf7a80f3967628310110cac4102c7aabdd7a005e886719927ab53"
+   },
+   {
+    "label": "في لسان العرب وليس في المفردات",
+    "tree": {
+     "kind": "group",
+     "op": "and",
+     "children": [
+      {
+       "kind": "condition",
+       "field": "dictionary",
+       "value": "SRC-DICT-LISAN"
+      },
+      {
+       "kind": "condition",
+       "field": "dictionary",
+       "value": "SRC-DICT-MUFRADAT",
+       "not": true
+      }
+     ]
+    },
+    "count": 24670,
+    "idsSha256": "1ea1cda00d8dea3f8ac746b9e491c395b5f306c5e7bdab933c873055c1ac85e8"
+   },
+   {
+    "label": "شاهد حديثي أو نقشي (فارغ صادق)",
+    "tree": {
+     "kind": "group",
+     "op": "or",
+     "children": [
+      {
+       "kind": "condition",
+       "field": "evidence",
+       "value": "hadith"
+      },
+      {
+       "kind": "condition",
+       "field": "evidence",
+       "value": "inscription"
+      }
+     ]
+    },
+    "count": 0,
+    "idsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   },
+   {
+    "label": "تكرار 101+ و(حقل العلم أو الكلام)",
+    "tree": {
+     "kind": "group",
+     "op": "and",
+     "children": [
+      {
+       "kind": "condition",
+       "field": "freqBand",
+       "value": "101+"
+      },
+      {
+       "kind": "group",
+       "op": "or",
+       "children": [
+        {
+         "kind": "condition",
+         "field": "field",
+         "value": "knowledge"
+        },
+        {
+         "kind": "condition",
+         "field": "field",
+         "value": "speech"
+        }
+       ]
+      }
+     ]
+    },
+    "count": 33,
+    "idsSha256": "2bd3b45d95087408daac672c203b48a702ba9ad464e7ec98aa1651059acb29cf"
+   },
+   {
+    "label": "أفعال تكرارها 21–100 بلا معنى",
+    "tree": {
+     "kind": "group",
+     "op": "and",
+     "children": [
+      {
+       "kind": "condition",
+       "field": "pos",
+       "value": "verb"
+      },
+      {
+       "kind": "condition",
+       "field": "minFreq",
+       "value": 21
+      },
+      {
+       "kind": "condition",
+       "field": "maxFreq",
+       "value": 100
+      },
+      {
+       "kind": "condition",
+       "field": "meaning",
+       "value": "none"
+      }
+     ]
+    },
+    "count": 11,
+    "idsSha256": "129a1463d2b0940d13495a9516bae62f54044efb41a6386e47d38a78e531da75"
+   },
+   {
+    "label": "أول ورود 2:2 أو 112:1",
+    "tree": {
+     "kind": "group",
+     "op": "or",
+     "children": [
+      {
+       "kind": "condition",
+       "field": "verseRef",
+       "value": "2:2"
+      },
+      {
+       "kind": "condition",
+       "field": "verseRef",
+       "value": "112:1"
+      }
+     ]
+    },
+    "count": 13,
+    "idsSha256": "9891e79fd5fc72e7af09ff1d06322a77dd97e9b3cbc518aacdc167ca85bcfbfa"
+   },
+   {
+    "label": "ليس بلا وزن وليس بلا قسم كلام وليس بلا ورود",
+    "tree": {
+     "kind": "group",
+     "op": "and",
+     "children": [
+      {
+       "kind": "condition",
+       "field": "pattern",
+       "value": "__none__",
+       "not": true
+      },
+      {
+       "kind": "condition",
+       "field": "pos",
+       "value": "__none__",
+       "not": true
+      },
+      {
+       "kind": "condition",
+       "field": "verse",
+       "value": "none",
+       "not": true
+      }
+     ]
+    },
+    "count": 11584,
+    "idsSha256": "1c146824ef9b83eae75f97a5315fc152bda9cd8ae9c2a59e539a522db57c9170"
+   },
+   {
+    "label": "فترة مقترحة حديثة وحقل الحركة",
+    "tree": {
+     "kind": "group",
+     "op": "and",
+     "children": [
+      {
+       "kind": "condition",
+       "field": "period",
+       "value": "proposed-modern"
+      },
+      {
+       "kind": "condition",
+       "field": "field",
+       "value": "motion"
+      }
+     ]
+    },
+    "count": 18,
+    "idsSha256": "0e586fbc760a640c58b278598c0af564de4c68fd7539b373c83e92336363d2dd"
+   },
+   {
+    "label": "مصدر المدوّنة القرآنية وصنف حرف",
+    "tree": {
+     "kind": "group",
+     "op": "and",
+     "children": [
+      {
+       "kind": "condition",
+       "field": "source",
+       "value": "SRC-QURAN-CORPUS-DD"
+      },
+      {
+       "kind": "condition",
+       "field": "lexicalClass",
+       "value": "particle"
+      }
+     ]
+    },
+    "count": 229,
+    "idsSha256": "8b2dacba56fe9f5d6e42039369a072f12a5f89aa48ac8ff5eadc45807e5c246a"
+   },
+   {
+    "label": "نص تقريبي كثاب أو نص معنى التدوين بلا تشكيل",
+    "tree": {
+     "kind": "group",
+     "op": "or",
+     "children": [
+      {
+       "kind": "condition",
+       "field": "text",
+       "value": "كثاب",
+       "scope": "word",
+       "mode": "fuzzy"
+      },
+      {
+       "kind": "condition",
+       "field": "text",
+       "value": "التدوين",
+       "scope": "meaning",
+       "mode": "unvocalized"
+      }
+     ]
+    },
+    "count": 59,
+    "idsSha256": "bc25d1f61bdf578baf2818153d4bf952e5b0d08972763f5d700c1a784760cc21"
+   },
+   {
+    "label": "مجموعة متداخلة: (ثلاثي أو رباعي) وفاعل وليس (حقل الحرب أو المال)",
+    "tree": {
+     "kind": "group",
+     "op": "and",
+     "children": [
+      {
+       "kind": "group",
+       "op": "or",
+       "children": [
+        {
+         "kind": "condition",
+         "field": "rootType",
+         "value": "3"
+        },
+        {
+         "kind": "condition",
+         "field": "rootType",
+         "value": "4"
+        }
+       ]
+      },
+      {
+       "kind": "condition",
+       "field": "pattern",
+       "value": "فاعل"
+      },
+      {
+       "kind": "group",
+       "op": "or",
+       "children": [
+        {
+         "kind": "condition",
+         "field": "field",
+         "value": "power-war"
+        },
+        {
+         "kind": "condition",
+         "field": "field",
+         "value": "wealth"
+        }
+       ],
+       "not": true
+      }
+     ]
+    },
+    "count": 633,
+    "idsSha256": "8fb06f03e0ff28800777baaccd4d35b5307ffe031fe033825f4597a1fbcb0537"
+   },
+   {
+    "label": "جذر غير موجود أو كمبيوتر نصًا (فارغ صادق)",
+    "tree": {
+     "kind": "group",
+     "op": "or",
+     "children": [
+      {
+       "kind": "condition",
+       "field": "root",
+       "value": "ز-ز-ز-ز"
+      },
+      {
+       "kind": "condition",
+       "field": "text",
+       "value": "كمبيوتر",
+       "scope": "word",
+       "mode": "exact"
+      }
+     ]
+    },
+    "count": 0,
+    "idsSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  ],
+  "features": [
+   {
+    "label": "مجموعات و/أو متداخلة",
+    "status": "supported",
+    "method": "مجموعة جذرية ومجموعات فرعية بمعامل و/أو، تقييم كامل على كل سجل مسجل"
+   },
+   {
+    "label": "نفي شرط أو مجموعة",
+    "status": "supported",
+    "method": "عكس نتيجة الشرط أو المجموعة قبل دمجها في أبيها"
+   },
+   {
+    "label": "حالة قابلة للمشاركة",
+    "status": "supported",
+    "method": "شجرة الاستعلام في هاش الرابط #qb/ بترميز JSON آمن للرابط، وتُستعاد عند الفتح"
+   },
+   {
+    "label": "عدد كلي وتصفح كامل",
+    "status": "supported",
+    "method": "عدد دقيق و50 نتيجة في الصفحة بترتيب حتمي معلن بلا إسقاط صامت"
+   },
+   {
+    "label": "استعلام فارغ أو غير صالح",
+    "status": "supported",
+    "method": "خطأ معلن بلا تشغيل وبلا نتيجة؛ مجموعة فارغة أو حقل/قيمة مجهولة أو هاش تالف تُرفض صراحة"
+   },
+   {
+    "label": "بحث رئيسية ومتقدم قائمان",
+    "status": "supported",
+    "method": "سطح إضافي يعيد استعمال سجلات البحث المتقدم ومعاييره، بلا تغيير منطق أي بحث قائم"
+   }
+  ],
+  "limitations": [
+   "السجلات بيانات أرومة الحالية فقط؛ غياب نتيجة لا يعني غيابها من العربية.",
+   "خصائص المعجم والشاهد والحقل والفترة خصائص جذر السجل، لا ورود صيغة بعينها في كل كتاب أو شاهد.",
+   "الحقل الدلالي تحريري بالكلمة المفتاحية على جذور ذات معنى موثق فقط، والفترة المقترحة فرضية موسومة.",
+   "الحديث والشعر والنثر والنقش صفر صريح «لا مصدر موثق مرخّص بعد» حتى يدخل مصدر بقاعدة المقام.",
+   "التقريبي مسافة تحرير معلنة لا تصحيح ذكي ولا ذكاء اصطناعي، ودرجة النص مجموع معلن لا احتمال إحصائي.",
+   "§73-ب و§74 باقيتان كما هما بلا رقعة منفردة في هذه المرحلة."
+  ],
+  "entryCriteria": [
+   "أي حقل شرط جديد يدخل فقط من بيانات مسجلة بمصدرها وطريقته المعلنة.",
+   "أي مصدر شاهد جديد يدخل بقاعدة مقام التغطية: ترخيص ومصدر موثقان قبل أي استيراد."
+  ]
+ }
+}

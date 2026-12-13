@@ -1748,6 +1748,15 @@
       .corpus-form select, .corpus-form input { width: 100%; font: inherit; font-size: 16px; color: var(--text-strong); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; min-height: 52px; padding: 0 14px; box-sizing: border-box; }
       .word-finder-form { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
       @media (min-width: 640px) { .word-finder-form { grid-template-columns: 1fr 1fr 1fr; } }
+      .qb-group { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-top: 12px; background: var(--surface); }
+      .qb-group .qb-group { background: var(--bg, transparent); }
+      .qb-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      .qb-head select { font: inherit; font-size: 15px; color: var(--text-strong); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; min-height: 44px; padding: 0 10px; }
+      .qb-cond { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 10px; padding: 10px; border: 1px dashed var(--line); border-radius: 10px; }
+      @media (min-width: 640px) { .qb-cond { grid-template-columns: auto 1fr 1fr auto; align-items: center; } }
+      .qb-cond select, .qb-cond input { width: 100%; font: inherit; font-size: 15px; color: var(--text-strong); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; min-height: 44px; padding: 0 10px; box-sizing: border-box; }
+      .qb-not { display: inline-flex; gap: 6px; align-items: center; font-weight: 700; color: var(--muted); }
+      .qb-small { font: inherit; font-size: 14px; font-weight: 700; color: var(--text-strong); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; min-height: 44px; padding: 0 12px; cursor: pointer; }
       .word-finder-form label { display: block; font-size: 14px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
       .word-finder-form select, .word-finder-form input { width: 100%; font: inherit; font-size: 16px; color: var(--text-strong); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; min-height: 52px; padding: 0 14px; box-sizing: border-box; }
       .word-finder-pager { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin-top: 14px; }
@@ -2478,6 +2487,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L21 21M8 10.5h5M10.5 8v5"></path></svg>
             البحث المتقدم
           </button>
+          <button type="button" class="browse-btn" id="queryBuilderBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7M4 12h10M4 19h7"></path><circle cx="18" cy="5" r="2.2"></circle><circle cx="18" cy="19" r="2.2"></circle><path d="M18 7.2v9.6"></path></svg>
+            منشئ الاستعلامات
+          </button>
           <button type="button" class="browse-btn" id="weightsBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M7 7l-2.5 6a2.5 2.5 0 0 0 5 0L7 7z"></path><path d="M17 7l-2.5 6a2.5 2.5 0 0 0 5 0L17 7z"></path></svg>
             الأوزان
@@ -3143,6 +3156,28 @@
         <div id="advancedSearchStats"></div>
       </section>
 
+      <section class="corpus-view" id="queryBuilderView" hidden aria-labelledby="queryBuilderTitle">
+        <div class="view-head">
+          <button type="button" class="back-btn" data-go-home>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            رجوع إلى الرئيسية
+          </button>
+        </div>
+        <h2 class="view-title" id="queryBuilderTitle">منشئ الاستعلامات</h2>
+        <p class="view-sub">ركّب استعلامًا معقدًا بمجموعات «و/أو» متداخلة ونفي على الشرط أو المجموعة، فوق سجلات البحث المتقدم المسجلة نفسها — مثال: نوع الجذر ثلاثي «و» الوزن فاعل «و» الحقل الدلالي الحركة والانتقال. العدد الكلي دقيق والترتيب حتمي معلن والتصفح يستوعب الكل بلا إسقاط صامت، وكل نتيجة بمصدرها، وحالة الاستعلام في هاش الرابط قابلة للمشاركة. الاستعلام الفارغ أو غير الصالح خطأ معلن لا نتيجة، والفارغ الصادق صفر بلا نتيجة مولّدة</p>
+        <div id="queryBuilderRoot"></div>
+        <div class="analyzer-actions">
+          <button type="button" class="download-btn" id="queryBuilderRunBtn">نفّذ الاستعلام</button>
+          <button type="button" class="download-btn" id="queryBuilderExampleBtn">مثال: ثلاثي وفاعل وحركة</button>
+          <button type="button" class="download-btn" id="queryBuilderResetBtn">صفّر الاستعلام</button>
+          <button type="button" class="download-btn" id="queryBuilderShareBtn">انسخ رابط الاستعلام</button>
+        </div>
+        <p class="analyzer-status" id="queryBuilderStatus" hidden>جارٍ تحميل منشئ الاستعلامات…</p>
+        <p class="analyzer-error" id="queryBuilderError" hidden></p>
+        <div id="queryBuilderResult"></div>
+        <div id="queryBuilderStats"></div>
+      </section>
+
       <section class="weights-view" id="weightsView" hidden aria-labelledby="weightsTitle">
         <div class="view-head">
           <button type="button" class="back-btn" data-go-home>
@@ -3480,6 +3515,17 @@
         var advancedSearchError = document.getElementById('advancedSearchError');
         var advancedSearchResultEl = document.getElementById('advancedSearchResult');
         var advancedSearchStatsEl = document.getElementById('advancedSearchStats');
+        var queryBuilderView = document.getElementById('queryBuilderView');
+        var queryBuilderBtn = document.getElementById('queryBuilderBtn');
+        var queryBuilderRootEl = document.getElementById('queryBuilderRoot');
+        var queryBuilderRunBtn = document.getElementById('queryBuilderRunBtn');
+        var queryBuilderExampleBtn = document.getElementById('queryBuilderExampleBtn');
+        var queryBuilderResetBtn = document.getElementById('queryBuilderResetBtn');
+        var queryBuilderShareBtn = document.getElementById('queryBuilderShareBtn');
+        var queryBuilderStatus = document.getElementById('queryBuilderStatus');
+        var queryBuilderError = document.getElementById('queryBuilderError');
+        var queryBuilderResultEl = document.getElementById('queryBuilderResult');
+        var queryBuilderStatsEl = document.getElementById('queryBuilderStats');
         var compareSelectA = document.getElementById('compareSelectA');
         var compareSelectB = document.getElementById('compareSelectB');
         var compareGrid = document.getElementById('compareGrid');
@@ -4093,6 +4139,7 @@
           rootFinderView.hidden = view !== rootFinderView;
           wordFinderView.hidden = view !== wordFinderView;
           advancedSearchView.hidden = view !== advancedSearchView;
+          queryBuilderView.hidden = view !== queryBuilderView;
           weightsView.hidden = view !== weightsView;
           docsView.hidden = view !== docsView;
           aboutView.hidden = view !== aboutView;
@@ -7128,7 +7175,7 @@
         }
 
         function anyViewOpen() {
-          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !classicalView.hidden || !verificationView.hidden || !nlpView.hidden || !syntaxView.hidden || !diacView.hidden || !sentAnView.hidden || !rootFinderView.hidden || !wordFinderView.hidden || !advancedSearchView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
+          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !classicalView.hidden || !verificationView.hidden || !nlpView.hidden || !syntaxView.hidden || !diacView.hidden || !sentAnView.hidden || !rootFinderView.hidden || !wordFinderView.hidden || !advancedSearchView.hidden || !queryBuilderView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
         }
 
         /* صفحتا عن المشروع والمصادر */
@@ -13540,6 +13587,548 @@
               advancedSearchError.textContent = 'تعذّر إتمام البحث المتقدم — تحقق من الاتصال ثم حاول مرة أخرى، ولم تُعرض نتيجة ناقصة كأنها كاملة.';
             });
         }
+        /* ——— منشئ الاستعلامات (Phase 30) ——— */
+        /* مجموعات و/أو متداخلة ونفي فوق سجلات البحث المتقدم
+           المسجلة نفسها؛ عدد دقيق وترتيب حتمي وحالة في هاش
+           الرابط. الفارغ/غير الصالح خطأ معلن لا نتيجة. */
+        var queryBuilderMeta = null;
+        var queryBuilderPromise = null;
+        var queryBuilderPage = 0;
+        var queryBuilderTree = null;
+        function qbDefaultTree() {
+          return { kind: 'group', op: 'and', children: [
+            { kind: 'condition', field: 'rootType', value: '3' },
+            { kind: 'condition', field: 'pattern', value: 'فاعل' },
+            { kind: 'condition', field: 'field', value: 'motion' }
+          ] };
+        }
+        function loadQueryBuilder() {
+          if (queryBuilderMeta) return Promise.resolve(queryBuilderMeta);
+          if (queryBuilderPromise) return queryBuilderPromise;
+          queryBuilderPromise = fetch('data/query-builder/index.json').then(function (res) {
+            if (!res.ok) throw new Error('query builder ' + res.status);
+            return res.json();
+          }).then(function (data) {
+            queryBuilderMeta = data.meta;
+            return queryBuilderMeta;
+          }).catch(function (err) { queryBuilderPromise = null; throw err; });
+          return queryBuilderPromise;
+        }
+        function qbFieldDef(id) {
+          if (!queryBuilderMeta) return null;
+          for (var i = 0; i < queryBuilderMeta.fields.length; i++) {
+            if (queryBuilderMeta.fields[i].id === id) return queryBuilderMeta.fields[i];
+          }
+          return null;
+        }
+        function qbValidate(node, depth) {
+          if (!node || typeof node !== 'object' || depth > 6) return 'بنية استعلام غير صالحة.';
+          if (node.kind === 'condition') {
+            var def = qbFieldDef(node.field);
+            if (!def) return 'حقل شرط مجهول: ' + String(node.field || '');
+            if (node.field === 'text') {
+              if (!String(node.value || '').trim()) return 'شرط النص بلا نص.';
+              if (['all', 'root', 'word', 'lemma', 'meaning', 'pattern', 'source',
+                'dictionary', 'evidence', 'context'].indexOf(node.scope || 'all') < 0) {
+                return 'مجال نص مجهول.';
+              }
+              if (['partial', 'exact', 'fuzzy', 'diacritics', 'unvocalized', 'normalized']
+                .indexOf(node.mode || 'partial') < 0) return 'نمط مطابقة مجهول.';
+            } else if (def.kind === 'select') {
+              var ok = def.values.some(function (x) { return x[0] === String(node.value); });
+              if (!ok) return 'قيمة غير مسجلة لحقل «' + def.label + '».';
+            } else if (def.kind === 'number') {
+              if (!isFinite(Number(node.value)) || Number(node.value) < 0) {
+                return 'قيمة عددية غير صالحة لحقل «' + def.label + '».';
+              }
+            } else if (!String(node.value || '').trim()) {
+              return 'شرط «' + def.label + '» بلا قيمة.';
+            }
+            return null;
+          }
+          if (node.kind === 'group') {
+            if (node.op !== 'and' && node.op !== 'or') return 'معامل مجموعة مجهول.';
+            if (!Array.isArray(node.children) || !node.children.length) {
+              return 'مجموعة فارغة — أضف شرطًا أو احذف المجموعة.';
+            }
+            for (var i = 0; i < node.children.length; i++) {
+              var err = qbValidate(node.children[i], depth + 1);
+              if (err) return err;
+            }
+            return null;
+          }
+          return 'عقدة استعلام مجهولة.';
+        }
+        function qbEncode(tree) {
+          var json = JSON.stringify(tree);
+          var bytes = new TextEncoder().encode(json);
+          var bin = '';
+          bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+          return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+        function qbDecode(text) {
+          var b64 = String(text || '').replace(/-/g, '+').replace(/_/g, '/');
+          while (b64.length % 4) b64 += '=';
+          var bin = atob(b64);
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return JSON.parse(new TextDecoder().decode(bytes));
+        }
+        function qbConditionMatches(r, c, verses) {
+          var a = advancedRootAttrs(r);
+          var d = advancedSearchData.dictionaries;
+          var v = c.value;
+          switch (c.field) {
+            case 'text':
+              return advancedMatchScore(r, { query: v, scope: c.scope || 'all',
+                mode: c.mode || 'partial' }, verses) >= 0;
+            case 'type': return r.type === v;
+            case 'root': return compact(r.root || '') === compact(v);
+            case 'rootType':
+              return v === 'rootless' ? !r.root :
+                (!!r.root && r.root.split('-').length === Number(v));
+            case 'pattern': return v === '__none__' ? !r.pattern : r.pattern === v;
+            case 'pos': return v === '__none__' ? r.posCodes.length === 0 :
+              r.posCodes.indexOf(v) >= 0;
+            case 'lexicalClass': return r.lexicalClass === v;
+            case 'source': return r.sources.concat(a ? a[4] : []).indexOf(v) >= 0;
+            case 'dictionary': return !!(a && a[0].some(function (i) {
+              return d.books[i][0] === v; }));
+            case 'evidence': return !!(a && a[1][d.evidenceTypes.findIndex(function (x) {
+              return x[0] === v; })] > 0);
+            case 'field': return !!(a && a[2].some(function (i) {
+              return d.fields[i][0] === v; }));
+            case 'period': return !!(a && a[3].some(function (i) {
+              return d.periods[i][0] === v; }));
+            case 'freqBand': return wordFinderFreqBand(r.frequency) === v;
+            case 'minFreq': return r.frequency != null && r.frequency >= Number(v);
+            case 'maxFreq': return r.frequency != null && r.frequency <= Number(v);
+            case 'verse': return v === 'has' ? !!r.firstVerse : !r.firstVerse;
+            case 'verseRef': return r.firstVerse === v;
+            case 'meaning': return v === 'has' ? !!r.meaning : !r.meaning;
+            default: return false;
+          }
+        }
+        function qbEval(r, node, verses) {
+          if (node.kind === 'condition') {
+            var m = qbConditionMatches(r, node, verses);
+            return node.not ? !m : m;
+          }
+          var vals = node.children.map(function (ch) { return qbEval(r, ch, verses); });
+          var g = node.op === 'or' ? vals.some(Boolean) : vals.every(Boolean);
+          return node.not ? !g : g;
+        }
+        function qbTextScoreSum(r, node, verses) {
+          if (node.kind === 'condition') {
+            if (node.field !== 'text' || node.not) return 0;
+            var s = advancedMatchScore(r, { query: node.value,
+              scope: node.scope || 'all', mode: node.mode || 'partial' }, verses);
+            return s > 0 ? s : 0;
+          }
+          return node.children.reduce(function (acc, ch) {
+            return acc + qbTextScoreSum(r, ch, verses);
+          }, 0);
+        }
+        function qbNeedsVerses(node) {
+          if (node.kind === 'condition') {
+            return node.field === 'text' &&
+              ((node.scope || 'all') === 'all' || node.scope === 'context');
+          }
+          return node.children.some(qbNeedsVerses);
+        }
+        function qbSmallBtn(label, fn) {
+          var b = el('button', 'qb-small', label);
+          b.type = 'button';
+          b.addEventListener('click', fn);
+          return b;
+        }
+        function qbRenderCondition(cond, parent, index) {
+          var row = el('div', 'qb-cond');
+          var notLabel = el('label', 'qb-not');
+          var notBox = document.createElement('input');
+          notBox.type = 'checkbox'; notBox.checked = !!cond.not;
+          notBox.setAttribute('aria-label', 'نفي الشرط');
+          notBox.addEventListener('change', function () {
+            cond.not = notBox.checked || undefined; qbSyncHash();
+          });
+          notLabel.appendChild(notBox);
+          notLabel.appendChild(document.createTextNode('ليس'));
+          row.appendChild(notLabel);
+          var fieldSel = document.createElement('select');
+          fieldSel.setAttribute('aria-label', 'حقل الشرط');
+          queryBuilderMeta.fields.forEach(function (f) {
+            var o = document.createElement('option');
+            o.value = f.id; o.textContent = f.label;
+            fieldSel.appendChild(o);
+          });
+          fieldSel.value = cond.field;
+          fieldSel.addEventListener('change', function () {
+            cond.field = fieldSel.value;
+            var def = qbFieldDef(cond.field);
+            cond.value = def.kind === 'select' ? def.values[0][0] :
+              (def.kind === 'number' ? 0 : '');
+            if (cond.field === 'text') { cond.scope = 'word'; cond.mode = 'partial'; }
+            else { delete cond.scope; delete cond.mode; }
+            qbRenderTree(); qbSyncHash();
+          });
+          row.appendChild(fieldSel);
+          var valueWrap = el('div', '');
+          var def = qbFieldDef(cond.field);
+          if (cond.field === 'text') {
+            var textInput = document.createElement('input');
+            textInput.type = 'search'; textInput.value = cond.value || '';
+            textInput.placeholder = 'نص الشرط';
+            textInput.setAttribute('aria-label', 'نص الشرط');
+            textInput.addEventListener('input', function () {
+              cond.value = textInput.value; qbSyncHash();
+            });
+            valueWrap.appendChild(textInput);
+            var scopeSel = document.createElement('select');
+            scopeSel.setAttribute('aria-label', 'مجال النص');
+            [['all', 'كل المجالات'], ['root', 'الجذر'], ['word', 'الكلمة'],
+              ['lemma', 'اللمّة'], ['meaning', 'المعنى'], ['pattern', 'الوزن'],
+              ['source', 'المصدر'], ['dictionary', 'المعجم'], ['evidence', 'الشاهد'],
+              ['context', 'السياق']].forEach(function (x) {
+              var o = document.createElement('option');
+              o.value = x[0]; o.textContent = x[1]; scopeSel.appendChild(o);
+            });
+            scopeSel.value = cond.scope || 'all';
+            scopeSel.addEventListener('change', function () {
+              cond.scope = scopeSel.value; qbSyncHash();
+            });
+            valueWrap.appendChild(scopeSel);
+            var modeSel = document.createElement('select');
+            modeSel.setAttribute('aria-label', 'نمط المطابقة');
+            [['partial', 'جزئية مطبّعة'], ['exact', 'مطابقة تامة'],
+              ['fuzzy', 'تقريبية بمسافة تحرير معلنة'], ['diacritics', 'واعية بالتشكيل'],
+              ['unvocalized', 'بلا تشكيل'], ['normalized', 'مطبّعة بالكلمات']]
+              .forEach(function (x) {
+                var o = document.createElement('option');
+                o.value = x[0]; o.textContent = x[1]; modeSel.appendChild(o);
+              });
+            modeSel.value = cond.mode || 'partial';
+            modeSel.addEventListener('change', function () {
+              cond.mode = modeSel.value; qbSyncHash();
+            });
+            valueWrap.appendChild(modeSel);
+          } else if (def.kind === 'select') {
+            var sel = document.createElement('select');
+            sel.setAttribute('aria-label', def.label);
+            def.values.forEach(function (x) {
+              var o = document.createElement('option');
+              o.value = x[0]; o.textContent = x[1]; sel.appendChild(o);
+            });
+            sel.value = String(cond.value);
+            sel.addEventListener('change', function () {
+              cond.value = sel.value; qbSyncHash();
+            });
+            valueWrap.appendChild(sel);
+          } else {
+            var input = document.createElement('input');
+            input.type = def.kind === 'number' ? 'number' : 'search';
+            if (def.kind === 'number') input.min = '0';
+            input.value = cond.value == null ? '' : cond.value;
+            input.placeholder = def.label;
+            input.setAttribute('aria-label', def.label);
+            input.addEventListener('input', function () {
+              cond.value = def.kind === 'number' ? Number(input.value) : input.value;
+              qbSyncHash();
+            });
+            valueWrap.appendChild(input);
+          }
+          row.appendChild(valueWrap);
+          row.appendChild(qbSmallBtn('احذف الشرط', function () {
+            parent.children.splice(index, 1); qbRenderTree(); qbSyncHash();
+          }));
+          return row;
+        }
+        function qbRenderGroup(group, parent, index, isRoot) {
+          var box = el('div', 'qb-group');
+          var head = el('div', 'qb-head');
+          var opSel = document.createElement('select');
+          opSel.setAttribute('aria-label', 'معامل المجموعة');
+          [['and', 'كل الشروط (و)'], ['or', 'أي شرط (أو)']].forEach(function (x) {
+            var o = document.createElement('option');
+            o.value = x[0]; o.textContent = x[1]; opSel.appendChild(o);
+          });
+          opSel.value = group.op;
+          opSel.addEventListener('change', function () {
+            group.op = opSel.value; qbSyncHash();
+          });
+          head.appendChild(opSel);
+          if (!isRoot) {
+            var notLabel = el('label', 'qb-not');
+            var notBox = document.createElement('input');
+            notBox.type = 'checkbox'; notBox.checked = !!group.not;
+            notBox.setAttribute('aria-label', 'نفي المجموعة');
+            notBox.addEventListener('change', function () {
+              group.not = notBox.checked || undefined; qbSyncHash();
+            });
+            notLabel.appendChild(notBox);
+            notLabel.appendChild(document.createTextNode('ليس'));
+            head.appendChild(notLabel);
+          }
+          head.appendChild(qbSmallBtn('أضف شرطًا', function () {
+            group.children.push({ kind: 'condition', field: 'pattern', value: 'فاعل' });
+            qbRenderTree(); qbSyncHash();
+          }));
+          head.appendChild(qbSmallBtn('أضف مجموعة', function () {
+            group.children.push({ kind: 'group', op: 'or', children: [
+              { kind: 'condition', field: 'field', value: 'motion' }] });
+            qbRenderTree(); qbSyncHash();
+          }));
+          if (!isRoot) {
+            head.appendChild(qbSmallBtn('احذف المجموعة', function () {
+              parent.children.splice(index, 1); qbRenderTree(); qbSyncHash();
+            }));
+          }
+          box.appendChild(head);
+          group.children.forEach(function (child, i) {
+            box.appendChild(child.kind === 'group' ?
+              qbRenderGroup(child, group, i, false) :
+              qbRenderCondition(child, group, i));
+          });
+          if (!group.children.length) {
+            box.appendChild(el('p', 'corpus-note',
+              'مجموعة فارغة — أضف شرطًا؛ التنفيذ يرفضها صراحة.'));
+          }
+          return box;
+        }
+        function qbRenderTree() {
+          queryBuilderRootEl.innerHTML = '';
+          if (!queryBuilderMeta || !queryBuilderTree) return;
+          queryBuilderRootEl.appendChild(qbRenderGroup(queryBuilderTree, null, 0, true));
+        }
+        function qbSyncHash() {
+          if (!queryBuilderTree) return;
+          try {
+            history.replaceState(null, '', '#qb/' + qbEncode(queryBuilderTree));
+          } catch (e) { /* تجاهل */ }
+        }
+        function renderQueryBuilderStats() {
+          var meta = queryBuilderMeta;
+          var inv = meta.inventory;
+          queryBuilderStatsEl.innerHTML = '';
+          var sp = el('div', 'corpus-panel');
+          sp.appendChild(el('h3', 'corpus-panel-title',
+            'منشئ الاستعلامات — الاكتمال والدقة المقيسان'));
+          sp.appendChild(el('p', 'corpus-note', meta.declaration));
+          sp.appendChild(el('p', 'corpus-note', meta.method));
+          sp.appendChild(el('p', 'corpus-note', 'الترتيب: ' + meta.ranking));
+          sp.appendChild(corpusTable(['البند', 'المقيس'], [
+            ['سجلات / جذور / لمّات / صيغ', corpusNum(inv.records) + ' / ' +
+              corpusNum(inv.roots) + ' / ' + corpusNum(inv.lemmas) + ' / ' +
+              corpusNum(inv.forms)],
+            ['ثلاثي / رباعي / خماسي / بلا جذر', corpusNum(inv.rootTypes['3']) + ' / ' +
+              corpusNum(inv.rootTypes['4']) + ' / ' + corpusNum(inv.rootTypes['5']) +
+              ' / ' + corpusNum(inv.rootless)],
+            ['ذهب المحلل المسجل', corpusNum(inv.gold.correctDistinct) + ' / ' +
+              corpusNum(inv.gold.coveredDistinct) + ' — خاطئ ' +
+              corpusNum(inv.gold.wrongDistinct) + '/' + corpusNum(inv.gold.wrongTokens) +
+              '، تجاوز حرف ' + corpusNum(inv.gold.particleOverrideDistinct) + '/' +
+              corpusNum(inv.gold.particleOverrideTokens)],
+            ['تغطية المحلل المعروضة', corpusNum(inv.coveragePct) + '%']
+          ]));
+          sp.appendChild(el('h4', 'corpus-card-title',
+            'مجموعة الاستعلامات المنطقية المعلنة — أعدادها الدقيقة'));
+          sp.appendChild(corpusTable(['الاستعلام', 'العدد الكلي'],
+            meta.querySet.map(function (q) { return [q.label, corpusNum(q.count)]; })));
+          sp.appendChild(corpusTable(['القدرة', 'الحالة', 'الطريقة'],
+            meta.features.map(function (f) {
+              return [f.label, syntaxStatusLabel(f.status), f.method];
+            })));
+          var details = el('details', 'corpus-methods');
+          details.appendChild(el('summary', '', 'الحدود المعلنة ومعايير الدخول'));
+          meta.limitations.forEach(function (t) {
+            details.appendChild(el('p', 'corpus-note', t));
+          });
+          meta.entryCriteria.forEach(function (t) {
+            details.appendChild(el('p', 'corpus-line', t));
+          });
+          sp.appendChild(details);
+          queryBuilderStatsEl.appendChild(sp);
+        }
+        function openQueryBuilder() {
+          showOnly(queryBuilderView);
+          window.scrollTo(0, 0);
+          queryBuilderError.hidden = true;
+          queryBuilderStatus.hidden = false;
+          queryBuilderStatus.textContent = 'جارٍ تحميل منشئ الاستعلامات…';
+          Promise.all([loadQueryBuilder(), loadAdvancedSearch()]).then(function () {
+            queryBuilderStatus.hidden = true;
+            if (!queryBuilderTree) {
+              queryBuilderTree = qbDefaultTree();
+              if (location.hash.indexOf('#qb/') === 0) {
+                try {
+                  var parsed = qbDecode(location.hash.slice(4));
+                  var err = qbValidate(parsed, 0);
+                  if (err) throw new Error(err);
+                  queryBuilderTree = parsed;
+                } catch (e) {
+                  queryBuilderError.hidden = false;
+                  queryBuilderError.textContent =
+                    'رابط الاستعلام غير صالح — لم يُنفَّذ، وبقي مثال المرحلة الافتراضي.';
+                }
+              }
+            }
+            qbRenderTree();
+            renderQueryBuilderStats();
+          }).catch(function () {
+            queryBuilderStatus.hidden = true;
+            queryBuilderError.hidden = false;
+            queryBuilderError.textContent =
+              'تعذّر تحميل منشئ الاستعلامات — تحقق من الاتصال ثم أعد فتح الصفحة.';
+          });
+        }
+        function runQueryBuilder(page) {
+          queryBuilderError.hidden = true;
+          if (!queryBuilderTree || !queryBuilderTree.children.length) {
+            queryBuilderError.hidden = false;
+            queryBuilderError.textContent =
+              'الاستعلام فارغ — أضف شرطًا واحدًا على الأقل؛ لم تُعرض نتيجة.';
+            return;
+          }
+          var invalid = queryBuilderMeta ? qbValidate(queryBuilderTree, 0) : null;
+          if (invalid) {
+            queryBuilderError.hidden = false;
+            queryBuilderError.textContent = 'استعلام غير صالح: ' + invalid +
+              ' لم تُعرض نتيجة.';
+            return;
+          }
+          queryBuilderStatus.hidden = false;
+          queryBuilderStatus.textContent = 'جارٍ تنفيذ الاستعلام…';
+          var needVerses = qbNeedsVerses(queryBuilderTree);
+          Promise.all([loadQueryBuilder(), loadAdvancedSearch(),
+            needVerses ? loadQuranData() : Promise.resolve(null)])
+            .then(function (loaded) {
+              var verses = loaded[2] ? loaded[2].verses : null;
+              if (needVerses && !verses) throw new Error('context verses unavailable');
+              var err = qbValidate(queryBuilderTree, 0);
+              if (err) throw new Error('invalid:' + err);
+              queryBuilderStatus.hidden = true;
+              qbSyncHash();
+              var typeOrder = { root: 0, lemma: 1, form: 2 };
+              var hits = advancedSearchDecoded
+                .filter(function (r) { return qbEval(r, queryBuilderTree, verses); })
+                .map(function (r) {
+                  return { r: r, score: qbTextScoreSum(r, queryBuilderTree, verses) };
+                })
+                .sort(function (x, y) {
+                  return y.score - x.score ||
+                    ((y.r.frequency || 0) - (x.r.frequency || 0)) ||
+                    typeOrder[x.r.type] - typeOrder[y.r.type] ||
+                    x.r.display.localeCompare(y.r.display, 'ar') ||
+                    (x.r.id < y.r.id ? -1 : (x.r.id > y.r.id ? 1 : 0));
+                }).map(function (x) { return x.r; });
+              var pages = Math.max(1, Math.ceil(hits.length / ADVANCED_SEARCH_PAGE));
+              queryBuilderPage = Math.min(Math.max(0, page || 0), pages - 1);
+              var start = queryBuilderPage * ADVANCED_SEARCH_PAGE;
+              var slice = hits.slice(start, start + ADVANCED_SEARCH_PAGE);
+              queryBuilderResultEl.innerHTML = '';
+              var panel = el('div', 'corpus-panel');
+              panel.appendChild(el('h3', 'corpus-panel-title',
+                'نتائج منشئ الاستعلامات — العدد الكلي ' + corpusNum(hits.length)));
+              if (!hits.length) {
+                panel.appendChild(el('p', 'corpus-note',
+                  'لا توجد نتيجة مسجلة تطابق هذا الاستعلام — نتيجة فارغة صادقة بعدد صفر، بلا نتيجة مولّدة.'));
+              } else {
+                panel.appendChild(el('p', 'corpus-note',
+                  'صفحة ' + corpusNum(queryBuilderPage + 1) + ' من ' + corpusNum(pages) +
+                  ' — تعرض ' + corpusNum(start + 1) + '–' +
+                  corpusNum(start + slice.length) + ' من ' + corpusNum(hits.length) +
+                  '، والترتيب معلن والتصفح يستوعب الكل بلا إسقاط صامت.'));
+                var d = advancedSearchData.dictionaries;
+                var typeLabels = { root: 'جذر', lemma: 'لمّة', form: 'صيغة' };
+                var meaningLabels = { 'documented-summary': 'ملخص موثق',
+                  'project-gloss': 'موجز مشروع',
+                  'lemma-meaning-recorded': 'معنى لمّة مسجل' };
+                panel.appendChild(corpusTable(
+                  ['النتيجة', 'النوع', 'الجذر', 'اللمّة', 'الوزن', 'قسم الكلام',
+                    'المعنى المسجل', 'معاجم الجذر', 'شواهد الجذر', 'الحقل الدلالي',
+                    'الفترة', 'التكرار', 'أول ورود / آيات', 'المصدر', 'السياق'],
+                  slice.map(function (r) {
+                    var a = advancedRootAttrs(r);
+                    var rootCell = r.root || 'بلا جذر مسجل';
+                    var entry = r.root && hyphenatedToEntry ?
+                      hyphenatedToEntry[r.root] : null;
+                    if (entry) {
+                      rootCell = el('button', 'corpus-link-btn', r.root);
+                      rootCell.type = 'button';
+                      rootCell.addEventListener('click', (function (en) {
+                        return function () { openRoot(en); };
+                      })(entry));
+                    }
+                    var ctxCell = 'غير مسجل';
+                    if (r.firstVerse) {
+                      ctxCell = el('button', 'corpus-link-btn', 'آية ' + r.firstVerse);
+                      ctxCell.type = 'button';
+                      ctxCell.addEventListener('click', (function (ref, btn) {
+                        return function () {
+                          btn.disabled = true;
+                          loadQuranData().then(function (q) {
+                            btn.textContent = ref + ': ' +
+                              ((q && q.verses || {})[ref] || 'غير موجودة');
+                          }).catch(function () {
+                            btn.textContent = 'تعذّر تحميل نص الآية';
+                            btn.disabled = false;
+                          });
+                        };
+                      })(r.firstVerse, ctxCell));
+                    }
+                    var sources = r.sources.concat(a ? a[4] : [])
+                      .filter(function (x, i, arr) { return arr.indexOf(x) === i; });
+                    return [r.display, typeLabels[r.type], rootCell,
+                      r.lemma || 'غير مسجلة', r.pattern || 'غير مسجل',
+                      r.posCodes.map(function (code) {
+                        return d.posLabels[code] || code;
+                      }).join('، ') || 'غير مسجل',
+                      r.meaning ? r.meaning + ' (' +
+                        (meaningLabels[r.meaningStatus] || r.meaningStatus || 'مسجل') +
+                        (r.meaningBook ? ' — ' + r.meaningBook : '') + ')' :
+                        'لا معنى مسجل',
+                      a && a[0].length ? a[0].map(function (i) {
+                        return d.books[i][1]; }).join('، ') : 'لا مقتطف مسجل',
+                      a ? d.evidenceTypes.map(function (x, i) {
+                        return x[1].split(' — ')[0] + ' ' + corpusNum(a[1][i]);
+                      }).join('، ') : 'غير مسجل',
+                      a && a[2].length ? a[2].map(function (i) {
+                        return d.fields[i][1]; }).join('، ') + ' (تحريري)' : 'غير مصنف',
+                      a && a[3].length ? a[3].map(function (i) {
+                        return d.periods[i][1]; }).join('، ') : 'غير مسجلة',
+                      r.frequency == null ? 'غير مسجل' : corpusNum(r.frequency),
+                      r.firstVerse ? r.firstVerse + (r.verseCount != null ?
+                        ' / ' + corpusNum(r.verseCount) : '') : 'غير مسجل',
+                      sources.map(advancedSearchSourceLabel).join('، ') || 'غير مسجل',
+                      ctxCell];
+                  })));
+                var pager = el('div', 'word-finder-pager');
+                var prev = el('button', 'download-btn', 'السابق');
+                prev.type = 'button'; prev.disabled = queryBuilderPage <= 0;
+                prev.addEventListener('click', function () {
+                  runQueryBuilder(queryBuilderPage - 1);
+                });
+                var next = el('button', 'download-btn', 'التالي');
+                next.type = 'button'; next.disabled = queryBuilderPage >= pages - 1;
+                next.addEventListener('click', function () {
+                  runQueryBuilder(queryBuilderPage + 1);
+                });
+                pager.appendChild(prev);
+                pager.appendChild(el('span', 'corpus-note',
+                  'صفحة ' + corpusNum(queryBuilderPage + 1) + ' / ' + corpusNum(pages)));
+                pager.appendChild(next);
+                panel.appendChild(pager);
+              }
+              queryBuilderResultEl.appendChild(panel);
+            }).catch(function (e) {
+              queryBuilderStatus.hidden = true;
+              queryBuilderError.hidden = false;
+              queryBuilderError.textContent =
+                e && String(e.message || '').indexOf('invalid:') === 0 ?
+                  'استعلام غير صالح: ' + String(e.message).slice(8) +
+                    ' لم تُعرض نتيجة.' :
+                  'تعذّر إتمام الاستعلام — تحقق من الاتصال ثم حاول مرة أخرى، ولم تُعرض نتيجة ناقصة كأنها كاملة.';
+            });
+        }
         function corpusChips(items, type) {
           var wrap = el('div', 'corpus-chips');
           items.forEach(function (item) {
@@ -14790,6 +15379,29 @@
         wordFinderRunBtn.addEventListener('click', function () { runWordFinder(0); });
         wordFinderResetBtn.addEventListener('click', resetWordFinder);
         advancedSearchBtn.addEventListener('click', openAdvancedSearch);
+        queryBuilderBtn.addEventListener('click', openQueryBuilder);
+        queryBuilderRunBtn.addEventListener('click', function () { runQueryBuilder(0); });
+        queryBuilderExampleBtn.addEventListener('click', function () {
+          queryBuilderTree = qbDefaultTree(); qbRenderTree(); qbSyncHash(); runQueryBuilder(0);
+        });
+        queryBuilderResetBtn.addEventListener('click', function () {
+          queryBuilderTree = { kind: 'group', op: 'and', children: [] };
+          qbRenderTree(); qbSyncHash();
+          queryBuilderResultEl.innerHTML = ''; queryBuilderError.hidden = true;
+        });
+        queryBuilderShareBtn.addEventListener('click', function () {
+          qbSyncHash();
+          var url = location.href;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(function () {
+              queryBuilderShareBtn.textContent = 'نُسخ رابط الاستعلام';
+            }).catch(function () {
+              queryBuilderShareBtn.textContent = 'الرابط في شريط العنوان';
+            });
+          } else {
+            queryBuilderShareBtn.textContent = 'الرابط في شريط العنوان';
+          }
+        });
         advancedSearchRunBtn.addEventListener('click', function () { runAdvancedSearch(0); });
         advancedSearchResetBtn.addEventListener('click', resetAdvancedSearch);
         advancedSearchQuery.addEventListener('keydown', function (e) { if (e.key === 'Enter') runAdvancedSearch(0); });
@@ -14812,6 +15424,7 @@
         });
         wordMoreBtn.addEventListener('click', renderWordVersesBatch);
         window.addEventListener('hashchange', wordHandleHash);
+        if (location.hash.indexOf('#qb/') === 0) openQueryBuilder();
         sentenceSingleBtn.addEventListener('click', function () {
           if (!sentenceSingleWord) return;
           if (anyViewOpen()) showHome(false);
