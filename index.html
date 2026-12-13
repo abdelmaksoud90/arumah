@@ -944,6 +944,48 @@
         font-size: 15.5px; line-height: 1.9; color: var(--text); overflow-wrap: break-word;
       }
       .derivation-path:last-child { border-bottom: 0; }
+      /* النظام الدلالي (Phase 15): حسس وحقول وعلاقات بمصادرها
+         ووسمها — المستخرج صريحًا، والمشتق موسوم مشتقًا،
+         والتحريري موسوم تحريريًا، وغير المدعوم مكتوب صراحة.
+         ألوان السمة فقط والتفاف كامل فلا تمرير أفقي. */
+      #semanticSection[hidden], .word-semantic[hidden] { display: none; }
+      .semantic-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow-sm);
+        display: flex; flex-direction: column; gap: 10px; min-width: 0;
+      }
+      .semantic-line, .semantic-note {
+        margin: 0; font-size: 14.5px; line-height: 1.9; color: var(--muted);
+        overflow-wrap: break-word;
+      }
+      .semantic-line { color: var(--text); }
+      .semantic-group {
+        border: 1px solid var(--line); border-radius: 10px;
+        background: var(--bg-soft); padding: 8px 12px; min-width: 0;
+      }
+      .semantic-group > summary {
+        cursor: pointer; font-weight: 700; color: var(--brown-deep);
+        line-height: 1.8; overflow-wrap: break-word;
+      }
+      .semantic-list { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+      .semantic-item {
+        border-inline-start: 3px solid var(--line-strong);
+        padding: 4px 10px; min-width: 0; overflow-wrap: break-word;
+        font-size: 15px; line-height: 1.9; color: var(--text);
+      }
+      .semantic-evidence {
+        margin: 2px 0 0; font-size: 13.5px; line-height: 1.9;
+        color: var(--muted); overflow-wrap: break-word;
+      }
+      .semantic-badge {
+        display: inline-block; margin-inline-start: 8px; padding: 1px 9px;
+        border: 1px solid var(--line-strong); border-radius: 999px;
+        font-size: 12.5px; font-weight: 700; color: var(--brown-deep);
+        background: var(--brown-soft); vertical-align: middle;
+      }
+      .semantic-badge.is-derived { background: var(--bg-soft); color: var(--muted); border-style: dashed; }
+      .semantic-badge.is-draft { background: var(--bg-soft); color: var(--muted); }
+      .word-semantic { margin-top: 22px; }
       .examples-list {
         margin: 0;
         padding: 0;
@@ -2425,6 +2467,18 @@
           <p class="verses-loading" id="derivationLoading" hidden>جارٍ تحميل شجرة الاشتقاق…</p>
           <div class="derivation-card" id="rootDerivation"></div>
         </div>
+        <!-- النظام الدلالي (Phase 15 — Semantic System): حسس
+             وحقول وعلاقات من شظية data/semantic/ بحرف الجذر
+             الأول تُجلب كسولًا عند فتح الجذر فقط. كل سجل
+             بمصدره ووسمه: مستخرج صريح من معجم، أو مشتق
+             موسوم، أو تحريري موسوم — وما لا مصدر له مكتوب
+             «غير مسجل» أو «غير مدعوم»، لا يُخترع. -->
+        <div id="semanticSection" hidden>
+          <h3 class="section-title">النظام الدلالي</h3>
+          <p class="section-sub">الحسس والحقول والعلاقات بمصادرها ووسمها — الكلمة ليست الحس، والملتبس يبقى بكل بدائله</p>
+          <p class="verses-loading" id="semanticLoading" hidden>جارٍ تحميل النظام الدلالي…</p>
+          <div class="semantic-card" id="rootSemantic"></div>
+        </div>
         <!-- المعاجم — بداية: اقتباسات حرفية من معاجم عربية (نقل آلي موثّق من المصادر، ليست مراجعة بشرية) -->
         <div id="lexiconsSection" hidden>
           <h3 class="section-title">المعاجم</h3>
@@ -2514,6 +2568,13 @@
         <div class="word-derivation" id="wordDerivationSection" hidden>
           <h3 class="section-title">مسار الاشتقاق</h3>
           <div class="derivation-card" id="wordDerivationCard"></div>
+        </div>
+        <!-- النظام الدلالي Phase 15 في صفحة الكلمة: حس اللمّة
+             المسجل إن وجد، وملخص دلالة جذرها بمصادره ووسمه؛
+             الحرف/الضمير/غير المصنّفة بلا جذر دلالي بصراحة. -->
+        <div class="word-semantic" id="wordSemanticSection" hidden>
+          <h3 class="section-title">الدلالة</h3>
+          <div class="semantic-card" id="wordSemanticCard"></div>
         </div>
         <p class="verses-loading" id="wordLoading" hidden>جارٍ تحميل الآيات…</p>
         <p class="word-empty-note" id="wordError" hidden>تعذّر تحميل آيات القرآن — حاول تحديث الصفحة.</p>
@@ -4387,6 +4448,261 @@
           });
         }
 
+        /* SEMANTIC-START */
+        /* النظام الدلالي Phase 15 — محرك نقي فوق سجل
+           data/semantic/: يلخّص الحسس والحقول والعلاقات
+           بعدّها ووسمها، ولا يخترع علاقة أو حسًا. الكلمة
+           ليست الحس: حس اللمّة يُطابَق بمعرّف اللمّة أو
+           صورتها المسجلة فقط. */
+        var SEMANTIC_RELATION_LABELS = {
+          'antonym': 'تضاد', 'synonym': 'ترادف', 'hypernym': 'عموم (نوع من)',
+          'hyponym': 'خصوص (عكس العموم)', 'addad': 'أضداد (تعدد معنى متضاد)',
+          'related-attribution': 'مرتبط — نسبة موثقة',
+          'near-meaning': 'معنى قريب (حقول مشتركة)'
+        };
+        var SEMANTIC_STATUS_LABELS = {
+          'extracted-explicit': 'مستخرجة صريحة من معجم',
+          'derived-inverse': 'مشتقة — عكس علاقة صريحة',
+          'derived-shared-fields': 'مشتقة — حقول تحريرية مشتركة',
+          'documented-attribution': 'موثقة — نسبة/صيغة خلافية',
+          'editorial-keyword': 'تصنيف تحريري بالكلمة المفتاحية',
+          'quoted-summary': 'ملخص بالمعنى من نقل معجمي',
+          'editorial-summary': 'ملخص تحريري',
+          'project-gloss': 'موجز مشروع',
+          'hand-sense-quoted': 'حس يدوي باقتباس',
+          'draft-unreviewed': 'مسودة — لم تُراجَع',
+          'lemma-meaning-recorded': 'معنى لمّة مسجل',
+          'extracted-from-summary': 'مستخرجة من ملخص موثق'
+        };
+        function semanticSummary(record) {
+          if (!record) return null;
+          var byType = {};
+          var byStatus = {};
+          (record.relations || []).forEach(function (rel) {
+            byType[rel.type] = (byType[rel.type] || 0) + 1;
+            byStatus[rel.status] = (byStatus[rel.status] || 0) + 1;
+          });
+          return {
+            root: record.root,
+            core: record.core || null,
+            rootSenses: (record.senses || []).filter(function (s) { return s.level === 'root'; }),
+            lemmaSenses: (record.senses || []).filter(function (s) { return s.level === 'lemma'; }),
+            fields: record.fields || [],
+            relations: record.relations || [],
+            relationsByType: byType,
+            relationsByStatus: byStatus,
+            nearest: record.nearest || [],
+            polysemy: !!record.polysemy,
+            empty: !(record.senses || []).length && !(record.fields || []).length &&
+              !(record.relations || []).length && !record.core
+          };
+        }
+        function semanticSenseForLemma(record, lemmaId, lemma) {
+          if (!record) return null;
+          var senses = (record.senses || []).filter(function (s) { return s.level === 'lemma'; });
+          for (var i = 0; i < senses.length; i++) {
+            if (lemmaId && senses[i].lemmaId === lemmaId) return senses[i];
+          }
+          for (var j = 0; j < senses.length; j++) {
+            if (lemma && senses[j].lemma === lemma) return senses[j];
+          }
+          return null;
+        }
+        function semanticRelationGroups(record) {
+          var order = ['antonym', 'synonym', 'hypernym', 'hyponym', 'addad',
+            'related-attribution', 'near-meaning'];
+          var groups = [];
+          order.forEach(function (type) {
+            var items = (record.relations || []).filter(function (r) { return r.type === type; });
+            if (items.length) groups.push({ type: type, label: SEMANTIC_RELATION_LABELS[type] || type, items: items });
+          });
+          return groups;
+        }
+        /* SEMANTIC-END */
+
+        /* واجهة النظام الدلالي: شظية حرف الجذر الأول تُجلب
+           كسولًا عند فتح الجذر/الكلمة فقط وتُحفظ في الذاكرة؛
+           لا حفظ مسبق ولا تحميل قاعدة كاملة. العرض
+           DOM/textContent فقط، وكل سجل بوسمه ومصدره. */
+        var semanticShardCache = {};
+        function loadSemanticShard(letter) {
+          if (!letter) return Promise.resolve(null);
+          if (!semanticShardCache[letter]) {
+            semanticShardCache[letter] =
+              fetch('data/semantic/' + encodeURIComponent(letter) + '.json')
+                .then(function (r) { if (!r.ok) throw new Error('semantic shard'); return r.json(); })
+                .then(function (j) {
+                  var map = {};
+                  (j.roots || []).forEach(function (rec) { map[rec.root] = rec; });
+                  return map;
+                })
+                .catch(function () { return null; });
+          }
+          return semanticShardCache[letter];
+        }
+        function semanticBadge(status) {
+          var cls = 'semantic-badge';
+          if (status && status.indexOf('derived') === 0) cls += ' is-derived';
+          if (status === 'draft-unreviewed' || status === 'editorial-keyword' ||
+              status === 'editorial-summary') cls += ' is-draft';
+          return el('span', cls, SEMANTIC_STATUS_LABELS[status] || status || '');
+        }
+        function semanticSenseItem(sense) {
+          var item = el('li', 'semantic-item');
+          var head = (sense.level === 'lemma' ? 'لمّة ' + sense.lemma + ': ' : '') + sense.text;
+          item.appendChild(document.createTextNode(head));
+          item.appendChild(semanticBadge(sense.status));
+          var ev = [];
+          ev.push('المصدر: ' + (sense.source || 'غير مسجل'));
+          ev.push('النوع: ' + (sense.quoteType || 'غير مسجل'));
+          if (sense.quote) ev.push('الاقتباس: «' + sense.quote + '»');
+          if (sense.evidence && sense.evidence.note) ev.push(sense.evidence.note);
+          item.appendChild(el('p', 'semantic-evidence', ev.join(' · ')));
+          return item;
+        }
+        function semanticRelationItem(rel) {
+          var item = el('li', 'semantic-item');
+          var head = rel.subject + ' ← ' + rel.target +
+            (rel.targetRoot && rel.targetRoot !== rel.target ? ' (جذر الهدف: ' + rel.targetRoot + ')' : '') +
+            (typeof rel.distance === 'number' ? ' · مسافة مقيسة: ' + rel.distance : '');
+          item.appendChild(document.createTextNode(head));
+          item.appendChild(semanticBadge(rel.status));
+          (rel.sources || []).forEach(function (src) {
+            item.appendChild(el('p', 'semantic-evidence',
+              'الدليل (' + (src.rule || 'قاعدة مسماة') + ') من ' + (src.book || 'مصدر مسجل') +
+              ': «' + (src.evidenceSnippet || '') + '»'));
+          });
+          if (rel.note) item.appendChild(el('p', 'semantic-evidence', rel.note));
+          return item;
+        }
+        function semanticGroup(title, items, renderItem) {
+          var details = el('details', 'semantic-group');
+          details.appendChild(el('summary', null, title + ' (' + items.length + ')'));
+          var body = el('div', null);
+          details.appendChild(body);
+          var filled = false;
+          details.addEventListener('toggle', function () {
+            if (!details.open || filled) return;
+            filled = true;
+            var list = el('ul', 'semantic-list');
+            items.forEach(function (it) { list.appendChild(renderItem(it)); });
+            body.appendChild(list);
+          });
+          return details;
+        }
+        function renderSemanticRecord(card, record, lemmaId, lemma) {
+          var sum = semanticSummary(record);
+          if (sum.core) {
+            var coreLine = el('p', 'semantic-line',
+              'النواة الدلالية المسجلة: ' + sum.core.text + ' — ' + sum.core.note);
+            coreLine.appendChild(semanticBadge(sum.core.status));
+            card.appendChild(coreLine);
+          } else {
+            card.appendChild(el('p', 'semantic-note',
+              'النواة الدلالية: غير مسجلة — لا نص «أصل الجذر يدل على…» في ملخص موثق لهذا الجذر، ومقاييس اللغة غير موجود في بياناتنا فلا يُنسب إليه شيء.'));
+          }
+          if (lemmaId || lemma) {
+            var lemmaSense = semanticSenseForLemma(record, lemmaId, lemma);
+            if (lemmaSense) {
+              var lsList = el('ul', 'semantic-list');
+              lsList.appendChild(semanticSenseItem(lemmaSense));
+              card.appendChild(el('p', 'semantic-line', 'حس هذه اللمّة المسجل:'));
+              card.appendChild(lsList);
+            } else {
+              card.appendChild(el('p', 'semantic-note',
+                'حس هذه اللمّة: غير مسجل — الكلمة ليست الحس، ولا يُخترع لها معنى من جذرها.'));
+            }
+          }
+          if (sum.rootSenses.length) {
+            card.appendChild(semanticGroup('حسس الجذر المسجلة', sum.rootSenses, semanticSenseItem));
+          } else {
+            card.appendChild(el('p', 'semantic-note',
+              'حسس الجذر: لا حس مسجل بعد — المعنى المقتبس من المعاجم أعلى الصفحة إن ظهر، وهو ليس حسًا محررًا.'));
+          }
+          if (sum.lemmaSenses.length && !lemmaId && !lemma) {
+            card.appendChild(semanticGroup('حسس اللمّات المسجلة', sum.lemmaSenses, semanticSenseItem));
+          }
+          if (sum.polysemy) {
+            card.appendChild(el('p', 'semantic-note',
+              'تعدد معنى مسجل لهذا الجذر: حسس متعددة و/أو سجل أضداد — كلها معروضة، ولا يُحسم بينها صامتًا.'));
+          }
+          if (sum.fields.length) {
+            card.appendChild(semanticGroup('الحقول الدلالية (تصنيف تحريري بدليل)', sum.fields,
+              function (f) {
+                var item = el('li', 'semantic-item');
+                item.appendChild(document.createTextNode(f.label + ' — كلمة مفتاحية: ' + f.keyword));
+                item.appendChild(semanticBadge(f.status));
+                item.appendChild(el('p', 'semantic-evidence',
+                  'الدليل من نص المعنى الموثق: «' + f.evidenceSnippet + '» — تصنيف تحريري، ليس منقولًا من معجم.'));
+                return item;
+              }));
+          } else {
+            card.appendChild(el('p', 'semantic-note',
+              'الحقول الدلالية: لا حقل مسند — الإسناد التحريري يشترط كلمة مفتاحية في نص معنى موثق، ولا نص موثقًا كافيًا لهذا الجذر بعد.'));
+          }
+          semanticRelationGroups(record).forEach(function (group) {
+            card.appendChild(semanticGroup('علاقات: ' + group.label, group.items, semanticRelationItem));
+          });
+          if (!sum.relations.length) {
+            card.appendChild(el('p', 'semantic-note',
+              'العلاقات الدلالية: لا علاقة مستخرجة بنمط صريح من مقتطفات هذا الجذر بعد — لا تُخترع.'));
+          }
+          card.appendChild(el('p', 'semantic-note',
+            'حدود مدعومة بصراحة: علاقات الجزء/الكل (meronym/holonym) غير مدعومة بعد — لا نمط صريح موثوق لها في نصوصنا فعددها صفر. ' +
+            'المسافة الدلالية حيث ظهرت كمية مقيسة معرّفة (1 − Jaccard حقول تحريرية مسندة بدليل)، ليست درجة تشابه لغوية مدعاة.'));
+        }
+        function renderRootSemantic(entry) {
+          var d = entry.data;
+          var hyphenated = (d.letters || []).join('-');
+          var section = document.getElementById('semanticSection');
+          var loading = document.getElementById('semanticLoading');
+          var card = document.getElementById('rootSemantic');
+          if (!section || !card) return;
+          section.hidden = false;
+          loading.hidden = false;
+          card.innerHTML = '';
+          loadSemanticShard((d.letters || [])[0]).then(function (map) {
+            if (!currentRootEntry || currentRootEntry.data !== d) return;
+            loading.hidden = true;
+            var record = map && map[hyphenated];
+            if (!record) {
+              card.appendChild(el('p', 'semantic-note',
+                'تعذّر تحقق النظام الدلالي الآن — لا تُعرض دلالة مخترعة.'));
+              return;
+            }
+            renderSemanticRecord(card, record, null, null);
+          });
+        }
+        function renderWordSemantic(rec, token) {
+          var section = document.getElementById('wordSemanticSection');
+          var card = document.getElementById('wordSemanticCard');
+          if (!section || !card || !rec) return;
+          card.innerHTML = '';
+          if (!rec.root) {
+            var classLabel = LEXICAL_CLASS_LABELS[rec.lexicalClass] || rec.lexicalClass || 'غير مصنّفة';
+            card.appendChild(el('p', 'semantic-line',
+              'لا دلالة جذرية لهذه الصيغة — تصنيفها المسجل: ' + classLabel +
+              '. لا يُفرض عليها جذر أو معنى، ولا يُدّعى أنها معرّبة/دخيلة بلا سجل تصنيف مؤكد.'));
+            section.hidden = false;
+            return;
+          }
+          var letter = rec.root.split('-')[0];
+          loadSemanticShard(letter).then(function (map) {
+            if (token !== wordPageToken) return;
+            var record = map && map[rec.root];
+            if (!record) {
+              card.appendChild(el('p', 'semantic-line',
+                'تعذّر تحقق الدلالة الآن — لا تُعرض دلالة مخترعة.'));
+              section.hidden = false;
+              return;
+            }
+            var lemmaId = rec.lemmaLinks && rec.lemmaLinks.length === 1
+              ? rec.lemmaLinks[0].lemmaId : null;
+            renderSemanticRecord(card, record, lemmaId, rec.lemma);
+            section.hidden = false;
+          });
+        }
+
         /* المشتقات (data/derivatives/): نفس نمط المعاجم الكسول —
            فهرس data/derivatives/index.json عند فتح أول جذر له
            مشتقات، وملف الحرف عند فتح أول جذر منه، لا مع الصفحة
@@ -4614,15 +4930,17 @@
               var formsList = variantRecords.map(function (r) { return r.form; }).join('، ');
               card.appendChild(profileRow('خلافات وروابط:', formsList + ' — التفاصيل والمصادر في قسم «صيغ مرتبطة وملاحظات نسبة» أدناه، والخلاف يُعرض لا يُخفى.'));
             }
-            /* طبقات لم تُوثَّق بعد — بصراحة، بلا قسم فارغ */
+            /* طبقات لم تُوثَّق بعد — بصراحة، بلا قسم فارغ.
+               الحسس والحقول والعلاقات صارت في قسم «النظام
+               الدلالي» أدناه بمصادرها ووسمها (Phase 15)،
+               وما لا مصدر له هناك مكتوب غير مسجل/غير مدعوم. */
             var gaps = [];
-            if (!senses.length) gaps.push('حسس دلالية مفصّلة');
-            gaps.push('حقول دلالية');
-            if (!variantRecords.length) gaps.push('جذور مرتبطة');
             if (!timeline.length) gaps.push('تطوّر المعنى التاريخي');
             if (gaps.length) {
               card.appendChild(el('p', 'profile-gaps', 'لا توجد بيانات موثقة بعد في: ' + gaps.join('، ') + ' — تُستكمل في مراحلها بمصادرها، ولا تُخترع.'));
             }
+            card.appendChild(el('p', 'profile-gaps',
+              'النظام الدلالي في قسمه أدناه: حسس وحقول وعلاقات بمصادرها ووسمها، وما لا مصدر له مكتوب غير مسجل أو غير مدعوم.'));
             /* مولّد الصيغ Phase 13: مدخل من ملف الجذر يفتح صفحة
                الأوزان بالجذر مملوءًا؛ الصيغ المولّدة موسومة دائمًا
                ولا تدخل مشتقات هذا الجذر أو شواهده أو اكتماله. */
@@ -4816,6 +5134,9 @@
           /* شجرة الاشتقاق Phase 14: شظية حرف الجذر كسولًا،
              والمثبتة وحدها في الشجرة. */
           renderRootDerivation(entry);
+          /* النظام الدلالي Phase 15: شظية حرف الجذر كسولًا،
+             وكل سجل بمصدره ووسمه. */
+          renderRootSemantic(entry);
 
           /* المعاني: تقسيم صارم حسب quote — موثّقة (لها quote) مقابل مبدئية (مسودة) */
           var sensesAll = d.senses || [];
@@ -10601,6 +10922,7 @@
         function renderWordLexical(literal, canonCount, token) {
           wordLexicalSection.hidden = true;
           document.getElementById('wordDerivationSection').hidden = true;
+          document.getElementById('wordSemanticSection').hidden = true;
           lexicalLookup(literal).then(function (rec) {
             if (token !== wordPageToken || !rec) return;
             wordLexicalCard.innerHTML = '';
@@ -10657,6 +10979,8 @@
             wordLexicalSection.hidden = false;
             /* مسار الاشتقاق Phase 14 من شظية جذر الصيغة كسولًا */
             renderWordDerivation(rec, token);
+            /* الدلالة Phase 15 من شظية جذر الصيغة كسولًا */
+            renderWordSemantic(rec, token);
           }).catch(function () {
             if (token !== wordPageToken) return;
             wordLexicalSection.hidden = true;
@@ -10790,6 +11114,7 @@
           wordLexiconsLinkWrap.hidden = true;
           wordLexicalSection.hidden = true;
           document.getElementById('wordDerivationSection').hidden = true;
+          document.getElementById('wordSemanticSection').hidden = true;
           wordFormsSection.hidden = true;
           wordVersesSection.hidden = true;
           wordErrorEl.hidden = true;
