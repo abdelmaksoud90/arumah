@@ -2115,8 +2115,8 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     if (sw.includes('data/meanings.json')) {
       errors.push(`${mWhere}: data/meanings.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!sw.includes('arumah-static-v62')) {
-      errors.push(`${mWhere}: Service Worker ليس v62 — لازم v62 بعد Phase 13 (Morphological Generator)`);
+    if (!sw.includes('arumah-static-v63')) {
+      errors.push(`${mWhere}: Service Worker ليس v63 — لازم v63 بعد Phase 14 (Derivation System)`);
     }
   } catch (e) {
     errors.push(`${mWhere}: تعذّر فحص واجهة المعاني/التوثيق (${e.message})`);
@@ -2339,8 +2339,8 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
     if (swjs.includes('data/analyzer-lemmas.json')) {
       errors.push(`${anWhere}: data/analyzer-lemmas.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!swjs.includes('arumah-static-v62')) {
-      errors.push(`${anWhere}: Service Worker ليس v62 — لازم v62 بعد Phase 13 (Morphological Generator)`);
+    if (!swjs.includes('arumah-static-v63')) {
+      errors.push(`${anWhere}: Service Worker ليس v63 — لازم v63 بعد Phase 14 (Derivation System)`);
     }
   } catch (e) {
     errors.push(`${anWhere}: تعذّر فحص واجهة/نواة المحلل في index.html (${e.message})`);
@@ -2620,6 +2620,86 @@ let patternStats = { patterns: 0, variants: 0, matrixEntries: 0, matrixRoots: 0,
   }
 }
 
+// — نظام الاشتقاق Phase 14 (data/derivation/) —
+// شجرة مثبتة لكل جذر: جذر ← وزن ← لمّة ← صيغة ← تصريف/شاهد،
+// من سجلات Phase 9 فقط. لا صيغ مولّدة في البيانات؛ كل رابط
+// لمّة محلول داخل سجل جذر الصيغة (بما فيه العابر للجذر كخلاف
+// نسبة موثق)، وكل مصدر مسجل، والشظايا كسولة لا محفوظة مسبقًا.
+let derivationStats = { roots: 0, shards: 0, lemmas: 0, forms: 0, links: 0, crossLinks: 0 };
+{
+  const dvWhere = 'نظام الاشتقاق Phase 14 (data/derivation/)';
+  try {
+    const idx = JSON.parse(readFileSync(join(__dirname, '..', 'data/derivation/index.json'), 'utf8'));
+    const rootHyphSet = new Set(roots.map((r) => (r.letters || []).join('-')));
+    if (idx.meta?.generatedFormsIncluded !== false) {
+      errors.push(`${dvWhere}: generatedFormsIncluded يجب أن يكون false — المولّدة ليست بيانات إثبات`);
+    }
+    if (!Array.isArray(idx.shards) || idx.shards.length !== 28) {
+      errors.push(`${dvWhere}: عدد الشظايا يجب أن يكون 28 (الفعلي: ${idx.shards?.length})`);
+    }
+    const seenRoots = new Set();
+    let lemmaTotal = 0, formTotal = 0, linkTotal = 0, crossTotal = 0;
+    for (const shardMeta of idx.shards || []) {
+      const shard = JSON.parse(readFileSync(
+        join(__dirname, '..', 'data/derivation', shardMeta.file), 'utf8'));
+      if (shard.letter !== shardMeta.letter || shard.rootCount !== shardMeta.roots ||
+          shard.roots?.length !== shardMeta.roots) {
+        errors.push(`${dvWhere}: شظية ${shardMeta.file} لا تطابق فهرسها`);
+      }
+      for (const rec of shard.roots || []) {
+        if (seenRoots.has(rec.root)) errors.push(`${dvWhere}: جذر مكرر ${rec.root}`);
+        seenRoots.add(rec.root);
+        if (!rootHyphSet.has(rec.root)) errors.push(`${dvWhere}: جذر غير موجود ${rec.root}`);
+        if ((rec.letters || [])[0] !== shardMeta.letter) {
+          errors.push(`${dvWhere}: جذر ${rec.root} في شظية حرف غير حرفه الأول`);
+        }
+        const lemmaIds = new Set([...(rec.lemmas || []), ...(rec.crossRootLemmas || [])]
+          .map((l) => l.id));
+        for (const lemma of [...(rec.lemmas || []), ...(rec.crossRootLemmas || [])]) {
+          if (!lemma.source?.length) errors.push(`${dvWhere}: لمّة بلا مصدر ${lemma.id}`);
+          if (!rootHyphSet.has(lemma.root)) errors.push(`${dvWhere}: لمّة ${lemma.id} جذرها غير موجود`);
+        }
+        lemmaTotal += (rec.lemmas || []).length;
+        formTotal += (rec.forms || []).length;
+        for (const form of rec.forms || []) {
+          if (!form.source?.length) errors.push(`${dvWhere}: صيغة بلا مصدر ${form.id}`);
+          for (const link of form.lemmaLinks || []) {
+            linkTotal++;
+            if (!lemmaIds.has(link.lemmaId)) {
+              errors.push(`${dvWhere}: رابط لمّة يتيم ${form.id} ← ${link.lemmaId}`);
+            }
+          }
+        }
+        crossTotal += (rec.crossRootLemmas || []).length;
+      }
+    }
+    if (seenRoots.size !== roots.length || lemmaTotal !== idx.meta?.lemmas ||
+        formTotal !== idx.meta?.forms || linkTotal !== idx.meta?.lemmaLinks) {
+      errors.push(`${dvWhere}: مجاميع الشظايا لا تطابق meta (جذور ${seenRoots.size}، لمّات ${lemmaTotal}، صيغ ${formTotal}، روابط ${linkTotal})`);
+    }
+    const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
+    for (const marker of ['DERIVATION-START', 'function buildDerivationTree',
+      'function derivationPathsForForm', 'function derivationGeneratedLeaves',
+      'derivationSection', 'شجرة الاشتقاق', 'wordDerivationSection', 'مسار الاشتقاق',
+      'أوراق مولّدة — غير مثبتة', "fetch('data/derivation/'"]) {
+      if (!html.includes(marker)) errors.push(`${dvWhere}: علامة «${marker}» مفقودة من index.html`);
+    }
+    const sw = readFileSync(join(__dirname, '..', 'sw.js'), 'utf8');
+    if (sw.includes('data/derivation')) {
+      errors.push(`${dvWhere}: شظايا الاشتقاق محفوظة مسبقًا في Service Worker — لازم كسولة عند فتح الجذر/الكلمة فقط`);
+    }
+    if (!sw.includes('arumah-static-v63')) {
+      errors.push(`${dvWhere}: Service Worker ليس v63 — لازم v63 بعد Phase 14 (Derivation System)`);
+    }
+    derivationStats = {
+      roots: seenRoots.size, shards: (idx.shards || []).length,
+      lemmas: lemmaTotal, forms: formTotal, links: linkTotal, crossLinks: crossTotal,
+    };
+  } catch (e) {
+    errors.push(`${dvWhere}: تعذّر فحص data/derivation (${e.message})`);
+  }
+}
+
 
 // — التقرير —
 console.log(`فحص جودة البيانات — data/roots.json`);
@@ -2648,5 +2728,6 @@ console.log(`  البحث بالجملة: زر «البحث بالجملة» ب�
 console.log(`  صفحة الكلمة: هاش #word/<الرسم الحرفي> (تشكيل منزوع، ة محفوظة) — مسار (أ)/(ب)/(د)/(ج) في الصفحة فقط بلا لمس للمحلل أو الأوزان — سطر الصيغ «صيغ من نفس الجذر في المصحف» يظهر دون 5 فقط، وبلا كلمة «الأشيع» إطلاقًا — والعدّ مباشر على نص الآيات من data/quran.json، وأول 20 آية مع «المزيد» — والعدّ صفر يعرض «مش واردة في المصحف بالرسم ده» بلا رقم وبلا رسالة مكررة — والوزن «فعلة (بعد شيل ال)» للكلمات البادئة بـ«ال» حين ينطبق الشرط — وصيغ «صيغ وردت في القرآن» بعدّ 0 نص عادي لا لينك.`);
 console.log(`  قاعدة الكلمات المعجمية (Phase 9): ${lexicalStats.lemmas} لمّة و${lexicalStats.forms} صيغة — كل جذر موجود أو null بتصنيف صريح، وكل رابط لمّة محلول، وكل مصدر مسجل، ورموز قسم الكلام داخل التصنيف الموثّق، وتحويل pos القديمة الأربعين كامل، والمعرّب: ${lexicalStats.confirmed} مؤكد و${lexicalStats.candidates} مرشح كشف بأدلة بلا تأكيد آلي.`);
 console.log(`  قاعدة الأوزان (Phase 12): ${patternStats.patterns} وزنًا قانونيًا مثبتًا و${patternStats.variants} متغيرًا مشكولًا يدويًا — مصفوفة جذر × وزن ${patternStats.matrixEntries} رابطًا مثبتًا على ${patternStats.matrixRoots} جذرًا، و${patternStats.unattested} وزن صارم غير مثبت موسوم بلا بطاقة؛ كل وزن بمثال ومشتقات وجذور ومصادر، والوظيفة unknown حيث لا معنى عام واحد مؤكد.`);
+console.log(`  نظام الاشتقاق (Phase 14): ${derivationStats.roots} جذرًا في ${derivationStats.shards} شظية كسولة — ${derivationStats.lemmas} لمّة و${derivationStats.forms} صيغة ذات جذر و${derivationStats.links} رابط لمّة محلولًا كلها داخل سجل جذر الصيغة، منها لمّات عابرة للجذر ${derivationStats.crossLinks} سجلًا كخلاف نسبة موثق؛ لا صيغ مولّدة في البيانات، والمولّدة أوراق واجهة موسومة غير مثبتة لا تُحسب.`);
 console.log('✓ صفر أخطاء — الجذور الموثّقة مكتملة: root و gloss، و3 senses (source/text/quote/quoteType) لكل جذر، وكل form مكتمل، وtimeline من 4 محطات (era/meaning/source/quote/quoteType)، وquranCount رقم، ولا حقل فارغ، ولا معنى أو محطة منسوبة لمعجم بدون quote، وكل quoteType قيمته «حرفي» أو «بالمعنى» ولا ادّعاء حرفي بلا نصّ. والجذور الأساسية سليمة البنية (root وletters وkind) بلا أي محتوى مولّد — وquranCount فيها، حيث وُجد، رقم مستورد من «المدوّنة القرآنية».');
 process.exit(0);

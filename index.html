@@ -882,6 +882,68 @@
       .pattern-chip.is-plain { color: var(--muted); background: var(--bg-soft); }
       .profile-gaps { margin: 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
       .profile-row[hidden], .profile-gaps[hidden] { display: none; }
+      /* شجرة الاشتقاق (Phase 14): جذر ← وزن ← لمّة ← صيغة ←
+         تصريف/شاهد، بمطويات كسولة التعبئة فلا تُرسم مئات العقد
+         دفعة واحدة. المولّدة أوراق متقطعة الحد موسومة دائمًا،
+         منفصلة بصريًا عن المثبتة ولا تُحسب في أي عدد. ألوان
+         السمة فقط، والتفاف كامل فلا تمرير أفقي على الموبايل. */
+      #derivationSection[hidden], .word-derivation[hidden] { display: none; }
+      .derivation-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow-sm);
+        display: flex; flex-direction: column; gap: 10px; min-width: 0;
+      }
+      .derivation-summary, .derivation-note {
+        margin: 0; font-size: 14.5px; line-height: 1.9; color: var(--muted);
+        overflow-wrap: break-word;
+      }
+      .derivation-root-line { margin: 0; font-size: 16px; line-height: 1.9; color: var(--text); overflow-wrap: break-word; }
+      .derivation-root-word { font-size: 24px; font-weight: 700; color: var(--text-strong); }
+      .derivation-branch, .derivation-lemma, .derivation-generated {
+        border: 1px solid var(--line); border-radius: 10px;
+        background: var(--bg-soft); padding: 8px 12px; min-width: 0;
+      }
+      .derivation-lemma { background: var(--surface); margin-top: 8px; }
+      .derivation-generated { border-style: dashed; margin-top: 4px; }
+      .derivation-branch > summary, .derivation-lemma > summary,
+      .derivation-generated > summary {
+        cursor: pointer; font-weight: 700; color: var(--brown-deep);
+        line-height: 1.8; overflow-wrap: break-word;
+      }
+      .derivation-lemma > summary { color: var(--text-strong); }
+      .derivation-meta {
+        margin: 6px 0 0; font-size: 13.5px; line-height: 1.9;
+        color: var(--muted); overflow-wrap: break-word;
+      }
+      .derivation-forms { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+      .derivation-form {
+        border-inline-start: 3px solid var(--line-strong);
+        padding: 4px 10px; min-width: 0; overflow-wrap: break-word;
+      }
+      .derivation-form-word {
+        appearance: none; background: none; border: 0; padding: 0; font: inherit;
+        font-size: 18px; font-weight: 700; color: var(--brown-deep);
+        cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+      }
+      .derivation-badge {
+        display: inline-block; margin-inline-start: 8px; padding: 1px 9px;
+        border: 1px solid var(--line-strong); border-radius: 999px;
+        font-size: 12.5px; font-weight: 700; color: var(--brown-deep);
+        background: var(--brown-soft); vertical-align: middle;
+      }
+      .derivation-badge.is-generated { background: var(--bg-soft); color: var(--muted); border-style: dashed; }
+      .derivation-gen-btn {
+        appearance: none; align-self: flex-start; border: 1px dashed var(--line-strong);
+        background: var(--surface); color: var(--brown); font: inherit; font-weight: 700;
+        padding: 10px 16px; border-radius: 12px; cursor: pointer; box-shadow: var(--shadow-sm);
+      }
+      .derivation-gen-btn:hover, .derivation-gen-btn:focus-visible { border-color: var(--brown); }
+      .word-derivation { margin-top: 22px; }
+      .derivation-path {
+        margin: 0; padding: 8px 0; border-bottom: 1px dashed var(--line);
+        font-size: 15.5px; line-height: 1.9; color: var(--text); overflow-wrap: break-word;
+      }
+      .derivation-path:last-child { border-bottom: 0; }
       .examples-list {
         margin: 0;
         padding: 0;
@@ -2349,6 +2411,20 @@
           <button type="button" class="verses-more-btn" id="derivativesMoreBtn" hidden aria-expanded="false">عرض الباقي</button>
         </div>
         <!-- المشتقات القرآنية — نهاية -->
+        <!-- شجرة الاشتقاق (Phase 14 — Derivation System):
+             جذر ← وزن ← لمّة ← صيغة ← تصريف/شاهد، من شظية
+             data/derivation/ بحرف الجذر الأول تُجلب كسولًا عند
+             فتح الجذر فقط. المثبتة وحدها في الشجرة؛ المولّدة
+             أوراق منفصلة موسومة «غير مثبتة» عند الطلب، لا
+             تُحسب في أي عدد ولا تُعرض كدليل. للجذور العشرة
+             الموثّقة تُبنى من صيغها اليدوية فقط، وقسم المشتقات
+             القرآنية يبقى مخفيًا عندها كما هو. -->
+        <div id="derivationSection" hidden>
+          <h3 class="section-title">شجرة الاشتقاق</h3>
+          <p class="section-sub">الجذر ← الوزن ← اللمّة ← الصيغة ← التصريف والشاهد — المثبتة بمصادرها، والمجهول مكتوب «غير مسجل»</p>
+          <p class="verses-loading" id="derivationLoading" hidden>جارٍ تحميل شجرة الاشتقاق…</p>
+          <div class="derivation-card" id="rootDerivation"></div>
+        </div>
         <!-- المعاجم — بداية: اقتباسات حرفية من معاجم عربية (نقل آلي موثّق من المصادر، ليست مراجعة بشرية) -->
         <div id="lexiconsSection" hidden>
           <h3 class="section-title">المعاجم</h3>
@@ -2430,6 +2506,14 @@
         <div class="word-lexical" id="wordLexicalSection" hidden>
           <h3 class="section-title">السجل المعجمي</h3>
           <div class="word-lexical-card" id="wordLexicalCard"></div>
+        </div>
+        <!-- مسار الاشتقاق (Phase 14): كل مسارات الصيغة الموثقة
+             جذر ← وزن ← لمّة ← صيغة ← تصريف، والمتعددة اللمّات
+             بكل مساراتها؛ الحرف/الضمير/غير المصنّفة بلا شجرة
+             جذر بصراحة، بلا أصل مفروض. -->
+        <div class="word-derivation" id="wordDerivationSection" hidden>
+          <h3 class="section-title">مسار الاشتقاق</h3>
+          <div class="derivation-card" id="wordDerivationCard"></div>
         </div>
         <p class="verses-loading" id="wordLoading" hidden>جارٍ تحميل الآيات…</p>
         <p class="word-empty-note" id="wordError" hidden>تعذّر تحميل آيات القرآن — حاول تحديث الصفحة.</p>
@@ -3766,6 +3850,543 @@
           return card;
         }
 
+        /* DERIVATION-START */
+        /* نظام الاشتقاق Phase 14: جذر ← وزن ← لمّة ← صيغة ←
+           تصريف/شاهد، فوق سجلات Phase 9 وقاعدة أوزان Phase 12
+           وصرف Phase 10/11 ومولّد Phase 13. الشجرة المثبتة
+           وحدها من السجلات؛ المعنى/التغيّر الدلالي لا يُعرض إلا
+           مسجلًا بمصدره، والمجهول «غير مسجل». الصيغة متعددة
+           اللمّات تظهر في كل مساراتها، وذات الجذر بلا لمّة فرع
+           مباشر صريح. المولّدة أوراق منفصلة موسومة «غير مثبتة»
+           عند الطلب فقط، لا تدخل الشجرة ولا أي عدد أو اكتمال. */
+        var DERIVATION_POS_LABELS = {
+          'noun': 'اسم', 'verb': 'فعل', 'adjective': 'صفة', 'proper-noun': 'علم',
+          'pronoun': 'ضمير', 'relative-pronoun': 'اسم موصول', 'demonstrative': 'اسم إشارة',
+          'preposition': 'حرف جر', 'negation': 'حرف نفي', 'prohibition': 'حرف نهي',
+          'accusative-particle': 'حرف ناسخ', 'conditional': 'أداة شرط', 'conjunction': 'حرف عطف',
+          'subordinating': 'حرف مصدري', 'restriction': 'أداة استثناء وحصر', 'certainty': 'حرف تحقيق',
+          'interrogative': 'استفهام', 'exhortation': 'حرف تحضيض', 'surprise': 'حرف مفاجأة',
+          'inceptive': 'حرف استفتاح', 'amendment': 'حرف استدراك', 'retraction': 'حرف إضراب',
+          'detail': 'حرف تفصيل', 'answer': 'حرف جواب', 'aversion': 'حرف ردع',
+          'future': 'حرف استقبال', 'explanation-exp': 'حرف تفسير (EXP في المصدر)',
+          'interpretation-int': 'حرف تفسير (INT في المصدر)', 'supplemental': 'حرف زائد',
+          'place-adverb': 'ظرف مكان', 'time-adverb': 'ظرف زمان', 'imperative-noun': 'اسم فعل أمر',
+          'quranic-initials': 'حروف مقطعة', 'active-participle': 'اسم فاعل',
+          'passive-participle': 'اسم مفعول', 'verbal-noun': 'مصدر', 'place-noun': 'اسم مكان',
+          'instrument-noun': 'اسم آلة', 'instance-noun': 'اسم مرّة', 'intensive-form': 'صيغة مبالغة',
+          'plural': 'جمع', 'past-verb': 'فعل ماضٍ', 'present-verb': 'فعل مضارع',
+          'resembling-adjective': 'صفة مشبّهة'
+        };
+        var DERIVATION_SOURCE_NAMES = {
+          'SRC-QURAN-TEXT-SIMPLE': 'نص المصحف',
+          'SRC-QURAN-CORPUS-DD': 'مدوّنة التحليل القرآنية',
+          'SRC-LEXICON-DATASET-HF': 'مقتطفات المعاجم',
+          'SRC-PROJECT-ORIGINAL': 'محتوى المشروع الموثّق بإيد'
+        };
+        function derivationSourceLabel(source) {
+          return (source || []).map(function (s) {
+            return DERIVATION_SOURCE_NAMES[s] || s;
+          }).join('، ') || 'غير مسجل';
+        }
+        function derivationCanonicalPattern(label) {
+          if (!label) return null;
+          var skeleton = String(label).replace(/[ًٌٍَُِْٰٓـ]/g, '');
+          return skeleton === 'يفعل' ? 'يفعل (مضارع)' : skeleton;
+        }
+        function derivationInflection(form) {
+          var assertions = (form.posAssertions || []).map(function (a) {
+            return { code: a.code, label: DERIVATION_POS_LABELS[a.code] || a.code,
+              tokens: a.tokens != null ? a.tokens : null, sourceTag: a.sourceTag || null };
+          });
+          var labels = assertions.length ? assertions.map(function (a) { return a.label; })
+            : (form.posCodes || []).map(function (c) { return DERIVATION_POS_LABELS[c] || c; });
+          return {
+            posLabels: labels,
+            assertions: assertions,
+            pattern: form.pattern || null,
+            frequency: form.frequency != null ? form.frequency : null,
+            firstVerse: form.firstVerse || null,
+            verseCount: form.verseCount != null ? form.verseCount : null,
+            evidenceLabel: form.firstVerse
+              ? 'أول ورود ' + form.firstVerse +
+                (form.frequency != null ? '، تكرار مسجل ' + form.frequency : '')
+              : 'لا شاهد آية مسجل لهذه الصيغة',
+            sourceLabel: derivationSourceLabel(form.source)
+          };
+        }
+        function derivationSemantic(record, lemma) {
+          var rootText = record.meaning && record.meaning.text ? record.meaning.text : null;
+          var lemmaText = lemma && lemma.meaning ? lemma.meaning : null;
+          var status = rootText && lemmaText ? 'both-recorded'
+            : rootText ? 'root-only' : lemmaText ? 'lemma-only' : 'unrecorded';
+          return {
+            status: status, rootMeaning: rootText, lemmaMeaning: lemmaText,
+            note: status === 'both-recorded'
+              ? 'معنى الجذر ومعنى اللمّة مسجلان بمصدرهما؛ يُعرضان كما سُجّلا بلا ادعاء تغيّر تاريخي'
+              : status === 'root-only' ? 'معنى الجذر مسجل، ومعنى هذه اللمّة غير مسجل — لا تغيّر دلالي مدّعى'
+              : status === 'lemma-only' ? 'معنى اللمّة مسجل، ومعنى الجذر غير مسجل — لا تغيّر دلالي مدّعى'
+              : 'المعنى غير مسجل للجذر ولا لللمّة — لا تغيّر دلالي مخترع'
+          };
+        }
+        function buildDerivationTree(record, opts) {
+          opts = opts || {};
+          var useHand = !!opts.useHandForms;
+          var branches = [];
+          var branchByKey = {};
+          function branchFor(rawPattern) {
+            var pattern = derivationCanonicalPattern(rawPattern);
+            var key = pattern || '';
+            if (!branchByKey[key]) {
+              branchByKey[key] = {
+                pattern: pattern || null,
+                label: pattern || 'وزن غير مسجل',
+                lemmas: [], directForms: []
+              };
+              branches.push(branchByKey[key]);
+            }
+            return branchByKey[key];
+          }
+          var lemmaNodes = [];
+          var lemmaById = {};
+          var sourceLemmas = useHand
+            ? (record.handForms || []).map(function (f, i) {
+                return {
+                  id: 'hand:' + record.root + ':' + i,
+                  lemma: f.word, citationForm: f.word, vocalizedForm: f.word,
+                  pattern: derivationCanonicalPattern(f.pattern),
+                  patternLabel: f.pattern || null,
+                  posCodes: [], posLegacy: f.type || null,
+                  meaning: f.meaning || null, frequency: null, firstVerse: null,
+                  source: ['SRC-PROJECT-ORIGINAL'], attestation: 'hand-verified',
+                  verificationStatus: 'verified-hand'
+                };
+              })
+            : (record.lemmas || []).concat(record.crossRootLemmas || []);
+          sourceLemmas.forEach(function (lemma) {
+            var node = {
+              lemma: lemma, forms: [],
+              semantic: derivationSemantic(record, lemma),
+              crossRoot: !useHand && lemma.root && lemma.root !== record.root,
+              confidence: {
+                level: !useHand && lemma.root && lemma.root !== record.root ? 'خلاف نسبة موثق' : 'عالية',
+                method: useHand ? 'صيغة موثّقة بإيد في سجل الجذر'
+                  : (lemma.root && lemma.root !== record.root
+                    ? 'لمّة بجذر مختلف (' + lemma.root + ') مربوطة بصيغة هذا الجذر — خلاف نسبة يُعرض لا يُحسم'
+                    : 'سجل لمّة مصدري في قاعدة Phase 9'),
+                evidence: lemma.firstVerse ? 'أول ورود ' + lemma.firstVerse : 'مصدر السجل مسجل'
+              },
+              sourceLabel: derivationSourceLabel(lemma.source)
+            };
+            lemmaNodes.push(node);
+            lemmaById[lemma.id] = node;
+            branchFor(lemma.pattern || null).lemmas.push(node);
+          });
+          var counts = {
+            patterns: 0, lemmas: lemmaNodes.length, forms: 0, formPaths: 0,
+            directForms: 0, multiLemmaForms: 0, orphanLinks: 0,
+            handForms: useHand ? lemmaNodes.length : 0,
+            crossRootLemmas: lemmaNodes.filter(function (n) { return n.crossRoot; }).length
+          };
+          if (!useHand) {
+            (record.forms || []).forEach(function (form) {
+              counts.forms++;
+              var links = form.lemmaLinks || [];
+              if (links.length > 1) counts.multiLemmaForms++;
+              if (!links.length) {
+                counts.directForms++;
+                counts.formPaths++;
+                branchFor(form.pattern || null).directForms.push({
+                  form: form, link: null, inflection: derivationInflection(form),
+                  confidence: { level: 'متوسطة', method: 'جذر الصيغة من فهرس الكلمات، ولا رابط لمّة مسجل',
+                    evidence: form.firstVerse ? 'أول ورود ' + form.firstVerse : 'سجل صيغة مصدري' },
+                  sourceLabel: derivationSourceLabel(form.source)
+                });
+                return;
+              }
+              links.forEach(function (link) {
+                var target = lemmaById[link.lemmaId];
+                if (!target) { counts.orphanLinks++; return; }
+                counts.formPaths++;
+                target.forms.push({
+                  form: form, link: link, inflection: derivationInflection(form),
+                  confidence: links.length > 1
+                    ? { level: 'بديل موثق', method: 'رابط لمّة مسجل ضمن ' + links.length + ' مسارات',
+                        evidence: 'توكنات الرابط المسجلة: ' + (link.tokens != null ? link.tokens : 'غير مسجلة') }
+                    : { level: 'عالية', method: 'رابط لمّة وحيد مسجل في سجل الصيغة',
+                        evidence: 'توكنات الرابط المسجلة: ' + (link.tokens != null ? link.tokens : 'غير مسجلة') },
+                  sourceLabel: derivationSourceLabel(form.source)
+                });
+              });
+            });
+          }
+          branches.sort(function (a, b) {
+            if (!a.pattern && b.pattern) return 1;
+            if (a.pattern && !b.pattern) return -1;
+            return (b.lemmas.length + b.directForms.length) -
+              (a.lemmas.length + a.directForms.length);
+          });
+          counts.patterns = branches.length;
+          return {
+            root: record.root, letters: record.letters || [], kind: record.kind || null,
+            tier: record.tier || null, quranCount: record.quranCount != null ? record.quranCount : null,
+            meaning: record.meaning || null, senses: record.senses || [],
+            variants: (record.variants || []).concat(record.attributionNotes || []),
+            branches: branches, counts: counts,
+            empty: lemmaNodes.length === 0 && counts.forms === 0,
+            useHandForms: useHand,
+            note: 'الشجرة المثبتة فقط من السجلات ومصادرها؛ المولّدة أوراق منفصلة موسومة غير مثبتة ولا تُحسب هنا'
+          };
+        }
+        function derivationPathsForForm(record, formKey) {
+          if (!record || !formKey) return [];
+          var form = null;
+          (record.forms || []).forEach(function (f) {
+            if (f.id === formKey || f.normalizedForm === formKey) form = f;
+          });
+          if (!form) return [];
+          var lemmaById = {};
+          (record.lemmas || []).concat(record.crossRootLemmas || []).forEach(function (l) { lemmaById[l.id] = l; });
+          var inflection = derivationInflection(form);
+          if (!(form.lemmaLinks || []).length) {
+            return [{
+              root: record.root, pattern: derivationCanonicalPattern(form.pattern || null), lemma: null,
+              form: form, link: null, inflection: inflection,
+              semantic: derivationSemantic(record, null),
+              confidence: { level: 'متوسطة', method: 'جذر الصيغة من فهرس الكلمات، ولا رابط لمّة مسجل' }
+            }];
+          }
+          return form.lemmaLinks.map(function (link) {
+            var lemma = lemmaById[link.lemmaId] || null;
+            return {
+              root: record.root,
+              pattern: derivationCanonicalPattern(lemma ? (lemma.pattern || null) : (form.pattern || null)),
+              lemma: lemma, form: form, link: link, inflection: inflection,
+              semantic: derivationSemantic(record, lemma),
+              confidence: form.lemmaLinks.length > 1
+                ? { level: 'بديل موثق', method: 'رابط لمّة مسجل ضمن ' + form.lemmaLinks.length + ' مسارات' }
+                : { level: 'عالية', method: 'رابط لمّة وحيد مسجل في سجل الصيغة' }
+            };
+          });
+        }
+        function derivationGeneratedLeaves(record, generateFn, patterns, useHandForms) {
+          if (!record || (record.letters || []).length !== 3) {
+            return { status: 'unsupported', leaves: [], attestedExcluded: 0,
+              reason: 'المولّد ثلاثي الخانات؛ هذا الجذر غير ثلاثي فلا أوراق مولّدة له بصراحة' };
+          }
+          if (typeof generateFn !== 'function') {
+            return { status: 'unsupported', leaves: [], attestedExcluded: 0,
+              reason: 'محرك التوليد غير متاح' };
+          }
+          var sourceLemmas = useHandForms
+            ? (record.handForms || []).map(function (f) {
+                return { word: f.word, root: record.root,
+                  pattern: derivationCanonicalPattern(f.pattern),
+                  vocalizedForm: f.word, source: ['SRC-PROJECT-ORIGINAL'],
+                  firstVerse: null, frequency: null, attestation: 'hand-verified' };
+              })
+            : (record.lemmas || []).map(function (l) {
+                return { word: l.lemma, root: record.root, pattern: l.pattern || null,
+                  vocalizedForm: l.vocalizedForm || null, source: l.source || [],
+                  firstVerse: l.firstVerse || null, frequency: l.frequency,
+                  attestation: l.attestation || null };
+              });
+          var leaves = [], attestedExcluded = 0;
+          (patterns || []).forEach(function (pattern) {
+            var records = sourceLemmas.filter(function (r) { return r.pattern === pattern; });
+            var res = generateFn(record.root, pattern, records, { rootKnown: true });
+            if (!res || res.status !== 'ok') return;
+            res.candidates.forEach(function (c) {
+              if (c.label === 'attested') { attestedExcluded++; return; }
+              leaves.push({
+                pattern: pattern, form: c.form, label: c.label, labelAr: c.labelAr,
+                theoretical: !!c.theoretical, steps: c.steps || [],
+                confidence: 'لا ثقة إثبات — مولّدة قاعديًا وليست دليلًا معجميًا'
+              });
+            });
+          });
+          return { status: 'ok', leaves: leaves, attestedExcluded: attestedExcluded,
+            reason: null };
+        }
+        /* DERIVATION-END */
+
+        /* واجهة شجرة الاشتقاق: شظية حرف الجذر الأول تُجلب كسولًا
+           عند فتح الجذر/الكلمة فقط وتُحفظ في الذاكرة؛ لا حفظ
+           مسبق ولا تحميل قاعدة كاملة. العرض DOM/textContent فقط. */
+        var derivationShardCache = {};
+        function loadDerivationShard(letter) {
+          if (!letter) return Promise.resolve(null);
+          if (!derivationShardCache[letter]) {
+            derivationShardCache[letter] =
+              fetch('data/derivation/' + encodeURIComponent(letter) + '.json')
+                .then(function (r) { if (!r.ok) throw new Error('derivation shard'); return r.json(); })
+                .then(function (j) {
+                  var map = {};
+                  (j.roots || []).forEach(function (rec) { map[rec.root] = rec; });
+                  return map;
+                })
+                .catch(function () { return null; });
+          }
+          return derivationShardCache[letter];
+        }
+        function derivationDetails(title, populate) {
+          var details = el('details', 'derivation-branch');
+          details.appendChild(el('summary', null, title));
+          var body = el('div', null);
+          details.appendChild(body);
+          var filled = false;
+          details.addEventListener('toggle', function () {
+            if (!details.open || filled) return;
+            filled = true;
+            populate(body);
+          });
+          return details;
+        }
+        function derivationFormRow(item) {
+          var row = el('li', 'derivation-form');
+          var display = item.form.vocalizedForm || item.form.originalForm ||
+            item.form.normalizedForm;
+          var btn = el('button', 'derivation-form-word', display);
+          btn.type = 'button';
+          btn.setAttribute('aria-label', 'افتح صفحة كلمة ' + display);
+          btn.addEventListener('click', function () { openWordPage(display); });
+          row.appendChild(btn);
+          row.appendChild(el('span', 'derivation-badge',
+            item.link ? 'مثبتة في البيانات' : 'صيغة مثبتة بلا رابط لمّة'));
+          var meta = [];
+          if (item.inflection.posLabels.length) meta.push('التصريف/قسم الكلام: ' + item.inflection.posLabels.join('، '));
+          else meta.push('التصريف/قسم الكلام: غير مسجل');
+          meta.push(item.inflection.evidenceLabel);
+          meta.push('الثقة: ' + item.confidence.level + ' — ' + item.confidence.method);
+          meta.push('المصدر: ' + item.sourceLabel);
+          row.appendChild(el('p', 'derivation-meta', meta.join(' · ')));
+          return row;
+        }
+        function renderRootDerivation(entry) {
+          var d = entry.data;
+          var hyphenated = (d.letters || []).join('-');
+          var section = document.getElementById('derivationSection');
+          var loading = document.getElementById('derivationLoading');
+          var card = document.getElementById('rootDerivation');
+          if (!section || !card) return;
+          section.hidden = false;
+          loading.hidden = false;
+          card.innerHTML = '';
+          loadDerivationShard((d.letters || [])[0]).then(function (map) {
+            if (!currentRootEntry || currentRootEntry.data !== d) return;
+            loading.hidden = true;
+            var record = map && map[hyphenated];
+            if (!record) {
+              card.appendChild(el('p', 'derivation-note',
+                'تعذّر تحقق شجرة الاشتقاق الآن — لا تُعرض شجرة مخترعة.'));
+              return;
+            }
+            var useHand = record.tier === 'verified';
+            var tree = buildDerivationTree(record, { useHandForms: useHand });
+            var rootLine = el('p', 'derivation-root-line');
+            rootLine.appendChild(el('span', 'derivation-root-word', tree.root));
+            rootLine.appendChild(document.createTextNode(
+              ' — ' + (tree.kind || '') +
+              (tree.quranCount != null ? ' · ورد في القرآن ' + arabicCount(tree.quranCount, COUNT_FORMS.time) : ' · لا ورود قرآني مسجل')));
+            card.appendChild(rootLine);
+            if (tree.meaning && tree.meaning.text) {
+              card.appendChild(el('p', 'derivation-summary',
+                'معنى الجذر المسجل: ' + tree.meaning.text +
+                (tree.meaning.book ? ' — المصدر: ' + tree.meaning.book : ' — من سجل الجذر الموثّق بإيد')));
+            } else {
+              card.appendChild(el('p', 'derivation-summary',
+                'معنى الجذر: غير مسجل في بيانات المعاني بعد.'));
+            }
+            if (tree.senses.length) {
+              card.appendChild(el('p', 'derivation-summary',
+                'حسس الجذر المسجلة: ' + tree.senses.map(function (s) {
+                  return s.text + (s.source ? ' (' + s.source + (s.hasQuote ? '' : ' — مسودة لم تُراجَع') + ')' : '');
+                }).join('؛ ')));
+            }
+            if (tree.variants.length) {
+              card.appendChild(el('p', 'derivation-summary',
+                'علاقات خلافية/نسبة مسجلة: ' + tree.variants.map(function (v) {
+                  return v.form;
+                }).join('، ') + ' — تفاصيلها ومصادرها في قسم «صيغ مرتبطة وملاحظات نسبة»، والخلاف يُعرض لا يُخفى.'));
+            }
+            card.appendChild(el('p', 'derivation-summary',
+              useHand
+                ? 'شجرة الصيغ اليدوية الموثّقة: ' + tree.counts.handForms +
+                  ' صيغة على ' + tree.counts.patterns + ' وزنًا. قسم المشتقات القرآنية يبقى مخفيًا للجذور الموثّقة كما هو.'
+                : 'الشجرة المثبتة: ' + tree.counts.lemmas + ' لمّة، ' + tree.counts.forms +
+                  ' صيغة، ' + tree.counts.formPaths + ' مسار صيغة، على ' +
+                  tree.counts.patterns + ' فرع وزن' +
+                  (tree.counts.directForms ? '، منها ' + tree.counts.directForms + ' صيغة مباشرة بلا رابط لمّة' : '') +
+                  (tree.counts.multiLemmaForms ? '، و' + tree.counts.multiLemmaForms + ' صيغة متعددة اللمّات بكل مساراتها' : '') + '.'));
+            if (tree.empty) {
+              card.appendChild(el('p', 'derivation-note',
+                'لا لمّات أو صيغ مثبتة مسجلة لهذا الجذر بعد — الشجرة فارغة بصراحة، ولا تُملأ بتوليد.'));
+            }
+            tree.branches.forEach(function (branch) {
+              var branchForms = branch.directForms.length + branch.lemmas.reduce(
+                function (n, l) { return n + l.forms.length; }, 0);
+              var title = 'الوزن: ' + branch.label + ' — ' + branch.lemmas.length +
+                ' لمّة، ' + branchForms + ' مسار صيغة';
+              var details = derivationDetails(title, function (body) {
+                branch.lemmas.forEach(function (node) {
+                  var lemma = node.lemma;
+                  var lemmaDetails = el('details', 'derivation-lemma');
+                  lemmaDetails.appendChild(el('summary', null,
+                    'اللمّة: ' + (lemma.vocalizedForm || lemma.lemma) +
+                    (node.crossRoot ? ' (جذر اللمّة ' + lemma.root + ' — خلاف نسبة)' : '') +
+                    (lemma.patternLabel && lemma.patternLabel !== lemma.pattern
+                      ? ' · الوزن اليدوي: ' + lemma.patternLabel : '') +
+                    ' · ' + node.forms.length + ' صيغة مربوطة'));
+                  var lemmaBody = el('div', null);
+                  lemmaDetails.appendChild(lemmaBody);
+                  var filled = false;
+                  lemmaDetails.addEventListener('toggle', function () {
+                    if (!lemmaDetails.open || filled) return;
+                    filled = true;
+                    var meta = [];
+                    var pos = (lemma.posCodes || []).map(function (c) {
+                      return DERIVATION_POS_LABELS[c] || c;
+                    });
+                    if (lemma.posLegacy) pos.push(lemma.posLegacy);
+                    meta.push('قسم الكلام: ' + (pos.length ? pos.join('، ') : 'غير مسجل'));
+                    if (lemma.frequency != null) meta.push('تكرار مسجل: ' + lemma.frequency);
+                    if (lemma.firstVerse) meta.push('أول ورود: ' + lemma.firstVerse);
+                    meta.push('الثقة: ' + node.confidence.level + ' — ' + node.confidence.method);
+                    meta.push('المصدر: ' + node.sourceLabel);
+                    lemmaBody.appendChild(el('p', 'derivation-meta', meta.join(' · ')));
+                    lemmaBody.appendChild(el('p', 'derivation-meta',
+                      'الدلالة: ' + (lemma.meaning
+                        ? 'معنى اللمّة المسجل: ' + lemma.meaning
+                        : 'معنى اللمّة غير مسجل') + ' — ' + node.semantic.note));
+                    if (!node.forms.length) {
+                      lemmaBody.appendChild(el('p', 'derivation-meta',
+                        useHand ? 'صيغة يدوية موثّقة بذاتها؛ لا صيغ قرآنية مربوطة تُعرض هنا.'
+                          : 'لا صيغ مربوطة بهذه اللمّة في السجلات بعد.'));
+                    } else {
+                      var list = el('ul', 'derivation-forms');
+                      node.forms.forEach(function (item) { list.appendChild(derivationFormRow(item)); });
+                      lemmaBody.appendChild(list);
+                    }
+                  });
+                  body.appendChild(lemmaDetails);
+                });
+                if (branch.directForms.length) {
+                  body.appendChild(el('p', 'derivation-meta',
+                    'صيغ مباشرة من الجذر بلا رابط لمّة مسجل — تُعرض كما هي ولا يُخترع لها أصل وسيط:'));
+                  var directList = el('ul', 'derivation-forms');
+                  branch.directForms.forEach(function (item) {
+                    directList.appendChild(derivationFormRow(item));
+                  });
+                  body.appendChild(directList);
+                }
+              });
+              card.appendChild(details);
+            });
+            card.appendChild(el('p', 'derivation-note', tree.note));
+            var genBtn = el('button', 'derivation-gen-btn',
+              'أوراق مولّدة — غير مثبتة (لا تُحسب في الشجرة)');
+            genBtn.type = 'button';
+            genBtn.setAttribute('aria-expanded', 'false');
+            var genWrap = el('div', null);
+            genWrap.hidden = true;
+            var genFilled = false;
+            genBtn.addEventListener('click', function () {
+              genWrap.hidden = !genWrap.hidden;
+              genBtn.setAttribute('aria-expanded', genWrap.hidden ? 'false' : 'true');
+              if (genWrap.hidden || genFilled) return;
+              genFilled = true;
+              var result = derivationGeneratedLeaves(record,
+                typeof morphGenerate === 'function' ? morphGenerate : null,
+                typeof GEN_SUPPORTED_PATTERNS !== 'undefined' ? GEN_SUPPORTED_PATTERNS : [],
+                useHand);
+              if (result.status !== 'ok') {
+                genWrap.appendChild(el('p', 'derivation-note', result.reason));
+                return;
+              }
+              genWrap.appendChild(el('p', 'derivation-note',
+                'هذه أوراق مولّدة قاعديًا موسومة «غير مثبتة» — ليست دليلًا معجميًا، ' +
+                'ولا تُحسب في الشجرة أو الاكتمال أو التغطية. المثبتة المستبعدة من هنا: ' +
+                result.attestedExcluded + ' لأنها في الشجرة بسجلاتها.'));
+              var byPattern = {};
+              result.leaves.forEach(function (leaf) {
+                if (!byPattern[leaf.pattern]) byPattern[leaf.pattern] = [];
+                byPattern[leaf.pattern].push(leaf);
+              });
+              Object.keys(byPattern).forEach(function (pattern) {
+                var details = el('details', 'derivation-generated');
+                details.appendChild(el('summary', null,
+                  'وزن ' + pattern + ' — ' + byPattern[pattern].length + ' ورقة مولّدة غير مثبتة'));
+                var list = el('ul', 'derivation-forms');
+                byPattern[pattern].forEach(function (leaf) {
+                  var row = el('li', 'derivation-form');
+                  row.appendChild(el('span', 'derivation-form-word', leaf.form));
+                  row.appendChild(el('span', 'derivation-badge is-generated', leaf.labelAr));
+                  row.appendChild(el('p', 'derivation-meta',
+                    leaf.confidence + ' · خطواتها: ' + leaf.steps.join('؛ ')));
+                  list.appendChild(row);
+                });
+                details.appendChild(list);
+                genWrap.appendChild(details);
+              });
+            });
+            card.appendChild(genBtn);
+            card.appendChild(genWrap);
+          });
+        }
+        function renderWordDerivation(rec, token) {
+          var section = document.getElementById('wordDerivationSection');
+          var card = document.getElementById('wordDerivationCard');
+          if (!section || !card || !rec) return;
+          card.innerHTML = '';
+          if (!rec.root) {
+            var classLabel = LEXICAL_CLASS_LABELS[rec.lexicalClass] || rec.lexicalClass || 'غير مصنّفة';
+            card.appendChild(el('p', 'derivation-path',
+              'لا شجرة جذر لهذه الصيغة — تصنيفها المسجل: ' + classLabel +
+              '. لا يُفرض عليها جذر عربي، ولا يُدّعى أنها معرّبة/دخيلة بلا سجل تصنيف مؤكد.'));
+            section.hidden = false;
+            return;
+          }
+          var letter = rec.root.split('-')[0];
+          loadDerivationShard(letter).then(function (map) {
+            if (token !== wordPageToken) return;
+            var record = map && map[rec.root];
+            if (!record) {
+              card.appendChild(el('p', 'derivation-path',
+                'تعذّر تحقق مسار الاشتقاق الآن — لا يُعرض مسار مخترع.'));
+              section.hidden = false;
+              return;
+            }
+            var paths = derivationPathsForForm(record, rec.id);
+            if (!paths.length) {
+              card.appendChild(el('p', 'derivation-path',
+                'الجذر المسجل: ' + rec.root + ' — ولا مسار لمّة/صيغة محلول في شجرة الاشتقاق لهذا السجل بعد.'));
+              section.hidden = false;
+              return;
+            }
+            paths.forEach(function (path, i) {
+              var parts = [
+                'الجذر ' + path.root,
+                'الوزن ' + (path.pattern || 'غير مسجل'),
+                path.lemma ? 'اللمّة ' + (path.lemma.vocalizedForm || path.lemma.lemma)
+                  : 'لا لمّة مسجلة (فرع مباشر)',
+                'الصيغة ' + (path.form.vocalizedForm || path.form.originalForm || path.form.normalizedForm),
+                'التصريف ' + (path.inflection.posLabels.length
+                  ? path.inflection.posLabels.join('، ') : 'غير مسجل')
+              ];
+              var p = el('p', 'derivation-path',
+                (paths.length > 1 ? 'مسار ' + (i + 1) + ' من ' + paths.length + ': ' : '') +
+                parts.join(' ← '));
+              p.appendChild(el('span', 'derivation-badge',
+                path.lemma ? 'مسار مثبت بالسجل' : 'فرع مباشر مثبت بلا لمّة'));
+              card.appendChild(p);
+              card.appendChild(el('p', 'derivation-meta',
+                path.inflection.evidenceLabel + ' · الثقة: ' + path.confidence.level +
+                ' — ' + path.confidence.method + ' · المصدر: ' +
+                derivationSourceLabel(path.form.source) + ' · الدلالة: ' + path.semantic.note));
+            });
+            section.hidden = false;
+          });
+        }
+
         /* المشتقات (data/derivatives/): نفس نمط المعاجم الكسول —
            فهرس data/derivatives/index.json عند فتح أول جذر له
            مشتقات، وملف الحرف عند فتح أول جذر منه، لا مع الصفحة
@@ -4192,6 +4813,9 @@
              بيانات الجذر، ويتحدث مع حسم الجلب الكسول القائم. */
           var profile = startRootProfile(entry);
           profile.initHandForms();
+          /* شجرة الاشتقاق Phase 14: شظية حرف الجذر كسولًا،
+             والمثبتة وحدها في الشجرة. */
+          renderRootDerivation(entry);
 
           /* المعاني: تقسيم صارم حسب quote — موثّقة (لها quote) مقابل مبدئية (مسودة) */
           var sensesAll = d.senses || [];
@@ -9976,6 +10600,7 @@
         }
         function renderWordLexical(literal, canonCount, token) {
           wordLexicalSection.hidden = true;
+          document.getElementById('wordDerivationSection').hidden = true;
           lexicalLookup(literal).then(function (rec) {
             if (token !== wordPageToken || !rec) return;
             wordLexicalCard.innerHTML = '';
@@ -10030,6 +10655,8 @@
               wordLexicalCard.appendChild(el('p', 'word-lexical-source', 'المصدر: ' + srcLine + ' — والمجهول مكتوب «غير مسجل» بلا توليد.'));
             }
             wordLexicalSection.hidden = false;
+            /* مسار الاشتقاق Phase 14 من شظية جذر الصيغة كسولًا */
+            renderWordDerivation(rec, token);
           }).catch(function () {
             if (token !== wordPageToken) return;
             wordLexicalSection.hidden = true;
@@ -10162,6 +10789,7 @@
           wordMetaEl.innerHTML = '';
           wordLexiconsLinkWrap.hidden = true;
           wordLexicalSection.hidden = true;
+          document.getElementById('wordDerivationSection').hidden = true;
           wordFormsSection.hidden = true;
           wordVersesSection.hidden = true;
           wordErrorEl.hidden = true;
