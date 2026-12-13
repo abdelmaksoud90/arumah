@@ -1,0 +1,535 @@
+{
+  "meta": {
+    "phase": 17,
+    "name": "DICTIONARY SYSTEM",
+    "schemaVersion": 1,
+    "builtAt": "2026-12-13T17:47:51.551Z",
+    "shardKey": "first root letter",
+    "governingOrder": [
+      "المفردات في غريب القرآن",
+      "تاج العروس",
+      "لسان العرب",
+      "المحكم والمحيط الأعظم",
+      "تاج اللغة وصحاح العربية",
+      "أساس البلاغة",
+      "القاموس المحيط",
+      "كتاب العين",
+      "المعجم العربي الإنجليزي"
+    ],
+    "books": [
+      {
+        "id": "SRC-DICT-MUFRADAT",
+        "book": "المفردات في غريب القرآن للراغب الأصفهاني",
+        "short": "المفردات في غريب القرآن",
+        "author": "الراغب الأصفهاني",
+        "authorDeath": null,
+        "hawramaniBook": 33,
+        "governingOrder": 1,
+        "edition": null,
+        "volume": null,
+        "page": null,
+        "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+        "datingBasis": "غير مؤرخ في سجل المصادر — لا سنة وفاة مثبتة فلا تأريخ",
+        "datasetSourceId": "SRC-LEXICON-DATASET-HF",
+        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+      },
+      {
+        "id": "SRC-DICT-TAJ",
+        "book": "تاج العروس لمرتضى الزبيدي",
+        "short": "تاج العروس",
+        "author": "مرتضى الزبيدي",
+        "authorDeath": "1790م",
+        "hawramaniBook": 27,
+        "governingOrder": 2,
+        "edition": null,
+        "volume": null,
+        "page": null,
+        "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+        "datingBasis": "وفاة المؤلف مثبتة في سجل المصادر؛ حدّ أقصى لتسجيل المدخل لا تاريخ نشأة المعنى",
+        "datasetSourceId": "SRC-LEXICON-DATASET-HF",
+        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+      },
+      {
+        "id": "SRC-DICT-LISAN",
+        "book": "لسان العرب لابن منظور",
+        "short": "لسان العرب",
+        "author": "محمد بن مكرم بن علي بن منظور الأنصاري",
+        "authorDeath": "711هـ/1311م",
+        "hawramaniBook": 3,
+        "governingOrder": 3,
+        "edition": null,
+        "volume": null,
+        "page": null,
+        "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+        "datingBasis": "وفاة المؤلف مثبتة في سجل المصادر؛ حدّ أقصى لتسجيل المدخل لا تاريخ نشأة المعنى",
+        "datasetSourceId": "SRC-LEXICON-DATASET-HF",
+        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+      },
+      {
+        "id": "SRC-DICT-MUHKAM",
+        "book": "المحكم والمحيط الأعظم لابن سيده الأندلسي",
+        "short": "المحكم والمحيط الأعظم",
+        "author": "ابن سيده الأندلسي",
+        "authorDeath": "1066م",
+        "hawramaniBook": 10,
+        "governingOrder": 4,
+        "edition": null,
+        "volume": null,
+        "page": null,
+        "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+        "datingBasis": "وفاة المؤلف مثبتة في سجل المصادر؛ حدّ أقصى لتسجيل المدخل لا تاريخ نشأة المعنى",
+        "datasetSourceId": "SRC-LEXICON-DATASET-HF",
+        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+      },
+      {
+        "id": "SRC-DICT-SIHAH",
+        "book": "تاج اللغة وصِحاح العربية للجوهري",
+        "short": "تاج اللغة وصحاح العربية",
+        "author": "الجوهري",
+        "authorDeath": null,
+        "hawramaniBook": 8,
+        "governingOrder": 5,
+        "edition": null,
+        "volume": null,
+        "page": null,
+        "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+        "datingBasis": "غير مؤرخ في سجل المصادر — لا سنة وفاة مثبتة فلا تأريخ",
+        "datasetSourceId": "SRC-LEXICON-DATASET-HF",
+        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+      },
+      {
+        "id": "SRC-DICT-ASAS",
+        "book": "أساس البلاغة للزمخشري",
+        "short": "أساس البلاغة",
+        "author": "الزمخشري",
+        "authorDeath": null,
+        "hawramaniBook": 11,
+        "governingOrder": 6,
+        "edition": null,
+        "volume": null,
+        "page": null,
+        "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+        "datingBasis": "غير مؤرخ في سجل المصادر — لا سنة وفاة مثبتة فلا تأريخ",
+        "datasetSourceId": "SRC-LEXICON-DATASET-HF",
+        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+      },
+      {
+        "id": "SRC-DICT-QAMUS",
+        "book": "القاموس المحيط للفيروزآبادي",
+        "short": "القاموس المحيط",
+        "author": "الفيروزآبادي",
+        "authorDeath": null,
+        "hawramaniBook": 21,
+        "governingOrder": 7,
+        "edition": null,
+        "volume": null,
+        "page": null,
+        "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+        "datingBasis": "غير مؤرخ في سجل المصادر — لا سنة وفاة مثبتة فلا تأريخ",
+        "datasetSourceId": "SRC-LEXICON-DATASET-HF",
+        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+      },
+      {
+        "id": "SRC-DICT-AYN",
+        "book": "كتاب العين للخليل بن أحمد الفراهيدي",
+        "short": "كتاب العين",
+        "author": "الخليل بن أحمد الفراهيدي",
+        "authorDeath": null,
+        "hawramaniBook": 5,
+        "governingOrder": 8,
+        "edition": null,
+        "volume": null,
+        "page": null,
+        "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+        "datingBasis": "غير مؤرخ في سجل المصادر — لا سنة وفاة مثبتة فلا تأريخ",
+        "datasetSourceId": "SRC-LEXICON-DATASET-HF",
+        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+      },
+      {
+        "id": "SRC-DICT-ENGLISH",
+        "book": "المعجم العربي الإنجليزي",
+        "short": "المعجم العربي الإنجليزي",
+        "author": null,
+        "authorDeath": null,
+        "hawramaniBook": 50,
+        "governingOrder": 9,
+        "edition": null,
+        "volume": null,
+        "page": null,
+        "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+        "datingBasis": "غير مؤرخ في سجل المصادر — لا سنة وفاة مثبتة فلا تأريخ",
+        "datasetSourceId": "SRC-LEXICON-DATASET-HF",
+        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+      }
+    ],
+    "roots": 9281,
+    "rootsWithEntries": 9269,
+    "rootsWithoutEntries": 12,
+    "entries": 34799,
+    "definitionsExtracted": 5120,
+    "entriesWithoutDefinition": 29679,
+    "examples": 3572,
+    "entriesWithExamples": 3191,
+    "textualCrossReferences": 820,
+    "textualCrossReferencesResolved": 293,
+    "textualCrossReferencesUnresolved": 527,
+    "rootCrossReferences": 1386,
+    "lemmaEntries": 60,
+    "senses": 407,
+    "sensesAttachedToEntry": 274,
+    "sensesUnassigned": 133,
+    "truncatedExcerpts": 21726,
+    "editionKnown": 0,
+    "volumeKnown": 0,
+    "pageKnown": 0,
+    "perBook": {
+      "SRC-DICT-MUFRADAT": {
+        "book": "المفردات في غريب القرآن للراغب الأصفهاني",
+        "short": "المفردات في غريب القرآن",
+        "entries": 36,
+        "roots": 36,
+        "definitions": 11,
+        "examples": 35,
+        "crossReferences": 0
+      },
+      "SRC-DICT-TAJ": {
+        "book": "تاج العروس لمرتضى الزبيدي",
+        "short": "تاج العروس",
+        "entries": 8867,
+        "roots": 8867,
+        "definitions": 319,
+        "examples": 778,
+        "crossReferences": 0
+      },
+      "SRC-DICT-LISAN": {
+        "book": "لسان العرب لابن منظور",
+        "short": "لسان العرب",
+        "entries": 8774,
+        "roots": 8774,
+        "definitions": 4256,
+        "examples": 1125,
+        "crossReferences": 0
+      },
+      "SRC-DICT-MUHKAM": {
+        "book": "المحكم والمحيط الأعظم لابن سيده الأندلسي",
+        "short": "المحكم والمحيط الأعظم",
+        "entries": 5469,
+        "roots": 5469,
+        "definitions": 7,
+        "examples": 359,
+        "crossReferences": 0
+      },
+      "SRC-DICT-SIHAH": {
+        "book": "تاج اللغة وصِحاح العربية للجوهري",
+        "short": "تاج اللغة وصحاح العربية",
+        "entries": 4309,
+        "roots": 4309,
+        "definitions": 0,
+        "examples": 1003,
+        "crossReferences": 1
+      },
+      "SRC-DICT-ASAS": {
+        "book": "أساس البلاغة للزمخشري",
+        "short": "أساس البلاغة",
+        "entries": 668,
+        "roots": 668,
+        "definitions": 1,
+        "examples": 195,
+        "crossReferences": 2
+      },
+      "SRC-DICT-QAMUS": {
+        "book": "القاموس المحيط للفيروزآبادي",
+        "short": "القاموس المحيط",
+        "entries": 1653,
+        "roots": 1653,
+        "definitions": 1,
+        "examples": 5,
+        "crossReferences": 0
+      },
+      "SRC-DICT-AYN": {
+        "book": "كتاب العين للخليل بن أحمد الفراهيدي",
+        "short": "كتاب العين",
+        "entries": 957,
+        "roots": 957,
+        "definitions": 485,
+        "examples": 72,
+        "crossReferences": 0
+      },
+      "SRC-DICT-ENGLISH": {
+        "book": "المعجم العربي الإنجليزي",
+        "short": "المعجم العربي الإنجليزي",
+        "entries": 4066,
+        "roots": 4066,
+        "definitions": 40,
+        "examples": 0,
+        "crossReferences": 817
+      }
+    },
+    "relationCounts": {
+      "near-meaning": 810,
+      "antonym": 396,
+      "addad": 30,
+      "hypernym": 23,
+      "variant-dispute": 35,
+      "related-attribution": 44,
+      "hyponym": 7,
+      "synonym": 32,
+      "attribution-note": 9
+    },
+    "fieldCompleteness": {
+      "dictionary": 34799,
+      "edition": 0,
+      "volume": 0,
+      "page": 0,
+      "entry": 34799,
+      "definitionExtracted": 5120,
+      "evidenceExcerptRef": 34799,
+      "references": 2206
+    },
+    "extractionRules": {
+      "definition": "quoted-definition-prefix-v1: أول «رأس: معنى» في المقتطف حتى أول وقف، بحد 160 حرفًا؛ شريحة حرفية من المقتطف لا تلخيص",
+      "examples": "explicit-marker-snippet-v1: مقتطف حرفي يبدأ بعلامة صريحة (قال تعالى/قوله تعالى/وفي الحديث/قال الشاعر/مثاله/تقول:) بحد 220 حرفًا، مثالان كحد أقصى",
+      "crossReferences": "english-see-reference-v1 + arabic-anzur-reference-v1؛ الهدف جذر فقط عند تطابق حروفه المطبّعة حرفيًا مع جذر مسجل، وإلا unresolved بلا تخمين",
+      "headword": "مسار رابط المدخل في المصدر مفكوك الترميز كما هو"
+    },
+    "limitations": [
+      "المقتطفات الحالية أفضل 4 كتب عربية لكل جذر + الإنجليزي من بناء المعاجم القائم؛ غياب كتاب هنا لا يعني غياب مدخل في الكتاب نفسه",
+      "الطبعة والمجلد والصفحة غير مسجلة لأي مدخل — null صريح في كل سجل",
+      "التعريف المستخرج موجود فقط حيث يطابق المقتطف قاعدة «رأس: معنى» الصارمة؛ غيابه لا يعني غياب المعنى من نص المقتطف",
+      "الأمثلة مستخرجة بعلامات صريحة فقط وبحد مثالين؛ ليست حصرًا لكل شواهد المدخل",
+      "مداخل اللمّات 60 فقط حيث سُجّل معنى لمّة؛ باقي اللمّات بلا مدخل معجمي مسجل"
+    ],
+    "sources": [
+      "SRC-LEXICON-DATASET-HF",
+      "SRC-HAWRAMANI",
+      "SRC-PROJECT-ORIGINAL",
+      "SRC-QURAN-CORPUS-DD"
+    ]
+  },
+  "shards": [
+    {
+      "letter": "أ",
+      "file": "أ.json",
+      "roots": 281,
+      "entries": 1092,
+      "bytes": 865938,
+      "sha256": "c1f04050aebb83b1b623d1961ef3f22516b21e44d312c779e8f7d8e1c17989cc"
+    },
+    {
+      "letter": "ب",
+      "file": "ب.json",
+      "roots": 473,
+      "entries": 1770,
+      "bytes": 1360551,
+      "sha256": "99d4abaa01b1a42b639f5a51ea898ba8e7465d98e5291d0c38e6c184e7b494c7"
+    },
+    {
+      "letter": "ت",
+      "file": "ت.json",
+      "roots": 191,
+      "entries": 655,
+      "bytes": 514325,
+      "sha256": "9720509f38aaa95d79051470baad3b12abe0c72ad74c43eb548f075c609e07bc"
+    },
+    {
+      "letter": "ث",
+      "file": "ث.json",
+      "roots": 153,
+      "entries": 551,
+      "bytes": 414353,
+      "sha256": "bb3d5b4616fb533a31c6a61db3dfb197a901d2736ae186d348a8dad63dfa3ac6"
+    },
+    {
+      "letter": "ج",
+      "file": "ج.json",
+      "roots": 439,
+      "entries": 1568,
+      "bytes": 1207745,
+      "sha256": "d2ded8b2ebc516878d6918c69db5d6f3282f8054a665e528e2e10b4ecc47792c"
+    },
+    {
+      "letter": "ح",
+      "file": "ح.json",
+      "roots": 461,
+      "entries": 1701,
+      "bytes": 1342270,
+      "sha256": "daeea2c67d810ac0b0046dde8057e67b27a1d9d861c96c4d45d0904cbd727c6e"
+    },
+    {
+      "letter": "خ",
+      "file": "خ.json",
+      "roots": 399,
+      "entries": 1431,
+      "bytes": 1099658,
+      "sha256": "88e8262cec9c3fc13ba4a308733aa8215cddc409bdcfab4388e5083dcbae28a8"
+    },
+    {
+      "letter": "د",
+      "file": "د.json",
+      "roots": 450,
+      "entries": 1565,
+      "bytes": 1198559,
+      "sha256": "933ed7cd4977bb6d6ee8129b8adbc3697a09d2bd01f34a2b5717fd1d0b108df8"
+    },
+    {
+      "letter": "ذ",
+      "file": "ذ.json",
+      "roots": 125,
+      "entries": 449,
+      "bytes": 351293,
+      "sha256": "a5e55690d54343a6045242115a5e58c473f73918d3b549f875a06ba636279453"
+    },
+    {
+      "letter": "ر",
+      "file": "ر.json",
+      "roots": 373,
+      "entries": 1545,
+      "bytes": 1182774,
+      "sha256": "8c587c926392ec2975f76148e6ad44e7cfe67834fb6a8f2741134754b43f8f56"
+    },
+    {
+      "letter": "ز",
+      "file": "ز.json",
+      "roots": 302,
+      "entries": 1094,
+      "bytes": 817495,
+      "sha256": "381d835688f4c4d1e14aafb02b069d5db61c00e928ff2847eae9c5430b55c47e"
+    },
+    {
+      "letter": "س",
+      "file": "س.json",
+      "roots": 439,
+      "entries": 1678,
+      "bytes": 1330286,
+      "sha256": "c711ce69fb69e6410613cf2f51ec52cc5151d3602a63aef8ebab4b53ba349db3"
+    },
+    {
+      "letter": "ش",
+      "file": "ش.json",
+      "roots": 417,
+      "entries": 1517,
+      "bytes": 1171148,
+      "sha256": "b31d74b6b51af68804ed782ed87eb0c4287c5010a203f4117c2699e5c51d0341"
+    },
+    {
+      "letter": "ص",
+      "file": "ص.json",
+      "roots": 264,
+      "entries": 995,
+      "bytes": 794215,
+      "sha256": "58963f1d78b95cc33d9c572e3ab748a094db30679b8679195ab5f29a1c10de63"
+    },
+    {
+      "letter": "ض",
+      "file": "ض.json",
+      "roots": 197,
+      "entries": 707,
+      "bytes": 533732,
+      "sha256": "8751a66b4da39ee39bdee922b5659aaeebb3142ea596112c6c800c613d93f5a1"
+    },
+    {
+      "letter": "ط",
+      "file": "ط.json",
+      "roots": 249,
+      "entries": 883,
+      "bytes": 664581,
+      "sha256": "ab91840982b3ee75bdc7ff0c26bde1047c5662dee8c2ceb154bf819989ed6a88"
+    },
+    {
+      "letter": "ظ",
+      "file": "ظ.json",
+      "roots": 38,
+      "entries": 130,
+      "bytes": 117988,
+      "sha256": "9b628ae123cd2c94f2cb2eeeaba6b8f74aa7b3acb2a5894808d4ba73dd43a775"
+    },
+    {
+      "letter": "ع",
+      "file": "ع.json",
+      "roots": 601,
+      "entries": 2193,
+      "bytes": 1705426,
+      "sha256": "24ac63dec01221c07b0c461c45704990d03fe2d0aac30c7b81c3be7947ad9869"
+    },
+    {
+      "letter": "غ",
+      "file": "غ.json",
+      "roots": 224,
+      "entries": 883,
+      "bytes": 683107,
+      "sha256": "2a8db0e52f911463f394deffeb1422436354b6c3f08aa50d32cc88c9d9173172"
+    },
+    {
+      "letter": "ف",
+      "file": "ف.json",
+      "roots": 362,
+      "entries": 1424,
+      "bytes": 1099050,
+      "sha256": "f2454a1ff8fc60f894f46744cf11695dd2d644fbdbc1f84f425c6bfc1f7a4ccc"
+    },
+    {
+      "letter": "ق",
+      "file": "ق.json",
+      "roots": 547,
+      "entries": 1936,
+      "bytes": 1556668,
+      "sha256": "08e549f96296db2d37ada0e211f235c38566ecb3b32ad2e91a23fc2dbaf2d040"
+    },
+    {
+      "letter": "ك",
+      "file": "ك.json",
+      "roots": 402,
+      "entries": 1453,
+      "bytes": 1145226,
+      "sha256": "e03970ab5473b007e26fa93fd7f8cc1131dadb979c48e650c67eb06fc0c89197"
+    },
+    {
+      "letter": "ل",
+      "file": "ل.json",
+      "roots": 296,
+      "entries": 1162,
+      "bytes": 863498,
+      "sha256": "24cd94626eaacb2751c40b2b55776a64cb166b3f094f4326aab31ac5de5d2af6"
+    },
+    {
+      "letter": "م",
+      "file": "م.json",
+      "roots": 342,
+      "entries": 1372,
+      "bytes": 1026522,
+      "sha256": "c93d43a0a774b27218e5a19f75a7b6bffba62f2fa66b0fb54d1d83913ce20350"
+    },
+    {
+      "letter": "ن",
+      "file": "ن.json",
+      "roots": 439,
+      "entries": 1850,
+      "bytes": 1413359,
+      "sha256": "dcd3741074c206dc2847e4ed85c3f13732a11d5249b0e36257a1c7047ee20107"
+    },
+    {
+      "letter": "ه",
+      "file": "ه.json",
+      "roots": 381,
+      "entries": 1391,
+      "bytes": 1048252,
+      "sha256": "f27147cfdceb2bf756b69c017df4a78b644c81eadd2d79a7e010f99871032036"
+    },
+    {
+      "letter": "و",
+      "file": "و.json",
+      "roots": 364,
+      "entries": 1542,
+      "bytes": 1159355,
+      "sha256": "841b17d1792b1ac85e1ab9ea3ee419b59ed14032faa046dd7a0ea345d480ff1d"
+    },
+    {
+      "letter": "ي",
+      "file": "ي.json",
+      "roots": 72,
+      "entries": 262,
+      "bytes": 209435,
+      "sha256": "b292c84d1bde99242f91a9b6d0fd4790be866ec920cf3000c135889f3919b269"
+    }
+  ]
+}
