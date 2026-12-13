@@ -1,0 +1,477 @@
+{
+ "meta": {
+  "phase": 15,
+  "name": "SEMANTIC SYSTEM",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-13T17:16:13.427Z",
+  "shardKey": "first root letter",
+  "roots": 9281,
+  "rootsWithMeaningSense": 307,
+  "rootsWithSenses": 317,
+  "senses": 407,
+  "lemmaSenses": 60,
+  "draftSenses": 29,
+  "cores": 40,
+  "fieldAssignments": 214,
+  "rootsWithFields": 163,
+  "fieldCounts": {
+   "speech": 15,
+   "knowledge": 14,
+   "motion": 11,
+   "power-war": 14,
+   "nature": 17,
+   "food-drink": 3,
+   "time": 10,
+   "life-death": 8,
+   "ethics": 19,
+   "human-body": 42,
+   "religion": 38,
+   "place": 13,
+   "wealth": 6,
+   "gathering": 4
+  },
+  "fields": [
+   {
+    "id": "religion",
+    "label": "العبادة والدين",
+    "keywords": [
+     "الله",
+     "العبادة",
+     "الإيمان",
+     "الكفر",
+     "الصلاة",
+     "القرآن",
+     "النبي",
+     "الرسول",
+     "الجنة",
+     "الملائكة",
+     "المعبود",
+     "التقوى",
+     "الوحي"
+    ]
+   },
+   {
+    "id": "knowledge",
+    "label": "العلم والمعرفة",
+    "keywords": [
+     "العلم",
+     "المعرفة",
+     "اليقين",
+     "الجهل",
+     "الحكمة",
+     "العقل",
+     "الفهم",
+     "الإدراك",
+     "الخبر"
+    ]
+   },
+   {
+    "id": "speech",
+    "label": "الكلام والقول والكتابة",
+    "keywords": [
+     "الكلام",
+     "القول",
+     "الحديث",
+     "الدعاء",
+     "اللسان",
+     "النطق",
+     "البيان",
+     "الكتابة",
+     "التدوين",
+     "القراءة"
+    ]
+   },
+   {
+    "id": "human-body",
+    "label": "الإنسان والجسد",
+    "keywords": [
+     "الإنسان",
+     "الرجل",
+     "المرأة",
+     "الجسد",
+     "القلب",
+     "اليد",
+     "العين",
+     "الرأس",
+     "الدم",
+     "النفس"
+    ]
+   },
+   {
+    "id": "nature",
+    "label": "الطبيعة والماء والأرض",
+    "keywords": [
+     "الماء",
+     "الأرض",
+     "السماء",
+     "الشمس",
+     "القمر",
+     "الريح",
+     "البحر",
+     "النبات",
+     "الشجر",
+     "المطر",
+     "النهر"
+    ]
+   },
+   {
+    "id": "motion",
+    "label": "الحركة والانتقال",
+    "keywords": [
+     "المجيء",
+     "الذهاب",
+     "السير",
+     "الحركة",
+     "السفر",
+     "الرجوع",
+     "الخروج",
+     "الدخول",
+     "الإتيان",
+     "المسافة"
+    ]
+   },
+   {
+    "id": "power-war",
+    "label": "القوة والسلطة والحرب",
+    "keywords": [
+     "الملك",
+     "السلطان",
+     "القوة",
+     "الحرب",
+     "العدو",
+     "النصر",
+     "القتال",
+     "الجيش",
+     "السيادة",
+     "القهر"
+    ]
+   },
+   {
+    "id": "wealth",
+    "label": "المال والكسب",
+    "keywords": [
+     "المال",
+     "البيع",
+     "الشراء",
+     "التجارة",
+     "الغنى",
+     "الفقر",
+     "الرزق",
+     "الكسب"
+    ]
+   },
+   {
+    "id": "ethics",
+    "label": "الأخلاق والصفات",
+    "keywords": [
+     "الخير",
+     "الشر",
+     "الحق",
+     "الباطل",
+     "العدل",
+     "الظلم",
+     "الكرم",
+     "البخل",
+     "الصدق",
+     "الكذب",
+     "العطف",
+     "الرحمة"
+    ]
+   },
+   {
+    "id": "time",
+    "label": "الزمن",
+    "keywords": [
+     "اليوم",
+     "الليل",
+     "النهار",
+     "الوقت",
+     "الدهر",
+     "الأبد",
+     "الساعة",
+     "الزمان"
+    ]
+   },
+   {
+    "id": "place",
+    "label": "المكان والموضع",
+    "keywords": [
+     "المكان",
+     "الموضع",
+     "الدار",
+     "البيت",
+     "البلد",
+     "القرية",
+     "الطريق",
+     "المسكن"
+    ]
+   },
+   {
+    "id": "gathering",
+    "label": "الجمع والفرقة",
+    "keywords": [
+     "الجمع",
+     "الجماعة",
+     "الفرقة",
+     "الاجتماع",
+     "التفرق",
+     "الضم",
+     "الاجتماع"
+    ]
+   },
+   {
+    "id": "life-death",
+    "label": "الحياة والموت",
+    "keywords": [
+     "الحياة",
+     "الموت",
+     "الحي",
+     "الميت",
+     "القتل",
+     "الهلاك"
+    ]
+   },
+   {
+    "id": "food-drink",
+    "label": "الطعام والشراب",
+    "keywords": [
+     "الطعام",
+     "الشراب",
+     "الأكل",
+     "الشرب",
+     "السوائل"
+    ]
+   }
+  ],
+  "relationsByType": {
+   "near-meaning": 810,
+   "antonym": 396,
+   "addad": 30,
+   "hypernym": 23,
+   "related-attribution": 44,
+   "hyponym": 7,
+   "synonym": 32
+  },
+  "relationsByStatus": {
+   "derived-shared-fields": 810,
+   "derived-inverse": 90,
+   "extracted-explicit": 398,
+   "documented-attribution": 44
+  },
+  "inverseRelations": 90,
+  "meronym": 0,
+  "holonym": 0,
+  "excerptsScanned": 34799,
+  "polysemyRoots": 40,
+  "definitions": {
+   "field": "تصنيف تحريري معلن: حقل يُسند فقط إذا ظهرت كلمته المفتاحية في نص معنى موثق (ملخص/موجز/حس مقتبس)، والمقتطف دليل الإسناد؛ ليس تصنيفًا منقولًا من معجم",
+   "distance": "مسافة دلالية مقيسة = 1 − Jaccard مجموعتي الحقول التحريرية المسندة بدليل لجذرين؛ كمية معرّفة على تصنيف تحريري، ليست درجة تشابه لغوية مدعاة",
+   "core": "نواة فقط من صياغة «أصل الجذر يدل على…» في ملخص موثق أو موجز مشروع للموثّق؛ مقاييس اللغة غير موجود على القرص فلا يُنسب إليه شيء",
+   "relation": "علاقة مستخرجة بنمط صريح من نص مقتطف معجمي بمقتطف دليل حرفي وكتاب ورابط وقاعدة مسماة؛ العكس مشتق موسوم بنفس الدليل؛ الجزء/الكل بلا نمط صريح موثوق فصفر غير مدعوم",
+   "sense": "حس = سجل معنى واحد بمصدره ووسمه؛ الكلمة ≠ الحس: لمّة واحدة قد تحمل حسًا مسجلًا واحدًا هنا، والجذر قد يحمل حسسًا متعددة (تعدد معنى)"
+  },
+  "sources": [
+   "SRC-LEXICON-DATASET-HF",
+   "SRC-PROJECT-ORIGINAL",
+   "SRC-QURAN-CORPUS-DD"
+  ]
+ },
+ "shards": [
+  {
+   "letter": "أ",
+   "file": "أ.json",
+   "roots": 281,
+   "bytes": 110280,
+   "sha256": "f551f0a967e24aa719e808845d6e9125eca01bcb9d8ce56d047ab5bac671e448"
+  },
+  {
+   "letter": "ب",
+   "file": "ب.json",
+   "roots": 473,
+   "bytes": 137437,
+   "sha256": "8746dbb05b3292d3ccaa5d7ccfe4c60208da961234aa0b5922296a4e54aae5a0"
+  },
+  {
+   "letter": "ت",
+   "file": "ت.json",
+   "roots": 191,
+   "bytes": 50222,
+   "sha256": "6c9e43d5c1338ed7e5f292989570f374ea8605e821e87fa67f28a7a18a5620b3"
+  },
+  {
+   "letter": "ث",
+   "file": "ث.json",
+   "roots": 153,
+   "bytes": 28091,
+   "sha256": "2ea7d40fc236edbbee41fdbc5f445048bb709f7b3ac5a2dcd6992ccf64828527"
+  },
+  {
+   "letter": "ج",
+   "file": "ج.json",
+   "roots": 439,
+   "bytes": 115239,
+   "sha256": "9f450536f50207c1144dff6cbc247e5e47c4f732879d02f35bca4a533637a1a3"
+  },
+  {
+   "letter": "ح",
+   "file": "ح.json",
+   "roots": 461,
+   "bytes": 148762,
+   "sha256": "fac63a751aab9f60430bd675c799889323a15ffb4c4666a7eb5bc8b5b9bf2894"
+  },
+  {
+   "letter": "خ",
+   "file": "خ.json",
+   "roots": 399,
+   "bytes": 98298,
+   "sha256": "30220cbf43ecf0658570c67479e1d69e34c5da380655e4dbca7ac1ceaa3a1af1"
+  },
+  {
+   "letter": "د",
+   "file": "د.json",
+   "roots": 450,
+   "bytes": 105658,
+   "sha256": "c9571fa04ba073885b2bb3860950ab0518632f91ffb8221114ae87f823dd9447"
+  },
+  {
+   "letter": "ذ",
+   "file": "ذ.json",
+   "roots": 125,
+   "bytes": 39589,
+   "sha256": "8b2bd9f7fbdd3c7e26b74913c10af962038626c1f26541705c83b2652f9a59ab"
+  },
+  {
+   "letter": "ر",
+   "file": "ر.json",
+   "roots": 373,
+   "bytes": 109287,
+   "sha256": "c193bf41e35360a6f14f77451c7ad9c7848e04b80630db8ac0f6cbe771fdc7f0"
+  },
+  {
+   "letter": "ز",
+   "file": "ز.json",
+   "roots": 302,
+   "bytes": 58795,
+   "sha256": "4c7ec877db29bb27c70a98e6baccecdc0afea8a791c00e5bfb41dc7c58e9679f"
+  },
+  {
+   "letter": "س",
+   "file": "س.json",
+   "roots": 439,
+   "bytes": 161649,
+   "sha256": "6fb5b4a321420fc39dae1a3cd7cea719326d15418c2c00ffd09dec70f1c7f30a"
+  },
+  {
+   "letter": "ش",
+   "file": "ش.json",
+   "roots": 417,
+   "bytes": 111566,
+   "sha256": "748b4f4310d73ea601cd0d3802853e4e473f1d2766f8290052ab61e8ec416857"
+  },
+  {
+   "letter": "ص",
+   "file": "ص.json",
+   "roots": 264,
+   "bytes": 92560,
+   "sha256": "1fdf5efc61913d869463129ec53aaacfb4f85b4dc231afdabe747b8236fe6656"
+  },
+  {
+   "letter": "ض",
+   "file": "ض.json",
+   "roots": 197,
+   "bytes": 44171,
+   "sha256": "5b76628406510f1e3d46c79e5342a3c2667c77f2910e7b5dd32eb7bc211bfd89"
+  },
+  {
+   "letter": "ط",
+   "file": "ط.json",
+   "roots": 249,
+   "bytes": 52681,
+   "sha256": "0e00493bebd2df768280f57164c2bacdc273d3405de452457dff61a6d1efe207"
+  },
+  {
+   "letter": "ظ",
+   "file": "ظ.json",
+   "roots": 38,
+   "bytes": 21417,
+   "sha256": "e480d99832717463524a8721ae4c583b728d71c4167306937b21ad7f20457499"
+  },
+  {
+   "letter": "ع",
+   "file": "ع.json",
+   "roots": 601,
+   "bytes": 176955,
+   "sha256": "d22903e22e351a2ff0c0578431ffde1c6b7e8b83df132738c1fdf5c613926d8f"
+  },
+  {
+   "letter": "غ",
+   "file": "غ.json",
+   "roots": 224,
+   "bytes": 66747,
+   "sha256": "ca095ab07213d82670b984a4d126c9f6cab62d255ca6cc1080914b4ba2256dc4"
+  },
+  {
+   "letter": "ف",
+   "file": "ف.json",
+   "roots": 362,
+   "bytes": 101944,
+   "sha256": "1c19aad014258da00d056b4800912a6f6a4a02087001450dd0ef6274bb38ae5e"
+  },
+  {
+   "letter": "ق",
+   "file": "ق.json",
+   "roots": 547,
+   "bytes": 166354,
+   "sha256": "ba7a2618ee33127532beeec30cfaef5030ec1b8cb9ecd97f6a656859841636bf"
+  },
+  {
+   "letter": "ك",
+   "file": "ك.json",
+   "roots": 402,
+   "bytes": 115374,
+   "sha256": "cad2db1132ea2e16aa84157152c183eb4581f5b1c99e5f6b064d200f66be67fd"
+  },
+  {
+   "letter": "ل",
+   "file": "ل.json",
+   "roots": 296,
+   "bytes": 68981,
+   "sha256": "4260b13250a746ac002d29e5f41f7beee12ee7dcf3e8766b45992335ef81fa5b"
+  },
+  {
+   "letter": "م",
+   "file": "م.json",
+   "roots": 342,
+   "bytes": 88570,
+   "sha256": "2c480825ac8814aeed11090e81eecb9ecbfd0a15db3c18a8169a1f7b052eb579"
+  },
+  {
+   "letter": "ن",
+   "file": "ن.json",
+   "roots": 439,
+   "bytes": 141305,
+   "sha256": "13b76eab26cbf0eeb6d76ee4ec95524d56c18d86103bcd46a74ebf26904a7937"
+  },
+  {
+   "letter": "ه",
+   "file": "ه.json",
+   "roots": 381,
+   "bytes": 81306,
+   "sha256": "75d5ccddf0723db8484716062cfe15406080ce815f43c8fdcc61958b5b6a3728"
+  },
+  {
+   "letter": "و",
+   "file": "و.json",
+   "roots": 364,
+   "bytes": 95894,
+   "sha256": "74557f6102d5eb853db32392ddcbba5b74d8a0b32b1f54a400f26539d67db34b"
+  },
+  {
+   "letter": "ي",
+   "file": "ي.json",
+   "roots": 72,
+   "bytes": 23202,
+   "sha256": "8ef4e9e6080840de741a9fe72f60d78bc9c06b94470fde95f5017098ff3e9f22"
+  }
+ ]
+}
