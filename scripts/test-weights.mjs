@@ -297,8 +297,8 @@ check(isMostlyLatin('') === false, 'نص فارغ ليس لاتينيًا');
 console.log('\n— اختبار 5: واجهة الأوزان موجودة في index.html —');
 for (const marker of [
   'id="weightsBtn"', 'id="weightsView"', 'function openWeights', 'function loadWeights', 'function renderWeights',
-  "fetch('data/weights.json')", 'weight-card', 'weight-link-btn', 'derivative-group', 'بدون وزن',
-  'weightsList', 'weightsLoading',
+  "fetch('data/patterns.json')", 'weight-card', 'weight-link-btn', 'derivative-group', 'بدون وزن',
+  'weightsList', 'weightsLoading', 'weightsSummary', 'weightsFilter', 'function canonicalPatternName', 'قاعدة الأوزان', 'مصفوفة جذر × وزن',
 ]) {
   check(html.includes(marker), `العلامة «${marker}» موجودة في index.html`);
 }

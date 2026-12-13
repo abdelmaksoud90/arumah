@@ -1668,7 +1668,11 @@ let weightsStats = { weights: 0, with: 0, without: 0, biggest: null, biggestCoun
       ['id="weightsView"', 'عرض صفحة «الأوزان»'],
       ['function openWeights', 'دالة openWeights'],
       ['function loadWeights', 'دالة loadWeights'],
-      ["fetch('data/weights.json')", 'تحميل data/weights.json'],
+      ["fetch('data/patterns.json')", 'تحميل قاعدة الأوزان data/patterns.json كسولًا'],
+      ['function canonicalPatternName', 'توحيد تسمية الوزن المشكولة Phase 12'],
+      ['id="weightsSummary"', 'ملخص قاعدة الأوزان والمصفوفة'],
+      ['id="weightsFilter"', 'تصفية الأوزان'],
+      ['مصفوفة جذر × وزن', 'عرض مصفوفة الجذر × الوزن'],
       ['weight-card', 'بطاقة الوزن'],
       ['weight-examples', 'أمثلة الوزن'],
     ]) {
@@ -2111,8 +2115,8 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     if (sw.includes('data/meanings.json')) {
       errors.push(`${mWhere}: data/meanings.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!sw.includes('arumah-static-v60')) {
-      errors.push(`${mWhere}: Service Worker ليس v60 — لازم v60 بعد Phase 11 (Advanced Morphology)`);
+    if (!sw.includes('arumah-static-v61')) {
+      errors.push(`${mWhere}: Service Worker ليس v61 — لازم v61 بعد Phase 12 (Pattern System)`);
     }
   } catch (e) {
     errors.push(`${mWhere}: تعذّر فحص واجهة المعاني/التوثيق (${e.message})`);
@@ -2335,8 +2339,8 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
     if (swjs.includes('data/analyzer-lemmas.json')) {
       errors.push(`${anWhere}: data/analyzer-lemmas.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!swjs.includes('arumah-static-v60')) {
-      errors.push(`${anWhere}: Service Worker ليس v60 — لازم v60 بعد Phase 11 (Advanced Morphology)`);
+    if (!swjs.includes('arumah-static-v61')) {
+      errors.push(`${anWhere}: Service Worker ليس v61 — لازم v61 بعد Phase 12 (Pattern System)`);
     }
   } catch (e) {
     errors.push(`${anWhere}: تعذّر فحص واجهة/نواة المحلل في index.html (${e.message})`);
@@ -2524,6 +2528,99 @@ let lexicalStats = { lemmas: 0, forms: 0, candidates: 0, confirmed: 0 };
   }
 }
 
+// — قاعدة الأوزان (Phase 12 — PATTERN SYSTEM) —
+// 41 وزنًا قانونيًا مثبتًا من جدول صارم 42؛ «أفعلاء» بلا مثال
+// مثبت فلا بطاقة. كل وزن بمثال/مشتقات/جذور/مصادر، والمصفوفة
+// sparse من روابط Phase 9 فقط، والوظيفة unknown حيث لا معنى
+// عام واحد مؤكد. لا وزن مخترع ولا مثال مولّد.
+let patternStats = { patterns: 0, variants: 0, matrixEntries: 0, matrixRoots: 0, unattested: 0 };
+{
+  const ptWhere = 'قاعدة الأوزان (Phase 12)';
+  try {
+    const pt = JSON.parse(readFileSync(join(__dirname, '..', 'data', 'patterns.json'), 'utf8'));
+    const rootHyphSet = new Set(roots.map((r) => (r.letters || []).join('-')));
+    if (!pt.meta || pt.meta.phase !== 12) errors.push(`${ptWhere}: meta.phase ليس 12`);
+    if (!Array.isArray(pt.patterns) || pt.patterns.length !== 41) {
+      errors.push(`${ptWhere}: الأوزان القانونية ليست 41 (الفعلي: ${Array.isArray(pt.patterns) ? pt.patterns.length : 'ليست مصفوفة'})`);
+    }
+    const seenPatterns = new Set();
+    let lemmaSum = 0, formSum = 0, variantSum = 0;
+    for (const pat of pt.patterns || []) {
+      if (!STRICT_WEIGHTS.includes(pat.name)) errors.push(`${ptWhere}: وزن خارج الجدول الصارم «${pat.name}»`);
+      if (seenPatterns.has(pat.name)) errors.push(`${ptWhere}: وزن مكرر «${pat.name}»`);
+      seenPatterns.add(pat.name);
+      for (const field of ['id','name','template','structure','rootLength','verbForms','pos','semanticFunction','examples','roots','derivedForms','meanings','frequency','productivity','restrictions','exceptions','ambiguity','variants','sources','provenance']) {
+        if (!(field in pat)) errors.push(`${ptWhere}: الوزن «${pat.name}» ينقصه الحقل «${field}»`);
+      }
+      if (!pat.examples?.length || !pat.derivedForms?.length || !pat.roots?.length) {
+        errors.push(`${ptWhere}: الوزن «${pat.name}» بلا مثال/مشتقات/جذور مثبتة`);
+      }
+      if (pat.derivedForms?.length !== pat.frequency?.lemmaCount) {
+        errors.push(`${ptWhere}: مشتقات «${pat.name}» لا تساوي عدد لمّاته`);
+      }
+      if (pat.roots?.length !== pat.frequency?.distinctRoots) {
+        errors.push(`${ptWhere}: جذور «${pat.name}» لا تساوي العدد المميز`);
+      }
+      for (const ex of [...(pat.examples || []), ...(pat.derivedForms || [])]) {
+        if (!rootHyphSet.has(ex.root)) errors.push(`${ptWhere}: مثال «${ex.word}» في «${pat.name}» جذره غير موجود`);
+      }
+      for (const r of pat.roots || []) {
+        if (!rootHyphSet.has(r.root)) errors.push(`${ptWhere}: جذر «${r.root}» في «${pat.name}» غير موجود`);
+      }
+      if (pat.semanticFunction?.value === null && pat.semanticFunction?.status !== 'unknown-ambiguous') {
+        errors.push(`${ptWhere}: وظيفة «${pat.name}» فارغة بلا حالة unknown صريحة`);
+      }
+      if (!pat.sources?.length) errors.push(`${ptWhere}: الوزن «${pat.name}» بلا مصادر`);
+      lemmaSum += pat.frequency?.lemmaCount || 0;
+      formSum += pat.frequency?.formCount || 0;
+      variantSum += pat.variants?.length || 0;
+    }
+    if (lemmaSum !== pt.meta?.lemmasWithPattern || formSum !== pt.meta?.formsWithPattern) {
+      errors.push(`${ptWhere}: مجموع لمّات/صيغ الأوزان لا يطابق meta`);
+    }
+    if (variantSum !== pt.meta?.vocalizedVariants || variantSum !== 31) {
+      errors.push(`${ptWhere}: المتغيرات المشكولة ليست 31 (الفعلي: ${variantSum})`);
+    }
+    if (!Array.isArray(pt.unattestedStrictPatterns) || pt.unattestedStrictPatterns.length !== 1 ||
+        pt.unattestedStrictPatterns[0].name !== 'أفعلاء' ||
+        pt.unattestedStrictPatterns[0].status !== 'unsupported-unattested') {
+      errors.push(`${ptWhere}: الوزن الصارم غير المثبت يجب أن يكون «أفعلاء» وحده موسومًا unsupported-unattested`);
+    }
+    if (seenPatterns.has('أفعلاء')) errors.push(`${ptWhere}: «أفعلاء» غير المثبت دخل الأوزان النشطة`);
+    const entries = pt.matrix?.entries || [];
+    if (entries.length !== pt.matrix?.entryCount || entries.length !== pt.meta?.matrixEntries) {
+      errors.push(`${ptWhere}: عدد إدخالات المصفوفة لا يطابق meta`);
+    }
+    const matrixKeys = new Set();
+    for (const e of entries) {
+      const key = e.root + '|' + e.pattern;
+      if (matrixKeys.has(key)) errors.push(`${ptWhere}: إدخال مصفوفة مكرر ${key}`);
+      matrixKeys.add(key);
+      if (!rootHyphSet.has(e.root)) errors.push(`${ptWhere}: إدخال مصفوفة بجذر غير موجود ${e.root}`);
+      if (!seenPatterns.has(e.pattern)) errors.push(`${ptWhere}: إدخال مصفوفة بوزن غير نشط ${e.pattern}`);
+      if (!e.lemmaCount && !e.formCount) errors.push(`${ptWhere}: إدخال مصفوفة بلا إثبات ${key}`);
+    }
+    const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
+    for (const marker of ["fetch('data/patterns.json')", 'function canonicalPatternName', 'weightsSummary', 'weightsFilter', 'مصفوفة جذر × وزن', 'إنتاجية الإثبات']) {
+      if (!html.includes(marker)) errors.push(`${ptWhere}: علامة «${marker}» مفقودة من index.html`);
+    }
+    const sw = readFileSync(join(__dirname, '..', 'sw.js'), 'utf8');
+    if (sw.includes('data/patterns.json')) {
+      errors.push(`${ptWhere}: data/patterns.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند فتح الأوزان فقط`);
+    }
+    patternStats = {
+      patterns: (pt.patterns || []).length,
+      variants: variantSum,
+      matrixEntries: entries.length,
+      matrixRoots: pt.matrix?.rootCount || 0,
+      unattested: (pt.unattestedStrictPatterns || []).length,
+    };
+  } catch (e) {
+    errors.push(`${ptWhere}: تعذّر فحص data/patterns.json (${e.message})`);
+  }
+}
+
+
 // — التقرير —
 console.log(`فحص جودة البيانات — data/roots.json`);
 console.log(`عدد الجذور المفحوصة: ${roots.length}`);
@@ -2550,5 +2647,6 @@ console.log(`  صياغة الأعداد واتجاه النص: دالة arabicC
 console.log(`  البحث بالجملة: زر «البحث بالجملة» بجانب البحث بالكلمة يفتح خانة كبيرة وتبديل «كل الكلمات» — الفهرس يُبنى مرة واحدة عند أول بحث من data/quran.json (6,236 آية) ويُحفظ في الذاكرة؛ التطبيع للمطابقة فقط في الذاكرة (تشكيل/شدة/وقف/ترقيم تُزال، همزات موحّدة) والنص المعروض والمحفوظ يبقى حرفيًا بالتشكيل؛ كل نتيجة آية بنصها الأصلي والكلمات المطابقة متظللة ومرجعها بصيغة قسم الآيات، وأول 20 آية مع «أظهر المزيد»؛ كل كلمة لها جذر قابلة للضغط عبر المحلل نفسه؛ والكلمة الواحدة تُحوَّل على البحث بالكلمة، والنتيجة الفارغة «مفيش آية فيها الجملة دي» مع اقتراح كلمات أقل.`);
 console.log(`  صفحة الكلمة: هاش #word/<الرسم الحرفي> (تشكيل منزوع، ة محفوظة) — مسار (أ)/(ب)/(د)/(ج) في الصفحة فقط بلا لمس للمحلل أو الأوزان — سطر الصيغ «صيغ من نفس الجذر في المصحف» يظهر دون 5 فقط، وبلا كلمة «الأشيع» إطلاقًا — والعدّ مباشر على نص الآيات من data/quran.json، وأول 20 آية مع «المزيد» — والعدّ صفر يعرض «مش واردة في المصحف بالرسم ده» بلا رقم وبلا رسالة مكررة — والوزن «فعلة (بعد شيل ال)» للكلمات البادئة بـ«ال» حين ينطبق الشرط — وصيغ «صيغ وردت في القرآن» بعدّ 0 نص عادي لا لينك.`);
 console.log(`  قاعدة الكلمات المعجمية (Phase 9): ${lexicalStats.lemmas} لمّة و${lexicalStats.forms} صيغة — كل جذر موجود أو null بتصنيف صريح، وكل رابط لمّة محلول، وكل مصدر مسجل، ورموز قسم الكلام داخل التصنيف الموثّق، وتحويل pos القديمة الأربعين كامل، والمعرّب: ${lexicalStats.confirmed} مؤكد و${lexicalStats.candidates} مرشح كشف بأدلة بلا تأكيد آلي.`);
+console.log(`  قاعدة الأوزان (Phase 12): ${patternStats.patterns} وزنًا قانونيًا مثبتًا و${patternStats.variants} متغيرًا مشكولًا يدويًا — مصفوفة جذر × وزن ${patternStats.matrixEntries} رابطًا مثبتًا على ${patternStats.matrixRoots} جذرًا، و${patternStats.unattested} وزن صارم غير مثبت موسوم بلا بطاقة؛ كل وزن بمثال ومشتقات وجذور ومصادر، والوظيفة unknown حيث لا معنى عام واحد مؤكد.`);
 console.log('✓ صفر أخطاء — الجذور الموثّقة مكتملة: root و gloss، و3 senses (source/text/quote/quoteType) لكل جذر، وكل form مكتمل، وtimeline من 4 محطات (era/meaning/source/quote/quoteType)، وquranCount رقم، ولا حقل فارغ، ولا معنى أو محطة منسوبة لمعجم بدون quote، وكل quoteType قيمته «حرفي» أو «بالمعنى» ولا ادّعاء حرفي بلا نصّ. والجذور الأساسية سليمة البنية (root وletters وkind) بلا أي محتوى مولّد — وquranCount فيها، حيث وُجد، رقم مستورد من «المدوّنة القرآنية».');
 process.exit(0);
