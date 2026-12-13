@@ -2445,6 +2445,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
             التحقق
           </button>
+          <button type="button" class="browse-btn" id="nlpBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"></circle><circle cx="18" cy="6" r="2.5"></circle><circle cx="12" cy="18" r="2.5"></circle><path d="M8 7.5l2.5 8M16 7.5l-2.5 8M8.5 6h7"></path></svg>
+            معالجة اللغة
+          </button>
           <button type="button" class="browse-btn" id="weightsBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M7 7l-2.5 6a2.5 2.5 0 0 0 5 0L7 7z"></path><path d="M17 7l-2.5 6a2.5 2.5 0 0 0 5 0L17 7z"></path></svg>
             الأوزان
@@ -2937,6 +2941,26 @@
         <div id="verificationCriteria"></div>
       </section>
 
+      <section class="corpus-view" id="nlpView" hidden aria-labelledby="nlpTitle">
+        <div class="view-head">
+          <button type="button" class="back-btn" data-go-home>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            رجوع إلى الرئيسية
+          </button>
+        </div>
+        <h2 class="view-title" id="nlpTitle">معالجة اللغة الطبيعية</h2>
+        <p class="view-sub">خط معالجة قواعدي/بياناتي فوق محركات أرومة القائمة — تقطيع وتطبيع واستخراج جذر وردّ إلى اللمّة ووسم أقسام كلام وتحليل صرفي، كل مرحلة بطريقتها ودقتها المقيسة على مدونة المصحف والذهب المسجل. لا نموذج خارجي ولا ذكاء اصطناعي، والقدرات غير المدعومة معلنة صراحة</p>
+        <textarea class="analyzer-input" id="nlpInput" rows="4" placeholder="الصق نصًا عربيًا لترى مراحل المعالجة — مثال: مكتبتي فيها كتاب ومكتوب وكاتب" aria-label="النص المراد معالجته"></textarea>
+        <div class="analyzer-actions">
+          <button type="button" class="download-btn" id="nlpRunBtn">عالج</button>
+        </div>
+        <p class="analyzer-status" id="nlpStatus" hidden>جارٍ تحميل سجل المعالجة…</p>
+        <p class="analyzer-error" id="nlpError" hidden></p>
+        <div id="nlpResult"></div>
+        <div id="nlpStages"></div>
+        <div id="nlpErrors"></div>
+      </section>
+
       <section class="weights-view" id="weightsView" hidden aria-labelledby="weightsTitle">
         <div class="view-head">
           <button type="button" class="back-btn" data-go-home>
@@ -3180,6 +3204,15 @@
         var verificationPathsEl = document.getElementById('verificationPaths');
         var verificationHadithEl = document.getElementById('verificationHadith');
         var verificationCriteriaEl = document.getElementById('verificationCriteria');
+        var nlpView = document.getElementById('nlpView');
+        var nlpBtn = document.getElementById('nlpBtn');
+        var nlpInput = document.getElementById('nlpInput');
+        var nlpRunBtn = document.getElementById('nlpRunBtn');
+        var nlpStatus = document.getElementById('nlpStatus');
+        var nlpError = document.getElementById('nlpError');
+        var nlpResultEl = document.getElementById('nlpResult');
+        var nlpStagesEl = document.getElementById('nlpStages');
+        var nlpErrorsEl = document.getElementById('nlpErrors');
         var compareSelectA = document.getElementById('compareSelectA');
         var compareSelectB = document.getElementById('compareSelectB');
         var compareGrid = document.getElementById('compareGrid');
@@ -3786,6 +3819,7 @@
           corpusView.hidden = view !== corpusView;
           classicalView.hidden = view !== classicalView;
           verificationView.hidden = view !== verificationView;
+          nlpView.hidden = view !== nlpView;
           weightsView.hidden = view !== weightsView;
           docsView.hidden = view !== docsView;
           aboutView.hidden = view !== aboutView;
@@ -6821,7 +6855,7 @@
         }
 
         function anyViewOpen() {
-          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !classicalView.hidden || !verificationView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
+          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !classicalView.hidden || !verificationView.hidden || !nlpView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
         }
 
         /* صفحتا عن المشروع والمصادر */
@@ -11845,6 +11879,101 @@
           });
           verificationCriteriaEl.appendChild(details);
         }
+        /* ——— معالجة اللغة الطبيعية (Phase 23) ——— */
+        /* خط قواعدي/بياناتي فوق المحركات القائمة، كل مرحلة
+           بطريقتها ودقتها المقيسة؛ لا نموذج خارجي ولا ذكاء
+           اصطناعي، وغير المدعوم معلن صراحة. */
+        var nlpIndexPromise = null;
+        var nlpIndexData = null;
+        function loadNlpIndex() {
+          if (nlpIndexData) return Promise.resolve(nlpIndexData);
+          if (nlpIndexPromise) return nlpIndexPromise;
+          nlpIndexPromise = fetch('data/nlp/index.json').then(function (res) {
+            if (!res.ok) throw new Error('nlp index ' + res.status);
+            return res.json();
+          }).then(function (data) {
+            nlpIndexData = data;
+            return data;
+          }).catch(function (err) { nlpIndexPromise = null; throw err; });
+          return nlpIndexPromise;
+        }
+        function openNlp() {
+          showOnly(nlpView);
+          window.scrollTo(0, 0);
+          nlpError.hidden = true;
+          if (nlpIndexData) return;
+          nlpStatus.hidden = false;
+          loadNlpIndex().then(function (data) {
+            nlpStatus.hidden = true;
+            renderNlp(data);
+          }).catch(function () {
+            nlpStatus.hidden = true;
+            nlpError.hidden = false;
+            nlpError.textContent = 'تعذّر تحميل سجل معالجة اللغة — تحقق من الاتصال ثم أعد فتح الصفحة.';
+          });
+        }
+        function nlpStageStatus(s) {
+          return s === 'supported' ? 'مدعومة ومقيسة' : (s === 'partial' ? 'جزئية معلنة' : 'غير مدعومة صراحة');
+        }
+        function renderNlp(data) {
+          var meta = data.meta;
+          nlpStagesEl.innerHTML = '';
+          var panel = el('div', 'corpus-panel');
+          panel.appendChild(el('h3', 'corpus-panel-title', 'مراحل خط المعالجة — الطريقة والدقة المقيسة'));
+          panel.appendChild(el('p', 'corpus-note', meta.declaration));
+          panel.appendChild(corpusTable(['المرحلة', 'الحالة', 'الطريقة'], meta.stages.map(function (s) {
+            return [s.label, nlpStageStatus(s.status), s.method];
+          })));
+          meta.stages.forEach(function (s) {
+            var m = s.measured || {};
+            var parts = [];
+            Object.keys(m).forEach(function (k) {
+              if (k === 'note' || k === 'classCounts') return;
+              parts.push(k + ': ' + (typeof m[k] === 'number' ? corpusNum(m[k]) : m[k]));
+            });
+            panel.appendChild(el('p', 'corpus-note', s.label + ' — ' + parts.join('؛ ') + (m.note ? '. ' + m.note : '')));
+          });
+          nlpStagesEl.appendChild(panel);
+          nlpErrorsEl.innerHTML = '';
+          var ep = el('div', 'corpus-panel');
+          ep.appendChild(el('h3', 'corpus-panel-title', 'أصناف الخطأ المقيسة'));
+          ep.appendChild(corpusTable(['الصنف', 'صيغ مختلفة', 'توكنات'], meta.errorClasses.map(function (e) {
+            return [e.label, corpusNum(e.distinct), e.tokens == null ? 'غير مقيس بالتوكن' : corpusNum(e.tokens)];
+          })));
+          var details = el('details', 'corpus-methods');
+          details.appendChild(el('summary', '', 'الحدود المعلنة'));
+          meta.limitations.forEach(function (t) { details.appendChild(el('p', 'corpus-note', t)); });
+          ep.appendChild(details);
+          nlpErrorsEl.appendChild(ep);
+        }
+        function runNlp() {
+          var text = nlpInput.value || '';
+          nlpError.hidden = true;
+          if (!text.trim()) {
+            nlpError.hidden = false;
+            nlpError.textContent = 'الصق نصًا عربيًا أولًا ثم اضغط «عالج».';
+            return;
+          }
+          var pairs = analyzerTokenize(text);
+          nlpStatus.hidden = false;
+          nlpStatus.textContent = 'جارٍ المعالجة…';
+          loadWordIndex().then(function (index) {
+            nlpStatus.hidden = true;
+            nlpResultEl.innerHTML = '';
+            var panel = el('div', 'corpus-panel');
+            panel.appendChild(el('h3', 'corpus-panel-title', 'مراحل معالجة نصك — الرسم الأصلي كما كتبته'));
+            panel.appendChild(el('p', 'corpus-note', 'التقطيع يحفظ رسمك للعرض؛ التطبيع للمطابقة فقط؛ الجذر من فهرس الكلمات المسجل أو «غير مفهرس» بلا تخمين. للتحليل الصرفي المفصل استخدم «حلّل نص».'));
+            panel.appendChild(corpusTable(['الكلمة كما كتبتها', 'تطبيع المحلل', 'تطبيع الجملة', 'الجذر المفهرس'],
+              pairs.map(function (p) {
+                return [p.orig, p.norm, sentenceNormalize(p.orig), index[p.norm] || 'غير مفهرس'];
+              })));
+            nlpResultEl.appendChild(panel);
+          }).catch(function () {
+            nlpStatus.hidden = true;
+            nlpError.hidden = false;
+            nlpError.textContent = 'تعذّر تحميل فهرس الكلمات — تحقق من الاتصال ثم أعد المحاولة.';
+          });
+        }
         function corpusChips(items, type) {
           var wrap = el('div', 'corpus-chips');
           items.forEach(function (item) {
@@ -13082,6 +13211,8 @@
         corpusBtn.addEventListener('click', openCorpus);
         classicalBtn.addEventListener('click', openClassical);
         verificationBtn.addEventListener('click', openVerification);
+        nlpBtn.addEventListener('click', openNlp);
+        nlpRunBtn.addEventListener('click', runNlp);
         corpusRunBtn.addEventListener('click', runCorpusSearch);
         corpusMoreBtn.addEventListener('click', renderCorpusMore);
         corpusInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') runCorpusSearch(); });
