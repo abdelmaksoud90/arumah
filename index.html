@@ -2491,6 +2491,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7M4 12h10M4 19h7"></path><circle cx="18" cy="5" r="2.2"></circle><circle cx="18" cy="19" r="2.2"></circle><path d="M18 7.2v9.6"></path></svg>
             منشئ الاستعلامات
           </button>
+          <button type="button" class="browse-btn" id="zeroResultBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.8-3.8M8.5 11h5"></path></svg>
+            صفر النتائج
+          </button>
           <button type="button" class="browse-btn" id="weightsBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M7 7l-2.5 6a2.5 2.5 0 0 0 5 0L7 7z"></path><path d="M17 7l-2.5 6a2.5 2.5 0 0 0 5 0L17 7z"></path></svg>
             الأوزان
@@ -3178,6 +3182,28 @@
         <div id="queryBuilderStats"></div>
       </section>
 
+      <section class="corpus-view" id="zeroResultView" hidden aria-labelledby="zeroResultTitle">
+        <div class="view-head">
+          <button type="button" class="back-btn" data-go-home>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            رجوع إلى الرئيسية
+          </button>
+        </div>
+        <h2 class="view-title" id="zeroResultTitle">صفر النتائج واكتشاف البيانات المفقودة</h2>
+        <p class="view-sub">كل بحث بلا نتيجة يدخل اكتشاف البيانات المفقودة: سبب مصنف بقاعدة معلنة — كلمة غير معروفة أو جذر أو كلمة أو معنى أو مصدر مفقود أو نوع شاهد غير مدعوم بعد أو معايير أضيق من البيانات — واقتراحات من سجلات مسجلة فقط ومسارات استرداد، وسجل اكتشاف محلي على جهازك فقط قابل للتصدير والمسح، بلا إرسال وبلا نتيجة مولّدة. الاستعلام الفارغ أو غير الصالح خطأ معلن مستقل، لا صفر نتيجة</p>
+        <input class="analyzer-input" id="zeroResultInput" type="search" placeholder="جرّب كلمة — مثال: كمبيوتر" aria-label="كلمة لفحص صفر النتائج">
+        <div class="analyzer-actions">
+          <button type="button" class="download-btn" id="zeroResultRunBtn">افحص الكلمة</button>
+          <button type="button" class="download-btn" id="zeroResultExportBtn">صدّر سجل الاكتشاف المحلي</button>
+          <button type="button" class="download-btn" id="zeroResultClearBtn">امسح سجل الاكتشاف المحلي</button>
+        </div>
+        <p class="analyzer-status" id="zeroResultStatus" hidden>جارٍ تحميل سجل صفر النتائج…</p>
+        <p class="analyzer-error" id="zeroResultError" hidden></p>
+        <div id="zeroResultResult"></div>
+        <div id="zeroResultStats"></div>
+        <div id="zeroResultLog"></div>
+      </section>
+
       <section class="weights-view" id="weightsView" hidden aria-labelledby="weightsTitle">
         <div class="view-head">
           <button type="button" class="back-btn" data-go-home>
@@ -3526,6 +3552,17 @@
         var queryBuilderError = document.getElementById('queryBuilderError');
         var queryBuilderResultEl = document.getElementById('queryBuilderResult');
         var queryBuilderStatsEl = document.getElementById('queryBuilderStats');
+        var zeroResultView = document.getElementById('zeroResultView');
+        var zeroResultBtn = document.getElementById('zeroResultBtn');
+        var zeroResultInput = document.getElementById('zeroResultInput');
+        var zeroResultRunBtn = document.getElementById('zeroResultRunBtn');
+        var zeroResultExportBtn = document.getElementById('zeroResultExportBtn');
+        var zeroResultClearBtn = document.getElementById('zeroResultClearBtn');
+        var zeroResultStatus = document.getElementById('zeroResultStatus');
+        var zeroResultError = document.getElementById('zeroResultError');
+        var zeroResultResultEl = document.getElementById('zeroResultResult');
+        var zeroResultStatsEl = document.getElementById('zeroResultStats');
+        var zeroResultLogEl = document.getElementById('zeroResultLog');
         var compareSelectA = document.getElementById('compareSelectA');
         var compareSelectB = document.getElementById('compareSelectB');
         var compareGrid = document.getElementById('compareGrid');
@@ -3859,6 +3896,10 @@
               sug.appendChild(b);
             });
             box.appendChild(sug);
+            box.appendChild(zeroResultNote('main', query.trim(),
+              wordIsSingleWord(query) ? 'unknown-word' : 'no-record',
+              wordIsSingleWord(query) ? 'word' : 'word',
+              ['جرّب باحث الجذور أو باحث الكلمات', 'تحقق من الرسم أو قلّل الكلمات']));
             resultsEl.appendChild(box);
             /* §48 — كلمة واحدة: بطاقة جذر الكلمة (F2) تحل محل
                السطر النصي. جملة: صندوق المحلل كما هو بلا أي
@@ -4140,6 +4181,7 @@
           wordFinderView.hidden = view !== wordFinderView;
           advancedSearchView.hidden = view !== advancedSearchView;
           queryBuilderView.hidden = view !== queryBuilderView;
+          zeroResultView.hidden = view !== zeroResultView;
           weightsView.hidden = view !== weightsView;
           docsView.hidden = view !== docsView;
           aboutView.hidden = view !== aboutView;
@@ -7175,7 +7217,7 @@
         }
 
         function anyViewOpen() {
-          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !classicalView.hidden || !verificationView.hidden || !nlpView.hidden || !syntaxView.hidden || !diacView.hidden || !sentAnView.hidden || !rootFinderView.hidden || !wordFinderView.hidden || !advancedSearchView.hidden || !queryBuilderView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
+          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !classicalView.hidden || !verificationView.hidden || !nlpView.hidden || !syntaxView.hidden || !diacView.hidden || !sentAnView.hidden || !rootFinderView.hidden || !wordFinderView.hidden || !advancedSearchView.hidden || !queryBuilderView.hidden || !zeroResultView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
         }
 
         /* صفحتا عن المشروع والمصادر */
@@ -12868,6 +12910,11 @@
               (lex ? ' — تكرار الصيغة المسجل في المدوّنة: ' + corpusNum(lex.frequency) +
                 (lex.firstVerse ? '، أول ورود ' + lex.firstVerse : '') : ' — لا سجل معجمي لهذه الصيغة') +
               '. البدائل كلها معلنة؛ الثقة درجة منهجية لا احتمال إحصائي.'));
+            if (!lex && a.kind === 'unknown') {
+              panel.appendChild(zeroResultNote('root-finder', text,
+                'unknown-word', 'word',
+                ['المجهول بلا جذر قسري', 'جرّب باحث الكلمات بخصائص الحروف']));
+            }
             panel.appendChild(corpusTable(
               ['الترتيب', 'الجذر / النوع', 'اللمّة', 'الوزن', 'قسم الكلام', 'الثقة', 'الحالة'],
               cands.map(function (c) {
@@ -13114,6 +13161,10 @@
             if (!hits.length) {
               panel.appendChild(el('p', 'corpus-note',
                 'لا توجد كلمة مسجلة تطابق هذه المعايير — نتيجة فارغة صادقة بعدد صفر، بلا كلمة مولّدة.'));
+              panel.appendChild(zeroResultNote('word-finder',
+                JSON.stringify(c), c.root ? 'missing-root' : 'filter-too-narrow',
+                c.root ? 'root' : 'word',
+                ['صفّر معيارًا واحدًا ثم أعد البحث', 'جرّب البحث المتقدم بمعايير أوسع']));
             } else {
               panel.appendChild(el('p', 'corpus-note',
                 'صفحة ' + corpusNum(wordFinderPage + 1) + ' من ' + corpusNum(pages) +
@@ -13508,6 +13559,9 @@
               if (!hits.length) {
                 panel.appendChild(el('p', 'corpus-note',
                   'لا توجد نتيجة مسجلة تطابق هذه المعايير — نتيجة فارغة صادقة بعدد صفر، بلا نتيجة مولّدة.'));
+                panel.appendChild(zeroResultNote('advanced', JSON.stringify(c),
+                  zeroReasonAdvanced(c), zeroMissingAdvanced(c),
+                  ['وسّع معيارًا واحدًا ثم أعد البحث', 'جرّب منشئ الاستعلامات بمجموعة «أو»']));
               } else {
                 panel.appendChild(el('p', 'corpus-note',
                   'صفحة ' + corpusNum(advancedSearchPage + 1) + ' من ' + corpusNum(pages) +
@@ -14031,6 +14085,10 @@
               if (!hits.length) {
                 panel.appendChild(el('p', 'corpus-note',
                   'لا توجد نتيجة مسجلة تطابق هذا الاستعلام — نتيجة فارغة صادقة بعدد صفر، بلا نتيجة مولّدة.'));
+                panel.appendChild(zeroResultNote('query-builder',
+                  JSON.stringify(queryBuilderTree), zeroReasonQuery(queryBuilderTree),
+                  zeroMissingQuery(queryBuilderTree),
+                  ['وسّع مجموعة «و» إلى «أو»', 'احذف شرطًا واحدًا ثم أعد التنفيذ']));
               } else {
                 panel.appendChild(el('p', 'corpus-note',
                   'صفحة ' + corpusNum(queryBuilderPage + 1) + ' من ' + corpusNum(pages) +
@@ -14128,6 +14186,328 @@
                     ' لم تُعرض نتيجة.' :
                   'تعذّر إتمام الاستعلام — تحقق من الاتصال ثم حاول مرة أخرى، ولم تُعرض نتيجة ناقصة كأنها كاملة.';
             });
+        }
+        /* ——— صفر النتائج واكتشاف البيانات المفقودة (Phase 31) ——— */
+        /* كل صفر مصنف السبب ويدخل سجل اكتشاف محلي على الجهاز
+           فقط؛ الاقتراحات سجلات مسجلة، ولا نتيجة مولّدة،
+           وسلوك اقتراحات البحث الرئيسي القائم بلا مساس. */
+        var ZERO_REASON_LABELS = {
+          'unknown-word': 'كلمة غير معروفة',
+          'missing-root': 'جذر مفقود من السجل',
+          'missing-word': 'كلمة/صيغة مفقودة من السجل',
+          'missing-meaning': 'معنى مفقود',
+          'missing-source': 'مصدر مفقود',
+          'unsupported-evidence': 'نوع شاهد غير مدعوم بعد — لا مصدر موثق مرخّص بعد',
+          'filter-too-narrow': 'معايير أضيق من البيانات',
+          'no-record': 'لا سجل مطابق'
+        };
+        var ZERO_MISSING_LABELS = { root: 'جذر', word: 'كلمة', meaning: 'معنى', source: 'مصدر' };
+        var ZERO_LOG_KEY = 'arumah-zero-result-log-v1';
+        var ZERO_LOG_CAP = 200;
+        function zeroLogRead() {
+          try {
+            var raw = localStorage.getItem(ZERO_LOG_KEY);
+            var arr = raw ? JSON.parse(raw) : [];
+            return Array.isArray(arr) ? arr : [];
+          } catch (e) { return []; }
+        }
+        function zeroLogAdd(surface, query, reason, missing) {
+          try {
+            var arr = zeroLogRead();
+            arr.push({ surface: surface, query: String(query || '').slice(0, 500),
+              reason: reason, missing: missing, at: new Date().toISOString() });
+            if (arr.length > ZERO_LOG_CAP) arr = arr.slice(arr.length - ZERO_LOG_CAP);
+            localStorage.setItem(ZERO_LOG_KEY, JSON.stringify(arr));
+            return arr.length;
+          } catch (e) { return 0; }
+        }
+        function zeroResultNote(surface, query, reason, missing, recovery) {
+          var n = zeroLogAdd(surface, query, reason, missing);
+          var box = el('div', 'corpus-note');
+          box.appendChild(el('p', 'corpus-line',
+            'اكتشاف البيانات المفقودة: السبب «' + (ZERO_REASON_LABELS[reason] || reason) +
+            '» — المفقود المرشح: ' + (ZERO_MISSING_LABELS[missing] || missing) +
+            '. سُجل الصفر في سجل الاكتشاف المحلي على جهازك فقط (' +
+            corpusNum(n) + ' قيدًا، بلا إرسال)، ولا يدخل أي جذر أو كلمة أو معنى بلا مصدر مراجع.'));
+          (recovery || []).forEach(function (t) {
+            box.appendChild(el('p', 'corpus-line', 'استرداد: ' + t));
+          });
+          var openBtn = el('button', 'analyzer-fallback-btn', 'افتح صفر النتائج واكتشاف البيانات المفقودة');
+          openBtn.type = 'button';
+          openBtn.addEventListener('click', openZeroResult);
+          box.appendChild(openBtn);
+          return box;
+        }
+        function zeroReasonAdvanced(c) {
+          if (['hadith', 'poetry', 'prose', 'inscription'].indexOf(c.evidence) >= 0) {
+            return 'unsupported-evidence';
+          }
+          if (c.root && c.dictionary) return 'missing-source';
+          if (c.query && c.scope === 'meaning') return 'missing-meaning';
+          if (c.root) return 'missing-root';
+          if (c.query && (c.scope === 'word' || c.scope === 'lemma')) return 'missing-word';
+          var active = [c.query, c.type, c.pattern, c.pos, c.lexicalClass, c.source,
+            c.dictionary, c.evidence, c.field, c.period, c.freqBand, c.verse,
+            c.verseRef, c.meaning].filter(Boolean).length;
+          return active >= 2 ? 'filter-too-narrow' : 'no-record';
+        }
+        function zeroMissingAdvanced(c) {
+          var r = zeroReasonAdvanced(c);
+          if (r === 'unsupported-evidence' || r === 'missing-source') return 'source';
+          if (r === 'missing-meaning') return 'meaning';
+          if (r === 'missing-root') return 'root';
+          return 'word';
+        }
+        function zeroTreeHas(node, pred) {
+          if (!node) return false;
+          if (node.kind === 'condition') return pred(node);
+          return (node.children || []).some(function (ch) { return zeroTreeHas(ch, pred); });
+        }
+        function zeroReasonQuery(tree) {
+          if (zeroTreeHas(tree, function (c) {
+            return c.field === 'evidence' &&
+              ['hadith', 'poetry', 'prose', 'inscription'].indexOf(c.value) >= 0 && !c.not;
+          })) return 'unsupported-evidence';
+          if (zeroTreeHas(tree, function (c) { return c.field === 'root' && !c.not; })) {
+            return 'missing-root';
+          }
+          if (zeroTreeHas(tree, function (c) {
+            return c.field === 'text' && c.scope === 'meaning' && !c.not;
+          })) return 'missing-meaning';
+          return 'filter-too-narrow';
+        }
+        function zeroMissingQuery(tree) {
+          var r = zeroReasonQuery(tree);
+          if (r === 'unsupported-evidence') return 'source';
+          if (r === 'missing-root') return 'root';
+          if (r === 'missing-meaning') return 'meaning';
+          return 'word';
+        }
+        var zeroResultMeta = null;
+        var zeroResultPromise = null;
+        function loadZeroResult() {
+          if (zeroResultMeta) return Promise.resolve(zeroResultMeta);
+          if (zeroResultPromise) return zeroResultPromise;
+          zeroResultPromise = fetch('data/zero-result/index.json').then(function (res) {
+            if (!res.ok) throw new Error('zero result ' + res.status);
+            return res.json();
+          }).then(function (data) {
+            zeroResultMeta = data.meta;
+            return zeroResultMeta;
+          }).catch(function (err) { zeroResultPromise = null; throw err; });
+          return zeroResultPromise;
+        }
+        function renderZeroLog() {
+          var arr = zeroLogRead();
+          zeroResultLogEl.innerHTML = '';
+          var panel = el('div', 'corpus-panel');
+          panel.appendChild(el('h3', 'corpus-panel-title',
+            'سجل الاكتشاف المحلي — ' + corpusNum(arr.length) + ' قيدًا على هذا الجهاز فقط'));
+          if (!arr.length) {
+            panel.appendChild(el('p', 'corpus-note',
+              'لا قيود بعد — أي بحث بلا نتيجة في أسطح أرومة سيُسجل هنا محليًا.'));
+          } else {
+            panel.appendChild(corpusTable(['الوقت', 'السطح', 'الاستعلام', 'السبب', 'المفقود'],
+              arr.slice(-50).reverse().map(function (x) {
+                return [x.at, x.surface, x.query,
+                  ZERO_REASON_LABELS[x.reason] || x.reason,
+                  ZERO_MISSING_LABELS[x.missing] || x.missing];
+              })));
+            if (arr.length > 50) {
+              panel.appendChild(el('p', 'corpus-note',
+                'يعرض أحدث 50 من ' + corpusNum(arr.length) +
+                ' — التصدير يشمل الكل، والسقف المحلي ' + corpusNum(ZERO_LOG_CAP) + ' قيدًا.'));
+            }
+          }
+          zeroResultLogEl.appendChild(panel);
+        }
+        function exportZeroLog() {
+          var blob = new Blob([JSON.stringify(zeroLogRead(), null, 1)],
+            { type: 'application/json' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'arumah-zero-result-log.json';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        }
+        function clearZeroLog() {
+          try { localStorage.removeItem(ZERO_LOG_KEY); } catch (e) { /* بلا تخزين */ }
+          renderZeroLog();
+        }
+        function renderZeroStats(meta) {
+          var inv = meta.inventory;
+          zeroResultStatsEl.innerHTML = '';
+          var panel = el('div', 'corpus-panel');
+          panel.appendChild(el('h3', 'corpus-panel-title', 'سجل صفر النتائج — الفجوات المقيسة'));
+          panel.appendChild(el('p', 'corpus-note', meta.declaration));
+          panel.appendChild(el('p', 'corpus-note', meta.method));
+          panel.appendChild(el('p', 'corpus-note', 'طريقة الاقتراحات: ' + meta.suggestionMethod));
+          panel.appendChild(corpusTable(['البند', 'المقيس'], [
+            ['سجلات مسجلة / جذور / لمّات / صيغ',
+              corpusNum(inv.records) + ' / ' + corpusNum(inv.roots) + ' / ' +
+              corpusNum(inv.lemmas) + ' / ' + corpusNum(inv.forms)],
+            ['بمعنى مسجل / بلا معنى مسجل',
+              corpusNum(inv.withMeaning) + ' / ' + corpusNum(inv.withoutMeaning)],
+            ['جذور بملخص معنى / بلا ملخص معنى',
+              corpusNum(inv.rootsWithMeaningSummary) + ' / ' +
+              corpusNum(inv.rootsWithoutMeaningSummary)],
+            ['جذور بمقتطف معجمي / جذور عارية بلا مقتطف',
+              corpusNum(inv.rootsWithDictionary) + ' / ' + corpusNum(inv.bareRoots) +
+              ' (' + inv.bareRootList.join('، ') + ')'],
+            ['شواهد قرآنية / معجمية / حديثية / شعرية / نثرية / نقشية',
+              corpusNum(inv.evidenceByType.quran) + ' / ' +
+              corpusNum(inv.evidenceByType.dictionary) + ' / ' +
+              corpusNum(inv.evidenceByType.hadith) + ' / ' +
+              corpusNum(inv.evidenceByType.poetry) + ' / ' +
+              corpusNum(inv.evidenceByType.prose) + ' / ' +
+              corpusNum(inv.evidenceByType.inscription)],
+            ['حالات صفر معلنة / أسطح / اقتراحات مسجلة',
+              corpusNum(inv.declaredCases) + ' / ' + corpusNum(inv.surfaces) +
+              ' / ' + corpusNum(inv.suggestionTotal)],
+            ['ذهب المحلل / التغطية',
+              corpusNum(inv.gold.correctDistinct) + '/' +
+              corpusNum(inv.gold.coveredDistinct) + ' — ' +
+              corpusNum(inv.coveragePct) + '%']
+          ]));
+          panel.appendChild(corpusTable(['السبب', 'القاعدة المعلنة'],
+            meta.reasons.map(function (r) { return [r.label, r.rule]; })));
+          panel.appendChild(corpusTable(['القدرة', 'الحالة', 'الطريقة'],
+            meta.features.map(function (f) {
+              return [f.label, syntaxStatusLabel(f.status), f.method];
+            })));
+          panel.appendChild(el('h4', 'corpus-card-title', 'حالات الصفر المعلنة المقيسة'));
+          panel.appendChild(corpusTable(
+            ['السطح', 'الحالة', 'السبب', 'المفقود', 'أجزاء موجبة', 'اقتراحات مسجلة', 'الاسترداد'],
+            meta.cases.map(function (c) {
+              return [c.surface, c.label, ZERO_REASON_LABELS[c.reason] || c.reason,
+                ZERO_MISSING_LABELS[c.missing] || c.missing,
+                c.parts.map(function (x) {
+                  return x.label + ' ' + corpusNum(x.count);
+                }).join('؛ ') || '—',
+                c.suggestions.map(function (x) {
+                  return x.text + ' (مسافة ' + corpusNum(x.distance) + ')';
+                }).join('، ') || 'لا اقتراح مسجل ضمن المسافة المعلنة',
+                c.recovery.join('؛ ')];
+            })));
+          var details = el('details', 'corpus-methods');
+          details.appendChild(el('summary', '', 'الحدود المعلنة ومعايير الدخول'));
+          meta.limitations.forEach(function (t) {
+            details.appendChild(el('p', 'corpus-note', t));
+          });
+          meta.entryCriteria.forEach(function (t) {
+            details.appendChild(el('p', 'corpus-line', t));
+          });
+          panel.appendChild(details);
+          zeroResultStatsEl.appendChild(panel);
+        }
+        function openZeroResult() {
+          showOnly(zeroResultView);
+          window.scrollTo(0, 0);
+          zeroResultError.hidden = true;
+          renderZeroLog();
+          if (zeroResultMeta) return;
+          zeroResultStatus.hidden = false;
+          loadZeroResult().then(function (meta) {
+            zeroResultStatus.hidden = true;
+            renderZeroStats(meta);
+          }).catch(function () {
+            zeroResultStatus.hidden = true;
+            zeroResultError.hidden = false;
+            zeroResultError.textContent =
+              'تعذّر تحميل سجل صفر النتائج — تحقق من الاتصال ثم أعد فتح الصفحة.';
+          });
+        }
+        function zeroLev(a, b) {
+          var x = Array.from(a), y = Array.from(b);
+          var prev = [0].concat(y.map(function (_, j) { return j + 1; }));
+          for (var i = 1; i <= x.length; i++) {
+            var cur = [i];
+            for (var j = 1; j <= y.length; j++) {
+              cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1,
+                prev[j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1));
+            }
+            prev = cur;
+          }
+          return prev[y.length];
+        }
+        function runZeroResult() {
+          var text = (zeroResultInput.value || '').trim();
+          zeroResultError.hidden = true;
+          if (!text) {
+            zeroResultError.hidden = false;
+            zeroResultError.textContent =
+              'اكتب كلمة أولًا — الإدخال الفارغ خطأ معلن، لا صفر نتيجة.';
+            return;
+          }
+          zeroResultStatus.hidden = false;
+          zeroResultStatus.textContent = 'جارٍ فحص الكلمة في السجلات المسجلة…';
+          Promise.all([loadZeroResult(), loadAdvancedSearch()]).then(function (loaded) {
+            zeroResultStatus.hidden = true;
+            if (!zeroResultStatsEl.innerHTML) renderZeroStats(loaded[0]);
+            var q = compact(text);
+            var hits = advancedSearchDecoded.filter(function (r) {
+              return compact(r.display) === q || compact(r.lemma || '') === q ||
+                compact(r.root || '') === q;
+            });
+            zeroResultResultEl.innerHTML = '';
+            var panel = el('div', 'corpus-panel');
+            panel.appendChild(el('h3', 'corpus-panel-title', 'فحص «' + text + '»'));
+            if (hits.length) {
+              panel.appendChild(el('p', 'corpus-note',
+                'وُجد ' + corpusNum(hits.length) +
+                ' سجل مسجل بهذا الرسم أو اللمّة أو الجذر — ليست حالة صفر.'));
+              panel.appendChild(corpusTable(['السجل', 'النوع', 'الجذر', 'الوزن', 'التكرار'],
+                hits.slice(0, 50).map(function (r) {
+                  return [r.display, r.type, r.root || 'بلا جذر مسجل',
+                    r.pattern || 'غير مسجل',
+                    r.frequency == null ? 'غير مسجل' : corpusNum(r.frequency)];
+                })));
+            } else {
+              var maxDist = Array.from(q).length >= 8 ? 3 : 2;
+              var seen = {};
+              var sug = [];
+              advancedSearchDecoded.forEach(function (r) {
+                [r.display, r.root].forEach(function (cand) {
+                  if (!cand) return;
+                  var c = compact(cand);
+                  if (!c || Math.abs(Array.from(c).length - Array.from(q).length) > maxDist) return;
+                  var dist = zeroLev(q, c);
+                  if (!dist || dist > maxDist) return;
+                  var key = cand + '|' + (r.root || '');
+                  if (!seen[key] || dist < seen[key].distance) {
+                    seen[key] = { text: cand, root: r.root, distance: dist,
+                      frequency: r.frequency, id: r.id };
+                  }
+                });
+              });
+              sug = Object.keys(seen).map(function (k) { return seen[k]; })
+                .sort(function (a, b) {
+                  return a.distance - b.distance ||
+                    (b.frequency || 0) - (a.frequency || 0) ||
+                    a.text.localeCompare(b.text, 'ar') ||
+                    (a.id < b.id ? -1 : 1);
+                }).slice(0, 5);
+              panel.appendChild(zeroResultNote('zero-result', text,
+                'unknown-word', 'word',
+                ['جرّب باحث الجذور — المجهول بلا جذر قسري',
+                  'جرّب باحث الكلمات بخصائص الحروف']));
+              panel.appendChild(el('p', 'corpus-note', sug.length
+                ? 'أقرب سجلات مسجلة بمسافة تحرير معلنة: ' + sug.map(function (x) {
+                    return x.text + ' (مسافة ' + corpusNum(x.distance) +
+                      (x.root ? '، جذر ' + x.root : '') + ')';
+                  }).join('، ') + ' — قرب رسمي فقط، لا صلة دلالية مدعاة.'
+                : 'لا اقتراح مسجل ضمن مسافة التحرير المعلنة — بلا اقتراح مولّد.'));
+              renderZeroLog();
+            }
+            zeroResultResultEl.appendChild(panel);
+          }).catch(function () {
+            zeroResultStatus.hidden = true;
+            zeroResultError.hidden = false;
+            zeroResultError.textContent =
+              'تعذّر إتمام الفحص — تحقق من الاتصال ثم حاول مرة أخرى.';
+          });
         }
         function corpusChips(items, type) {
           var wrap = el('div', 'corpus-chips');
@@ -14391,6 +14771,9 @@
                   (corpusAllWords.checked ? 'فيها كل كلمات الجملة بأي ترتيب.' : 'تطابق الجملة بالترتيب.')
                 : 'مفيش آية فيها الجملة دي في مدونة المصحف.'));
             if (results.length) panel.appendChild(corpusVerseList(results, null));
+            else panel.appendChild(zeroResultNote('sentence', query,
+              'no-record', 'word',
+              ['قلّل كلمات الجملة', 'جرّب كلمة واحدة في البحث الرئيسي']));
           });
         }
 
@@ -15380,6 +15763,11 @@
         wordFinderResetBtn.addEventListener('click', resetWordFinder);
         advancedSearchBtn.addEventListener('click', openAdvancedSearch);
         queryBuilderBtn.addEventListener('click', openQueryBuilder);
+        zeroResultBtn.addEventListener('click', openZeroResult);
+        zeroResultRunBtn.addEventListener('click', runZeroResult);
+        zeroResultInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') runZeroResult(); });
+        zeroResultExportBtn.addEventListener('click', exportZeroLog);
+        zeroResultClearBtn.addEventListener('click', clearZeroLog);
         queryBuilderRunBtn.addEventListener('click', function () { runQueryBuilder(0); });
         queryBuilderExampleBtn.addEventListener('click', function () {
           queryBuilderTree = qbDefaultTree(); qbRenderTree(); qbSyncHash(); runQueryBuilder(0);

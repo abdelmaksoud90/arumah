@@ -43,7 +43,7 @@ for (const marker of ['rootFinderView', 'rootFinderBtn', 'function openRootFinde
 }
 check('SW v77 both, root-finder not precached', ['sw.js', 'assets/sw.js'].every((f) => {
   const sw = fs.readFileSync(path.join(root, f), 'utf8');
-  return sw.includes('arumah-static-v79') && !sw.includes('data/root-finder');
+  return sw.includes('arumah-static-v80') && !sw.includes('data/root-finder');
 }));
 check('gold recorded', meta.accuracy.gold.correctDistinct === 14529 &&
   meta.accuracy.gold.coveredDistinct === 14544 &&
