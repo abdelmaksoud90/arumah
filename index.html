@@ -2437,6 +2437,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="3"></ellipse><path d="M5 5v14c0 1.7 3.1 3 7 3s7-1.3 7-3V5"></path><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"></path></svg>
             المدونات
           </button>
+          <button type="button" class="browse-btn" id="classicalBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            النصوص الكلاسيكية
+          </button>
           <button type="button" class="browse-btn" id="weightsBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"></path><path d="M5 7h14"></path><path d="M7 7l-2.5 6a2.5 2.5 0 0 0 5 0L7 7z"></path><path d="M17 7l-2.5 6a2.5 2.5 0 0 0 5 0L17 7z"></path></svg>
             الأوزان
@@ -2895,6 +2899,23 @@
         <div id="corpusMethods"></div>
       </section>
 
+      <section class="corpus-view" id="classicalView" hidden aria-labelledby="classicalTitle">
+        <div class="view-head">
+          <button type="button" class="back-btn" data-go-home>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            رجوع إلى الرئيسية
+          </button>
+        </div>
+        <h2 class="view-title" id="classicalTitle">النصوص الكلاسيكية</h2>
+        <p class="view-sub">سجل فئات النصوص الكلاسيكية بما على القرص فعلًا: المصحف بمدونته الخاصة، ومقتطفات المعاجم التسعة بوصفها مقتطفات لا نصوصًا كاملة، وباقي الفئات فارغة صريحة حتى يدخل مصدر موثق مرخّص — لا يُنسب أي نص بدون تحقق</p>
+        <p class="analyzer-status" id="classicalStatus" hidden>جارٍ تحميل سجل النصوص الكلاسيكية…</p>
+        <p class="analyzer-error" id="classicalError" hidden></p>
+        <div id="classicalRegistry"></div>
+        <div id="classicalBooks"></div>
+        <div id="classicalClaimed"></div>
+        <div id="classicalCriteria"></div>
+      </section>
+
       <section class="weights-view" id="weightsView" hidden aria-labelledby="weightsTitle">
         <div class="view-head">
           <button type="button" class="back-btn" data-go-home>
@@ -3122,6 +3143,14 @@
         var corpusMoreBtn = document.getElementById('corpusMoreBtn');
         var corpusFrequencyEl = document.getElementById('corpusFrequency');
         var corpusMethodsEl = document.getElementById('corpusMethods');
+        var classicalView = document.getElementById('classicalView');
+        var classicalBtn = document.getElementById('classicalBtn');
+        var classicalStatus = document.getElementById('classicalStatus');
+        var classicalError = document.getElementById('classicalError');
+        var classicalRegistryEl = document.getElementById('classicalRegistry');
+        var classicalBooksEl = document.getElementById('classicalBooks');
+        var classicalClaimedEl = document.getElementById('classicalClaimed');
+        var classicalCriteriaEl = document.getElementById('classicalCriteria');
         var compareSelectA = document.getElementById('compareSelectA');
         var compareSelectB = document.getElementById('compareSelectB');
         var compareGrid = document.getElementById('compareGrid');
@@ -3726,6 +3755,7 @@
           analyzerView.hidden = view !== analyzerView;
           sentenceView.hidden = view !== sentenceView;
           corpusView.hidden = view !== corpusView;
+          classicalView.hidden = view !== classicalView;
           weightsView.hidden = view !== weightsView;
           docsView.hidden = view !== docsView;
           aboutView.hidden = view !== aboutView;
@@ -6761,7 +6791,7 @@
         }
 
         function anyViewOpen() {
-          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
+          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !classicalView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
         }
 
         /* صفحتا عن المشروع والمصادر */
@@ -11589,6 +11619,103 @@
           });
           corpusMethodsEl.appendChild(details);
         }
+
+        /* ——— النصوص الكلاسيكية (Phase 21) ——— */
+        /* سجل فئات كسول: لا يُجلب إلا عند فتح الصفحة. الحاضر
+           على القرص فقط: المصحف بمدونته الخاصة ومقتطفات
+           المعاجم بوصفها مقتطفات لا نصوصًا كاملة؛ وباقي
+           الفئات فارغة صريحة بقاعدة دخولها. لا نص منسوب
+           بدون مصدر وموضع ووسم. */
+        var classicalIndexPromise = null;
+        var classicalIndexData = null;
+        function loadClassicalIndex() {
+          if (classicalIndexData) return Promise.resolve(classicalIndexData);
+          if (classicalIndexPromise) return classicalIndexPromise;
+          classicalIndexPromise = fetch('data/classical/index.json').then(function (res) {
+            if (!res.ok) throw new Error('classical index ' + res.status);
+            return res.json();
+          }).then(function (data) {
+            classicalIndexData = data;
+            return data;
+          }).catch(function (err) { classicalIndexPromise = null; throw err; });
+          return classicalIndexPromise;
+        }
+        function openClassical() {
+          showOnly(classicalView);
+          window.scrollTo(0, 0);
+          classicalError.hidden = true;
+          if (classicalIndexData) return;
+          classicalStatus.hidden = false;
+          loadClassicalIndex().then(function (data) {
+            classicalStatus.hidden = true;
+            renderClassical(data);
+          }).catch(function () {
+            classicalStatus.hidden = true;
+            classicalError.hidden = false;
+            classicalError.textContent = 'تعذّر تحميل سجل النصوص الكلاسيكية — تحقق من الاتصال ثم أعد فتح الصفحة.';
+          });
+        }
+        function renderClassical(data) {
+          var meta = data.meta;
+          classicalRegistryEl.innerHTML = '';
+          var grid = el('div', 'corpus-grid');
+          meta.categories.forEach(function (c) {
+            var empty = c.status.indexOf('unsupported') === 0;
+            var card = el('article', 'corpus-card' + (empty ? ' is-empty' : ''));
+            card.appendChild(el('h3', 'corpus-card-title', c.label));
+            card.appendChild(el('p', 'corpus-line', c.statusLabel));
+            (c.texts || []).forEach(function (t) {
+              card.appendChild(el('p', 'corpus-line', t.title));
+              if (t.size) card.appendChild(el('p', 'corpus-line', corpusSizeLine(t.size)));
+              if (t.attribution) card.appendChild(el('p', 'corpus-note', 'النسبة: ' + t.attribution));
+              if (t.readingSearch) card.appendChild(el('p', 'corpus-note', t.readingSearch));
+              if (t.periodNote) card.appendChild(el('p', 'corpus-note', t.periodNote));
+            });
+            if (c.size) card.appendChild(el('p', 'corpus-line', corpusSizeLine(c.size)));
+            if (c.attribution) card.appendChild(el('p', 'corpus-note', 'النسبة: ' + c.attribution));
+            if (c.readingSearch) card.appendChild(el('p', 'corpus-note', c.readingSearch));
+            card.appendChild(el('p', 'corpus-note', 'الترخيص: ' + c.licenseStatus));
+            if (c.note) card.appendChild(el('p', 'corpus-note', c.note));
+            if (c.reason) card.appendChild(el('p', 'corpus-note', c.reason));
+            if (c.entryRule) card.appendChild(el('p', 'corpus-note', 'قاعدة الدخول: ' + c.entryRule));
+            grid.appendChild(card);
+          });
+          classicalRegistryEl.appendChild(grid);
+
+          classicalBooksEl.innerHTML = '';
+          var dictCat = null;
+          meta.categories.forEach(function (c) { if (c.books) dictCat = c; });
+          if (dictCat) {
+            var panel = el('div', 'corpus-panel');
+            panel.appendChild(el('h3', 'corpus-panel-title', 'كتب المقتطفات التسعة — مقتطفات لا نصوص كاملة'));
+            panel.appendChild(corpusTable(['الكتاب', 'المؤلف', 'وفاة المؤلف', 'المداخل', 'الجذور', 'الطبعة/المجلد/الصفحة'],
+              dictCat.books.map(function (b) {
+                return [b.short, b.author, b.authorDeath || 'غير مؤرخ في سجل المصادر',
+                  corpusNum(b.entries), corpusNum(b.roots), 'غير مسجلة'];
+              })));
+            classicalBooksEl.appendChild(panel);
+          }
+
+          classicalClaimedEl.innerHTML = '';
+          var claimedPanel = el('div', 'corpus-panel');
+          claimedPanel.appendChild(el('h3', 'corpus-panel-title', 'مصادر مدّعاة في الواجهة بلا سجلات مستوردة'));
+          meta.claimedReferences.forEach(function (r) {
+            claimedPanel.appendChild(el('p', 'corpus-line', r.label + ' — ' + r.licenseStatus));
+            claimedPanel.appendChild(el('p', 'corpus-note', r.note));
+          });
+          classicalClaimedEl.appendChild(claimedPanel);
+
+          classicalCriteriaEl.innerHTML = '';
+          var details = el('details', 'corpus-methods');
+          details.appendChild(el('summary', '', 'معايير دخول أي نص كلاسيكي جديد والحدود المعلنة'));
+          meta.importCriteria.forEach(function (t) {
+            details.appendChild(el('p', 'corpus-line', t));
+          });
+          meta.limitations.forEach(function (t) {
+            details.appendChild(el('p', 'corpus-note', t));
+          });
+          classicalCriteriaEl.appendChild(details);
+        }
         function corpusChips(items, type) {
           var wrap = el('div', 'corpus-chips');
           items.forEach(function (item) {
@@ -12417,6 +12544,7 @@
           if (!analyzerView.hidden) return analyzerView;
           if (!sentenceView.hidden) return sentenceView;
           if (!corpusView.hidden) return corpusView;
+          if (!classicalView.hidden) return classicalView;
           if (!browseView.hidden) return browseView;
           if (!letterView.hidden) return letterView;
           if (!compareView.hidden) return compareView;
@@ -12823,6 +12951,7 @@
         analyzerRunBtn.addEventListener('click', runAnalysis);
         sentenceBtn.addEventListener('click', openSentence);
         corpusBtn.addEventListener('click', openCorpus);
+        classicalBtn.addEventListener('click', openClassical);
         corpusRunBtn.addEventListener('click', runCorpusSearch);
         corpusMoreBtn.addEventListener('click', renderCorpusMore);
         corpusInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') runCorpusSearch(); });
