@@ -53,6 +53,8 @@ import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
+import { VARIANT_BY_KEY } from './root-variants.mjs'; // Phase 7 Batch B: final-weak variant links
+
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const projectRoot = join(__dirname, '..');
@@ -285,9 +287,16 @@ let noOurMatch = 0;
 for (const [bw, keySet] of byBuckwalter) {
   const hyphenated = buckwalterToArabic.get(bw);
   if (!hyphenated) { noMapping++; continue; } // باكوالتر بلا مقابل عربي: لا تخمين
-  const ours = oursByKey.get(normalizeArabic(hyphenated.replace(/-/g, '')));
+  const key = normalizeArabic(hyphenated.replace(/-/g, ''));
+  let ours = oursByKey.get(key);
+  if (!ours && VARIANT_BY_KEY.has(key)) {
+    // Phase 7 Batch B: صيغة خلافية بحرف ضعيف أخير — آياتها تُربط
+    // بالجذر الموجود (root-variants.mjs) باتحاد المجموعات.
+    ours = { hyphenated: VARIANT_BY_KEY.get(key) };
+  }
   if (!ours) { noOurMatch++; continue; } // جذر قرآني بلا مقابل عندنا: يبقى خارج الفهرس
-  byRoot[ours.hyphenated] = [...keySet].sort(compareVerseKeys);
+  const merged = new Set([...(byRoot[ours.hyphenated] || []), ...keySet]);
+  byRoot[ours.hyphenated] = [...merged].sort(compareVerseKeys);
 }
 const byRootSorted = {};
 for (const k of Object.keys(byRoot).sort()) byRootSorted[k] = byRoot[k];
@@ -325,7 +334,11 @@ const EXPECTED = {
   verses: 6236,
   wordsWithRoot: 49967,
   distinctRoots: 1642,
-  indexedRoots: 1589,
+  // Phase 7 — Root Expansion (2026-12-13): Batch A +7 جذور قرآنية
+  // جديدة فالمفهرَس 1,596، وBatch B ربط 35 صيغة خلافية بجذورها
+  // الموجودة (+28 جذرًا لم يكن له آيات) فالمفهرَس 1,624. الباقي
+  // خارج الفهرس 11 = خلافان محتجزان + 9 فروق نسبة.
+  indexedRoots: 1624,
 };
 const EXPECTED_ROOTS = { 'ك-ت-ب': 279, 'ع-ل-م': 728, 'ح-ك-م': 189, 'ر-ح-م': 313 };
 const EXPECTED_KTB_FIRST5 = ['2:2', '2:44', '2:53', '2:78', '2:79'];

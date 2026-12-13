@@ -33,6 +33,8 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
 import { strictReverseWeight, STRICT_WEIGHTS, MANDATORY_TESTS } from './strict-weights.mjs';
+import { VARIANT_BY_KEY } from './root-variants.mjs'; // Phase 7 Batch B
+
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const dataPath = join(__dirname, '..', 'data', 'roots.json');
@@ -198,6 +200,23 @@ roots.forEach((entry, i) => {
       if (f in entry && !(Array.isArray(entry[f]) && entry[f].length === 0)) {
         errors.push(`${where}: جذر أساسي يحمل «${f}» غير فارغ — ممنوع توليد محتوى للجذور الأساسية؛ يبقى الحقل فارغًا حتى التوثيق من المعاجم`);
       }
+    });
+    // Phase 7: سجلات الصيغ الخلافية وملاحظات النسبة — كل سجل
+    // بصيغة وعدد ومصادر وملاحظة، والصيغة ليست جذرًا مسجلًا.
+    ['variants', 'attributionNotes'].forEach((f) => {
+      if (!(f in entry)) return;
+      if (!Array.isArray(entry[f])) {
+        errors.push(`${where}: الحقل «${f}» يجب أن يكون مصفوفة`);
+        return;
+      }
+      entry[f].forEach((rec, j) => {
+        if (!rec || typeof rec.form !== 'string' || !rec.form ||
+            typeof rec.tokens !== 'number' || rec.tokens < 1 ||
+            !rec.sources || typeof rec.sources.corpus !== 'string' || !rec.sources.corpus ||
+            typeof rec.note !== 'string' || !rec.note) {
+          errors.push(`${where}: سجل ${f}[${j}] ناقص (form/tokens/sources.corpus/note لازمة كلها)`);
+        }
+      });
     });
     return;
   }
@@ -902,7 +921,8 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
       if (!bw0) continue;
       const hyph0 = bwToAr.get(bw0);
       if (!hyph0) continue;
-      const arumah0 = keyToHyphenated.get(dvNormalize(hyph0).replace(/[-\s]/g, ''));
+      const key0 = dvNormalize(hyph0).replace(/[-\s]/g, '');
+      const arumah0 = keyToHyphenated.get(key0) || VARIANT_BY_KEY.get(key0);
       if (arumah0) preMatched.add(arumah0);
     }
     for (let i = 1; i < lemRows.length; i++) {
@@ -918,7 +938,8 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
       }
       const hyph = bwToAr.get(bw);
       if (!hyph) continue;
-      const arumahHyph = keyToHyphenated.get(dvNormalize(hyph).replace(/[-\s]/g, ''));
+      const rootKey = dvNormalize(hyph).replace(/[-\s]/g, '');
+      const arumahHyph = keyToHyphenated.get(rootKey) || VARIANT_BY_KEY.get(rootKey);
       if (!arumahHyph) continue;
       const word = converted.word;
       if (word === '') {
@@ -1002,11 +1023,11 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
       if (meta.totalSourceRoots !== 1642) {
         errors.push(`${dvWhere}: meta.totalSourceRoots هو ${meta.totalSourceRoots} — المتوقع 1,642 جذر مصدر`);
       }
-      if (meta.matchedRoots !== 1584) {
-        errors.push(`${dvWhere}: meta.matchedRoots هو ${meta.matchedRoots} — المتوقع 1,584 جذرًا مطابَقًا`);
+      if (meta.matchedRoots !== 1619) {
+        errors.push(`${dvWhere}: meta.matchedRoots هو ${meta.matchedRoots} — المتوقع 1,619 جذرًا مطابَقًا`);
       }
-      if (meta.totalLemmas !== 4119) {
-        errors.push(`${dvWhere}: meta.totalLemmas هو ${meta.totalLemmas} — المتوقع 4,119 كلمة مدمجة`);
+      if (meta.totalLemmas !== 4253) {
+        errors.push(`${dvWhere}: meta.totalLemmas هو ${meta.totalLemmas} — المتوقع 4,253 كلمة مدمجة`);
       }
       if (meta.excludedRows !== 33) {
         errors.push(`${dvWhere}: meta.excludedRows هو ${meta.excludedRows} — المتوقع 33 صفًا مستبعَدًا`);
@@ -1017,17 +1038,17 @@ const derivStats = { roots: 0, lemmas: 0, over12: 0, files: 0, merged: 0 };
         || Object.keys(meta.excludedByChar).length !== Object.keys(expByChar).length) {
         errors.push(`${dvWhere}: meta.excludedByChar هو ${JSON.stringify(meta.excludedByChar)} — المتوقع ${JSON.stringify(expByChar)}`);
       }
-      if (meta.mergedDuplicateRoots !== 256) {
-        errors.push(`${dvWhere}: meta.mergedDuplicateRoots هو ${meta.mergedDuplicateRoots} — المتوقع 256 جذرًا بها دمج`);
+      if (meta.mergedDuplicateRoots !== 261) {
+        errors.push(`${dvWhere}: meta.mergedDuplicateRoots هو ${meta.mergedDuplicateRoots} — المتوقع 261 جذرًا بها دمج`);
       }
-      if (meta.rootsOver12 !== 6) {
-        errors.push(`${dvWhere}: meta.rootsOver12 هو ${meta.rootsOver12} — المتوقع 6 جذور بأكثر من 12 كلمة`);
+      if (meta.rootsOver12 !== 7) {
+        errors.push(`${dvWhere}: meta.rootsOver12 هو ${meta.rootsOver12} — المتوقع 7 جذور بأكثر من 12 كلمة`);
       }
       if (meta.maxLemmas !== 20) {
         errors.push(`${dvWhere}: meta.maxLemmas هو ${meta.maxLemmas} — المتوقع 20 كلمة كحد أقصى لجذر`);
       }
       // — عدّ الهمزات في meta: كلمات مميزة تحوي الحرف، كلها > 0 —
-      const expHamza = { 'أ': 436, 'إ': 48, 'ئ': 103, 'ؤ': 24, 'آ': 58, 'ء': 79 };
+      const expHamza = { 'أ': 453, 'إ': 48, 'ئ': 103, 'ؤ': 25, 'آ': 60, 'ء': 90 }; // Phase 7 Batch A
       if (!meta.hamzaWords || typeof meta.hamzaWords !== 'object' || Array.isArray(meta.hamzaWords)) {
         errors.push(`${dvWhere}: meta.hamzaWords مفقود — لازم يسجّل عدد الكلمات المميزة التي تحوي كل همزة (أ/إ/ئ/ؤ/آ/ء)`);
       } else {
@@ -1435,9 +1456,9 @@ let compareStats = { available: 0, excluded: 0 };
     if (!entry || typeof entry.root !== 'string') return;
     if (typeof entry.quranCount === 'number') cmpUnion.add(cmpHyph(entry));
   });
-  const cmpExpectedExcluded = ['أ-ح-و', 'ت-ي-و', 'د-ك-و', 'ذ-ي-و', 'س-ه-ه', 'ش-س-و', 'ش-ش-و', 'ك-ي-و', 'ل-ن-ب', 'ن-ن-د', 'ه-ي-و', 'ي-ب-و', 'و-و-ر-غ-م'];
-  if (cmpUnion.size !== 9261) {
-    errors.push(`${cmpWhere}: اتحاد الجذور ذات المحتوى (معاجم أو مشتقات أو عدد قرآن) هو ${cmpUnion.size} — المتوقع 9,261 جذرًا`);
+  const cmpExpectedExcluded = ['أ-ح-و', 'ت-ي-و', 'د-ك-و', 'ذ-ي-و', 'س-ه-ه', 'ش-س-و', 'ش-ش-و', 'ك-ي-و', 'ل-ن-ب', 'ن-ن-د', 'ه-ي-و', 'ي-ب-و'];
+  if (cmpUnion.size !== 9269) {
+    errors.push(`${cmpWhere}: اتحاد الجذور ذات المحتوى (معاجم أو مشتقات أو عدد قرآن) هو ${cmpUnion.size} — المتوقع 9,269 جذرًا`);
   }
   const cmpAllHyph = new Set();
   roots.forEach((entry) => {
@@ -1918,8 +1939,8 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
       errors.push(`${mWhere}: الحقل «meanings» مفقود أو ليس مصفوفة`);
     } else {
       meaningsStats.total = mData.meanings.length;
-      if (mData.meanings.length !== 290) {
-        errors.push(`${mWhere}: عدد المعاني ${mData.meanings.length} — المتوقع 290 جذرًا`);
+      if (mData.meanings.length !== 307) {
+        errors.push(`${mWhere}: عدد المعاني ${mData.meanings.length} — المتوقع 307 جذرًا`);
       }
       if (new Set(mData.meanings.map((m) => m.root)).size !== mData.meanings.length) {
         errors.push(`${mWhere}: جذر مكرر في data/meanings.json`);
@@ -1991,7 +2012,11 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
           if (dsEntry.book_name !== m.book) {
             errors.push(`${mw}: اسم الكتاب «${m.book}» لا يطابق كتاب مدخل المصدر «${dsEntry.book_name}»`);
           }
-          if (normalizeRoot(dsEntry.root) !== normalizeRoot((m.letters || []).join(''))) {
+          // Phase 7 Batch B: مدخل المصدر قد يكون بصيغة الخلاف
+          // (لقى تحت ل-ق-و) — نفس اللفظ، والخلاف مسجل على الصفحة.
+          const dsKey = normalizeRoot(dsEntry.root);
+          if (dsKey !== normalizeRoot((m.letters || []).join('')) &&
+              VARIANT_BY_KEY.get(dsKey) !== m.root) {
             errors.push(`${mw}: مدخل المصدر لجذر «${dsEntry.root}» لا «${m.root}»`);
           }
           if (!MEANINGS_ALLOWED_BOOKS.some((test) => test(m.book))) {
@@ -2022,8 +2047,8 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
       });
     }
     const meta = mData.meta || {};
-    if (meta.totalRoots !== 290) {
-      errors.push(`${mWhere}: meta.totalRoots هو ${meta.totalRoots} — المتوقع 290`);
+    if (meta.totalRoots !== 307) {
+      errors.push(`${mWhere}: meta.totalRoots هو ${meta.totalRoots} — المتوقع 307`);
     }
     if (meta.withSummary !== meaningsStats.withSummary) {
       errors.push(`${mWhere}: meta.withSummary هو ${meta.withSummary} لكن الملف فيه ${meaningsStats.withSummary} ملخصًا`);
@@ -2086,8 +2111,8 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     if (sw.includes('data/meanings.json')) {
       errors.push(`${mWhere}: data/meanings.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!sw.includes('arumah-static-v55')) {
-      errors.push(`${mWhere}: Service Worker ليس v54 — لازم v55 بعد نشر §71`);
+    if (!sw.includes('arumah-static-v56')) {
+      errors.push(`${mWhere}: Service Worker ليس v56 — لازم v56 بعد Phase 7 (Root Expansion)`);
     }
   } catch (e) {
     errors.push(`${mWhere}: تعذّر فحص واجهة المعاني/التوثيق (${e.message})`);
@@ -2137,12 +2162,12 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
     if (!meta || typeof meta !== 'object' || Array.isArray(meta)) {
       errors.push(`${anWhere}: الحقل «meta» مفقود في analyzer-lemmas.json — لازم يسجّل عدد الألفاظ والمفاتيح وتاريخ البناء والمصدر`);
     } else {
-      if (meta.totalLemmas !== 4119) errors.push(`${anWhere}: meta.totalLemmas هو ${meta.totalLemmas} — المتوقع 4,119 لفظًا مدمجًا مدخَلًا`);
+      if (meta.totalLemmas !== 4253) errors.push(`${anWhere}: meta.totalLemmas هو ${meta.totalLemmas} — المتوقع 4,253 لفظًا مدمجًا مدخَلًا`);
       if (typeof meta.totalRecords !== 'number' || Number.isNaN(meta.totalRecords)) {
         errors.push(`${anWhere}: meta.totalRecords مفقود — عدد السجلات المخزَّنة فعلًا (بعد حذف المكرر تمامًا بعد التطبيع)`);
       }
-      if (meta.totalKeys !== 4061) errors.push(`${anWhere}: meta.totalKeys هو ${meta.totalKeys} — المتوقع 4,061 مفتاحًا`);
-      if (meta.multiLemmaKeys !== 50) errors.push(`${anWhere}: meta.multiLemmaKeys هو ${meta.multiLemmaKeys} — المتوقع 50 مفتاحًا متعدد الألفاظ`);
+      if (meta.totalKeys !== 4189) errors.push(`${anWhere}: meta.totalKeys هو ${meta.totalKeys} — المتوقع 4,189 مفتاحًا`);
+      if (meta.multiLemmaKeys !== 55) errors.push(`${anWhere}: meta.multiLemmaKeys هو ${meta.multiLemmaKeys} — المتوقع 55 مفتاحًا متعدد الألفاظ`);
       if (typeof meta.builtAt !== 'string' || Number.isNaN(Date.parse(meta.builtAt))) {
         errors.push(`${anWhere}: meta.builtAt «${meta.builtAt}» ليس تاريخًا صالحًا بصيغة ISO`);
       }
@@ -2153,7 +2178,7 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
     } else {
       const keyCount = Object.keys(keys).length;
       analyzerStats.keys = keyCount;
-      if (keyCount !== 4061) errors.push(`${anWhere}: عدد المفاتيح هو ${keyCount} — المتوقع 4,061`);
+      if (keyCount !== 4189) errors.push(`${anWhere}: عدد المفاتيح هو ${keyCount} — المتوقع 4,189`);
       let lemmaCount = 0;
       let multiCount = 0;
       Object.entries(keys).forEach(([key, recs]) => {
@@ -2190,7 +2215,7 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
       analyzerStats.lemmas = lemmaCount;
       analyzerStats.multiKeys = multiCount;
       if (typeof meta.totalRecords === 'number' && lemmaCount !== meta.totalRecords) errors.push(`${anWhere}: عدد سجلات الألفاظ هو ${lemmaCount} — لكن meta.totalRecords يقول ${meta.totalRecords} (المكرر تمامًا بعد التطبيع يُحفظ مرة واحدة)`);
-      if (multiCount !== 50) errors.push(`${anWhere}: عدد المفاتيح متعددة الألفاظ هو ${multiCount} — المتوقع 50`);
+      if (multiCount !== 55) errors.push(`${anWhere}: عدد المفاتيح متعددة الألفاظ هو ${multiCount} — المتوقع 50`);
     }
   }
   // — ملف التغطية وثابتها في index.html —
@@ -2302,8 +2327,8 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
     if (swjs.includes('data/analyzer-lemmas.json')) {
       errors.push(`${anWhere}: data/analyzer-lemmas.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!swjs.includes('arumah-static-v55')) {
-      errors.push(`${anWhere}: Service Worker ليس v54 — لازم v55 بعد نشر §71`);
+    if (!swjs.includes('arumah-static-v56')) {
+      errors.push(`${anWhere}: Service Worker ليس v56 — لازم v56 بعد Phase 7 (Root Expansion)`);
     }
   } catch (e) {
     errors.push(`${anWhere}: تعذّر فحص واجهة/نواة المحلل في index.html (${e.message})`);

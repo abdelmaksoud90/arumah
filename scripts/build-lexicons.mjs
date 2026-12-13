@@ -316,8 +316,13 @@ console.log(`الملف الأصلي: ${SOURCE_FILE}`);
 //   فالعدد الصحيح هنا هو 9,250 مطابَقًا / 13 بلا معاجم، والفرق
 //   مُفسَّر لا مُخفى. أي فرق آخر عن هذين العددين يعني اختلافًا
 //   في التطبيع أو المطابقة، لا يُمرَّر بصمت.
-const EXPECTED_MATCHED = 9250;
-const EXPECTED_UNMATCHED = 13;
+//   Phase 7 — Root Expansion (2026-12-13): جذور §33 الأحد عشر
+//   كانت في roots.json بلا قسم معاجم مولّد، ودخلت جذور الدفعة A
+//   الثمانية (أ-ب-و، أ-د-ي، أ-و-ي، د-م-د-م، ز-ح-ز-ح، ع-س-ع-س،
+//   و-س-و-س، و-ر-غ-م بدل المشوّه و-و-ر-غ-م) — فالمطابَق
+//   9,250 + 11 + 8 = 9,269، وبلا معاجم 13 − 1 (المشوّه) = 12.
+const EXPECTED_MATCHED = 9269;
+const EXPECTED_UNMATCHED = 12;
 if (matchedCount !== EXPECTED_MATCHED || unmatched.length !== EXPECTED_UNMATCHED) {
   console.error(`\n✗ تحقق: المطابقة أعطت ${matchedCount} مطابَقًا و${unmatched.length} بلا معاجم بدل ${EXPECTED_MATCHED}/${EXPECTED_UNMATCHED} المتوقعين من النموذج الأولي — راجع قواعد المطابقة (د) قبل أي نشر`);
   process.exit(1);

@@ -21,6 +21,7 @@
 import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { VARIANT_BY_KEY } from './root-variants.mjs'; // Phase 7 Batch B
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -100,7 +101,7 @@ const expected = roots
 const expectedSet = new Set(expected);
 
 check(Array.isArray(meanings.meanings), 'data/meanings.json: «meanings» is an array');
-check(meanings.meanings.length === 290, `data/meanings.json: 290 entries (actual ${meanings.meanings.length})`);
+check(meanings.meanings.length === 307, `data/meanings.json: 307 entries (actual ${meanings.meanings.length})`);
 check(new Set(meanings.meanings.map((m) => m.root)).size === meanings.meanings.length, 'no duplicate root in data/meanings.json');
 
 const rootByHyph = new Map(roots.map((r) => [hyph(r.letters), r]));
@@ -136,7 +137,8 @@ for (const m of meanings.meanings) {
   check(!!dsEntry, `${where}: source URL resolves to a dataset entry`);
   if (dsEntry) {
     check(dsEntry.book_name === m.book, `${where}: named book «${m.book}» is the source entry's book «${dsEntry.book_name}»`);
-    check(normalizeRoot(dsEntry.root) === normalizeRoot((m.letters || []).join('')), `${where}: source entry is for this root`);
+    // Phase 7 Batch B: source entry may sit under the variant spelling (لقى → ل-ق-و)
+    check(normalizeRoot(dsEntry.root) === normalizeRoot((m.letters || []).join('')) || VARIANT_BY_KEY.get(normalizeRoot(dsEntry.root)) === m.root, `${where}: source entry is for this root`);
     check(ALLOWED_BOOKS.some((t) => t(m.book)), `${where}: named book is one of the allowed books for meanings`);
     const qbody = typeof m.quote === 'string' ? m.quote.replace(/…$/, '') : '';
     check(qbody !== '' && typeof dsEntry.definition === 'string' && dsEntry.definition.includes(qbody), `${where}: quote is a connected verbatim part of the full text of «${m.book}»`);
@@ -155,7 +157,7 @@ for (const r of expected) {
 }
 
 const meta = meanings.meta || {};
-check(meta.totalRoots === 290, `meta.totalRoots = 290 (actual ${meta.totalRoots})`);
+check(meta.totalRoots === 307, `meta.totalRoots = 307 (actual ${meta.totalRoots})`);
 check(meta.withSummary === withSummary, `meta.withSummary matches file (${meta.withSummary} vs ${withSummary})`);
 check(meta.needsReview === needsReview, `meta.needsReview matches file (${meta.needsReview} vs ${needsReview})`);
 check(meta.withQuote === withQuote, `meta.withQuote matches file (${meta.withQuote} vs ${withQuote})`);
@@ -175,7 +177,7 @@ check(!!sal && sal.needsReview === false, 'س-أ-ل is resolved (needsReview=fal
 check(!!sal && sal.summary === SAL_SUMMARY, 'س-أ-ل summary is the user-supplied text verbatim');
 check(!!sal && sal.summaryType === 'editorial', 'س-أ-ل is tagged «ملخص تحريري»');
 check(!!sal && sal.book === 'لسان العرب لابن منظور', 'س-أ-ل keeps its لسان العرب quote as evidence');
-check(withSummary === 290, `290 roots with summary (actual ${withSummary})`);
+check(withSummary === 307, `307 roots with summary (actual ${withSummary})`);
 check(needsReview === 0, `0 roots «محتاج مراجعة» (actual ${needsReview})`);
 check(withEditorial === 6, `6 editorial summaries (actual ${withEditorial})`);
 
@@ -234,10 +236,10 @@ for (const r of roots) {
   const t = r.tier === 'verified' ? 'documented' : tierOf(meaningsByRoot.get(hyph(r.letters)));
   tierCounts[t]++;
 }
-check(roots.length === 9274, `tiers: 9,274 roots total (actual ${roots.length})`);
-check(tierCounts.documented === 294, `tiers: 294 documented (actual ${tierCounts.documented})`);
+check(roots.length === 9281, `tiers: 9,281 roots total (actual ${roots.length})`);
+check(tierCounts.documented === 311, `tiers: 311 documented (actual ${tierCounts.documented})`);
 check(tierCounts.editorial === 6, `tiers: 6 editorial (actual ${tierCounts.editorial})`);
-check(tierCounts.basic === 8974, `tiers: 8,974 basic (actual ${tierCounts.basic})`);
+check(tierCounts.basic === 8964, `tiers: 8,964 basic (actual ${tierCounts.basic})`);
 const tierOfRoot = (hyphKey) => {
   const r = rootByHyph.get(hyphKey);
   if (!r) return null;

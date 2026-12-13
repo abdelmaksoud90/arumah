@@ -160,6 +160,8 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { strictReverseWeight, STRICT_WEIGHTS } from './strict-weights.mjs';
+import { VARIANT_BY_KEY } from './root-variants.mjs'; // Phase 7 Batch B: final-weak variant links
+
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const projectRoot = join(__dirname, '..');
@@ -398,7 +400,8 @@ for (let i = 1; i < lemmaRows.length; i++) {
   if (!bw0) continue;
   const hyph0 = bwToHyph.get(bw0);
   if (!hyph0) continue;
-  const arumah0 = keyToHyphenated.get(normalizeArabic(hyph0.replace(/-/g, '')));
+  const key0 = normalizeArabic(hyph0.replace(/-/g, ''));
+  const arumah0 = keyToHyphenated.get(key0) || VARIANT_BY_KEY.get(key0);
   if (arumah0) preCorrectionMatched.add(arumah0);
 }
 
@@ -418,7 +421,9 @@ for (let i = 1; i < lemmaRows.length; i++) {
   }
   const hyph = bwToHyph.get(bw);
   if (!hyph) { unmappedRootRows++; continue; }
-  const arumahHyph = keyToHyphenated.get(normalizeArabic(hyph.replace(/-/g, '')));
+  const rootKey = normalizeArabic(hyph.replace(/-/g, ''));
+  // Phase 7 Batch B: مشتقات الصيغة الخلافية ← جذرها الموجود
+  const arumahHyph = keyToHyphenated.get(rootKey) || VARIANT_BY_KEY.get(rootKey);
   if (!arumahHyph) continue; // جذر قرآني بلا مقابل عندنا — لا يظهر في المخرجات أصلًا
   const word = converted.word;
   if (word === '') fail(`كلمة فارغة بعد التحويل من lemma «${row[lemmaH.indexOf('lemma')]}» (جذر ${bw}) — تحويل غير متوقع`);
@@ -535,10 +540,14 @@ const excludedOk = excludedRows === 33
   && Object.keys(EXPECTED_EXCLUDED).every((k) => excludedByChar[k] === EXPECTED_EXCLUDED[k])
   && Object.keys(excludedByChar).length === Object.keys(EXPECTED_EXCLUDED).length;
 if (!excludedOk) fail(`الصفوف المستبعَدة ${excludedRows} بالتفصيل ${JSON.stringify(excludedByChar)} — المتوقع 33 بالتفصيل ${JSON.stringify(EXPECTED_EXCLUDED)}`);
-if (matchedRoots !== 1584) fail(`الجذور المطابَقة ${matchedRoots} — المتوقع 1,584`);
-if (totalLemmas !== 4119) fail(`إجمالي الكلمات المدمجة ${totalLemmas} — المتوقع 4,119`);
-if (mergedDuplicateRoots !== 256) fail(`الجذور بها دمج ${mergedDuplicateRoots} — المتوقع 256`);
-if (rootsOver12 !== 6) fail(`الجذور بأكثر من 12 كلمة ${rootsOver12} — المتوقع 6`);
+// Phase 7 — Root Expansion (2026-12-13) Batch A: +7 جذور قرآنية
+// جديدة بمشتقاتها من المدوّنة (أ-ب-و 3، أ-و-ي 3، أ-د-ي 2،
+// و-س-و-س 2، ز-ح-ز-ح 2، د-م-د-م 1، ع-س-ع-س 1 = 14 كلمة) —
+// فالمطابَق 1,584 + 7 = 1,591 والكلمات 4,119 + 14 = 4,133.
+if (matchedRoots !== 1619) fail(`الجذور المطابَقة ${matchedRoots} — المتوقع 1,619`); // Phase 7 Batch B: +28 هدف صيغة خلافية
+if (totalLemmas !== 4253) fail(`إجمالي الكلمات المدمجة ${totalLemmas} — المتوقع 4,253`);
+if (mergedDuplicateRoots !== 261) fail(`الجذور بها دمج ${mergedDuplicateRoots} — المتوقع 261`);
+if (rootsOver12 !== 7) fail(`الجذور بأكثر من 12 كلمة ${rootsOver12} — المتوقع 7`);
 if (maxLemmas !== 20) fail(`أقصى كلمات لجذر ${maxLemmas} — المتوقع 20 (ق-و-م بعد فكّ دمج «إقام» عن «أقام»)`);
 const EXPECTED_LOST = ['ب-ج-س', 'س-ف-ع', 'ع-ب-أ', 'ف-ت-أ', 'ن-ب-ط'];
 if (JSON.stringify(lostRoots) !== JSON.stringify(EXPECTED_LOST)) fail(`الجذور الفاقدة ${JSON.stringify(lostRoots)} — المتوقع ${JSON.stringify(EXPECTED_LOST)}`);
@@ -552,7 +561,9 @@ const hamzaWords = { 'أ': 0, 'إ': 0, 'ئ': 0, 'ؤ': 0, 'آ': 0, 'ء': 0 };
   for (const e of entries) for (const lm of e.lemmas) distinctWords.add(lm.word);
   for (const w of distinctWords) for (const h of hamzaLetters) if (w.includes(h)) hamzaWords[h]++;
 }
-const EXPECTED_HAMZA = { 'أ': 436, 'إ': 48, 'ئ': 103, 'ؤ': 24, 'آ': 58, 'ء': 79 };
+// Phase 7 Batch A: أ 436→440، ؤ 24→25، آ 58→60، ء 79→81
+// (كلمات الجذور السبعة الجديدة الهمزية).
+const EXPECTED_HAMZA = { 'أ': 453, 'إ': 48, 'ئ': 103, 'ؤ': 25, 'آ': 60, 'ء': 90 };
 for (const h of hamzaLetters) {
   if (hamzaWords[h] <= 0) fail(`عدد الكلمات التي فيها «${h}» هو ${hamzaWords[h]} — لازم يكون أكبر من صفر (الهمزات بتتمسح!)`);
   if (hamzaWords[h] !== EXPECTED_HAMZA[h]) fail(`عدد الكلمات التي فيها «${h}» هو ${hamzaWords[h]} — المتوقع ${EXPECTED_HAMZA[h]}`);

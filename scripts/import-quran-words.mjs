@@ -34,6 +34,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { VARIANT_BY_KEY } from './root-variants.mjs'; // Phase 7 Batch B: final-weak variant links
+
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const projectRoot = join(__dirname, '..');
@@ -181,10 +183,20 @@ let matched = 0;
 let wordsTotal = 0;
 // الخريطة المضغوطة: جذرنا ← «كلمة:عدد,كلمة:عدد» (مرتبة تنازليًا، ≤12)
 const embeddedMap = new Map();
+// Phase 7 Batch B: كلمات الصيغ الخلافية تُدمج في جذرها الموجود
+// (root-variants.mjs) قبل الترتيب والقص إلى 12.
+const mergedByEntry = new Map();
 for (const [key, group] of byKey) {
-  const entry = oursByKey.get(key);
+  let entry = oursByKey.get(key);
+  if (!entry && VARIANT_BY_KEY.has(key)) {
+    entry = oursByKey.get(normalizeArabic(VARIANT_BY_KEY.get(key).replace(/-/g, '')));
+  }
   if (!entry) continue; // جذر قرآني بلا مقابل عندنا: يبقى بلا أثر
-  const sorted = group.words
+  if (!mergedByEntry.has(entry)) mergedByEntry.set(entry, []);
+  mergedByEntry.get(entry).push(...group.words);
+}
+for (const [entry, words] of mergedByEntry) {
+  const sorted = words
     .slice()
     .sort((a, b) => b.count - a.count || (a.form < b.form ? -1 : a.form > b.form ? 1 : 0))
     .slice(0, 12);

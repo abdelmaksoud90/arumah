@@ -22,6 +22,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { VARIANT_BY_KEY } from './root-variants.mjs'; // Phase 7 Batch B: final-weak variant links
+
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const projectRoot = join(__dirname, '..');
@@ -133,12 +135,29 @@ for (const entry of roots) {
 
 // — الربط: quranCount لكل جذر متطابق، ومن لا يطابق يبقى بلا عدد —
 let matched = 0;
+// Phase 7 Batch B: أعداد الصيغ الخلافية تُضاف إلى جذرها الموجود
+// (root-variants.mjs) — المطابقة المباشرة أولًا تُصفّر العدد من
+// المصدر، ثم تُضاف أعداد الصيغ الخلافية فوقه.
 for (const [key, info] of quran) {
   const entry = oursByKey.get(key);
   if (!entry) continue;
   entry.quranCount = info.count;
   matched++;
 }
+let variantMatched = 0;
+for (const [key, info] of quran) {
+  if (oursByKey.has(key)) continue;
+  const target = VARIANT_BY_KEY.get(key);
+  if (!target) continue;
+  const entry = oursByKey.get(normalizeArabic(target.replace(/-/g, '')));
+  if (!entry) {
+    console.error(`✗ صيغة خلافية «${info.hyphenated}» هدفها «${target}» غير موجود في roots.json — توقّف`);
+    process.exit(1);
+  }
+  entry.quranCount = (typeof entry.quranCount === 'number' ? entry.quranCount : 0) + info.count;
+  variantMatched++;
+}
+console.log(`صيغ خلافية رُبطت بجذورها الموجودة وأُضيفت أعدادها: ${variantMatched}`);
 
 writeFileSync(dataPath, JSON.stringify(roots));
 console.log(`تطابق ${matched} جذرًا من جذورنا مع المدوّنة وكُتب لها quranCount`);

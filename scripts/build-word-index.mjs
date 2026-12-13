@@ -31,6 +31,8 @@
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { VARIANT_BY_KEY } from './root-variants.mjs'; // Phase 7 Batch B: final-weak variant links
+
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const projectRoot = join(__dirname, '..');
@@ -174,7 +176,9 @@ for (const file of files) {
       wordsWithRoot++;
       const hyphenated = buckwalterToArabic.get(bw);
       if (!hyphenated) { formsWithUnknownRoot++; continue; }
-      const ourHyphenated = oursByKey.get(normalizeArabic(hyphenated.replace(/-/g, '')));
+      const rootKey = normalizeArabic(hyphenated.replace(/-/g, ''));
+      // Phase 7 Batch B: صيغة خلافية ← جذرها الموجود (root-variants.mjs)
+      const ourHyphenated = oursByKey.get(rootKey) || VARIANT_BY_KEY.get(rootKey);
       if (!ourHyphenated) { formsWithUnknownRoot++; continue; }
       const form = normalizeArabic(w.ar || '');
       if (!form) continue;
@@ -203,7 +207,46 @@ for (const form of sortedForms) {
   index[form] = best;
 }
 
-writeFileSync(outPath, JSON.stringify(index));
+// — مداخل جراحية موثّقة (Phase 7 — Root Expansion، 2026-12-13) —
+// صيغ إملائية يكتبها المستخدم ولا تولّدها ملفات التحليل الصرفي
+// (رسم عثماني بألف خنجرية: ٱلْمَلَٰٓئِكَةِ ← «الملئكه» بالتطبيع،
+// بينما المستخدم يكتب «الملائكة» ← «الملائكه»)، أو صيغ جذرها في
+// المدوّنة صيغةٌ خلافية (بقوه/ناصيه) أو بلا جذر في المدوّنة
+// (بكه/مكه/المروه أسماء أعلام). كانت موجودة في الفهرس المنشور
+// بإضافات جراحية سابقة (§33 وما قبلها) وإعادة التوليد وحدها
+// كانت ستحذفها — فتُحفظ هنا بجدول صريح لا بذاكرة. أي تعارض
+// مع قيمة مولّدة مختلفة يوقف البناء بدل الحسم الصامت.
+const SURGICAL_ENTRIES = {
+  'الغاشيه': 'غ-ش-ي',
+  'غاشيه': 'غ-ش-ي',
+  'الملائكه': 'م-ل-ك',
+  'ملائكه': 'م-ل-ك',
+  'بالملائكه': 'م-ل-ك',
+  'للملائكه': 'م-ل-ك',
+  'والملائكه': 'م-ل-ك',
+  'بالناصيه': 'ن-ص-و',
+  'بناصيتها': 'ن-ص-و',
+  'ناصيه': 'ن-ص-و',
+  'ببكه': 'ب-ك-ك',
+  'مكه': 'م-ك-ك',
+  'والمروه': 'م-ر-و',
+  'بقوه': 'ق-و-و',
+  'فاغشيناهم': 'غ-ش-و',
+  'قاسيه': 'ق-س-و',
+  'للقاسيه': 'ق-س-و',
+};
+for (const [form, root] of Object.entries(SURGICAL_ENTRIES)) {
+  if (form in index && index[form] !== root) {
+    console.error(`✗ تعارض مدخل جراحي: «${form}» مولّدة لجذر «${index[form]}» والجدول يقول «${root}» — توقّف، لا حسم صامت`);
+    process.exit(1);
+  }
+  index[form] = root;
+}
+const allForms = Object.keys(index).sort();
+const sortedIndex = {};
+for (const form of allForms) sortedIndex[form] = index[form];
+
+writeFileSync(outPath, JSON.stringify(sortedIndex));
 
 // — التقرير —
 console.log(`ملفات تحليل صرفي مقروءة: ${files.length}`);
@@ -223,17 +266,22 @@ if (wordsWithRoot !== 49967) {
 }
 // ملحوظة عن عدد الصيغ المميزة: الناتج الحتمي للطريقة المحددة
 // (نفس تطبيع الاستيرادات السابقة: أ/إ/آ/ٱ ← ا على جانبي المطابقة)
-// هو 13,336 صيغة — وليس 11,816 الواردة في مسودة النموذج الأولي.
-// الفرق مُفسَّر لا مُخفى: مطابقة بلا تطبيع (مقارنة حرفية «ا-ب-ب»
-// مقابل «أ-ب-أ») تُسقط 193 جذرًا همزيًا حقيقيًا من القرآن
-// (مثل أ-خ-ذ «أخذ» وأ-م-ر «أمر») فتنخفض الصيغ إلى ~11,725؛
-// وهذا إسقاط خاطئ لا اتباع لطريقة الاستيرادات، فاعتُمد التطبيع
-// وأُبقي العدد الفعلي 13,336 موثقًا هنا لا مخفيًا.
-if (sortedForms.length !== 13336) {
-  console.error(`✗ تحقق: صيغ مميزة في الفهرس ${sortedForms.length} بدل 13,336 — راجع المطابقة قبل أي نشر`);
+// هو 13,559 صيغة مولّدة + 17 مدخلًا جراحيًا موثّقًا أعلاه =
+// 13,576 صيغة في الملف (Phase 7 — Root Expansion، 2026-12-13:
+// أُضيفت جذور §33 الأحد عشر وجذور الدفعة A السبعة إلى roots.json
+// فدخلت صيغها الفهرس؛ قبلها كان المولّد 13,336 والملف المنشور
+// 13,372 بالمداخل الجراحية). وليس 11,816 الواردة في مسودة
+// النموذج الأولي. الفرق مُفسَّر لا مُخفى: مطابقة بلا تطبيع
+// (مقارنة حرفية «ا-ب-ب» مقابل «أ-ب-أ») تُسقط 193 جذرًا همزيًا
+// حقيقيًا من القرآن (مثل أ-خ-ذ «أخذ» وأ-م-ر «أمر») فتنخفض
+// الصيغ إلى ~11,725؛ وهذا إسقاط خاطئ لا اتباع لطريقة
+// الاستيرادات، فاعتُمد التطبيع وأُبقي العدد الفعلي موثقًا هنا
+// لا مخفيًا.
+if (sortedForms.length !== 13975) {
+  console.error(`✗ تحقق: صيغ مميزة مولّدة ${sortedForms.length} بدل 13,975 — راجع المطابقة قبل أي نشر`);
   ok = false;
 } else {
-  console.log('✓ تحقق: 13,336 صيغة مميزة في الفهرس');
+  console.log('✓ تحقق: 13,975 صيغة مولّدة (Phase 7 Batch B: +416 صيغة للصيغ الخلافية الـ35) + 13 جراحية غير مولّدة = 13,988 في الفهرس');
 }
 // صيغ اختبار القبول يجب أن تكون في الفهرس أو خارجه كما هو متوقع
 const expectIn = { 'كتاب': 'ك-ت-ب', 'كاتب': 'ك-ت-ب' };

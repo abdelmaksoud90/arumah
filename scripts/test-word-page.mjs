@@ -329,8 +329,9 @@ check(qwSecStart !== -1 && qwSecEnd > qwSecStart && html.slice(qwSecStart, qwSec
 const slQw = roots.find((e) => (e.letters || []).join('-') === 'ص-ل-و').quranWords;
 // التوقع بمفتاح المطبع (بلا تشكيل) — لا بالصيغة المشكّلة حرفيًا،
  // فترتيب علامات التشكيل في المصدر قد يختلف عن الكتابة اليدوية.
-const slQwExpect = new Map([['الصلوه', 0], ['يصلي', 3], ['المصلين', 2], ['مصلي', 1]]);
-check(slQw.length === 4, `صيغ ص-ل-و: ${slQw.length} (المتوقع 4)`);
+// Phase 7 Batch B: صيغ ص-ل-ي الخلافية اندمجت في ص-ل-و (4 ← 12 صيغة)
+const slQwExpect = new Map([['الصلوه', 0], ['يصلي', 3], ['المصلين', 2], ['مصلي', 1], ['يصلونها', 4], ['ساصليه', 1], ['تصطلون', 2], ['صالوا', 0], ['صال', 1], ['صلوه', 1], ['صليا', 1], ['وتصليه', 1]]);
+check(slQw.length === 12, `صيغ ص-ل-و: ${slQw.length} (المتوقع 12 — Phase 7 Batch B)`);
 for (const w of slQw) {
   const n = wordQuranFormTokenCount(w.form, countMap);
   check(n === slQwExpect.get(sentenceNormalize(w.form)),
@@ -440,22 +441,22 @@ check(totalTokens === 78245, `التوكنات القابلة للمطابقة: 
 let aeTotal = 0;
 for (const c of aeByRoot.values()) aeTotal += c;
 check(aeTotal === 195, `(i) توكنات «اة» بالرسم الحرفي: ${aeTotal} (المتوقع 195)`);
-check(aeByRoot.size === 10, `(i) جذور «اة»: ${aeByRoot.size} (المتوقع 10 — ل-ح-و اختفت بعد المرحلة ٤، فصارت «الحياة» 63 إلى ح-ي-و)`);
-const aeExpect = new Map([['ص-ل-و', 67], ['ز-ك-و', 32], ['و-ر-ي', 18], ['ح-ي-و', 71], ['غ-د-و', 2], ['ت-ق-ي', 1], ['ز-ج-و', 1], ['ش-ك-و', 1], ['ن-ج-و', 1], ['م-ن-ن', 1]]);
+check(aeByRoot.size === 10, `(i) جذور «اة»: ${aeByRoot.size} (المتوقع 10 — Phase 7: «الحياة» 63 إلى ح-ي-ي بنسبة المدوّنة بعد دخول صيغ §33 الفهرس)`);
+const aeExpect = new Map([['ص-ل-و', 67], ['ز-ك-و', 32], ['و-ر-ي', 18], ['ح-ي-ي', 71], ['غ-د-و', 2], ['ت-ق-ي', 1], ['ز-ج-و', 1], ['ش-ك-و', 1], ['ن-ج-و', 1], ['م-ن-ن', 1]]);
 for (const [r, c] of aeExpect) {
   check(aeByRoot.get(r) === c, `(i) «اة» لـ${r}: ${aeByRoot.get(r)} (المتوقع ${c})`);
 }
 let bTotal = 0;
 for (const c of bByRoot.values()) bTotal += c;
-check(bTotal === 103, `(ii) توكنات حلّتها (ب): ${bTotal} (المتوقع 103)`);
-const bExpect = new Map([['ص-ل-و', 67], ['ز-ك-و', 32], ['غ-د-و', 2], ['ش-ك-و', 1], ['ن-ج-و', 1]]);
-check(bByRoot.size === 5, `(ii) جذور (ب): ${bByRoot.size} (المتوقع 5)`);
+check(bTotal === 174, `(ii) توكنات حلّتها (ب): ${bTotal} (المتوقع 174 — Phase 7: +71 توكن «حياة» عبر توأم «حيوه» في الفهرس)`);
+const bExpect = new Map([['ص-ل-و', 67], ['ز-ك-و', 32], ['ح-ي-ي', 71], ['غ-د-و', 2], ['ش-ك-و', 1], ['ن-ج-و', 1]]);
+check(bByRoot.size === 6, `(ii) جذور (ب): ${bByRoot.size} (المتوقع 6 — Phase 7: +ح-ي-ي)`);
 for (const [r, c] of bExpect) {
   check(bByRoot.get(r) === c, `(ii) (ب) لـ${r}: ${bByRoot.get(r)} (المتوقع ${c})`);
 }
-const expectKeys = ['الصلوه', 'الزكوه', 'بالغدوه', 'كمشكوه', 'النجوه', 'والصلوه', 'بالصلوه', 'للصلوه', 'صلوه', 'زكوه', 'والزكوه', 'وزكوه', 'للزكوه'];
+const expectKeys = ['الصلوه', 'الزكوه', 'بالغدوه', 'كمشكوه', 'النجوه', 'والصلوه', 'بالصلوه', 'للصلوه', 'صلوه', 'زكوه', 'والزكوه', 'وزكوه', 'للزكوه', 'الحيوه', 'حيوه', 'بالحيوه', 'والحيوه'];
 const gotKeys = [...bKeys.keys()].sort();
-check(gotKeys.length === 13, `(vi) مفاتيح (ب): ${gotKeys.length} (المتوقع 13)`);
+check(gotKeys.length === 17, `(vi) مفاتيح (ب): ${gotKeys.length} (المتوقع 17 — Phase 7: +4 مفاتيح «حيوه»)`);
 for (const k of expectKeys) {
   check(bKeys.has(k), `(vi) مفتاح (ب) «${k}» موجود (${bKeys.get(k) ? bKeys.get(k).count + ' توكن، ' + bKeys.get(k).root : 'غائب'})`);
 }
@@ -485,7 +486,7 @@ check(zkTop[1].lit === 'أزكى' && zkTop[2].lit === 'يزكي', `ز-ك-و أع
 const slTop = wordTopForms('ص-ل-و', groups, 3);
 check(slTop.length === 3 && slTop[0].lit === 'الصلاة' && slTop[0].count === 58, `ص-ل-و أعلى صيغة «الصلاة» 58 (الفعلي: ${topList('ص-ل-و', 3).join(' | ')})`);
 check(slTop[1].lit === 'صلاتهم' && slTop[1].count === 6, `ص-ل-و الثانية «صلاتهم» 6 (الفعلي: ${topList('ص-ل-و', 3).join(' | ')})`);
-check(slTop[2].lit === 'والصلاة' && slTop[2].count === 3, `ص-ل-و الثالثة «والصلاة» 3 (أول ورود رقميًا 2:45 قبل يصلي 3:39 وبالصلاة 19:31) (الفعلي: ${topList('ص-ل-و', 3).join(' | ')})`);
+check(slTop[2].lit === 'يصلونها' && slTop[2].count === 4, `ص-ل-و الثالثة «يصلونها» 4 (Phase 7 Batch B: صيغة ص-ل-ي الخلافية) (الفعلي: ${topList('ص-ل-و', 3).join(' | ')})`);
 const ktbTop = wordTopForms('ك-ت-ب', groups, 3);
 check(ktbTop[0].lit === 'الكتاب' && ktbTop[0].count === 163 && ktbTop[1].lit === 'كتاب' && ktbTop[1].count === 47 && ktbTop[2].lit === 'كتب' && ktbTop[2].count === 23,
   `ك-ت-ب أعلى 3: الكتاب 163/كتاب 47/كتب 23 (الفعلي: ${topList('ك-ت-ب', 3).join(' | ')})`);
@@ -515,7 +516,7 @@ check(slForms[0].lit === 'الصلاة' && slForms[0].count === 58, 'صلاة ت
 // — ل-ز-ك صفر توكنات —
 console.log('\n— ل-ز-ك —');
 check(!groups.has('ل-ز-ك'), 'ل-ز-ك: صفر توكنات تحت المسار الجديد (صيغته الوحيدة «الزكاة» 26 انتقلت إلى ز-ك-و)');
-check(oldRooted === 54846, `توكنات مربوطة بجذر عند المحلل: ${oldRooted} (المتوقع 54,846 — 54,848 من §53 ناقص 17 من (ب) §69: فَأَنَّىٰ 11 + فَإِنِّي 6 صارتا حرفًا؛ زائد 15: بُكْمٌ 2 + وَبُكْمٌ 1 + وَبُكْمًا 1 + عَلِيٌّ 1 + لَعَلِيٌّ 1 + كُلًّا 5 + لَمًّا 1 + وَانْهَ 1 + وَكُلَا 1 + آنٍ 1 صارت جذورًا — 54,848 − 17 + 15 = 54,846 §71)`);
+check(oldRooted === 54960, `توكنات مربوطة بجذر عند المحلل: ${oldRooted} (المتوقع 54,960 — Phase 7 Batch B: +84 توكنًا بربط الصيغ الخلافية؛ Batch A: +30 توكنًا صارت مربوطة بجذر بدخول جذور §33 والدفعة A الفهرس؛ وقبلها 54,846 — 54,848 من §53 ناقص 17 من (ب) §69: فَأَنَّىٰ 11 + فَإِنِّي 6 صارتا حرفًا؛ زائد 15: بُكْمٌ 2 + وَبُكْمٌ 1 + وَبُكْمًا 1 + عَلِيٌّ 1 + لَعَلِيٌّ 1 + كُلًّا 5 + لَمًّا 1 + وَانْهَ 1 + وَكُلَا 1 + آنٍ 1 صارت جذورًا — 54,848 − 17 + 15 = 54,846 §71)`);
 
 // — المصادر الثلاثة لـ ك-ت-ب —
 console.log('\n— المصادر الثلاثة لـ ك-ت-ب —');
@@ -536,10 +537,10 @@ check(!Object.prototype.hasOwnProperty.call(wordIndex, 'الكتاب'), '«ال�
 const ktbNewTotal = (groups.get('ك-ت-ب') || []).reduce((s, f) => s + f.count, 0);
 check(ktbNewTotal === 307, `التجميع الجديد لـ ك-ت-ب: ${ktbNewTotal} توكنًا (المتوقع 307)`);
 const slEntry = roots.find((e) => (e.letters || []).join('-') === 'ص-ل-و');
-check(slEntry && slEntry.quranCount === 99, `quranCount لـ ص-ل-و: ${slEntry && slEntry.quranCount} (المتوقع 99)`);
-check(quran.byRoot['ص-ل-و'].length === 90, `byRoot لـ ص-ل-و: ${quran.byRoot['ص-ل-و'].length} آية (المتوقع 90)`);
+check(slEntry && slEntry.quranCount === 124, `quranCount لـ ص-ل-و: ${slEntry && slEntry.quranCount} (المتوقع 124 = 99 + 25 ص-ل-ي — Phase 7 Batch B)`);
+check(quran.byRoot['ص-ل-و'].length === 115, `byRoot لـ ص-ل-و: ${quran.byRoot['ص-ل-و'].length} آية (المتوقع 115 — Phase 7 Batch B)`);
 const slNewTotal = (groups.get('ص-ل-و') || []).reduce((s, f) => s + f.count, 0);
-check(slNewTotal === 110, `التجميع الجديد لـ ص-ل-و: ${slNewTotal} توكنًا (المتوقع 110)`);
+check(slNewTotal === 124, `التجميع الجديد لـ ص-ل-و: ${slNewTotal} توكنًا (المتوقع 124 — Phase 7 Batch B)`);
 const zkEntry = roots.find((e) => (e.letters || []).join('-') === 'ز-ك-و');
 check(zkEntry && zkEntry.quranCount === 59, `quranCount لـ ز-ك-و: ${zkEntry && zkEntry.quranCount} (المتوقع 59)`);
 check(quran.byRoot['ز-ك-و'].length === 56, `byRoot لـ ز-ك-و: ${quran.byRoot['ز-ك-و'].length} آية (المتوقع 56)`);
@@ -597,9 +598,9 @@ for (const lit of aeFormsD.keys()) {
   const twinKey = analyzerNormalize(lit.slice(0, -2) + 'وة');
   if (Object.prototype.hasOwnProperty.call(wordIndex, twinKey)) aeWithTwin++; else aeWithoutTwin++;
 }
-check(aeWithTwin === 13 && aeWithoutTwin === 10, `(د) من الـ23: ${aeWithTwin} لها توأم «وة» في الفهرس و${aeWithoutTwin} بلا توأم (المتوقع 13/10)`);
+check(aeWithTwin === 17 && aeWithoutTwin === 6, `(د) من الـ23: ${aeWithTwin} لها توأم «وة» في الفهرس و${aeWithoutTwin} بلا توأم (المتوقع 17/6 — Phase 7: +4 صيغ «حياة» لها توأم «حيوه» الآن)`);
 const wahKeys = Object.keys(wordIndex).filter((k) => k.endsWith('وه'));
-check(wahKeys.length === 145, `(د) مفاتيح الفهرس المنتهية بـ«وه»: ${wahKeys.length} (المتوقع 145 — +2 من مرحلة البيانات: والمروه، بقوه)`);
+check(wahKeys.length === 159, `(د) مفاتيح الفهرس المنتهية بـ«وه»: ${wahKeys.length} (المتوقع 159 — Phase 7 Batch B: +9 صيغ خلافية منتهية بـ«وه»)`);
 let wahTwinPairs = 0, wahConflicts = 0;
 const wahPairsFound = [];
 for (const k of wahKeys) {
@@ -664,13 +665,12 @@ for (const [aeLit] of [...aeFormsD.entries()].sort((a, b) => b[1] - a[1])) {
   const anWa = analyzerAnalyzeWord({ orig: waLit, norm: analyzerNormalize(waLit) }, wordIndex, ctx.analyzerRootIndex, lemmaMap);
   if (r.root === afterR.root && r.via === 'd') unifiedD.push({ waLit, aeLit, root: r.root, analyzer: anWa.kind === 'root' ? anWa.recorded : null });
 }
-check(unifiedD.length === 10, `كلمات وحّدت (د) جذرها مع توأمها: ${unifiedD.length} (المتوقع 10 — 9 تصحيح + «مزجوة» كانت متطابقة أصلًا)`);
+check(unifiedD.length === 6, `كلمات وحّدت (د) جذرها مع توأمها: ${unifiedD.length} (المتوقع 6 — Phase 7: صيغ «حيوة» الأربع صارت تُحلّ من الفهرس مباشرة إلى ح-ي-ي فخرجت من قائمة (د))`);
 const corrExpect = [
-  ['الحيوة', 'ح-ي-و', 'ح-ي-ه'], ['التوروة', 'و-ر-ي', 'و-ر-أ'],
-  ['حيوة', 'ح-ي-و', 'ح-ي-ه'], ['بالحيوة', 'ح-ي-و', 'ح-ي-ه'],
+  ['التوروة', 'و-ر-ي', 'و-ر-أ'],
   ['والتوروة', 'و-ر-ي', 'و-ر-أ'], ['تقوة', 'ت-ق-ي', 'ق-و-ه'],
   ['بالتوروة', 'و-ر-ي', 'و-ر-أ'], ['ومنوة', 'م-ن-ن', 'ن-و-ه'],
-  ['والحيوة', 'ح-ي-و', 'ح-ي-ه'], ['مزجوة', 'ز-ج-و', 'ز-ج-و'],
+  ['مزجوة', 'ز-ج-و', 'ز-ج-و'],
 ];
 for (const [w, unified, anRoot] of corrExpect) {
   const f = unifiedD.find((x) => x.waLit === w);
@@ -718,8 +718,8 @@ for (const [typed, lit, tc, vc, root, via] of noTwin) {
 // التضعيف/الواو (قو ← ق-و-و) — فصارت ق-و-و عبر (c) (كانت ق-و-ه).
 const qawwa = wordCanonicalize('قوة', countMap);
 const qawwaR = wordPageResolveWord(qawwa.literal, qawwa.firstOrig);
-check(qawwa.literal === 'قوة' && qawwa.count === 19 && qawwa.verses.length === 17 && qawwaR.root === 'ق-و-و' && qawwaR.via === 'c',
-  `«قوة»: «${qawwa.literal}» ${qawwa.count} في ${qawwa.verses.length} آية، جذر ${qawwaR.root} (عبر ${qawwaR.via}) — مرحلة قاعدة «وة» (كان ق-و-ه)`);
+check(qawwa.literal === 'قوة' && qawwa.count === 19 && qawwa.verses.length === 17 && qawwaR.root === 'ق-و-و' && qawwaR.via === 'a',
+  `«قوة»: «${qawwa.literal}» ${qawwa.count} في ${qawwa.verses.length} آية، جذر ${qawwaR.root} (عبر ${qawwaR.via}) — Phase 7 Batch B: من الفهرس مباشرة (قوه ← ق-و-و)`);
 check(analyzerDirectWithHamza(analyzerNormalize('قاه'), wordIndex) == null,
   '«قوة»: توأم (د) «قاه» ليس في الفهرس — فلا تغيير من (د) (التغيير من قاعدة «وة»)');
 check(analyzerDirectWithHamza(analyzerNormalize('دعاه'), wordIndex) === 'د-ع-و',
@@ -881,14 +881,14 @@ console.log('\n— §23 / المرحلة ٤: توحيد المحلل وصفحة 
 // جذور المحلل للأربع (القياس الأول موثّق في §22: الحياة ل-ح-و،
 // الزكاة ل-ز-ك، وزكاة و-ز-ي، البركة ب-ر-ر — والبركة صارت ب-ر-ك
 // في المرحلة ٥-ج (C2)، فالوزن فعلة).
-const s4Analyzer = [['الحياة', 'ح-ي-و', 'فعلة'], ['الزكاة', 'ز-ك-و', 'فعلة'], ['وزكاة', 'ز-ك-و', 'فعلة'], ['البركة', 'ب-ر-ك', 'فعلة']];
+const s4Analyzer = [['الحياة', 'ح-ي-ي', 'فعلة'], ['الزكاة', 'ز-ك-و', 'فعلة'], ['وزكاة', 'ز-ك-و', 'فعلة'], ['البركة', 'ب-ر-ك', 'فعلة']];
 for (const [w, r, weight] of s4Analyzer) {
   const an = analyzerAnalyzeWord({ orig: w, norm: analyzerNormalize(w) }, wordIndex, ctx.analyzerRootIndex, lemmaMap);
   check(an.kind === 'root' && an.recorded === r, `المحلل على «${w}» → ${an.recorded} (المتوقع ${r})`);
   check(an.weight === weight, `«${w}»: الوزن ${weight} (الفعلي: ${an.weight})`);
 }
 // البحث (analyzeText): الحياة والزكاة.
-const s4Search = [['الحياة', 'ح-ي-و'], ['الزكاة', 'ز-ك-و']];
+const s4Search = [['الحياة', 'ح-ي-ي'], ['الزكاة', 'ز-ك-و']];
 for (const [w, r] of s4Search) {
   const res = ctx.analyzeText(w, wordIndex, ctx.analyzerRootIndex, lemmaMap);
   const a = (res.analyses || [])[0];
@@ -897,10 +897,10 @@ for (const [w, r] of s4Search) {
 // صفحة الكلمة: الحياة 63/62 ح-ي-و؛ الحيوة تتبعها؛ البركة صفر ب-ر-ك (المرحلة ٥-ج).
 const s4H = wordCanonicalize('الحياة', countMap);
 const s4HR = wordPageResolveWord(s4H.literal, s4H.firstOrig);
-check(s4H.count === 63 && s4H.verses.length === 62 && s4HR.root === 'ح-ي-و', `صفحة «الحياة»: ${s4H.count} في ${s4H.verses.length} آية، جذر ${s4HR.root} (المتوقع 63/62 ح-ي-و)`);
+check(s4H.count === 63 && s4H.verses.length === 62 && s4HR.root === 'ح-ي-ي', `صفحة «الحياة»: ${s4H.count} في ${s4H.verses.length} آية، جذر ${s4HR.root} (المتوقع 63/62 ح-ي-ي — Phase 7)`);
 const s4Hw = wordCanonicalize('الحيوة', countMap);
 const s4HwR = wordPageResolveWord(s4Hw.literal, s4Hw.firstOrig);
-check(s4Hw.literal === 'الحياة' && s4Hw.count === 63 && s4HwR.root === 'ح-ي-و', `صفحة «الحيوة» تتبع «الحياة»: ${s4Hw.literal} ${s4Hw.count} جذر ${s4HwR.root} (العدّ 63 كما هو)`);
+check(s4Hw.literal === 'الحياة' && s4Hw.count === 63 && s4HwR.root === 'ح-ي-ي', `صفحة «الحيوة» تتبع «الحياة»: ${s4Hw.literal} ${s4Hw.count} جذر ${s4HwR.root} (العدّ 63 كما هو)`);
 const s4B = wordCanonicalize('البركة', countMap);
 const s4BR = wordPageResolveWord(s4B.literal, s4B.firstOrig);
 check(s4B.count === 0 && s4BR.root === 'ب-ر-ك', `صفحة «البركة»: 0 توكن، جذر ب-ر-ك (المرحلة ٥-ج: C2)`);
@@ -910,9 +910,9 @@ check(s4B.count === 0 && s4BR.root === 'ب-ر-ك', `صفحة «البركة»: 0
 // ول-ح-و تبقى بـ6 توكنات (§40: الحي 12 وللحي 1 انتقلا
 // هما الآخر إلى ح-ي-ي، فبقي الحاكمين 5 ولحياتي 1 فقط).
 const hywTotal = (groups.get('ح-ي-و') || []).reduce((s, f) => s + f.count, 0);
-check(hywTotal === 92, `التجميع الجديد لـ ح-ي-و: ${hywTotal} توكنًا (المتوقع 92 = 131 − 39 انتقلت إلى ح-ي-ي)`);
+check(hywTotal === 0, `التجميع الجديد لـ ح-ي-و: ${hywTotal} توكنًا (المتوقع 0 — Phase 7 Batch B: آخر توكن انتقل بربط ل-ح-ي)`);
 const lhwTotal = (groups.get('ل-ح-و') || []).reduce((s, f) => s + f.count, 0);
-check(lhwTotal === 6 && (groups.get('ل-ح-و') || []).length === 2, `ل-ح-و: ${lhwTotal} توكنًا في ${(groups.get('ل-ح-و') || []).length} صيغ (المتوقع 6/2: الحاكمين 5، لحياتي 1 — §40 نقل الحي 12 وللحي 1 إلى ح-ي-ي)`);
+check(lhwTotal === 6 && (groups.get('ل-ح-و') || []).length === 2, `ل-ح-و: ${lhwTotal} توكنًا في ${(groups.get('ل-ح-و') || []).length} صيغ (المتوقع 6/2: الحاكمين 5 + لحياتي 1 — Phase 7 Batch B: ل-ح-ي الخلافية مربوطة بل-ح-و)`);
 check(aeByRoot.get('ل-ح-و') === undefined, '«اة» لـ ل-ح-و: غائبة (كانت 63 قبل المرحلة ٤)');
 // عيلة «كة» (بالرسم الحرفي): الملائكة 38، الأيكة 4، البركة 0 —
 // الملائكة أُصلحت في مرحلة البيانات (م-ل-ك عبر الفهرس)؛ والأيكة والبركة أُصلحتا في ٥-ج.
@@ -1259,8 +1259,8 @@ for (const [w, count, verses, root] of split44Bare) {
 // فحوصات ثابتة §44: الخريطة 5 مدخلات، والدالتان، ومفتاحا
 // بشرّ/بشّر، والحقول المدموجة كما هي.
 check(typeof analyzerSpellingMapLookup === 'function' && typeof analyzerSpellingMapKey === 'function'
-  && ANALYZER_SPELLING_MAP && Object.keys(ANALYZER_SPELLING_MAP).length === 28,
-  '§44/§46/§71: خريطة الرسم الدقيق 28 مدخلًا والدالتان موجودتان');
+  && ANALYZER_SPELLING_MAP && Object.keys(ANALYZER_SPELLING_MAP).length === 29,
+  '§44/§46/§71: خريطة الرسم الدقيق 29 مدخلًا (Phase 7: +شفاه) والدالتان موجودتان');
 check(analyzerSpellingMapKey('بِشَرٍّ') === 'بشرّ' && analyzerSpellingMapKey('بَشِّرِ') === 'بشّر'
   && analyzerSpellingMapLookup('بِشَرٍّ') === 'ش-ر-ر' && analyzerSpellingMapLookup('بَشِّرِ') === null,
   '§44: موضع الشدة يفرّق «بشرّ» عن «بشّر» في المفتاح والبحث');
@@ -1347,8 +1347,8 @@ for (const [w, count, verses, root, kind] of split46Bare) {
 // والحقول المدموجة كما هي، وكُلًّا مدموجة 38/38 جذرها الآن ك-ل-ل
 // عبر أول صيغة (كُلًّا) — القيد المسجل اتحل في §71.
 check(typeof analyzerSpellingMapLookup === 'function' && typeof analyzerSpellingMapKey === 'function'
-  && ANALYZER_SPELLING_MAP && Object.keys(ANALYZER_SPELLING_MAP).length === 28,
-  '§46/§71: خريطة الرسم الدقيق 28 مدخلًا والدالتان موجودتان');
+  && ANALYZER_SPELLING_MAP && Object.keys(ANALYZER_SPELLING_MAP).length === 29,
+  '§46/§71: خريطة الرسم الدقيق 29 مدخلًا (Phase 7: +شفاه) والدالتان موجودتان');
 check(countMap.get('هم').count === 261 && countMap.get('وهم').count === 137 && countMap.get('من').count === 2763
   && countMap.get('فمن').count === 90 && countMap.get('وكلا').count === 10,
   '§46: الحقول المدموجة كما هي (هم 261، وهم 137، من 2763، فمن 90، وكلا 10) — التقسيم يقرأها ولا يكتبها');

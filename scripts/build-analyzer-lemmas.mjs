@@ -69,7 +69,7 @@ const out = {
     totalKeys: Object.keys(keys).length,
     multiLemmaKeys: collisions,
     builtAt: new Date().toISOString(),
-    source: 'data/derivatives/*.json (4,119 merged lemmas)',
+    source: `data/derivatives/*.json (${totalLemmas} merged lemmas)`,
     note: 'المفتاح مطبَّع بتطبيع المحلل؛ والصيغ المختصَرة (رحمن ← رحمان) تُعالَج وقت الاستعلام بإدخال ألف في كل موضع مع فلترة بالجذر.',
   },
   keys,

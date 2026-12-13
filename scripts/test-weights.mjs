@@ -24,6 +24,8 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
 import { strictReverseWeight, MANDATORY_TESTS } from './strict-weights.mjs';
+import { VARIANT_BY_KEY } from './root-variants.mjs'; // Phase 7 Batch B
+
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const projectRoot = join(__dirname, '..');
@@ -165,7 +167,8 @@ for (let i = 1; i < lemRows.length; i++) {
   if (converted.bad !== undefined) { excludedRows++; continue; }
   const hyph = bwToHyph.get(bw);
   if (!hyph) continue;
-  const arumahHyph = keyToHyphenated.get(normalizeArabic(hyph.replace(/[-\s]/g, '')));
+  const rootKey = normalizeArabic(hyph.replace(/[-\s]/g, ''));
+  const arumahHyph = keyToHyphenated.get(rootKey) || VARIANT_BY_KEY.get(rootKey);
   if (!arumahHyph) continue;
   const word = converted.word;
   if (word === '') continue;
@@ -217,22 +220,22 @@ for (const [rootHyph, words] of perRoot) {
   }
 }
 check(excludedRows === 33, `الصفوف المستبعَدة 33 (الفعلي: ${excludedRows})`);
-check(total === 4119, `إجمالي الكلمات 4,119 (الفعلي: ${total})`);
-check(withPattern === 2974, `كلمات لها وزن 2,974 (الفعلي: ${withPattern})`);
-check(total - withPattern === 1145, `كلمات بلا وزن 1,145 (الفعلي: ${total - withPattern})`);
+check(total === 4253, `إجمالي الكلمات 4,253 (الفعلي: ${total})`);
+check(withPattern === 3012, `كلمات لها وزن 3,012 (الفعلي: ${withPattern})`);
+check(total - withPattern === 1241, `كلمات بلا وزن 1,241 (الفعلي: ${total - withPattern})`);
 check(perWeight.size === 41, `أوزان مستخدمة 41 (الفعلي: ${perWeight.size})`);
-check((perWeight.get('فعل') || 0) === 849, `أكبر وزن «فعل» بعدد 849 (الفعلي: ${perWeight.get('فعل') || 0})`);
+check((perWeight.get('فعل') || 0) === 855, `أكبر وزن «فعل» بعدد 855 (الفعلي: ${perWeight.get('فعل') || 0})`);
 check(!perWeight.has('أفعلاء'), 'الوزن «أفعلاء» غير مستخدم (0 كلمة)');
 check(mismatch === 0, `صفر اختلافات بين المخزَّن وإعادة الحساب (الفعلي: ${mismatch})`);
 
 // — اختبار 3: data/weights.json يطابق المشتقات —
 console.log('\n— اختبار 3: الملف المجمّع data/weights.json —');
 const weights = JSON.parse(readFileSync(join(projectRoot, 'data', 'weights.json'), 'utf8'));
-check(weights.meta.totalWords === 4119, `meta.totalWords = 4,119 (الفعلي: ${weights.meta.totalWords})`);
-check(weights.meta.withPattern === 2974, `meta.withPattern = 2,974 (الفعلي: ${weights.meta.withPattern})`);
-check(weights.meta.withoutPattern === 1145, `meta.withoutPattern = 1,145 (الفعلي: ${weights.meta.withoutPattern})`);
+check(weights.meta.totalWords === 4253, `meta.totalWords = 4,253 (الفعلي: ${weights.meta.totalWords})`);
+check(weights.meta.withPattern === 3012, `meta.withPattern = 3,012 (الفعلي: ${weights.meta.withPattern})`);
+check(weights.meta.withoutPattern === 1241, `meta.withoutPattern = 1,241 (الفعلي: ${weights.meta.withoutPattern})`);
 check(weights.meta.weightsUsed === 41, `meta.weightsUsed = 41 (الفعلي: ${weights.meta.weightsUsed})`);
-check(weights.meta.biggestWeight === 'فعل' && weights.meta.biggestCount === 849, `أكبر وزن «فعل» (849) في meta`);
+check(weights.meta.biggestWeight === 'فعل' && weights.meta.biggestCount === 855, `أكبر وزن «فعل» (855) في meta`);
 check(weights.weights.length === 41, `مصفوفة الأوزان 41 عنصرًا (الفعلي: ${weights.weights.length})`);
 const WEIGHTS_WITHOUT_MEANING = new Set(['فعال', 'فعالة', 'فعول', 'مفعال', 'فعلة']);
 let prev = Infinity;
@@ -407,7 +410,7 @@ for (const entry of storedByRoot.values()) {
     simBad++;
   }
 }
-check(simRoots === 1584, `المحاكاة غطّت 1,584 جذرًا بمشتقات (الفعلي: ${simRoots})`);
+check(simRoots === 1619, `المحاكاة غطّت 1,619 جذرًا بمشتقات (الفعلي: ${simRoots})`);
 check(simBad === 0, `صفر جذور بمشكلة في التجميع (الفعلي: ${simBad})`);
 // — الحالة المحددة ق-و-م (20 كلمة): العنوان (20)، الزر (8)،
 const qwm = storedByRoot.get('ق-و-م');
