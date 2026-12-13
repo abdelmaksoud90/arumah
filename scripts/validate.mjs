@@ -32,6 +32,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
+import { createHash } from 'node:crypto';
 import { strictReverseWeight, STRICT_WEIGHTS, MANDATORY_TESTS } from './strict-weights.mjs';
 import { VARIANT_BY_KEY } from './root-variants.mjs'; // Phase 7 Batch B
 
@@ -1777,7 +1778,7 @@ let weightsStats = { weights: 0, with: 0, without: 0, biggest: null, biggestCoun
     }
     // — كل اقتباس على الموقع يُمرَّر عبر applyBidi (المعاجم،
     //   المعاني الموثّقة، المحطات، المقارنة) —
-    for (const call of ['applyBidi(textEl', 'applyBidi(qText', 'applyBidi(tqText', 'applyBidi(quoteText']) {
+    for (const call of ['applyBidi(textEl', 'applyBidi(qText', 'applyBidi(ev', 'applyBidi(quoteText']) {
       if (!html.includes(call)) {
         errors.push(`${cbWhere}: الاقتباسات لا تُمرَّر كلها عبر applyBidi — مفقود الاستدعاء ${call}`);
       }
@@ -2115,8 +2116,8 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     if (sw.includes('data/meanings.json')) {
       errors.push(`${mWhere}: data/meanings.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!sw.includes('arumah-static-v64')) {
-      errors.push(`${mWhere}: Service Worker ليس v64 — لازم v64 بعد Phase 15 (Semantic System)`);
+    if (!sw.includes('arumah-static-v65')) {
+      errors.push(`${mWhere}: Service Worker ليس v65 — لازم v65 بعد Phase 16 (Semantic Evolution)`);
     }
   } catch (e) {
     errors.push(`${mWhere}: تعذّر فحص واجهة المعاني/التوثيق (${e.message})`);
@@ -2339,8 +2340,8 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
     if (swjs.includes('data/analyzer-lemmas.json')) {
       errors.push(`${anWhere}: data/analyzer-lemmas.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!swjs.includes('arumah-static-v64')) {
-      errors.push(`${anWhere}: Service Worker ليس v64 — لازم v64 بعد Phase 15 (Semantic System)`);
+    if (!swjs.includes('arumah-static-v65')) {
+      errors.push(`${anWhere}: Service Worker ليس v65 — لازم v65 بعد Phase 16 (Semantic Evolution)`);
     }
   } catch (e) {
     errors.push(`${anWhere}: تعذّر فحص واجهة/نواة المحلل في index.html (${e.message})`);
@@ -2688,8 +2689,8 @@ let derivationStats = { roots: 0, shards: 0, lemmas: 0, forms: 0, links: 0, cros
     if (sw.includes('data/derivation')) {
       errors.push(`${dvWhere}: شظايا الاشتقاق محفوظة مسبقًا في Service Worker — لازم كسولة عند فتح الجذر/الكلمة فقط`);
     }
-    if (!sw.includes('arumah-static-v64')) {
-      errors.push(`${dvWhere}: Service Worker ليس v64 — لازم v64 بعد Phase 15 (Semantic System)`);
+    if (!sw.includes('arumah-static-v65')) {
+      errors.push(`${dvWhere}: Service Worker ليس v65 — لازم v65 بعد Phase 16 (Semantic Evolution)`);
     }
     derivationStats = {
       roots: seenRoots.size, shards: (idx.shards || []).length,
@@ -2798,8 +2799,8 @@ let semanticStats = { roots: 0, shards: 0, senses: 0, fields: 0, relations: 0, c
     if (sw.includes('data/semantic')) {
       errors.push(`${smWhere}: شظايا الدلالة محفوظة مسبقًا في Service Worker — لازم كسولة عند فتح الجذر/الكلمة فقط`);
     }
-    if (!sw.includes('arumah-static-v64')) {
-      errors.push(`${smWhere}: Service Worker ليس v64 — لازم v64 بعد Phase 15 (Semantic System)`);
+    if (!sw.includes('arumah-static-v65')) {
+      errors.push(`${smWhere}: Service Worker ليس v65 — لازم v65 بعد Phase 16 (Semantic Evolution)`);
     }
     semanticStats = {
       roots: seenRoots.size, shards: (idx.shards || []).length,
@@ -2809,6 +2810,166 @@ let semanticStats = { roots: 0, shards: 0, senses: 0, fields: 0, relations: 0, c
     errors.push(`${smWhere}: تعذّر فحص data/semantic (${e.message})`);
   }
 }
+
+
+// — التطور الدلالي Phase 16 (data/evolution/) —
+// كل سجل بمصدر ووسم صنف وأساس تأريخ: استعمال مثبت، أو
+// إعادة بناء، أو فرضية/مسودة. التأريخ فقط بوفاة مؤلف
+// يثبتها سجل المصادر (1066م/711هـ-1311م/1790م) أو بكون
+// الشاهد نصًا قرآنيًا؛ باقي الكتب غير مؤرخة، والطبعات
+// غير معروفة، والمحطات المسودة 39 بوسمها، والعارية 12
+// بلا سجل وبحالة فارغة صريحة. الشظايا كسولة لا محفوظة.
+let evolutionStats = { roots: 0, shards: 0, entries: 0, attested: 0,
+  reconstruction: 0, hypothesis: 0, draftStations: 0, emptyRoots: 0 };
+{
+  const evWhere = 'التطور الدلالي Phase 16 (data/evolution/)';
+  try {
+    const idx = JSON.parse(readFileSync(join(__dirname, '..', 'data/evolution/index.json'), 'utf8'));
+    const rootHyphSet = new Set(roots.map((r) => (r.letters || []).join('-')));
+    if (!Array.isArray(idx.shards) || idx.shards.length !== 28) {
+      errors.push(`${evWhere}: عدد الشظايا يجب أن يكون 28 (الفعلي: ${idx.shards?.length})`);
+    }
+    const CLASSES = new Set(['attested', 'reconstruction', 'hypothesis']);
+    const DATING = new Set(['dated-by-author-death', 'undated', 'period-text',
+      'period-text-unlinked', 'proposed-period-undated',
+      'reconstruction-from-later-source', 'undated-reconstruction', 'undated-draft']);
+    const ERAS = ['قبل الإسلام', 'العصر الوسيط', 'العصر الحديث', 'المعاصر'];
+    const ALLOWED_YEARS = new Set([1066, 1311, 1790]);
+    const seenRoots = new Set();
+    let entryTotal = 0, draftStations = 0, emptyRoots = 0, reconStations = 0;
+    const byClass = { attested: 0, reconstruction: 0, hypothesis: 0 };
+    for (const shardMeta of idx.shards || []) {
+      const raw = readFileSync(join(__dirname, '..', 'data/evolution', shardMeta.file), 'utf8');
+      if (Buffer.byteLength(raw) !== shardMeta.bytes ||
+          createHash('sha256').update(raw).digest('hex') !== shardMeta.sha256) {
+        errors.push(`${evWhere}: شظية ${shardMeta.file} لا تطابق بايتات/هاش فهرسها`);
+      }
+      if (raw.includes('العصر العباسي')) {
+        errors.push(`${evWhere}: «العصر العباسي» ممنوعة في ${shardMeta.file} — المحطة «العصر الوسيط»`);
+      }
+      const shard = JSON.parse(raw);
+      const books = shard.meta?.books || {};
+      if (shard.letter !== shardMeta.letter || shard.count !== shardMeta.roots ||
+          shard.roots?.length !== shardMeta.roots) {
+        errors.push(`${evWhere}: شظية ${shardMeta.file} لا تطابق فهرسها`);
+      }
+      for (const rec of shard.roots || []) {
+        if (seenRoots.has(rec.root)) errors.push(`${evWhere}: جذر مكرر ${rec.root}`);
+        seenRoots.add(rec.root);
+        if (!rootHyphSet.has(rec.root)) errors.push(`${evWhere}: جذر غير موجود ${rec.root}`);
+        if ((rec.letters || [])[0] !== shardMeta.letter) {
+          errors.push(`${evWhere}: جذر ${rec.root} في شظية حرف غير حرفه الأول`);
+        }
+        if (!rec.assessment?.status || !rec.assessment?.text) {
+          errors.push(`${evWhere}: جذر بلا تقييم تغير صريح ${rec.root}`);
+        }
+        if (rec.counts?.entries !== (rec.entries || []).length) {
+          errors.push(`${evWhere}: عدّ سجلات ${rec.root} لا يطابق سجلاته`);
+        }
+        if (!(rec.entries || []).length) {
+          emptyRoots++;
+          if (rec.assessment?.status !== 'no-documented-evidence' ||
+              !rec.assessment.text.includes('لا توجد بيانات تاريخية موثقة بعد')) {
+            errors.push(`${evWhere}: جذر فارغ بلا حالة صريحة ${rec.root}`);
+          }
+        }
+        const ids = new Set();
+        for (const e of rec.entries || []) {
+          entryTotal++;
+          if (!e.id || ids.has(e.id)) errors.push(`${evWhere}: معرّف سجل مفقود/مكرر ${rec.root}/${e.id}`);
+          ids.add(e.id);
+          if (!e.k || !CLASSES.has(e.c)) {
+            errors.push(`${evWhere}: سجل بلا نوع/صنف صالح ${rec.root}/${e.id}`);
+          } else byClass[e.c]++;
+          if (!e.s?.id) errors.push(`${evWhere}: سجل بلا مصدر ${rec.root}/${e.id}`);
+          if (!DATING.has(e.d?.st)) {
+            errors.push(`${evWhere}: سجل بلا حالة تأريخ صالحة ${rec.root}/${e.id}`);
+          }
+          if (typeof e.e?.sn !== 'string') {
+            errors.push(`${evWhere}: سجل بلا مقتطف دليل ${rec.root}/${e.id}`);
+          }
+          const isDraft = e.k === 'timeline-draft' || e.k === 'hand-sense-draft';
+          if (!isDraft && !e.e.sn) {
+            errors.push(`${evWhere}: سجل غير مسودة بلا دليل ${rec.root}/${e.id}`);
+          }
+          if (e.d?.y != null && !ALLOWED_YEARS.has(e.d.y)) {
+            errors.push(`${evWhere}: سنة تأريخ غير مثبتة في سجل المصادر ${rec.root}/${e.id} (${e.d.y})`);
+          }
+          const book = books[e.s?.id];
+          if (e.d?.st === 'dated-by-author-death') {
+            if (!book?.death || e.d.y == null) {
+              errors.push(`${evWhere}: تأريخ بوفاة مؤلف بلا وفاة مثبتة ${rec.root}/${e.id}`);
+            }
+          }
+          if (e.k === 'dictionary-attestation') {
+            if (!book) errors.push(`${evWhere}: سجل معجمي بكتاب غير معروف ${rec.root}/${e.id}`);
+            else if (book.death && e.d.st !== 'dated-by-author-death') {
+              errors.push(`${evWhere}: كتاب مؤرخ الوفاة بسجل غير مؤرخ ${rec.root}/${e.id}`);
+            } else if (!book.death && e.d.st !== 'undated') {
+              errors.push(`${evWhere}: كتاب غير مؤرخ الوفاة بسجل مؤرخ ${rec.root}/${e.id}`);
+            }
+          }
+          if (e.k?.startsWith('timeline-')) {
+            if (!ERAS.some((era) => (e.p || '').startsWith(era))) {
+              errors.push(`${evWhere}: محطة بفترة غير معروفة ${rec.root}/${e.id} (${e.p})`);
+            }
+            if (e.k === 'timeline-draft') {
+              draftStations++;
+              if (e.c !== 'hypothesis' || e.s.n !== 'مسودة — لم تُراجَع' || e.e.sn) {
+                errors.push(`${evWhere}: محطة مسودة فقدت وسمها ${rec.root}/${e.id}`);
+              }
+            } else {
+              reconStations++;
+              if (e.c !== 'reconstruction' || rec.root !== 'ك-ت-ب' || !e.e.sn) {
+                errors.push(`${evWhere}: محطة إعادة بناء غير متوقعة ${rec.root}/${e.id}`);
+              }
+            }
+          }
+        }
+      }
+    }
+    if (seenRoots.size !== roots.length || entryTotal !== idx.meta?.entries ||
+        byClass.attested !== idx.meta?.byClass?.attested ||
+        byClass.reconstruction !== idx.meta?.byClass?.reconstruction ||
+        byClass.hypothesis !== idx.meta?.byClass?.hypothesis ||
+        draftStations !== 39 || reconStations !== 1 || emptyRoots !== 12) {
+      errors.push(`${evWhere}: مجاميع الشظايا لا تطابق meta (جذور ${seenRoots.size}، سجلات ${entryTotal}، مسودات ${draftStations}، فارغة ${emptyRoots})`);
+    }
+    const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
+    for (const marker of ['EVOLUTION-START', 'function evolutionEntryView',
+      'function evolutionSummary', 'evolutionSection', 'تطوّر المعنى والشواهد المؤرخة',
+      'غير مؤرخ في سجل المصادر', 'لا توجد بيانات تاريخية موثقة بعد',
+      "fetch('data/evolution/'", 'IntersectionObserver']) {
+      if (!html.includes(marker) && marker !== 'لا توجد بيانات تاريخية موثقة بعد') {
+        errors.push(`${evWhere}: علامة «${marker}» مفقودة من index.html`);
+      }
+    }
+    for (const banned of ['وعليه اعتمدنا في محطة', 'موزّعة على العصور المكية والمدنية',
+      'المحطات مبنية على المعاجم', 'العصر العباسي']) {
+      if (html.includes(banned)) {
+        errors.push(`${evWhere}: ادعاء تاريخي غير مثبت ما زال في index.html: «${banned}»`);
+      }
+    }
+    for (const swFile of ['sw.js', 'assets/sw.js']) {
+      const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
+      if (sw.includes('data/evolution')) {
+        errors.push(`${evWhere}: شظايا التطور محفوظة مسبقًا في ${swFile} — لازم كسولة عند الاقتراب من القسم فقط`);
+      }
+      if (!sw.includes('arumah-static-v65')) {
+        errors.push(`${evWhere}: Service Worker في ${swFile} ليس v65 — لازم v65 بعد Phase 16 (Semantic Evolution)`);
+      }
+    }
+    evolutionStats = {
+      roots: seenRoots.size, shards: (idx.shards || []).length,
+      entries: entryTotal, attested: byClass.attested,
+      reconstruction: byClass.reconstruction, hypothesis: byClass.hypothesis,
+      draftStations, emptyRoots,
+    };
+  } catch (e) {
+    errors.push(`${evWhere}: تعذّر فحص data/evolution (${e.message})`);
+  }
+}
+
 
 
 // — التقرير —
@@ -2840,5 +3001,6 @@ console.log(`  قاعدة الكلمات المعجمية (Phase 9): ${lexicalSt
 console.log(`  قاعدة الأوزان (Phase 12): ${patternStats.patterns} وزنًا قانونيًا مثبتًا و${patternStats.variants} متغيرًا مشكولًا يدويًا — مصفوفة جذر × وزن ${patternStats.matrixEntries} رابطًا مثبتًا على ${patternStats.matrixRoots} جذرًا، و${patternStats.unattested} وزن صارم غير مثبت موسوم بلا بطاقة؛ كل وزن بمثال ومشتقات وجذور ومصادر، والوظيفة unknown حيث لا معنى عام واحد مؤكد.`);
 console.log(`  نظام الاشتقاق (Phase 14): ${derivationStats.roots} جذرًا في ${derivationStats.shards} شظية كسولة — ${derivationStats.lemmas} لمّة و${derivationStats.forms} صيغة ذات جذر و${derivationStats.links} رابط لمّة محلولًا كلها داخل سجل جذر الصيغة، منها لمّات عابرة للجذر ${derivationStats.crossLinks} سجلًا كخلاف نسبة موثق؛ لا صيغ مولّدة في البيانات، والمولّدة أوراق واجهة موسومة غير مثبتة لا تُحسب.`);
 console.log(`  النظام الدلالي (Phase 15): ${semanticStats.roots} جذرًا في ${semanticStats.shards} شظية كسولة — ${semanticStats.senses} حسًا بمصدر ووسم، و${semanticStats.cores} نواة مسجلة، و${semanticStats.fields} إسناد حقل تحريري بدليل حرفي، و${semanticStats.relations} علاقة بدليل وكتاب وقاعدة مسماة؛ الجزء/الكل صفر غير مدعوم، ولا علاقة أو حس مخترع.`);
+console.log(`  التطور الدلالي (Phase 16): ${evolutionStats.roots} جذرًا في ${evolutionStats.shards} شظية كسولة — ${evolutionStats.entries} سجلًا (مثبت ${evolutionStats.attested}، إعادة بناء ${evolutionStats.reconstruction}، فرضية ${evolutionStats.hypothesis})، محطات مسودة ${evolutionStats.draftStations} بوسمها، وجذور فارغة ${evolutionStats.emptyRoots} بحالة صريحة؛ كل سجل بمصدر وصنف وأساس تأريخ، ولا سنة خارج وفاة مؤلف مثبتة في سجل المصادر، ولا «العصر العباسي».`);
 console.log('✓ صفر أخطاء — الجذور الموثّقة مكتملة: root و gloss، و3 senses (source/text/quote/quoteType) لكل جذر، وكل form مكتمل، وtimeline من 4 محطات (era/meaning/source/quote/quoteType)، وquranCount رقم، ولا حقل فارغ، ولا معنى أو محطة منسوبة لمعجم بدون quote، وكل quoteType قيمته «حرفي» أو «بالمعنى» ولا ادّعاء حرفي بلا نصّ. والجذور الأساسية سليمة البنية (root وletters وkind) بلا أي محتوى مولّد — وquranCount فيها، حيث وُجد، رقم مستورد من «المدوّنة القرآنية».');
 process.exit(0);

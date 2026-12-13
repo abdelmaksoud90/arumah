@@ -986,6 +986,56 @@
       .semantic-badge.is-derived { background: var(--bg-soft); color: var(--muted); border-style: dashed; }
       .semantic-badge.is-draft { background: var(--bg-soft); color: var(--muted); }
       .word-semantic { margin-top: 22px; }
+      /* التطور الدلالي (Phase 16): شواهد مؤرخة بمصادرها،
+         وإعادة بناء وفرضيات موسومة، وغير المؤرخ مكتوب صراحة.
+         ألوان السمة فقط والتفاف كامل فلا تمرير أفقي. */
+      #evolutionSection[hidden] { display: none; }
+      .evolution-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 14px 16px; box-shadow: var(--shadow-sm);
+        display: flex; flex-direction: column; gap: 10px; min-width: 0;
+      }
+      .evolution-line, .evolution-note {
+        margin: 0; font-size: 14.5px; line-height: 1.9; color: var(--muted);
+        overflow-wrap: break-word;
+      }
+      .evolution-line { color: var(--text); }
+      .evolution-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+      .evolution-item {
+        border-inline-start: 3px solid var(--brown);
+        padding: 4px 10px; min-width: 0; overflow-wrap: break-word;
+        font-size: 15px; line-height: 1.9; color: var(--text);
+      }
+      .evolution-item.is-reconstruction { border-inline-start-style: dashed; border-inline-start-color: var(--line-strong); }
+      .evolution-item.is-hypothesis { border-inline-start-color: var(--line-strong); opacity: .72; }
+      .evolution-period { font-weight: 700; color: var(--brown-deep); }
+      .evolution-badge {
+        display: inline-block; margin-inline-start: 8px; padding: 1px 9px;
+        border: 1px solid var(--line-strong); border-radius: 999px;
+        font-size: 12.5px; font-weight: 700; color: var(--brown-deep);
+        background: var(--brown-soft); vertical-align: middle;
+      }
+      .evolution-badge.is-reconstruction, .evolution-badge.is-hypothesis {
+        background: var(--bg-soft); color: var(--muted);
+      }
+      .evolution-badge.is-hypothesis { border-style: dashed; }
+      .evolution-evidence {
+        margin: 6px 0 0; background: var(--brown-soft); border-radius: 10px;
+        padding: 8px 12px; font-size: 14.5px; line-height: 1.9;
+        color: var(--text); overflow-wrap: break-word;
+      }
+      .evolution-meta {
+        margin: 4px 0 0; font-size: 13.5px; line-height: 1.9;
+        color: var(--muted); overflow-wrap: break-word;
+      }
+      .evolution-group {
+        border: 1px solid var(--line); border-radius: 10px;
+        background: var(--bg-soft); padding: 8px 12px; min-width: 0;
+      }
+      .evolution-group > summary {
+        cursor: pointer; font-weight: 700; color: var(--brown-deep);
+        line-height: 1.8; overflow-wrap: break-word;
+      }
       .examples-list {
         margin: 0;
         padding: 0;
@@ -1136,69 +1186,7 @@
          هذه القاعدة تجعل hidden يُخفي فعلًا. */
       .verses-more-btn[hidden] { display: none; }
 
-      /* Timeline — تطوّر المعنى */
-      #timelineSection[hidden] { display: none; }
-      .timeline {
-        position: relative;
-        padding-inline-start: 30px;
-      }
-      .timeline::before {
-        content: "";
-        position: absolute;
-        top: 10px;
-        bottom: 10px;
-        inset-inline-start: 7px;
-        width: 2px;
-        border-radius: 2px;
-        background: var(--line-strong);
-      }
-      .timeline-item {
-        position: relative;
-        padding-bottom: 24px;
-      }
-      .timeline-item:last-child { padding-bottom: 4px; }
-      .timeline-dot {
-        position: absolute;
-        top: 5px;
-        inset-inline-start: -28px;
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background: var(--brown);
-        border: 2px solid var(--bg);
-        box-shadow: 0 0 0 1px var(--line-strong);
-      }
-      .timeline-era {
-        margin: 0;
-        font-size: 17px;
-        font-weight: 700;
-        line-height: 1.5;
-        color: var(--brown-deep);
-      }
-      .timeline-meaning {
-        margin: 4px 0 0;
-        font-size: 15.5px;
-        line-height: 1.9;
-        color: var(--text);
-      }
-      .timeline-source {
-        margin: 5px 0 0;
-        font-size: 13.5px;
-        line-height: 1.7;
-        color: var(--muted);
-      }
-      .timeline-source .src-label { font-weight: 700; color: var(--brown); }
-      .timeline-item.is-draft { opacity: .58; }
-      .timeline-quote {
-        margin: 8px 0 0;
-        background: var(--brown-soft);
-        border-radius: 10px;
-        padding: 10px 14px;
-        font-size: 14.5px;
-        line-height: 1.9;
-        color: var(--text);
-      }
-      .timeline-quote .quote-label { display: block; font-size: 12.5px; font-weight: 700; color: var(--brown); margin-bottom: 2px; }
+      /* ملاحظة قسم التطور الدلالي */
       .timeline-note {
         margin: 12px 0 0;
         font-size: 13px;
@@ -2525,10 +2513,18 @@
           <ul class="quran-verses-list" id="rootQuranVerses"></ul>
           <button type="button" class="verses-more-btn" id="versesMoreBtn" hidden aria-expanded="false">شوف كل الآيات</button>
         </div>
-        <div id="timelineSection" hidden>
-          <h3 class="section-title">تطوّر المعنى</h3>
-          <div class="timeline" id="rootTimeline"></div>
-          <p class="timeline-note">المحطات مبنية على المعاجم وقابلة للتحديث</p>
+        <!-- التطور الدلالي (Phase 16 — Semantic Evolution):
+             شواهد من شظية data/evolution/ بحرف الجذر الأول
+             تُجلب كسولًا عند الاقتراب من القسم فقط. كل سجل
+             بمصدره ووسمه: استعمال مثبت، أو إعادة بناء، أو
+             فرضية/مسودة — والتأريخ فقط بما يثبته سجل
+             المصادر، وغير المؤرخ مكتوب صراحة. -->
+        <div id="evolutionSection" hidden>
+          <h3 class="section-title">تطوّر المعنى والشواهد المؤرخة</h3>
+          <p class="section-sub">استعمال مثبت بمصدره، وإعادة بناء وفرضية موسومتان — لا تاريخ مخترع ولا اتجاه تغير مدعى بلا شاهد</p>
+          <p class="verses-loading" id="evolutionLoading" hidden>جارٍ تحميل الشواهد المؤرخة…</p>
+          <div class="evolution-card" id="rootEvolution"></div>
+          <p class="timeline-note">تعدد الشواهد يثبت الاستعمال أو التسجيل في مصادرها، ولا يثبت وحده نشأة معنى أو اتجاه تغيره؛ المحطات اليدوية فرضية/إعادة بناء حتى تُدعم بشواهد مؤرخة.</p>
         </div>
         <!-- مصادر هذا الجذر (Phase 8): نسبة موحّدة مما هو مسجل
              فعلًا — كتاب المعنى، كتب المقتطفات، المدوّنة القرآنية،
@@ -2748,7 +2744,7 @@
         <h2 class="view-title" id="aboutTitle">عن المشروع</h2>
         <div class="prose">
           <h3>ما هو «أرومة»؟</h3>
-          <p>«أرومة» قاموس ومستكشف لجذور الكلمات العربية. الأرومة في اللغة هي الأصل الذي تتفرّع منه الشجرة، وكذلك الكلمات: معظم كلمات العربية ترجع إلى جذر ثلاثي واحد يحمل معنى عامًا، تتفرّع منه عشرات الكلمات والمشتقات. في «أرومة» تبحث بكلمة واحدة — مثل «مكتبة» — فيصلك التطبيق بجذرها «ك-ت-ب»، ويعرض معناه ومشتقاته وأمثلته، وكيف تطوّر معناه عبر العصور.</p>
+          <p>«أرومة» قاموس ومستكشف لجذور الكلمات العربية. الأرومة في اللغة هي الأصل الذي تتفرّع منه الشجرة، وكذلك الكلمات: معظم كلمات العربية ترجع إلى جذر ثلاثي واحد يحمل معنى عامًا، تتفرّع منه عشرات الكلمات والمشتقات. في «أرومة» تبحث بكلمة واحدة — مثل «مكتبة» — فيصلك التطبيق بجذرها «ك-ت-ب»، ويعرض معناه ومشتقاته وأمثلته، وشواهد تطوّر معناه المؤرخة حيث توفرت، مع وسم ما هو فرضية أو غير مؤرخ.</p>
           <h3>لماذا صُنع؟</h3>
           <p>لأن فهم الجذر هو أسرع طريق لفهم الكلمة. من يعرف أن «كاتب» و«كتاب» و«مكتبة» و«مكتوب» كلها من أصل واحد، يبني مفرداته على شبكة من المعاني المترابطة لا على كلمات متفرقة تُحفظ وتُنسى. صُنع «أرومة» ليقرّب هذا الكنز من الطالب والقارئ وكل محبّ للعربية، بواجهة بسيطة هادئة تعمل على الهاتف، وبمحتوى موثّق من كبرى المعاجم العربية.</p>
           <h3>مجاني ومفتوح</h3>
@@ -2776,30 +2772,30 @@
             <h3>مقاييس اللغة</h3>
             <p class="source-meta"><span class="meta-label">المؤلف:</span> ابن فارس — أبو الحسين أحمد بن فارس بن زكريا الرازي</p>
             <p class="source-meta"><span class="meta-label">سنة الوفاة:</span> 395 هـ / 1004 م</p>
-            <p class="source-note">المرجع الأساس في أصول معاني الجذور؛ يردّ كل جذر إلى أصل أو أصلين يجمعان فروعه، وعليه اعتمدنا في محطة «قبل الإسلام» من خط تطوّر المعنى.</p>
+            <p class="source-note">مرجع مدّعى في أصول معاني الجذور؛ يردّ كل جذر إلى أصل أو أصلين يجمعان فروعه. لا سجلات مستوردة منه في بياناتنا الحالية، فلا يُنسب إليه أي محطة أو معنى في صفحات الجذور.</p>
           </article>
           <article class="source-card">
             <h3>لسان العرب</h3>
             <p class="source-meta"><span class="meta-label">المؤلف:</span> ابن منظور — محمد بن مكرم بن علي بن منظور الأنصاري</p>
             <p class="source-meta"><span class="meta-label">سنة الوفاة:</span> 711 هـ / 1311 م</p>
-            <p class="source-note">أوسع معاجم العربية وأغزرها شواهد من القرآن والحديث والشعر، وعليه اعتمدنا في ضبط المعاني والمشتقات ومحطة «العصر الوسيط» وما حولها.</p>
+            <p class="source-note">من معاجم المقتطفات المستوردة في قسم «المعاجم» وملخصات معانٍ منقولة عنه حيث سُمّي. وفاة المؤلف حدّ أقصى لتسجيل المدخل، لا إثبات أن المعنى نشأ في عصره أو أنه أساس محطة تاريخية.</p>
           </article>
           <article class="source-card">
             <h3>المعجم الوسيط</h3>
             <p class="source-meta"><span class="meta-label">المؤلف:</span> مجمع اللغة العربية بالقاهرة — عمل مؤسسي جماعي شارك فيه نخبة من اللغويين</p>
             <p class="source-meta"><span class="meta-label">طبيعته:</span> معجم مؤسسي حديث، فلا تُنسب وفاته لمؤلف فرد</p>
-            <p class="source-note">معجم العصر الحديث المعتمد؛ يجمع القديم والمُحدَث من الألفاظ والمعاني، وعليه اعتمدنا في محطة «العصر الحديث».</p>
+            <p class="source-note">مرجع مدّعى؛ لا سجلات مستوردة منه في بياناتنا الحالية، فلا تُنسب إليه محطة «العصر الحديث» أو أي معنى في صفحات الجذور.</p>
           </article>
           <article class="source-card">
             <h3>معجم اللغة العربية المعاصرة</h3>
             <p class="source-meta"><span class="meta-label">المؤلف:</span> أحمد مختار عمر</p>
             <p class="source-meta"><span class="meta-label">سنة الوفاة:</span> 1424 هـ / 2003 م</p>
-            <p class="source-note">أحدث المعاجم الشاملة للعربية كما تُستعمل اليوم، وعليه اعتمدنا في محطة «المعاصر» ورصد الاستعمالات والتراكيب الجديدة.</p>
+            <p class="source-note">مرجع مدّعى؛ لا سجلات مستوردة منه في بياناتنا الحالية، فلا تُنسب إليه محطة «المعاصر» أو أي معنى في صفحات الجذور.</p>
           </article>
           <article class="source-card">
             <h3>المدوّنة القرآنية</h3>
             <p class="source-meta"><span class="meta-label">طبيعتها:</span> مدوّنة لغوية رقمية لإحصاء جذور الكلمات في القرآن الكريم (divinediscourses.org)</p>
-            <p class="source-note">تُحصي مرات ورود كل جذر ومشتقاته في النص القرآني كله، موزّعة على العصور المكية والمدنية. ومنها أُخذت أعداد «ورد في القرآن X مرة» في صفحات الجذور — وجذر لا يرد فيها يبقى بلا عدد، بلا أي تقدير أو تخمين.</p>
+            <p class="source-note">تُحصي مرات ورود كل جذر ومشتقاته في النص القرآني كله وتربطه بالآيات حيث سُجل الربط. ومنها أُخذت أعداد «ورد في القرآن X مرة» في صفحات الجذور — وجذر لا يرد فيها يبقى بلا عدد، بلا أي تقدير أو تخمين.</p>
           </article>
           <article class="source-card">
             <h3>مجموعة جذور عربية — المعاجم التسعة</h3>
@@ -2818,7 +2814,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 11l5 5 5-5"></path><path d="M4 20h16"></path></svg>
             تحميل كل البيانات
           </button>
-          <p class="download-hint">ملف CSV فيه كل الجذور ومعانيها ومشتقاتها ومحطات تطوّرها — يفتح في إكسل للمراجعة اللغوية.</p>
+          <p class="download-hint">ملف CSV فيه كل الجذور ومعانيها ومشتقاتها ومحطات تطوّرها اليدوية حيث وُجدت — يفتح في إكسل للمراجعة اللغوية.</p>
         </div>
       </section>
 
@@ -4520,6 +4516,291 @@
         }
         /* SEMANTIC-END */
 
+        /* EVOLUTION-START */
+        /* التطور الدلالي Phase 16 — محرك نقي فوق سجل
+           data/evolution/: يوسّع السجل المضغوط إلى عرض
+           مقروء بمصدره ووسمه وأساس تأريخه وعدم يقينه.
+           التأريخ فقط بوفاة مؤلف يثبتها سجل المصادر أو
+           بكون الشاهد نصًا قرآنيًا؛ غير ذلك «غير مؤرخ».
+           تعدد الشواهد لا يُعرض كإثبات لاتجاه تغير. */
+        var EVOLUTION_CLASS_LABELS = {
+          'attested': 'استعمال/تسجيل مثبت',
+          'reconstruction': 'إعادة بناء',
+          'hypothesis': 'فرضية'
+        };
+        var EVOLUTION_DATING_BASIS = {
+          'dated-by-author-death': 'وفاة المؤلف في سجل المصادر؛ طبعة النسخة الرقمية وتاريخها غير معروفين، فالتأريخ حدّ أقصى لتسجيل المدخل لا تاريخ نشأة المعنى',
+          'undated': 'سجل المصادر لا يثبت وفاة المؤلف ولا طبعة النسخة الرقمية، فلا يُنسب السجل إلى قرن أو عصر',
+          'period-text': 'الشاهد وربطه مسجلان في بياناتنا؛ لا سنة أو قرن مضاف من خارج سجل المصادر',
+          'period-text-unlinked': 'العدد والصيغ مسجلة؛ لا آية مربوطة فلا يُعرض موضع غير مثبت',
+          'proposed-period-undated': 'المحطة مسودة مشروع؛ اسم العصر إطار عرض مقترح لا تأريخ مثبت',
+          'reconstruction-from-later-source': 'الاقتباس من لسان العرب (وفاة المؤلف 711هـ/1311م في سجل المصادر)؛ لا شاهد مباشر على الفترة المقترحة في بياناتنا',
+          'undated-reconstruction': 'النواة مستخرجة/موجزة في Phase 15؛ تاريخ مصدر الملخص لا يجعلها شاهد استعمال في ذلك التاريخ',
+          'undated-draft': 'حس يدوي بلا اقتباس؛ لا مصدر ولا تاريخ'
+        };
+        function evolutionEntryView(entry, books) {
+          if (!entry) return null;
+          var book = books && entry.s ? books[entry.s.id] : null;
+          var sourceName = book ? book.n : (entry.s && entry.s.n) || 'غير مسجل';
+          var author = book ? book.a : (entry.s && entry.s.a) || null;
+          var death = book ? book.death : (entry.s && entry.s.death) || null;
+          var status = entry.d && entry.d.st;
+          var periodLabel = entry.p || null;
+          if (!periodLabel) {
+            if (entry.k === 'quran-attestation') periodLabel = 'النص القرآني';
+            else if (entry.k === 'quran-occurrence-unlinked') periodLabel = 'النص القرآني — ورود غير مربوط بآية';
+            else if (entry.k === 'lemma-contextual-sense') periodLabel = 'النص القرآني — حس سياقي';
+            else if (entry.k === 'dictionary-attestation') {
+              periodLabel = death ? 'سجل معجمي بحلول ' + death : 'سجل معجمي غير مؤرخ';
+            } else if (entry.k === 'documented-meaning' || entry.k === 'editorial-meaning') {
+              periodLabel = death ? 'معنى مسجل بحلول ' + death : 'معنى مسجل غير مؤرخ';
+            } else if (entry.k === 'hand-sense') periodLabel = 'حس مسجل بحلول ' + (death || 'غير مؤرخ');
+            else if (entry.k === 'hand-sense-draft') periodLabel = 'حس يدوي مسودة غير مؤرخ';
+            else if (entry.k === 'lemma-recorded-sense') periodLabel = 'حس لمّة مسجل غير مؤرخ';
+            else if (entry.k === 'semantic-core') periodLabel = 'إعادة بناء دلالية غير مؤرخة';
+            else periodLabel = 'غير مؤرخ';
+          }
+          var datingLabel;
+          if (status === 'dated-by-author-death') datingLabel = 'مؤرخ بوفاة المؤلف ' + death;
+          else if (status === 'period-text') datingLabel = 'شاهد نصي قرآني';
+          else if (status === 'period-text-unlinked') datingLabel = 'شاهد ورود قرآني غير مربوط';
+          else if (status === 'proposed-period-undated') datingLabel = 'فترة مقترحة بلا مصدر مؤرخ';
+          else if (status === 'reconstruction-from-later-source') datingLabel = 'إعادة بناء من مصدر متأخر';
+          else if (status === 'undated-reconstruction') datingLabel = 'غير مؤرخة كاستعمال تاريخي';
+          else if (status === 'undated-draft') datingLabel = 'غير مؤرخ — مسودة';
+          else datingLabel = 'غير مؤرخ في سجل المصادر';
+          var title = entry.t || null;
+          var text = entry.x || null;
+          if (entry.k === 'dictionary-attestation') {
+            title = 'مدخل مسجل في ' + sourceName;
+            text = 'للكتاب مدخل/مقتطف مسجل لهذا الجذر في بياناتنا. ' +
+              'هذا يثبت التسجيل المعجمي في مصدره، ولا يثبت وحده أن المعنى نشأ في زمن المؤلف أو تغيّر بعده.';
+          }
+          var quoteType = entry.e && entry.e.qt;
+          if (!quoteType) {
+            if (entry.k === 'dictionary-attestation') quoteType = 'مقتطف معجمي حرفي';
+            else if (entry.k === 'quran-attestation' || entry.k === 'lemma-contextual-sense') quoteType = 'نص قرآني حرفي';
+            else if (entry.k === 'quran-occurrence-unlinked') quoteType = 'صيغ مسجلة';
+            else if (entry.k === 'documented-meaning') quoteType = 'اقتباس معجمي مرافق';
+            else if (entry.k === 'editorial-meaning') quoteType = 'اقتباس مرافق لملخص تحريري';
+            else if (entry.k === 'lemma-recorded-sense') quoteType = 'سجل مشروع';
+            else if (entry.k === 'semantic-core') quoteType = 'دليل إعادة بناء';
+            else quoteType = 'بالمعنى';
+          }
+          var uncertainty;
+          var method;
+          if (entry.k === 'dictionary-attestation') {
+            uncertainty = death
+              ? 'الطبعة والمجلد والصفحة غير مسجلة؛ المقتطف قد ينقل عن مصادر أقدم'
+              : 'المؤلف/الوفاة والطبعة غير مثبتة في سجل المصادر لهذا الكتاب';
+            method = 'مقتطف data/lexicons كما هو + تأريخ سجل المصادر';
+          } else if (entry.k === 'quran-attestation') {
+            uncertainty = 'ربط الجذر بالآية من المدوّنة الصرفية؛ معنى كل موضع يحتاج قراءة سياقه';
+            method = 'ربط byRoot المسجل + نص الآية الحرفي';
+          } else if (entry.k === 'quran-occurrence-unlinked') {
+            uncertainty = 'الموضع والسياق غير مربوطين بعد';
+            method = 'عدّ المدوّنة المسجل كما هو';
+          } else if (entry.k === 'documented-meaning') {
+            uncertainty = 'الطبعة والمجلد والصفحة غير مسجلة؛ الملخص بالمعنى لا لفظ المعجم';
+            method = 'ملخص بالمعنى من اقتباس الكتاب المسمى في data/meanings.json';
+          } else if (entry.k === 'editorial-meaning') {
+            uncertainty = 'صياغة تحريرية لم تُراجَع كشاهد تاريخي مستقل';
+            method = 'ملخص تحريري مسجل في data/meanings.json';
+          } else if (entry.k === 'lemma-contextual-sense') {
+            uncertainty = 'الحس مسجل لللمّة؛ تعميمه على كل مواضع الجذر غير مدعى';
+            method = 'حس لمّة Phase 15 بأول ورود قرآني مسجل';
+          } else if (entry.k === 'lemma-recorded-sense') {
+            uncertainty = 'لا شاهد استعمال مؤرخ لهذا الحس في بياناتنا';
+            method = 'حس لمّة Phase 15 كما هو';
+          } else if (entry.k === 'semantic-core') {
+            uncertainty = 'ليست نصًا تاريخيًا مباشرًا ولا نسبة لمقاييس اللغة';
+            method = 'نواة Phase 15 المستخرجة/الموجزة بطريقتها الموسومة';
+          } else if (entry.k === 'timeline-draft' || entry.k === 'hand-sense-draft') {
+            uncertainty = 'مسودة — لم تُراجَع؛ لا تُعرض كموثّقة';
+            method = 'سجل يدوي مسودة كما هو';
+          } else if (entry.k === 'timeline-reconstruction') {
+            uncertainty = 'الاقتباس يثبت التسجيل في لسان العرب، لا زمن نشأة المعنى';
+            method = 'ربط اقتباس لسان العرب بأصل حسي في محطة المشروع';
+          } else {
+            uncertainty = 'اقتباس بالمعنى بلا طبعة أو صفحة';
+            method = 'حس يدوي Phase 15 كما هو';
+          }
+          return {
+            id: entry.id, kind: entry.k, claimClass: entry.c,
+            classLabel: EVOLUTION_CLASS_LABELS[entry.c] || entry.c,
+            periodLabel: periodLabel, title: title, text: text,
+            sourceId: entry.s && entry.s.id, sourceName: sourceName,
+            sourceAuthor: author, sourceDeath: death,
+            sourceUrl: entry.s && entry.s.u || null,
+            datingStatus: status, datingLabel: datingLabel,
+            datingBasis: EVOLUTION_DATING_BASIS[status] || 'غير مؤرخ',
+            evidenceSnippet: entry.e && entry.e.sn || '',
+            evidenceTruncated: !!(entry.e && entry.e.tr),
+            quoteType: quoteType,
+            verseRef: entry.e && entry.e.vr || null,
+            uncertainty: uncertainty, method: method,
+            dated: status === 'dated-by-author-death' ||
+              status === 'period-text' || status === 'period-text-unlinked' ||
+              status === 'reconstruction-from-later-source'
+          };
+        }
+        function evolutionSummary(record, books) {
+          if (!record) return null;
+          var views = (record.entries || []).map(function (e) {
+            return evolutionEntryView(e, books);
+          });
+          var byClass = { attested: 0, reconstruction: 0, hypothesis: 0 };
+          var dated = 0;
+          views.forEach(function (v) {
+            if (byClass[v.claimClass] != null) byClass[v.claimClass]++;
+            if (v.dated) dated++;
+          });
+          return {
+            root: record.root,
+            assessment: record.assessment || null,
+            entries: views,
+            main: views.filter(function (v) { return v.kind !== 'dictionary-attestation'; }),
+            dictionary: views.filter(function (v) { return v.kind === 'dictionary-attestation'; }),
+            byClass: byClass, dated: dated, undated: views.length - dated,
+            empty: views.length === 0
+          };
+        }
+        /* EVOLUTION-END */
+
+        /* واجهة التطور الدلالي: شظية حرف الجذر الأول تُجلب
+           كسولًا عند الاقتراب من القسم فقط (القسم قرب آخر
+           صفحة الجذر) وتُحفظ في الذاكرة؛ لا حفظ مسبق ولا
+           تحميل في الرئيسية. العرض DOM/textContent فقط،
+           وكل سجل بوسمه ومصدره وأساس تأريخه. */
+        var evolutionShardCache = {};
+        var evolutionObserver = null;
+        function loadEvolutionShard(letter) {
+          if (!letter) return Promise.resolve(null);
+          if (!evolutionShardCache[letter]) {
+            evolutionShardCache[letter] =
+              fetch('data/evolution/' + encodeURIComponent(letter) + '.json')
+                .then(function (r) { if (!r.ok) throw new Error('evolution shard'); return r.json(); })
+                .then(function (j) {
+                  var map = {};
+                  (j.roots || []).forEach(function (rec) { map[rec.root] = rec; });
+                  return { map: map, books: (j.meta && j.meta.books) || {} };
+                })
+                .catch(function () { return null; });
+          }
+          return evolutionShardCache[letter];
+        }
+        function evolutionEntryItem(view) {
+          var item = el('li', 'evolution-item' +
+            (view.claimClass === 'reconstruction' ? ' is-reconstruction' : '') +
+            (view.claimClass === 'hypothesis' ? ' is-hypothesis' : ''));
+          item.appendChild(el('span', 'evolution-period', view.periodLabel));
+          item.appendChild(el('span', 'evolution-badge' +
+            (view.claimClass !== 'attested' ? ' is-' + view.claimClass : ''),
+            view.classLabel));
+          item.appendChild(el('span', 'evolution-badge' +
+            (view.dated ? '' : ' is-hypothesis'), view.datingLabel));
+          if (view.title) item.appendChild(el('p', 'evolution-line', view.title));
+          if (view.text) item.appendChild(el('p', 'evolution-line', view.text));
+          if (view.evidenceSnippet) {
+            var ev = el('p', 'evolution-evidence',
+              view.quoteType + (view.verseRef ? ' (' + view.verseRef + ')' : '') +
+              ': «' + view.evidenceSnippet + (view.evidenceTruncated ? '…' : '') + '»');
+            applyBidi(ev, view.evidenceSnippet);
+            item.appendChild(ev);
+          }
+          var src = 'المصدر: ' + view.sourceName;
+          if (view.sourceAuthor) src += ' — ' + view.sourceAuthor;
+          if (view.sourceDeath) src += ' (وفاة المؤلف ' + view.sourceDeath + ')';
+          item.appendChild(el('p', 'evolution-meta',
+            src + ' · أساس التأريخ: ' + view.datingBasis +
+            ' · عدم اليقين: ' + view.uncertainty +
+            ' · الطريقة: ' + view.method));
+          return item;
+        }
+        function renderEvolutionRecord(card, record, books) {
+          var sum = evolutionSummary(record, books);
+          if (sum.assessment && sum.assessment.text) {
+            card.appendChild(el('p', 'evolution-line', sum.assessment.text));
+          }
+          if (sum.empty) return;
+          card.appendChild(el('p', 'evolution-note',
+            'السجلات: ' + sum.entries.length +
+            ' — مثبتة ' + sum.byClass.attested +
+            '، إعادة بناء ' + sum.byClass.reconstruction +
+            '، فرضية ' + sum.byClass.hypothesis +
+            '؛ مؤرخة/نصية ' + sum.dated +
+            '، غير مؤرخة ' + sum.undated + '.'));
+          if (sum.main.length) {
+            var list = el('ul', 'evolution-list');
+            sum.main.forEach(function (view) { list.appendChild(evolutionEntryItem(view)); });
+            card.appendChild(list);
+          }
+          if (sum.dictionary.length) {
+            var details = el('details', 'evolution-group');
+            details.appendChild(el('summary', null,
+              'سجلات المعاجم المؤرخة وغير المؤرخة (' + sum.dictionary.length + ')'));
+            var body = el('div', null);
+            details.appendChild(body);
+            var filled = false;
+            details.addEventListener('toggle', function () {
+              if (!details.open || filled) return;
+              filled = true;
+              var dlist = el('ul', 'evolution-list');
+              sum.dictionary.forEach(function (view) {
+                dlist.appendChild(evolutionEntryItem(view));
+              });
+              body.appendChild(dlist);
+            });
+            card.appendChild(details);
+          }
+        }
+        function renderRootEvolution(entry) {
+          var d = entry.data;
+          var hyphenated = (d.letters || []).join('-');
+          var section = document.getElementById('evolutionSection');
+          var loading = document.getElementById('evolutionLoading');
+          var card = document.getElementById('rootEvolution');
+          if (!section || !card) return;
+          if (evolutionObserver) { evolutionObserver.disconnect(); evolutionObserver = null; }
+          section.hidden = false;
+          section.setAttribute('data-root', hyphenated);
+          loading.hidden = true;
+          card.innerHTML = '';
+          card.appendChild(el('p', 'evolution-note',
+            'الشواهد المؤرخة تُحمَّل عند الاقتراب من هذا القسم…'));
+          var started = false;
+          function start() {
+            if (started) return;
+            started = true;
+            if (evolutionObserver) { evolutionObserver.disconnect(); evolutionObserver = null; }
+            if (!currentRootEntry || currentRootEntry.data !== d) return;
+            loading.hidden = false;
+            card.innerHTML = '';
+            loadEvolutionShard((d.letters || [])[0]).then(function (shard) {
+              if (!currentRootEntry || currentRootEntry.data !== d) return;
+              loading.hidden = true;
+              var record = shard && shard.map[hyphenated];
+              if (!record) {
+                card.appendChild(el('p', 'evolution-note',
+                  'تعذّر تحقق الشواهد المؤرخة الآن — لا يُعرض تاريخ مخترع، ولا يعني هذا أنه لا توجد بيانات.'));
+                return;
+              }
+              renderEvolutionRecord(card, record, shard.books);
+            });
+          }
+          if (typeof IntersectionObserver === 'function') {
+            evolutionObserver = new IntersectionObserver(function (obsEntries) {
+              obsEntries.forEach(function (oe) {
+                if (oe.isIntersecting &&
+                    section.getAttribute('data-root') === hyphenated) start();
+              });
+            }, { rootMargin: '600px' });
+            evolutionObserver.observe(section);
+          } else {
+            start();
+          }
+        }
+
         /* واجهة النظام الدلالي: شظية حرف الجذر الأول تُجلب
            كسولًا عند فتح الجذر/الكلمة فقط وتُحفظ في الذاكرة؛
            لا حفظ مسبق ولا تحميل قاعدة كاملة. العرض
@@ -4930,15 +5211,13 @@
               var formsList = variantRecords.map(function (r) { return r.form; }).join('، ');
               card.appendChild(profileRow('خلافات وروابط:', formsList + ' — التفاصيل والمصادر في قسم «صيغ مرتبطة وملاحظات نسبة» أدناه، والخلاف يُعرض لا يُخفى.'));
             }
-            /* طبقات لم تُوثَّق بعد — بصراحة، بلا قسم فارغ.
-               الحسس والحقول والعلاقات صارت في قسم «النظام
-               الدلالي» أدناه بمصادرها ووسمها (Phase 15)،
-               وما لا مصدر له هناك مكتوب غير مسجل/غير مدعوم. */
-            var gaps = [];
-            if (!timeline.length) gaps.push('تطوّر المعنى التاريخي');
-            if (gaps.length) {
-              card.appendChild(el('p', 'profile-gaps', 'لا توجد بيانات موثقة بعد في: ' + gaps.join('، ') + ' — تُستكمل في مراحلها بمصادرها، ولا تُخترع.'));
-            }
+            /* التطور الدلالي Phase 16 في قسمه أدناه: شواهد
+               مؤرخة بمصادرها، ومحطات يدوية موسومة فرضية/
+               إعادة بناء، وغير المؤرخ مكتوب صراحة — لا
+               يُقال إن التاريخ كله موثق ولا يُخفى غيابه. */
+            card.appendChild(el('p', 'profile-gaps', timeline.length
+              ? 'تطوّر المعنى في قسمه أدناه: شواهد مؤرخة بمصادرها ومحطات يدوية موسومة فرضية/إعادة بناء — لا تُعرض المحطات كتاريخ مثبت.'
+              : 'تطوّر المعنى والشواهد المؤرخة في قسمه أدناه: ما له مصدر مؤرخ موسوم بتأريخه، وما لا تأريخ له مكتوب غير مؤرخ، والجذر بلا شاهد مكتوب صراحة.'));
             card.appendChild(el('p', 'profile-gaps',
               'النظام الدلالي في قسمه أدناه: حسس وحقول وعلاقات بمصادرها ووسمها، وما لا مصدر له مكتوب غير مسجل أو غير مدعوم.'));
             /* مولّد الصيغ Phase 13: مدخل من ملف الجذر يفتح صفحة
@@ -5557,33 +5836,10 @@
             });
           });
 
-          var tlSection = document.getElementById('timelineSection');
-          var tlEl = document.getElementById('rootTimeline');
-          tlEl.innerHTML = '';
-          var timeline = d.timeline || [];
-          timeline.forEach(function (st) {
-            var stQuote = typeof st.quote === 'string' ? st.quote.trim() : '';
-            var item = el('div', 'timeline-item' + (stQuote ? '' : ' is-draft'));
-            var dot = el('span', 'timeline-dot');
-            dot.setAttribute('aria-hidden', 'true');
-            item.appendChild(dot);
-            item.appendChild(el('p', 'timeline-era', st.era));
-            item.appendChild(el('p', 'timeline-meaning', st.meaning));
-            var src = el('p', 'timeline-source');
-            src.appendChild(el('span', 'src-label', 'المصدر: '));
-            src.appendChild(document.createTextNode(st.source));
-            item.appendChild(src);
-            if (stQuote) {
-              var tq = el('div', 'timeline-quote');
-              tq.appendChild(el('span', 'quote-label', quoteLabelFor(st.source, st.quoteType)));
-              var tqText = el('span', null, '«' + stQuote + '»');
-              applyBidi(tqText, stQuote);
-              tq.appendChild(tqText);
-              item.appendChild(tq);
-            }
-            tlEl.appendChild(item);
-          });
-          tlSection.hidden = isBasic || timeline.length === 0;
+          /* التطور الدلالي Phase 16: قسم لكل جذر — أساسي
+             وموثّق وعارٍ — يُجلب كسولًا عند الاقتراب منه،
+             والمحطات اليدوية داخله بوسمها لا عرضًا منفصلًا. */
+          renderRootEvolution(entry);
 
           showOnly(rootView);
           window.scrollTo(0, 0);
