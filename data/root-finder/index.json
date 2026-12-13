@@ -1,0 +1,365 @@
+{
+ "meta": {
+  "phase": 27,
+  "name": "ROOT FINDER",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-13T22:27:11.029Z",
+  "declaration": "باحث جذور فوق محركات أرومة القائمة: كلمة أو صيغة ← مرشحو جذر مرتبون بأدلتهم وشرحهم وثقتهم المنهجية، والبدائل معلنة لا مخفية عند الغموض. الحرف والضمير بلا جذر، والمجهول بلا جذر قسري، وروابط الصيغ الخلافية وملاحظات النسبة تظهر من سجل الجذر حيث وُجدت.",
+  "method": "القياس بنواة المحلل المشحونة نفسها (analyzeText المستخرجة حرفيًا من index.html) على توكنات آيات المصحف وصيغها المطبعة المختلفة، بفهرس الكلمات وخريطة الألفاظ وبحث السجل المعجمي نفسه في الواجهة. الدقة على التوكنات/الصيغ ذات الجذر التي لصيغتها المطبعة سجل معجمي بجذر مسجل: مطابقة المرشح الأساسي لذلك الجذر، ووجوده بين أي مرشح. مرجع مسجل لا ذهب خارجي؛ الذهب المسجل للمحلل من ملف التغطية.",
+  "sources": [
+   {
+    "id": "quran",
+    "file": "data/quran.json",
+    "sha256": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7"
+   },
+   {
+    "id": "word-index",
+    "file": "data/word-index.json",
+    "sha256": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8"
+   },
+   {
+    "id": "roots",
+    "file": "data/roots.json",
+    "sha256": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
+   },
+   {
+    "id": "analyzer-lemmas",
+    "file": "data/analyzer-lemmas.json",
+    "sha256": "a3b2278368fdc8bb612e9235c323a1d30d9413ee754eafda284cacf8db502e93"
+   },
+   {
+    "id": "meanings",
+    "file": "data/meanings.json",
+    "sha256": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2"
+   },
+   {
+    "id": "lexical-index",
+    "file": "data/lexical/index.json",
+    "sha256": "33d271d75b54210e7a1a7f16c1e9fc28632bd7c7266bb1ce28cc5517386bfb25"
+   },
+   {
+    "id": "analyzer-coverage",
+    "file": "data/analyzer-coverage.json",
+    "sha256": "b8b9b3f0bdfd2b3ecf422e98fc03169cef6b0e72c71a5f196484c0dcb368e9f6"
+   }
+  ],
+  "inventory": {
+   "roots": 9281,
+   "tokens": 78245,
+   "distinctForms": 14661,
+   "kinds": {
+    "root": 54960,
+    "particle": 20977,
+    "unknown": 2308
+   },
+   "candidateKinds": {
+    "root": 54960,
+    "pronoun": 1476,
+    "particle": 20977,
+    "unknown": 832
+   },
+   "variantRoots": 35,
+   "variantRecords": 35,
+   "attributionRoots": 9,
+   "attributionRecords": 9,
+   "meaningRoots": 307
+  },
+  "accuracy": {
+   "comparedTokens": 44601,
+   "primaryMatchTokens": 44573,
+   "primaryMatchPct": 99.94,
+   "anyCandidateMatchTokens": 44601,
+   "anyCandidateMatchPct": 100,
+   "comparedDistinct": 12004,
+   "primaryMatchDistinct": 12003,
+   "primaryMatchDistinctPct": 99.99,
+   "anyCandidateMatchDistinct": 12004,
+   "anyCandidateMatchDistinctPct": 100,
+   "unknownTokens": 832,
+   "unknownTokensPct": 1.06,
+   "unknownDistinct": 206,
+   "ambiguousTokens": 14760,
+   "ambiguousTokensPct": 18.86,
+   "ambiguousDistinct": 973,
+   "multiRootTokens": 2677,
+   "multiRootTokensPct": 3.42,
+   "multiRootDistinct": 335,
+   "particleForcedRoot": 0,
+   "unknownForcedRoot": 0,
+   "gold": {
+    "correctDistinct": 14529,
+    "coveredDistinct": 14544,
+    "correctPct": 99.9,
+    "wrongDistinct": 12,
+    "wrongTokens": 27,
+    "particleOverrideDistinct": 0,
+    "particleOverrideTokens": 0
+   },
+   "coveragePct": 98.53
+  },
+  "features": [
+   {
+    "id": "best-candidate",
+    "label": "أفضل مرشح",
+    "status": "supported",
+    "method": "المرشح الأساسي من محرك الصرف (Phase 10) بمسار وصوله: فهرس صيغ أو تجريد أو إنقاذ ألفاظ أو قاعدة وزن."
+   },
+   {
+    "id": "alternatives",
+    "label": "البدائل",
+    "status": "supported",
+    "method": "روابط لمّات السجل المعجمي وألفاظ المشتقات واحتمال الحرف، مرتبة بالثقة المنهجية ومعلنة كلها — لا تُخفى عند الغموض."
+   },
+   {
+    "id": "evidence",
+    "label": "الأدلة",
+    "status": "supported",
+    "method": "لكل مرشح سلسلة أدلة بمجالها وطريقتها ومصدرها وتفصيلها من محرك الصرف، وتكرار الصيغة وأول ورودها من السجل المعجمي حيث وُجد."
+   },
+   {
+    "id": "explanation",
+    "label": "الشرح",
+    "status": "supported",
+    "method": "تقطيع صرفي وتصنيف جذر ووزن وقسم كلام وأساس الثقة، وروابط الصيغ الخلافية وملاحظات النسبة من سجل الجذر حيث سُجّلت."
+   },
+   {
+    "id": "confidence",
+    "label": "الثقة",
+    "status": "supported",
+    "method": "درجة منهجية من مسار الوصول وقوة الأدلة وحصة توكنات الربط؛ ليست احتمال صحة إحصائيًا."
+   },
+   {
+    "id": "particle-pronoun",
+    "label": "الحرف والضمير",
+    "status": "supported",
+    "method": "بلا جذر بالتصميم ولا يُفرض عليهما جذر؛ احتمال الحرف البديل معلن حيث سُجّل."
+   },
+   {
+    "id": "unknown",
+    "label": "المجهول",
+    "status": "partial",
+    "method": "يبقى «غير معروف» بثقة صفر وبلا جذر قسري؛ الروابط المعجمية إن وُجدت احتمالات بديلة معلنة فقط."
+   },
+   {
+    "id": "meaning",
+    "label": "المعنى الموثق",
+    "status": "partial",
+    "method": "ملخص موثق مسجل لجذر المرشح من data/meanings.json حيث وُجد فقط؛ غيره معلن بلا توليد."
+   }
+  ],
+  "errorClasses": [
+   {
+    "id": "unknown",
+    "label": "توكن بلا جذر محسوم",
+    "tokens": 832,
+    "distinct": 206
+   },
+   {
+    "id": "ambiguous",
+    "label": "توكن بأكثر من مرشح",
+    "tokens": 14760,
+    "distinct": 973
+   },
+   {
+    "id": "multi-root",
+    "label": "توكن بأكثر من جذر مرشح",
+    "tokens": 2677,
+    "distinct": 335
+   },
+   {
+    "id": "primary-mismatch",
+    "label": "أساسي مخالف لجذر السجل المعجمي",
+    "tokens": 28,
+    "distinct": 1
+   },
+   {
+    "id": "no-candidate-match",
+    "label": "جذر السجل غائب عن كل المرشحين",
+    "tokens": 0,
+    "distinct": 0
+   }
+  ],
+  "topUnknown": [
+   {
+    "form": "يومئذ",
+    "tokens": 65
+   },
+   {
+    "form": "ابراهيم",
+    "tokens": 62
+   },
+   {
+    "form": "مع",
+    "tokens": 58
+   },
+   {
+    "form": "هذه",
+    "tokens": 46
+   },
+   {
+    "form": "ذلكم",
+    "tokens": 44
+   },
+   {
+    "form": "اسرائيل",
+    "tokens": 42
+   },
+   {
+    "form": "هؤلاء",
+    "tokens": 41
+   },
+   {
+    "form": "معه",
+    "tokens": 34
+   },
+   {
+    "form": "ذو",
+    "tokens": 25
+   },
+   {
+    "form": "ذي",
+    "tokens": 19
+   },
+   {
+    "form": "ذا",
+    "tokens": 18
+   },
+   {
+    "form": "داوود",
+    "tokens": 14
+   }
+  ],
+  "samples": [
+   {
+    "form": "الكتاب",
+    "kind": "root",
+    "recorded": "ك-ت-ب",
+    "candidates": [
+     {
+      "rank": 1,
+      "kind": "root",
+      "root": "ك-ت-ب",
+      "lemma": "كتاب",
+      "pattern": "فعال",
+      "confidence": 83,
+      "status": "primary"
+     }
+    ]
+   },
+   {
+    "form": "يبكون",
+    "kind": "root",
+    "recorded": "ب-ك-و",
+    "candidates": [
+     {
+      "rank": 1,
+      "kind": "root",
+      "root": "ب-ك-و",
+      "lemma": null,
+      "pattern": null,
+      "confidence": 91,
+      "status": "primary"
+     }
+    ]
+   },
+   {
+    "form": "وسوس",
+    "kind": "root",
+    "recorded": "و-س-س",
+    "candidates": [
+     {
+      "rank": 1,
+      "kind": "root",
+      "root": "و-س-س",
+      "lemma": null,
+      "pattern": "فعول",
+      "confidence": 73,
+      "status": "primary"
+     },
+     {
+      "rank": 2,
+      "kind": "root",
+      "root": "و-س-و-س",
+      "lemma": "وسوس",
+      "pattern": null,
+      "confidence": 62,
+      "status": "alternative"
+     }
+    ]
+   },
+   {
+    "form": "في",
+    "kind": "particle",
+    "recorded": null,
+    "candidates": [
+     {
+      "rank": 1,
+      "kind": "particle",
+      "root": null,
+      "lemma": "في",
+      "pattern": null,
+      "confidence": 92,
+      "status": "primary"
+     }
+    ]
+   },
+   {
+    "form": "كمبيوتر",
+    "kind": "unknown",
+    "recorded": null,
+    "candidates": [
+     {
+      "rank": 1,
+      "kind": "unknown",
+      "root": null,
+      "lemma": null,
+      "pattern": null,
+      "confidence": 0,
+      "status": "unknown"
+     }
+    ]
+   }
+  ],
+  "s73b": {
+   "status": "not-implemented-numbers-changed",
+   "accepted": {
+    "bareUnknownKeys": 279,
+    "bareSuggestTokens": 7160,
+    "diacUnknownForms": 306,
+    "diacSuggestTokens": 7404
+   },
+   "remeasured": {
+    "bareKeys": {
+     "suggest": 376,
+     "suggestTokens": 7043,
+     "particle": 173,
+     "particleTokens": 5913,
+     "unknown": 203,
+     "unknownTokens": 1130,
+     "rootNoEntry": 0
+    },
+    "diacForms": {
+     "suggest": 460,
+     "suggestTokens": 7288,
+     "particle": 233,
+     "particleTokens": 6159,
+     "unknown": 227,
+     "unknownTokens": 1129,
+     "rootNoEntry": 0
+    }
+   },
+   "note": "أعيد قياس جرد الاقتراحات على الكود والبيانات الحاليين (بعد توسع الجذور في Phase 7 وما بعده) فتغيرت الأرقام عن المقبولة في §73؛ وبشرط المرحلة الصريح لم تُنفذ الشاملة في Phase 27 وبقي سلوك البحث كما هو، والتنفيذ يحتاج أرقامًا مقبولة جديدة."
+  },
+  "limitations": [
+   "الدقة مقيسة ضد جذر السجل المعجمي للصيغة المطبعة على مدوّنة المصحف، وهو مرجع مسجل لا ذهب خارجي مستقل؛ كلمة حديثة خارج مفردات المدوّنة قد تكون مجهولة أكثر.",
+   "الثقة درجة منهجية معلنة الأساس، ليست احتمال صحة إحصائيًا، وترتيب البدائل بها لا يحسم السياق.",
+   "المعنى ملخص جذر موثق حيث سُجّل، لا معنى الكلمة في سياق بعينه.",
+   "روابط الصيغ الخلافية وملاحظات النسبة تظهر للجذور المسجلة عليها فقط (35 صيغة خلافية و9 ملاحظات نسبة)؛ غيابها لا يعني غياب خلاف غير مسجل.",
+   "§73-ب لم تُنفذ في هذه المرحلة لتغير أرقامها المقبولة عند إعادة القياس؛ اقتراحات البحث للحروف باقية كما هي حتى أرقام مقبولة جديدة."
+  ],
+  "entryCriteria": [
+   "ذهب خارجي لاستخراج الجذر: مجموعة كلمات محللة بترخيص موثق واتفاق معلنين، تُقاس عليها الدقة قبل ادعائها خارج المدوّنة.",
+   "تنفيذ §73-ب: إعادة قبول أرقام الجرد الحالية أو تحديثها بقرار صريح، ثم تنفيذ متغير sync-scoped-failopen + text-restore المقيس في §73-أ."
+  ]
+ }
+}
