@@ -1,0 +1,457 @@
+{
+ "meta": {
+  "phase": 21,
+  "name": "CLASSICAL TEXTS",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-13T19:21:35.623Z",
+  "method": "classical-registry-v1: سجل فئات فوق ما على القرص فقط، مبني من سجل مدونات Phase 20 وفهرس معاجم Phase 17 وفهرس أدلة Phase 19 وجرد مقيس لملفات data/raw؛ لا جلب شبكي ولا نص مخترع ولا إعادة تسمية مقتطف نصًا كاملًا",
+  "categories": [
+   {
+    "id": "CLASSICAL-QURAN",
+    "label": "المصحف",
+    "status": "present-own-corpus",
+    "statusLabel": "نص مسجل على القرص — مدونته الخاصة القائمة",
+    "fullTexts": 1,
+    "texts": [
+     {
+      "title": "المصحف — النص الإملائي المسجل حرفيًا",
+      "kind": "quran-text",
+      "fullText": true,
+      "size": {
+       "verses": 6236,
+       "whitespaceTokens": 82823,
+       "wordTokens": 78245,
+       "distinctWhitespaceSurfaces": 17628,
+       "normalizedForms": 14650,
+       "rootsLinked": 1624,
+       "rootVerseLinks": 44056,
+       "recordedRootCountSum": 49564,
+       "indexedFormTokensWithRoot": 48368,
+       "lemmas": 4284,
+       "lemmaFrequencySum": 49425,
+       "lemmaLinks": 12109,
+       "lemmaAllocatedTokens": 39157,
+       "multiLemmaForms": 265
+      },
+      "sourceIds": [
+       "SRC-QURAN-TEXT-SIMPLE",
+       "SRC-QURAN-CORPUS-DD"
+      ],
+      "licenseStatus": "Unknown للنسخة الرقمية والمدوّنة في سجل المصادر؛ Legacy-active بلا توسيع ولا ادعاء قانونية",
+      "attribution": "النص حرفي من data/raw/quran-text-simple.json بلا أي تعديل؛ نسبة الجذر/الصيغة إلى الآيات من المدوّنة القرآنية وموسومة نسبة مدوّنة لا جزءًا من النص",
+      "readingSearch": "القراءة والبحث قائمان: بحث الجملة وكشاف المدونات وصفحة الكلمة، بنص الآيات حرفيًا",
+      "periodStatus": "unsupported-no-registered-source",
+      "periodNote": "فترة الآيات (مكي/مدني) لا مصدر مسجل لها على القرص فلا تُعرض ولا تُخترع"
+     }
+    ],
+    "sourceIds": [
+     "SRC-QURAN-TEXT-SIMPLE",
+     "SRC-QURAN-CORPUS-DD"
+    ],
+    "licenseStatus": "Unknown للنسخة الرقمية والمدوّنة في سجل المصادر؛ Legacy-active بلا توسيع ولا ادعاء قانونية",
+    "note": "المصحف مدونته الخاصة منذ المراحل الأولى؛ لا يُعاد تقديمه بوصفه «نصًا كلاسيكيًا مستوردًا» في هذه المرحلة، وترخيص النسخة الرقمية Unknown في سجل المصادر فلا ادعاء قانونية ولا توسيع."
+   },
+   {
+    "id": "CLASSICAL-DICTIONARY-EXCERPTS",
+    "label": "مقتطفات المعاجم التسعة",
+    "status": "present-excerpts-not-full-text",
+    "statusLabel": "مقتطفات مسجلة على القرص — ليست نصوص كتب كاملة",
+    "fullTexts": 0,
+    "texts": [],
+    "books": [
+     {
+      "id": "SRC-DICT-MUFRADAT",
+      "short": "المفردات في غريب القرآن",
+      "author": "الراغب الأصفهاني",
+      "authorDeath": null,
+      "governingOrder": 1,
+      "entries": 36,
+      "roots": 36,
+      "edition": null,
+      "volume": null,
+      "page": null,
+      "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+      "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة",
+      "fullText": false,
+      "textStatus": "مقتطفات مداخل مسجلة فقط — ليست نص الكتاب الكامل"
+     },
+     {
+      "id": "SRC-DICT-TAJ",
+      "short": "تاج العروس",
+      "author": "مرتضى الزبيدي",
+      "authorDeath": "1790م",
+      "governingOrder": 2,
+      "entries": 8867,
+      "roots": 8867,
+      "edition": null,
+      "volume": null,
+      "page": null,
+      "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+      "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة",
+      "fullText": false,
+      "textStatus": "مقتطفات مداخل مسجلة فقط — ليست نص الكتاب الكامل"
+     },
+     {
+      "id": "SRC-DICT-LISAN",
+      "short": "لسان العرب",
+      "author": "محمد بن مكرم بن علي بن منظور الأنصاري",
+      "authorDeath": "711هـ/1311م",
+      "governingOrder": 3,
+      "entries": 8774,
+      "roots": 8774,
+      "edition": null,
+      "volume": null,
+      "page": null,
+      "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+      "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة",
+      "fullText": false,
+      "textStatus": "مقتطفات مداخل مسجلة فقط — ليست نص الكتاب الكامل"
+     },
+     {
+      "id": "SRC-DICT-MUHKAM",
+      "short": "المحكم والمحيط الأعظم",
+      "author": "ابن سيده الأندلسي",
+      "authorDeath": "1066م",
+      "governingOrder": 4,
+      "entries": 5469,
+      "roots": 5469,
+      "edition": null,
+      "volume": null,
+      "page": null,
+      "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+      "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة",
+      "fullText": false,
+      "textStatus": "مقتطفات مداخل مسجلة فقط — ليست نص الكتاب الكامل"
+     },
+     {
+      "id": "SRC-DICT-SIHAH",
+      "short": "تاج اللغة وصحاح العربية",
+      "author": "الجوهري",
+      "authorDeath": null,
+      "governingOrder": 5,
+      "entries": 4309,
+      "roots": 4309,
+      "edition": null,
+      "volume": null,
+      "page": null,
+      "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+      "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة",
+      "fullText": false,
+      "textStatus": "مقتطفات مداخل مسجلة فقط — ليست نص الكتاب الكامل"
+     },
+     {
+      "id": "SRC-DICT-ASAS",
+      "short": "أساس البلاغة",
+      "author": "الزمخشري",
+      "authorDeath": null,
+      "governingOrder": 6,
+      "entries": 668,
+      "roots": 668,
+      "edition": null,
+      "volume": null,
+      "page": null,
+      "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+      "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة",
+      "fullText": false,
+      "textStatus": "مقتطفات مداخل مسجلة فقط — ليست نص الكتاب الكامل"
+     },
+     {
+      "id": "SRC-DICT-QAMUS",
+      "short": "القاموس المحيط",
+      "author": "الفيروزآبادي",
+      "authorDeath": null,
+      "governingOrder": 7,
+      "entries": 1653,
+      "roots": 1653,
+      "edition": null,
+      "volume": null,
+      "page": null,
+      "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+      "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة",
+      "fullText": false,
+      "textStatus": "مقتطفات مداخل مسجلة فقط — ليست نص الكتاب الكامل"
+     },
+     {
+      "id": "SRC-DICT-AYN",
+      "short": "كتاب العين",
+      "author": "الخليل بن أحمد الفراهيدي",
+      "authorDeath": null,
+      "governingOrder": 8,
+      "entries": 957,
+      "roots": 957,
+      "edition": null,
+      "volume": null,
+      "page": null,
+      "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+      "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة",
+      "fullText": false,
+      "textStatus": "مقتطفات مداخل مسجلة فقط — ليست نص الكتاب الكامل"
+     },
+     {
+      "id": "SRC-DICT-ENGLISH",
+      "short": "المعجم العربي الإنجليزي",
+      "author": "غير معروف في البيانات — فجوة نسبة صريحة",
+      "authorDeath": null,
+      "governingOrder": 9,
+      "entries": 4066,
+      "roots": 4066,
+      "edition": null,
+      "volume": null,
+      "page": null,
+      "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+      "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة",
+      "fullText": false,
+      "textStatus": "مقتطفات مداخل مسجلة فقط — ليست نص الكتاب الكامل"
+     }
+    ],
+    "size": {
+     "entries": 34799,
+     "rootsWithEntries": 9269,
+     "books": 9,
+     "excerptChars": 10833702,
+     "excerptWhitespaceTokens": 1508895,
+     "truncatedExcerpts": 21726,
+     "datedAuthorDeathEntries": 23110,
+     "undatedEntries": 11689
+    },
+    "sourceIds": [
+     "SRC-LEXICON-DATASET-HF",
+     "SRC-DICT-MUFRADAT",
+     "SRC-DICT-TAJ",
+     "SRC-DICT-LISAN",
+     "SRC-DICT-MUHKAM",
+     "SRC-DICT-SIHAH",
+     "SRC-DICT-ASAS",
+     "SRC-DICT-QAMUS",
+     "SRC-DICT-AYN",
+     "SRC-DICT-ENGLISH"
+    ],
+    "licenseStatus": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعات الكتب نفسها Unknown والطبعة/المجلد/الصفحة غير مسجلة",
+    "attribution": "كل مقتطف منسوب لكتابه ومؤلفه كما في البيانات، بموضعه وبصمته في طبقة المعاجم؛ الطبعة والمجلد والصفحة غير مسجلة (null صريح)",
+    "readingSearch": "القراءة والبحث قائمان في صفحة الجذر (قسم المعاجم والمقارنة بين المعاجم) وكشاف المدونات، على المقتطفات المسجلة فقط",
+    "note": "أفضل 4 كتب عربية لكل جذر + المعجم الإنجليزي، مقصوصة حيث وُسمت؛ غياب كتاب هنا لا يعني غيابه من الكتاب نفسه. لا تُقدَّم هذه المقتطفات أبدًا بوصفها نصوصًا كاملة للكتب التسعة."
+   },
+   {
+    "id": "CLASSICAL-TAFSIR",
+    "label": "التفسير",
+    "status": "unsupported-no-licensed-documented-source",
+    "statusLabel": "لا مصدر موثق مرخّص بعد — فئة فارغة صريحة",
+    "fullTexts": 0,
+    "documents": 0,
+    "tokens": 0,
+    "texts": [],
+    "sourceIds": [],
+    "licenseStatus": "لا مصدر موثق مرخّص بعد",
+    "reason": "لا مصدر موثق مرخّص بعد على القرص ولا مصدر معتمد لهذه الفئة في سجل المصادر؛ لا جلب ولا اختراع ولا إعادة تسمية لمقتطفات قائمة بوصفها نصًا كاملًا.",
+    "entryRule": "تدخل فقط بقاعدة مقام التغطية: هوية المصدر والطبعة موثقة بدليل قابل للرجوع، تصنيف الترخيص ليس Unknown وليس Restricted بلا إذن صريح، نسبة مسجلة مصدر ← طبعة ← موضع ← نص، نطاق استعمال مكتوب، وعدد سجلات قابل للقياس قبل الاستيراد وبعده مع إمكان الرجوع.",
+    "note": "«المفردات في غريب القرآن» حاضر مقتطفات معجمية في فئة المعاجم أعلاه، وليس نص تفسير كاملًا ولا يُعاد تسميته تفسيرًا."
+   },
+   {
+    "id": "CLASSICAL-HADITH",
+    "label": "الحديث ودواوينه",
+    "status": "unsupported-no-licensed-documented-source",
+    "statusLabel": "لا مصدر موثق مرخّص بعد — فئة فارغة صريحة",
+    "fullTexts": 0,
+    "documents": 0,
+    "tokens": 0,
+    "texts": [],
+    "sourceIds": [],
+    "licenseStatus": "لا مصدر موثق مرخّص بعد",
+    "reason": "لا مصدر موثق مرخّص بعد على القرص ولا مصدر معتمد لهذه الفئة في سجل المصادر؛ لا جلب ولا اختراع ولا إعادة تسمية لمقتطفات قائمة بوصفها نصًا كاملًا.",
+    "entryRule": "تدخل فقط بقاعدة مقام التغطية: هوية المصدر والطبعة موثقة بدليل قابل للرجوع، تصنيف الترخيص ليس Unknown وليس Restricted بلا إذن صريح، نسبة مسجلة مصدر ← طبعة ← موضع ← نص، نطاق استعمال مكتوب، وعدد سجلات قابل للقياس قبل الاستيراد وبعده مع إمكان الرجوع.",
+    "evidenceRecords": 0,
+    "note": "شرائح «وفي الحديث» داخل مقتطفات المعاجم ليست توثيقًا مستقلًا لحديث؛ لا سلسلة ولا تخريج ولا حكم."
+   },
+   {
+    "id": "CLASSICAL-POETRY",
+    "label": "الشعر والدواوين",
+    "status": "unsupported-no-licensed-documented-source",
+    "statusLabel": "لا مصدر موثق مرخّص بعد — فئة فارغة صريحة",
+    "fullTexts": 0,
+    "documents": 0,
+    "tokens": 0,
+    "texts": [],
+    "sourceIds": [],
+    "licenseStatus": "لا مصدر موثق مرخّص بعد",
+    "reason": "لا مصدر موثق مرخّص بعد على القرص ولا مصدر معتمد لهذه الفئة في سجل المصادر؛ لا جلب ولا اختراع ولا إعادة تسمية لمقتطفات قائمة بوصفها نصًا كاملًا.",
+    "entryRule": "تدخل فقط بقاعدة مقام التغطية: هوية المصدر والطبعة موثقة بدليل قابل للرجوع، تصنيف الترخيص ليس Unknown وليس Restricted بلا إذن صريح، نسبة مسجلة مصدر ← طبعة ← موضع ← نص، نطاق استعمال مكتوب، وعدد سجلات قابل للقياس قبل الاستيراد وبعده مع إمكان الرجوع.",
+    "evidenceRecords": 0,
+    "note": "شرائح «قال الشاعر» داخل مقتطفات المعاجم ليست ديوانًا ولا توثيقًا مستقلًا لبيت."
+   },
+   {
+    "id": "CLASSICAL-PROSE",
+    "label": "النثر الكلاسيكي",
+    "status": "unsupported-no-licensed-documented-source",
+    "statusLabel": "لا مصدر موثق مرخّص بعد — فئة فارغة صريحة",
+    "fullTexts": 0,
+    "documents": 0,
+    "tokens": 0,
+    "texts": [],
+    "sourceIds": [],
+    "licenseStatus": "لا مصدر موثق مرخّص بعد",
+    "reason": "لا مصدر موثق مرخّص بعد على القرص ولا مصدر معتمد لهذه الفئة في سجل المصادر؛ لا جلب ولا اختراع ولا إعادة تسمية لمقتطفات قائمة بوصفها نصًا كاملًا.",
+    "entryRule": "تدخل فقط بقاعدة مقام التغطية: هوية المصدر والطبعة موثقة بدليل قابل للرجوع، تصنيف الترخيص ليس Unknown وليس Restricted بلا إذن صريح، نسبة مسجلة مصدر ← طبعة ← موضع ← نص، نطاق استعمال مكتوب، وعدد سجلات قابل للقياس قبل الاستيراد وبعده مع إمكان الرجوع.",
+    "evidenceRecords": 0
+   },
+   {
+    "id": "CLASSICAL-HISTORICAL",
+    "label": "النصوص التاريخية",
+    "status": "unsupported-no-licensed-documented-source",
+    "statusLabel": "لا مصدر موثق مرخّص بعد — فئة فارغة صريحة",
+    "fullTexts": 0,
+    "documents": 0,
+    "tokens": 0,
+    "texts": [],
+    "sourceIds": [],
+    "licenseStatus": "لا مصدر موثق مرخّص بعد",
+    "reason": "لا مصدر موثق مرخّص بعد على القرص ولا مصدر معتمد لهذه الفئة في سجل المصادر؛ لا جلب ولا اختراع ولا إعادة تسمية لمقتطفات قائمة بوصفها نصًا كاملًا.",
+    "entryRule": "تدخل فقط بقاعدة مقام التغطية: هوية المصدر والطبعة موثقة بدليل قابل للرجوع، تصنيف الترخيص ليس Unknown وليس Restricted بلا إذن صريح، نسبة مسجلة مصدر ← طبعة ← موضع ← نص، نطاق استعمال مكتوب، وعدد سجلات قابل للقياس قبل الاستيراد وبعده مع إمكان الرجوع."
+   },
+   {
+    "id": "CLASSICAL-MODERN",
+    "label": "النصوص الحديثة",
+    "status": "unsupported-no-licensed-documented-source",
+    "statusLabel": "لا مصدر موثق مرخّص بعد — فئة فارغة صريحة",
+    "fullTexts": 0,
+    "documents": 0,
+    "tokens": 0,
+    "texts": [],
+    "sourceIds": [],
+    "licenseStatus": "لا مصدر موثق مرخّص بعد",
+    "reason": "لا مصدر موثق مرخّص بعد على القرص ولا مصدر معتمد لهذه الفئة في سجل المصادر؛ لا جلب ولا اختراع ولا إعادة تسمية لمقتطفات قائمة بوصفها نصًا كاملًا.",
+    "entryRule": "تدخل فقط بقاعدة مقام التغطية: هوية المصدر والطبعة موثقة بدليل قابل للرجوع، تصنيف الترخيص ليس Unknown وليس Restricted بلا إذن صريح، نسبة مسجلة مصدر ← طبعة ← موضع ← نص، نطاق استعمال مكتوب، وعدد سجلات قابل للقياس قبل الاستيراد وبعده مع إمكان الرجوع.",
+    "note": "الأعمال المؤسسية والحديثة المدّعاة في الواجهة (المعجم الوسيط، معجم اللغة العربية المعاصرة) بلا سجلات مستوردة مثبتة وترخيصها Unknown في سجل المصادر؛ لا استيراد بلا إذن/رخصة مثبتة."
+   },
+   {
+    "id": "CLASSICAL-INSCRIPTION",
+    "label": "النقوش",
+    "status": "unsupported-no-licensed-documented-source",
+    "statusLabel": "لا مصدر موثق مرخّص بعد — فئة فارغة صريحة",
+    "fullTexts": 0,
+    "documents": 0,
+    "tokens": 0,
+    "texts": [],
+    "sourceIds": [],
+    "licenseStatus": "لا مصدر موثق مرخّص بعد",
+    "reason": "لا مصدر موثق مرخّص بعد على القرص ولا مصدر معتمد لهذه الفئة في سجل المصادر؛ لا جلب ولا اختراع ولا إعادة تسمية لمقتطفات قائمة بوصفها نصًا كاملًا.",
+    "entryRule": "تدخل فقط بقاعدة مقام التغطية: هوية المصدر والطبعة موثقة بدليل قابل للرجوع، تصنيف الترخيص ليس Unknown وليس Restricted بلا إذن صريح، نسبة مسجلة مصدر ← طبعة ← موضع ← نص، نطاق استعمال مكتوب، وعدد سجلات قابل للقياس قبل الاستيراد وبعده مع إمكان الرجوع.",
+    "evidenceRecords": 0
+   }
+  ],
+  "claimedReferences": [
+   {
+    "id": "SRC-CLAIM-MAQAYIS",
+    "label": "مقاييس اللغة",
+    "status": "claimed-reference-no-records",
+    "licenseStatus": "Unknown للطبعة",
+    "note": "مدّعى في صفحة المصادر أساسًا لمحطة «قبل الإسلام»؛ لا سجل بيانات منسوب إليه على القرص، فلا نص ولا نسبة سجلية."
+   },
+   {
+    "id": "SRC-CLAIM-WASIT",
+    "label": "المعجم الوسيط",
+    "status": "claimed-reference-no-records",
+    "licenseStatus": "Unknown؛ عمل مؤسسي حديث",
+    "note": "مدّعى في صفحة المصادر لمحطة «العصر الحديث»؛ لا سجل منسوب إليه، ولا استيراد بلا إذن/رخصة مثبتة."
+   },
+   {
+    "id": "SRC-CLAIM-MUASIRA",
+    "label": "معجم اللغة العربية المعاصرة",
+    "status": "claimed-reference-no-records",
+    "licenseStatus": "Unknown؛ عمل حديث",
+    "note": "مدّعى في صفحة المصادر لمحطة «المعاصر»؛ لا سجل منسوب إليه، ولا استيراد بلا إذن/رخصة مثبتة."
+   }
+  ],
+  "importCriteria": [
+   "هوية المصدر والطبعة/النسخة موثقة بدليل قابل للرجوع، وتُسجَّل في سجل المصادر قبل أي استيراد.",
+   "تصنيف الترخيص ليس Unknown وليس Restricted بلا إذن صريح؛ المصادر القديمة مجهولة الترخيص مقيدة التوسع ولا يُبنى عليها ادعاء قانونية.",
+   "نسبة كاملة مسجلة: مصدر ← طبعة ← موضع (مجلد/صفحة حيث ثبتت) ← نص ← سجل مطبّع، أو فجوة نسبة معلنة لا تُخفى.",
+   "نطاق الاستعمال المسموح مكتوب وحدوده: قراءة/ربط/اقتباس/استيراد/إعادة نشر/اشتقاق.",
+   "عدد السجلات قبل الاستيراد وبعده قابل للقياس، مع إمكان الرجوع لنسخة ما قبل الاستيراد.",
+   "لا يُنسب أي نص بدون تحقق: كل نص معروض يحمل مصدره وموضعه ووسم أصالته، والمقتطف لا يُقدَّم نصًا كاملًا أبدًا."
+  ],
+  "inventory": {
+   "rawFiles": 123,
+   "rawBytes": 266808912,
+   "classes": [
+    {
+     "class": "lexicon-dataset",
+     "label": "مجموعة مقتطفات المعاجم الرقمية (SRC-LEXICON-DATASET-HF)",
+     "files": 2,
+     "bytes": 251193585
+    },
+    {
+     "class": "quran-corpus-exports",
+     "label": "صادرات المدونة القرآنية (SRC-QURAN-CORPUS-DD)",
+     "files": 2,
+     "bytes": 355828
+    },
+    {
+     "class": "quran-morphology",
+     "label": "ملفات صرف المدونة القرآنية (SRC-QURAN-CORPUS-DD)",
+     "files": 114,
+     "bytes": 10961081
+    },
+    {
+     "class": "quran-text-held",
+     "label": "نص مصحف بديل محفوظ خامًا غير مستعمل (SRC-QURAN-TEXT-ALT)",
+     "files": 1,
+     "bytes": 1967727
+    },
+    {
+     "class": "quran-text-used",
+     "label": "نص المصحف المستعمل حرفيًا (SRC-QURAN-TEXT-SIMPLE)",
+     "files": 1,
+     "bytes": 1912135
+    },
+    {
+     "class": "root-list",
+     "label": "قائمة جذور lisan345 (SRC-ROOT-LISAN345)",
+     "files": 3,
+     "bytes": 418556
+    }
+   ]
+  },
+  "totals": {
+   "categories": 9,
+   "presentCategories": 2,
+   "emptyCategories": 7,
+   "fullTexts": 1,
+   "dictionaryBooks": 9,
+   "dictionaryEntries": 34799,
+   "dictionaryRootsWithEntries": 9269,
+   "truncatedExcerpts": 21726,
+   "quranVerses": 6236,
+   "evidenceByType": {
+    "quran": 44056,
+    "hadith": 0,
+    "poetry": 0,
+    "prose": 0,
+    "dictionary": 38371,
+    "inscription": 0
+   }
+  },
+  "limitations": [
+   "لا نص كلاسيكي كامل على القرص عدا المصحف بمدونته الخاصة؛ التفسير والحديث والشعر والنثر الكلاسيكي والتاريخي والحديث والنقوش فارغة صريحة حتى يدخل مصدر موثق مرخّص بقاعدة مقام التغطية.",
+   "مقتطفات المعاجم أفضل 4 كتب عربية لكل جذر + الإنجليزي، مقصوصة حيث وُسمت، والطبعة والمجلد والصفحة غير مسجلة؛ ليست نصوص الكتب الكاملة وغياب كتاب هنا لا يعني غيابه من الكتاب نفسه.",
+   "ترخيص النسخة الرقمية للمصحف ومدوّنة النسبة Unknown في سجل المصادر؛ Legacy-active بلا توسيع ولا ادعاء قانونية. مجموعة مقتطفات المعاجم الرقمية GPL-3.0 وطبعات الكتب نفسها Unknown.",
+   "المصادر المدّعاة في الواجهة (مقاييس اللغة، المعجم الوسيط، معجم اللغة العربية المعاصرة) بلا سجلات مستوردة؛ ظاهرة في السجل بوصفها ادعاءً بلا نص حتى تثبت طبعتها ورخصتها."
+  ],
+  "sources": [
+   "SRC-QURAN-TEXT-SIMPLE",
+   "SRC-QURAN-CORPUS-DD",
+   "SRC-LEXICON-DATASET-HF",
+   "SRC-DICT-MUFRADAT",
+   "SRC-DICT-TAJ",
+   "SRC-DICT-LISAN",
+   "SRC-DICT-MUHKAM",
+   "SRC-DICT-SIHAH",
+   "SRC-DICT-ASAS",
+   "SRC-DICT-QAMUS",
+   "SRC-DICT-AYN",
+   "SRC-DICT-ENGLISH",
+   "SRC-CLAIM-MAQAYIS",
+   "SRC-CLAIM-WASIT",
+   "SRC-CLAIM-MUASIRA"
+  ]
+ }
+}
