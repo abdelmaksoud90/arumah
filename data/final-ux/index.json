@@ -3,7 +3,7 @@
   "phase": 73,
   "name": "Final UX Check",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T19:22:36.073Z",
+  "builtAt": "2026-12-14T20:55:58.237Z",
   "declaration": "مراجعة أخيرة لتجربة الاستخدام على السطح الحالي: سطح مكتب ولوحي وجوال وRTL وإمكانية وصول وتنقل وتصميم وحالات، مقيسة بنيويًا من الكود وسجلات المراحل، ولا إصلاح إلا المثبت. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "v80",
@@ -45,7 +45,7 @@
     "label": "الجوال",
     "count": 0,
     "pass": true,
-    "evidence": "viewport بعرض الجهاز وviewport-fit=cover، وقواعد min-height ‏29 كلها ≥44px فأهداف صغيرة 0، وsafe-area مستخدمة، وخط حقول ≥16px في سجل الجوال — الفحص اللمسي الفعلي على هاتف المستخدم"
+    "evidence": "viewport بعرض الجهاز وviewport-fit=cover، وقواعد min-height ‏30 كلها ≥44px فأهداف صغيرة 0، وsafe-area مستخدمة، وخط حقول ≥16px في سجل الجوال — الفحص اللمسي الفعلي على هاتف المستخدم"
    },
    {
     "id": "rtl",
@@ -140,7 +140,7 @@
    "darkMedia": 13,
    "reducedMotion": 2,
    "forcedColors": 1,
-   "minHeightRules": 29,
+   "minHeightRules": 30,
    "smallTargets": 0,
    "physical": 0,
    "logical": 44,
@@ -223,8 +223,8 @@
    "dataLayers": 71
   },
   "local": {
-   "indexBytes": 1699813,
-   "indexSha256": "e5977a66fd7c4508b6e2f9ba49a3497762add3a19e7ffca987b97a41bbf00003"
+   "indexBytes": 1699081,
+   "indexSha256": "9e7872048b008101e285da9a91b1e1410ccfcec4011670164862e1bdc1bd8e12"
   },
   "limits": [
    "لا متصفح رسومي ولا قارئ شاشة في الصندوق؛ الدليل بنيوي من الكود وحساب تباين، والفحص الفعلي على هاتف المستخدم بعد تحققه والنشر",

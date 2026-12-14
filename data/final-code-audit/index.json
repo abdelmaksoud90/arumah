@@ -3,7 +3,7 @@
   "phase": 68,
   "name": "Final Code Audit",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T19:24:40.504Z",
+  "builtAt": "2026-12-14T20:55:49.988Z",
   "declaration": "تدقيق كود نهائي مقيس من القرص ببنود الماستر الثمانية: معمارية ومكونات وخدمات وطبقة بيانات وواجهة بيانات وأدوات وأنواع واختبارات، مع كود ميت وتكرار وتعقيد ومعالجة أخطاء بالأرقام. لا عيب مثبت فالمطبق صفر، والتنظيف مرحلة 69. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "v80",
@@ -25,14 +25,14 @@
    "override": 0
   },
   "audit": {
-   "htmlBytes": 1699813,
-   "htmlLines": 23498,
+   "htmlBytes": 1699081,
+   "htmlLines": 23112,
    "scriptBlocks": 8,
-   "scriptBytes": 1405962,
+   "scriptBytes": 1406710,
    "styleBlocks": 2,
-   "styleBytes": 101919,
-   "functions": 726,
-   "uniqueFunctions": 722,
+   "styleBytes": 100477,
+   "functions": 727,
+   "uniqueFunctions": 723,
    "duplicateNames": [
     {
      "name": "countLabel",
@@ -54,12 +54,12 @@
    "unusedFunctions": 0,
    "longestFunction": {
     "name": "openRoot",
-    "lines": 539
+    "lines": 526
    },
    "medianFunctionLines": 13,
    "functionsOver200Lines": 5,
    "spanArtifacts": 1,
-   "branchKeywords": 2279,
+   "branchKeywords": 2280,
    "tryBlocks": 35,
    "catchBlocks": 183,
    "promiseCatch": 148,
@@ -75,13 +75,13 @@
    "jsdocTags": 0,
    "varDecls": 3066,
    "arrowFns": 0,
-   "scriptFiles": 267,
+   "scriptFiles": 271,
    "buildScripts": 76,
    "testSuites": 78,
-   "otherScripts": 113,
+   "otherScripts": 117,
    "buildLines": 18406,
    "testLines": 13375,
-   "otherLines": 176333,
+   "otherLines": 287224,
    "imports": [
     "./lib-meanings.mjs",
     "./root-variants.mjs",
@@ -97,10 +97,10 @@
    ],
    "scriptsConsole": 643,
    "scriptsTodo": 13,
-   "dupLongLines": 1139,
+   "dupLongLines": 15372,
    "dataLayers": 71,
    "dataFiles": 1086,
-   "dataBytes": 291146687,
+   "dataBytes": 291146806,
    "apiPaths": 80,
    "views": 64,
    "navButtons": 58,
@@ -111,9 +111,9 @@
    {
     "id": "architecture",
     "label": "Architecture — المعمارية",
-    "count": 1699813,
+    "count": 1699081,
     "pass": true,
-    "evidence": "صفحة واحدة ثابتة 1699813 بايت و23498 سطرًا: 8 كتل سكربت (1405962 بايت) و2 كتل ستايل (101919 بايت)، بلا خادم ولا حسابات ولا eval؛ عنق الزجاجة المعلن منذ Phase 56 هو الملف الواحد نفسه"
+    "evidence": "صفحة واحدة ثابتة 1699081 بايت و23112 سطرًا: 8 كتل سكربت (1406710 بايت) و2 كتل ستايل (100477 بايت)، بلا خادم ولا حسابات ولا eval؛ عنق الزجاجة المعلن منذ Phase 56 هو الملف الواحد نفسه"
    },
    {
     "id": "components",
@@ -134,7 +134,7 @@
     "label": "Database layer — طبقة البيانات",
     "count": 71,
     "pass": true,
-    "evidence": "71 طبقة JSON ثابتة و1086 ملفًا و291146687 بايت (عدا raw)؛ لا قاعدة بيانات ولا كتابة خادمية، وبيانات المستخدم محلية على جهازه فقط"
+    "evidence": "71 طبقة JSON ثابتة و1086 ملفًا و291146806 بايت (عدا raw)؛ لا قاعدة بيانات ولا كتابة خادمية، وبيانات المستخدم محلية على جهازه فقط"
    },
    {
     "id": "api",
@@ -148,7 +148,7 @@
     "label": "Utilities — الأدوات والبناة",
     "count": 76,
     "pass": true,
-    "evidence": "76 بانٍ و113 أداة أخرى (18406 و176333 سطرًا)، استيراداتها ./lib-meanings.mjs، ./root-variants.mjs، ./strict-weights.mjs، node:child_process، node:crypto، node:fs، node:path، node:perf_hooks، node:url، node:vm، node:zlib فقط؛ كود ميت مقيس: دوال غير مستخدمة 0 وconsole في الصفحة 0 وTODO/FIXME 0"
+    "evidence": "76 بانٍ و117 أداة أخرى (18406 و287224 سطرًا)، استيراداتها ./lib-meanings.mjs، ./root-variants.mjs، ./strict-weights.mjs، node:child_process، node:crypto، node:fs، node:path، node:perf_hooks، node:url، node:vm، node:zlib فقط؛ كود ميت مقيس: دوال غير مستخدمة 0 وconsole في الصفحة 0 وTODO/FIXME 0"
    },
    {
     "id": "types",
@@ -162,7 +162,7 @@
     "label": "Tests — الاختبارات",
     "count": 78,
     "pass": true,
-    "evidence": "78 جناح اختبار (13375 سطرًا) بمشغّل موحّد واحد مع المدقق والتغطية الرسمية؛ تعقيد مقيس: 726 دالة وسيطها 13 سطرًا وأطولها openRoot ‏539 سطرًا و5 فوق 200 سطر و2279 كلمة تفرع"
+    "evidence": "78 جناح اختبار (13375 سطرًا) بمشغّل موحّد واحد مع المدقق والتغطية الرسمية؛ تعقيد مقيس: 727 دالة وسيطها 13 سطرًا وأطولها openRoot ‏526 سطرًا و5 فوق 200 سطر و2280 كلمة تفرع"
    }
   ],
   "summary": {
@@ -317,13 +317,13 @@
    ]
   },
   "local": {
-   "indexBytes": 1699813,
-   "indexSha256": "e5977a66fd7c4508b6e2f9ba49a3497762add3a19e7ffca987b97a41bbf00003"
+   "indexBytes": 1699081,
+   "indexSha256": "9e7872048b008101e285da9a91b1e1410ccfcec4011670164862e1bdc1bd8e12"
   },
   "limits": [
    "قياس الدوال نصي بلا محلل AST: أطوال الدوال بمطابقة أقواس و1 مدى شاذ مستبعد معلن (أقواس داخل نصوص/تعبيرات)",
    "أسماء مكررة 4 في نطاقات متداخلة منفصلة (countLabel، start، walk، fill) لا تصادم عام",
-   "أسطر طويلة مكررة عبر الملفات 1139 أغلبها نصوص عربية مشتركة بين البناة والصفحة؛ توحيدها تنظيف Phase 69",
+   "أسطر طويلة مكررة عبر الملفات 15372 أغلبها نصوص عربية مشتركة بين البناة والصفحة؛ توحيدها تنظيف Phase 69",
    "catch فارغ واحد حارس حصّة localStorage معلن؛ لا إصلاح مثبت فالمطبق صفر",
    "الفحص البصري على هاتف المستخدم بعد تحققه والنشر"
   ],
