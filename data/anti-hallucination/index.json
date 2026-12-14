@@ -3,7 +3,7 @@
   "phase": 36,
   "name": "AI ANTI-HALLUCINATION",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T14:42:33.701Z",
+  "builtAt": "2026-12-14T16:19:19.246Z",
   "declaration": "منع هلوسة حتمي بلا نموذج توليدي: ممنوع اختراع جذر أو معنى أو مصدر أو استشهاد أو آية أو حديث أو صفحة أو تكرار؛ عند غياب البيانات UNKNOWN / INSUFFICIENT EVIDENCE — «لا توجد بيانات موثقة كافية.» لا دليل مسجل.",
   "method": "تحقق من ادعاء منظم ضد طبقات مسجلة فقط (جذور/معانٍ/فهرس كلمات/مصحف حرفي/أوزان/كتب تسعة) + حارس إجابة مساعد يحجب غير المستوفي + تدقيق استشهادات على أسطح المساعد والتصدير والواجهة.",
   "unknownLabel": "UNKNOWN / INSUFFICIENT EVIDENCE — لا توجد بيانات موثقة كافية. لا دليل مسجل",
@@ -379,8 +379,8 @@
    "roots": 9281,
    "records": 30194,
    "verses": 6236,
-   "meanings": 417,
-   "senses": 507,
+   "meanings": 517,
+   "senses": 607,
    "evidence": 82427,
    "patterns": 41,
    "books": 9,
@@ -423,11 +423,11 @@
    },
    {
     "path": "data/meanings.json",
-    "sha256": "674793b397090e20e82591811cdd98603d1cb21120a13010a1c5b1bcc70abba4"
+    "sha256": "c5fd83e4c06582490edad4fa2f44a1c1b88f505a7fb140f7325c6bb58a678adc"
    },
    {
     "path": "data/patterns.json",
-    "sha256": "306614f9e38c0b9d25d3aae61bd6934c2fb958d840118cd1dbe30cb01ebbbbb1"
+    "sha256": "f25557451f17a099a8917a4cd542a4c75b62d18912e7be7e99aeebeffe303616"
    },
    {
     "path": "data/quran.json",
@@ -439,15 +439,15 @@
    },
    {
     "path": "data/grounded-assistant/index.json",
-    "sha256": "ebba5228ac10b384427c620008c50c55acd659adf5f0bd46db2a1633b682a3f7"
+    "sha256": "a649c23e9129652d53851273dcfe7cdd4e76c7fc5d4f603bc3e4c6b20fc7b502"
    },
    {
     "path": "data/academic-export/index.json",
-    "sha256": "b7d1ca5d3d9a1c3a7520405896f21c89540e0650983ea928083ecbf77f4272e7"
+    "sha256": "539dc1291d969e68a9ce7c3d264a7787df5710cd6f3ba31a4bdaca1e1679538b"
    },
    {
     "path": "data/evidence/index.json",
-    "sha256": "2db6444baa80241d828be8847bf184887d2aeecc4bfe051ff0b40bdd35e40b12"
+    "sha256": "6b7ebc03440498c200738932f5f7d8f11c091574a3603965f80476e89446e228"
    }
   ]
  }

@@ -3,7 +3,7 @@
   "phase": 48,
   "name": "DASHBOARD",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T14:43:31.673Z",
+  "builtAt": "2026-12-14T16:19:28.615Z",
   "declaration": "لوحة مؤشرات بأرقام حقيقية مجمعة من طبقات أرومة المسجلة فقط: جذور وكلمات ولمّات ومعاني ومصادر وأدلة وأوزان وتغطية واكتمال وتعارضات ومراجعات معلقة، كل مؤشر بمصدره وتاريخ قياس طبقته حيث سُجل، ورسوم أشرطة محسوبة من القيم المسجلة نفسها — لا رقم مخترع ولا تقدير ولا بيانات استخدام.",
   "method": "كل قيمة مقروءة من بيان طبقتها المسجلة أو محسوبة من البيانات نفسها وقت البناء مع تحقق خط الأساس؛ تاريخ القياس هو builtAt الطبقة المصدر حيث وُجد وإلا null معلن؛ طول الشريط نسبة القيمة إلى أقصى قيمة في مجموعتها بقاعدة معلنة في النواة.",
   "publishState": {
@@ -21,13 +21,13 @@
    "words": 16629,
    "lemmas": 4284,
    "records": 30194,
-   "meanings": 507,
+   "meanings": 607,
    "sources": 34,
    "evidence": 82427,
    "patterns": 41,
    "coveragePct": 98.53,
-   "completenessAverage": 37.36,
-   "qualityScore": 85.26,
+   "completenessAverage": 37.48,
+   "qualityScore": 85.6,
    "conflicts": 234,
    "conflictsResolved": 0,
    "pendingReviews": 291,
@@ -50,7 +50,7 @@
     "group": "المحتوى",
     "value": 9281,
     "unit": "جذر",
-    "detail": "جذور مسجلة؛ بمعنى موثق 417؛ عارية بلا مقتطف 12",
+    "detail": "جذور مسجلة؛ بمعنى موثق 517؛ عارية بلا مقتطف 12",
     "source": "data/roots.json",
     "measuredAt": null
    },
@@ -62,7 +62,7 @@
     "unit": "صيغة",
     "detail": "صيغ معجمية مسجلة؛ منها في المدونة القرآنية 14661 وفهرس كلمات 13988",
     "source": "data/lexical/index.json",
-    "measuredAt": "2026-12-14T14:36:05.121Z"
+    "measuredAt": "2026-12-14T16:17:59.108Z"
    },
    {
     "id": "lemmas",
@@ -72,7 +72,7 @@
     "unit": "لمّة",
     "detail": "لمّات مشتقات 4253 ومثراة موثقة 39",
     "source": "data/lexical/index.json",
-    "measuredAt": "2026-12-14T14:36:05.121Z"
+    "measuredAt": "2026-12-14T16:17:59.108Z"
    },
    {
     "id": "records",
@@ -88,11 +88,11 @@
     "id": "meanings",
     "label": "المعاني",
     "group": "المحتوى",
-    "value": 507,
+    "value": 607,
     "unit": "معنى",
-    "detail": "معانٍ مسجلة على 417 جذرًا؛ ملخصات موثقة undefined؛ مسودات موسومة 29",
+    "detail": "معانٍ مسجلة على 517 جذرًا؛ ملخصات موثقة undefined؛ مسودات موسومة 29",
     "source": "data/semantic/index.json + data/meanings.json",
-    "measuredAt": "2026-12-14T14:42:14.163Z"
+    "measuredAt": "2026-12-14T16:18:05.838Z"
    },
    {
     "id": "verses",
@@ -112,7 +112,7 @@
     "unit": "طبقة",
     "detail": "طبقات بمصدر مسجل من 40 طبقة منشورة؛ سلاسل نسب 41 وفجوات صريحة 18",
     "source": "data/data-lineage/index.json",
-    "measuredAt": "2026-12-14T14:43:22.855Z"
+    "measuredAt": "2026-12-14T16:19:27.493Z"
    },
    {
     "id": "dictionaries",
@@ -122,7 +122,7 @@
     "unit": "كتاب",
     "detail": "مداخل مقتطفات 34799 على 9269 جذرًا؛ طبعة/مجلد/صفحة null صريح",
     "source": "data/dictionary/index.json",
-    "measuredAt": "2026-12-14T14:42:06.182Z"
+    "measuredAt": "2026-12-14T16:18:11.163Z"
    },
    {
     "id": "evidence",
@@ -142,7 +142,7 @@
     "unit": "وزن",
     "detail": "أوزان قانونية مثبتة من 42 صارمة؛ غير المثبت معلن 1",
     "source": "data/patterns.json",
-    "measuredAt": "2026-12-14T14:36:11.205Z"
+    "measuredAt": "2026-12-14T16:17:59.772Z"
    },
    {
     "id": "coverage",
@@ -158,21 +158,21 @@
     "id": "completeness",
     "label": "اكتمال الجذور",
     "group": "الجودة",
-    "value": 37.36,
+    "value": 37.48,
     "unit": "/100",
     "detail": "متوسط اكتمال 9281 جذرًا بعشرة أبعاد مسجلة؛ أقصى 96 وأدنى 14",
     "source": "data/root-completeness/index.json",
-    "measuredAt": "2026-12-14T14:42:29.569Z"
+    "measuredAt": "2026-12-14T16:19:20.916Z"
    },
    {
     "id": "quality",
     "label": "جودة البيانات",
     "group": "الجودة",
-    "value": 85.26,
+    "value": 85.6,
     "unit": "/100",
     "detail": "قواعد 35؛ ناجحة 19 ومنتظرة 16؛ مخالفات حرجة 0",
     "source": "data/data-quality/index.json",
-    "measuredAt": "2026-12-14T14:42:31.616Z"
+    "measuredAt": "2026-12-14T16:19:22.758Z"
    },
    {
     "id": "conflicts",
@@ -182,7 +182,7 @@
     "unit": "تعارض",
     "detail": "محلولة 0 وغير محلولة 234؛ الطرفان معروضان بمصدرهما",
     "source": "data/conflict/index.json",
-    "measuredAt": "2026-12-14T14:42:33.037Z"
+    "measuredAt": "2026-12-14T16:19:24.049Z"
    },
    {
     "id": "pending-reviews",
@@ -192,7 +192,7 @@
     "unit": "بند",
     "detail": "عالية الأولوية 87؛ مراجعون مسجلون 0؛ القرار محلي على الجهاز",
     "source": "data/human-review/index.json",
-    "measuredAt": "2026-12-14T14:42:32.346Z"
+    "measuredAt": "2026-12-14T16:19:23.424Z"
    },
    {
     "id": "missing-gaps",
@@ -202,7 +202,7 @@
     "unit": "بند",
     "detail": "عالية الأولوية 10؛ ممتلئ بلا مصدر معتمد 0",
     "source": "data/missing-data/index.json",
-    "measuredAt": "2026-12-14T14:42:33.237Z"
+    "measuredAt": "2026-12-14T16:19:24.257Z"
    },
    {
     "id": "versioned-files",
@@ -212,7 +212,7 @@
     "unit": "ملف",
     "detail": "طبقات 39 ببصماتها؛ سجل تغيير 24 قيدًا",
     "source": "data/versioned-data/index.json",
-    "measuredAt": "2026-12-14T14:43:20.844Z"
+    "measuredAt": "2026-12-14T16:19:25.239Z"
    },
    {
     "id": "backup-files",
@@ -284,8 +284,8 @@
    "ktbVerses": 279,
    "elmVerses": 728,
    "coveragePct": 98.53,
-   "meanings": 417,
-   "senses": 507,
+   "meanings": 517,
+   "senses": 607,
    "evidence": 82427,
    "patterns": 41,
    "gold": {
@@ -300,19 +300,19 @@
    "roots": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39",
    "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
    "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
-   "meanings": "674793b397090e20e82591811cdd98603d1cb21120a13010a1c5b1bcc70abba4",
-   "lexical": "4807326ce5707cd0f15091e1b2b5adfd940d499610e44ea7e4f909dd7cf650ad",
-   "evidence": "2db6444baa80241d828be8847bf184887d2aeecc4bfe051ff0b40bdd35e40b12",
-   "patterns": "306614f9e38c0b9d25d3aae61bd6934c2fb958d840118cd1dbe30cb01ebbbbb1",
-   "completeness": "78ab3f07a3cccb19021797d9e1cc3b9354f5879fc43cef4db48e14838b6a362f",
-   "conflict": "789d2f3713049d4fb914198116c433947e0124e8a7a90af51c810638a52863ce",
-   "review": "6077564fe28fd521ed83d7dbe0ce0b294261ef9349ab93deb7c2933c2b6971e7"
+   "meanings": "c5fd83e4c06582490edad4fa2f44a1c1b88f505a7fb140f7325c6bb58a678adc",
+   "lexical": "3a2111f39752889f770710ff762629530a5357c21440a2f76d353b6bf7a5c507",
+   "evidence": "6b7ebc03440498c200738932f5f7d8f11c091574a3603965f80476e89446e228",
+   "patterns": "f25557451f17a099a8917a4cd542a4c75b62d18912e7be7e99aeebeffe303616",
+   "completeness": "9b131eb5a5f86871f692798200e9472f546b567ef61913babcad4743e1f468a6",
+   "conflict": "5d85df13eb49e6fcb9d7c348f6dd3e0070f3c21b57dbc25d3c910b4ab3ef82f7",
+   "review": "082f4ec94965fc63864a1f6918551cdeb4bc8887fd55c0a0abc327c17a0c6330"
   },
   "limitations": [
    "الأرقام لقطة وقت بناء الطبقة المصدر؛ تاريخ كل مؤشر معروض حيث سُجل ولا يُدّعى حداثة لحظية.",
    "طول الشريط نسبة داخل المجموعة فقط ولا يقارن مؤشرات مختلفة الوحدة بين المجموعات.",
    "لا بيانات استخدام أو بحث أو زوار — لا خادم ولا حسابات؛ تلك مرحلة التحليلات بشرط وجودها.",
-   "المعاني الموثقة على 417 جذرًا فقط والاكتمال 37.36/100 — الفجوة معروضة لا مخفية."
+   "المعاني الموثقة على 517 جذرًا فقط والاكتمال 37.48/100 — الفجوة معروضة لا مخفية."
   ],
   "entryCriteria": [
    "أي مؤشر جديد بقيمة من طبقة مسجلة ومصدر وتاريخ أو null معلن.",

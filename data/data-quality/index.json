@@ -3,7 +3,7 @@
   "phase": 38,
   "name": "DATA QUALITY",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T14:42:31.616Z",
+  "builtAt": "2026-12-14T16:19:22.758Z",
   "declaration": "جودة بيانات مقيسة عبر الطبقات المسجلة: قواعد تحقق بفحص كامل المجموعة ودرجات ستة أبعاد لكل طبقة ومشاكل بخطورتها — العيب المثبت يُصلح باسترجاع والباقي قائمة انتظار موثقة، ولا بيانات مخترعة ولا إخفاء خلاف.",
   "method": "كل قاعدة عدّها ومخالفاتها من مسح الطبقة نفسها؛ درجة البعد نسبة مقيسة معلنة في الطبقة، والمتوسط حسابي بسيط معلن لا حكم لغوي.",
   "dimensions": [
@@ -66,17 +66,17 @@
    {
     "id": "meanings",
     "label": "المعاني والحسوس",
-    "records": 507,
+    "records": 607,
     "scores": {
-     "accuracy": 79.49,
-     "completeness": 4.49,
-     "provenance": 94.28,
+     "accuracy": 82.87,
+     "completeness": 5.57,
+     "provenance": 95.22,
      "consistency": 100,
-     "verification": 79.49,
+     "verification": 82.87,
      "conflict": 100,
-     "overall": 76.29
+     "overall": 77.76
     },
-    "note": "417 جذرًا بمعنى من 9,281؛ 29 حسًا مسودة موسومة"
+    "note": "517 جذرًا بمعنى من 9,281؛ 29 حسًا مسودة موسومة"
    },
    {
     "id": "dictionary",
@@ -102,9 +102,9 @@
      "completeness": 17.5,
      "provenance": 100,
      "consistency": 100,
-     "verification": 79.49,
+     "verification": 82.87,
      "conflict": 100,
-     "overall": 82.83
+     "overall": 83.4
     },
     "note": "حديث/شعر/نثر/نقش صفر صريح بلا مصدر مرخص"
    },
@@ -144,17 +144,17 @@
     "records": 30194,
     "scores": {
      "accuracy": 100,
-     "completeness": 42.66,
+     "completeness": 46.69,
      "provenance": 100,
      "consistency": 100,
      "verification": 100,
      "conflict": 100,
-     "overall": 90.44
+     "overall": 91.12
     },
     "note": "30,194 سجلًا بلا معرف مكرر وكل جذر يحل"
    }
   ],
-  "overallScore": 85.26,
+  "overallScore": 85.6,
   "rules": [
    {
     "id": "roots-duplicate",
@@ -273,7 +273,7 @@
     "layer": "المعاني",
     "severity": "critical",
     "definition": "كل ملخص معنى لجذر مسجل وبلا تكرار وبنص غير فارغ",
-    "checked": 407,
+    "checked": 507,
     "violations": 0,
     "violationPct": 0,
     "status": "pass",
@@ -286,8 +286,8 @@
     "severity": "medium",
     "definition": "جذر بمعنى/حس مسجل",
     "checked": 9281,
-    "violations": 8864,
-    "violationPct": 95.51,
+    "violations": 8764,
+    "violationPct": 94.43,
     "status": "queued",
     "samples": [
      "فجوة اكتمال مقيسة في Phase 37"
@@ -363,9 +363,9 @@
     "layer": "الأدلة",
     "severity": "medium",
     "definition": "كل ادعاء/حس مربوط بسجل دليل محلول",
-    "checked": 507,
+    "checked": 607,
     "violations": 104,
-    "violationPct": 20.51,
+    "violationPct": 17.13,
     "status": "queued",
     "samples": [],
     "action": "يبقى موسومًا مسودة/تحريريًا لا يُرقّى لشاهد منقول"
@@ -389,9 +389,9 @@
     "layer": "الدلالة",
     "severity": "low",
     "definition": "حس غير مسودة (منقول أو موثق)",
-    "checked": 507,
+    "checked": 607,
     "violations": 29,
-    "violationPct": 5.72,
+    "violationPct": 4.78,
     "status": "queued",
     "samples": [],
     "action": "المسودة موسومة «مسودة — لم تُراجَع» حتى مراجعة بشرية"
@@ -658,8 +658,8 @@
     "severity": "medium",
     "definition": "جذر بمعنى/حس مسجل",
     "checked": 9281,
-    "violations": 8864,
-    "violationPct": 95.51,
+    "violations": 8764,
+    "violationPct": 94.43,
     "status": "queued",
     "samples": [
      "فجوة اكتمال مقيسة في Phase 37"
@@ -697,9 +697,9 @@
     "layer": "الأدلة",
     "severity": "medium",
     "definition": "كل ادعاء/حس مربوط بسجل دليل محلول",
-    "checked": 507,
+    "checked": 607,
     "violations": 104,
-    "violationPct": 20.51,
+    "violationPct": 17.13,
     "status": "queued",
     "samples": [],
     "action": "يبقى موسومًا مسودة/تحريريًا لا يُرقّى لشاهد منقول"
@@ -771,9 +771,9 @@
     "layer": "الدلالة",
     "severity": "low",
     "definition": "حس غير مسودة (منقول أو موثق)",
-    "checked": 507,
+    "checked": 607,
     "violations": 29,
-    "violationPct": 5.72,
+    "violationPct": 4.78,
     "status": "queued",
     "samples": [],
     "action": "المسودة موسومة «مسودة — لم تُراجَع» حتى مراجعة بشرية"
@@ -821,7 +821,7 @@
    "medium": {
     "rules": 7,
     "failing": 7,
-    "violations": 59914
+    "violations": 59814
    },
    "low": {
     "rules": 5,
@@ -840,17 +840,17 @@
    "queued": 16,
    "criticalViolations": 0,
    "fixedInPhase": 0,
-   "overallScore": 85.26
+   "overallScore": 85.6
   },
   "inventory": {
    "roots": 9281,
    "records": 30194,
    "verses": 6236,
-   "meanings": 417,
-   "senses": 507,
+   "meanings": 517,
+   "senses": 607,
    "evidence": 82427,
    "patterns": 41,
-   "completenessAverage": 37.36,
+   "completenessAverage": 37.48,
    "quranMismatch": 0,
    "ktbVerses": 279,
    "elmVerses": 728,
@@ -894,47 +894,47 @@
    },
    {
     "path": "data/meanings.json",
-    "sha256": "674793b397090e20e82591811cdd98603d1cb21120a13010a1c5b1bcc70abba4"
+    "sha256": "c5fd83e4c06582490edad4fa2f44a1c1b88f505a7fb140f7325c6bb58a678adc"
    },
    {
     "path": "data/patterns.json",
-    "sha256": "306614f9e38c0b9d25d3aae61bd6934c2fb958d840118cd1dbe30cb01ebbbbb1"
+    "sha256": "f25557451f17a099a8917a4cd542a4c75b62d18912e7be7e99aeebeffe303616"
    },
    {
     "path": "data/advanced-search/index.json",
-    "sha256": "44a774702dc9b22aba4aa2de6609020640f299cb7dd960dd5621d70576c7d3f9"
+    "sha256": "f57ba2e70b6e56b92e426573b80b8e72a0cd770cffb100bd4ecadfdf452dc68a"
    },
    {
     "path": "data/lexical/index.json",
-    "sha256": "4807326ce5707cd0f15091e1b2b5adfd940d499610e44ea7e4f909dd7cf650ad"
+    "sha256": "3a2111f39752889f770710ff762629530a5357c21440a2f76d353b6bf7a5c507"
    },
    {
     "path": "data/dictionary/index.json",
-    "sha256": "a60eb96e2133b847ffacef7b35d7b42ae8744a1b71f4c8d8bd4c2bfe8c356d8d"
+    "sha256": "507ca55949bc466b27494e97546eaa2926c8033fd3af746efe1b69d564b045b6"
    },
    {
     "path": "data/evidence/index.json",
-    "sha256": "2db6444baa80241d828be8847bf184887d2aeecc4bfe051ff0b40bdd35e40b12"
+    "sha256": "6b7ebc03440498c200738932f5f7d8f11c091574a3603965f80476e89446e228"
    },
    {
     "path": "data/semantic/index.json",
-    "sha256": "45de0f523ab2283599babaade015e6ddc35e43fe64fc920d78da1a78abaaa553"
+    "sha256": "3b4344cb9beb6ab24d5353beee2533a1082dff53a955d3cd269628fb1b7446c7"
    },
    {
     "path": "data/evolution/index.json",
-    "sha256": "50599e278bdfabd81e125e1f7f99804f6de14deecf38da222aa7c744983574d8"
+    "sha256": "c33336ac2801e5d6c77f44a089dca4a39f8acb79fdd212d2e10c5f69e31400d5"
    },
    {
     "path": "data/derivation/index.json",
-    "sha256": "50615391bc9f6b0797e576021850d77a178ca348deb5576e359eae16e13b8e78"
+    "sha256": "5aafe7d269ca2a381bf0b9561f4bee40cf128c8b2bcdf68b141cf779d5803cae"
    },
    {
     "path": "data/comparison/index.json",
-    "sha256": "8af4d7e1ebf58fa78da130ab77297677b9d9906b3455db0261599485d852e905"
+    "sha256": "e9b0264d293397bbacd1e5d7c45ef53b919c0d03cd6a40e5606f4f676edd77cf"
    },
    {
     "path": "data/root-completeness/index.json",
-    "sha256": "78ab3f07a3cccb19021797d9e1cc3b9354f5879fc43cef4db48e14838b6a362f"
+    "sha256": "9b131eb5a5f86871f692798200e9472f546b567ef61913babcad4743e1f468a6"
    },
    {
     "path": "data/derivatives/index.json",
