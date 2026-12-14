@@ -2,7 +2,7 @@
  "meta": {
   "phase": 59,
   "name": "العمل دون اتصال — Offline",
-  "builtAt": "2026-12-14T16:37:13.823Z",
+  "builtAt": "2026-12-14T19:29:17.214Z",
   "declaration": "دون اتصال جزئي صادق: precache صغير مقيس للأساسيات، وطبقات كسولة تُخزَّن بعد أول استعمال أو بحزم اختيارية بطلبك وبأحجام معلنة. لا ادعاء أن التطبيق كامل دون اتصال، ولا مزامنة ولا حساب.",
   "inventory": {
    "roots": 9281,
@@ -18,19 +18,19 @@
    "quranMismatch": 0
   },
   "precache": {
-   "cache": "arumah-static-v132",
+   "cache": "arumah-static-v134",
    "entries": [
     {
      "url": "./",
      "file": "index.html",
-     "bytes": 1696166,
-     "sha256": "25b4610f05d44b494940f75ace53ddac688318a8407850cd466acd6476978248"
+     "bytes": 1699813,
+     "sha256": "e5977a66fd7c4508b6e2f9ba49a3497762add3a19e7ffca987b97a41bbf00003"
     },
     {
      "url": "index.html",
      "file": "index.html",
-     "bytes": 1696166,
-     "sha256": "25b4610f05d44b494940f75ace53ddac688318a8407850cd466acd6476978248"
+     "bytes": 1699813,
+     "sha256": "e5977a66fd7c4508b6e2f9ba49a3497762add3a19e7ffca987b97a41bbf00003"
     },
     {
      "url": "data/roots.json",
@@ -82,9 +82,9 @@
     }
    ],
    "entryCount": 10,
-   "bytes": 4977417,
+   "bytes": 4984711,
    "uniqueFiles": 9,
-   "uniqueBytes": 3281251,
+   "uniqueBytes": 3284898,
    "note": "مدخل الجذر ./ وindex.html ملف واحد؛ البايتات الفريدة بلا تكرار"
   },
   "runtime": {
@@ -111,7 +111,7 @@
     }
    ],
    "caches": [
-    "arumah-static-v132",
+    "arumah-static-v134",
     "arumah-fonts-v1",
     "arumah-packs-v1"
    ],
@@ -125,25 +125,25 @@
     {
      "layer": "academic-export",
      "files": 1,
-     "bytes": 13121,
+     "bytes": 13123,
      "precached": false
     },
     {
      "layer": "accessibility",
      "files": 1,
-     "bytes": 14355,
+     "bytes": 14357,
      "precached": false
     },
     {
      "layer": "admin-center",
      "files": 1,
-     "bytes": 8469,
+     "bytes": 8481,
      "precached": false
     },
     {
      "layer": "advanced-search",
      "files": 29,
-     "bytes": 7060119,
+     "bytes": 9854176,
      "precached": false
     },
     {
@@ -155,7 +155,7 @@
     {
      "layer": "analytics",
      "files": 1,
-     "bytes": 15484,
+     "bytes": 15486,
      "precached": false
     },
     {
@@ -173,13 +173,13 @@
     {
      "layer": "anti-hallucination",
      "files": 1,
-     "bytes": 13084,
+     "bytes": 13092,
      "precached": false
     },
     {
      "layer": "api",
      "files": 2,
-     "bytes": 82099,
+     "bytes": 82316,
      "precached": false
     },
     {
@@ -197,7 +197,7 @@
     {
      "layer": "benchmark",
      "files": 1,
-     "bytes": 11246,
+     "bytes": 11253,
      "precached": false
     },
     {
@@ -215,7 +215,7 @@
     {
      "layer": "code-cleanup",
      "files": 1,
-     "bytes": 12293,
+     "bytes": 12413,
      "precached": false
     },
     {
@@ -239,31 +239,31 @@
     {
      "layer": "dashboard",
      "files": 1,
-     "bytes": 11402,
+     "bytes": 11417,
      "precached": false
     },
     {
      "layer": "data-lineage",
      "files": 1,
-     "bytes": 122931,
+     "bytes": 124189,
      "precached": false
     },
     {
      "layer": "data-quality",
      "files": 1,
-     "bytes": 29046,
+     "bytes": 29057,
      "precached": false
     },
     {
      "layer": "data-repair",
      "files": 1,
-     "bytes": 30104,
+     "bytes": 30110,
      "precached": false
     },
     {
      "layer": "derivation",
      "files": 29,
-     "bytes": 10237107,
+     "bytes": 12949125,
      "precached": false
     },
     {
@@ -275,7 +275,7 @@
     {
      "layer": "design-system",
      "files": 1,
-     "bytes": 13481,
+     "bytes": 13483,
      "precached": false
     },
     {
@@ -287,97 +287,97 @@
     {
      "layer": "dictionary",
      "files": 29,
-     "bytes": 27280342,
+     "bytes": 40810566,
      "precached": false
     },
     {
      "layer": "documentation",
      "files": 1,
-     "bytes": 11574,
+     "bytes": 11590,
      "precached": false
     },
     {
      "layer": "evidence",
      "files": 29,
-     "bytes": 49964052,
+     "bytes": 51895083,
      "precached": false
     },
     {
      "layer": "evolution",
      "files": 29,
-     "bytes": 17975976,
+     "bytes": 23257177,
      "precached": false
     },
     {
      "layer": "final-ai",
      "files": 1,
-     "bytes": 26281,
+     "bytes": 26278,
      "precached": false
     },
     {
      "layer": "final-benchmark",
      "files": 1,
-     "bytes": 20497,
+     "bytes": 20508,
      "precached": false
     },
     {
      "layer": "final-code-audit",
      "files": 1,
-     "bytes": 9689,
+     "bytes": 9813,
      "precached": false
     },
     {
      "layer": "final-completeness",
      "files": 1,
-     "bytes": 44338,
+     "bytes": 44344,
      "precached": false
     },
     {
      "layer": "final-gap-analysis",
      "files": 1,
-     "bytes": 23041,
+     "bytes": 23038,
      "precached": false
     },
     {
      "layer": "final-gate",
      "files": 1,
-     "bytes": 15793,
+     "bytes": 15797,
      "precached": false
     },
     {
      "layer": "final-performance",
      "files": 1,
-     "bytes": 14777,
+     "bytes": 14779,
      "precached": false
     },
     {
      "layer": "final-rebuild",
      "files": 1,
-     "bytes": 7542,
+     "bytes": 7558,
      "precached": false
     },
     {
      "layer": "final-regression",
      "files": 1,
-     "bytes": 12492,
+     "bytes": 12502,
      "precached": false
     },
     {
      "layer": "final-root-audit",
      "files": 1,
-     "bytes": 8681,
+     "bytes": 8701,
      "precached": false
     },
     {
      "layer": "final-scientific",
      "files": 1,
-     "bytes": 9774,
+     "bytes": 9790,
      "precached": false
     },
     {
      "layer": "final-security",
      "files": 1,
-     "bytes": 9976,
+     "bytes": 9992,
      "precached": false
     },
     {
@@ -389,25 +389,25 @@
     {
      "layer": "grounded-assistant",
      "files": 1,
-     "bytes": 7269,
+     "bytes": 7283,
      "precached": false
     },
     {
      "layer": "human-review",
      "files": 1,
-     "bytes": 189991,
+     "bytes": 189989,
      "precached": false
     },
     {
      "layer": "import",
      "files": 1,
-     "bytes": 10348,
+     "bytes": 10356,
      "precached": false
     },
     {
      "layer": "knowledge-graph",
      "files": 30,
-     "bytes": 7737349,
+     "bytes": 16990172,
      "precached": false
     },
     {
@@ -423,27 +423,27 @@
      "precached": false
     },
     {
-     "layer": "meanings.json",
-     "files": 1,
-     "bytes": 614887,
+     "layer": "meanings",
+     "files": 29,
+     "bytes": 7154223,
      "precached": false
     },
     {
      "layer": "missing-data",
      "files": 1,
-     "bytes": 22291,
+     "bytes": 22288,
      "precached": false
     },
     {
      "layer": "mobile",
      "files": 1,
-     "bytes": 10928,
+     "bytes": 10985,
      "precached": false
     },
     {
      "layer": "nlp",
      "files": 1,
-     "bytes": 8985,
+     "bytes": 8987,
      "precached": false
     },
     {
@@ -455,13 +455,13 @@
     {
      "layer": "performance",
      "files": 1,
-     "bytes": 15926,
+     "bytes": 15994,
      "precached": false
     },
     {
      "layer": "query-builder",
      "files": 1,
-     "bytes": 31479,
+     "bytes": 31483,
      "precached": false
     },
     {
@@ -473,25 +473,25 @@
     {
      "layer": "regression",
      "files": 1,
-     "bytes": 5847,
+     "bytes": 5851,
      "precached": false
     },
     {
      "layer": "research-workspace",
      "files": 1,
-     "bytes": 9041,
+     "bytes": 9043,
      "precached": false
     },
     {
      "layer": "root-completeness",
      "files": 29,
-     "bytes": 735460,
+     "bytes": 736954,
      "precached": false
     },
     {
      "layer": "root-finder",
      "files": 1,
-     "bytes": 11590,
+     "bytes": 11603,
      "precached": false
     },
     {
@@ -503,31 +503,31 @@
     {
      "layer": "rtl",
      "files": 1,
-     "bytes": 8890,
+     "bytes": 8892,
      "precached": false
     },
     {
      "layer": "scalability",
      "files": 1,
-     "bytes": 18605,
+     "bytes": 18613,
      "precached": false
     },
     {
      "layer": "security",
      "files": 1,
-     "bytes": 6232,
+     "bytes": 6234,
      "precached": false
     },
     {
      "layer": "semantic",
      "files": 29,
-     "bytes": 3066150,
+     "bytes": 18325246,
      "precached": false
     },
     {
      "layer": "sentence-analyzer",
      "files": 1,
-     "bytes": 15877,
+     "bytes": 15890,
      "precached": false
     },
     {
@@ -539,13 +539,13 @@
     {
      "layer": "system-test",
      "files": 1,
-     "bytes": 8598,
+     "bytes": 8600,
      "precached": false
     },
     {
      "layer": "ux-ui",
      "files": 1,
-     "bytes": 20898,
+     "bytes": 20900,
      "precached": false
     },
     {
@@ -557,7 +557,7 @@
     {
      "layer": "versioned-data",
      "files": 1,
-     "bytes": 282871,
+     "bytes": 288700,
      "precached": false
     },
     {
@@ -569,7 +569,7 @@
     {
      "layer": "word-finder",
      "files": 1,
-     "bytes": 1663744,
+     "bytes": 3335078,
      "precached": false
     },
     {
@@ -581,12 +581,12 @@
     {
      "layer": "zero-result",
      "files": 1,
-     "bytes": 17802,
+     "bytes": 17801,
      "precached": false
     }
    ],
-   "files": 1064,
-   "bytes": 237648525,
+   "files": 1092,
+   "bytes": 296629060,
    "note": "كل طبقات data عدا raw وoffline؛ لا تُحفظ مسبقًا عدا roots وword-index"
   },
   "packs": [
@@ -601,8 +601,8 @@
       "bytes": 192842
      },
      {
-      "file": "data/meanings.json",
-      "bytes": 614887
+      "file": "data/meanings/index.json",
+      "bytes": 10209
      },
      {
       "file": "data/patterns.json",
@@ -618,7 +618,7 @@
      }
     ],
     "fileCount": 5,
-    "bytes": 4546408
+    "bytes": 3941730
    },
    {
     "id": "search",
@@ -628,123 +628,123 @@
     "files": [
      {
       "file": "data/advanced-search/index.json",
-      "bytes": 168978
+      "bytes": 173037
      },
      {
       "file": "data/advanced-search/shard-00.json",
-      "bytes": 144903
+      "bytes": 341910
      },
      {
       "file": "data/advanced-search/shard-01.json",
-      "bytes": 140539
+      "bytes": 328724
      },
      {
       "file": "data/advanced-search/shard-02.json",
-      "bytes": 137788
+      "bytes": 331855
      },
      {
       "file": "data/advanced-search/shard-03.json",
-      "bytes": 139255
+      "bytes": 337916
      },
      {
       "file": "data/advanced-search/shard-04.json",
-      "bytes": 139062
+      "bytes": 336938
      },
      {
       "file": "data/advanced-search/shard-05.json",
-      "bytes": 143675
+      "bytes": 350614
      },
      {
       "file": "data/advanced-search/shard-06.json",
-      "bytes": 137797
+      "bytes": 330387
      },
      {
       "file": "data/advanced-search/shard-07.json",
-      "bytes": 137459
+      "bytes": 324773
      },
      {
       "file": "data/advanced-search/shard-08.json",
-      "bytes": 203998
+      "bytes": 360268
      },
      {
       "file": "data/advanced-search/shard-09.json",
-      "bytes": 264192
+      "bytes": 362965
      },
      {
       "file": "data/advanced-search/shard-10.json",
-      "bytes": 268014
+      "bytes": 373390
      },
      {
       "file": "data/advanced-search/shard-11.json",
-      "bytes": 269054
+      "bytes": 370305
      },
      {
       "file": "data/advanced-search/shard-12.json",
-      "bytes": 204087
+      "bytes": 273138
      },
      {
       "file": "data/advanced-search/shard-13.json",
-      "bytes": 137178
+      "bytes": 146492
      },
      {
       "file": "data/advanced-search/shard-14.json",
-      "bytes": 137210
+      "bytes": 147255
      },
      {
       "file": "data/advanced-search/shard-15.json",
-      "bytes": 336600
+      "bytes": 360876
      },
      {
       "file": "data/advanced-search/shard-16.json",
-      "bytes": 361868
+      "bytes": 410442
      },
      {
       "file": "data/advanced-search/shard-17.json",
-      "bytes": 314627
+      "bytes": 363871
      },
      {
       "file": "data/advanced-search/shard-18.json",
-      "bytes": 309498
+      "bytes": 362908
      },
      {
       "file": "data/advanced-search/shard-19.json",
-      "bytes": 318654
+      "bytes": 369977
      },
      {
       "file": "data/advanced-search/shard-20.json",
-      "bytes": 340250
+      "bytes": 407377
      },
      {
       "file": "data/advanced-search/shard-21.json",
-      "bytes": 325708
+      "bytes": 376829
      },
      {
       "file": "data/advanced-search/shard-22.json",
-      "bytes": 312593
+      "bytes": 369061
      },
      {
       "file": "data/advanced-search/shard-23.json",
-      "bytes": 325984
+      "bytes": 386967
      },
      {
       "file": "data/advanced-search/shard-24.json",
-      "bytes": 332028
+      "bytes": 379708
      },
      {
       "file": "data/advanced-search/shard-25.json",
-      "bytes": 373509
+      "bytes": 432641
      },
      {
       "file": "data/advanced-search/shard-26.json",
-      "bytes": 308979
+      "bytes": 360892
      },
      {
       "file": "data/advanced-search/shard-27.json",
-      "bytes": 326632
+      "bytes": 382660
      },
      {
       "file": "data/knowledge-graph/index.json",
-      "bytes": 1227080
+      "bytes": 1814755
      },
      {
       "file": "data/knowledge-graph/rootless.json",
@@ -752,135 +752,135 @@
      },
      {
       "file": "data/knowledge-graph/shard-00.json",
-      "bytes": 292889
+      "bytes": 534023
      },
      {
       "file": "data/knowledge-graph/shard-01.json",
-      "bytes": 324899
+      "bytes": 785960
      },
      {
       "file": "data/knowledge-graph/shard-02.json",
-      "bytes": 108461
+      "bytes": 279505
      },
      {
       "file": "data/knowledge-graph/shard-03.json",
-      "bytes": 80816
+      "bytes": 241538
      },
      {
       "file": "data/knowledge-graph/shard-04.json",
-      "bytes": 260341
+      "bytes": 661299
      },
      {
       "file": "data/knowledge-graph/shard-05.json",
-      "bytes": 343764
+      "bytes": 739032
      },
      {
       "file": "data/knowledge-graph/shard-06.json",
-      "bytes": 268017
+      "bytes": 622051
      },
      {
       "file": "data/knowledge-graph/shard-07.json",
-      "bytes": 226247
+      "bytes": 650249
      },
      {
       "file": "data/knowledge-graph/shard-08.json",
-      "bytes": 86276
+      "bytes": 195059
      },
      {
       "file": "data/knowledge-graph/shard-09.json",
-      "bytes": 303501
+      "bytes": 626995
      },
      {
       "file": "data/knowledge-graph/shard-10.json",
-      "bytes": 145512
+      "bytes": 415354
      },
      {
       "file": "data/knowledge-graph/shard-11.json",
-      "bytes": 340899
+      "bytes": 748383
      },
      {
       "file": "data/knowledge-graph/shard-12.json",
-      "bytes": 248142
+      "bytes": 617402
      },
      {
       "file": "data/knowledge-graph/shard-13.json",
-      "bytes": 201202
+      "bytes": 428687
      },
      {
       "file": "data/knowledge-graph/shard-14.json",
-      "bytes": 106032
+      "bytes": 300328
      },
      {
       "file": "data/knowledge-graph/shard-15.json",
-      "bytes": 144414
+      "bytes": 396137
      },
      {
       "file": "data/knowledge-graph/shard-16.json",
-      "bytes": 41581
+      "bytes": 77998
      },
      {
       "file": "data/knowledge-graph/shard-17.json",
-      "bytes": 422593
+      "bytes": 1000583
      },
      {
       "file": "data/knowledge-graph/shard-18.json",
-      "bytes": 158914
+      "bytes": 398949
      },
      {
       "file": "data/knowledge-graph/shard-19.json",
-      "bytes": 246834
+      "bytes": 624045
      },
      {
       "file": "data/knowledge-graph/shard-20.json",
-      "bytes": 368827
+      "bytes": 872488
      },
      {
       "file": "data/knowledge-graph/shard-21.json",
-      "bytes": 277870
+      "bytes": 643758
      },
      {
       "file": "data/knowledge-graph/shard-22.json",
-      "bytes": 164292
+      "bytes": 437484
      },
      {
       "file": "data/knowledge-graph/shard-23.json",
-      "bytes": 234826
+      "bytes": 545524
      },
      {
       "file": "data/knowledge-graph/shard-24.json",
-      "bytes": 356025
+      "bytes": 770535
      },
      {
       "file": "data/knowledge-graph/shard-25.json",
-      "bytes": 177260
+      "bytes": 552436
      },
      {
       "file": "data/knowledge-graph/shard-26.json",
-      "bytes": 272644
+      "bytes": 648209
      },
      {
       "file": "data/knowledge-graph/shard-27.json",
-      "bytes": 52342
+      "bytes": 106557
      },
      {
       "file": "data/query-builder/index.json",
-      "bytes": 31479
+      "bytes": 31483
      },
      {
       "file": "data/root-finder/index.json",
-      "bytes": 11590
+      "bytes": 11603
      },
      {
       "file": "data/word-finder/index.json",
-      "bytes": 1663744
+      "bytes": 3335078
      },
      {
       "file": "data/zero-result/index.json",
-      "bytes": 17802
+      "bytes": 17801
      }
     ],
     "fileCount": 63,
-    "bytes": 16522083
+    "bytes": 30240313
    },
    {
     "id": "dictionaries",
@@ -1006,119 +1006,119 @@
      },
      {
       "file": "data/dictionary/index.json",
-      "bytes": 19697
+      "bytes": 19708
      },
      {
       "file": "data/dictionary/أ.json",
-      "bytes": 878141
+      "bytes": 1250010
      },
      {
       "file": "data/dictionary/ب.json",
-      "bytes": 1376809
+      "bytes": 2101183
      },
      {
       "file": "data/dictionary/ت.json",
-      "bytes": 519493
+      "bytes": 778657
      },
      {
       "file": "data/dictionary/ث.json",
-      "bytes": 426588
+      "bytes": 695958
      },
      {
       "file": "data/dictionary/ج.json",
-      "bytes": 1218504
+      "bytes": 1863498
      },
      {
       "file": "data/dictionary/ح.json",
-      "bytes": 1381583
+      "bytes": 1983373
      },
      {
       "file": "data/dictionary/خ.json",
-      "bytes": 1127681
+      "bytes": 1617097
      },
      {
       "file": "data/dictionary/د.json",
-      "bytes": 1206464
+      "bytes": 1883339
      },
      {
       "file": "data/dictionary/ذ.json",
-      "bytes": 351878
+      "bytes": 518864
      },
      {
       "file": "data/dictionary/ر.json",
-      "bytes": 1202713
+      "bytes": 1688395
      },
      {
       "file": "data/dictionary/ز.json",
-      "bytes": 821435
+      "bytes": 1227955
      },
      {
       "file": "data/dictionary/س.json",
-      "bytes": 1354898
+      "bytes": 1990638
      },
      {
       "file": "data/dictionary/ش.json",
-      "bytes": 1196772
+      "bytes": 1746607
      },
      {
       "file": "data/dictionary/ص.json",
-      "bytes": 806032
+      "bytes": 1149459
      },
      {
       "file": "data/dictionary/ض.json",
-      "bytes": 534360
+      "bytes": 841393
      },
      {
       "file": "data/dictionary/ط.json",
-      "bytes": 675043
+      "bytes": 1084807
      },
      {
       "file": "data/dictionary/ظ.json",
-      "bytes": 118642
+      "bytes": 176500
      },
      {
       "file": "data/dictionary/ع.json",
-      "bytes": 1718533
+      "bytes": 2614855
      },
      {
       "file": "data/dictionary/غ.json",
-      "bytes": 698280
+      "bytes": 1099670
      },
      {
       "file": "data/dictionary/ف.json",
-      "bytes": 1137036
+      "bytes": 1754696
      },
      {
       "file": "data/dictionary/ق.json",
-      "bytes": 1562780
+      "bytes": 2346706
      },
      {
       "file": "data/dictionary/ك.json",
-      "bytes": 1153956
+      "bytes": 1713054
      },
      {
       "file": "data/dictionary/ل.json",
-      "bytes": 870364
+      "bytes": 1308261
      },
      {
       "file": "data/dictionary/م.json",
-      "bytes": 1050816
+      "bytes": 1548736
      },
      {
       "file": "data/dictionary/ن.json",
-      "bytes": 1434018
+      "bytes": 2096394
      },
      {
       "file": "data/dictionary/ه.json",
-      "bytes": 1052569
+      "bytes": 1645176
      },
      {
       "file": "data/dictionary/و.json",
-      "bytes": 1173829
+      "bytes": 1778262
      },
      {
       "file": "data/dictionary/ي.json",
-      "bytes": 211428
+      "bytes": 287315
      },
      {
       "file": "data/lexicons/index.json",
@@ -1238,7 +1238,7 @@
      }
     ],
     "fileCount": 87,
-    "bytes": 52697431
+    "bytes": 66227655
    },
    {
     "id": "evidence",
@@ -1480,123 +1480,123 @@
      },
      {
       "file": "data/evidence/index.json",
-      "bytes": 14727
+      "bytes": 14731
      },
      {
       "file": "data/evidence/أ.json",
-      "bytes": 3438212
+      "bytes": 3492476
      },
      {
       "file": "data/evidence/ب.json",
-      "bytes": 2484424
+      "bytes": 2582532
      },
      {
       "file": "data/evidence/ت.json",
-      "bytes": 803282
+      "bytes": 843820
      },
      {
       "file": "data/evidence/ث.json",
-      "bytes": 592587
+      "bytes": 624527
      },
      {
       "file": "data/evidence/ج.json",
-      "bytes": 2098629
+      "bytes": 2189600
      },
      {
       "file": "data/evidence/ح.json",
-      "bytes": 2391049
+      "bytes": 2486100
      },
      {
       "file": "data/evidence/خ.json",
-      "bytes": 1906630
+      "bytes": 1990976
      },
      {
       "file": "data/evidence/د.json",
-      "bytes": 1791868
+      "bytes": 1887556
      },
      {
       "file": "data/evidence/ذ.json",
-      "bytes": 622515
+      "bytes": 647377
      },
      {
       "file": "data/evidence/ر.json",
-      "bytes": 2639001
+      "bytes": 2715965
      },
      {
       "file": "data/evidence/ز.json",
-      "bytes": 1126577
+      "bytes": 1192605
      },
      {
       "file": "data/evidence/س.json",
-      "bytes": 2446441
+      "bytes": 2533785
      },
      {
       "file": "data/evidence/ش.json",
-      "bytes": 1968487
+      "bytes": 2053673
      },
      {
       "file": "data/evidence/ص.json",
-      "bytes": 1408517
+      "bytes": 1461744
      },
      {
       "file": "data/evidence/ض.json",
-      "bytes": 814403
+      "bytes": 856553
      },
      {
       "file": "data/evidence/ط.json",
-      "bytes": 994933
+      "bytes": 1048366
      },
      {
       "file": "data/evidence/ظ.json",
-      "bytes": 314785
+      "bytes": 322471
      },
      {
       "file": "data/evidence/ع.json",
-      "bytes": 3380004
+      "bytes": 3505131
      },
      {
       "file": "data/evidence/غ.json",
-      "bytes": 1172430
+      "bytes": 1218502
      },
      {
       "file": "data/evidence/ف.json",
-      "bytes": 1760607
+      "bytes": 1836005
      },
      {
       "file": "data/evidence/ق.json",
-      "bytes": 3243823
+      "bytes": 3360955
      },
      {
       "file": "data/evidence/ك.json",
-      "bytes": 2743594
+      "bytes": 2827513
      },
      {
       "file": "data/evidence/ل.json",
-      "bytes": 1282454
+      "bytes": 1344978
      },
      {
       "file": "data/evidence/م.json",
-      "bytes": 1736957
+      "bytes": 1805409
      },
      {
       "file": "data/evidence/ن.json",
-      "bytes": 2735780
+      "bytes": 2826319
      },
      {
       "file": "data/evidence/ه.json",
-      "bytes": 1457851
+      "bytes": 1541762
      },
      {
       "file": "data/evidence/و.json",
-      "bytes": 2078927
+      "bytes": 2155076
      },
      {
       "file": "data/evidence/ي.json",
-      "bytes": 514558
+      "bytes": 528576
      }
     ],
     "fileCount": 87,
-    "bytes": 102671604
+    "bytes": 104602635
    }
   ],
   "features": [

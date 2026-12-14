@@ -2,7 +2,7 @@
  "meta": {
   "phase": 55,
   "name": "Performance",
-  "builtAt": "2026-12-14T16:37:06.472Z",
+  "builtAt": "2026-12-14T19:29:11.401Z",
   "publishState": {
    "liveVersion": "v80",
    "localServiceWorker": "v108",
@@ -19,8 +19,8 @@
    "ktbVerses": 279,
    "elmVerses": 728,
    "coveragePct": 98.53,
-   "meanings": 517,
-   "senses": 607,
+   "meanings": 9016,
+   "senses": 9106,
    "evidence": 82427,
    "patterns": 41,
    "gold": {
@@ -35,28 +35,28 @@
    "surfaces": 8,
    "budgets": 10,
    "budgetFailures": 0,
-   "homepageBytes": 1696166,
-   "homepageGzipBytes": 357397,
+   "homepageBytes": 1699813,
+   "homepageGzipBytes": 358546,
    "precacheFiles": 9,
-   "precacheBytes": 3281251,
-   "precacheGzipBytes": 572785,
+   "precacheBytes": 3284898,
+   "precacheGzipBytes": 573934,
    "lazyLayers": 75,
-   "lazyFiles": 1062,
-   "lazyBytes": 237644288,
-   "largestShardBytes": 3438212,
+   "lazyFiles": 1090,
+   "lazyBytes": 296624760,
+   "largestShardBytes": 3505131,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
   },
   "homepage": {
-   "bytes": 1696166,
-   "gzipBytes": 357397,
-   "lines": 23417,
+   "bytes": 1699813,
+   "gzipBytes": 358546,
+   "lines": 23497,
    "sections": [
     {
      "kind": "style",
-     "bytes": 100931,
-     "gzipBytes": 15226
+     "bytes": 101850,
+     "gzipBytes": 15434
     },
     {
      "kind": "style",
@@ -90,23 +90,28 @@
     },
     {
      "kind": "script",
-     "bytes": 1148335,
-     "gzipBytes": 233878
+     "bytes": 1148212,
+     "gzipBytes": 233906
     },
     {
      "kind": "script",
      "bytes": 1928,
      "gzipBytes": 749
+    },
+    {
+     "kind": "script",
+     "bytes": 2504,
+     "gzipBytes": 1054
     }
    ],
-   "styleBytes": 101000,
-   "scriptBytes": 1403581
+   "styleBytes": 101919,
+   "scriptBytes": 1405962
   },
   "precache": [
    {
     "path": "index.html",
-    "bytes": 1696166,
-    "gzipBytes": 357397
+    "bytes": 1699813,
+    "gzipBytes": 358546
    },
    {
     "path": "data/roots.json",
@@ -151,33 +156,33 @@
   ],
   "precacheTotal": {
    "files": 9,
-   "bytes": 3281251,
-   "gzipBytes": 572785
+   "bytes": 3284898,
+   "gzipBytes": 573934
   },
   "layers": [
    {
     "name": "academic-export",
     "files": 1,
-    "bytes": 13121,
-    "largestFileBytes": 13121
+    "bytes": 13123,
+    "largestFileBytes": 13123
    },
    {
     "name": "accessibility",
     "files": 1,
-    "bytes": 14355,
-    "largestFileBytes": 14355
+    "bytes": 14357,
+    "largestFileBytes": 14357
    },
    {
     "name": "admin-center",
     "files": 1,
-    "bytes": 8469,
-    "largestFileBytes": 8469
+    "bytes": 8481,
+    "largestFileBytes": 8481
    },
    {
     "name": "advanced-search",
     "files": 29,
-    "bytes": 7060119,
-    "largestFileBytes": 373509
+    "bytes": 9854176,
+    "largestFileBytes": 432641
    },
    {
     "name": "adversarial",
@@ -188,8 +193,8 @@
    {
     "name": "analytics",
     "files": 1,
-    "bytes": 15484,
-    "largestFileBytes": 15484
+    "bytes": 15486,
+    "largestFileBytes": 15486
    },
    {
     "name": "analyzer-coverage.json",
@@ -206,14 +211,14 @@
    {
     "name": "anti-hallucination",
     "files": 1,
-    "bytes": 13084,
-    "largestFileBytes": 13084
+    "bytes": 13092,
+    "largestFileBytes": 13092
    },
    {
     "name": "api",
     "files": 2,
-    "bytes": 82099,
-    "largestFileBytes": 41242
+    "bytes": 82316,
+    "largestFileBytes": 41259
    },
    {
     "name": "automated-testing",
@@ -230,8 +235,8 @@
    {
     "name": "benchmark",
     "files": 1,
-    "bytes": 11246,
-    "largestFileBytes": 11246
+    "bytes": 11253,
+    "largestFileBytes": 11253
    },
    {
     "name": "benchmark-dataset",
@@ -248,8 +253,8 @@
    {
     "name": "code-cleanup",
     "files": 1,
-    "bytes": 12293,
-    "largestFileBytes": 12293
+    "bytes": 12413,
+    "largestFileBytes": 12413
    },
    {
     "name": "comparison",
@@ -272,32 +277,32 @@
    {
     "name": "dashboard",
     "files": 1,
-    "bytes": 11402,
-    "largestFileBytes": 11402
+    "bytes": 11417,
+    "largestFileBytes": 11417
    },
    {
     "name": "data-lineage",
     "files": 1,
-    "bytes": 122931,
-    "largestFileBytes": 122931
+    "bytes": 124189,
+    "largestFileBytes": 124189
    },
    {
     "name": "data-quality",
     "files": 1,
-    "bytes": 29046,
-    "largestFileBytes": 29046
+    "bytes": 29057,
+    "largestFileBytes": 29057
    },
    {
     "name": "data-repair",
     "files": 1,
-    "bytes": 30104,
-    "largestFileBytes": 30104
+    "bytes": 30110,
+    "largestFileBytes": 30110
    },
    {
     "name": "derivation",
     "files": 29,
-    "bytes": 10237107,
-    "largestFileBytes": 718740
+    "bytes": 12949125,
+    "largestFileBytes": 901582
    },
    {
     "name": "derivatives",
@@ -308,8 +313,8 @@
    {
     "name": "design-system",
     "files": 1,
-    "bytes": 13481,
-    "largestFileBytes": 13481
+    "bytes": 13483,
+    "largestFileBytes": 13483
    },
    {
     "name": "diacritization",
@@ -320,98 +325,98 @@
    {
     "name": "dictionary",
     "files": 29,
-    "bytes": 27280342,
-    "largestFileBytes": 1718533
+    "bytes": 40810566,
+    "largestFileBytes": 2614855
    },
    {
     "name": "documentation",
     "files": 1,
-    "bytes": 11574,
-    "largestFileBytes": 11574
+    "bytes": 11590,
+    "largestFileBytes": 11590
    },
    {
     "name": "evidence",
     "files": 29,
-    "bytes": 49964052,
-    "largestFileBytes": 3438212
+    "bytes": 51895083,
+    "largestFileBytes": 3505131
    },
    {
     "name": "evolution",
     "files": 29,
-    "bytes": 17975976,
-    "largestFileBytes": 1142222
+    "bytes": 23257177,
+    "largestFileBytes": 1482095
    },
    {
     "name": "final-ai",
     "files": 1,
-    "bytes": 26281,
-    "largestFileBytes": 26281
+    "bytes": 26278,
+    "largestFileBytes": 26278
    },
    {
     "name": "final-benchmark",
     "files": 1,
-    "bytes": 20497,
-    "largestFileBytes": 20497
+    "bytes": 20508,
+    "largestFileBytes": 20508
    },
    {
     "name": "final-code-audit",
     "files": 1,
-    "bytes": 9689,
-    "largestFileBytes": 9689
+    "bytes": 9813,
+    "largestFileBytes": 9813
    },
    {
     "name": "final-completeness",
     "files": 1,
-    "bytes": 44338,
-    "largestFileBytes": 44338
+    "bytes": 44344,
+    "largestFileBytes": 44344
    },
    {
     "name": "final-gap-analysis",
     "files": 1,
-    "bytes": 23041,
-    "largestFileBytes": 23041
+    "bytes": 23038,
+    "largestFileBytes": 23038
    },
    {
     "name": "final-gate",
     "files": 1,
-    "bytes": 15793,
-    "largestFileBytes": 15793
+    "bytes": 15797,
+    "largestFileBytes": 15797
    },
    {
     "name": "final-performance",
     "files": 1,
-    "bytes": 14777,
-    "largestFileBytes": 14777
+    "bytes": 14779,
+    "largestFileBytes": 14779
    },
    {
     "name": "final-rebuild",
     "files": 1,
-    "bytes": 7542,
-    "largestFileBytes": 7542
+    "bytes": 7558,
+    "largestFileBytes": 7558
    },
    {
     "name": "final-regression",
     "files": 1,
-    "bytes": 12492,
-    "largestFileBytes": 12492
+    "bytes": 12502,
+    "largestFileBytes": 12502
    },
    {
     "name": "final-root-audit",
     "files": 1,
-    "bytes": 8681,
-    "largestFileBytes": 8681
+    "bytes": 8701,
+    "largestFileBytes": 8701
    },
    {
     "name": "final-scientific",
     "files": 1,
-    "bytes": 9774,
-    "largestFileBytes": 9774
+    "bytes": 9790,
+    "largestFileBytes": 9790
    },
    {
     "name": "final-security",
     "files": 1,
-    "bytes": 9976,
-    "largestFileBytes": 9976
+    "bytes": 9992,
+    "largestFileBytes": 9992
    },
    {
     "name": "final-ux",
@@ -422,26 +427,26 @@
    {
     "name": "grounded-assistant",
     "files": 1,
-    "bytes": 7269,
-    "largestFileBytes": 7269
+    "bytes": 7283,
+    "largestFileBytes": 7283
    },
    {
     "name": "human-review",
     "files": 1,
-    "bytes": 189991,
-    "largestFileBytes": 189991
+    "bytes": 189989,
+    "largestFileBytes": 189989
    },
    {
     "name": "import",
     "files": 1,
-    "bytes": 10348,
-    "largestFileBytes": 10348
+    "bytes": 10356,
+    "largestFileBytes": 10356
    },
    {
     "name": "knowledge-graph",
     "files": 30,
-    "bytes": 7737349,
-    "largestFileBytes": 1227080
+    "bytes": 16990172,
+    "largestFileBytes": 1814755
    },
    {
     "name": "lexical",
@@ -456,34 +461,34 @@
     "largestFileBytes": 1550792
    },
    {
-    "name": "meanings.json",
-    "files": 1,
-    "bytes": 614887,
-    "largestFileBytes": 614887
+    "name": "meanings",
+    "files": 29,
+    "bytes": 7154223,
+    "largestFileBytes": 461848
    },
    {
     "name": "missing-data",
     "files": 1,
-    "bytes": 22291,
-    "largestFileBytes": 22291
+    "bytes": 22288,
+    "largestFileBytes": 22288
    },
    {
     "name": "mobile",
     "files": 1,
-    "bytes": 10928,
-    "largestFileBytes": 10928
+    "bytes": 10985,
+    "largestFileBytes": 10985
    },
    {
     "name": "nlp",
     "files": 1,
-    "bytes": 8985,
-    "largestFileBytes": 8985
+    "bytes": 8987,
+    "largestFileBytes": 8987
    },
    {
     "name": "offline",
     "files": 1,
-    "bytes": 36526,
-    "largestFileBytes": 36526
+    "bytes": 36541,
+    "largestFileBytes": 36541
    },
    {
     "name": "patterns.json",
@@ -494,8 +499,8 @@
    {
     "name": "query-builder",
     "files": 1,
-    "bytes": 31479,
-    "largestFileBytes": 31479
+    "bytes": 31483,
+    "largestFileBytes": 31483
    },
    {
     "name": "quran.json",
@@ -506,26 +511,26 @@
    {
     "name": "regression",
     "files": 1,
-    "bytes": 5847,
-    "largestFileBytes": 5847
+    "bytes": 5851,
+    "largestFileBytes": 5851
    },
    {
     "name": "research-workspace",
     "files": 1,
-    "bytes": 9041,
-    "largestFileBytes": 9041
+    "bytes": 9043,
+    "largestFileBytes": 9043
    },
    {
     "name": "root-completeness",
     "files": 29,
-    "bytes": 735460,
-    "largestFileBytes": 49903
+    "bytes": 736954,
+    "largestFileBytes": 50152
    },
    {
     "name": "root-finder",
     "files": 1,
-    "bytes": 11590,
-    "largestFileBytes": 11590
+    "bytes": 11603,
+    "largestFileBytes": 11603
    },
    {
     "name": "roots.json",
@@ -536,20 +541,20 @@
    {
     "name": "rtl",
     "files": 1,
-    "bytes": 8890,
-    "largestFileBytes": 8890
+    "bytes": 8892,
+    "largestFileBytes": 8892
    },
    {
     "name": "semantic",
     "files": 29,
-    "bytes": 3066150,
-    "largestFileBytes": 195350
+    "bytes": 18325246,
+    "largestFileBytes": 1203856
    },
    {
     "name": "sentence-analyzer",
     "files": 1,
-    "bytes": 15877,
-    "largestFileBytes": 15877
+    "bytes": 15890,
+    "largestFileBytes": 15890
    },
    {
     "name": "syntax",
@@ -560,14 +565,14 @@
    {
     "name": "system-test",
     "files": 1,
-    "bytes": 8598,
-    "largestFileBytes": 8598
+    "bytes": 8600,
+    "largestFileBytes": 8600
    },
    {
     "name": "ux-ui",
     "files": 1,
-    "bytes": 20898,
-    "largestFileBytes": 20898
+    "bytes": 20900,
+    "largestFileBytes": 20900
    },
    {
     "name": "verification",
@@ -578,8 +583,8 @@
    {
     "name": "versioned-data",
     "files": 1,
-    "bytes": 282871,
-    "largestFileBytes": 282871
+    "bytes": 288700,
+    "largestFileBytes": 288700
    },
    {
     "name": "weights.json",
@@ -590,8 +595,8 @@
    {
     "name": "word-finder",
     "files": 1,
-    "bytes": 1663744,
-    "largestFileBytes": 1663744
+    "bytes": 3335078,
+    "largestFileBytes": 3335078
    },
    {
     "name": "word-index.json",
@@ -602,25 +607,25 @@
    {
     "name": "zero-result",
     "files": 1,
-    "bytes": 17802,
-    "largestFileBytes": 17802
+    "bytes": 17801,
+    "largestFileBytes": 17801
    }
   ],
   "lazyTotal": {
    "layers": 75,
-   "files": 1062,
-   "bytes": 237644288,
-   "largestShardBytes": 3438212
+   "files": 1090,
+   "bytes": 296624760,
+   "largestShardBytes": 3505131
   },
   "timings": {
-   "parseRootsMs": 11.65,
-   "parseQuranMs": 11.68,
+   "parseRootsMs": 8.61,
+   "parseQuranMs": 10,
    "searchScanMs": 0.23,
-   "analyzerLookupMs": 0.11,
-   "rootPageAssemblyMs": 0.02,
-   "largeResultsFilterMs": 10.99,
-   "graphShardParseMs": 2.28,
-   "exportStringifyMs": 6.03,
+   "analyzerLookupMs": 0.1,
+   "rootPageAssemblyMs": 0.03,
+   "largeResultsFilterMs": 12.64,
+   "graphShardParseMs": 4.52,
+   "exportStringifyMs": 5.8,
    "importParseMs": 0
   },
   "budgets": [
@@ -628,7 +633,7 @@
     "id": "homepage-raw",
     "label": "حجم الصفحة الخام",
     "limit": 1700000,
-    "actual": 1696166,
+    "actual": 1699813,
     "unit": "bytes",
     "pass": true
    },
@@ -636,7 +641,7 @@
     "id": "homepage-gzip",
     "label": "حجم الصفحة مضغوطًا gzip-9",
     "limit": 400000,
-    "actual": 357397,
+    "actual": 358546,
     "unit": "bytes",
     "pass": true
    },
@@ -644,7 +649,7 @@
     "id": "precache-raw",
     "label": "الحفظ المسبق الخام",
     "limit": 3300000,
-    "actual": 3281251,
+    "actual": 3284898,
     "unit": "bytes",
     "pass": true
    },
@@ -652,7 +657,7 @@
     "id": "precache-gzip",
     "label": "الحفظ المسبق مضغوطًا",
     "limit": 750000,
-    "actual": 572785,
+    "actual": 573934,
     "unit": "bytes",
     "pass": true
    },
@@ -660,7 +665,7 @@
     "id": "largest-lazy-shard",
     "label": "أكبر شريحة كسولة",
     "limit": 3600000,
-    "actual": 3438212,
+    "actual": 3505131,
     "unit": "bytes",
     "pass": true
    },
@@ -668,7 +673,7 @@
     "id": "parse-roots",
     "label": "تحليل roots.json وسيطًا",
     "limit": 150,
-    "actual": 11.65,
+    "actual": 8.61,
     "unit": "ms",
     "pass": true
    },
@@ -684,7 +689,7 @@
     "id": "large-filter",
     "label": "ترشيح نتائج كبيرة وسيطًا",
     "limit": 150,
-    "actual": 10.99,
+    "actual": 12.64,
     "unit": "ms",
     "pass": true
    },
@@ -692,7 +697,7 @@
     "id": "graph-shard-parse",
     "label": "تحليل شريحة الرسم وسيطًا",
     "limit": 300,
-    "actual": 2.28,
+    "actual": 4.52,
     "unit": "ms",
     "pass": true
    },
@@ -700,7 +705,7 @@
     "id": "export-stringify",
     "label": "تصدير الجذور JSON وسيطًا",
     "limit": 300,
-    "actual": 6.03,
+    "actual": 5.8,
     "unit": "ms",
     "pass": true
    }
@@ -709,7 +714,7 @@
    {
     "id": "initial-load",
     "status": "pass-measured",
-    "evidence": "صفحة 1696166 بايت وgzip 357397 وحفظ مسبق 9 ملفات؛ preload لبيانات الجذور وخط display=swap"
+    "evidence": "صفحة 1699813 بايت وgzip 358546 وحفظ مسبق 9 ملفات؛ preload لبيانات الجذور وخط display=swap"
    },
    {
     "id": "search",
@@ -719,17 +724,17 @@
    {
     "id": "root-page",
     "status": "pass-measured",
-    "evidence": "تجميع آيات ك-ت-ب الـ279 وسيط 0.02ms؛ طبقات الجذر كسولة بشريحة واحدة"
+    "evidence": "تجميع آيات ك-ت-ب الـ279 وسيط 0.03ms؛ طبقات الجذر كسولة بشريحة واحدة"
    },
    {
     "id": "large-results",
     "status": "pass-measured",
-    "evidence": "ترشيح 20913 سجلًا وسيط 10.99ms وتصفح 50 في الواجهات الكبيرة"
+    "evidence": "ترشيح 20913 سجلًا وسيط 12.64ms وتصفح 50 في الواجهات الكبيرة"
    },
    {
     "id": "database-queries",
     "status": "pass-measured",
-    "evidence": "تحليل roots وسيط 11.65ms وquran وسيط 11.68ms؛ لا خادم ولا قاعدة بيانات شبكية"
+    "evidence": "تحليل roots وسيط 8.61ms وquran وسيط 10ms؛ لا خادم ولا قاعدة بيانات شبكية"
    },
    {
     "id": "import",
@@ -739,12 +744,12 @@
    {
     "id": "export",
     "status": "pass-measured",
-    "evidence": "JSON.stringify للجذور وسيط 6.03ms"
+    "evidence": "JSON.stringify للجذور وسيط 5.8ms"
    },
    {
     "id": "graph-rendering",
     "status": "pass-measured",
-    "evidence": "تحليل شريحة رسم وسيط 2.28ms؛ الرسم حيّز جوار محدود لا الشبكة كلها"
+    "evidence": "تحليل شريحة رسم وسيط 4.52ms؛ الرسم حيّز جوار محدود لا الشبكة كلها"
    }
   ],
   "markers": {
@@ -771,8 +776,8 @@
    "roots": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39",
    "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
    "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
-   "meanings": "c5fd83e4c06582490edad4fa2f44a1c1b88f505a7fb140f7325c6bb58a678adc",
-   "index": "25b4610f05d44b494940f75ace53ddac688318a8407850cd466acd6476978248"
+   "meanings": "6ce67af0d33c95b6d35c0e51ec539cbd0a291844cb10cb8c0416eb038ddf4aa8",
+   "index": "e5977a66fd7c4508b6e2f9ba49a3497762add3a19e7ffca987b97a41bbf00003"
   }
  }
 }

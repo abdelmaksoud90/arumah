@@ -3,7 +3,7 @@
   "phase": 27,
   "name": "ROOT FINDER",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T16:19:06.724Z",
+  "builtAt": "2026-12-14T19:21:32.634Z",
   "declaration": "باحث جذور فوق محركات أرومة القائمة: كلمة أو صيغة ← مرشحو جذر مرتبون بأدلتهم وشرحهم وثقتهم المنهجية، والبدائل معلنة لا مخفية عند الغموض. الحرف والضمير بلا جذر، والمجهول بلا جذر قسري، وروابط الصيغ الخلافية وملاحظات النسبة تظهر من سجل الجذر حيث وُجدت.",
   "method": "القياس بنواة المحلل المشحونة نفسها (analyzeText المستخرجة حرفيًا من index.html) على توكنات آيات المصحف وصيغها المطبعة المختلفة، بفهرس الكلمات وخريطة الألفاظ وبحث السجل المعجمي نفسه في الواجهة. الدقة على التوكنات/الصيغ ذات الجذر التي لصيغتها المطبعة سجل معجمي بجذر مسجل: مطابقة المرشح الأساسي لذلك الجذر، ووجوده بين أي مرشح. مرجع مسجل لا ذهب خارجي؛ الذهب المسجل للمحلل من ملف التغطية.",
   "sources": [
@@ -29,13 +29,13 @@
    },
    {
     "id": "meanings",
-    "file": "data/meanings.json",
-    "sha256": "c5fd83e4c06582490edad4fa2f44a1c1b88f505a7fb140f7325c6bb58a678adc"
+    "file": "data/meanings/index.json",
+    "sha256": "6ce67af0d33c95b6d35c0e51ec539cbd0a291844cb10cb8c0416eb038ddf4aa8"
    },
    {
     "id": "lexical-index",
     "file": "data/lexical/index.json",
-    "sha256": "3a2111f39752889f770710ff762629530a5357c21440a2f76d353b6bf7a5c507"
+    "sha256": "4bc17970359658d52e317a11490a7da9f5acab9efa460c4693ac3764cf112726"
    },
    {
     "id": "analyzer-coverage",
@@ -62,7 +62,7 @@
    "variantRecords": 35,
    "attributionRoots": 9,
    "attributionRecords": 9,
-   "meaningRoots": 507
+   "meaningRoots": 9006
   },
   "accuracy": {
    "comparedTokens": 44601,
@@ -144,7 +144,7 @@
     "id": "meaning",
     "label": "المعنى الموثق",
     "status": "partial",
-    "method": "ملخص موثق مسجل لجذر المرشح من data/meanings.json حيث وُجد فقط؛ غيره معلن بلا توليد."
+    "method": "ملخص موثق مسجل لجذر المرشح من data/meanings/index.json حيث وُجد فقط؛ غيره معلن بلا توليد."
    }
   ],
   "errorClasses": [
