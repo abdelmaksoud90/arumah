@@ -164,7 +164,7 @@ check('lazy: one zero-result fetch site',
   html.split("fetch('data/zero-result/index.json')").length === 2);
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = fs.readFileSync(path.join(root, swFile), 'utf8');
-  check(swFile + ' v80, no precache', sw.includes('arumah-static-v80') &&
+  check(swFile + ' v80, no precache', sw.includes('arumah-static-v129') &&
     !sw.includes('data/zero-result'));
 }
 console.log(`test-zero-result: ${passed}/${passed + failed}`);

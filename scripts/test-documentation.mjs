@@ -1,0 +1,96 @@
+/* Phase 70 test: documentation registry recomputed independently. */
+import fs from 'node:fs'; import path from 'node:path';
+import crypto from 'node:crypto';
+const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
+const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
+const raw=p=>fs.readFileSync(path.join(root,p),'utf8');
+let passed=0,total=0;const check=(n,c)=>{total++;if(c)passed++;
+ else console.log('FAIL',n);};
+const meta=read('data/documentation/index.json').meta;
+const html=raw('index.html');
+check('phase70',meta.phase===70&&meta.name==='Documentation');
+check('held',meta.publishState.liveVersion==='v80'&&
+ meta.publishState.localServiceWorker==='v124'&&
+ meta.publishState.held===true&&meta.publishState.syncEntries===217&&
+ meta.publishState.githubHead==='7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
+check('inventory',meta.inventory.roots===9281&&
+ meta.inventory.records===30194&&meta.inventory.verses===6236&&
+ meta.inventory.ktb===279&&meta.inventory.alm===728&&
+ meta.inventory.coveragePct===98.53&&meta.inventory.goldCorrect===14529&&
+ meta.inventory.goldCovered===14544&&meta.inventory.wrong===12&&
+ meta.inventory.override===0);
+check('local index measured',meta.local.indexBytes===Buffer.byteLength(html)&&
+ meta.local.indexSha256===
+  crypto.createHash('sha256').update(html).digest('hex'));
+check('rows 11/11',meta.rows.length===11&&
+ meta.rows.every(c=>c.pass&&c.evidence.length>0)&&
+ meta.summary.passed===11&&meta.summary.failed===0);
+check('row ids master order',meta.rows.map(c=>c.id).join(',')===
+ 'readme,architecture,database,api,sources,data-model,import,backup,'+
+ 'restore,testing,deployment');
+/* إعادة قياس كل وثيقة من القرص */
+let docsOk=meta.documents.length===11,bytes=0,lines=0,broken=0;
+for(const d of meta.documents){
+ const text=raw(d.file);bytes+=Buffer.byteLength(text);
+ lines+=text.split('\n').length-1;
+ const links=[...text.matchAll(/\]\(([^)]+)\)/g)].map(m=>m[1])
+  .filter(l=>!/^https?:/.test(l));
+ const br=links.filter(l=>
+  !fs.existsSync(path.join(root,path.dirname(d.file),l.split('#')[0])));
+ broken+=br.length;
+ if(d.bytes!==Buffer.byteLength(text)||
+  d.sha256!==crypto.createHash('sha256').update(text).digest('hex')||
+  d.brokenLinks.length!==br.length)docsOk=false;}
+check('documents recomputed',docsOk&&meta.summary.bytes===bytes&&
+ meta.summary.lines===lines&&meta.summary.brokenLinks===broken&&
+ broken===0);
+check('readme facts',raw('README.md').includes('9,281')&&
+ raw('README.md').includes('98.53%')&&
+ raw('docs/API.md').includes('GET')&&
+ raw('docs/TESTING.md').includes('run-all-tests'));
+const quran=read('data/quran.json'),wordIndex=read('data/word-index.json'),
+ coverage=read('data/analyzer-coverage.json').summary;
+const rawQ=read('data/raw/quran-text-simple.json').quran;
+const rawMap=new Map(rawQ.map(x=>[x.chapter+':'+x.verse,x.text]));
+check('quran verbatim',Object.keys(quran.verses).length===6236&&
+ Object.entries(quran.verses).every(([r,t])=>rawMap.get(r)===t)&&
+ quran.byRoot['ك-ت-ب'].length===279&&
+ quran.byRoot['ع-ل-م'].length===728);
+check('controls',wordIndex['كتاب']==='ك-ت-ب'&&
+ wordIndex['يبكون']==='ب-ك-و'&&!wordIndex['كمبيوتر']&&
+ raw('data/meanings.json').includes('السؤال: طلبُ الشيءِ أو الخبر'));
+check('gold recomputed',coverage.goldCorrectDistinct===14529&&
+ coverage.goldCoveredDistinct===14544&&coverage.wrongDistinct===12&&
+ coverage.goldParticleOverrideDistinct===0&&
+ coverage.analyzedDistinctPct===98.53);
+const layers=fs.readdirSync(path.join(root,'data'),{withFileTypes:true})
+ .filter(d=>d.isDirectory()&&d.name!=='raw').map(d=>d.name).sort();
+check('layers recomputed',meta.reachability.dataLayers===layers.length&&
+ layers.length===70&&layers.includes('documentation'));
+const viewIds=[...html.matchAll(/<section[^>]*\bid="(\w+View)"/g)]
+ .map(m=>m[1]);
+const navRegion=html.slice(html.indexOf('nav-actions'));
+const navHtml=navRegion.slice(0,navRegion.indexOf('</nav>'));
+const btnIds=[...navHtml.matchAll(/class="browse-btn" id="(\w+)"/g)]
+ .map(m=>m[1]);
+check('reachability',meta.reachability.views===viewIds.length&&
+ viewIds.length===64&&viewIds.includes('documentationView')&&
+ meta.reachability.navButtons===btnIds.length&&btnIds.length===58&&
+ btnIds.includes('documentationBtn'));
+const scriptFiles=fs.readdirSync(path.join(root,'scripts')).sort();
+const suites=scriptFiles.filter(f=>/^test-.*\.mjs$/.test(f));
+check('suites counted',meta.summary.suites===suites.length&&
+ suites.length===78&&meta.summary.runnerJobs===suites.length+2&&
+ suites.includes('test-documentation.mjs'));
+check('ui lazy',html.includes('id="documentationView"')&&
+ html.includes("fetch('data/documentation/index.json')")&&
+ html.includes('id="documentationBtn"')&&
+ html.includes('documentationView.hidden = view !== documentationView'));
+for(const f of ['sw.js','assets/sw.js']){
+ const sw=raw(f);
+ check(f+' v122 no precache',sw.includes('arumah-static-v129')&&
+  !/PRECACHE_URLS[\s\S]*?data\/documentation/.test(sw));}
+check('limits declared',meta.limits.length===4&&
+ meta.declaration.includes('المصحف حرفي'));
+console.log('test-documentation',passed+'/'+total);
+process.exit(passed===total?0:1);

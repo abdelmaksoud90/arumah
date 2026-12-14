@@ -268,7 +268,7 @@ check((html.match(/fetch\('data\/evidence\//g) || []).length === 1,
   'جلب شظية الأدلة في موضع كسول واحد فقط');
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = readFileSync(join(ROOT, swFile), 'utf8');
-  check(sw.includes('arumah-static-v80'), swFile + ' على v68');
+  check(sw.includes('arumah-static-v129'), swFile + ' على v68');
   check(!sw.includes('data/evidence'), swFile + ' لا يحفظ شظايا الأدلة مسبقًا');
 }
 
@@ -314,6 +314,7 @@ for (const swFile of ['sw.js', 'assets/sw.js']) {
       return n;
     },
     applyBidi: () => {},
+    safeExternalHref: (u) => /^https?:\/\//i.test(String(u||'')) ? String(u) : '#',
     currentRootEntry: null,
     wordPageToken: 7,
     fetch: () => Promise.reject(new Error('stub fetch must not be used in direct render')),

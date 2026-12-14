@@ -10,7 +10,6 @@ import crypto from 'node:crypto';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
 const sha = (p) => crypto.createHash('sha256').update(fs.readFileSync(path.join(root, p))).digest('hex');
-const pct = (a, b) => b ? Math.round((a / b) * 10000) / 100 : 0;
 const norm = (s) => String(s == null ? '' : s).normalize('NFC')
   .replace(/[ً-ٰٟـۖ-ۭ]/g, '')
   .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').trim();

@@ -17,7 +17,7 @@
 // التشغيل: node scripts/build-derivation.mjs
 // يُستدعى بعد build-lexical + build-meanings.
 
-import { readFileSync, writeFileSync, readdirSync, mkdirSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';

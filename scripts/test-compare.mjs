@@ -277,7 +277,7 @@ btwCards.forEach((card, ci) => {
     check(quotes[0].textContent.endsWith('»') && quotes[0].textContent.includes('…'), `${label}: الاقتباس مقصوص بـ«…»`);
     check(quotes[0].textContent.length <= 104, `${label}: الاقتباس ≤ 100 حرف + «» + «…» (فعليًا ${quotes[0].textContent.length})`);
     check(quotes[0].getAttribute('dir') === 'ltr', `${label}: الاقتباس الإنجليزي dir="ltr" (فعليًا ${quotes[0].getAttribute('dir') || 'بلا اتجاه'})`);
-    check(quotes[0].style.textAlign === 'left', `${label}: الاقتباس الإنجليزي text-align:left`);
+    check(quotes[0].style.textAlign === 'start', `${label}: الاقتباس الإنجليزي text-align:start منطقيًا`);
   }
   const books = findAll(card, (n) => n.className === 'cmp-quote-book');
   check(books.length === 1 && books[0].textContent.includes('المعجم العربي الإنجليزي'), `${label}: اسم الكتاب تحت الاقتباس (المعجم العربي الإنجليزي)`);
@@ -320,7 +320,7 @@ if (cardA) {
   check(q && q.includes('الكِتابُ: معروف'), 'ك-ت-ب: الاقتباس من لسان العرب');
   check(cardText(cardA, 'cmp-quote-book') === 'المصدر: لسان العرب', 'ك-ت-ب: اسم الكتاب تحت الاقتباس');
   const qEl = findAll(cardA, (x) => x.className === 'cmp-quote-text')[0];
-  check(qEl && qEl.getAttribute('dir') === undefined, 'ك-ت-ب: الاقتباس العربي بلا dir="ltr" — يبقى RTL');
+  check(qEl && qEl.getAttribute('dir') === 'auto', 'ك-ت-ب: الاقتباس العربي dir="auto" معزول — يبقى RTL');
   console.log('--- بطاقة ك-ت-ب ---\n' + serialize(cardA));
 }
 if (cardB) {

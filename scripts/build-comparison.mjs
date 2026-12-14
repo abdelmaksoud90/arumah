@@ -79,7 +79,6 @@ const sorted = (set) => [...set].sort();
 // ——— load ———
 const dictIndex = readJson(join(DATA, 'dictionary', 'index.json'));
 const BOOKS = dictIndex.meta.books;
-const bookById = new Map(BOOKS.map((b) => [b.id, b]));
 const lexiconByRoot = new Map();
 for (const file of readdirSync(join(DATA, 'lexicons')).filter((f) => f.endsWith('.json') && f !== 'index.json')) {
   for (const rec of readJson(join(DATA, 'lexicons', file))) lexiconByRoot.set(rec.root, rec.excerpts || []);

@@ -36,7 +36,6 @@ function isWaqfOnly(text) {
 const quran = read('data/quran.json');
 const wordIndex = read('data/word-index.json');
 const patterns = read('data/patterns.json');
-const lexicalIndex = read('data/lexical/index.json');
 
 /* key -> { root, candidates: Map form -> cand } */
 const keys = new Map();

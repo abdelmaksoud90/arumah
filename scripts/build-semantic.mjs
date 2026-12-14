@@ -73,7 +73,6 @@ for (const l of lemmas) {
   lemmaMeaningByRoot.get(l.root).push(l);
 }
 
-const rootByHyphen = new Map(roots.map((r) => [(r.letters || []).join('-'), r]));
 
 // ——— تطبيع للمطابقة فقط (النص المعروض/الدليل حرفي) ———
 const DIAC = /[\u064b-\u0652\u0670\u0640]/;

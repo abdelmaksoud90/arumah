@@ -40,7 +40,6 @@ function normalizeArabic(str) {
 
 const keys = {};
 let totalLemmas = 0;
-let elidedKeys = 0;
 let collisions = 0;
 for (const file of readdirSync(derivDir).sort()) {
   if (!file.endsWith('.json') || file === 'index.json') continue;
