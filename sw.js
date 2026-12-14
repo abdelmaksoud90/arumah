@@ -2,8 +2,10 @@
    يخزّن صفحة التطبيق وملف البيانات والخطوط والأيقونات ليعمل التطبيق بدون إنترنت،
    ويعرض صفحة احتياطية عند فشل التنقّل بدون اتصال. */
 
-var STATIC_CACHE = 'arumah-static-v80';
+var STATIC_CACHE = 'arumah-static-v129';
 var FONT_CACHE = 'arumah-fonts-v1';
+/* Phase 59: حزم اختيارية بطلب المستخدم — لا تُمسح عند التفعيل */
+var PACK_CACHE = 'arumah-packs-v1';
 
 /* جذر التطبيق: مجلد هذا الملف نفسه — النسخة الأساسية بجانب index.html في الجذر،
    ونسخة assets/ احتياطية لبيئات لا تخدم ملفات الجذر */
@@ -49,9 +51,14 @@ self.addEventListener('activate', function (event) {
     caches.keys().then(function (keys) {
       return Promise.all(
         keys.map(function (key) {
-          if (key !== STATIC_CACHE && key !== FONT_CACHE) return caches.delete(key);
+          if (key !== STATIC_CACHE && key !== FONT_CACHE && key !== PACK_CACHE) return caches.delete(key);
         })
       );
+    }).then(function () {
+      /* Phase 55: تحميل تنقّل مسبق بالتوازي مع إقلاع الـ Service Worker */
+      if (self.registration.navigationPreload) {
+        return self.registration.navigationPreload.enable();
+      }
     }).then(function () {
       return self.clients.claim();
     })
@@ -71,7 +78,9 @@ self.addEventListener('fetch', function (event) {
   /* التنقّل بين الصفحات: الشبكة أولًا، ثم النسخة المخزّنة، ثم الصفحة الاحتياطية */
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request).then(function (response) {
+      Promise.resolve(event.preloadResponse).then(function (preloaded) {
+        return preloaded || fetch(request);
+      }).then(function (response) {
         var copy = response.clone();
         caches.open(STATIC_CACHE).then(function (cache) { cache.put(request, copy); });
         return response;
