@@ -101,7 +101,7 @@ const data={meta:{phase:36,name:'AI ANTI-HALLUCINATION',schemaVersion:1,
  entryCriteria:[
   'أي نوع ادعاء جديد يحتاج حالات مدعومة ومحجوبة مقيسة قبل إعلانه.',
   'أي مصدر حديث/شعر/صفحة يحتاج سجل مصدر موثق مرخّص قبل رفع الحجب.'],
- sources:['data/roots.json','data/meanings.json','data/patterns.json','data/quran.json',
+ sources:['data/roots.json','data/meanings/index.json','data/patterns.json','data/quran.json',
   'data/word-index.json','data/grounded-assistant/index.json','data/academic-export/index.json',
   'data/evidence/index.json'].map(p=>({path:p,sha256:hash(p)}))}};
 fs.mkdirSync(path.join(root,'data/anti-hallucination'),{recursive:true});

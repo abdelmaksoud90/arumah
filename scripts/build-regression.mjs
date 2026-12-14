@@ -3,13 +3,14 @@
    يجب ألا تكسر القديمة، وأي انحراف غير مفسَّر فشل معلن. */
 import fs from 'node:fs'; import path from 'node:path';
 import crypto from 'node:crypto';
+import { loadMeaningsData, meaningsRawText } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const raw=p=>fs.readFileSync(path.join(root,p),'utf8');
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  lexical=read('data/lexical/index.json').meta,
  coverage=read('data/analyzer-coverage.json').summary,
- meanings=read('data/meanings.json'),
+ meanings=loadMeaningsData(),
  wordIndex=read('data/word-index.json'),
  html=raw('index.html');
 const rawQ=read('data/raw/quran-text-simple.json').quran;
@@ -45,13 +46,13 @@ const baselines=[
  B('wrong','خاطئ',12,coverage.wrongDistinct),
  B('override','تجاوز جسيمات',0,coverage.goldParticleOverrideDistinct),
  B('word-index','مفاتيح فهرس الكلمات',13988,Object.keys(wordIndex).length),
- B('meanings-roots','جذور بملخص معنى موثق',507,meaningsRoots),
- B('senses','المعاني المفصلة',607,senses),
+ B('meanings-roots','جذور بملخص معنى موثق',9006,meaningsRoots),
+ B('senses','المعاني المفصلة',9106,senses),
  B('control-ktb','ضابط: كتاب ← ك-ت-ب','ك-ت-ب',wordIndex['كتاب']),
  B('control-bkw','ضابط: يبكون ← ب-ك-و','ب-ك-و',wordIndex['يبكون']),
  B('control-unknown','ضابط: كمبيوتر غائب',true,!wordIndex['كمبيوتر']),
  B('control-sal','ضابط: س-أ-ل بنص المستخدم',true,
-   raw('data/meanings.json').includes('السؤال: طلبُ الشيءِ أو الخبر')),
+   meaningsRawText().includes('السؤال: طلبُ الشيءِ أو الخبر')),
  B('suites','أجنحة الاختبار',78,suites.length),
  B('nav-buttons','أزرار التنقل',58,navButtons),
  B('views','العروض',64,views)];

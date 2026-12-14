@@ -2,6 +2,7 @@
    والكود المسجلين فقط؛ كل حالة مدخل وسلوك صادق متوقع ونتيجة
    مقيسة يعاد حسابها هنا، والعيب المثبت وحده يُصلح ويوثق. */
 import fs from 'node:fs'; import path from 'node:path';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const raw=p=>fs.readFileSync(path.join(root,p),'utf8');
@@ -15,7 +16,7 @@ const roots=read('data/roots.json'),quran=read('data/quran.json'),
  antiHall=read('data/anti-hallucination/index.json').meta,
  zeroResult=read('data/zero-result/index.json').meta,
  derivation=read('data/derivation/index.json').meta,
- meanings=read('data/meanings.json').meanings;
+ meanings=loadMeaningsData().meanings;
 const rawQ=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(rawQ.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))

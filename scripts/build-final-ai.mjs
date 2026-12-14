@@ -4,12 +4,13 @@
    «لا توجد بيانات موثقة كافية.» المصحف حرفي وس-أ-ل بلا مساس. */
 import fs from 'node:fs'; import path from 'node:path';
 import crypto from 'node:crypto'; import vm from 'node:vm';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const raw=p=>fs.readFileSync(path.join(root,p),'utf8');
 const html=raw('index.html');
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
- meanings=read('data/meanings.json').meanings,
+ meanings=loadMeaningsData().meanings,
  patterns=read('data/patterns.json').patterns,
  wordIndex=read('data/word-index.json'),
  coverage=read('data/analyzer-coverage.json').summary,
@@ -122,7 +123,7 @@ const markers={
   html.includes('المقدمة المدعاة عن تكرار جذر'),
  wordRootIntent:html.includes("if (/(جذر كلمة|جذر الكلمة|ما جذر)/.test(nq)) {"),
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
- swV124:['sw.js','assets/sw.js'].every(f=>raw(f).includes('arumah-static-v132')),
+ swV124:['sw.js','assets/sw.js'].every(f=>raw(f).includes('arumah-static-v134')),
  registryLazyFetch:(html.match(/data\/final-ai/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-ai'),
  textContentOnly:!html.includes('finalAiResultEl.innerHTML')&&
@@ -205,7 +206,7 @@ const meta={phase:75,name:'Final AI Check',schemaVersion:1,
   'الفحص البصري على هاتف المستخدم بعد تحققه والنشر'],
  sources:['data/grounded-assistant/index.json','data/anti-hallucination/index.json',
   'data/conflict/index.json','data/evidence/index.json','data/roots.json',
-  'data/meanings.json','data/patterns.json','data/quran.json',
+  'data/meanings/index.json','data/patterns.json','data/quran.json',
   'data/word-index.json']};
 fs.mkdirSync(path.join(root,'data/final-ai'),{recursive:true});
 fs.writeFileSync(path.join(root,'data/final-ai/index.json'),

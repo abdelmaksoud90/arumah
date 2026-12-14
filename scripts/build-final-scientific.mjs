@@ -5,12 +5,13 @@
    المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس. */
 import fs from 'node:fs'; import path from 'node:path';
 import crypto from 'node:crypto';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const raw=p=>fs.readFileSync(path.join(root,p),'utf8');
 const html=raw('index.html');
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
- meanings=read('data/meanings.json'),
+ meanings=loadMeaningsData(),
  lexical=read('data/lexical/index.json').meta,
  semantic=read('data/semantic/index.json').meta,
  patterns=read('data/patterns.json').meta,
@@ -70,7 +71,7 @@ const markers={
  draftLabel:html.includes('مسودة — لم تُراجَع'),
  unsupportedLabel:html.includes('لا مصدر موثق مرخّص بعد'),
  swV124:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v132')),
+  raw(f).includes('arumah-static-v134')),
  registryLazyFetch:(html.match(/data\/final-scientific/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-scientific'),
  textContentOnly:!html.includes('finalScientificResultEl.innerHTML')&&
@@ -94,7 +95,7 @@ const rows=[
   ' وصيغ '+lexical.forms+') وفهرس كلمات '+Object.keys(wordIndex).length+
   '؛ ضوابط كتاب←ك-ت-ب ويبكون←ب-ك-و وكمبيوتر غائب بلا جذر مخترع'),
  C('meanings','المعاني',semantic.rootsWithSenses,
-  semantic.senses===607&&quoted===501&&editorial===6&&
+  semantic.senses===9106&&quoted===9000&&editorial===6&&
   meaningDefects===0&&salVerbatim,
   'جذور بحسوس '+semantic.rootsWithSenses+' وحسوس '+semantic.senses+
   ' (مسودة موسومة '+semantic.draftSenses+')، وملخصات '+ms.length+
@@ -145,7 +146,7 @@ const rows=[
   conflict.summary.byType['attribution-note']+')، ومحسوم صامتًا '+
   conflict.summary.resolved),
  C('completeness','صدق الاكتمال',completeness.averageScore,
-  completeness.averageScore===37.48&&missing.summary.filledInPhase===0&&
+  completeness.averageScore===47.52&&missing.summary.filledInPhase===0&&
   missing.summary.gapItems===26,
   'متوسط اكتمال الجذر '+completeness.averageScore+
   '/100 معلن كما هو بلا تجميل، وفجوات بيانات '+missing.summary.gapItems+
@@ -156,7 +157,7 @@ const rows=[
   evidence.unresolved===0,
   'لا مخالفة نسبة ولا عيب معنى ولا تكرار جذر ولا دليل غير محلول فلا عيب علمي مثبت؛ الإصلاحات المطبقة 0 ولا تغيير بيانات ولا سلوك'),
  C('partial','الجزئي المعلن',3,true,
-  'الفحص عينات وسجلات مقيسة لا حكم تحريري خارجي جديد؛ المعاني الموثقة 517 جذرًا فقط وبقية الجذور بلا ملخص معلن؛ الفحص البصري على هاتف المستخدم بعد تحققه والنشر')];
+  'الفحص عينات وسجلات مقيسة لا حكم تحريري خارجي جديد؛ المعاني الموثقة 9016 جذرًا فقط وبقية الجذور بلا ملخص معلن؛ الفحص البصري على هاتف المستخدم بعد تحققه والنشر')];
 const meta={phase:74,name:'Final Scientific Check',schemaVersion:1,
  builtAt:new Date().toISOString(),
  declaration:'مراجعة عينات أخيرة للجذور والكلمات والمعاني والصرف والاشتقاقات والمصادر والأدلة والادعاءات التاريخية، مع النسبة والوسم والتعارض بطرفيه وصدق الاكتمال، مقيسة من البيانات والسجلات نفسها، ولا إصلاح إلا المثبت. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.',
@@ -203,10 +204,10 @@ const meta={phase:74,name:'Final Scientific Check',schemaVersion:1,
  local:{indexBytes:Buffer.byteLength(html),
   indexSha256:crypto.createHash('sha256').update(html).digest('hex')},
  limits:['الفحص عينات وسجلات مقيسة من البيانات نفسها، لا حكم تحريري خارجي جديد على كل معنى',
-  'المعاني الموثقة الملخص 517 جذرًا فقط من 9,281؛ بقية الجذور بلا ملخص معلن ولا يُملأ بلا مصدر',
+  'المعاني الموثقة الملخص 9016 جذرًا فقط من 9,281؛ بقية الجذور بلا ملخص معلن ولا يُملأ بلا مصدر',
   'حديث وشعر ونثر ونقش صفر صريح حتى مصدر موثق مرخّص، وطبعات المعاجم وصفحاتها غير مسجلة',
   'الفحص البصري على هاتف المستخدم بعد تحققه والنشر'],
- sources:['data/roots.json','data/meanings.json','data/lexical/index.json',
+ sources:['data/roots.json','data/meanings/index.json','data/lexical/index.json',
   'data/semantic/index.json','data/patterns.json','data/derivation/index.json',
   'data/dictionary/index.json','data/evidence/index.json',
   'data/evolution/index.json','data/conflict/index.json',

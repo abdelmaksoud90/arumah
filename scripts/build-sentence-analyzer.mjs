@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import vm from 'node:vm';
+import { loadMeaningsData, meaningsSha } from './lib-meanings.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
@@ -27,7 +28,7 @@ const quran = read('data/quran.json');
 const wordIndex = read('data/word-index.json');
 const roots = read('data/roots.json');
 const lemmaMap = read('data/analyzer-lemmas.json');
-const meanings = read('data/meanings.json');
+const meanings = loadMeaningsData();
 const coverage = read('data/analyzer-coverage.json');
 
 const lexicalByNorm = {};
@@ -154,7 +155,7 @@ const meta = {
     { id: 'word-index', file: 'data/word-index.json', sha256: sha('data/word-index.json') },
     { id: 'roots', file: 'data/roots.json', sha256: sha('data/roots.json') },
     { id: 'analyzer-lemmas', file: 'data/analyzer-lemmas.json', sha256: sha('data/analyzer-lemmas.json') },
-    { id: 'meanings', file: 'data/meanings.json', sha256: sha('data/meanings.json') },
+    { id: 'meanings', file: 'data/meanings/index.json', sha256: meaningsSha() },
     { id: 'diacritization-index', file: 'data/diacritization/index.json', sha256: sha('data/diacritization/index.json') },
     { id: 'lexical-index', file: 'data/lexical/index.json', sha256: sha('data/lexical/index.json') },
     { id: 'analyzer-coverage', file: 'data/analyzer-coverage.json', sha256: sha('data/analyzer-coverage.json') }
@@ -211,7 +212,7 @@ const meta = {
     { id: 'diacritization', label: 'التشكيل المسجل', status: 'partial',
       method: 'مرشحو Phase 25 المسجلون مرتبين بالتكرار؛ الملتبس معلن ولا حسم سياقي، وغير المسجل «غير مسجل».' },
     { id: 'meaning', label: 'المعنى الموثق', status: 'partial',
-      method: 'ملخص موثق مسجل لجذر الكلمة من data/meanings.json حيث وُجد فقط؛ غيره «لا معنى موثق مختصر مسجل» بلا توليد.' },
+      method: 'ملخص موثق مسجل لجذر الكلمة من data/meanings/index.json حيث وُجد فقط؛ غيره «لا معنى موثق مختصر مسجل» بلا توليد.' },
     { id: 'syntax', label: 'الوظيفة النحوية والتبعية', status: 'unsupported',
       method: 'غير مدعومة صراحة بصفر سجلات (Phase 24) حتى يدخل مصدر نحو موثق مرخّص بقاعدة المقام؛ لا إعراب مخترع.' },
     { id: 'confidence', label: 'الثقة والمصادر', status: 'supported',

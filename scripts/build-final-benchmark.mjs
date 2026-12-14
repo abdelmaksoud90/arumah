@@ -6,6 +6,7 @@
    المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس. */
 import fs from 'node:fs'; import path from 'node:path';
 import crypto from 'node:crypto';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const raw=p=>fs.readFileSync(path.join(root,p),'utf8');
@@ -189,11 +190,11 @@ const dimensionDiffs=stableIds.filter(id=>{
  const a=dimensions.find(d=>d.id===id).arumah;
  const b=bench60.dimensions.find(d=>d.id===id).arumah;
  return JSON.stringify(a)!==JSON.stringify(b);});
-const meanings=read('data/meanings.json').meanings;
+const meanings=loadMeaningsData().meanings;
 const sal=meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
- swV125:['sw.js','assets/sw.js'].every(f=>raw(f).includes('arumah-static-v132')),
+ swV125:['sw.js','assets/sw.js'].every(f=>raw(f).includes('arumah-static-v134')),
  registryLazyFetch:(html.match(/data\/final-benchmark/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-benchmark'),
  textContentOnly:!html.includes('finalBenchmarkResultEl.innerHTML')&&

@@ -3,11 +3,12 @@
    مرحّلة ورجوع بمسحها — لا دمج آلي في البيانات المنشورة أبدًا،
    والمصدر والترخيص حقلان إلزاميان لكل سجل. */
 import fs from 'node:fs'; import path from 'node:path';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  raw=read('data/raw/quran-text-simple.json').quran,
- meanings=read('data/meanings.json').meanings,
+ meanings=loadMeaningsData().meanings,
  missing=read('data/missing-data/index.json').meta;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))if(rawMap.get(r)!==t)mismatch++;
@@ -16,7 +17,7 @@ if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
  ktb!==279||elm!==728||missing.inventory.records!==30194||
  missing.inventory.gold.correct!==14529||missing.inventory.gold.covered!==14544||
  missing.inventory.gold.wrong!==12||missing.inventory.gold.wrongTokens!==27||
- missing.inventory.coveragePct!==98.53||meanings.length!==507)
+ missing.inventory.coveragePct!==98.53||meanings.length!==9006)
  throw new Error('baseline differs');
 const formats=[
  {id:'json',label:'JSON',support:'مصفوفة سجلات أو {records:[...]}',
@@ -119,7 +120,7 @@ const meta={phase:45,name:'IMPORT ENGINE',schemaVersion:1,
   note:'محلي فقط بلا نشر حتى تحقق المستخدم صباحًا'},
  summary,formats,schemas,aliases,cases,
  inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:517,senses:607,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9016,senses:9106,
   evidence:82427,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  limitations:['التجهيز محلي في متصفح الجهاز بسقف 500 سجل؛ مسح بيانات المتصفح يمحوه، والتصدير هو الحفظ.',
@@ -130,7 +131,7 @@ const meta={phase:45,name:'IMPORT ENGINE',schemaVersion:1,
  entryCriteria:['أي سجل مستورد بمصدر وترخيص صريحين وإلا رفض.',
   'أي معنى بلا نقل يبقى مسودة للمراجعة لا إضافة.',
   'أي دمج مستقبلي ببوابة ونسخة احتياطية ورجوع موثق ومراجعة بشرية.'],
- sources:['data/roots.json','data/meanings.json',
+ sources:['data/roots.json','data/meanings/index.json',
   'data/missing-data/index.json']};
 fs.mkdirSync(path.join(root,'data/import'),{recursive:true});
 fs.writeFileSync(path.join(root,'data/import/index.json'),

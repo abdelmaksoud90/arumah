@@ -6,7 +6,7 @@
 // - اللمّات والصيغ وروابطها من سجلات Phase 9 المعجمية حرفيًا؛
 //   الصيغة متعددة اللمّات تبقى بكل روابطها (غموض محفوظ)،
 //   والصيغة ذات الجذر بلا رابط لمّة تبقى فرعًا مباشرًا صريحًا.
-// - معنى الجذر من data/meanings.json (507) أو gloss/senses
+// - معنى الجذر من data/meanings/index.json (607) أو gloss/senses
 //   الجذور العشرة الموثّقة بإيد؛ معنى اللمّة حيث سُجّل فقط (60).
 //   لا تغيّر دلالي مخترع: يُعرض المعنيان المسجلان أو «غير مسجل».
 // - الصيغ المولّدة (Phase 13) ليست في هذه البيانات إطلاقًا؛
@@ -21,6 +21,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
+import { loadMeaningsData } from './lib-meanings.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const projectRoot = join(__dirname, '..');
@@ -31,7 +32,7 @@ function readJson(path) { return JSON.parse(readFileSync(path, 'utf8')); }
 function fail(msg) { console.error('خطأ: ' + msg); process.exit(1); }
 
 const roots = readJson(join(dataDir, 'roots.json'));
-const meanings = readJson(join(dataDir, 'meanings.json')).meanings || [];
+const meanings = loadMeaningsData().meanings || [];
 const meaningByRoot = new Map(meanings.map((m) => [m.root, m]));
 
 function readLexical(kind) {

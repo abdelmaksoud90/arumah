@@ -14,6 +14,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, statSync } from 'n
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { loadMeaningsData } from './lib-meanings.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = join(ROOT, 'data');
@@ -211,7 +212,7 @@ function headwordFromSource(source) {
 // ——— load sources ———
 const roots = readJson(join(DATA, 'roots.json'));
 const rootByKey = new Map(roots.map((r) => [normalizeKey(r.letters.join('')), r.letters.join('-')]));
-const meanings = readJson(join(DATA, 'meanings.json')).meanings || [];
+const meanings = loadMeaningsData().meanings || [];
 
 const lexiconByRoot = new Map();
 for (const file of readdirSync(join(DATA, 'lexicons')).filter((f) => f.endsWith('.json') && f !== 'index.json')) {

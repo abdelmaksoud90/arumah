@@ -21,7 +21,7 @@ const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
  (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30194||
- lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==607||
+ lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==9106||
  evidence.records!==82427||patterns.canonicalPatterns!==41||
  coverage.analyzedDistinctPct!==98.53||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
@@ -114,7 +114,7 @@ const meta={phase:57,name:'Security',builtAt:new Date().toISOString(),
   noEval:sinks.evalCalls===0&&sinks.newFunction===0,
   innerHtmlClearOnly:sinks.innerHTMLNonEmptyWrites===0,
   noSecrets:secretHits===0,
-  swV106:sw.includes('arumah-static-v132')},
+  swV106:sw.includes('arumah-static-v134')},
  limitations:[
   'لا CSP مطبقة: السكربت والستايل مضمّنان؛ CSP صارمة تحتاج هيدر استضافة أو إعادة هيكلة — معلنة لا مخفية',
   'مداخل الملفات بلا سقف حجم: ملف ضخم يجمّد تبويب المستخدم نفسه فقط، لا خادم ولا مستخدم آخر',

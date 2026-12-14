@@ -6,6 +6,7 @@
    في سكربت البوابة؛ المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس. */
 import fs from 'node:fs'; import path from 'node:path';
 import crypto from 'node:crypto';
+import { loadMeaningsData, meaningsRawText } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const raw=p=>fs.readFileSync(path.join(root,p),'utf8');
@@ -14,7 +15,7 @@ const html=raw('index.html');
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  lexical=read('data/lexical/index.json').meta,
  coverage=read('data/analyzer-coverage.json').summary,
- meanings=read('data/meanings.json'),
+ meanings=loadMeaningsData(),
  senses=read('data/semantic/index.json').meta.senses,
  wordIndex=read('data/word-index.json'),
  regression=read('data/regression/index.json').meta,
@@ -63,14 +64,14 @@ const baselines=[
  B('wrong','خاطئ',12,coverage.wrongDistinct),
  B('override','تجاوز جسيمات',0,coverage.goldParticleOverrideDistinct),
  B('word-index','مفاتيح فهرس الكلمات',13988,Object.keys(wordIndex).length),
- B('meanings-roots','جذور بملخص معنى موثق',507,meanings.meanings.length),
- B('senses','المعاني المفصلة',607,senses),
+ B('meanings-roots','جذور بملخص معنى موثق',9006,meanings.meanings.length),
+ B('senses','المعاني المفصلة',9106,senses),
  B('control-ktb','ضابط: كتاب ← ك-ت-ب','ك-ت-ب',wordIndex['كتاب']),
  B('control-bkw','ضابط: يبكون ← ب-ك-و','ب-ك-و',wordIndex['يبكون']),
  B('control-unknown','ضابط: كمبيوتر غائب',true,!wordIndex['كمبيوتر']),
  B('control-mnn','ضابط: منا ← م-ن-ن','م-ن-ن',wordIndex['منا']),
  B('control-sal','ضابط: س-أ-ل بنص المستخدم',true,
-   raw('data/meanings.json').includes('السؤال: طلبُ الشيءِ أو الخبر')),
+   meaningsRawText().includes('السؤال: طلبُ الشيءِ أو الخبر')),
  B('suites','أجنحة الاختبار',78,suites.length),
  B('nav-buttons','أزرار التنقل',58,navButtons),
  B('views','العروض',64,viewIds.length)];
@@ -93,7 +94,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV126:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v132')),
+  raw(f).includes('arumah-static-v134')),
  registryLazyFetch:(html.match(/data\/final-regression/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-regression'),
  textContentOnly:!html.includes('finalRegressionResultEl.innerHTML')&&
@@ -203,7 +204,7 @@ const meta={phase:77,name:'Final Full Regression',schemaVersion:1,
  sources:['data/regression/index.json','data/automated-testing/index.json',
   'scripts/run-all-tests.mjs','data/roots.json','data/quran.json',
   'data/lexical/index.json','data/analyzer-coverage.json',
-  'data/meanings.json','data/semantic/index.json','data/word-index.json']};
+  'data/meanings/index.json','data/semantic/index.json','data/word-index.json']};
 fs.mkdirSync(path.join(root,'data/final-regression'),{recursive:true});
 fs.writeFileSync(path.join(root,'data/final-regression/index.json'),
  JSON.stringify({meta},null,1)+'\n');

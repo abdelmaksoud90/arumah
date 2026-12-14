@@ -3,6 +3,7 @@
    المحلية بموافقة صريحة. لا خادم ولا حسابات ولا زوار وهميون. */
 import fs from 'node:fs'; import path from 'node:path';
 import crypto from 'node:crypto';
+import { loadMeaningsData, meaningsSha } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const sha=p=>crypto.createHash('sha256')
@@ -15,7 +16,7 @@ const roots=read('data/roots.json'),quran=read('data/quran.json'),
  evidence=read('data/evidence/index.json').meta,
  patterns=read('data/patterns.json').meta,
  coverage=read('data/analyzer-coverage.json').summary,
- meanings=read('data/meanings.json');
+ meanings=loadMeaningsData();
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))
  if(rawMap.get(r)!==t)mismatch++;
@@ -24,7 +25,7 @@ const ktb=(quran.byRoot['ك-ت-ب']||[]).length,
 const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
  ktb!==279||elm!==728||records!==30194||lexical.lemmas!==4284||
- lexical.forms!==16629||semantic.senses!==607||evidence.records!==82427||
+ lexical.forms!==16629||semantic.senses!==9106||evidence.records!==82427||
  patterns.canonicalPatterns!==41||coverage.analyzedDistinctPct!==98.53||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
  throw new Error('baseline differs');
@@ -88,11 +89,11 @@ const meta={phase:49,name:'ANALYTICS',schemaVersion:1,
   eventTypes:['search','root','word','zero'],eventCap:500,
   dedupeMs:2000,clearable:true,exportable:true,sentAnywhere:false},
  inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:517,senses:607,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9016,senses:9106,
   evidence:82427,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  sourceHashes:{roots:sha('data/roots.json'),quran:sha('data/quran.json'),
-  wordIndex:sha('data/word-index.json'),meanings:sha('data/meanings.json'),
+  wordIndex:sha('data/word-index.json'),meanings:meaningsSha(),
   lexical:sha('data/lexical/index.json'),
   advancedIndex:sha('data/advanced-search/index.json'),
   evidence:sha('data/evidence/index.json'),

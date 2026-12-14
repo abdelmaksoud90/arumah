@@ -4,6 +4,7 @@
    المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس. */
 import fs from 'node:fs'; import path from 'node:path';
 import crypto from 'node:crypto';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const raw=p=>fs.readFileSync(path.join(root,p),'utf8');
@@ -12,7 +13,7 @@ const html=raw('index.html');
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  lexical=read('data/lexical/index.json').meta,
  coverage=read('data/analyzer-coverage.json').summary,
- meanings=read('data/meanings.json'),
+ meanings=loadMeaningsData(),
  missing=read('data/missing-data/index.json').meta,
  conflict=read('data/conflict/index.json').meta,
  scientific=read('data/final-scientific/index.json').meta,
@@ -161,7 +162,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV127:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v132')),
+  raw(f).includes('arumah-static-v134')),
  registryLazyFetch:(html.match(/data\/final-gap-analysis/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-gap-analysis'),
  textContentOnly:!html.includes('finalGapResultEl.innerHTML')&&
@@ -176,7 +177,7 @@ const rows=[
   byPriority.P0===2&&quality.summary.criticalViolations===0,
   'P0 بندان: بوابة الإصدار (تحقق صاحب العمل والنشر) وحدها الحرجة، وعيوب حرجة مفتوحة في الكود أو البيانات صفر مثبت — لا حرجي مخفي'),
  C('p1','P1 مهمة جدًا مصنفة',byPriority.P1,byPriority.P1===8,
-  'P1 ثمانية: معانٍ مفقودة 8,764 وقرآنية بلا معنى 1,107 وعارية 12 ومحتجزة 3,481 وتعارضات 234 وأنواع شواهد فارغة 4 وطابور مراجعة 291 ومتوسط اكتمال 37.48 — كلها بعدّها ومصدرها المطلوب'),
+  'P1 ثمانية: معانٍ مفقودة 265 وقرآنية بلا معنى 1,007 وعارية 12 ومحتجزة 3,481 وتعارضات 234 وأنواع شواهد فارغة 4 وطابور مراجعة 291 ومتوسط اكتمال 47.52 — كلها بعدّها ومصدرها المطلوب'),
  C('p2','P2 مهمة مصنفة',byPriority.P2,byPriority.P2===9,
   'P2 تسعة: طبعات المعاجم وتصنيف الصيغ وربط اللمّات ومعانيها والحديثة الصفر والمرجع الخارجي وCSP وسقوف الملفات وقرارا §73-ب/§74 وغياب الخادم المعلن'),
  C('p3','P3 تحسين مصنفة',byPriority.P3,byPriority.P3===5,
@@ -243,7 +244,7 @@ const meta={phase:78,name:'Final Gap Analysis',schemaVersion:1,
   'data/data-quality/index.json','data/benchmark-dataset/index.json',
   'data/final-root-audit/index.json','data/roots.json','data/quran.json',
   'data/lexical/index.json','data/analyzer-coverage.json',
-  'data/meanings.json','data/word-index.json']};
+  'data/meanings/index.json','data/word-index.json']};
 fs.mkdirSync(path.join(root,'data/final-gap-analysis'),{recursive:true});
 fs.writeFileSync(path.join(root,'data/final-gap-analysis/index.json'),
  JSON.stringify({meta},null,1)+'\n');

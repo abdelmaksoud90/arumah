@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { loadMeaningsData, meaningsSha } from './lib-meanings.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
@@ -17,7 +18,7 @@ const rootKey = (s) => norm(String(s == null ? '' : s).replace(/[-\s]/g, ''));
 
 const lexicalIndex = read('data/lexical/index.json');
 const patternsData = read('data/patterns.json');
-const meaningsData = read('data/meanings.json');
+const meaningsData = loadMeaningsData();
 const roots = read('data/roots.json');
 const quran = read('data/quran.json');
 const coverage = read('data/analyzer-coverage.json');
@@ -163,7 +164,7 @@ const meta = {
   sources: [
     { id: 'lexical-index', file: 'data/lexical/index.json', sha256: sha('data/lexical/index.json') },
     { id: 'patterns', file: 'data/patterns.json', sha256: sha('data/patterns.json') },
-    { id: 'meanings', file: 'data/meanings.json', sha256: sha('data/meanings.json') },
+    { id: 'meanings', file: 'data/meanings/index.json', sha256: meaningsSha() },
     { id: 'roots', file: 'data/roots.json', sha256: sha('data/roots.json') },
     { id: 'quran', file: 'data/quran.json', sha256: sha('data/quran.json') },
     { id: 'analyzer-coverage', file: 'data/analyzer-coverage.json', sha256: sha('data/analyzer-coverage.json') }
@@ -215,7 +216,7 @@ const meta = {
     { id: 'patterns', label: 'الأوزان', status: 'supported',
       method: 'وزن مسجل في السجل المعجمي كما هو (الأوزان القانونية المثبتة ومتغيراتها المشكولة المسجلة)، أو «بلا وزن مسجل» صراحة.' },
     { id: 'meanings', label: 'المعاني', status: 'partial',
-      method: 'معنى لمّة مسجل حيث وُجد، وإلا ملخص جذر موثق بكتابه حيث سُجّل (507 جذور بملخص)؛ غيره «لا معنى موثق مسجل» بلا توليد.' },
+      method: 'معنى لمّة مسجل حيث وُجد، وإلا ملخص جذر موثق بكتابه حيث سُجّل (607 جذور بملخص)؛ غيره «لا معنى موثق مسجل» بلا توليد.' },
     { id: 'frequency', label: 'التكرار', status: 'supported',
       method: 'تكرار مسجل في المدوّنة بشرائط معلنة؛ غير المسجل شريط صريح لا صفر مخترع.' },
     { id: 'sources', label: 'المصادر', status: 'supported',

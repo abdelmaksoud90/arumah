@@ -5,6 +5,7 @@
    ولا يُحفظ مسبقًا ولا يضيف زر تنقل. */
 import fs from 'node:fs'; import path from 'node:path';
 import crypto from 'node:crypto';
+import { meaningsSha } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const sha=p=>crypto.createHash('sha256')
@@ -24,7 +25,7 @@ const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
  (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30194||
- lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==607||
+ lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==9106||
  evidence.records!==82427||patterns.canonicalPatterns!==41||
  coverage.analyzedDistinctPct!==98.53||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
@@ -118,11 +119,11 @@ const meta={phase:51,name:'Design System',schemaVersion:1,
   note:'محلي فقط بلا نشر حتى تحقق المستخدم صباحًا'},
  summary,groups,tokens,targetedLiterals,components,elementRules,
  inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
-  ktbVerses:279,elmVerses:728,coveragePct:98.53,meanings:517,senses:607,
+  ktbVerses:279,elmVerses:728,coveragePct:98.53,meanings:9016,senses:9106,
   evidence:82427,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  sourceHashes:{roots:sha('data/roots.json'),quran:sha('data/quran.json'),
-  wordIndex:sha('data/word-index.json'),meanings:sha('data/meanings.json')},
+  wordIndex:sha('data/word-index.json'),meanings:meaningsSha()},
  limitations:['التحقق البصري الفعلي على هاتف المستخدم؛ لا متصفح رسومي متاح هنا، فالدليل بنيوي: قيمة كل رمز تساوي حرفيًا القيمة التي حلّ محلها.',
   'قيم غير مستهدفة باقية كما هي (أحجام خط وسيطة ومسافات مركبة) ولم تُقرَّب إلى الرموز حتى لا يتغير الشكل.',
   'أصناف المكونات مجردة بقواعد تسمية معلنة من CSS؛ لم تُعد تسمية أي صنف قائم.'],

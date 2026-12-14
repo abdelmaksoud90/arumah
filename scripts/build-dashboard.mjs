@@ -4,6 +4,7 @@
    أشرطة من البيانات المسجلة نفسها — لا رقم مخترع ولا تقدير. */
 import fs from 'node:fs'; import path from 'node:path';
 import crypto from 'node:crypto';
+import { loadMeaningsData, meaningsSha } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const sha=p=>crypto.createHash('sha256')
@@ -25,7 +26,7 @@ const roots=read('data/roots.json'),quran=read('data/quran.json'),
  lineage=read('data/data-lineage/index.json').meta,
  versioned=read('data/versioned-data/index.json').meta,
  backup=read('data/backup-restore/index.json').meta,
- meanings=read('data/meanings.json');
+ meanings=loadMeaningsData();
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))
  if(rawMap.get(r)!==t)mismatch++;
@@ -34,7 +35,7 @@ const ktb=(quran.byRoot['ك-ت-ب']||[]).length,
 const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
  ktb!==279||elm!==728||records!==30194||lexical.lemmas!==4284||
- lexical.forms!==16629||semantic.senses!==607||evidence.records!==82427||
+ lexical.forms!==16629||semantic.senses!==9106||evidence.records!==82427||
  patterns.canonicalPatterns!==41||coverage.analyzedDistinctPct!==98.53||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544||
  conflict.summary.total!==234||review.summary.total!==291)
@@ -58,7 +59,7 @@ const indicators=[
  ind('meanings','المعاني','المحتوى',semantic.senses,'معنى',
   'معانٍ مسجلة على '+semantic.rootsWithSenses+' جذرًا؛ ملخصات موثقة '+
   meanings.withSummary+'؛ مسودات موسومة '+semantic.draftSenses,
-  'data/semantic/index.json + data/meanings.json',semantic.builtAt),
+  'data/semantic/index.json + data/meanings/index.json',semantic.builtAt),
  ind('verses','آيات المصحف','المحتوى',Object.keys(quran.verses).length,'آية',
   'نص حرفي مطابق للخام؛ ك-ت-ب '+ktb+' آية وع-ل-م '+elm+' آية',
   'data/quran.json + data/raw/quran-text-simple.json',null),
@@ -143,11 +144,11 @@ const meta={phase:48,name:'DASHBOARD',schemaVersion:1,
   note:'محلي فقط بلا نشر حتى تحقق المستخدم صباحًا'},
  summary,groups,indicators,cases,
  inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:517,senses:607,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9016,senses:9106,
   evidence:82427,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  sourceHashes:{roots:sha('data/roots.json'),quran:sha('data/quran.json'),
-  wordIndex:sha('data/word-index.json'),meanings:sha('data/meanings.json'),
+  wordIndex:sha('data/word-index.json'),meanings:meaningsSha(),
   lexical:sha('data/lexical/index.json'),
   evidence:sha('data/evidence/index.json'),
   patterns:sha('data/patterns.json'),
@@ -157,7 +158,7 @@ const meta={phase:48,name:'DASHBOARD',schemaVersion:1,
  limitations:['الأرقام لقطة وقت بناء الطبقة المصدر؛ تاريخ كل مؤشر معروض حيث سُجل ولا يُدّعى حداثة لحظية.',
   'طول الشريط نسبة داخل المجموعة فقط ولا يقارن مؤشرات مختلفة الوحدة بين المجموعات.',
   'لا بيانات استخدام أو بحث أو زوار — لا خادم ولا حسابات؛ تلك مرحلة التحليلات بشرط وجودها.',
-  'المعاني الموثقة على 517 جذرًا فقط والاكتمال 37.48/100 — الفجوة معروضة لا مخفية.'],
+  'المعاني الموثقة على 9016 جذرًا فقط والاكتمال 47.52/100 — الفجوة معروضة لا مخفية.'],
  entryCriteria:['أي مؤشر جديد بقيمة من طبقة مسجلة ومصدر وتاريخ أو null معلن.',
   'أي رسم من قيم مسجلة بقاعدة حساب معلنة قابلة لإعادة الحساب.',
   'لا مؤشر استخدام بلا مصدر قياس حقيقي موثق.'],

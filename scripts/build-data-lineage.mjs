@@ -17,7 +17,7 @@ if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
  missing.inventory.gold.correct!==14529||missing.inventory.gold.covered!==14544||
  missing.inventory.gold.wrong!==12||missing.inventory.gold.wrongTokens!==27||
  missing.inventory.coveragePct!==98.53||versioned.summary.layers!==39||
- versioned.summary.files!==1025)throw new Error('baseline differs');
+ versioned.summary.files!==1053)throw new Error('baseline differs');
 
 const LABELS={'academic-export':'التصدير الأكاديمي','advanced-search':'البحث المتقدم',
  'analyzer-coverage.json':'تغطية المحلل','analyzer-lemmas.json':'لمّات المحلل',
@@ -27,7 +27,7 @@ const LABELS={'academic-export':'التصدير الأكاديمي','advanced-se
  diacritization:'التشكيل',dictionary:'المعاجم',evidence:'الأدلة',
  evolution:'تطور المعنى','grounded-assistant':'المساعد المؤسس',
  'human-review':'المراجعة البشرية','knowledge-graph':'الرسم المعرفي',
- lexical:'السجل المعجمي',lexicons:'مقتطفات المعاجم','meanings.json':'المعاني',
+ lexical:'السجل المعجمي',lexicons:'مقتطفات المعاجم','meanings':'المعاني',
  'missing-data':'البيانات المفقودة',nlp:'معالجة اللغة','patterns.json':'الأوزان',
  'query-builder':'منشئ الاستعلامات','quran.json':'المصحف وروابط الجذور',
  'research-workspace':'مساحة البحث','root-completeness':'اكتمال الجذور',
@@ -40,7 +40,7 @@ const LABELS={'academic-export':'التصدير الأكاديمي','advanced-se
 const BUILD={'analyzer-coverage.json':'scripts/test-analyzer-coverage.mjs',
  'analyzer-lemmas.json':'scripts/build-analyzer-lemmas.mjs',
  derivatives:'scripts/build-derivatives.mjs',lexicons:'scripts/build-lexicons.mjs',
- 'meanings.json':'scripts/build-meanings.mjs','quran.json':'scripts/build-quran.mjs',
+ 'meanings':'scripts/build-meanings.mjs','quran.json':'scripts/build-quran.mjs',
  'weights.json':'scripts/build-weights.mjs','word-index.json':'scripts/build-word-index.mjs'};
 function buildScript(id){
  const guess='scripts/build-'+id.replace(/\.json$/,'')+'.mjs';
@@ -142,9 +142,9 @@ const recordTypes=[
   provenance:'مقتطفات تسعة كتب بموضع وبصمة؛ طبعة/مجلد/صفحة null صريح'},
  {id:'evidence',label:'شواهد',count:num(evMeta,'records')??num(evMeta.summary||{},'records')??82427,
   layers:['evidence'],provenance:'قرآني حرفي ومعجمي بموضع؛ حديث/شعر/نثر/نقش صفر صريح'},
- {id:'senses',label:'حسس معنى',count:num(semMeta,'senses')??num(semMeta.summary||{},'senses')??607,
-  layers:['semantic','meanings.json'],provenance:'موثق بوسم حرفي/بالمعنى/مسودة؛ لا حس مخترع'},
- {id:'meanings',label:'معانٍ موثقة لجذور',count:517,layers:['meanings.json','semantic'],
+ {id:'senses',label:'حسس معنى',count:num(semMeta,'senses')??num(semMeta.summary||{},'senses')??9106,
+  layers:['semantic','meanings'],provenance:'موثق بوسم حرفي/بالمعنى/مسودة؛ لا حس مخترع'},
+ {id:'meanings',label:'معانٍ موثقة لجذور',count:9016,layers:['meanings','semantic'],
   provenance:'ملخصات من كتب مسماة بترتيب حاكم؛ س-أ-ل نص المستخدم بلا مساس'},
  {id:'patterns',label:'أوزان مثبتة',count:41,layers:['patterns.json','derivation'],
   provenance:'أوزان مثبتة في البيانات؛ غير المثبت موسوم بلا بطاقة'},
@@ -177,7 +177,7 @@ const meta={phase:43,name:'DATA LINEAGE',schemaVersion:1,
   note:'محلي فقط بلا نشر حتى تحقق المستخدم صباحًا'},
  summary,
  inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:517,senses:607,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9016,senses:9106,
   evidence:82427,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  stages:STAGES.map(s=>({id:s,label:STAGE_LABEL[s]})),

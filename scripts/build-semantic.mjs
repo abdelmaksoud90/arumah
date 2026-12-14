@@ -2,7 +2,7 @@
 // (data/semantic/<حرف-الجذر-الأول>.json + index.json)
 //
 // يبني طبقة دلالية من البيانات المصدَّرة الموجودة فقط:
-// - حسس الجذر: ملخصات data/meanings.json (507، بوسمها
+// - حسس الجذر: ملخصات data/meanings/index.json (607، بوسمها
 //   «ملخص بالمعنى»/«ملخص تحريري» وكتابها ورابطها) + حسس
 //   الجذور العشرة الموثّقة (30، 29 منها «مسودة — لم تُراجَع»
 //   بلا اقتباس فتبقى مسودة موسومة) + gloss العشرة.
@@ -38,6 +38,7 @@
 // يُستدعى بعد build-lexical + build-meanings.
 
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
+import { loadMeaningsData } from './lib-meanings.mjs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -51,7 +52,7 @@ function readJson(path) { return JSON.parse(readFileSync(path, 'utf8')); }
 function fail(msg) { console.error('خطأ: ' + msg); process.exit(1); }
 
 const roots = readJson(join(dataDir, 'roots.json'));
-const meanings = readJson(join(dataDir, 'meanings.json')).meanings || [];
+const meanings = loadMeaningsData().meanings || [];
 const meaningByRoot = new Map(meanings.map((m) => [m.root, m]));
 const wordIndex = readJson(join(dataDir, 'word-index.json'));
 
@@ -292,7 +293,7 @@ for (const r of roots) {
       sourceUrl: meaning.source,
       quoteType: meaning.summaryType === 'editorial' ? 'ملخص تحريري' : 'ملخص بالمعنى',
       status: meaning.summaryType === 'editorial' ? 'editorial-summary' : 'quoted-summary',
-      evidence: { kind: 'dictionary-quote', note: 'الاقتباس الحرفي الكامل في قسم «المعاني» من data/meanings.json' },
+      evidence: { kind: 'dictionary-quote', note: 'الاقتباس الحرفي الكامل في قسم «المعاني» من data/meanings/index.json' },
     });
   }
   if (r.gloss) {

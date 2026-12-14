@@ -5,6 +5,7 @@
    وكاش البناء مستبعد صراحة. لا خادم ولا حسابات ولا نشر. */
 import fs from 'node:fs'; import path from 'node:path';
 import crypto from 'node:crypto';
+import { loadMeaningsData, meaningsSha } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const shaBuf=b=>crypto.createHash('sha256').update(b).digest('hex');
@@ -12,7 +13,7 @@ const sha=p=>shaBuf(fs.readFileSync(path.join(root,p)));
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  raw=read('data/raw/quran-text-simple.json').quran,
  wordIndex=read('data/word-index.json'),
- meanings=read('data/meanings.json').meanings,
+ meanings=loadMeaningsData().meanings,
  missing=read('data/missing-data/index.json').meta;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))
@@ -133,7 +134,7 @@ const meta={phase:47,name:'BACKUP / RESTORE',schemaVersion:1,
  versions,userKeys,cases,
  sourceHashes:{roots:sha('data/roots.json'),
   quran:sha('data/quran.json'),wordIndex:sha('data/word-index.json'),
-  meanings:sha('data/meanings.json')},
+  meanings:meaningsSha()},
  inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
   ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:317,senses:407,
   evidence:82427,patterns:41,

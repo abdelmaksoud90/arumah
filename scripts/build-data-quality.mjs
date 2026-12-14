@@ -3,12 +3,13 @@
    عدّ مقيس فقط، ومشاكل بخطورتها وعيناتها الحقيقية. لا إصلاح إلا
    لعيب مثبت باسترجاع؛ الباقي قائمة انتظار موثقة — لا بيانات مخترعة. */
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex');
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  raw=read('data/raw/quran-text-simple.json').quran,
- wordIndex=read('data/word-index.json'),meanings=read('data/meanings.json').meanings,
+ wordIndex=read('data/word-index.json'),meanings=loadMeaningsData().meanings,
  patterns=read('data/patterns.json'),advanced=read('data/advanced-search/index.json'),
  lexical=read('data/lexical/index.json'),dictionary=read('data/dictionary/index.json').meta,
  evidence=read('data/evidence/index.json').meta,semantic=read('data/semantic/index.json').meta,
@@ -23,8 +24,8 @@ const ktb=(quran.byRoot['ك-ت-ب']||[]).length,elm=(quran.byRoot['ع-ل-م']||[
 if(roots.length!==9281||Object.keys(quran.verses).length!==6236||quranMismatch||ktb!==279||elm!==728||
  inv.records!==30194||gold.correctDistinct!==14529||gold.coveredDistinct!==14544||
  gold.wrongDistinct!==12||gold.wrongTokens!==27||inv.coveragePct!==98.53||
- meanings.length!==507||patterns.patterns.length!==41||evidence.records!==82427||
- semantic.senses!==607||completeness.averageScore!==37.48)
+ meanings.length!==9006||patterns.patterns.length!==41||evidence.records!==82427||
+ semantic.senses!==9106||completeness.averageScore!==47.52)
  throw new Error('baseline differs');
 const pct=(n,d)=>d?Math.round(n/d*10000)/100:100;
 const shardRootSet=dir=>{const idx=read('data/'+dir+'/index.json');
@@ -134,7 +135,7 @@ const layers=[
    pct(evidence.claimsWithResolvedEvidence,evidence.claimLinks),
    pct(semantic.rootsWithSenses,roots.length),pct(semantic.senses-semantic.draftSenses,semantic.senses),
    100,pct(evidence.claimsWithResolvedEvidence,evidence.claimLinks),100),
-  note:'517 جذرًا بمعنى من 9,281؛ 29 حسًا مسودة موسومة'},
+  note:'9016 جذرًا بمعنى من 9,281؛ 29 حسًا مسودة موسومة'},
  {id:'dictionary',label:'المعاجم',records:dictionary.entries,scores:dim(100,
    pct(dictionary.rootsWithEntries,roots.length),pct(dictionary.editionKnown,dictionary.entries),
    pct(dictionary.textualCrossReferencesResolved,dictionary.textualCrossReferences),
@@ -182,7 +183,7 @@ const meta={phase:38,name:'DATA QUALITY',schemaVersion:1,builtAt:new Date().toIS
  entryCriteria:[
   'أي قاعدة جديدة تحتاج تعريفًا وفحص كامل مجموعة وخطورة معلنة قبل إعلانها.',
   'أي إصلاح يحتاج عيبًا مثبتًا بعدّ قبل/بعد واسترجاعًا موثقًا وعدم تراجع gold.'],
- sources:['data/roots.json','data/quran.json','data/word-index.json','data/meanings.json',
+ sources:['data/roots.json','data/quran.json','data/word-index.json','data/meanings/index.json',
   'data/patterns.json','data/advanced-search/index.json','data/lexical/index.json',
   'data/dictionary/index.json','data/evidence/index.json','data/semantic/index.json',
   'data/evolution/index.json','data/derivation/index.json','data/comparison/index.json',

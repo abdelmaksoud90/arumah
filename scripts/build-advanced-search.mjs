@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { loadMeaningsData } from './lib-meanings.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
@@ -17,7 +18,7 @@ const rootKey = (s) => norm(String(s == null ? '' : s).replace(/[-\s]/g, ''));
 const tokens = (s) => norm(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 
 const roots = read('data/roots.json');
-const meaningsData = read('data/meanings.json');
+const meaningsData = loadMeaningsData();
 const quran = read('data/quran.json');
 const coverage = read('data/analyzer-coverage.json');
 const lexicalIndex = read('data/lexical/index.json');
@@ -354,7 +355,7 @@ const meta = {
   method: 'السجلات جذور أرومة كلها ولمّات وصيغ السجل المعجمي كلها بلا توليد وبلا حذف، وخصائص الجذر (كتب المعاجم الحاضرة، أنواع الشواهد وعددها، الحقول الدلالية التحريرية، الفترات المسجلة/المقترحة، المصادر) من طبقاتها المسجلة. الأنماط: مطابقة تامة لكامل الحقل، جزئية مطبّعة، تقريبية بمسافة تحرير ≤1 (≤2 لاستعلام 8 حروف فأكثر، حد أدنى 4 حروف) على كلمات الحقل المطبّعة، واعية بالتشكيل بحفظ العلامات، بلا تشكيل بنزع العلامات فقط، ومطبّعة بوجود كل كلمات الاستعلام المطبّعة في الحقل بأي ترتيب. الترتيب: درجة المطابقة (تام 100، بادئة 80، كلمات مطبّعة 70، جزئي 60، تقريبي 40) ثم التكرار المسجل تنازليًا ثم النوع (جذر، لمّة، صيغة) ثم العرض أبجديًا ثم المعرف. الدقة والاكتمال بمجموعة استعلامات معلنة يعاد حسابها مستقلًا بعدّها وبصمة معرفاتها المرتبة.',
   ranking: 'درجة مطابقة النص تنازليًا، ثم التكرار المسجل تنازليًا، ثم النوع جذر/لمّة/صيغة، ثم العرض أبجديًا، ثم المعرف؛ بلا نص يبدأ الترتيب من التكرار.',
   sources: [
-    ['roots', 'data/roots.json'], ['meanings', 'data/meanings.json'],
+    ['roots', 'data/roots.json'], ['meanings', 'data/meanings/index.json'],
     ['quran', 'data/quran.json'], ['lexical-index', 'data/lexical/index.json'],
     ['semantic-index', 'data/semantic/index.json'], ['evolution-index', 'data/evolution/index.json'],
     ['dictionary-index', 'data/dictionary/index.json'], ['evidence-index', 'data/evidence/index.json'],

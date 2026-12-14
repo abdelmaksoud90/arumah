@@ -5,6 +5,7 @@
    يبقى في الانتظار بسبب معلن. لا اختراع ولا حذف صامت. */
 import fs from 'node:fs'; import path from 'node:path';
 import crypto from 'node:crypto';
+import { loadMeaningsData, meaningsSha } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const sha=p=>crypto.createHash('sha256')
@@ -12,7 +13,7 @@ const sha=p=>crypto.createHash('sha256')
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  raw=read('data/raw/quran-text-simple.json').quran,
  wordIndex=read('data/word-index.json'),
- meanings=read('data/meanings.json').meanings,
+ meanings=loadMeaningsData().meanings,
  patterns=read('data/patterns.json'),
  quality=read('data/data-quality/index.json').meta,
  missing=read('data/missing-data/index.json').meta,
@@ -28,7 +29,7 @@ if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
  missing.inventory.gold.covered!==14544||
  missing.inventory.gold.wrong!==12||
  missing.inventory.gold.wrongTokens!==27||
- missing.inventory.coveragePct!==98.53||meanings.length!==507||
+ missing.inventory.coveragePct!==98.53||meanings.length!==9006||
  quality.summary.queued!==16||quality.summary.criticalViolations!==0)
  throw new Error('baseline differs');
 const hyph=r=>String(r||'').split('').join('-');
@@ -201,10 +202,10 @@ const meta={phase:46,name:'DATA REPAIR ENGINE',schemaVersion:1,
  summary,categories,scans,proposals,cases,
  sourceHashes:{roots:sha('data/roots.json'),
   quran:sha('data/quran.json'),wordIndex:sha('data/word-index.json'),
-  meanings:sha('data/meanings.json'),patterns:sha('data/patterns.json'),
+  meanings:meaningsSha(),patterns:sha('data/patterns.json'),
   quality:sha('data/data-quality/index.json')},
  inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:517,senses:607,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9016,senses:9106,
   evidence:82427,patterns:41,qualityIssues:16,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  limitations:['لا إصلاح منشور في هذه المرحلة: المشاكل الست عشرة كلها تحتاج مصدرًا أو مراجعة أو بوابة قياس.',
@@ -215,7 +216,7 @@ const meta={phase:46,name:'DATA REPAIR ENGINE',schemaVersion:1,
   'فرق تجريبي ونسخة قبلية ببصماتها ورجوع موثق قبل التطبيق.',
   'لا حذف ولا تعبئة ولا حسم خلاف صامتًا أبدًا.'],
  sources:['data/roots.json','data/word-index.json','data/quran.json',
-  'data/meanings.json','data/patterns.json',
+  'data/meanings/index.json','data/patterns.json',
   'data/advanced-search/shard-*.json','data/data-quality/index.json']};
 fs.mkdirSync(path.join(root,'data/data-repair'),{recursive:true});
 fs.writeFileSync(path.join(root,'data/data-repair/index.json'),

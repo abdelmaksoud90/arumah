@@ -3,6 +3,7 @@
    المصحف حرفي وس-أ-ل بلا مساس، ولا رقم مخترع. */
 import fs from 'node:fs'; import path from 'node:path';
 import crypto from 'node:crypto'; import zlib from 'node:zlib';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const raw=p=>fs.readFileSync(path.join(root,p),'utf8');
@@ -11,7 +12,7 @@ const html=raw('index.html');
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  lexical=meta('data/lexical/index.json'),
  coverage=read('data/analyzer-coverage.json').summary,
- meanings=read('data/meanings.json'),
+ meanings=loadMeaningsData(),
  wordIndex=read('data/word-index.json'),
  dict=meta('data/dictionary/index.json'),
  semantic=meta('data/semantic/index.json'),
@@ -61,7 +62,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV129:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v132')),
+  raw(f).includes('arumah-static-v134')),
  registryLazyFetch:(html.match(/data\/final-gate/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-gate'),
  textContentOnly:!html.includes('finalGateResultEl.innerHTML')&&

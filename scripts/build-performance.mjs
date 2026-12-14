@@ -3,6 +3,7 @@
    التوقيتات مقيسة على جهاز البناء وتتغير بين الجولات؛ الأحجام والعدّات حتمية. */
 import fs from 'node:fs'; import path from 'node:path';
 import crypto from 'node:crypto'; import zlib from 'node:zlib';
+import { loadMeaningsData, meaningsSha } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const raw=p=>fs.readFileSync(path.join(root,p));
@@ -12,7 +13,7 @@ const gz=p=>zlib.gzipSync(raw(p),{level:9}).length;
 const html=raw('index.html').toString('utf8');
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  wordIndex=read('data/word-index.json'),
- meaningsArr=read('data/meanings.json').meanings,
+ meaningsArr=loadMeaningsData().meanings,
  lexical=read('data/lexical/index.json').meta,
  semantic=read('data/semantic/index.json').meta,
  evidence=read('data/evidence/index.json').meta,
@@ -26,7 +27,7 @@ const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
  (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30194||
- lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==607||
+ lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==9106||
  evidence.records!==82427||patterns.canonicalPatterns!==41||
  coverage.analyzedDistinctPct!==98.53||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
@@ -152,7 +153,7 @@ const markers={
   return s.includes('navigationPreload.enable()')&&
    s.includes('event.preloadResponse');}),
  swV104:['sw.js','assets/sw.js'].every(f=>
-  raw(f).toString('utf8').includes('arumah-static-v132')),
+  raw(f).toString('utf8').includes('arumah-static-v134')),
  registryNotFetched:!html.includes('data/performance'),
  registryNotPrecached:!sw.includes('data/performance'),
  lazyLayersNotPrecached:!precache.some(x=>
@@ -187,7 +188,7 @@ const meta={phase:55,name:'Performance',builtAt:new Date().toISOString(),
   'gzip-9 مقيس محليًا؛ ضغط الاستضافة الفعلي (brotli/gzip) يقرره الخادم',
   'الصفحة ملف واحد كبير؛ تقسيمها تغيير بنيوي خارج تحسين آمن بلا تغيير سلوك'],
  sourceHashes:{roots:sha('data/roots.json'),quran:sha('data/quran.json'),
-  wordIndex:sha('data/word-index.json'),meanings:sha('data/meanings.json'),
+  wordIndex:sha('data/word-index.json'),meanings:meaningsSha(),
   index:sha('index.html')}};
 fs.mkdirSync(path.join(root,'data/performance'),{recursive:true});
 fs.writeFileSync(path.join(root,'data/performance/index.json'),

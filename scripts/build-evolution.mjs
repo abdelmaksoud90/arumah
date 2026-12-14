@@ -9,7 +9,7 @@
 //   المصادر (المحكم 1066م، لسان العرب 711هـ/1311م، تاج
 //   العروس 1790م)؛ الطبعة غير معروفة للجميع، وباقي الكتب
 //   «غير مؤرخ في سجل المصادر» — لا قرن مخترع.
-// - معنى موثق: ملخصات data/meanings.json (501 بالمعنى =
+// - معنى موثق: ملخصات data/meanings/index.json (501 بالمعنى =
 //   استعمال معجمي مثبت بملخصه واقتباسه؛ 6 تحريري = فرضية/
 //   تحرير موسوم لا يُرقّى).
 // - حس لمّة سياقي: 60 حسًا من Phase 15؛ ما له أول آية شاهد
@@ -31,6 +31,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
+import { loadMeaningsData } from './lib-meanings.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const projectRoot = join(__dirname, '..');
@@ -121,7 +122,7 @@ function bookSource(book, url) {
 
 const roots = readJson(join(dataDir, 'roots.json'));
 const quran = readJson(join(dataDir, 'quran.json'));
-const meanings = readJson(join(dataDir, 'meanings.json')).meanings || [];
+const meanings = loadMeaningsData().meanings || [];
 const meaningByRoot = new Map(meanings.map((m) => [m.root, m]));
 
 const lexByRoot = new Map();
@@ -318,8 +319,8 @@ for (const root of roots) {
         ? 'صياغة تحريرية لم تُراجَع كشاهد تاريخي مستقل'
         : 'الطبعة والمجلد والصفحة غير مسجلة',
       method: editorial
-        ? 'ملخص تحريري مسجل في data/meanings.json'
-        : 'ملخص بالمعنى من اقتباس الكتاب المسمى في data/meanings.json',
+        ? 'ملخص تحريري مسجل في data/meanings/index.json'
+        : 'ملخص بالمعنى من اقتباس الكتاب المسمى في data/meanings/index.json',
     });
     if (editorial) totals.editorialMeanings++;
     else totals.documentedMeanings++;

@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = p => JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const hash = p => crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex');
@@ -11,7 +12,7 @@ const roots=read('data/roots.json'), quran=read('data/quran.json'),
  raw=read('data/raw/quran-text-simple.json').quran,
  advanced=read('data/advanced-search/index.json'),
  graph=read('data/knowledge-graph/index.json').meta.inventory,
- meanings=read('data/meanings.json'), patterns=read('data/patterns.json');
+ meanings=loadMeaningsData(), patterns=read('data/patterns.json');
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0; for(const [r,t] of Object.entries(quran.verses)) if(rawMap.get(r)!==t)mismatch++;
 const inv=advanced.meta.inventory, gold=inv.gold;
@@ -19,14 +20,14 @@ const ktb=(quran.byRoot['ك-ت-ب']||[]).length, elm=(quran.byRoot['ع-ل-م']||
 if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||ktb!==279||elm!==728||
  inv.records!==30194||gold.correctDistinct!==14529||gold.coveredDistinct!==14544||
  gold.wrongDistinct!==12||gold.wrongTokens!==27||inv.coveragePct!==98.53||
- meanings.meanings.length!==507||patterns.patterns.length!==41) throw new Error('baseline differs');
+ meanings.meanings.length!==9006||patterns.patterns.length!==41) throw new Error('baseline differs');
 const classifications=[
  {id:'VERIFIED FACT',label:'حقيقة موثقة من سجل',method:'قيمة منقولة كما هي من سجل مسجل بمعرفه'},
  {id:'SOURCE-BASED INTERPRETATION',label:'تفسير مبني على مصدر',method:'ملخص بالمعنى أو ملخص تحريري موسوم في سجل المعنى نفسه'},
  {id:'AI INFERENCE',label:'استدلال ذكاء اصطناعي',method:'غير مستخدم إطلاقًا — لا نموذج توليدي في أرومة'},
  {id:'UNKNOWN',label:'غير معروف / لا دليل مسجل',method:'غياب في الطبقات المفحوصة يُقال صراحة بلا استكمال'}];
 const intents=[
- {id:'root-meaning',label:'معنى جذر',source:'data/meanings.json وdata/roots.json'},
+ {id:'root-meaning',label:'معنى جذر',source:'data/meanings/index.json وdata/roots.json'},
  {id:'word-root',label:'جذر كلمة',source:'data/word-index.json'},
  {id:'pattern',label:'وزن',source:'data/patterns.json'},
  {id:'evidence',label:'شاهد وآية',source:'data/quran.json بنص حرفي وموضع'},
@@ -70,7 +71,7 @@ const data={meta:{phase:35,name:'AI GROUNDED ASSISTANT',schemaVersion:1,
  entryCriteria:[
   'أي نموذج خارجي مستقبلي يحتاج قرارًا ومفتاحًا وحدود إرسال معلنة قبل أي استعمال.',
   'أي قصد جديد يحتاج حالات أسئلة مقيسة وحل استشهادات 100% قبل إعلانه.'],
- sources:['data/roots.json','data/meanings.json','data/patterns.json','data/quran.json',
+ sources:['data/roots.json','data/meanings/index.json','data/patterns.json','data/quran.json',
   'data/word-index.json','data/advanced-search/index.json','data/analyzer-coverage.json']
   .map(p=>({path:p,sha256:hash(p)}))}};
 fs.mkdirSync(path.join(root,'data/grounded-assistant'),{recursive:true});

@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { loadMeaningsData } from './lib-meanings.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
@@ -50,7 +51,7 @@ const records = encoded.map((r) => {
     lexicalClass: d.classes[r[15]]
   };
 });
-const meanings = read('data/meanings.json');
+const meanings = loadMeaningsData();
 const quran = read('data/quran.json');
 
 /* اقتراحات مسجلة فقط: أقرب عرض/جذر مسجل بمسافة تحرير

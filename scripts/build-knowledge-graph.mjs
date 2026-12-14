@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { loadMeaningsData } from './lib-meanings.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
@@ -11,7 +12,7 @@ const shaFile = (p) => crypto.createHash('sha256')
   .update(fs.readFileSync(path.join(root, p))).digest('hex');
 
 const rootsData = read('data/roots.json');
-const meaningsData = read('data/meanings.json');
+const meaningsData = loadMeaningsData();
 const quran = read('data/quran.json');
 const patternsData = read('data/patterns.json');
 const advanced = read('data/advanced-search/index.json');
@@ -432,7 +433,7 @@ const meta = {
   declaration: 'رسم معرفي فوق كيانات مسجلة فقط: جذر وكلمة (صيغة) ولمّة ووزن وحس ومعنى ومصدر وكتاب وشاهد وآية وحقل دلالي وجذر مرتبط، بحواف مكتوبة النوع من سجلاتها الأصلية وبلا علاقة مخترعة. مستكشف الرسم يعرض جوار الجذر أو الكلمة بمرشحات نوع الحافة، ومسارًا بين جذرين عبر العلاقات المسجلة أو الحقول التحريرية المشتركة أو الأوزان القانونية المشتركة فقط، واللا مسار يُقال صراحة.',
   method: 'العقد: الجذور واللمّات والصيغ من السجل المعجمي، الأوزان تسميات مسجلة في السجلات (قانونية ومتغيرات مشكولة مرتبطة بقانونيها)، الحسس والحقول والعلاقات من النظام الدلالي، المعاني ملخصات موثقة وموجزات الجذور الموثقة، الشواهد سجلات نظام الأدلة ممثلة بتجميعها لكل جذر ونوع وكتاب مع بقاء سجلاتها المفردة في طبقة الأدلة، الآيات وروابطها من المصحف، الكتب والمصادر من سجل المصادر. الحواف كلها من سجل مسجل: نسبة جذر، رابط لمّة، وزن مسجل، حس بمستواه ومصدره ووسمه، معنى بمصدره، حضور كتاب، مصدر نسبة، شاهد بجذره وآيته أو كتابه ومصادره، أول ورود مسجل، إسناد حقل تحريري بدليله، وعلاقة دلالية بهدف جذر مسجل فقط (العلاقات بلا هدف جذر تبقى معروضة في الجوار ولا تصير حافة جذر). المسار بحث بالعرض أولًا على حواف مسجلة فقط؛ الحقل المشترك تصنيف تحريري لا ترادف، والوزن المشترك اشتراك قالب لا صلة دلالية.',
   sources: [
-    ['roots', 'data/roots.json'], ['meanings', 'data/meanings.json'],
+    ['roots', 'data/roots.json'], ['meanings', 'data/meanings/index.json'],
     ['quran', 'data/quran.json'], ['patterns', 'data/patterns.json'],
     ['advanced-search-index', 'data/advanced-search/index.json'],
     ['semantic-index', 'data/semantic/index.json'],

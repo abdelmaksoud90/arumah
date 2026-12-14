@@ -3,6 +3,7 @@
    ولا بند مكتمل بدون الثلاثة. المصحف حرفي وس-أ-ل بلا مساس. */
 import fs from 'node:fs'; import path from 'node:path';
 import crypto from 'node:crypto';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const ws=path.resolve(root,'../..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
@@ -12,7 +13,7 @@ const html=raw('index.html');
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  lexical=read('data/lexical/index.json').meta,
  coverage=read('data/analyzer-coverage.json').summary,
- meanings=read('data/meanings.json'),
+ meanings=loadMeaningsData(),
  gap=read('data/final-gap-analysis/index.json').meta,
  wordIndex=read('data/word-index.json');
 const rawQ=read('data/raw/quran-text-simple.json').quran;
@@ -86,7 +87,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV128:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v132')),
+  raw(f).includes('arumah-static-v134')),
  registryLazyFetch:(html.match(/data\/final-completeness/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-completeness'),
  textContentOnly:!html.includes('finalCompletenessResultEl.innerHTML')&&
@@ -163,7 +164,7 @@ const meta={phase:79,name:'Final Completeness Check',schemaVersion:1,
   'الفحص البصري واللمسي على هاتف صاحب العمل بعد تحققه والنشر'],
  sources:['data/final-gap-analysis/index.json','data/roots.json',
   'data/quran.json','data/lexical/index.json',
-  'data/analyzer-coverage.json','data/meanings.json',
+  'data/analyzer-coverage.json','data/meanings/index.json',
   'data/word-index.json']};
 fs.writeFileSync(path.join(root,'data/final-completeness/index.json'),
  JSON.stringify({meta},null,1)+'\n');

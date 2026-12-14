@@ -3,6 +3,7 @@
    وتاريخ ومصدر وسبب وفاعل وطريق رجوع. الخام والمجلد نفسه
    مستبعدان صراحة من بيان النشر. */
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const gates=path.resolve(root,'../../arumah-gates');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
@@ -28,7 +29,7 @@ const LABELS={
  diacritization:'التشكيل',dictionary:'المعاجم',evidence:'الأدلة',
  evolution:'تطور المعنى','grounded-assistant':'المساعد المؤسس',
  'human-review':'المراجعة البشرية','knowledge-graph':'الرسم المعرفي',
- lexical:'السجل المعجمي',lexicons:'مقتطفات المعاجم','meanings.json':'المعاني',
+ lexical:'السجل المعجمي',lexicons:'مقتطفات المعاجم','meanings':'المعاني',
  'missing-data':'البيانات المفقودة',nlp:'معالجة اللغة','patterns.json':'الأوزان',
  'query-builder':'منشئ الاستعلامات','quran.json':'المصحف وروابط الجذور',
  'research-workspace':'مساحة البحث','root-completeness':'اكتمال الجذور',
@@ -58,7 +59,7 @@ function countsFor(name,meta){
   counts.rootsByRoot=Object.keys(quran.byRoot).length;
   counts.rootVerseLinks=Object.values(quran.byRoot).reduce((s,a)=>s+a.length,0);}
  if(name==='word-index.json')counts.entries=Object.keys(read('data/word-index.json')).length;
- if(name==='meanings.json')counts.meanings=read('data/meanings.json').meanings.length;
+ if(name==='meanings')counts.meanings=loadMeaningsData().meanings.length;
  if(name==='analyzer-coverage.json')
   Object.assign(counts,numericCounts(read('data/analyzer-coverage.json').summary));
  if(name==='lexicons')counts.roots=Object.keys(read('data/lexicons/index.json').roots||{}).length;
@@ -148,7 +149,7 @@ const meta={phase:42,name:'VERSIONED DATA',schemaVersion:1,
   missingGateRecords:missingGateRecords.length,
   excluded:['data/raw','data/versioned-data']},
  inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:517,senses:607,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9016,senses:9106,
   evidence:82427,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  layers,changelog,missingGateRecords,

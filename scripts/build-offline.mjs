@@ -61,7 +61,7 @@ function pack(id,name,desc,files){
 const packs=[
  pack('core-quran','حزمة المصحف والمعاني',
   'نص الآيات والمعاني والأوزان ولمّات المحلل والأنماط',
-  ['data/quran.json','data/meanings.json','data/weights.json',
+  ['data/quran.json','data/meanings/index.json','data/weights.json',
    'data/analyzer-lemmas.json','data/patterns.json']),
  pack('search','حزمة البحث',
   'البحث المتقدم والرسم المعرفي وباحثا الكلمات والجذور ومنشئ الاستعلامات وصفر النتائج',
@@ -104,7 +104,7 @@ const meta={
   records,coveragePct:coverage.analyzedDistinctPct,
   goldCorrect:coverage.goldCorrectDistinct,goldCovered:coverage.goldCoveredDistinct,
   wrong:12,override:0,ktb:279,alm:728,quranMismatch:mismatch},
- precache:{cache:'arumah-static-v132',entries:precache,
+ precache:{cache:'arumah-static-v134',entries:precache,
   entryCount:precache.length,bytes:precacheBytes,
   uniqueFiles:uniqueFiles.length,uniqueBytes:precacheUniqueBytes,
   note:'مدخل الجذر ./ وindex.html ملف واحد؛ البايتات الفريدة بلا تكرار'},
@@ -117,7 +117,7 @@ const meta={
     fallback:'الذاكرة عند فشل الشبكة؛ 200 فقط تُخزَّن'},
    {scope:'non-GET / cross-origin other',strategy:'not-intercepted',
     fallback:'الشبكة فقط'}],
-  caches:['arumah-static-v132','arumah-fonts-v1','arumah-packs-v1'],
+  caches:['arumah-static-v134','arumah-fonts-v1','arumah-packs-v1'],
   packCachePreservedOnActivate:sw.includes('arumah-packs-v1'),
   skipWaiting:sw.includes('skipWaiting'),
   clientsClaim:sw.includes('clients.claim'),
@@ -138,8 +138,8 @@ const meta={
   fallbackRegistration:html.includes("register('assets/sw.js')")},
  offlinePage:{file:'assets/offline.html',bytes:size('assets/offline.html'),
   honestClaim:!offlineHtml.includes('سيعمل التطبيق كاملًا')},
- markers:{swV108:sw.includes('arumah-static-v132')&&
-   swA.includes('arumah-static-v132'),
+ markers:{swV108:sw.includes('arumah-static-v134')&&
+   swA.includes('arumah-static-v134'),
   offlineView:html.includes('id="offlineView"'),
   offlineLazy:html.includes("fetch('data/offline/index.json')"),
   noPrecacheOffline:!block.includes('data/offline')},
