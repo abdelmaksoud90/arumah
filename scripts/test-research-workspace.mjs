@@ -51,7 +51,7 @@ check('ui markers/local only', ['workspaceView', 'workspaceBtn',
   html.split("fetch('data/research-workspace/index.json')").length === 2);
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = fs.readFileSync(path.join(root, swFile), 'utf8');
-  check(swFile + ' v82 no precache', sw.includes('arumah-static-v129') &&
+  check(swFile + ' v82 no precache', sw.includes('arumah-static-v130') &&
     !sw.includes('data/research-workspace'));
 }
 

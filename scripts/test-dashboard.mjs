@@ -92,7 +92,7 @@ check('ui lazy markers',['dashboardView','dashboardBtn','dashboardGroup',
  html.split("fetch('data/dashboard/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v97 lazy',sw.includes('arumah-static-v129')&&
+ check(f+' v97 lazy',sw.includes('arumah-static-v130')&&
   !sw.includes('data/dashboard'));}
 const a=html.indexOf('/* DASHBOARD-CORE-START */'),
  b=html.indexOf('/* DASHBOARD-CORE-END */');

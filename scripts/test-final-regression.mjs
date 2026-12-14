@@ -10,8 +10,8 @@ let passed=0,total=0;const check=(n,c)=>{total++;if(c)passed++;
 const meta=read('data/final-regression/index.json').meta;
 const html=raw('index.html');
 check('phase77',meta.phase===77&&meta.name==='Final Full Regression');
-check('held v80/v129',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v129'&&meta.publishState.held&&
+check('held v80/v130',meta.publishState.liveVersion==='v80'&&
+ meta.publishState.localServiceWorker==='v130'&&meta.publishState.held&&
  meta.publishState.syncEntries===217&&
  meta.publishState.githubHead==='7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
 check('inventory',meta.inventory.roots===9281&&
@@ -77,7 +77,7 @@ check('local drift explained',meta.local.indexBytes===size('index.html')&&
  meta.local.indexSha256===
   crypto.createHash('sha256').update(html).digest('hex')&&
  meta.local.driftBytes===meta.local.indexBytes-1216060&&
- meta.local.driftBytes>0&&meta.local.serviceWorker==='v129');
+ meta.local.driftBytes>0&&meta.local.serviceWorker==='v130');
 check('ui lazy view',html.includes('id="finalRegressionView"')&&
  html.includes('id="finalRegressionBtn"')&&
  html.includes("fetch('data/final-regression/index.json')")&&
@@ -87,7 +87,7 @@ check('view wiring',html.includes(
  html.includes('!finalRegressionView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v128 no precache',sw.includes('arumah-static-v129')&&
+ check(f+' v128 no precache',sw.includes('arumah-static-v130')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-regression/.test(sw));}
 check('markers all',Object.values(meta.markers).every(Boolean));
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);

@@ -125,7 +125,7 @@ check('registry not fetched',!html.includes('data/accessibility'));
 const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
 const swA=fs.readFileSync(path.join(root,'assets/sw.js'),'utf8');
 check('sw v103 lazy',[sw,swA].every(s=>
- s.includes('arumah-static-v129')&&!s.includes('data/accessibility')));
+ s.includes('arumah-static-v130')&&!s.includes('data/accessibility')));
 check('homepage bytes',meta.summary.homepageBytes+0===Buffer.byteLength(html) /* Phase 55 preload delta */);
 const quran=read('data/quran.json'),raw=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));

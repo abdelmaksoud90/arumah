@@ -9,8 +9,8 @@ let passed=0,total=0;const check=(n,c)=>{total++;if(c)passed++;
 const meta=read('data/final-completeness/index.json').meta;
 const html=raw('index.html');
 check('phase79',meta.phase===79&&meta.name==='Final Completeness Check');
-check('held v80/v129',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v129'&&meta.publishState.held&&
+check('held v80/v130',meta.publishState.liveVersion==='v80'&&
+ meta.publishState.localServiceWorker==='v130'&&meta.publishState.held&&
  meta.publishState.syncEntries===217&&
  meta.publishState.githubHead==='7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
 check('inventory',meta.inventory.roots===9281&&
@@ -69,7 +69,7 @@ check('view wiring',html.includes(
  html.includes('!finalCompletenessView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v128 no precache',sw.includes('arumah-static-v129')&&
+ check(f+' v128 no precache',sw.includes('arumah-static-v130')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-completeness/.test(sw));}
 check('markers all',Object.values(meta.markers).every(Boolean));
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);

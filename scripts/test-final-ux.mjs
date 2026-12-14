@@ -69,7 +69,7 @@ check('registry lazy not precached',
  (html.match(/data\/final-ux/g)||[]).length===1&&
  !raw('sw.js').includes('data/final-ux'));
 for(const f of ['sw.js','assets/sw.js'])
- check(f+' v122',raw(f).includes('arumah-static-v129'));
+ check(f+' v122',raw(f).includes('arumah-static-v130'));
 check('index size matches',meta.local.indexBytes===Buffer.byteLength(html));
 check('gold/coverage unchanged',meta.inventory.goldCorrect===14529&&
  meta.inventory.goldCovered===14544&&meta.inventory.wrong===12&&

@@ -86,7 +86,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV128:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v129')),
+  raw(f).includes('arumah-static-v130')),
  registryLazyFetch:(html.match(/data\/final-completeness/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-completeness'),
  textContentOnly:!html.includes('finalCompletenessResultEl.innerHTML')&&
@@ -136,7 +136,7 @@ const rows=[
 const meta={phase:79,name:'Final Completeness Check',schemaVersion:1,
  builtAt:new Date().toISOString(),
  declaration:'فحص اكتمال نهائي: كل متطلب في الماستر بندًا بندًا في جدول Requirement | Implemented | Tested | Verified | Evidence، ولا بند مكتمل بدون الثلاثة. مراحل 0–78 مكتملة بأقسام تقرير وملفات بوابة وقرارات مسجلة؛ Phase 79 منفذة ومختبرة وتحققها ببوابتها؛ Phase 80 لم تبدأ وتشمل الحالة والتقرير النهائيين وبوابة الإصدار. الفجوات المعلنة في Phase 78 محمولة بلا إخفاء. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.',
- publishState:{liveVersion:'v80',localServiceWorker:'v129',held:true,
+ publishState:{liveVersion:'v80',localServiceWorker:'v130',held:true,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'},
  inventory:{roots:roots.length,records,
   verses:Object.keys(quran.verses).length,quranMismatch:mismatch,

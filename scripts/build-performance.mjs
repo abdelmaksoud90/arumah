@@ -152,7 +152,7 @@ const markers={
   return s.includes('navigationPreload.enable()')&&
    s.includes('event.preloadResponse');}),
  swV104:['sw.js','assets/sw.js'].every(f=>
-  raw(f).toString('utf8').includes('arumah-static-v129')),
+  raw(f).toString('utf8').includes('arumah-static-v130')),
  registryNotFetched:!html.includes('data/performance'),
  registryNotPrecached:!sw.includes('data/performance'),
  lazyLayersNotPrecached:!precache.some(x=>

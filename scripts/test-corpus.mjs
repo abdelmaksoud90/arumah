@@ -252,7 +252,7 @@ check('بيانات المدونات لا تُجلب عند تحميل الرئ�
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = readFileSync(join(ROOT, swFile), 'utf8');
   check('SW v69 وبلا حفظ مسبق للمدونات: ' + swFile,
-    sw.includes('arumah-static-v129') && !sw.includes('data/corpus'));
+    sw.includes('arumah-static-v130') && !sw.includes('data/corpus'));
 }
 
 console.log(`\ntest-corpus: ${passed} passed, ${failed} failed`);

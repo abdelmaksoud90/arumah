@@ -79,7 +79,7 @@ check('navigation preload both sw',['sw.js','assets/sw.js'].every(f=>{
  const s=raw(f).toString('utf8');
  return s.includes('navigationPreload.enable()')&&
   s.includes('event.preloadResponse')&&
-  s.includes('arumah-static-v129');}));
+  s.includes('arumah-static-v130');}));
 check('registry lazy',!html.includes('data/performance')&&
  !sw.includes('data/performance'));
 check('summary exact',meta.summary.surfaces===8&&meta.summary.budgets===10&&

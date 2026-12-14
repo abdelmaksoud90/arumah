@@ -56,7 +56,7 @@ const fromMissing=(priority,id)=>{const g=gapById[id];
   g.sourceNeeded,g.entryCriteria,g.status,g.sourceLayer);};
 const gaps=[
  G('P0','release-held','النشر والتحقق البصري على الهاتف لم يحدثا بعد',1,
-  'الحي v80 (1,216,060 بايت) والمحلي SW v129 محتجز كله؛ صاحب العمل طلب تنفيذ المراحل محليًا والتحقق صباحًا قبل الرفع، ولا متصفح رسومي في الصندوق فالفحص البصري واللمسي غير منجز',
+  'الحي v80 (1,216,060 بايت) والمحلي SW v130 محتجز كله؛ صاحب العمل طلب تنفيذ المراحل محليًا والتحقق صباحًا قبل الرفع، ولا متصفح رسومي في الصندوق فالفحص البصري واللمسي غير منجز',
   'تحقق صاحب العمل على هاتفه ثم أمره الصريح بالنشر',
   'لا نشر قبل كلمته؛ بعدها دفع دفعات البيانات أولًا ثم الصفحة وSW والتحقق الحي',
   'open-owner-decision','publishState'),
@@ -161,7 +161,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV127:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v129')),
+  raw(f).includes('arumah-static-v130')),
  registryLazyFetch:(html.match(/data\/final-gap-analysis/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-gap-analysis'),
  textContentOnly:!html.includes('finalGapResultEl.innerHTML')&&
@@ -212,7 +212,7 @@ const rows=[
 const meta={phase:78,name:'Final Gap Analysis',schemaVersion:1,
  builtAt:new Date().toISOString(),
  declaration:'تحليل فجوات نهائي: ما الذي ما زال ناقصًا؟ كل فجوة معروفة مصنفة P0 حرجة وP1 مهمة جدًا وP2 مهمة وP3 تحسين، بعدّها من طبقتها المسجلة والمطلوب لسدها ومعيار دخولها وحالتها. لا فجوة مخفية ولا مملوءة بلا مصدر معتمد مراجع؛ العيوب الحرجة في الكود والبيانات صفر، والحرجي الوحيد بوابة الإصدار بتحقق صاحب العمل وأمره بالنشر. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.',
- publishState:{liveVersion:'v80',localServiceWorker:'v129',held:true,
+ publishState:{liveVersion:'v80',localServiceWorker:'v130',held:true,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'},
  inventory:{roots:roots.length,records,
   verses:Object.keys(quran.verses).length,quranMismatch:mismatch,

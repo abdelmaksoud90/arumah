@@ -173,7 +173,7 @@ check('samples twelve exact',meta.samples.length===12&&
 check('registry not fetched',!html.includes('data/rtl'));
 check('sw v102 lazy',['sw.js','assets/sw.js'].every(f=>{
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- return sw.includes('arumah-static-v129')&&!sw.includes('data/rtl');}));
+ return sw.includes('arumah-static-v130')&&!sw.includes('data/rtl');}));
 check('inventory baseline',meta.inventory.roots===9281&&
  meta.inventory.records===30194&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktbVerses===279&&

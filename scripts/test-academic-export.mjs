@@ -51,7 +51,7 @@ check('ui markers/lazy', ['academicExportView', 'academicExportBtn',
   html.split("fetch('data/academic-export/index.json')").length === 2);
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = fs.readFileSync(path.join(root, swFile), 'utf8');
-  check(swFile + ' v83 no precache', sw.includes('arumah-static-v129') &&
+  check(swFile + ' v83 no precache', sw.includes('arumah-static-v130') &&
     !sw.includes('data/academic-export'));
 }
 

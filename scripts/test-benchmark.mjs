@@ -73,7 +73,7 @@ check('view wiring',html.includes(
  html.includes('!benchmarkView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v109 no precache',sw.includes('arumah-static-v129')&&
+ check(f+' v109 no precache',sw.includes('arumah-static-v130')&&
   !/PRECACHE_URLS[\s\S]*?data\/benchmark/.test(sw));}
 check('summary homepage',meta.summary.homepageBytes===size('index.html')&&
  meta.summary.fetchedOnHomepage===false&&meta.summary.precached===false);

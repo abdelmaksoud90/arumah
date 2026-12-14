@@ -10,8 +10,8 @@ const html=raw('index.html');
 check('phase80',meta.phase===80&&meta.name==='Final Gate');
 check('final status',meta.finalStatus==='COMPLETE WITH DOCUMENTED LIMITATIONS'&&
  meta.statusReason.includes('بوابة إصدار'));
-check('held v80/v129',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v129'&&meta.publishState.held&&
+check('held v80/v130',meta.publishState.liveVersion==='v80'&&
+ meta.publishState.localServiceWorker==='v130'&&meta.publishState.held&&
  meta.publishState.syncEntries===217&&
  meta.publishState.githubHead==='7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
 check('inventory',meta.inventory.roots===9281&&
@@ -61,7 +61,7 @@ check('suites/runner',meta.summary.suites===suites.length&&
  meta.summary.runnerJobs===suites.length+2&&suites.length===78);
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v129 no precache',sw.includes('arumah-static-v129')&&
+ check(f+' v130 no precache',sw.includes('arumah-static-v130')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-gate/.test(sw));}
 check('index bytes',meta.inventory.indexBytes===Buffer.byteLength(html));
 check('limits declared',meta.limits.length===4);

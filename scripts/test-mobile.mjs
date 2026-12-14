@@ -40,7 +40,7 @@ check('apple icon 180',png('assets/apple-touch-icon.png').join('x')==='180x180'&
 const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
 const swA=fs.readFileSync(path.join(root,'assets/sw.js'),'utf8');
 check('sw v102 precache pwa',[sw,swA].every(s=>
- s.includes('arumah-static-v129')&&s.includes('assets/manifest.json')&&
+ s.includes('arumah-static-v130')&&s.includes('assets/manifest.json')&&
  s.includes('assets/icon-maskable-512.png')&&s.includes('assets/offline.html')&&
  !s.includes('data/mobile')));
 check('offline exists',fs.existsSync(path.join(root,'assets/offline.html')));

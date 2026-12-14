@@ -12,7 +12,7 @@ check('gold/coverage',inv.gold.correctDistinct===14529&&inv.gold.coveredDistinct
 check('summary',sum.rules===35&&sum.passing+sum.queued===35&&sum.criticalViolations===0&&sum.fixedInPhase===0&&meta.issues.length===sum.queued);
 for(const s of meta.sources)check('source hash '+s.path,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,s.path))).digest('hex')===s.sha256);
 check('ui lazy',['dataQualityView','dataQualityBtn','جودة البيانات',"fetch('data/data-quality/index.json')",'function dataQualityFilter','function openDataQuality'].every(m=>html.includes(m))&&html.split("fetch('data/data-quality/index.json')").length===2);
-for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');check(f+' v89 lazy',sw.includes('arumah-static-v129')&&!sw.includes('data/data-quality'));}
+for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');check(f+' v89 lazy',sw.includes('arumah-static-v130')&&!sw.includes('data/data-quality'));}
 /* independent recomputation */
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  raw=read('data/raw/quran-text-simple.json').quran,wordIndex=read('data/word-index.json'),

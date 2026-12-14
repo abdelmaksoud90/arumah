@@ -93,7 +93,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV126:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v129')),
+  raw(f).includes('arumah-static-v130')),
  registryLazyFetch:(html.match(/data\/final-regression/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-regression'),
  textContentOnly:!html.includes('finalRegressionResultEl.innerHTML')&&
@@ -143,7 +143,7 @@ const rows=[
  C('drift','الانحراف مقابل الحي مفسَّر',driftBytes,
   driftBytes>0&&markers.regressionRecordMatches,
   'الحي v80 صفحة 1,216,060 بايت وSW v80؛ المحلي '+localIndexBytes+
-  ' بايت وSW v129؛ الانحراف '+driftBytes+
+  ' بايت وSW v130؛ الانحراف '+driftBytes+
   ' بايت مفسَّر كله بعروض وطبقات المراحل 32–77 المحتجزة بلا نشر حتى تحقق المستخدم — لا انحراف سلوك غير مفسَّر وخطوط الأساس تثبت أن القديم لم ينكسر'),
  C('reachability','قابلية الوصول والواجهة',viewIds.length,
   navButtons===58&&viewIds.length===64&&
@@ -159,7 +159,7 @@ const rows=[
 const meta={phase:77,name:'Final Full Regression',schemaVersion:1,
  builtAt:new Date().toISOString(),
  declaration:'انحدار كامل نهائي: كل الاختبارات مرة أخيرة بالمشغّل الموحّد (الأجنحة كلها ثم المدقق ثم التغطية الرسمية)، وخطوط الأساس الذهبية معاد حسابها من البيانات والكود الحاليين، والانحراف المحلي مقابل الحي v80 مفسَّر كله بالطبقات المحتجزة بلا نشر. أي كسر أو فشل أو تذبذب فشل صريح لا يُخفى. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.',
- publishState:{liveVersion:'v80',localServiceWorker:'v129',held:true,
+ publishState:{liveVersion:'v80',localServiceWorker:'v130',held:true,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'},
  inventory:{roots:roots.length,records,
   verses:Object.keys(quran.verses).length,quranMismatch:mismatch,
@@ -179,7 +179,7 @@ const meta={phase:77,name:'Final Full Regression',schemaVersion:1,
   note:'الحي ما زال v80 قبل تحقق المستخدم والنشر؛ عرض الانحدار النهائي محلي محتجز'},
  local:{indexBytes:localIndexBytes,
   indexSha256:crypto.createHash('sha256').update(html).digest('hex'),
-  serviceWorker:'v129',navButtons,views:viewIds.length,dataLayers,
+  serviceWorker:'v130',navButtons,views:viewIds.length,dataLayers,
   driftBytes,
   driftExplanation:'الفرق كله عروض وطبقات المراحل 32–77 المحتجزة محليًا بلا نشر؛ خطوط الأساس الذهبية تثبت أن القديم لم ينكسر'},
  summary:{areas:rows.length,passed:rows.filter(c=>c.pass).length,

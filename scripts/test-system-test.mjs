@@ -69,7 +69,7 @@ check('ui lazy',html.includes('id="systemTestView"')&&
  html.includes('systemTestView.hidden = view !== systemTestView'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v129')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v130')&&
   !/PRECACHE_URLS[\s\S]*?data\/system-test/.test(sw));}
 check('limits declared',meta.limits.length===4&&
  meta.declaration.includes('الفحص البصري'));
