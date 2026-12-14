@@ -3,7 +3,7 @@
   "phase": 69,
   "name": "Code Cleanup",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T16:29:34.237Z",
+  "builtAt": "2026-12-14T19:22:22.725Z",
   "declaration": "تنظيف كود مقيس بلا تغيير سلوك: حُذف المثبت فقط بالمسح — 5 استيرادات غير مستخدمة و10 ثوابت علوية ميتة (701 بايت) — وبقي التكرار والمنطق المتكرر والتسمية المكررة النطاق معلنة بلا دمج مخاطِر. تشغيل كامل قبل التنظيف 68/68 وبعده بالمشغّل الموحّد. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "v80",
@@ -126,13 +126,14 @@
    "deadConsts": [],
    "unusedFunctions": 0,
    "unusedVars": 0,
-   "functions": 722,
+   "functions": 726,
    "consoleInPage": 0,
    "todoMarkers": 0,
    "debuggerStmts": 0,
    "scriptMarkers": 0,
-   "scriptsConsole": 642,
+   "scriptsConsole": 643,
    "importSources": [
+    "./lib-meanings.mjs",
     "./root-variants.mjs",
     "./strict-weights.mjs",
     "node:child_process",
@@ -146,7 +147,7 @@
    ],
    "externalDependencies": 0,
    "packageJson": false,
-   "dupLongLinesAcrossFiles": 1138,
+   "dupLongLinesAcrossFiles": 1139,
    "dupLongLinesInPage": 138,
    "dupExtraCopiesInPage": 262,
    "dupSelectors": [
@@ -201,6 +202,10 @@
      "count": 2
     },
     {
+     "name": "walk",
+     "count": 2
+    },
+    {
      "name": "fill",
      "count": 2
     }
@@ -215,14 +220,14 @@
     "label": "Dead code — كود ميت",
     "count": 10,
     "pass": true,
-    "evidence": "حُذفت 10 ثوابت/متغيرات علوية ميتة مثبتة بالمسح (ظهور واحد في ملفها) من البناة؛ بعد التنظيف ميت علوي 0، ودوال صفحة غير مستخدمة 0 من 722، ومتغيرات صفحة غير مستخدمة 0"
+    "evidence": "حُذفت 10 ثوابت/متغيرات علوية ميتة مثبتة بالمسح (ظهور واحد في ملفها) من البناة؛ بعد التنظيف ميت علوي 0، ودوال صفحة غير مستخدمة 0 من 726، ومتغيرات صفحة غير مستخدمة 0"
    },
    {
     "id": "duplicate-code",
     "label": "Duplicate code — كود مكرر",
-    "count": 1138,
+    "count": 1139,
     "pass": true,
-    "evidence": "أسطر طويلة مكررة عبر الملفات 1138 أغلبها نصوص عربية مشتركة بين البناة والصفحة، وداخل الصفحة 138 سطرًا مكررًا (262 نسخة زائدة) ومحددات CSS مكررة 10؛ لم تُوحَّد لأنها نصوص معلنة أو قواعد متعاقبة مقصودة، وتوحيدها إعادة هيكلة مخاطِرة بلا مكسب سلوكي"
+    "evidence": "أسطر طويلة مكررة عبر الملفات 1139 أغلبها نصوص عربية مشتركة بين البناة والصفحة، وداخل الصفحة 138 سطرًا مكررًا (262 نسخة زائدة) ومحددات CSS مكررة 10؛ لم تُوحَّد لأنها نصوص معلنة أو قواعد متعاقبة مقصودة، وتوحيدها إعادة هيكلة مخاطِرة بلا مكسب سلوكي"
    },
    {
     "id": "unused-imports",
@@ -236,7 +241,7 @@
     "label": "Unused dependencies — اعتماديات غير مستخدمة",
     "count": 0,
     "pass": true,
-    "evidence": "لا package.json ولا اعتماديات خارجية: مصادر الاستيراد ./root-variants.mjs، ./strict-weights.mjs، node:child_process، node:crypto، node:fs، node:path، node:perf_hooks، node:url، node:vm، node:zlib فقط (node:* ووحدتان محليتان)"
+    "evidence": "لا package.json ولا اعتماديات خارجية: مصادر الاستيراد ./lib-meanings.mjs، ./root-variants.mjs، ./strict-weights.mjs، node:child_process، node:crypto، node:fs، node:path، node:perf_hooks، node:url، node:vm، node:zlib فقط (node:* ووحدتان محليتان)"
    },
    {
     "id": "temporary-code",
@@ -250,14 +255,14 @@
     "label": "Debug logs — أسطر تصحيح",
     "count": 0,
     "pass": true,
-    "evidence": "console في الصفحة 0؛ وفي السكربتات 642 وهي مخرجات CLI مقصودة للبناة والاختبارات لا أسطر تصحيح منسية، فلم تُحذف"
+    "evidence": "console في الصفحة 0؛ وفي السكربتات 643 وهي مخرجات CLI مقصودة للبناة والاختبارات لا أسطر تصحيح منسية، فلم تُحذف"
    },
    {
     "id": "bad-naming",
     "label": "Bad naming — تسمية",
-    "count": 3,
+    "count": 4,
     "pass": true,
-    "evidence": "أسماء دوال مكررة 3 في نطاقات متداخلة منفصلة (countLabel، start، fill) لا تصادم عام؛ لم تُعَد تسميتها لأن لا لبس تنفيذيًا وإعادة التسمية مخاطرة بلا مكسب"
+    "evidence": "أسماء دوال مكررة 4 في نطاقات متداخلة منفصلة (countLabel، start، walk، fill) لا تصادم عام؛ لم تُعَد تسميتها لأن لا لبس تنفيذيًا وإعادة التسمية مخاطرة بلا مكسب"
    },
    {
     "id": "repeated-logic",
@@ -348,7 +353,7 @@
     "methodologyView"
    ],
    "navButtons": 58,
-   "dataLayers": 70,
+   "dataLayers": 71,
    "layers": [
     "academic-export",
     "accessibility",
@@ -398,6 +403,7 @@
     "knowledge-graph",
     "lexical",
     "lexicons",
+    "meanings",
     "missing-data",
     "mobile",
     "nlp",
@@ -423,8 +429,8 @@
    ]
   },
   "local": {
-   "indexBytes": 1696166,
-   "indexSha256": "25b4610f05d44b494940f75ace53ddac688318a8407850cd466acd6476978248"
+   "indexBytes": 1699813,
+   "indexSha256": "e5977a66fd7c4508b6e2f9ba49a3497762add3a19e7ffca987b97a41bbf00003"
   },
   "limits": [
    "الحذف مقصور على المثبت بالمسح النصي: استيراد صفر الاستخدام وثابت علوي ظهوره واحد؛ لا حذف بتخمين",

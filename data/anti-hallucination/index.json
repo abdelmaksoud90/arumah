@@ -3,7 +3,7 @@
   "phase": 36,
   "name": "AI ANTI-HALLUCINATION",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T16:19:19.246Z",
+  "builtAt": "2026-12-14T19:22:10.150Z",
   "declaration": "منع هلوسة حتمي بلا نموذج توليدي: ممنوع اختراع جذر أو معنى أو مصدر أو استشهاد أو آية أو حديث أو صفحة أو تكرار؛ عند غياب البيانات UNKNOWN / INSUFFICIENT EVIDENCE — «لا توجد بيانات موثقة كافية.» لا دليل مسجل.",
   "method": "تحقق من ادعاء منظم ضد طبقات مسجلة فقط (جذور/معانٍ/فهرس كلمات/مصحف حرفي/أوزان/كتب تسعة) + حارس إجابة مساعد يحجب غير المستوفي + تدقيق استشهادات على أسطح المساعد والتصدير والواجهة.",
   "unknownLabel": "UNKNOWN / INSUFFICIENT EVIDENCE — لا توجد بيانات موثقة كافية. لا دليل مسجل",
@@ -379,8 +379,8 @@
    "roots": 9281,
    "records": 30194,
    "verses": 6236,
-   "meanings": 517,
-   "senses": 607,
+   "meanings": 9016,
+   "senses": 9106,
    "evidence": 82427,
    "patterns": 41,
    "books": 9,
@@ -422,8 +422,8 @@
     "sha256": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
    },
    {
-    "path": "data/meanings.json",
-    "sha256": "c5fd83e4c06582490edad4fa2f44a1c1b88f505a7fb140f7325c6bb58a678adc"
+    "path": "data/meanings/index.json",
+    "sha256": "37bd225f19a699766e2631f5deae42c195a50526581fdb269021326209a5b42a"
    },
    {
     "path": "data/patterns.json",
@@ -439,15 +439,15 @@
    },
    {
     "path": "data/grounded-assistant/index.json",
-    "sha256": "a649c23e9129652d53851273dcfe7cdd4e76c7fc5d4f603bc3e4c6b20fc7b502"
+    "sha256": "22c3746b3869c4fdfd4f6b008a8a2f4d29285a81bb25f20c8d594df85f433b57"
    },
    {
     "path": "data/academic-export/index.json",
-    "sha256": "539dc1291d969e68a9ce7c3d264a7787df5710cd6f3ba31a4bdaca1e1679538b"
+    "sha256": "3753fe5ceba493f000f386d1a7f0918dc746e59691e28d41348b5001231eaaef"
    },
    {
     "path": "data/evidence/index.json",
-    "sha256": "6b7ebc03440498c200738932f5f7d8f11c091574a3603965f80476e89446e228"
+    "sha256": "adf722db0771479247bbae3bcf20435c2fa2b3990c2116032f91c18e508777d2"
    }
   ]
  }
