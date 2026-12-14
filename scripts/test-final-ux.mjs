@@ -1,6 +1,7 @@
 /* Phase 73 — اختبار فحص تجربة الاستخدام النهائي: إعادة حساب
    مستقلة من الصفحة والسجلات، بلا ثقة برقم في السجل وحده. */
 import fs from 'node:fs'; import path from 'node:path';
+import { meaningsRawText } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const raw=p=>fs.readFileSync(path.join(root,p),'utf8');
@@ -32,8 +33,8 @@ check('nav 54 groups 2/9/6/4/7/26',
 check('views 62 hidden 61',viewIds.length===64&&
  count(html,/<section[^>]*\bid="\w+View" hidden/g)===64&&
  viewIds.includes('finalUxView'));
-check('ids 753 no duplicates',ids.length===767&&
- new Set(ids).size===767&&meta.summary.duplicateIds===0);
+check('ids 753 no duplicates',ids.length===768&&
+ new Set(ids).size===768&&meta.summary.duplicateIds===0);
 check('aria-live 110',count(html,/aria-live="polite"/g)===116&&
  meta.summary.ariaLive===116);
 check('status/error 53/53',
@@ -69,7 +70,7 @@ check('registry lazy not precached',
  (html.match(/data\/final-ux/g)||[]).length===1&&
  !raw('sw.js').includes('data/final-ux'));
 for(const f of ['sw.js','assets/sw.js'])
- check(f+' v122',raw(f).includes('arumah-static-v132'));
+ check(f+' v122',raw(f).includes('arumah-static-v134'));
 check('index size matches',meta.local.indexBytes===Buffer.byteLength(html));
 check('gold/coverage unchanged',meta.inventory.goldCorrect===14529&&
  meta.inventory.goldCovered===14544&&meta.inventory.wrong===12&&
@@ -79,7 +80,7 @@ check('quran 6236/279/728',meta.inventory.verses===6236&&
  meta.inventory.alm===728);
 const wi=read('data/word-index.json');
 check('controls',wi['كتاب']==='ك-ت-ب'&&wi['يبكون']==='ب-ك-و'&&!wi['كمبيوتر']);
-check('sal untouched',raw('data/meanings.json')
+check('sal untouched',meaningsRawText()
  .includes('السؤال: طلبُ الشيءِ أو الخبر'));
 check('limits declared',meta.limits.length===4);
 console.log('final-ux '+(n-fails)+'/'+n);

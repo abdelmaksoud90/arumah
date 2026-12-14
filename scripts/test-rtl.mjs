@@ -2,6 +2,7 @@
    index.html; physical declarations zero; logical/bidi markers;
    applyBidi + corpusTable executed with a minimal DOM; controls. */
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 let passed=0,total=0;const lines=[];
@@ -12,7 +13,7 @@ const css=(html.match(/<style[^>]*>([\s\S]*?)<\/style>/)||[])[1];
 const body=(html.match(/<body>([\s\S]*?)<script>/)||[])[1]||'';
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  wordIndex=read('data/word-index.json'),
- meaningsArr=read('data/meanings.json').meanings;
+ meaningsArr=loadMeaningsData().meanings;
 const count=(re,s=html)=>(s.match(re)||[]).length;
 check('meta phase52',meta.phase===52&&meta.name==='RTL System');
 check('held v80/v101',meta.publishState.liveVersion==='v80'&&
@@ -173,12 +174,12 @@ check('samples twelve exact',meta.samples.length===12&&
 check('registry not fetched',!html.includes('data/rtl'));
 check('sw v102 lazy',['sw.js','assets/sw.js'].every(f=>{
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- return sw.includes('arumah-static-v132')&&!sw.includes('data/rtl');}));
+ return sw.includes('arumah-static-v134')&&!sw.includes('data/rtl');}));
 check('inventory baseline',meta.inventory.roots===9281&&
  meta.inventory.records===30194&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktbVerses===279&&
  meta.inventory.elmVerses===728&&meta.inventory.coveragePct===98.53&&
- meta.inventory.meanings===517&&meta.inventory.senses===607&&
+ meta.inventory.meanings===9016&&meta.inventory.senses===9106&&
  meta.inventory.evidence===82427&&meta.inventory.patterns===41);
 check('gold unchanged',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&

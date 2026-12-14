@@ -2,6 +2,7 @@
    over declared cases; only exact duplicate is safe in staging,
    nothing applied to published data. */
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 let passed=0,failed=0;
@@ -10,13 +11,13 @@ const meta=read('data/data-repair/index.json').meta;
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  wordIndex=read('data/word-index.json'),
- meaningsArr=read('data/meanings.json').meanings,
+ meaningsArr=loadMeaningsData().meanings,
  patterns=read('data/patterns.json'),
  quality=read('data/data-quality/index.json').meta;
 check('meta',meta.phase===46&&meta.schemaVersion===1&&
  meta.name==='DATA REPAIR ENGINE');
 check('summary',meta.summary.categories===6&&meta.summary.scans===11&&
- meta.summary.scanChecked===160716&&
+ meta.summary.scanChecked===169215&&
  meta.summary.criticalViolations===0&&meta.summary.qualityIssues===16&&
  meta.summary.proposals===16&&meta.summary.queued===16&&
  meta.summary.appliedToPublishedData===0&&
@@ -33,7 +34,7 @@ check('inventory',meta.inventory.roots===9281&&
  meta.inventory.records===30194&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktbVerses===279&&
  meta.inventory.elmVerses===728&&meta.inventory.coveragePct===98.53&&
- meta.inventory.meanings===517&&meta.inventory.senses===607&&
+ meta.inventory.meanings===9016&&meta.inventory.senses===9106&&
  meta.inventory.evidence===82427&&meta.inventory.patterns===41&&
  meta.inventory.qualityIssues===16);
 check('gold',meta.inventory.gold.correct===14529&&
@@ -76,7 +77,7 @@ check('pattern relations',matrix.length===2975&&
  matrix.length-new Set(matrix.map(x=>x.root+'|'+x.pattern)).size===0);
 check('word index orphans 0',Object.keys(wordIndex).length===13988&&
  Object.values(wordIndex).every(r=>rootHyph.has(r)));
-check('meanings orphans 0',meaningsArr.length===507&&
+check('meanings orphans 0',meaningsArr.length===9006&&
  meaningsArr.every(m=>rootHyph.has(m.root)&&m.summary.trim())&&
  meaningsArr.length-new Set(meaningsArr.map(m=>m.root)).size===0);
 const kindLen={'ثلاثي':3,'رباعي':4,'خماسي':5};
@@ -91,7 +92,7 @@ check('ui lazy',['dataRepairView','dataRepairBtn',
  html.split("fetch('data/data-repair/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v95 lazy',sw.includes('arumah-static-v132')&&
+ check(f+' v95 lazy',sw.includes('arumah-static-v134')&&
   !sw.includes('data/data-repair'));}
 const raw=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));

@@ -2,6 +2,7 @@
    from index.html CSS; exact token values; dark parity; no targeted
    literal outside token definitions; controls; held local. */
 import fs from 'node:fs'; import path from 'node:path';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 let passed=0,total=0;const lines=[];
@@ -10,7 +11,7 @@ const meta=read('data/design-system/index.json').meta;
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  wordIndex=read('data/word-index.json'),
- meaningsArr=read('data/meanings.json').meanings;
+ meaningsArr=loadMeaningsData().meanings;
 check('meta phase51',meta.phase===51&&meta.name==='Design System');
 check('held v80/v100',meta.publishState.liveVersion==='v80'&&
  meta.publishState.localServiceWorker==='v100'&&
@@ -57,7 +58,7 @@ check('summary exact',meta.summary.tokens===56&&
  meta.summary.colorTokens===21&&meta.summary.darkParity===21&&
  meta.summary.undefinedVars===0&&
  meta.summary.hardcodedHexOutsideTokens===0&&
- meta.summary.cssClasses===386&&meta.summary.componentGroups===12&&
+ meta.summary.cssClasses===389&&meta.summary.componentGroups===12&&
  meta.summary.newNavButtons===0&&meta.summary.fetchedOnHomepage===false&&
  meta.summary.precached===false);
 /* إعادة عدّ الاستعمالات */
@@ -84,7 +85,7 @@ check('no targeted literals outside tokens',
 /* المكونات إعادة حساب */
 const classes=[...new Set([...css.matchAll(/\.([A-Za-z][\w-]*)/g)]
  .map(m=>m[1]))].sort();
-check('css classes recorded 386 current exact',meta.summary.cssClasses===386&&classes.length===386);
+check('css classes recorded 389 current exact',meta.summary.cssClasses===389&&classes.length===389);
 const defs={cards:c=>c.endsWith('-card'),buttons:c=>c.endsWith('-btn'),
  forms:c=>c.endsWith('-form')||c.endsWith('-input'),
  tables:c=>c.includes('table'),
@@ -105,14 +106,14 @@ check('element rules present',meta.elementRules.button>0&&
 check('registry not fetched',!html.includes('data/design-system'));
 check('sw v100 lazy',['sw.js','assets/sw.js'].every(f=>{
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- return sw.includes('arumah-static-v132')&&!sw.includes('data/design-system');}));
+ return sw.includes('arumah-static-v134')&&!sw.includes('data/design-system');}));
 check('dark rtl viewport',html.includes('<html lang="ar" dir="rtl">')&&
  /<meta name="viewport" content="width=device-width/.test(html));
 check('inventory baseline',meta.inventory.roots===9281&&
  meta.inventory.records===30194&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktbVerses===279&&
  meta.inventory.elmVerses===728&&meta.inventory.coveragePct===98.53&&
- meta.inventory.meanings===517&&meta.inventory.senses===607&&
+ meta.inventory.meanings===9016&&meta.inventory.senses===9106&&
  meta.inventory.evidence===82427&&meta.inventory.patterns===41);
 check('gold unchanged',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&

@@ -135,7 +135,7 @@ check('UI button+view+lazy fetch',
   html.includes('function renderSyntax'));
 check('SW v77 both, syntax not precached', ['sw.js', 'assets/sw.js'].every((f) => {
   const sw = fs.readFileSync(path.join(root, f), 'utf8');
-  return sw.includes('arumah-static-v132') && !sw.includes('data/syntax');
+  return sw.includes('arumah-static-v134') && !sw.includes('data/syntax');
 }));
 check('homepage does not preload syntax', !html.includes('rel="preload" href="data/syntax'));
 

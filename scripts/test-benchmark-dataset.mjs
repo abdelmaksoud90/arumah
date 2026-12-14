@@ -97,7 +97,7 @@ check('view wiring',html.includes(
  html.includes('!benchmarkDatasetView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v110 no precache',sw.includes('arumah-static-v132')&&
+ check(f+' v110 no precache',sw.includes('arumah-static-v134')&&
   !/PRECACHE_URLS[\s\S]*?data\/benchmark-dataset/.test(sw));}
 check('summary exact',meta.summary.homepageBytes===size('index.html')&&
  meta.summary.navButtons===

@@ -1,5 +1,6 @@
 /* Phase 78 test: final gap analysis P0-P3 recomputed. */
 import fs from 'node:fs'; import path from 'node:path';
+import { meaningsRawText } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const raw=p=>fs.readFileSync(path.join(root,p),'utf8');
@@ -58,7 +59,7 @@ check('quran verbatim',Object.entries(quran.verses)
  quran.byRoot['ك-ت-ب'].length===279&&quran.byRoot['ع-ل-م'].length===728);
 check('controls',wi['كتاب']==='ك-ت-ب'&&wi['يبكون']==='ب-ك-و'&&
  !wi['كمبيوتر']&&wi['منا']==='م-ن-ن');
-check('sal verbatim',raw('data/meanings.json')
+check('sal verbatim',meaningsRawText()
  .includes('السؤال: طلبُ الشيءِ أو الخبر'));
 check('ui lazy view',html.includes('id="finalGapView"')&&
  html.includes('id="finalGapBtn"')&&
@@ -69,7 +70,7 @@ check('view wiring',html.includes(
  html.includes('!finalGapView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v128 no precache',sw.includes('arumah-static-v132')&&
+ check(f+' v128 no precache',sw.includes('arumah-static-v134')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-gap-analysis/.test(sw));}
 check('markers all',Object.values(meta.markers).every(Boolean));
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
@@ -78,14 +79,14 @@ const suites=fs.readdirSync(path.join(root,'scripts'))
  .filter(f=>/^test-.*\.mjs$/.test(f));
 check('nav57 views63 ids760 suites77',
  meta.summary.navButtons===58&&meta.summary.views===64&&
- meta.summary.ids===767&&ids.length===767&&
- new Set(ids).size===767&&viewIds.length===64&&
+ meta.summary.ids===768&&ids.length===768&&
+ new Set(ids).size===768&&viewIds.length===64&&
  JSON.stringify(meta.summary.groupCounts)==='[2,9,6,4,7,30]'&&
  suites.length===78&&meta.summary.suites===78&&
  meta.summary.runnerJobs===80);
-check('layers 68',meta.summary.dataLayers===70&&
+check('layers 68',meta.summary.dataLayers===71&&
  fs.readdirSync(path.join(root,'data'),{withFileTypes:true})
-  .filter(d=>d.isDirectory()&&d.name!=='raw').length===70);
+  .filter(d=>d.isDirectory()&&d.name!=='raw').length===71);
 check('limits declared',meta.limits.length===4);
 check('sources exist',meta.sources.every(s=>
  fs.existsSync(path.join(root,s))));

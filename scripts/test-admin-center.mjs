@@ -1,6 +1,7 @@
 /* Phase 44 test: independent recomputation of admin counts from
    source layer metas, explicit-empty honesty, UI core behavior. */
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 let passed=0,failed=0;
@@ -16,7 +17,7 @@ const quality=read('data/data-quality/index.json').meta,
  lineage=read('data/data-lineage/index.json').meta,
  roots=read('data/roots.json'),quran=read('data/quran.json'),
  wordIndex=read('data/word-index.json'),
- meanings=read('data/meanings.json').meanings;
+ meanings=loadMeaningsData().meanings;
 check('meta',meta.phase===44&&meta.schemaVersion===1&&meta.name==='ADMIN CENTER');
 check('summary',meta.summary.sections===16&&meta.summary.recorded===13&&
  meta.summary.explicitEmpty===2&&meta.summary.localOnly===1&&
@@ -38,8 +39,8 @@ check('counts recomputed',meta.summary.reviewTotal===review.summary.total&&
 check('inventory',meta.inventory.roots===9281&&meta.inventory.records===30194&&
  meta.inventory.verses===6236&&meta.inventory.quranMismatch===0&&
  meta.inventory.ktbVerses===279&&meta.inventory.elmVerses===728&&
- meta.inventory.coveragePct===98.53&&meta.inventory.meanings===517&&
- meta.inventory.senses===607&&meta.inventory.evidence===82427&&
+ meta.inventory.coveragePct===98.53&&meta.inventory.meanings===9016&&
+ meta.inventory.senses===9106&&meta.inventory.evidence===82427&&
  meta.inventory.patterns===41);
 check('gold',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
@@ -76,7 +77,7 @@ check('ui lazy',['adminCenterView','adminCenterBtn','مركز الإدارة',
  'arumah-admin-audit-v1'].every(m=>html.includes(m))&&
  html.split("fetch('data/admin-center/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v93 lazy',sw.includes('arumah-static-v132')&&!sw.includes('data/admin-center'));}
+ check(f+' v93 lazy',sw.includes('arumah-static-v134')&&!sw.includes('data/admin-center'));}
 const raw=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))if(rawMap.get(r)!==t)mismatch++;

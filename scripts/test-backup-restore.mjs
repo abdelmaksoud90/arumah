@@ -3,6 +3,7 @@
    semantics, no deletion, held local. */
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm';
 import crypto from 'node:crypto';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const shaBuf=b=>crypto.createHash('sha256').update(b).digest('hex');
@@ -12,7 +13,7 @@ const meta=read('data/backup-restore/index.json').meta;
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  wordIndex=read('data/word-index.json'),
- meaningsArr=read('data/meanings.json').meanings;
+ meaningsArr=loadMeaningsData().meanings;
 check('meta',meta.phase===47&&meta.schemaVersion===1&&
  meta.name==='BACKUP / RESTORE');
 check('summary',meta.summary.snapshotFiles===meta.snapshot.entries.length&&
@@ -86,7 +87,7 @@ check('ui lazy',['backupRestoreView','backupRestoreBtn',
  html.split("fetch('data/backup-restore/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v96 lazy',sw.includes('arumah-static-v132')&&
+ check(f+' v96 lazy',sw.includes('arumah-static-v134')&&
   !sw.includes('data/backup-restore'));}
 const raw=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));

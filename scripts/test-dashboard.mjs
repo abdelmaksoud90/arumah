@@ -1,6 +1,7 @@
 /* Phase 48 test: dashboard indicators recomputed independently
    from recorded layers, core cases, UI lazy markers, controls. */
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 let passed=0,total=0;const lines=[];
@@ -23,7 +24,7 @@ const roots=read('data/roots.json'),quran=read('data/quran.json'),
  lineage=read('data/data-lineage/index.json').meta,
  versioned=read('data/versioned-data/index.json').meta,
  backup=read('data/backup-restore/index.json').meta,
- meaningsArr=read('data/meanings.json').meanings;
+ meaningsArr=loadMeaningsData().meanings;
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 check('meta phase48',meta.phase===48&&meta.name==='DASHBOARD');
 const byId=Object.fromEntries(meta.indicators.map(x=>[x.id,x]));
@@ -49,8 +50,8 @@ check('master prompt eleven present',
 check('summary exact',meta.summary.indicators===18&&meta.summary.groups===4&&
  meta.summary.roots===9281&&meta.summary.records===30194&&
  meta.summary.evidence===82427&&meta.summary.coveragePct===98.53&&
- meta.summary.completenessAverage===37.48&&
- meta.summary.qualityScore===85.6&&meta.summary.conflicts===234&&
+ meta.summary.completenessAverage===47.52&&
+ meta.summary.qualityScore===89.48&&meta.summary.conflicts===234&&
  meta.summary.conflictsResolved===0&&meta.summary.pendingReviews===291&&
  meta.summary.withSource===18&&meta.summary.backend===false&&
  meta.summary.accounts===false);
@@ -69,7 +70,7 @@ check('inventory baseline',meta.inventory.roots===9281&&
  meta.inventory.records===30194&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktbVerses===279&&
  meta.inventory.elmVerses===728&&meta.inventory.coveragePct===98.53&&
- meta.inventory.meanings===517&&meta.inventory.senses===607&&
+ meta.inventory.meanings===9016&&meta.inventory.senses===9106&&
  meta.inventory.evidence===82427&&meta.inventory.patterns===41);
 check('gold unchanged',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
@@ -92,7 +93,7 @@ check('ui lazy markers',['dashboardView','dashboardBtn','dashboardGroup',
  html.split("fetch('data/dashboard/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v97 lazy',sw.includes('arumah-static-v132')&&
+ check(f+' v97 lazy',sw.includes('arumah-static-v134')&&
   !sw.includes('data/dashboard'));}
 const a=html.indexOf('/* DASHBOARD-CORE-START */'),
  b=html.indexOf('/* DASHBOARD-CORE-END */');

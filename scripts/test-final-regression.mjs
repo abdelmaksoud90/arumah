@@ -1,6 +1,7 @@
 /* Phase 77 test: final full regression baselines/runner recomputed. */
 import fs from 'node:fs'; import path from 'node:path';
 import crypto from 'node:crypto';
+import { loadMeaningsData, meaningsRawText } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const raw=p=>fs.readFileSync(path.join(root,p),'utf8');
@@ -29,7 +30,7 @@ check('baselines 24/24',meta.baselines.length===24&&
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  lexical=read('data/lexical/index.json').meta,
  coverage=read('data/analyzer-coverage.json').summary,
- meanings=read('data/meanings.json'),wi=read('data/word-index.json');
+ meanings=loadMeaningsData(),wi=read('data/word-index.json');
 const rawQ=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(rawQ.map(x=>[x.chapter+':'+x.verse,x.text]));
 const byId=Object.fromEntries(meta.baselines.map(b=>[b.id,b]));
@@ -53,7 +54,7 @@ check('meaning baselines recomputed',
  byId['word-index'].actual===Object.keys(wi).length);
 check('controls',wi['كتاب']==='ك-ت-ب'&&wi['يبكون']==='ب-ك-و'&&
  !wi['كمبيوتر']&&wi['منا']==='م-ن-ن');
-check('sal verbatim',raw('data/meanings.json')
+check('sal verbatim',meaningsRawText()
  .includes('السؤال: طلبُ الشيءِ أو الخبر'));
 const suites=fs.readdirSync(path.join(root,'scripts'))
  .filter(f=>/^test-.*\.mjs$/.test(f)).sort();
@@ -87,18 +88,18 @@ check('view wiring',html.includes(
  html.includes('!finalRegressionView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v128 no precache',sw.includes('arumah-static-v132')&&
+ check(f+' v128 no precache',sw.includes('arumah-static-v134')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-regression/.test(sw));}
 check('markers all',Object.values(meta.markers).every(Boolean));
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 const viewIds=[...html.matchAll(/<section[^>]*\bid="(\w+View)"/g)].map(m=>m[1]);
 check('nav57 views63 ids760',meta.summary.navButtons===58&&
- meta.summary.views===64&&meta.summary.ids===767&&
- ids.length===767&&new Set(ids).size===767&&viewIds.length===64&&
+ meta.summary.views===64&&meta.summary.ids===768&&
+ ids.length===768&&new Set(ids).size===768&&viewIds.length===64&&
  JSON.stringify(meta.summary.groupCounts)==='[2,9,6,4,7,30]');
-check('layers 68',meta.summary.dataLayers===70&&
+check('layers 68',meta.summary.dataLayers===71&&
  fs.readdirSync(path.join(root,'data'),{withFileTypes:true})
-  .filter(d=>d.isDirectory()&&d.name!=='raw').length===70);
+  .filter(d=>d.isDirectory()&&d.name!=='raw').length===71);
 check('limits declared',meta.limits.length===4);
 check('sources exist',meta.sources.every(s=>
  fs.existsSync(path.join(root,s))));

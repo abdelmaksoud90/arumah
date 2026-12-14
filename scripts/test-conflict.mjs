@@ -1,5 +1,6 @@
 /* Phase 40 test: independent recomputation from comparison shards. */
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import vm from 'node:vm';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 let passed=0,failed=0;
@@ -18,7 +19,7 @@ for(const[p,h]of Object.entries(meta.sourceHashes))
  check('source hash '+p,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex')===h);
 check('ui lazy',['conflictView','conflictBtn','نظام التعارضات','تعارضات هذا الجذر',"fetch('data/conflict/index.json')",'function conflictFilter','function openConflict','function loadRootConflicts'].every(m=>html.includes(m))&&html.split("fetch('data/conflict/index.json')").length===3);
 for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v89 lazy',sw.includes('arumah-static-v132')&&!sw.includes('data/conflict'));}
+ check(f+' v89 lazy',sw.includes('arumah-static-v134')&&!sw.includes('data/conflict'));}
 /* independent recomputation */
 const shards=fs.readdirSync(path.join(root,'data/comparison')).filter(f=>f.endsWith('.json')&&f!=='index.json')
  .flatMap(f=>read(path.join('data/comparison',f)).roots||[]);
@@ -32,7 +33,7 @@ check('apparent definitions verbatim sides',cs.filter(c=>c.type==='apparent-defi
 check('bkw variant present',cs.some(c=>c.root==='ب-ك-و'&&c.type==='variant-dispute'));
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  raw=read('data/raw/quran-text-simple.json').quran,wordIndex=read('data/word-index.json'),
- meanings=read('data/meanings.json').meanings;
+ meanings=loadMeaningsData().meanings;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))if(rawMap.get(r)!==t)mismatch++;
 check('quran verbatim',mismatch===0&&Object.keys(quran.verses).length===6236&&quran.byRoot['ك-ت-ب'].length===279&&quran.byRoot['ع-ل-م'].length===728);

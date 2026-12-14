@@ -1,22 +1,23 @@
 /* Phase 36 test — adversarial prompts + structured claims recomputed. */
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import crypto from 'node:crypto';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 let passed=0,failed=0;const check=(n,ok)=>{if(ok)passed++;else{failed++;console.error('✗ '+n)}};
 const meta=read('data/anti-hallucination/index.json').meta,inv=meta.inventory;
-const roots=read('data/roots.json'),meanings=read('data/meanings.json').meanings,
+const roots=read('data/roots.json'),meanings=loadMeaningsData().meanings,
  patterns=read('data/patterns.json').patterns,quran=read('data/quran.json'),
  raw=read('data/raw/quran-text-simple.json').quran,wordIndex=read('data/word-index.json'),
  books=read('data/academic-export/index.json').meta.books,
  assistantMeta=read('data/grounded-assistant/index.json').meta;
 check('meta',meta.phase===36&&meta.forbidden.length===8&&meta.claimTypes.length===10&&meta.adversarialPrompts.length===12&&meta.claimCases.length===17&&meta.auditSurfaces.length===3);
-check('inventory',inv.roots===9281&&inv.records===30194&&inv.verses===6236&&inv.meanings===517&&inv.senses===607&&inv.evidence===82427&&inv.patterns===41&&inv.books===9&&inv.booksWithPage===0&&inv.hadithRecords===0&&inv.generativeInference===0);
+check('inventory',inv.roots===9281&&inv.records===30194&&inv.verses===6236&&inv.meanings===9016&&inv.senses===9106&&inv.evidence===82427&&inv.patterns===41&&inv.books===9&&inv.booksWithPage===0&&inv.hadithRecords===0&&inv.generativeInference===0);
 check('quran controls',inv.quranMismatch===0&&inv.ktbVerses===279&&inv.elmVerses===728&&quran.verses['2:2']===raw.find(x=>x.chapter===2&&x.verse===2).text);
 check('gold/coverage',inv.gold.correctDistinct===14529&&inv.gold.coveredDistinct===14544&&inv.gold.wrongDistinct===12&&inv.gold.wrongTokens===27&&inv.coveragePct===98.53);
 for(const s of meta.sources)check('source hash '+s.path,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,s.path))).digest('hex')===s.sha256);
 check('ui lazy',['antiHallucinationView','antiHallucinationBtn','منع الهلوسة والتحقق من الادعاءات',"fetch('data/anti-hallucination/index.json')",'UNKNOWN / INSUFFICIENT EVIDENCE','antiHallucinationGuardAnswer(ans)'].every(m=>html.includes(m))&&html.split("fetch('data/anti-hallucination/index.json')").length===2);
-for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');check(f+' v89 lazy',sw.includes('arumah-static-v132')&&!sw.includes('data/anti-hallucination'));}
+for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');check(f+' v89 lazy',sw.includes('arumah-static-v134')&&!sw.includes('data/anti-hallucination'));}
 const a=html.indexOf('/* ASSISTANT-CORE-START */'),b=html.indexOf('/* ANTI-HALLUCINATION-CORE-END */');
 check('core markers',a>=0&&b>a);
 const ctx={console};vm.createContext(ctx);

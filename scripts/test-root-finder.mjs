@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import vm from 'node:vm';
+import { loadMeaningsData, meaningsSha } from './lib-meanings.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
@@ -18,7 +19,7 @@ const quran = read('data/quran.json');
 const wordIndex = read('data/word-index.json');
 const roots = read('data/roots.json');
 const lemmaMap = read('data/analyzer-lemmas.json');
-const meanings = read('data/meanings.json');
+const meanings = loadMeaningsData();
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
 check('phase 27', meta.phase === 27 && meta.features.length === 8);
@@ -33,7 +34,7 @@ check('s73b not implemented numbers changed',
 check('search suggestions behavior untouched (no sync-scoped patch)',
   html.includes("closestRoots(q, 3)") && html.includes('ربما تقصد أحد هذه الجذور'));
 for (const src of meta.sources) {
-  const h = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, src.file))).digest('hex');
+  const h = src.id === 'meanings' ? meaningsSha() : crypto.createHash('sha256').update(fs.readFileSync(path.join(root, src.file))).digest('hex');
   check('source hash ' + src.file, h === src.sha256);
 }
 for (const marker of ['rootFinderView', 'rootFinderBtn', 'function openRootFinder', 'function runRootFinder',
@@ -43,7 +44,7 @@ for (const marker of ['rootFinderView', 'rootFinderBtn', 'function openRootFinde
 }
 check('SW v77 both, root-finder not precached', ['sw.js', 'assets/sw.js'].every((f) => {
   const sw = fs.readFileSync(path.join(root, f), 'utf8');
-  return sw.includes('arumah-static-v132') && !sw.includes('data/root-finder');
+  return sw.includes('arumah-static-v134') && !sw.includes('data/root-finder');
 }));
 check('gold recorded', meta.accuracy.gold.correctDistinct === 14529 &&
   meta.accuracy.gold.coveredDistinct === 14544 &&

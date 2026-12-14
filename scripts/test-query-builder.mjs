@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { loadMeaningsData } from './lib-meanings.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
@@ -157,8 +158,8 @@ for (const q of qb.querySet) {
   check('query count+hash: ' + q.label, hits.length === q.count && idsHash(hits) === q.idsSha256);
 }
 const example = run(qb.querySet[0].tree);
-check('example triliteral+فاعل+motion = 8, all match',
-  example.length === 8 && example.every((r) => r.root.split('-').length === 3 &&
+check('example triliteral+فاعل+motion = 11, all match',
+  example.length === 11 && example.every((r) => r.root.split('-').length === 3 &&
     r.pattern === 'فاعل'));
 check('hadith/inscription empty honest', qb.querySet[10].count === 0);
 check('unknown root + كمبيوتر empty honest', qb.querySet[19].count === 0 &&
@@ -168,7 +169,7 @@ check('particles rootless', records.filter((r) => r.lexicalClass === 'particle')
 check('بكي records under ب-ك-و', records.some((r) => r.root === 'ب-ك-و') &&
   !records.some((r) => r.root === 'ب-ك-ي'));
 check('وسوس alternate root present', records.some((r) => r.root === 'و-س-و-س'));
-const meanings = read('data/meanings.json');
+const meanings = loadMeaningsData();
 const sal = meanings.meanings.find((m) => m.root === 'س-أ-ل');
 check('س-أ-ل summary verbatim', !!sal && sal.summary ===
   'السؤال: طلبُ الشيءِ أو الخبر؛ سألَه عن كذا وبكذا: استخبره، وسألَه شيئًا: طلبه منه.');
@@ -196,7 +197,7 @@ for (const marker of ['queryBuilderView', 'queryBuilderBtn', 'function openQuery
 check('lazy: one query-builder fetch site', html.split("fetch('data/query-builder/index.json')").length === 2);
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = fs.readFileSync(path.join(root, swFile), 'utf8');
-  check(swFile + ' v79, no precache', sw.includes('arumah-static-v132') &&
+  check(swFile + ' v79, no precache', sw.includes('arumah-static-v134') &&
     !sw.includes('data/query-builder'));
 }
 console.log(`test-query-builder: ${passed}/${passed + failed}`);

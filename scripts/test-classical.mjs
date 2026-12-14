@@ -151,7 +151,7 @@ check('بيانات النصوص الكلاسيكية كسولة: جلب واح�
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = readFileSync(join(ROOT, swFile), 'utf8');
   check('SW v71 وبلا حفظ مسبق للنصوص الكلاسيكية: ' + swFile,
-    sw.includes('arumah-static-v132') && !sw.includes('data/classical'));
+    sw.includes('arumah-static-v134') && !sw.includes('data/classical'));
 }
 
 console.log(`\ntest-classical: ${passed} passed, ${failed} failed`);

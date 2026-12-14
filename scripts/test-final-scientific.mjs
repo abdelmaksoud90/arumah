@@ -1,6 +1,7 @@
 /* Phase 74 — اختبار الفحص العلمي النهائي: إعادة حساب مستقلة
    من البيانات والسجلات، بلا ثقة برقم في السجل وحده. */
 import fs from 'node:fs'; import path from 'node:path';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const raw=p=>fs.readFileSync(path.join(root,p),'utf8');
@@ -10,7 +11,7 @@ let n=0,fails=0;
 const check=(name,cond)=>{n++;if(!cond){fails++;
  console.log('FAIL',name);}};
 const roots=read('data/roots.json');
-const meanings=read('data/meanings.json').meanings;
+const meanings=loadMeaningsData().meanings;
 check('phase 74 held v80/v124',meta.phase===74&&
  meta.publishState.liveVersion==='v80'&&
  meta.publishState.localServiceWorker==='v124'&&meta.publishState.held);
@@ -28,9 +29,9 @@ const wi=read('data/word-index.json');
 check('words records 30194 controls',meta.summary.records===30194&&
  meta.summary.lemmas===4284&&meta.summary.forms===16629&&
  wi['كتاب']==='ك-ت-ب'&&wi['يبكون']==='ب-ك-و'&&!wi['كمبيوتر']);
-check('meanings 517/607 quoted 501 editorial 6',
- meta.summary.documentedMeanings===517&&meta.summary.senses===607&&
- meanings.filter(m=>m.summaryType==='quoted').length===501&&
+check('meanings 9016/9106 quoted 9000 editorial 6',
+ meta.summary.documentedMeanings===9016&&meta.summary.senses===9106&&
+ meanings.filter(m=>m.summaryType==='quoted').length===9000&&
  meanings.filter(m=>m.summaryType==='editorial').length===6&&
  meanings.every(m=>m.book&&m.quote&&(m.summary||'').length<=400));
 check('sal verbatim',meanings.find(m=>m.root==='س-أ-ل').summary
@@ -54,7 +55,7 @@ check('evidence 82427 unresolved 0 unsupported 0',ev.records===82427&&
 const evo=read('data/evolution/index.json').meta;
 check('historical dated+undated=entries draft 39',
  evo.dictionaryDated+evo.dictionaryUndated===evo.dictionaryEntries&&
- evo.draftStations===39&&meta.summary.evolutionEntries===37101);
+ evo.draftStations===39&&meta.summary.evolutionEntries===45600);
 let named=0,draft=0,viol=0;
 for(const r of roots)for(const k of['senses','timeline'])
  for(const x of r[k]||[]){
@@ -66,13 +67,13 @@ check('attribution violations 0 draft labelled',viol===0&&
 const conf=read('data/conflict/index.json').meta;
 check('conflicts 234 resolved 0',conf.summary.total===234&&
  conf.summary.resolved===0&&conf.summary.missing===0);
-check('completeness honesty 37.48 gaps 26 filled 0',
- meta.summary.completenessAverage===37.48&&meta.summary.gaps===26&&
+check('completeness honesty 47.52 gaps 26 filled 0',
+ meta.summary.completenessAverage===47.52&&meta.summary.gaps===26&&
  meta.summary.filledGaps===0);
 check('nav 55 groups 2/9/6/4/7/30',meta.summary.navButtons===58&&
  JSON.stringify(meta.summary.groupCounts)==='[2,9,6,4,7,30]');
 check('views 62 ids 753 dup 0',meta.summary.views===64&&
- meta.summary.ids===767&&meta.summary.duplicateIds===0);
+ meta.summary.ids===768&&meta.summary.duplicateIds===0);
 check('lazy view wiring',html.includes("fetch('data/final-scientific/index.json')")&&
  html.includes('id="finalScientificBtn"')&&
  html.includes('finalScientificView.hidden = view !== finalScientificView')&&
@@ -81,7 +82,7 @@ check('registry lazy not precached',
  (html.match(/data\/final-scientific/g)||[]).length===1&&
  !raw('sw.js').includes('data/final-scientific'));
 for(const f of ['sw.js','assets/sw.js'])
- check(f+' v124',raw(f).includes('arumah-static-v132'));
+ check(f+' v124',raw(f).includes('arumah-static-v134'));
 check('index size matches',meta.local.indexBytes===Buffer.byteLength(html));
 check('gold/coverage unchanged',meta.inventory.goldCorrect===14529&&
  meta.inventory.goldCovered===14544&&meta.inventory.wrong===12&&

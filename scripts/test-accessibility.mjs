@@ -1,5 +1,6 @@
 /* Phase 54 — Accessibility: إعادة حساب مستقلة من index.html. */
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const meta=read('data/accessibility/index.json').meta;
@@ -58,7 +59,7 @@ check('buttons named exact',buttons.length===meta.summary.buttons&&
 check('tabindex only -1',JSON.stringify(
  [...html.matchAll(/tabindex="(-?\d+)"/g)].map(m=>+m[1]))==='[-1]');
 check('aria counts',count(/aria-live=/g)===meta.summary.ariaLive&&
- count(/aria-label=/g)===117&&count(/aria-expanded=/g)===4&&
+ count(/aria-label=/g)===118&&count(/aria-expanded=/g)===4&&
  count(/setAttribute\('aria-label'/g)>=10);
 check('keyboard handlers',count(/addEventListener\('keydown'/g)>=5&&
  count(/Escape/g)>=5&&count(/\.focus\(\)/g)>=3);
@@ -125,7 +126,7 @@ check('registry not fetched',!html.includes('data/accessibility'));
 const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
 const swA=fs.readFileSync(path.join(root,'assets/sw.js'),'utf8');
 check('sw v103 lazy',[sw,swA].every(s=>
- s.includes('arumah-static-v132')&&!s.includes('data/accessibility')));
+ s.includes('arumah-static-v134')&&!s.includes('data/accessibility')));
 check('homepage bytes',meta.summary.homepageBytes+0===Buffer.byteLength(html) /* Phase 55 preload delta */);
 const quran=read('data/quran.json'),raw=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
@@ -135,7 +136,7 @@ check('quran verbatim',mismatch===0&&Object.keys(quran.verses).length===6236&&
  quran.byRoot['ك-ت-ب'].length===279&&quran.byRoot['ع-ل-م'].length===728);
 const wi=read('data/word-index.json');
 check('controls words',wi['كتاب']==='ك-ت-ب'&&wi['يبكون']==='ب-ك-و'&&!wi['كمبيوتر']);
-const meanings=read('data/meanings.json').meanings;
+const meanings=loadMeaningsData().meanings;
 check('sal untouched',meanings.find(x=>x.root==='س-أ-ل').summary
  .includes('السؤال: طلبُ الشيءِ أو الخبر'));
 console.log('accessibility',passed+'/'+total);

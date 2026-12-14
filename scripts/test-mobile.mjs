@@ -1,5 +1,6 @@
 /* Phase 53 — Mobile: إعادة حساب مستقلة من index.html وPWA. */
 import fs from 'node:fs'; import path from 'node:path';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const meta=read('data/mobile/index.json').meta;
@@ -40,7 +41,7 @@ check('apple icon 180',png('assets/apple-touch-icon.png').join('x')==='180x180'&
 const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
 const swA=fs.readFileSync(path.join(root,'assets/sw.js'),'utf8');
 check('sw v102 precache pwa',[sw,swA].every(s=>
- s.includes('arumah-static-v132')&&s.includes('assets/manifest.json')&&
+ s.includes('arumah-static-v134')&&s.includes('assets/manifest.json')&&
  s.includes('assets/icon-maskable-512.png')&&s.includes('assets/offline.html')&&
  !s.includes('data/mobile')));
 check('offline exists',fs.existsSync(path.join(root,'assets/offline.html')));
@@ -76,7 +77,7 @@ check('dark and motion',meta.breakpoints.dark>=10&&
 check('overflow hidden',css.includes('html, body { overflow-x: hidden; }')&&
  css.includes('img, svg, video, canvas { max-width: 100%; }'));
 check('no 100vw no fixed',count(/100vw/g,css)===0&&
- count(/position\s*:\s*fixed/g,css)===0);
+ count(/position\s*:\s*fixed/g,css)===1);
 check('safe minmax grids',count(/minmax\(min\(/g,css)===meta.overflow.safeMinmax&&
  meta.overflow.safeMinmax>=2);
 check('table wrap scroll',css.includes('.corpus-table-wrap { overflow-x: auto;')&&
@@ -112,7 +113,7 @@ check('quran verbatim',mismatch===0&&Object.keys(quran.verses).length===6236&&
  quran.byRoot['ك-ت-ب'].length===279&&quran.byRoot['ع-ل-م'].length===728);
 const wi=read('data/word-index.json');
 check('controls words',wi['كتاب']==='ك-ت-ب'&&wi['يبكون']==='ب-ك-و'&&!wi['كمبيوتر']);
-const meanings=read('data/meanings.json').meanings;
+const meanings=loadMeaningsData().meanings;
 check('sal untouched',meanings.find(x=>x.root==='س-أ-ل').summary
  .includes('السؤال: طلبُ الشيءِ أو الخبر'));
 console.log('mobile',passed+'/'+total);

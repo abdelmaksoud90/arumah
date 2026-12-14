@@ -1,12 +1,13 @@
 /* Phase 39 test — independent recomputation of human-review queue. */
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import crypto from 'node:crypto';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 let passed=0,failed=0;const check=(n,ok)=>{if(ok)passed++;else{failed++;console.error('✗ '+n)}};
 const meta=read('data/human-review/index.json').meta,inv=meta.inventory,sum=meta.summary,q=meta.queue;
 check('meta',meta.phase===39&&meta.statuses.length===6&&q.length===291&&sum.total===291);
-check('inventory',inv.roots===9281&&inv.records===30194&&inv.verses===6236&&inv.quranMismatch===0&&inv.ktbVerses===279&&inv.elmVerses===728&&inv.coveragePct===98.53&&inv.qualityScore===85.6);
+check('inventory',inv.roots===9281&&inv.records===30194&&inv.verses===6236&&inv.quranMismatch===0&&inv.ktbVerses===279&&inv.elmVerses===728&&inv.coveragePct===98.53&&inv.qualityScore===89.48);
 check('gold',inv.gold.correct===14529&&inv.gold.covered===14544&&inv.gold.wrong===12&&inv.gold.wrongTokens===27&&inv.gold.override===0);
 check('summary',sum.draftSenses===29&&sum.disagreements===234&&sum.bareRoots===12&&sum.qualityGaps===16&&sum.verifiedByFilled===0&&sum.reviewersRecorded===0);
 check('byType',sum.byType['draft-sense']===29&&sum.byType.disagreement===234&&sum.byType['bare-root']===12&&sum.byType['quality-gap']===16);
@@ -17,7 +18,7 @@ for(const[p,h]of Object.entries(meta.sourceHashes))
  check('source hash '+p,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex')===h);
 check('ui lazy',['humanReviewView','humanReviewBtn','المراجعة البشرية',"fetch('data/human-review/index.json')",'function humanReviewDecide','function openHumanReview','arumah-human-review-v1'].every(m=>html.includes(m))&&html.split("fetch('data/human-review/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v89 lazy',sw.includes('arumah-static-v132')&&!sw.includes('data/human-review'));}
+ check(f+' v89 lazy',sw.includes('arumah-static-v134')&&!sw.includes('data/human-review'));}
 /* independent recomputation from sources */
 const shards=d=>fs.readdirSync(path.join(root,'data',d)).filter(f=>f.endsWith('.json')&&f!=='index.json')
  .flatMap(f=>read(path.join('data',d,f)).roots||[]);
@@ -34,7 +35,7 @@ const quality=read('data/data-quality/index.json').meta;
 check('quality recomputed',quality.issues.length===16&&quality.issues.every(i=>q.some(x=>x.id==='review:quality:'+i.id)));
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  raw=read('data/raw/quran-text-simple.json').quran,wordIndex=read('data/word-index.json'),
- meanings=read('data/meanings.json').meanings;
+ meanings=loadMeaningsData().meanings;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))if(rawMap.get(r)!==t)mismatch++;
 check('quran verbatim',mismatch===0&&Object.keys(quran.verses).length===6236&&quran.byRoot['ك-ت-ب'].length===279&&quran.byRoot['ع-ل-م'].length===728);

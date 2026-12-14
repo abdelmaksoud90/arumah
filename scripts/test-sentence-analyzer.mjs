@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import vm from 'node:vm';
+import { loadMeaningsData, meaningsSha } from './lib-meanings.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
@@ -17,14 +18,14 @@ const quran = read('data/quran.json');
 const wordIndex = read('data/word-index.json');
 const roots = read('data/roots.json');
 const lemmaMap = read('data/analyzer-lemmas.json');
-const meanings = read('data/meanings.json');
+const meanings = loadMeaningsData();
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
 check('phase 26', meta.phase === 26 && meta.features.length === 8);
 check('syntax unsupported', meta.features.find((f) => f.id === 'syntax').status === 'unsupported');
 check('declaration no invented parse', meta.declaration.includes('لا إعراب سياقي مخترع'));
 for (const src of meta.sources) {
-  const h = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, src.file))).digest('hex');
+  const h = src.id === 'meanings' ? meaningsSha() : crypto.createHash('sha256').update(fs.readFileSync(path.join(root, src.file))).digest('hex');
   check('source hash ' + src.file, h === src.sha256);
 }
 for (const marker of ['sentAnView', 'sentAnBtn', 'function openSentAn', 'function runSentAn',
@@ -34,7 +35,7 @@ for (const marker of ['sentAnView', 'sentAnBtn', 'function openSentAn', 'functio
 }
 check('SW v77 both, sentence-analyzer not precached', ['sw.js', 'assets/sw.js'].every((f) => {
   const sw = fs.readFileSync(path.join(root, f), 'utf8');
-  return sw.includes('arumah-static-v132') && !sw.includes('data/sentence-analyzer');
+  return sw.includes('arumah-static-v134') && !sw.includes('data/sentence-analyzer');
 }));
 check('samples resolve to verse text', meta.samples.length === 3 &&
   meta.samples.every((s) => quran.verses[s.ref] === s.text && s.tokens.length > 0));

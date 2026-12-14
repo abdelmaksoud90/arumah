@@ -3,6 +3,7 @@
    البحث المتقدم والمصحف والمعاني. */
 import fs from 'node:fs';
 import path from 'node:path';
+import { loadMeaningsData } from './lib-meanings.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
@@ -138,7 +139,7 @@ check('particles rootless', records.filter((r) => r.lexicalClass === 'particle')
 check('بكي under ب-ك-و, no ب-ك-ي root',
   records.some((r) => r.root === 'ب-ك-و') && !records.some((r) => r.root === 'ب-ك-ي'));
 check('وسوس alternate root present', records.some((r) => r.root === 'و-س-و-س'));
-const meanings = read('data/meanings.json');
+const meanings = loadMeaningsData();
 const sal = meanings.meanings.find((m) => m.root === 'س-أ-ل');
 check('س-أ-ل summary verbatim', !!sal && sal.summary ===
   'السؤال: طلبُ الشيءِ أو الخبر؛ سألَه عن كذا وبكذا: استخبره، وسألَه شيئًا: طلبه منه.');
@@ -164,7 +165,7 @@ check('lazy: one zero-result fetch site',
   html.split("fetch('data/zero-result/index.json')").length === 2);
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = fs.readFileSync(path.join(root, swFile), 'utf8');
-  check(swFile + ' v80, no precache', sw.includes('arumah-static-v132') &&
+  check(swFile + ' v80, no precache', sw.includes('arumah-static-v134') &&
     !sw.includes('data/zero-result'));
 }
 console.log(`test-zero-result: ${passed}/${passed + failed}`);

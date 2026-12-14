@@ -19,8 +19,8 @@ check('held v80/v108',meta.publishState.liveVersion==='v80'&&
 check('inventory',meta.inventory.roots===9281&&meta.inventory.records===30194&&
  meta.inventory.verses===6236&&meta.inventory.quranMismatch===0&&
  meta.inventory.ktbVerses===279&&meta.inventory.elmVerses===728&&
- meta.inventory.coveragePct===98.53&&meta.inventory.meanings===517&&
- meta.inventory.senses===607&&meta.inventory.evidence===82427&&
+ meta.inventory.coveragePct===98.53&&meta.inventory.meanings===9016&&
+ meta.inventory.senses===9106&&meta.inventory.evidence===82427&&
  meta.inventory.patterns===41&&meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
  meta.inventory.gold.wrongTokens===27&&meta.inventory.gold.override===0);
@@ -29,7 +29,7 @@ check('homepage bytes recomputed',meta.homepage.bytes===size('index.html')&&
 check('homepage gzip recomputed',meta.homepage.gzipBytes===gz('index.html'));
 check('sections sum sane',meta.homepage.styleBytes>90000&&
  meta.homepage.scriptBytes>1000000&&
- meta.homepage.sections.length===9);
+ meta.homepage.sections.length===10);
 const precachePaths=[...new Set([...sw.matchAll(/appUrl\('([^']*)'\)/g)]
  .map(m=>m[1]).filter(Boolean))];
 check('precache inventory recomputed',
@@ -79,7 +79,7 @@ check('navigation preload both sw',['sw.js','assets/sw.js'].every(f=>{
  const s=raw(f).toString('utf8');
  return s.includes('navigationPreload.enable()')&&
   s.includes('event.preloadResponse')&&
-  s.includes('arumah-static-v132');}));
+  s.includes('arumah-static-v134');}));
 check('registry lazy',!html.includes('data/performance')&&
  !sw.includes('data/performance'));
 check('summary exact',meta.summary.surfaces===8&&meta.summary.budgets===10&&

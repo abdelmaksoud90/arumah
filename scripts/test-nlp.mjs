@@ -59,8 +59,8 @@ check('source hashes resolve', nlp.sources.every((s) =>
   crypto.createHash('sha256').update(fs.readFileSync(path.join(root, s.file))).digest('hex') === s.sha256));
 check('UI button+view+lazy fetch', html.includes('id="nlpBtn"') && html.includes('id="nlpView"') && html.includes("fetch('data/nlp/index.json')"));
 check('UI paste pipeline', html.includes('id="nlpInput"') && html.includes('analyzerTokenize(text)'));
-check('SW v77 both', fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes('arumah-static-v132') &&
-  fs.readFileSync(path.join(root, 'assets/sw.js'), 'utf8').includes('arumah-static-v132'));
+check('SW v77 both', fs.readFileSync(path.join(root, 'sw.js'), 'utf8').includes('arumah-static-v134') &&
+  fs.readFileSync(path.join(root, 'assets/sw.js'), 'utf8').includes('arumah-static-v134'));
 check('homepage does not preload nlp', !html.includes('rel="preload" href="data/nlp'));
 
 console.log(`test-nlp: ${pass} passed, ${fail} failed`);

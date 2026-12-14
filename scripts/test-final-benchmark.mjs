@@ -1,5 +1,6 @@
 /* Phase 76 test: final benchmark dimensions/dataset/timings recomputed. */
 import fs from 'node:fs'; import path from 'node:path';
+import { meaningsRawText } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const raw=p=>fs.readFileSync(path.join(root,p),'utf8');
@@ -76,7 +77,7 @@ check('performance budgets 10/10',perf.budgets.length===10&&
  perf.budgets.every(b=>b.pass));
 check('controls',wi['كتاب']==='ك-ت-ب'&&wi['يبكون']==='ب-ك-و'&&
  !wi['كمبيوتر']&&wi['منا']==='م-ن-ن');
-check('sal verbatim',raw('data/meanings.json')
+check('sal verbatim',meaningsRawText()
  .includes('السؤال: طلبُ الشيءِ أو الخبر'));
 check('ui lazy view',html.includes('id="finalBenchmarkView"')&&
  html.includes('id="finalBenchmarkBtn"')&&
@@ -87,14 +88,14 @@ check('view wiring',html.includes(
  html.includes('!finalBenchmarkView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v125 no precache',sw.includes('arumah-static-v132')&&
+ check(f+' v125 no precache',sw.includes('arumah-static-v134')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-benchmark/.test(sw));}
 check('markers all',Object.values(meta.markers).every(Boolean));
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 const viewIds=[...html.matchAll(/<section[^>]*\bid="(\w+View)"/g)].map(m=>m[1]);
 check('nav57 views63 ids760',meta.summary.navButtons===58&&
- meta.summary.views===64&&meta.summary.ids===767&&
- ids.length===767&&new Set(ids).size===767&&viewIds.length===64&&
+ meta.summary.views===64&&meta.summary.ids===768&&
+ ids.length===768&&new Set(ids).size===768&&viewIds.length===64&&
  JSON.stringify(meta.summary.groupCounts)==='[2,9,6,4,7,30]');
 check('index size exact',meta.local.indexBytes===size('index.html'));
 check('limits+entry criteria',meta.limits.length===4&&

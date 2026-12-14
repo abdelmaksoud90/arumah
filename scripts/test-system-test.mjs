@@ -1,6 +1,7 @@
 /* Phase 65 test: full-system journey recomputed independently. */
 import fs from 'node:fs'; import path from 'node:path';
 import crypto from 'node:crypto';
+import { meaningsRawText } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const raw=p=>fs.readFileSync(path.join(root,p),'utf8');
@@ -38,7 +39,7 @@ check('quran verbatim',Object.keys(quran.verses).length===6236&&
  Object.entries(quran.verses).every(([r,t])=>rawMap.get(r)===t));
 check('controls',wordIndex['كتاب']==='ك-ت-ب'&&
  wordIndex['يبكون']==='ب-ك-و'&&!wordIndex['كمبيوتر']&&
- raw('data/meanings.json').includes('السؤال: طلبُ الشيءِ أو الخبر'));
+ meaningsRawText().includes('السؤال: طلبُ الشيءِ أو الخبر'));
 check('gold recomputed',coverage.goldCorrectDistinct===14529&&
  coverage.goldCoveredDistinct===14544&&coverage.wrongDistinct===12&&
  coverage.goldParticleOverrideDistinct===0&&
@@ -69,7 +70,7 @@ check('ui lazy',html.includes('id="systemTestView"')&&
  html.includes('systemTestView.hidden = view !== systemTestView'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v132')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v134')&&
   !/PRECACHE_URLS[\s\S]*?data\/system-test/.test(sw));}
 check('limits declared',meta.limits.length===4&&
  meta.declaration.includes('الفحص البصري'));

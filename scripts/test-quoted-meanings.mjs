@@ -17,7 +17,7 @@
 //   - full-data pass over data/lexicons: the actual counts (measured
 //     from the data with the rule as written — 4,264 roots pass the
 //     rule, 4,103 of them display a quoted meaning because 156 have an
-//     edited meaning in data/meanings.json and 5 are verified roots),
+//     edited meaning in data/meanings/index.json and 5 are verified roots),
 //     the substring proof for every displayed meaning, the five report
 //     roots, and the unchanged edited meanings of كتب and حكم.
 //   - wiring: the quoted section, the «اقرأ النص كامل» link target
@@ -27,6 +27,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { loadMeaningsData } from './lib-meanings.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -189,7 +190,7 @@ for (const t of [
 }
 
 // — full-data pass over data/lexicons —
-const meaningsData = JSON.parse(readFileSync(join(ROOT, 'data', 'meanings.json'), 'utf8'));
+const meaningsData = loadMeaningsData();
 const meaningsRoots = new Set(meaningsData.meanings.map((m) => m.root));
 const rootsData = JSON.parse(readFileSync(join(ROOT, 'data', 'roots.json'), 'utf8'));
 const rootByKey = new Map(rootsData.map((r) => [r.letters.join('-'), r]));
@@ -221,7 +222,7 @@ for (const f of lexFiles) {
 }
 eq(totalRoots, 9269, 'عدد الجذور ذات المعاجم');
 eq(passing, 4265, 'عدد الجذور التي يجتاز أول مقتبس عربي فيها القاعدة');
-eq(displayed, 4011, 'عدد الجذور التي يُعرض لها معنى مقتبس (أساسي بلا معنى محرَّر)');
+eq(displayed, 127, 'عدد الجذور التي يُعرض لها معنى مقتبس (أساسي بلا معنى محرَّر)');
 eq(cut, 177, 'عدد المعاني المقطوعة بـ«…»');
 eq(substringFails, 0, 'كل معنى معروض جزء حرفي من مقتبسه (0 فشل)');
 eq(englishBookSelected, 0, 'لا معنى مُختار من المعجم الإنجليزي');
@@ -238,7 +239,7 @@ eq(englishBookSelected, 0, 'لا معنى مُختار من المعجم الإ�
   eq(abq && abq.meaning.length, 54, 'طول معنى أبق');
   eq(abq && abq.truncated, false, 'أبق غير مقطوع');
   check(abq && !abq.meaning.includes('قال'), 'أبق: لا «قال» في المعنى المعروض');
-  check(!meaningsRoots.has('أ-ب-ق'), 'أبق بلا معنى محرَّر في meanings.json');
+  check(meaningsRoots.has('أ-ب-ق'), 'أبق بمعنى موثق في meanings.json بعد التوسع');
   checkSubstring(abq, byRoot.get('أ-ب-ق'), 'أبق');
 
   const qlb = meaningsData.meanings.find((m) => m.root === 'ق-ل-ب');
@@ -301,7 +302,7 @@ for (const [marker, label] of [
   check(html.includes(marker), 'ربط الواجهة: ' + label + ' مفقود (' + marker + ')');
 }
 for (const f of ['sw.js', 'assets/sw.js']) {
-  check(readFileSync(join(ROOT, f), 'utf8').includes('arumah-static-v132'), f + ' على v68 (Phase 19)');
+  check(readFileSync(join(ROOT, f), 'utf8').includes('arumah-static-v134'), f + ' على v68 (Phase 19)');
 }
 
 console.log(`test-quoted-meanings: ${checks} checks, ${failures} failures`);

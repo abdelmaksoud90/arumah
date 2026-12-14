@@ -134,7 +134,7 @@ check('بيانات التحقق كسولة: جلب واحد عند فتح ال�
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = readFileSync(join(ROOT, swFile), 'utf8');
   check('SW v71 وبلا حفظ مسبق للتحقق: ' + swFile,
-    sw.includes('arumah-static-v132') && !sw.includes('data/verification'));
+    sw.includes('arumah-static-v134') && !sw.includes('data/verification'));
 }
 
 console.log(`\ntest-verification: ${passed} passed, ${failed} failed`);

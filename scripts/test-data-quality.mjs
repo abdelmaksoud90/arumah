@@ -1,22 +1,23 @@
 /* Phase 38 test — independent recomputation of data-quality rules. */
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import crypto from 'node:crypto';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 let passed=0,failed=0;const check=(n,ok)=>{if(ok)passed++;else{failed++;console.error('✗ '+n)}};
 const meta=read('data/data-quality/index.json').meta,inv=meta.inventory,sum=meta.summary;
 check('meta',meta.phase===38&&meta.dimensions.length===6&&meta.layers.length===8&&meta.rules.length===35);
-check('inventory',inv.roots===9281&&inv.records===30194&&inv.verses===6236&&inv.meanings===517&&inv.senses===607&&inv.evidence===82427&&inv.patterns===41&&inv.completenessAverage===37.48&&inv.hadithRecords===0&&inv.poetryRecords===0);
+check('inventory',inv.roots===9281&&inv.records===30194&&inv.verses===6236&&inv.meanings===9016&&inv.senses===9106&&inv.evidence===82427&&inv.patterns===41&&inv.completenessAverage===47.52&&inv.hadithRecords===0&&inv.poetryRecords===0);
 check('quran controls',inv.quranMismatch===0&&inv.ktbVerses===279&&inv.elmVerses===728);
 check('gold/coverage',inv.gold.correctDistinct===14529&&inv.gold.coveredDistinct===14544&&inv.gold.wrongDistinct===12&&inv.gold.wrongTokens===27&&inv.coveragePct===98.53);
 check('summary',sum.rules===35&&sum.passing+sum.queued===35&&sum.criticalViolations===0&&sum.fixedInPhase===0&&meta.issues.length===sum.queued);
 for(const s of meta.sources)check('source hash '+s.path,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,s.path))).digest('hex')===s.sha256);
 check('ui lazy',['dataQualityView','dataQualityBtn','جودة البيانات',"fetch('data/data-quality/index.json')",'function dataQualityFilter','function openDataQuality'].every(m=>html.includes(m))&&html.split("fetch('data/data-quality/index.json')").length===2);
-for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');check(f+' v89 lazy',sw.includes('arumah-static-v132')&&!sw.includes('data/data-quality'));}
+for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');check(f+' v89 lazy',sw.includes('arumah-static-v134')&&!sw.includes('data/data-quality'));}
 /* independent recomputation */
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  raw=read('data/raw/quran-text-simple.json').quran,wordIndex=read('data/word-index.json'),
- meanings=read('data/meanings.json').meanings,patterns=read('data/patterns.json'),
+ meanings=loadMeaningsData().meanings,patterns=read('data/patterns.json'),
  dictionary=read('data/dictionary/index.json').meta,evidence=read('data/evidence/index.json').meta,
  semantic=read('data/semantic/index.json').meta,evolution=read('data/evolution/index.json').meta,
  comparison=read('data/comparison/index.json').meta,lexical=read('data/lexical/index.json'),
@@ -36,7 +37,7 @@ const expected={
  'quran-count-link':[1625,roots.filter(r=>(r.quranCount||0)>0&&!quran.byRoot[r.letters.join('-')]).length],
  'quran-count-vs-verses':[1624,0],
  'word-index-resolve':[13988,Object.values(wordIndex).filter(v=>!R.has(v)).length],
- 'meanings-resolve':[507,meanings.filter(m=>!R.has(m.root)||!m.summary).length],
+ 'meanings-resolve':[9006,meanings.filter(m=>!R.has(m.root)||!m.summary).length],
  'roots-no-meaning':[9281,9281-semantic.rootsWithSenses],
  'roots-bare':[9281,dictionary.rootsWithoutEntries],
  'dictionary-truncated':[dictionary.entries,dictionary.truncatedExcerpts],

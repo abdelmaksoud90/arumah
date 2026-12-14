@@ -1,6 +1,7 @@
 /* Phase 75 — اختبار فحص الذكاء الاصطناعي النهائي: تنفيذ مستقل
    لنواة المساعد ومنع الهلوسة من الصفحة، بلا ثقة بسجل وحده. */
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const raw=p=>fs.readFileSync(path.join(root,p),'utf8');
@@ -19,7 +20,7 @@ check('master categories present',
  ['unknown','ambiguous','conflicting','missing-evidence','false-premises']
   .every(id=>meta.rows.some(r=>r.id===id&&r.pass)));
 const roots=read('data/roots.json'),
- meanings=read('data/meanings.json').meanings,
+ meanings=loadMeaningsData().meanings,
  patterns=read('data/patterns.json').patterns,
  quran=read('data/quran.json'),wordIndex=read('data/word-index.json'),
  anti=read('data/anti-hallucination/index.json').meta,
@@ -106,7 +107,7 @@ check('controls',wordIndex['كتاب']==='ك-ت-ب'&&
 check('nav 55 groups 2/9/6/4/7/30',meta.summary.navButtons===58&&
  JSON.stringify(meta.summary.groupCounts)==='[2,9,6,4,7,30]');
 check('views 62 ids 753 dup 0',meta.summary.views===64&&
- meta.summary.ids===767&&meta.summary.duplicateIds===0);
+ meta.summary.ids===768&&meta.summary.duplicateIds===0);
 check('lazy view wiring',html.includes("fetch('data/final-ai/index.json')")&&
  html.includes('id="finalAiBtn"')&&
  html.includes('finalAiView.hidden = view !== finalAiView')&&
@@ -115,7 +116,7 @@ check('registry lazy not precached',
  (html.match(/data\/final-ai/g)||[]).length===1&&
  !raw('sw.js').includes('data/final-ai'));
 for(const f of ['sw.js','assets/sw.js'])
- check(f+' v124',raw(f).includes('arumah-static-v132'));
+ check(f+' v124',raw(f).includes('arumah-static-v134'));
 check('index size matches',meta.local.indexBytes===Buffer.byteLength(html));
 check('gold/coverage unchanged',meta.inventory.goldCorrect===14529&&
  meta.inventory.goldCovered===14544&&meta.inventory.wrong===12&&

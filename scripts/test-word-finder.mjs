@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { loadMeaningsData, meaningsSha } from './lib-meanings.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
@@ -19,7 +20,7 @@ const rootKey = (s) => norm(String(s == null ? '' : s).replace(/[-\s]/g, ''));
 
 const data = read('data/word-finder/index.json');
 const meta = data.meta;
-const meanings = read('data/meanings.json');
+const meanings = loadMeaningsData();
 const quran = read('data/quran.json');
 const raw = read('data/raw/quran-text-simple.json').quran;
 const roots = read('data/roots.json');
@@ -59,7 +60,7 @@ source.sort((a, b) =>
 check('phase 28', meta.phase === 28 && meta.features.length === 8);
 check('declaration completeness', meta.declaration.includes('بلا إسقاط صامت'));
 for (const src of meta.sources) {
-  const h = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, src.file))).digest('hex');
+  const h = src.id === 'meanings' ? meaningsSha() : crypto.createHash('sha256').update(fs.readFileSync(path.join(root, src.file))).digest('hex');
   check('source hash ' + src.file, h === src.sha256);
 }
 for (const marker of ['wordFinderView', 'wordFinderBtn', 'function openWordFinder',
@@ -69,7 +70,7 @@ for (const marker of ['wordFinderView', 'wordFinderBtn', 'function openWordFinde
 }
 check('SW v77 both, word-finder not precached', ['sw.js', 'assets/sw.js'].every((f) => {
   const sw = fs.readFileSync(path.join(root, f), 'utf8');
-  return sw.includes('arumah-static-v132') && !sw.includes('data/word-finder');
+  return sw.includes('arumah-static-v134') && !sw.includes('data/word-finder');
 }));
 check('gold recorded', meta.inventory.gold.correctDistinct === 14529 &&
   meta.inventory.gold.coveredDistinct === 14544 &&

@@ -2,6 +2,7 @@
    index.html — nav groups/buttons, views, states, CSS guards,
    controls, held local. No logic or data change. */
 import fs from 'node:fs'; import path from 'node:path';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 let passed=0,total=0;const lines=[];
@@ -11,7 +12,7 @@ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  raw=read('data/raw/quran-text-simple.json').quran,
  wordIndex=read('data/word-index.json'),
- meaningsArr=read('data/meanings.json').meanings;
+ meaningsArr=loadMeaningsData().meanings;
 check('meta phase50',meta.phase===50&&meta.name==='UX/UI');
 check('held v80/v99',meta.publishState.liveVersion==='v80'&&
  meta.publishState.localServiceWorker==='v99'&&
@@ -62,10 +63,10 @@ check('core views present',['rootView','wordView','browseView','letterView',
  'compareView','knowledgeGraphView','dashboardView','workspaceView']
  .every(v=>views.some(x=>x.id===v)));
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
-check('746 ids no duplicates (Phase77 final-regression)',ids.length===767&&new Set(ids).size===767);
+check('746 ids no duplicates (Phase77 final-regression)',ids.length===768&&new Set(ids).size===768);
 check('summary counts exact',meta.summary.navGroups===6&&
  meta.summary.navButtons===58&&meta.summary.views===64&&
- meta.summary.hiddenViews===64&&meta.summary.uniqueIds===767&&
+ meta.summary.hiddenViews===64&&meta.summary.uniqueIds===768&&
  meta.summary.duplicateIds===0&&meta.summary.newNavButtons===0&&
  meta.summary.fetchedOnHomepage===false&&meta.summary.precached===false);
 /* الحالات */
@@ -109,19 +110,19 @@ check('rules all true',Object.values(meta.rules).every(Boolean)&&
 check('audit areas nine',meta.auditAreas.length===9&&
  meta.auditAreas.every(a=>a.area&&a.finding));
 check('homepage weight recorded exact at phase78',
- meta.summary.homepageBytes===1696166&&
+ meta.summary.homepageBytes===1699813&&
  Buffer.byteLength(html)>=meta.summary.homepageBytes);
 check('ux-ui not fetched on homepage',!html.includes('data/ux-ui'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v99 no ux-ui precache',sw.includes('arumah-static-v132')&&
+ check(f+' v99 no ux-ui precache',sw.includes('arumah-static-v134')&&
   !sw.includes('data/ux-ui'));}
 /* خط الأساس والضوابط */
 check('inventory baseline',meta.inventory.roots===9281&&
  meta.inventory.records===30194&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktbVerses===279&&
  meta.inventory.elmVerses===728&&meta.inventory.coveragePct===98.53&&
- meta.inventory.meanings===517&&meta.inventory.senses===607&&
+ meta.inventory.meanings===9016&&meta.inventory.senses===9106&&
  meta.inventory.evidence===82427&&meta.inventory.patterns===41);
 check('gold unchanged',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&

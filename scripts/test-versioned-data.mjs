@@ -1,6 +1,7 @@
 /* Phase 42 test: independent recomputation of every published-data
    file hash, layer hash, dataset hash, and changelog record. */
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import vm from 'node:vm';
+import { loadMeaningsData } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const gates=path.resolve(root,'../../arumah-gates');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
@@ -11,15 +12,15 @@ const meta=read('data/versioned-data/index.json').meta;
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 check('meta',meta.phase===42&&meta.schemaVersion===1&&
  meta.datasetVersion==='arumah-data-phase42-2026-12-14');
-check('summary',meta.summary.layers===39&&meta.summary.files===1025&&
- meta.summary.bytes===235914372&&meta.summary.schemaVersioned===30&&
+check('summary',meta.summary.layers===39&&meta.summary.files===1053&&
+ meta.summary.bytes===294887049&&meta.summary.schemaVersioned===30&&
  meta.summary.legacyUnversioned===9&&meta.summary.changelogEntries===24&&
  meta.summary.missingGateRecords===18);
 check('inventory',meta.inventory.roots===9281&&meta.inventory.records===30194&&
  meta.inventory.verses===6236&&meta.inventory.quranMismatch===0&&
  meta.inventory.ktbVerses===279&&meta.inventory.elmVerses===728&&
- meta.inventory.coveragePct===98.53&&meta.inventory.meanings===517&&
- meta.inventory.senses===607&&meta.inventory.evidence===82427&&
+ meta.inventory.coveragePct===98.53&&meta.inventory.meanings===9016&&
+ meta.inventory.senses===9106&&meta.inventory.evidence===82427&&
  meta.inventory.patterns===41);
 check('gold',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
@@ -50,9 +51,9 @@ for(const l of meta.layers){
  const canonical=l.fileHashes.map(f=>f.path+'\0'+f.bytes+'\0'+f.sha256).join('\n');
  if(bytes!==l.bytes||sha(Buffer.from(canonical,'utf8'))!==l.contentHash)
   layerMismatches++;}
-check('all 1025 file hashes recomputed',filesSeen===1025&&fileMismatches===0);
-check('all 39 layer hashes recomputed',layerMismatches===0&&bytesSeen===235914372);
-check('no duplicate file paths',seenPaths.size===1025);
+check('all 1053 file hashes recomputed',filesSeen===1053&&fileMismatches===0);
+check('all 39 layer hashes recomputed',layerMismatches===0&&bytesSeen===294887049);
+check('no duplicate file paths',seenPaths.size===1053);
 const datasetHash=sha(Buffer.from(meta.layers.map(l=>
  l.id+'\0'+l.bytes+'\0'+l.contentHash).join('\n'),'utf8'));
 check('dataset hash recomputed',datasetHash===meta.datasetHash);
@@ -66,14 +67,14 @@ for(const name of fs.readdirSync(path.join(root,'data')).sort()){
  const abs=path.join(root,'data',name);
  if(fs.statSync(abs).isDirectory())walk(abs,'data/'+name,disk);
  else disk.push('data/'+name);}
-check('manifest covers disk exactly',disk.length===1025&&
+check('manifest covers disk exactly',disk.length===1053&&
  disk.every(p=>seenPaths.has(p)));
 const layer=id=>meta.layers.find(l=>l.id===id);
 check('core counts',layer('roots.json').counts.roots===9281&&
  layer('quran.json').counts.verses===6236&&
  layer('quran.json').counts.rootVerseLinks===44056&&
  layer('word-index.json').counts.entries===13988&&
- layer('meanings.json').counts.meanings===507&&
+ layer('meanings').counts.meanings===9006&&
  layer('patterns.json').counts.patterns===41);
 check('legacy explicit',layer('roots.json').schemaVersion===null&&
  layer('roots.json').versionStatus===
@@ -116,10 +117,10 @@ check('ui lazy',['versionedDataView','versionedDataBtn','البيانات الم
  'versionedExportBtn','versionedChangeExportBtn'].every(m=>html.includes(m))&&
  html.split("fetch('data/versioned-data/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v91 lazy',sw.includes('arumah-static-v132')&&!sw.includes('data/versioned-data'));}
+ check(f+' v91 lazy',sw.includes('arumah-static-v134')&&!sw.includes('data/versioned-data'));}
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  raw=read('data/raw/quran-text-simple.json').quran,
- wordIndex=read('data/word-index.json'),meanings=read('data/meanings.json').meanings;
+ wordIndex=read('data/word-index.json'),meanings=loadMeaningsData().meanings;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))if(rawMap.get(r)!==t)mismatch++;
 check('quran verbatim',mismatch===0&&Object.keys(quran.verses).length===6236&&

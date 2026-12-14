@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import crypto from 'node:crypto';
+import { loadMeaningsData } from './lib-meanings.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
@@ -51,7 +52,7 @@ check('ui markers/local only', ['workspaceView', 'workspaceBtn',
   html.split("fetch('data/research-workspace/index.json')").length === 2);
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = fs.readFileSync(path.join(root, swFile), 'utf8');
-  check(swFile + ' v82 no precache', sw.includes('arumah-static-v132') &&
+  check(swFile + ' v82 no precache', sw.includes('arumah-static-v134') &&
     !sw.includes('data/research-workspace'));
 }
 
@@ -166,7 +167,7 @@ check('no fake account/sync claim', meta.features.some((f) =>
   html.includes('لا مزامنة وهمية'));
 
 /* ضوابط بيانات قائمة */
-const meanings = read('data/meanings.json');
+const meanings = loadMeaningsData();
 const sal = meanings.meanings.find((x) => x.root === 'س-أ-ل' || x.root === 'سال');
 check('س-أ-ل untouched present', !!sal &&
   JSON.stringify(sal).includes('السؤال: طلبُ الشيءِ أو الخبر'));

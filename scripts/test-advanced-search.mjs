@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { loadMeaningsData } from './lib-meanings.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
@@ -23,7 +24,7 @@ const tokens = (s) => norm(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 const data = read('data/advanced-search/index.json');
 const meta = data.meta;
 const roots = read('data/roots.json');
-const meanings = read('data/meanings.json');
+const meanings = loadMeaningsData();
 const quran = read('data/quran.json');
 const raw = read('data/raw/quran-text-simple.json').quran;
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -138,7 +139,7 @@ for (const marker of ['advancedSearchView', 'advancedSearchBtn', 'function openA
 }
 check('SW v79 both, advanced-search not precached', ['sw.js', 'assets/sw.js'].every((f) => {
   const sw = fs.readFileSync(path.join(root, f), 'utf8');
-  return sw.includes('arumah-static-v132') && !sw.includes('data/advanced-search');
+  return sw.includes('arumah-static-v134') && !sw.includes('data/advanced-search');
 }));
 check('gold recorded', meta.inventory.gold.correctDistinct === 14529 &&
   meta.inventory.gold.coveredDistinct === 14544 &&

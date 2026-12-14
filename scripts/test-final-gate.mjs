@@ -1,5 +1,6 @@
 /* Phase 80 test: final gate status/report recomputed. */
 import fs from 'node:fs'; import path from 'node:path';
+import { meaningsRawText } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const raw=p=>fs.readFileSync(path.join(root,p),'utf8');
@@ -39,7 +40,7 @@ check('completeness carried',comp.summary.requirements===81&&
 const wi=read('data/word-index.json');
 check('controls',wi['كتاب']==='ك-ت-ب'&&wi['يبكون']==='ب-ك-و'&&
  !wi['كمبيوتر']&&wi['منا']==='م-ن-ن');
-check('sal untouched',raw('data/meanings.json')
+check('sal untouched',meaningsRawText()
  .includes('السؤال: طلبُ الشيءِ أو الخبر'));
 check('markers',Object.values(meta.markers).every(Boolean));
 check('ui lazy view',html.includes("fetch('data/final-gate/index.json')")&&
@@ -61,7 +62,7 @@ check('suites/runner',meta.summary.suites===suites.length&&
  meta.summary.runnerJobs===suites.length+2&&suites.length===78);
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v130 no precache',sw.includes('arumah-static-v132')&&
+ check(f+' v130 no precache',sw.includes('arumah-static-v134')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-gate/.test(sw));}
 check('index bytes',meta.inventory.indexBytes===Buffer.byteLength(html));
 check('limits declared',meta.limits.length===4);

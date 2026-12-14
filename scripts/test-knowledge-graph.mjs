@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { loadMeaningsData } from './lib-meanings.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
@@ -20,7 +21,7 @@ const advanced = read('data/advanced-search/index.json');
 const semanticIndex = read('data/semantic/index.json');
 const evidenceIndex = read('data/evidence/index.json');
 const patternsData = read('data/patterns.json');
-const meanings = read('data/meanings.json');
+const meanings = loadMeaningsData();
 
 const lemmas = [], forms = [];
 for (const f of fs.readdirSync(path.join(root, 'data/lexical/lemmas')).sort()) {
@@ -246,7 +247,7 @@ check('lazy: one graph index fetch site',
   html.split("fetch('data/knowledge-graph/index.json')").length === 2);
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = fs.readFileSync(path.join(root, swFile), 'utf8');
-  check(swFile + ' v81, no precache', sw.includes('arumah-static-v132') &&
+  check(swFile + ' v81, no precache', sw.includes('arumah-static-v134') &&
     !sw.includes('data/knowledge-graph'));
 }
 console.log(`test-knowledge-graph: ${passed}/${passed + failed}`);

@@ -1,6 +1,7 @@
 /* Phase 64 test: regression baselines recomputed independently. */
 import fs from 'node:fs'; import path from 'node:path';
 import crypto from 'node:crypto';
+import { loadMeaningsData, meaningsRawText } from './lib-meanings.mjs';
 const root=path.resolve(path.dirname(new URL(import.meta.url).pathname),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const raw=p=>fs.readFileSync(path.join(root,p),'utf8');
@@ -32,7 +33,7 @@ check('local index measured',meta.local.indexBytes===Buffer.byteLength(html)&&
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  lexical=read('data/lexical/index.json').meta,
  coverage=read('data/analyzer-coverage.json').summary,
- meanings=read('data/meanings.json'),wordIndex=read('data/word-index.json');
+ meanings=loadMeaningsData(),wordIndex=read('data/word-index.json');
 const rawQ=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(rawQ.map(x=>[x.chapter+':'+x.verse,x.text]));
 const byId=Object.fromEntries(meta.baselines.map(b=>[b.id,b]));
@@ -58,7 +59,7 @@ check('meaning baselines recomputed',
  byId['word-index'].actual===Object.keys(wordIndex).length);
 check('controls',wordIndex['كتاب']==='ك-ت-ب'&&
  wordIndex['يبكون']==='ب-ك-و'&&!wordIndex['كمبيوتر']&&
- raw('data/meanings.json').includes('السؤال: طلبُ الشيءِ أو الخبر'));
+ meaningsRawText().includes('السؤال: طلبُ الشيءِ أو الخبر'));
 const suites=fs.readdirSync(path.join(root,'scripts'))
  .filter(f=>/^test-.*\.mjs$/.test(f)).sort();
 check('suites counted',meta.summary.suites===suites.length&&
@@ -77,7 +78,7 @@ check('ui lazy',html.includes('id="regressionView"')&&
  html.includes('id="regressionBtn"'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v132')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v134')&&
   !/PRECACHE_URLS[\s\S]*?data\/regression/.test(sw));}
 check('limits declared',meta.limits.length===4&&
  meta.declaration.includes('ألا تكسر القديمة'));
