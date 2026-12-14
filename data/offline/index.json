@@ -2,7 +2,7 @@
  "meta": {
   "phase": 59,
   "name": "العمل دون اتصال — Offline",
-  "builtAt": "2026-12-14T12:02:25.554Z",
+  "builtAt": "2026-12-14T14:15:30.931Z",
   "declaration": "دون اتصال جزئي صادق: precache صغير مقيس للأساسيات، وطبقات كسولة تُخزَّن بعد أول استعمال أو بحزم اختيارية بطلبك وبأحجام معلنة. لا ادعاء أن التطبيق كامل دون اتصال، ولا مزامنة ولا حساب.",
   "inventory": {
    "roots": 9281,
@@ -18,19 +18,19 @@
    "quranMismatch": 0
   },
   "precache": {
-   "cache": "arumah-static-v129",
+   "cache": "arumah-static-v130",
    "entries": [
     {
      "url": "./",
      "file": "index.html",
-     "bytes": 1688975,
-     "sha256": "81216670ce59775031cea84215ea0adb80c814664fb75792fe60505a7fff6a67"
+     "bytes": 1696166,
+     "sha256": "08a128efc47f50caa287b670ed9ade0f29676442c0ed321ae54c6d78774ec6da"
     },
     {
      "url": "index.html",
      "file": "index.html",
-     "bytes": 1688975,
-     "sha256": "81216670ce59775031cea84215ea0adb80c814664fb75792fe60505a7fff6a67"
+     "bytes": 1696166,
+     "sha256": "08a128efc47f50caa287b670ed9ade0f29676442c0ed321ae54c6d78774ec6da"
     },
     {
      "url": "data/roots.json",
@@ -82,9 +82,9 @@
     }
    ],
    "entryCount": 10,
-   "bytes": 4963035,
+   "bytes": 4977417,
    "uniqueFiles": 9,
-   "uniqueBytes": 3274060,
+   "uniqueBytes": 3281251,
    "note": "مدخل الجذر ./ وindex.html ملف واحد؛ البايتات الفريدة بلا تكرار"
   },
   "runtime": {
@@ -111,7 +111,7 @@
     }
    ],
    "caches": [
-    "arumah-static-v129",
+    "arumah-static-v130",
     "arumah-fonts-v1",
     "arumah-packs-v1"
    ],
@@ -197,7 +197,7 @@
     {
      "layer": "benchmark",
      "files": 1,
-     "bytes": 11248,
+     "bytes": 11249,
      "precached": false
     },
     {
@@ -317,7 +317,7 @@
     {
      "layer": "final-benchmark",
      "files": 1,
-     "bytes": 20502,
+     "bytes": 20500,
      "precached": false
     },
     {
@@ -347,7 +347,7 @@
     {
      "layer": "final-performance",
      "files": 1,
-     "bytes": 14778,
+     "bytes": 14777,
      "precached": false
     },
     {
@@ -455,7 +455,7 @@
     {
      "layer": "performance",
      "files": 1,
-     "bytes": 15921,
+     "bytes": 15926,
      "precached": false
     },
     {
@@ -509,7 +509,7 @@
     {
      "layer": "scalability",
      "files": 1,
-     "bytes": 18606,
+     "bytes": 18609,
      "precached": false
     },
     {
@@ -586,7 +586,7 @@
     }
    ],
    "files": 1064,
-   "bytes": 235407900,
+   "bytes": 235407906,
    "note": "كل طبقات data عدا raw وoffline؛ لا تُحفظ مسبقًا عدا roots وword-index"
   },
   "packs": [

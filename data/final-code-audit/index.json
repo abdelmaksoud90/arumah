@@ -3,7 +3,7 @@
   "phase": 68,
   "name": "Final Code Audit",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T12:02:10.622Z",
+  "builtAt": "2026-12-14T14:13:50.171Z",
   "declaration": "تدقيق كود نهائي مقيس من القرص ببنود الماستر الثمانية: معمارية ومكونات وخدمات وطبقة بيانات وواجهة بيانات وأدوات وأنواع واختبارات، مع كود ميت وتكرار وتعقيد ومعالجة أخطاء بالأرقام. لا عيب مثبت فالمطبق صفر، والتنظيف مرحلة 69. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "v80",
@@ -25,14 +25,14 @@
    "override": 0
   },
   "audit": {
-   "htmlBytes": 1688975,
-   "htmlLines": 23312,
+   "htmlBytes": 1696166,
+   "htmlLines": 23418,
    "scriptBlocks": 7,
-   "scriptBytes": 1396390,
+   "scriptBytes": 1403581,
    "styleBlocks": 2,
    "styleBytes": 101000,
-   "functions": 719,
-   "uniqueFunctions": 716,
+   "functions": 722,
+   "uniqueFunctions": 719,
    "duplicateNames": [
     {
      "name": "countLabel",
@@ -55,21 +55,21 @@
    "medianFunctionLines": 13,
    "functionsOver200Lines": 5,
    "spanArtifacts": 1,
-   "branchKeywords": 2250,
+   "branchKeywords": 2266,
    "tryBlocks": 35,
    "catchBlocks": 183,
    "promiseCatch": 148,
    "throwStmts": 118,
    "emptyCatch": 1,
    "fetchCalls": 83,
-   "addEventListener": 253,
+   "addEventListener": 254,
    "innerHTMLWrites": 121,
-   "textContentWrites": 302,
+   "textContentWrites": 303,
    "consoleInPage": 0,
    "todoMarkers": 0,
    "evalUse": 0,
    "jsdocTags": 0,
-   "varDecls": 3045,
+   "varDecls": 3056,
    "arrowFns": 0,
    "scriptFiles": 178,
    "buildScripts": 76,
@@ -95,7 +95,7 @@
    "dupLongLines": 1140,
    "dataLayers": 70,
    "dataFiles": 1057,
-   "dataBytes": 229554147,
+   "dataBytes": 229554129,
    "apiPaths": 80,
    "views": 64,
    "navButtons": 58,
@@ -106,16 +106,16 @@
    {
     "id": "architecture",
     "label": "Architecture — المعمارية",
-    "count": 1688975,
+    "count": 1696166,
     "pass": true,
-    "evidence": "صفحة واحدة ثابتة 1688975 بايت و23312 سطرًا: 7 كتل سكربت (1396390 بايت) و2 كتل ستايل (101000 بايت)، بلا خادم ولا حسابات ولا eval؛ عنق الزجاجة المعلن منذ Phase 56 هو الملف الواحد نفسه"
+    "evidence": "صفحة واحدة ثابتة 1696166 بايت و23418 سطرًا: 7 كتل سكربت (1403581 بايت) و2 كتل ستايل (101000 بايت)، بلا خادم ولا حسابات ولا eval؛ عنق الزجاجة المعلن منذ Phase 56 هو الملف الواحد نفسه"
    },
    {
     "id": "components",
     "label": "Components — المكونات",
     "count": 64,
     "pass": true,
-    "evidence": "64 عرضًا و58 زر تنقل و767 معرّفًا، كل عرض كسول التحميل من طبقة JSON خاصة به وعرضه بـtextContent؛ 253 مستمع حدث"
+    "evidence": "64 عرضًا و58 زر تنقل و767 معرّفًا، كل عرض كسول التحميل من طبقة JSON خاصة به وعرضه بـtextContent؛ 254 مستمع حدث"
    },
    {
     "id": "services",
@@ -129,7 +129,7 @@
     "label": "Database layer — طبقة البيانات",
     "count": 70,
     "pass": true,
-    "evidence": "70 طبقة JSON ثابتة و1057 ملفًا و229554147 بايت (عدا raw)؛ لا قاعدة بيانات ولا كتابة خادمية، وبيانات المستخدم محلية على جهازه فقط"
+    "evidence": "70 طبقة JSON ثابتة و1057 ملفًا و229554129 بايت (عدا raw)؛ لا قاعدة بيانات ولا كتابة خادمية، وبيانات المستخدم محلية على جهازه فقط"
    },
    {
     "id": "api",
@@ -150,14 +150,14 @@
     "label": "Types — الأنواع",
     "count": 0,
     "pass": true,
-    "evidence": "لا TypeScript ولا JSDoc (0 وسمًا) — JavaScript تقليدي بـvar (3045 تصريحًا) وبلا أسهم (0)؛ الأنواع ضمنية ومحروسة بالمدقق والأجنحة، معلنة لا مُدّعاة كنظام أنواع"
+    "evidence": "لا TypeScript ولا JSDoc (0 وسمًا) — JavaScript تقليدي بـvar (3056 تصريحًا) وبلا أسهم (0)؛ الأنواع ضمنية ومحروسة بالمدقق والأجنحة، معلنة لا مُدّعاة كنظام أنواع"
    },
    {
     "id": "tests",
     "label": "Tests — الاختبارات",
     "count": 78,
     "pass": true,
-    "evidence": "78 جناح اختبار (13323 سطرًا) بمشغّل موحّد واحد مع المدقق والتغطية الرسمية؛ تعقيد مقيس: 719 دالة وسيطها 13 سطرًا وأطولها openRoot ‏544 سطرًا و5 فوق 200 سطر و2250 كلمة تفرع"
+    "evidence": "78 جناح اختبار (13323 سطرًا) بمشغّل موحّد واحد مع المدقق والتغطية الرسمية؛ تعقيد مقيس: 722 دالة وسيطها 13 سطرًا وأطولها openRoot ‏544 سطرًا و5 فوق 200 سطر و2266 كلمة تفرع"
    }
   ],
   "summary": {
@@ -311,8 +311,8 @@
    ]
   },
   "local": {
-   "indexBytes": 1688975,
-   "indexSha256": "81216670ce59775031cea84215ea0adb80c814664fb75792fe60505a7fff6a67"
+   "indexBytes": 1696166,
+   "indexSha256": "08a128efc47f50caa287b670ed9ade0f29676442c0ed321ae54c6d78774ec6da"
   },
   "limits": [
    "قياس الدوال نصي بلا محلل AST: أطوال الدوال بمطابقة أقواس و1 مدى شاذ مستبعد معلن (أقواس داخل نصوص/تعبيرات)",

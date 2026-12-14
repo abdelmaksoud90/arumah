@@ -2,7 +2,7 @@
  "meta": {
   "phase": 57,
   "name": "Security",
-  "builtAt": "2026-12-14T11:29:32.924Z",
+  "builtAt": "2026-12-14T14:19:20.757Z",
   "inventory": {
    "roots": 9281,
    "records": 30194,
@@ -30,7 +30,7 @@
    "present": 7,
    "fixes": 2,
    "secretHits": 0,
-   "scannedFiles": 162,
+   "scannedFiles": 166,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
@@ -44,7 +44,7 @@
    "evalCalls": 0,
    "newFunction": 0,
    "outerHTMLWrites": 0,
-   "textContentUses": 298,
+   "textContentUses": 305,
    "createElementUses": 41,
    "objectAssign": 0,
    "postMessage": 0,
@@ -99,7 +99,7 @@
    {
     "id": "xss",
     "status": "present-measured",
-    "evidence": "innerHTML كتابات 121 كلها تفريغ، غير الفارغة 0؛ textContent ×298؛ eval 0"
+    "evidence": "innerHTML كتابات 121 كلها تفريغ، غير الفارغة 0؛ textContent ×305؛ eval 0"
    },
    {
     "id": "csrf",
@@ -119,7 +119,7 @@
    {
     "id": "secrets",
     "status": "present-measured",
-    "evidence": "مسح 162 ملفًا منشورًا بأنماط مفاتيح معروفة: إصابات 0"
+    "evidence": "مسح 166 ملفًا منشورًا بأنماط مفاتيح معروفة: إصابات 0"
    },
    {
     "id": "rate-limiting",

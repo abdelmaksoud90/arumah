@@ -2,7 +2,7 @@
  "meta": {
   "phase": 58,
   "name": "API",
-  "builtAt": "2026-12-14T12:02:31.018Z",
+  "builtAt": "2026-12-14T14:19:14.902Z",
   "apiVersion": "1.0.0",
   "kind": "static-json-catalog",
   "inventory": {
@@ -28,7 +28,7 @@
   "summary": {
    "layers": 77,
    "files": 1063,
-   "bytes": 235362327,
+   "bytes": 235362333,
    "resources": 7,
    "examples": 4,
    "methods": [
@@ -177,7 +177,7 @@
      "name": "Accessibility",
      "version": 1
     },
-    "indexSha256": "a91f93453f5674e96ee75925bc95a5f5c875dc0a3eb0c19ce52d26a941f100ec"
+    "indexSha256": "055451992d85b7272e6080c5141debb7539e393f7ceea09d54f3c4389ee94848"
    },
    {
     "id": "admin-center",
@@ -240,7 +240,7 @@
      "name": "Adversarial Testing",
      "version": 1
     },
-    "indexSha256": "1edbf5a45e584636cf2c7bb6fe6d7d34b89cbcfef2b34059426718fff8e7791e"
+    "indexSha256": "62a9d8b12f622d978f886ba0995acd648571c526b8f357387329cc4bf8855d32"
    },
    {
     "id": "analytics",
@@ -345,7 +345,7 @@
      "name": "Automated Testing",
      "version": "phase-63"
     },
-    "indexSha256": "561ae352aa3599aecb84c669e23372856ae107bd998227dc00a34052c6d168ce"
+    "indexSha256": "d7942bcee43c22ab0e14ebe766c895a338119fe41aaccfe26cf77a062d42900d"
    },
    {
     "id": "backup-restore",
@@ -371,7 +371,7 @@
     "id": "benchmark",
     "category": "other",
     "files": 1,
-    "bytes": 11248,
+    "bytes": 11249,
     "endpoint": "/data/benchmark/index.json",
     "filePattern": [
      "/data/benchmark/index.json"
@@ -385,7 +385,7 @@
      "name": "Benchmark",
      "version": 1
     },
-    "indexSha256": "7101260196efd5f3b9b9fad4b31c35e9de8fa5569b578d908a74a9ba4b44c0ad"
+    "indexSha256": "6075e7b13b687e9c1a5f39132727a5fa9a302f9d58a02d1b5802560b3f14a695"
    },
    {
     "id": "benchmark-dataset",
@@ -405,7 +405,7 @@
      "name": "Benchmark Dataset",
      "version": 1
     },
-    "indexSha256": "914aa0877a43829efa881c72ce48837c4abbaabead38371a96011967653cf58e"
+    "indexSha256": "baa9a2496ab3ac5107fbcfc0d7aba7eac9687abd291385c3c4f5f605896f3432"
    },
    {
     "id": "classical",
@@ -445,7 +445,7 @@
      "name": "Code Cleanup",
      "version": 1
     },
-    "indexSha256": "76e88f4f56ff5c57c3d7a53b570ef2d083a33924e465e7537c3b8b82cc4736a3"
+    "indexSha256": "893ba216297b6cba5962a64f169f8fa81d66434fc3bd2b68ec0e29a45a6da890"
    },
    {
     "id": "comparison",
@@ -710,7 +710,7 @@
      "name": "Documentation",
      "version": 1
     },
-    "indexSha256": "3a2125674cb08aef627ed80415209af5ecb7f4d9f89b34c01f8ad6e4e8bc4acf"
+    "indexSha256": "1e237fbb8eb87f375eb724c60cc31fbbe2766688dd93963ad603479fca84f554"
    },
    {
     "id": "evidence",
@@ -772,13 +772,13 @@
      "name": "Final AI Check",
      "version": 1
     },
-    "indexSha256": "b072dbaf878967c5fe4c7a0faf8a612677b347d4ba675fdbdee18cd8acc8567a"
+    "indexSha256": "c604cfc9f494c9402c4045f08d4a5a32c3a17bdbfc80feed1e182158e9bcc7ba"
    },
    {
     "id": "final-benchmark",
     "category": "other",
     "files": 1,
-    "bytes": 20502,
+    "bytes": 20500,
     "endpoint": "/data/final-benchmark/index.json",
     "filePattern": [
      "/data/final-benchmark/index.json"
@@ -792,7 +792,7 @@
      "name": "Final Benchmark",
      "version": 1
     },
-    "indexSha256": "a93aa0f7284941503b7ea33c2750d7cf697b47462606a11309e4f191979b7aea"
+    "indexSha256": "134cab686bc8c9e01abe8c63b7e0f3d42e579fe3394abb2e6a51935d3ba2f0af"
    },
    {
     "id": "final-code-audit",
@@ -812,7 +812,7 @@
      "name": "Final Code Audit",
      "version": 1
     },
-    "indexSha256": "0cff3c3435b0fcc1a353b0e65bca11874cc86ac85893c73d81a4247576f29f40"
+    "indexSha256": "da40f40c8c44ae0e25d39a72ec7ad71e5d4182534d885354e935db92ba5019dc"
    },
    {
     "id": "final-completeness",
@@ -832,7 +832,7 @@
      "name": "Final Completeness Check",
      "version": 1
     },
-    "indexSha256": "038ca8c6192d8aa0487a905cb70aba2b9f46dc3689cf667cfa0964ac6b983fa9"
+    "indexSha256": "d9921d5300d96bb6bf2a4f9ff63a8f402dace1052d59f5fc60a917d674b2bf8c"
    },
    {
     "id": "final-gap-analysis",
@@ -852,7 +852,7 @@
      "name": "Final Gap Analysis",
      "version": 1
     },
-    "indexSha256": "503b93073ca3dfd084b75f8d97cc86de9698a8e7aff229be1ca7e2269eedd30e"
+    "indexSha256": "d6c2e5dbc8d060d9996bcc5ff7c30dfeb1d5c792c32cec4396b71838acfaa943"
    },
    {
     "id": "final-gate",
@@ -872,13 +872,13 @@
      "name": "Final Gate",
      "version": 1
     },
-    "indexSha256": "c21ee33ee50b9cf45eda8e9566fd5f3d0dc76e94f8dc5264c54bc47e1b235d21"
+    "indexSha256": "5af7577b54da580f469605490e3bb1c50bb260b62a18a26606e3fe187b53dfb0"
    },
    {
     "id": "final-performance",
     "category": "other",
     "files": 1,
-    "bytes": 14778,
+    "bytes": 14777,
     "endpoint": "/data/final-performance/index.json",
     "filePattern": [
      "/data/final-performance/index.json"
@@ -892,7 +892,7 @@
      "name": "Final Performance Check",
      "version": 1
     },
-    "indexSha256": "284a082d930115f9f2a88aba00ae6c0c9e33fbfc8a7587bed988d082e21f80d4"
+    "indexSha256": "b4ccd709096f08b44e24dc0e6faa2c9d62b3935e56fbd892f490c57b5c7da6b6"
    },
    {
     "id": "final-rebuild",
@@ -912,7 +912,7 @@
      "name": "Final Data Rebuild",
      "version": 1
     },
-    "indexSha256": "53b7646556ebf630867d951d97890787f6abd0d21eb8b891b7dae370225f8437"
+    "indexSha256": "39c08e96eca6c72752a7e5943f9ffab0ff3599dcc933551bc2a7b86abd0e225a"
    },
    {
     "id": "final-regression",
@@ -932,7 +932,7 @@
      "name": "Final Full Regression",
      "version": 1
     },
-    "indexSha256": "6638ccc08d714404bbb553d3194061e8b605b5100a0c672644b952f342c72754"
+    "indexSha256": "164c978b45ba49e3ba367f61ddde1fc4f8e9276ec758169e6ed930ddc87c7564"
    },
    {
     "id": "final-root-audit",
@@ -952,7 +952,7 @@
      "name": "Final Root Audit",
      "version": 1
     },
-    "indexSha256": "3177d7f14fc96cc019c0b6391a83df78f5915858a782399838eef33b2a8c2554"
+    "indexSha256": "e4356f8d7067d09f00ca8a283e15c7b11534edda0884a032aa658558a4a77518"
    },
    {
     "id": "final-scientific",
@@ -972,7 +972,7 @@
      "name": "Final Scientific Check",
      "version": 1
     },
-    "indexSha256": "b681edee8ae6c5b425741aec070d56b828365acf481256dfac03d8ba61d95990"
+    "indexSha256": "ffdc59a18b81982c0627f4608d3331b5420923849aaf7f54a4c09470c2b3b91b"
    },
    {
     "id": "final-security",
@@ -992,7 +992,7 @@
      "name": "Final Security Check",
      "version": 1
     },
-    "indexSha256": "a3800ab921de3e69e279535d7511ed11bb37fb92bf65010a493a6862e059710c"
+    "indexSha256": "8d59fc821730c6ab54c083faaa35d8ab54292832348b3140f2222011d96791ae"
    },
    {
     "id": "final-ux",
@@ -1012,7 +1012,7 @@
      "name": "Final UX Check",
      "version": 1
     },
-    "indexSha256": "a7a377bd91acaaf542612490cf30ab83f9ea7548302c49abd97f93331b1c3933"
+    "indexSha256": "d01afb60e7e1b7beb66ea4f454fc2d7a03214dfb4b13477cb14110776f77ad2c"
    },
    {
     "id": "grounded-assistant",
@@ -1205,7 +1205,7 @@
      "name": "Mobile",
      "version": 1
     },
-    "indexSha256": "8d6524de3bd6a2b69aa3939506dc243f2cebf8ac741ff8ce2582d0716a537325"
+    "indexSha256": "c8d42db3724c3e0ab60cd43e572858954ef404a8a36f6dbd982ae0d08d5a7be4"
    },
    {
     "id": "nlp",
@@ -1245,7 +1245,7 @@
      "name": "العمل دون اتصال — Offline",
      "version": "phase-59"
     },
-    "indexSha256": "7f8c82f3ca79481cf1cbc2a5954bc7569968f2008534b36ae475aa74fe2b118d"
+    "indexSha256": "40593fd828cf501616fb94146f44025a81090a0b0d4c8e8eb908465240faa515"
    },
    {
     "id": "patterns",
@@ -1275,7 +1275,7 @@
     "id": "performance",
     "category": "other",
     "files": 1,
-    "bytes": 15921,
+    "bytes": 15926,
     "endpoint": "/data/performance/index.json",
     "filePattern": [
      "/data/performance/index.json"
@@ -1289,7 +1289,7 @@
      "name": "Performance",
      "version": "phase-55"
     },
-    "indexSha256": "95f66b05d04274672ebe5c9478785f6ce6afdcc139b937756bb13a6aa5202310"
+    "indexSha256": "400ec37e9e5a56161d74f937f600788056ca61798006d6c48996e84ee5417297"
    },
    {
     "id": "query-builder",
@@ -1350,7 +1350,7 @@
      "name": "Regression Testing",
      "version": "phase-64"
     },
-    "indexSha256": "328fcad0599cbf2c31f147e4f4c1821ef61383f13102dd4c62171eeb413aa4ce"
+    "indexSha256": "3e706e56b73368b69bf466fba179b718ae37b0bbf6c1bae5bf7210ed81aa851d"
    },
    {
     "id": "research-workspace",
@@ -1467,7 +1467,7 @@
     "id": "scalability",
     "category": "other",
     "files": 1,
-    "bytes": 18606,
+    "bytes": 18609,
     "endpoint": "/data/scalability/index.json",
     "filePattern": [
      "/data/scalability/index.json"
@@ -1481,7 +1481,7 @@
      "name": "Scalability",
      "version": "phase-56"
     },
-    "indexSha256": "135e1c6ff8cfd4a4acc941c67a2e7c7ac81709e2d8bc4b736c7c06f4c429f5fc"
+    "indexSha256": "49b9ba7dfb5fe4221316aa74a3c9dac864c1befba897ed40309922e5fd73b8f4"
    },
    {
     "id": "security",
@@ -1582,7 +1582,7 @@
      "name": "Full System Test",
      "version": "phase-65"
     },
-    "indexSha256": "8c5e5eeb7c6bed2bafe24d690a944b1e532278d5d99de1f7c4eeb04164f6d37e"
+    "indexSha256": "c3753b1394b32197dc85c82c1790d75b38614bfce459d680679bf03444c682f8"
    },
    {
     "id": "ux-ui",
