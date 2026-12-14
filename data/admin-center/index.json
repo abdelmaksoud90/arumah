@@ -3,7 +3,7 @@
   "phase": 44,
   "name": "ADMIN CENTER",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T16:19:27.713Z",
+  "builtAt": "2026-12-14T19:22:10.342Z",
   "declaration": "مركز إدارة محلي على الجهاز فقط: لوحة تجمع حالة الجذور والكلمات والمصادر والمعاجم والاستيرادات والمراجعات والتعارضات والمستخدمين والسجلات والنسخ والصحة من طبقات مسجلة، بإعدادات وسجل تدقيق محليين وتصدير تقرير — بلا خادم ولا حسابات ولا تسجيل دخول ولا ادعاء حماية، وأفعال الإدارة لا تغيّر البيانات المنشورة.",
   "method": "كل عدّ من بيان طبقته المسجلة (جودة/اكتمال/مراجعة/تعارض/مفقود/إصدارات/نسب) أو من البيانات نفسها؛ الاستيرادات والمستخدمون صفر صريح لأنه لا محرك استيراد ولا حسابات بعد؛ الإعدادات والسجل في localStorage على الجهاز بسقف معلن وتصدير JSON.",
   "publishState": {
@@ -25,11 +25,11 @@
    "conflictTotal": 234,
    "conflictResolved": 0,
    "missingGaps": 26,
-   "qualityScore": 85.6,
+   "qualityScore": 89.48,
    "criticalViolations": 0,
-   "completenessAverage": 37.48,
+   "completenessAverage": 47.52,
    "versionLayers": 39,
-   "versionFiles": 1025,
+   "versionFiles": 1053,
    "lineageChains": 41,
    "lineageGaps": 18,
    "users": 0,
@@ -44,8 +44,8 @@
     "label": "الجذور",
     "status": "recorded",
     "count": 9281,
-    "detail": "جذور مسجلة؛ معانٍ موثقة 517، عارية 12، مكتملة الطبقات الأربع 517",
-    "source": "data/roots.json + data/meanings.json"
+    "detail": "جذور مسجلة؛ معانٍ موثقة 9016، عارية 12، مكتملة الطبقات الأربع 9016",
+    "source": "data/roots.json + data/meanings/index.json"
    },
    {
     "id": "words",
@@ -108,7 +108,7 @@
     "label": "جودة البيانات",
     "status": "recorded",
     "count": 35,
-    "detail": "قواعد تحقق؛ ناجحة 19 ومنتظرة 16؛ مخالفات حرجة 0؛ درجة 85.6/100",
+    "detail": "قواعد تحقق؛ ناجحة 19 ومنتظرة 16؛ مخالفات حرجة 0؛ درجة 89.48/100",
     "source": "data/data-quality/index.json"
    },
    {
@@ -116,7 +116,7 @@
     "label": "اكتمال الجذور",
     "status": "recorded",
     "count": 9281,
-    "detail": "متوسط اكتمال 37.48/100 بعشرة أبعاد مسجلة",
+    "detail": "متوسط اكتمال 47.52/100 بعشرة أبعاد مسجلة",
     "source": "data/root-completeness/index.json"
    },
    {
@@ -124,7 +124,7 @@
     "label": "الإصدارات",
     "status": "recorded",
     "count": 39,
-    "detail": "طبقات مُصدَّرة؛ ملفات 1025 ببصماتها؛ سجل تغيير 24 قيدًا",
+    "detail": "طبقات مُصدَّرة؛ ملفات 1053 ببصماتها؛ سجل تغيير 24 قيدًا",
     "source": "data/versioned-data/index.json"
    },
    {
@@ -176,8 +176,8 @@
    "ktbVerses": 279,
    "elmVerses": 728,
    "coveragePct": 98.53,
-   "meanings": 517,
-   "senses": 607,
+   "meanings": 9016,
+   "senses": 9106,
    "evidence": 82427,
    "patterns": 41,
    "gold": {

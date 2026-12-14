@@ -3,7 +3,7 @@
   "phase": 54,
   "name": "Accessibility",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T16:19:30.429Z",
+  "builtAt": "2026-12-14T19:22:16.558Z",
   "declaration": "تدقيق إمكانية وصول بنيوي ومقيس: لوحة مفاتيح وقارئ شاشة وتركيز وتباين WCAG من الرموز وتكبير خط وحركة مخفضة وHTML دلالي، بإصلاح المثبت فقط وبلا تغيير منطق أو بيانات.",
   "method": "بناء حتمي من index.html: حساب تباين 38 زوج رموز بمعادلة WCAG النسبية، وفحص تسميات الضوابط الثابتة (label for/تغليف/aria) وأسماء الأزرار والمعرّفات ومراجع aria-labelledby والمعالم والعناوين وtabindex وعلامات التركيز والحركة؛ أي زوج تحت 4.5:1 أو ضابط بلا تسمية يوقف البناء.",
   "publishState": {
@@ -28,7 +28,7 @@
    "headingsH1": 1,
    "landmarkNav": 2,
    "positiveTabindex": 0,
-   "homepageBytes": 1696166,
+   "homepageBytes": 1699813,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
@@ -73,12 +73,12 @@
     "articles": 6
    },
    "aria": {
-    "label": 117,
+    "label": 118,
     "live": 116,
     "expanded": 4,
     "pressed": 6,
     "labelledby": 66,
-    "hidden": 127,
+    "hidden": 128,
     "dynamicLabel": 17
    },
    "keyboard": {
@@ -99,7 +99,7 @@
    },
    "motion": {
     "reducedBlocks": 2,
-    "transitions": 18,
+    "transitions": 19,
     "animations": 0
    },
    "media": {
@@ -539,8 +539,8 @@
    "ktbVerses": 279,
    "elmVerses": 728,
    "coveragePct": 98.53,
-   "meanings": 517,
-   "senses": 607,
+   "meanings": 9016,
+   "senses": 9106,
    "evidence": 82427,
    "patterns": 41,
    "gold": {
@@ -555,7 +555,7 @@
    "roots": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39",
    "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
    "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
-   "meanings": "c5fd83e4c06582490edad4fa2f44a1c1b88f505a7fb140f7325c6bb58a678adc"
+   "meanings": "6ce67af0d33c95b6d35c0e51ec539cbd0a291844cb10cb8c0416eb038ddf4aa8"
   },
   "limitations": [
    "لا قارئ شاشة ولا متصفح رسومي متاح هنا؛ الدليل بنيوي من HTML/CSS وحساب تباين، والفحص الفعلي على هاتف المستخدم صباحًا.",
