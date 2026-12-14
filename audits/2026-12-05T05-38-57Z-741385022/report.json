@@ -1,0 +1,170 @@
+{
+  "ok": true,
+  "url": "https://artifact-capture.invalid/spaces/v2/hatch-audit-f2b2b564-9e89-4257-97e0-4f9aa13a1fb6/",
+  "duration_ms": 4571.591092,
+  "output_dir": "/home/hatch/workspace/ts-spaces/rwm/audits/2026-12-05T05-38-57Z-741385022",
+  "nav_status": 200,
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900,
+      "screenshot_path": "/home/hatch/workspace/ts-spaces/rwm/audits/2026-12-05T05-38-57Z-741385022/screenshot.png",
+      "fullpage_screenshot_path": "/home/hatch/workspace/ts-spaces/rwm/audits/2026-12-05T05-38-57Z-741385022/screenshot-full.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "screenshot_path": "/home/hatch/workspace/ts-spaces/rwm/audits/2026-12-05T05-38-57Z-741385022/screenshot-mobile.png"
+    }
+  },
+  "targets": null,
+  "mobile_layout": {
+    "viewport_width": 390,
+    "scroll_width": 390,
+    "overflow_px": 0,
+    "widest_selector": null,
+    "verdict": "pass"
+  },
+  "horizontal_scrollers": [],
+  "unreachable_controls": {
+    "desktop": [],
+    "mobile": []
+  },
+  "clipped": {
+    "desktop": [],
+    "mobile": []
+  },
+  "images": {
+    "total": 0,
+    "broken": [],
+    "duplicate": [],
+    "unstable": [],
+    "failed_requests": [],
+    "external_blocked": {
+      "count": 0,
+      "sample": []
+    },
+    "sample_urls": [],
+    "verdict": "pass"
+  },
+  "text_issues": [],
+  "console_errors": [
+    "console.error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector (https://artifact-capture.invalid/spaces/v2/hatch-audit-f2b2b564-9e89-4257-97e0-4f9aa13a1fb6/data/roots.json)",
+    "console.error: Failed to load resource: net::ERR_BLOCKED_BY_CLIENT.Inspector (https://artifact-capture.invalid/spaces/v2/hatch-audit-f2b2b564-9e89-4257-97e0-4f9aa13a1fb6/data/roots.json)"
+  ],
+  "console_warnings": [],
+  "external_fetch_failures": 2,
+  "external_fetch_failure_samples": [
+    "console.error: Failed to load resource: net::ERR_SOCKS_CONNECTION_FAILED (https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap)",
+    "console.error: Failed to load resource: net::ERR_SOCKS_CONNECTION_FAILED (https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap)"
+  ],
+  "blocked_requests": [],
+  "external_requests": [
+    {
+      "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap",
+      "method": "GET",
+      "resource_type": "stylesheet"
+    }
+  ],
+  "external_requests_dropped": 0,
+  "external_requests_dropped_data_bearing": 0,
+  "transport_ledger_active": true,
+  "egress_lockdown": true,
+  "transport_connections": [
+    {
+      "host": "artifact-capture.invalid",
+      "port": 443,
+      "connects": 2,
+      "bytes_up": 4040,
+      "bytes_down": 4661
+    },
+    {
+      "host": "fonts.googleapis.com",
+      "port": 443,
+      "connects": 2,
+      "bytes_up": 0,
+      "bytes_down": 0,
+      "policy_denied": true
+    }
+  ],
+  "transport_udp_attempts": 0,
+  "transport_overflow": 0,
+  "unexplained_transport_hosts": [],
+  "broken_assets": [],
+  "blocked_affordances": [
+    {
+      "kind": "dialog",
+      "detail": "alert()/confirm()/prompt() in page script"
+    }
+  ],
+  "interactive_nodes": 8,
+  "aria_snapshot": "- main:\n  - region \"أرومة\":\n    - heading \"أرومة\" [level=1]\n    - paragraph: قاموس جذور الكلمات العربية\n    - search \"بحث عن جذر\":\n      - searchbox \"ابحث عن جذر أو كلمة\"\n      - button \"بحث\"\n    - paragraph: جرّب جذرًا\n    - group \"جرّب جذرًا\":\n      - button \"كتب\"\n      - button \"علم\"\n      - button \"حكم\"\n      - button \"رحم\"\n    - button \"تصفح الحروف\"\n    - button \"قارن جذرين\"",
+  "document_text": {
+    "path": "/home/hatch/workspace/ts-spaces/rwm/audits/2026-12-05T05-38-57Z-741385022/document-text.txt",
+    "chars": 1150,
+    "truncated": false,
+    "visible_words": 16
+  },
+  "audit_session_id": "399ab4c0-288d-439c-851d-81ca946447a4",
+  "readiness": {
+    "desktop": {
+      "settled": true,
+      "settle_ms": 594,
+      "in_flight": null,
+      "network_idle": true,
+      "retried": false
+    },
+    "mobile": {
+      "settled": true,
+      "settle_ms": 545,
+      "in_flight": null,
+      "network_idle": true,
+      "retried": false
+    }
+  },
+  "color_scheme": {
+    "declared": "light dark",
+    "media_dependent": null,
+    "dark_frame": false
+  },
+  "mobile_ms": 2468.6855589999996,
+  "cold_launch_ms": 984.2200529999999,
+  "desktop_ms": 2683.115833,
+  "quality_probes_telemetry": {
+    "probes_measured": true,
+    "probes_desktop_complete": true,
+    "probes_mobile_complete": true,
+    "probes_timed_out": false,
+    "probes_surfaced": false,
+    "probes_ms": 96,
+    "contrast_light_count": 0,
+    "contrast_dark_count": 2,
+    "mobile_small_text_count": 0,
+    "mobile_small_targets_count": 0,
+    "unnamed_controls_count": 0,
+    "unlabeled_inputs_count": 0,
+    "hidden_focus_outline_count": 0,
+    "broken_local_images_count": 0,
+    "narrow_column": true,
+    "width_utilization_pct": 39,
+    "wide_inputs_count": 0,
+    "raw_emoji_tofu_count": 0,
+    "clickable_non_semantic_count": 0,
+    "tablet_overflow_px": 0,
+    "landscape_overflow_px": 0,
+    "landscape_header_ratio_pct": 0,
+    "ui_alignment_leads_count": 0,
+    "blocking_defect_count": 2
+  },
+  "browser_launches": 1,
+  "audit_path": "shared-concurrent",
+  "diagnostics": {
+    "audit_path": "shared-concurrent",
+    "concurrent_ran": true,
+    "concurrent_desktop_retry": false,
+    "concurrent_mobile_retry": false,
+    "shared_launch_failed": false,
+    "nav_retries": 0,
+    "settle_retries": 0
+  }
+}
