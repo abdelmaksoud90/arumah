@@ -28,11 +28,11 @@ check(typeof evolutionSummary === 'function', 'evolutionSummary معرّفة');
 const index = JSON.parse(readFileSync(join(ROOT, 'data/evolution/index.json'), 'utf8'));
 check(index.meta.roots === 9281, 'فهرس التطور: 9281 جذرًا');
 check(index.shards.length === 28, '28 شظية بحرف الجذر الأول');
-check(index.meta.entries === 36901, '36901 سجلًا تاريخيًا');
-check(index.meta.byClass.attested === 36786 &&
+check(index.meta.entries === 37001, '37001 سجلًا تاريخيًا');
+check(index.meta.byClass.attested === 36886 &&
   index.meta.byClass.reconstruction === 41 &&
   index.meta.byClass.hypothesis === 74,
-  'الأصناف: مثبت 36786، إعادة بناء 41، فرضية 74');
+  'الأصناف: مثبت 36886، إعادة بناء 41، فرضية 74');
 check(index.meta.draftStations === 39 && index.meta.reconstructionStations === 1,
   'محطات: 39 مسودة و1 إعادة بناء');
 check(index.meta.rootsWithoutEntries === 12, '12 جذرًا بلا سجل');
@@ -136,7 +136,7 @@ check(!html.includes('وعليه اعتمدنا في محطة'), 'نسبة ال�
 check(!html.includes('العصر العباسي'), 'لا «العصر العباسي» في الواجهة');
 const sw = readFileSync(join(ROOT, 'sw.js'), 'utf8');
 const swAssets = readFileSync(join(ROOT, 'assets/sw.js'), 'utf8');
-check(sw.includes('arumah-static-v130') && swAssets.includes('arumah-static-v130'),
+check(sw.includes('arumah-static-v131') && swAssets.includes('arumah-static-v131'),
   'SW v68 في المسارين (Phase 19)');
 check(!sw.includes('data/evolution') && !swAssets.includes('data/evolution'),
   'شظايا التطور غير محفوظة مسبقًا');

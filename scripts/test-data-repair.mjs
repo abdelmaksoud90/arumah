@@ -16,7 +16,7 @@ const roots=read('data/roots.json'),quran=read('data/quran.json'),
 check('meta',meta.phase===46&&meta.schemaVersion===1&&
  meta.name==='DATA REPAIR ENGINE');
 check('summary',meta.summary.categories===6&&meta.summary.scans===11&&
- meta.summary.scanChecked===160516&&
+ meta.summary.scanChecked===160616&&
  meta.summary.criticalViolations===0&&meta.summary.qualityIssues===16&&
  meta.summary.proposals===16&&meta.summary.queued===16&&
  meta.summary.appliedToPublishedData===0&&
@@ -33,7 +33,7 @@ check('inventory',meta.inventory.roots===9281&&
  meta.inventory.records===30194&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktbVerses===279&&
  meta.inventory.elmVerses===728&&meta.inventory.coveragePct===98.53&&
- meta.inventory.meanings===317&&meta.inventory.senses===407&&
+ meta.inventory.meanings===417&&meta.inventory.senses===507&&
  meta.inventory.evidence===82427&&meta.inventory.patterns===41&&
  meta.inventory.qualityIssues===16);
 check('gold',meta.inventory.gold.correct===14529&&
@@ -76,7 +76,7 @@ check('pattern relations',matrix.length===2975&&
  matrix.length-new Set(matrix.map(x=>x.root+'|'+x.pattern)).size===0);
 check('word index orphans 0',Object.keys(wordIndex).length===13988&&
  Object.values(wordIndex).every(r=>rootHyph.has(r)));
-check('meanings orphans 0',meaningsArr.length===307&&
+check('meanings orphans 0',meaningsArr.length===407&&
  meaningsArr.every(m=>rootHyph.has(m.root)&&m.summary.trim())&&
  meaningsArr.length-new Set(meaningsArr.map(m=>m.root)).size===0);
 const kindLen={'ثلاثي':3,'رباعي':4,'خماسي':5};
@@ -91,7 +91,7 @@ check('ui lazy',['dataRepairView','dataRepairBtn',
  html.split("fetch('data/data-repair/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v95 lazy',sw.includes('arumah-static-v130')&&
+ check(f+' v95 lazy',sw.includes('arumah-static-v131')&&
   !sw.includes('data/data-repair'));}
 const raw=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));

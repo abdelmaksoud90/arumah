@@ -95,13 +95,17 @@ for (const e of JSON.parse(readFileSync(join(ROOT, 'data', 'raw', 'arabic-roots.
 }
 
 const hyph = (letters) => letters.join('-');
+// Expansion batch 1 (2026-12-14): +100 Qur'anic roots (part-8),
+// 3 skipped insufficient (خ-ز-و، م-ن-ي، ن-ش-ر) — selection is the
+// original qc>=29 set plus exactly the part-8 roots.
+const BATCH1 = new Set(JSON.parse(readFileSync(join(ROOT, 'scripts', 'meanings-part-8.json'), 'utf8')).map((p) => p.root));
 const expected = roots
-  .filter((r) => (r.quranCount || 0) >= 29 && !EXCLUDED.has(r.root))
+  .filter((r) => ((r.quranCount || 0) >= 29 || BATCH1.has(hyph(r.letters))) && !EXCLUDED.has(r.root))
   .map((r) => hyph(r.letters));
 const expectedSet = new Set(expected);
 
 check(Array.isArray(meanings.meanings), 'data/meanings.json: «meanings» is an array');
-check(meanings.meanings.length === 307, `data/meanings.json: 307 entries (actual ${meanings.meanings.length})`);
+check(meanings.meanings.length === 407, `data/meanings.json: 407 entries (actual ${meanings.meanings.length})`);
 check(new Set(meanings.meanings.map((m) => m.root)).size === meanings.meanings.length, 'no duplicate root in data/meanings.json');
 
 const rootByHyph = new Map(roots.map((r) => [hyph(r.letters), r]));
@@ -111,10 +115,10 @@ let withQuote = 0;
 let withEditorial = 0;
 for (const m of meanings.meanings) {
   const where = `meaning ${m.root}`;
-  check(expectedSet.has(m.root), `${where}: root is in the 290 selection (quranCount >= 29, not hand-verified)`);
+  check(expectedSet.has(m.root), `${where}: root is in the selection (quranCount >= 29 or expansion batch 1, not hand-verified)`);
   check(!EXCLUDED.has(rootByHyph.get(m.root)?.root), `${where}: not one of the 7 excluded hand-verified roots`);
   const src = rootByHyph.get(m.root);
-  check(src && (src.quranCount || 0) >= 29, `${where}: quranCount >= 29 in data/roots.json`);
+  check(src && ((src.quranCount || 0) >= 29 || BATCH1.has(m.root)), `${where}: quranCount >= 29 or batch-1 root in data/roots.json`);
   check(JSON.stringify(m.letters) === JSON.stringify(src?.letters || null), `${where}: letters match data/roots.json`);
   check(m.quranCount === src?.quranCount, `${where}: quranCount matches data/roots.json`);
   // summary empty ⟺ needsReview
@@ -157,7 +161,7 @@ for (const r of expected) {
 }
 
 const meta = meanings.meta || {};
-check(meta.totalRoots === 307, `meta.totalRoots = 307 (actual ${meta.totalRoots})`);
+check(meta.totalRoots === 407, `meta.totalRoots = 407 (actual ${meta.totalRoots})`);
 check(meta.withSummary === withSummary, `meta.withSummary matches file (${meta.withSummary} vs ${withSummary})`);
 check(meta.needsReview === needsReview, `meta.needsReview matches file (${meta.needsReview} vs ${needsReview})`);
 check(meta.withQuote === withQuote, `meta.withQuote matches file (${meta.withQuote} vs ${withQuote})`);
@@ -177,7 +181,7 @@ check(!!sal && sal.needsReview === false, 'س-أ-ل is resolved (needsReview=fal
 check(!!sal && sal.summary === SAL_SUMMARY, 'س-أ-ل summary is the user-supplied text verbatim');
 check(!!sal && sal.summaryType === 'editorial', 'س-أ-ل is tagged «ملخص تحريري»');
 check(!!sal && sal.book === 'لسان العرب لابن منظور', 'س-أ-ل keeps its لسان العرب quote as evidence');
-check(withSummary === 307, `307 roots with summary (actual ${withSummary})`);
+check(withSummary === 407, `407 roots with summary (actual ${withSummary})`);
 check(needsReview === 0, `0 roots «محتاج مراجعة» (actual ${needsReview})`);
 check(withEditorial === 6, `6 editorial summaries (actual ${withEditorial})`);
 
@@ -237,9 +241,9 @@ for (const r of roots) {
   tierCounts[t]++;
 }
 check(roots.length === 9281, `tiers: 9,281 roots total (actual ${roots.length})`);
-check(tierCounts.documented === 311, `tiers: 311 documented (actual ${tierCounts.documented})`);
+check(tierCounts.documented === 411, `tiers: 411 documented (actual ${tierCounts.documented})`);
 check(tierCounts.editorial === 6, `tiers: 6 editorial (actual ${tierCounts.editorial})`);
-check(tierCounts.basic === 8964, `tiers: 8,964 basic (actual ${tierCounts.basic})`);
+check(tierCounts.basic === 8864, `tiers: 8,864 basic (actual ${tierCounts.basic})`);
 const tierOfRoot = (hyphKey) => {
   const r = rootByHyph.get(hyphKey);
   if (!r) return null;

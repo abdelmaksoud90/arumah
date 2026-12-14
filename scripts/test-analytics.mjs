@@ -54,7 +54,7 @@ check('inventory baseline',meta.inventory.roots===9281&&
  meta.inventory.records===30194&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktbVerses===279&&
  meta.inventory.elmVerses===728&&meta.inventory.coveragePct===98.53&&
- meta.inventory.meanings===317&&meta.inventory.senses===407&&
+ meta.inventory.meanings===417&&meta.inventory.senses===507&&
  meta.inventory.evidence===82427&&meta.inventory.patterns===41);
 check('gold unchanged',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
@@ -79,7 +79,7 @@ check('ui lazy markers',['analyticsView','analyticsBtn','analyticsOptIn',
  html.split("fetch('data/analytics/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v98 lazy',sw.includes('arumah-static-v130')&&
+ check(f+' v98 lazy',sw.includes('arumah-static-v131')&&
   !sw.includes('data/analytics'));}
 const a=html.indexOf('/* ANALYTICS-CORE-START */'),
  b=html.indexOf('/* ANALYTICS-CORE-END */');

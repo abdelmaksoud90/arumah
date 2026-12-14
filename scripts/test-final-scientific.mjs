@@ -28,9 +28,9 @@ const wi=read('data/word-index.json');
 check('words records 30194 controls',meta.summary.records===30194&&
  meta.summary.lemmas===4284&&meta.summary.forms===16629&&
  wi['كتاب']==='ك-ت-ب'&&wi['يبكون']==='ب-ك-و'&&!wi['كمبيوتر']);
-check('meanings 317/407 quoted 301 editorial 6',
- meta.summary.documentedMeanings===317&&meta.summary.senses===407&&
- meanings.filter(m=>m.summaryType==='quoted').length===301&&
+check('meanings 417/507 quoted 401 editorial 6',
+ meta.summary.documentedMeanings===417&&meta.summary.senses===507&&
+ meanings.filter(m=>m.summaryType==='quoted').length===401&&
  meanings.filter(m=>m.summaryType==='editorial').length===6&&
  meanings.every(m=>m.book&&m.quote&&(m.summary||'').length<=400));
 check('sal verbatim',meanings.find(m=>m.root==='س-أ-ل').summary
@@ -54,7 +54,7 @@ check('evidence 82427 unresolved 0 unsupported 0',ev.records===82427&&
 const evo=read('data/evolution/index.json').meta;
 check('historical dated+undated=entries draft 39',
  evo.dictionaryDated+evo.dictionaryUndated===evo.dictionaryEntries&&
- evo.draftStations===39&&meta.summary.evolutionEntries===36901);
+ evo.draftStations===39&&meta.summary.evolutionEntries===37001);
 let named=0,draft=0,viol=0;
 for(const r of roots)for(const k of['senses','timeline'])
  for(const x of r[k]||[]){
@@ -66,8 +66,8 @@ check('attribution violations 0 draft labelled',viol===0&&
 const conf=read('data/conflict/index.json').meta;
 check('conflicts 234 resolved 0',conf.summary.total===234&&
  conf.summary.resolved===0&&conf.summary.missing===0);
-check('completeness honesty 37.24 gaps 26 filled 0',
- meta.summary.completenessAverage===37.24&&meta.summary.gaps===26&&
+check('completeness honesty 37.36 gaps 26 filled 0',
+ meta.summary.completenessAverage===37.36&&meta.summary.gaps===26&&
  meta.summary.filledGaps===0);
 check('nav 55 groups 2/9/6/4/7/30',meta.summary.navButtons===58&&
  JSON.stringify(meta.summary.groupCounts)==='[2,9,6,4,7,30]');
@@ -81,7 +81,7 @@ check('registry lazy not precached',
  (html.match(/data\/final-scientific/g)||[]).length===1&&
  !raw('sw.js').includes('data/final-scientific'));
 for(const f of ['sw.js','assets/sw.js'])
- check(f+' v124',raw(f).includes('arumah-static-v130'));
+ check(f+' v124',raw(f).includes('arumah-static-v131'));
 check('index size matches',meta.local.indexBytes===Buffer.byteLength(html));
 check('gold/coverage unchanged',meta.inventory.goldCorrect===14529&&
  meta.inventory.goldCovered===14544&&meta.inventory.wrong===12&&

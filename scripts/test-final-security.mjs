@@ -117,7 +117,7 @@ check('ui lazy',html.includes('id="finalSecurityView"')&&
  html.includes('finalSecurityView.hidden = view !== finalSecurityView'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v130')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v131')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-security/.test(sw));}
 check('limits declared',meta.limits.length===4&&
  meta.declaration.includes('المصحف حرفي'));

@@ -53,7 +53,7 @@ check('completeness recomputed',
  completeness.coverageStandard.union===9281&&
  completeness.coverageStandard.bare===12&&
  completeness.coverageStandard.lexiconRoots===9269&&
- completeness.coverageStandard.complete4===317&&
+ completeness.coverageStandard.complete4===417&&
  meta.audit.bare===12);
 check('disputed recomputed',conflict.conflicts.length===234&&
  meta.audit.disputed===234);
@@ -91,7 +91,7 @@ check('ui lazy',html.includes('id="finalRootAuditView"')&&
  html.includes('finalRootAuditView.hidden = view !== finalRootAuditView'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v130')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v131')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-root-audit/.test(sw));}
 check('limits declared',meta.limits.length===4&&
  meta.declaration.includes('المصحف حرفي'));

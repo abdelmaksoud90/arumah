@@ -11,12 +11,12 @@ const roots=read('data/roots.json'),meanings=read('data/meanings.json').meanings
  books=read('data/academic-export/index.json').meta.books,
  assistantMeta=read('data/grounded-assistant/index.json').meta;
 check('meta',meta.phase===36&&meta.forbidden.length===8&&meta.claimTypes.length===10&&meta.adversarialPrompts.length===12&&meta.claimCases.length===17&&meta.auditSurfaces.length===3);
-check('inventory',inv.roots===9281&&inv.records===30194&&inv.verses===6236&&inv.meanings===317&&inv.senses===407&&inv.evidence===82427&&inv.patterns===41&&inv.books===9&&inv.booksWithPage===0&&inv.hadithRecords===0&&inv.generativeInference===0);
+check('inventory',inv.roots===9281&&inv.records===30194&&inv.verses===6236&&inv.meanings===417&&inv.senses===507&&inv.evidence===82427&&inv.patterns===41&&inv.books===9&&inv.booksWithPage===0&&inv.hadithRecords===0&&inv.generativeInference===0);
 check('quran controls',inv.quranMismatch===0&&inv.ktbVerses===279&&inv.elmVerses===728&&quran.verses['2:2']===raw.find(x=>x.chapter===2&&x.verse===2).text);
 check('gold/coverage',inv.gold.correctDistinct===14529&&inv.gold.coveredDistinct===14544&&inv.gold.wrongDistinct===12&&inv.gold.wrongTokens===27&&inv.coveragePct===98.53);
 for(const s of meta.sources)check('source hash '+s.path,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,s.path))).digest('hex')===s.sha256);
 check('ui lazy',['antiHallucinationView','antiHallucinationBtn','منع الهلوسة والتحقق من الادعاءات',"fetch('data/anti-hallucination/index.json')",'UNKNOWN / INSUFFICIENT EVIDENCE','antiHallucinationGuardAnswer(ans)'].every(m=>html.includes(m))&&html.split("fetch('data/anti-hallucination/index.json')").length===2);
-for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');check(f+' v89 lazy',sw.includes('arumah-static-v130')&&!sw.includes('data/anti-hallucination'));}
+for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');check(f+' v89 lazy',sw.includes('arumah-static-v131')&&!sw.includes('data/anti-hallucination'));}
 const a=html.indexOf('/* ASSISTANT-CORE-START */'),b=html.indexOf('/* ANTI-HALLUCINATION-CORE-END */');
 check('core markers',a>=0&&b>a);
 const ctx={console};vm.createContext(ctx);

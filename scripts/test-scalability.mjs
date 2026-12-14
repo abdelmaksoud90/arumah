@@ -17,8 +17,8 @@ check('held v80/v108',meta.publishState.liveVersion==='v80'&&
 check('inventory',meta.inventory.roots===9281&&meta.inventory.records===30194&&
  meta.inventory.verses===6236&&meta.inventory.quranMismatch===0&&
  meta.inventory.ktbVerses===279&&meta.inventory.elmVerses===728&&
- meta.inventory.coveragePct===98.53&&meta.inventory.meanings===317&&
- meta.inventory.senses===407&&meta.inventory.evidence===82427&&
+ meta.inventory.coveragePct===98.53&&meta.inventory.meanings===417&&
+ meta.inventory.senses===507&&meta.inventory.evidence===82427&&
  meta.inventory.patterns===41&&meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
  meta.inventory.gold.wrongTokens===27&&meta.inventory.gold.override===0);
@@ -64,7 +64,7 @@ check('budgets pass',meta.budgets.length===6&&
  meta.summary.budgetFailures===0);
 check('markers all true',Object.values(meta.markers).every(Boolean));
 check('sw v108 both',['sw.js','assets/sw.js'].every(f=>
- raw(f).toString('utf8').includes('arumah-static-v130')));
+ raw(f).toString('utf8').includes('arumah-static-v131')));
 check('registry lazy',!html.includes('data/scalability')&&
  !sw.includes('data/scalability'));
 check('summary exact',meta.summary.mechanisms===8&&meta.summary.budgets===6&&
