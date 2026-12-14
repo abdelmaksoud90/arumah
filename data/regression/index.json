@@ -1,0 +1,228 @@
+{
+ "meta": {
+  "phase": 64,
+  "name": "Regression Testing",
+  "builtAt": "2026-12-14T11:59:35.841Z",
+  "declaration": "خطوط أساس ذهبية مقيسة من البيانات والكود المحليين مقابل الحي v80: كل ميزة جديدة يجب ألا تكسر القديمة، والانحراف الوحيد المعلن هو طبقات المراحل 32–77 المحتجزة بلا نشر حتى تحقق المستخدم؛ أي كسر في خط أساس فشل صريح لا يُخفى.",
+  "publishState": {
+   "liveVersion": "v80",
+   "localServiceWorker": "v124",
+   "held": true,
+   "syncEntries": 217,
+   "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
+  },
+  "live": {
+   "version": "v80",
+   "homepageBytes": 1216060,
+   "homepageSha256": "ec2c9706f5050926a1731e24c66d98cf5d6c8febe1ea30f8c49ec250c7d3dde4",
+   "serviceWorker": "v80",
+   "regressionViewPresent": false,
+   "measuredAt": "2026-12-14",
+   "note": "قيس الحي مباشرة: الصفحة وبصمتها وSW وعرض الانحدار غائب حيًا كما هو متوقع قبل النشر"
+  },
+  "local": {
+   "indexBytes": 1688975,
+   "indexSha256": "81216670ce59775031cea84215ea0adb80c814664fb75792fe60505a7fff6a67",
+   "serviceWorker": "v124",
+   "navButtons": 58,
+   "views": 64,
+   "dataLayers": 70,
+   "driftBytes": 472915,
+   "driftExplanation": "الفرق كله عروض وطبقات المراحل 32–77 المحتجزة محليًا بلا نشر؛ خطوط الأساس الذهبية أدناه تثبت أن القديم لم ينكسر"
+  },
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "verses": 6236,
+   "quranMismatch": 0,
+   "ktb": 279,
+   "alm": 728,
+   "coveragePct": 98.53,
+   "goldCorrect": 14529,
+   "goldCovered": 14544,
+   "wrong": 12,
+   "override": 0
+  },
+  "baselines": [
+   {
+    "id": "roots",
+    "label": "الجذور",
+    "expected": 9281,
+    "actual": 9281,
+    "pass": true
+   },
+   {
+    "id": "records",
+    "label": "السجلات (جذور+لمّات+صيغ)",
+    "expected": 30194,
+    "actual": 30194,
+    "pass": true
+   },
+   {
+    "id": "lemmas",
+    "label": "اللمّات",
+    "expected": 4284,
+    "actual": 4284,
+    "pass": true
+   },
+   {
+    "id": "forms",
+    "label": "الصيغ",
+    "expected": 16629,
+    "actual": 16629,
+    "pass": true
+   },
+   {
+    "id": "verses",
+    "label": "آيات المصحف",
+    "expected": 6236,
+    "actual": 6236,
+    "pass": true
+   },
+   {
+    "id": "quran-verbatim",
+    "label": "آيات مطابقة للنص الخام حرفيًا",
+    "expected": 6236,
+    "actual": 6236,
+    "pass": true
+   },
+   {
+    "id": "ktb",
+    "label": "ك-ت-ب في المصحف",
+    "expected": 279,
+    "actual": 279,
+    "pass": true
+   },
+   {
+    "id": "alm",
+    "label": "ع-ل-م في المصحف",
+    "expected": 728,
+    "actual": 728,
+    "pass": true
+   },
+   {
+    "id": "coverage",
+    "label": "تغطية المحلل %",
+    "expected": 98.53,
+    "actual": 98.53,
+    "pass": true
+   },
+   {
+    "id": "gold-correct",
+    "label": "gold صحيح",
+    "expected": 14529,
+    "actual": 14529,
+    "pass": true
+   },
+   {
+    "id": "gold-covered",
+    "label": "gold مغطى",
+    "expected": 14544,
+    "actual": 14544,
+    "pass": true
+   },
+   {
+    "id": "wrong",
+    "label": "خاطئ",
+    "expected": 12,
+    "actual": 12,
+    "pass": true
+   },
+   {
+    "id": "override",
+    "label": "تجاوز جسيمات",
+    "expected": 0,
+    "actual": 0,
+    "pass": true
+   },
+   {
+    "id": "word-index",
+    "label": "مفاتيح فهرس الكلمات",
+    "expected": 13988,
+    "actual": 13988,
+    "pass": true
+   },
+   {
+    "id": "meanings-roots",
+    "label": "جذور بملخص معنى موثق",
+    "expected": 307,
+    "actual": 307,
+    "pass": true
+   },
+   {
+    "id": "senses",
+    "label": "المعاني المفصلة",
+    "expected": 407,
+    "actual": 407,
+    "pass": true
+   },
+   {
+    "id": "control-ktb",
+    "label": "ضابط: كتاب ← ك-ت-ب",
+    "expected": "ك-ت-ب",
+    "actual": "ك-ت-ب",
+    "pass": true
+   },
+   {
+    "id": "control-bkw",
+    "label": "ضابط: يبكون ← ب-ك-و",
+    "expected": "ب-ك-و",
+    "actual": "ب-ك-و",
+    "pass": true
+   },
+   {
+    "id": "control-unknown",
+    "label": "ضابط: كمبيوتر غائب",
+    "expected": true,
+    "actual": true,
+    "pass": true
+   },
+   {
+    "id": "control-sal",
+    "label": "ضابط: س-أ-ل بنص المستخدم",
+    "expected": true,
+    "actual": true,
+    "pass": true
+   },
+   {
+    "id": "suites",
+    "label": "أجنحة الاختبار",
+    "expected": 78,
+    "actual": 78,
+    "pass": true
+   },
+   {
+    "id": "nav-buttons",
+    "label": "أزرار التنقل",
+    "expected": 58,
+    "actual": 58,
+    "pass": true
+   },
+   {
+    "id": "views",
+    "label": "العروض",
+    "expected": 64,
+    "actual": 64,
+    "pass": true
+   }
+  ],
+  "summary": {
+   "baselines": 23,
+   "passed": 23,
+   "failed": 0,
+   "suites": 78,
+   "runnerJobs": 80
+  },
+  "runner": {
+   "file": "scripts/run-all-tests.mjs",
+   "command": "node scripts/run-all-tests.mjs --json <مسار التقرير>",
+   "rule": "تشغيل كامل: الأجنحة كلها ثم المدقق ثم التغطية الرسمية؛ صفر فشل وصفر تذبذب شرط البوابة"
+  },
+  "limits": [
+   "المقارنة بالحي على مستوى الصفحة والبصمة وSW، لا زحف كامل لكل ملف حي",
+   "E2E بنيوي من الكود والبيانات، لا متصفح رسومي في الصندوق",
+   "خطوط الأساس من البيانات المسجلة وبوابات المراحل، لا حكم خارجي جديد",
+   "الفحص البصري على هاتف المستخدم بعد تحققه والنشر"
+  ]
+ }
+}

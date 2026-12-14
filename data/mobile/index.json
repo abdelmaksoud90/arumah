@@ -1,0 +1,416 @@
+{
+ "meta": {
+  "phase": 53,
+  "name": "Mobile",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-14T11:59:13.041Z",
+  "declaration": "تدقيق جوال حقيقي بنيوي: viewport وأهداف لمس 44px وحقول 16px بلا تزويـم iOS ونقاط تحول ومنع تمرير أفقي وجداول بغلاف تمرير وبيانات تثبيت PWA كاملة، على أسطح الماستر الثمانية، بلا تغيير منطق أو بيانات.",
+  "method": "بناء حتمي من index.html وassets/manifest.json وأبعاد PNG وsw.js: عدّ قواعد min-height وحل أحجام خطوط الحقول من الرموز وفحص العلامات والمحاكاة العرضية؛ أي هدف تحت 44px أو حقل تحت 16px أو 100vw أو موضع ثابت يوقف البناء.",
+  "publishState": {
+   "liveVersion": "v80",
+   "localServiceWorker": "v102",
+   "held": true,
+   "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127",
+   "syncEntries": 217,
+   "note": "محلي فقط بلا نشر حتى تحقق المستخدم صباحًا"
+  },
+  "summary": {
+   "surfaces": 8,
+   "minHeightRules": 28,
+   "minHeightAtLeast44": 28,
+   "smallTargets": 0,
+   "fieldRules": 9,
+   "smallFields": 0,
+   "minFieldFontPx": 16,
+   "breakpoints640": 9,
+   "safeAreaUses": 6,
+   "safeMinmax": 2,
+   "icons": 3,
+   "appleIconPx": 180,
+   "controls": 136,
+   "buttons": 225,
+   "checkboxes": 17,
+   "homepageBytes": 1688975,
+   "newNavButtons": 0,
+   "fetchedOnHomepage": false,
+   "precached": false
+  },
+  "breakpoints": {
+   "minWidth640": 9,
+   "dark": 13,
+   "reducedMotion": 2,
+   "containerPx": 680
+  },
+  "overflow": {
+   "overflowXHidden": true,
+   "mediaMaxWidth": true,
+   "tableMaxWidth": true,
+   "width100vw": 0,
+   "fixedPosition": 0,
+   "safeMinmax": 2,
+   "flexWrap": 29,
+   "minWidthZero": 17,
+   "tableWrapScroll": true,
+   "safeArea": 6
+  },
+  "markers": {
+   "viewport": true,
+   "themeLight": true,
+   "themeDark": true,
+   "manifestLink": true,
+   "appleCapable": true,
+   "textSizeAdjust": true,
+   "tapHighlight": true,
+   "safeAreaPage": true,
+   "touchBlock": true,
+   "checkboxSize": true,
+   "dvh": true,
+   "dark": true
+  },
+  "pwa": {
+   "name": "أرومة",
+   "shortName": "أرومة",
+   "lang": "ar",
+   "dir": "rtl",
+   "display": "standalone",
+   "orientation": "portrait",
+   "startUrl": "../index.html",
+   "scope": "../",
+   "themeColor": "#3e2716",
+   "backgroundColor": "#faf6ef",
+   "description": true,
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "purpose": "any",
+     "width": 192,
+     "height": 192
+    },
+    {
+     "src": "icon-512.png",
+     "sizes": "512x512",
+     "purpose": "any",
+     "width": 512,
+     "height": 512
+    },
+    {
+     "src": "icon-maskable-512.png",
+     "sizes": "512x512",
+     "purpose": "maskable",
+     "width": 512,
+     "height": 512
+    }
+   ],
+   "appleIcon": {
+    "width": 180,
+    "height": 180
+   },
+   "screenshots": 0,
+   "precachedManifest": true,
+   "precachedIcons": true,
+   "precachedOffline": true,
+   "offlineExists": true
+  },
+  "controls": {
+   "inputs": 72,
+   "selects": 50,
+   "textareas": 14,
+   "buttons": 225,
+   "checkboxes": 17,
+   "navGroups": 6,
+   "backButtons": 62
+  },
+  "widths": [
+   {
+    "viewport": 320,
+    "contentPx": 280,
+    "letterTilePx": 62.5,
+    "chipMinPx": 84,
+    "searchInputMinPx": 0,
+    "horizontalScroll": false
+   },
+   {
+    "viewport": 360,
+    "contentPx": 320,
+    "letterTilePx": 72.5,
+    "chipMinPx": 84,
+    "searchInputMinPx": 0,
+    "horizontalScroll": false
+   },
+   {
+    "viewport": 390,
+    "contentPx": 350,
+    "letterTilePx": 80,
+    "chipMinPx": 84,
+    "searchInputMinPx": 0,
+    "horizontalScroll": false
+   },
+   {
+    "viewport": 430,
+    "contentPx": 390,
+    "letterTilePx": 90,
+    "chipMinPx": 84,
+    "searchInputMinPx": 0,
+    "horizontalScroll": false
+   }
+  ],
+  "surfaces": [
+   {
+    "id": "search",
+    "label": "البحث",
+    "status": "pass-structural",
+    "evidence": "حقل 48px بخط 17px وزر 48px ومدخل flex min-width:0 ورقائق 48px ملفوفة"
+   },
+   {
+    "id": "root",
+    "label": "الجذر",
+    "status": "pass-structural",
+    "evidence": "حاوية 680px وحشوة آمنة وفروع قابلة للطي وأزرار رجوع 44px"
+   },
+   {
+    "id": "word",
+    "label": "الكلمة",
+    "status": "pass-structural",
+    "evidence": "شبكات minmax آمنة وجداول corpusTable داخل غلاف تمرير داخلي"
+   },
+   {
+    "id": "dictionary",
+    "label": "المعاجم",
+    "status": "pass-structural",
+    "evidence": "أزرار جذور المعاجم 44px واقتباسات overflow-wrap بلا عرض ثابت"
+   },
+   {
+    "id": "graph",
+    "label": "الرسم المعرفي",
+    "status": "pass-structural",
+    "evidence": "جداول جوار/مسار داخل غلاف overflow-x بلا Canvas ولا موضع ثابت"
+   },
+   {
+    "id": "dashboard",
+    "label": "لوحة المؤشرات",
+    "status": "pass-structural",
+    "evidence": "بطاقات auto-fit minmax(min(240px,100%)) وأشرطة inline-size نسبية"
+   },
+   {
+    "id": "research",
+    "label": "البحث العلمي",
+    "status": "pass-structural",
+    "evidence": "نماذج عمود واحد تحت 640px وحقول 16px فأكثر وأزرار إجراءات 44px"
+   },
+   {
+    "id": "export",
+    "label": "التصدير",
+    "status": "pass-structural",
+    "evidence": "أزرار تنزيل 52px ومعاينة dir=auto ملفوفة بلا تمرير أفقي للصفحة"
+   }
+  ],
+  "touch": {
+   "minHeights": [
+    {
+     "sel": ".chip",
+     "px": 48
+    },
+    {
+     "sel": ".back-btn",
+     "px": 44
+    },
+    {
+     "sel": ".download-btn",
+     "px": 52
+    },
+    {
+     "sel": ".verses-more-btn",
+     "px": 48
+    },
+    {
+     "sel": ".browse-btn",
+     "px": 52
+    },
+    {
+     "sel": ".letter-tile",
+     "px": 96
+    },
+    {
+     "sel": ".home-link",
+     "px": 44
+    },
+    {
+     "sel": ".analyzer-input",
+     "px": 150
+    },
+    {
+     "sel": ".corpus-form select, .corpus-form input",
+     "px": 52
+    },
+    {
+     "sel": ".qb-head select",
+     "px": 44
+    },
+    {
+     "sel": ".qb-cond select, .qb-cond input",
+     "px": 44
+    },
+    {
+     "sel": ".workspace-form input, .workspace-form select, .workspace-form textarea",
+     "px": 52
+    },
+    {
+     "sel": ".workspace-form textarea",
+     "px": 96
+    },
+    {
+     "sel": ".workspace-actions .download-btn",
+     "px": 48
+    },
+    {
+     "sel": ".workspace-item-actions button",
+     "px": 44
+    },
+    {
+     "sel": ".qb-small",
+     "px": 44
+    },
+    {
+     "sel": ".word-finder-form select, .word-finder-form input",
+     "px": 52
+    },
+    {
+     "sel": ".compare-field select",
+     "px": 54
+    },
+    {
+     "sel": ".weight-link-btn",
+     "px": 44
+    },
+    {
+     "sel": ".install-btn",
+     "px": 52
+    },
+    {
+     "sel": ".correct-btn",
+     "px": 50
+    },
+    {
+     "sel": ".correct-panel select",
+     "px": 50
+    },
+    {
+     "sel": ".correct-panel textarea",
+     "px": 96
+    },
+    {
+     "sel": ".correct-send",
+     "px": 50
+    },
+    {
+     "sel": ".correct-close",
+     "px": 50
+    },
+    {
+     "sel": ".correct-fallback",
+     "px": 120
+    },
+    {
+     "sel": ".footer-link",
+     "px": 44
+    },
+    {
+     "sel": ".dictionary-root-btn, .evidence-more-btn",
+     "px": 44
+    }
+   ],
+   "smallTargets": []
+  },
+  "fields": [
+   {
+    "sel": ".search input",
+    "fontSizePx": 17
+   },
+   {
+    "sel": ".analyzer-input",
+    "fontSizePx": 17
+   },
+   {
+    "sel": ".corpus-form select, .corpus-form input",
+    "fontSizePx": 16
+   },
+   {
+    "sel": ".qb-head select",
+    "fontSizePx": 16
+   },
+   {
+    "sel": ".qb-cond select, .qb-cond input",
+    "fontSizePx": 16
+   },
+   {
+    "sel": ".workspace-form input, .workspace-form select, .workspace-form textarea",
+    "fontSizePx": 16
+   },
+   {
+    "sel": ".word-finder-form select, .word-finder-form input",
+    "fontSizePx": 16
+   },
+   {
+    "sel": ".compare-field select",
+    "fontSizePx": 17
+   },
+   {
+    "sel": ".correct-panel input[type=\"email\"]",
+    "fontSizePx": 16
+   }
+  ],
+  "fixes": [
+   ".weight-link-btn من 32px إلى 44px و.workspace-item-actions button من 40px إلى 44px",
+   "button.pattern-chip و.analyzer-fallback-btn و.corpus-chip و.dictionary-root-btn و.evidence-more-btn صارت inline-flex بارتفاع 44px على الأقل",
+   "حقول منشئ الاستعلامات ولوحة التصحيح من 15/15.5px إلى 16px لمنع تزويـم iOS التلقائي",
+   "حواف آمنة env(safe-area-inset-*) لحشوة الصفحة مع viewport-fit=cover القائم",
+   "text-size-adjust:100% ضد تضخيم نص iOS الأفقي وإلغاء وميض اللمس الرمادي",
+   "مربعات اختيار 20px وغلاف جداول max-width:100%"
+  ],
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "verses": 6236,
+   "quranMismatch": 0,
+   "ktbVerses": 279,
+   "elmVerses": 728,
+   "coveragePct": 98.53,
+   "meanings": 317,
+   "senses": 407,
+   "evidence": 82427,
+   "patterns": 41,
+   "gold": {
+    "correct": 14529,
+    "covered": 14544,
+    "wrong": 12,
+    "wrongTokens": 27,
+    "override": 0
+   }
+  },
+  "sourceHashes": {
+   "roots": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39",
+   "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
+   "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
+   "meanings": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2"
+  },
+  "limitations": [
+   "التحقق البصري الفعلي على هاتف المستخدم صباحًا؛ لا متصفح رسومي متاح هنا فالدليل بنيوي من HTML/CSS وبيانات PWA والمحاكاة العرضية.",
+   "روابط نصية مضمنة داخل الجمل (كلمات الآيات والمشتقات) تبقى بارتفاع السطر استثناءً معلنًا لأهداف اللمس، والأزرار المستقلة كلها 44px فأكثر.",
+   "الجداول العريضة تمرر أفقيًا داخل غلافها فقط؛ الصفحة نفسها بلا تمرير أفقي.",
+   "بيان PWA بلا screenshots وباتجاه portrait مسجل؛ التثبيت الأساسي كامل بالأيقونات والقناع وصفحة عدم الاتصال."
+  ],
+  "entryCriteria": [
+   "صفر قاعدة min-height تحت 44px وصفر حقل تحت 16px.",
+   "صفر 100vw وصفر موضع ثابت وحواف آمنة مستعملة.",
+   "سجل الجوال مشتق من index.html وبيانات PWA ولا يُجلب في الرئيسية ولا يُحفظ مسبقًا."
+  ],
+  "sources": [
+   "index.html",
+   "assets/manifest.json",
+   "sw.js",
+   "data/roots.json",
+   "data/quran.json"
+  ]
+ }
+}

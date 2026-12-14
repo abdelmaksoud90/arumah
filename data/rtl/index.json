@@ -1,0 +1,281 @@
+{
+ "meta": {
+  "phase": 52,
+  "name": "RTL System",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-14T11:59:14.926Z",
+  "declaration": "تدقيق RTL حقيقي بنيوي للجداول والرسم والنماذج والتنقل والرسوم واللوحات والجوال: خصائص منطقية وعزل ثنائي الاتجاه للاتيني والأرقام والمعرفات، وdir صريح حيث يلزم وauto للنص المختلط، بلا خصائص يسار/يمين فيزيائية وبلا تغيير منطق أو بيانات.",
+  "method": "بناء حتمي من index.html: عدّ الخصائص الفيزيائية والمنطقية والضوابط واتجاهاتها، وفحص علامات الجداول والرسم والنماذج والتنقل والرسم البياني واللوحات والجوال، و12 عينة مختلطة معلنة؛ أي خاصية فيزيائية أو علامة مفقودة توقف البناء.",
+  "publishState": {
+   "liveVersion": "v80",
+   "localServiceWorker": "v101",
+   "held": true,
+   "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127",
+   "syncEntries": 217,
+   "note": "محلي فقط بلا نشر حتى تحقق المستخدم صباحًا"
+  },
+  "summary": {
+   "surfaces": 7,
+   "physicalTotal": 0,
+   "asymmetricShorthand": 0,
+   "logicalTotal": 54,
+   "controls": 136,
+   "inputs": 72,
+   "selects": 50,
+   "textareas": 14,
+   "buttons": 225,
+   "navGroups": 6,
+   "backButtons": 62,
+   "dialogs": 0,
+   "canvas": 0,
+   "svgIcons": 126,
+   "bdi": 3,
+   "dirLtr": 5,
+   "dirAuto": 5,
+   "samples": 12,
+   "homepageBytes": 1688975,
+   "newNavButtons": 0,
+   "fetchedOnHomepage": false,
+   "precached": false
+  },
+  "physical": {
+   "marginPaddingBorderSide": 0,
+   "positionedSide": 0,
+   "floatSide": 0,
+   "textAlignSide": 0,
+   "inlineStyleSide": 0,
+   "jsTextAlignSide": 0,
+   "jsWidthPhysical": 0
+  },
+  "logical": {
+   "marginInlineStart": 8,
+   "borderInlineStart": 9,
+   "borderInlineEnd": 1,
+   "paddingInlineStart": 2,
+   "inlineSize": 2,
+   "overscrollInline": 1,
+   "textAlignStart": 20,
+   "textAlignEnd": 1,
+   "unicodeBidi": 7,
+   "directionLtr": 3
+  },
+  "controls": {
+   "inputs": 72,
+   "selects": 50,
+   "textareas": 14,
+   "buttons": 225,
+   "nav": 2,
+   "dialogs": 0,
+   "canvas": 0,
+   "svg": 126,
+   "bdi": 3,
+   "dirRtl": 0,
+   "dirLtr": 5,
+   "dirAuto": 5,
+   "email": 1,
+   "number": 4,
+   "file": 5,
+   "checkbox": 17,
+   "backButtons": 62,
+   "navGroups": 6
+  },
+  "markers": {
+   "rootRtl": true,
+   "viewport": true,
+   "overflowHidden": true,
+   "tableWrap": true,
+   "tableStartIsolate": true,
+   "tableCellIsolate": true,
+   "graphTables": true,
+   "chartInlineSize": true,
+   "emailNumberLtr": true,
+   "verseRefLtr": true,
+   "codeAuto": true,
+   "exportAuto": true,
+   "applyBidiLogical": true,
+   "dialogPanel": true,
+   "mobileGrids": true,
+   "dark": true
+  },
+  "surfaces": [
+   {
+    "id": "tables",
+    "label": "الجداول",
+    "status": "pass-structural",
+    "evidence": "corpusTable + غلاف overflow-x + text-align:start + عزل خلية"
+   },
+   {
+    "id": "graphs",
+    "label": "الرسم المعرفي",
+    "status": "pass-structural",
+    "evidence": "جداول جوار/مسار وسهم ← بترتيب RTL؛ لا Canvas ولا SVG مكاني"
+   },
+   {
+    "id": "forms",
+    "label": "النماذج",
+    "status": "pass-structural",
+    "evidence": "unicode-bidi:plaintext؛ بريد/رقم/مرجع آية LTR معزول؛ JSON auto"
+   },
+   {
+    "id": "navigation",
+    "label": "التنقل",
+    "status": "pass-structural",
+    "evidence": "6 مجموعات و36 زرًا بترتيب DOM داخل dir=rtl وسهم رجوع يمين"
+   },
+   {
+    "id": "charts",
+    "label": "الرسوم",
+    "status": "pass-structural",
+    "evidence": "شريط لوحة المؤشرات inline-size من جهة البداية المنطقية"
+   },
+   {
+    "id": "dialogs",
+    "label": "اللوحات والحوار",
+    "status": "pass-structural",
+    "evidence": "لا dialog أصلي؛ لوحة تصحيح وdetails بمحاذاة start وaria-expanded"
+   },
+   {
+    "id": "mobile",
+    "label": "الجوال",
+    "status": "pass-structural",
+    "evidence": "viewport ومنع تمرير أفقي وجداول قابلة للتمرير وشبكات minmax آمنة"
+   }
+  ],
+  "samples": [
+   {
+    "id": "arabic-quote",
+    "text": "الكِتابُ: معروف، والجمع كُتُبٌ وكُتْبٌ.",
+    "expected": "auto",
+    "mostlyLatin": false,
+    "direction": "auto-isolate"
+   },
+   {
+    "id": "english-quote",
+    "text": "بطو or بطى 1 بَطَا, aor. is said by Z and Meyd to signify He",
+    "expected": "ltr",
+    "mostlyLatin": true,
+    "direction": "ltr"
+   },
+   {
+    "id": "email",
+    "text": "name@example.com",
+    "expected": "ltr",
+    "mostlyLatin": true,
+    "direction": "ltr-isolate"
+   },
+   {
+    "id": "verse-ref",
+    "text": "2:2",
+    "expected": "ltr",
+    "mostlyLatin": false,
+    "direction": "ltr-isolate"
+   },
+   {
+    "id": "source-path",
+    "text": "MohamedRashad/arabic-roots",
+    "expected": "ltr",
+    "mostlyLatin": true,
+    "direction": "ltr-isolate"
+   },
+   {
+    "id": "license",
+    "text": "CC BY-SA 4.0",
+    "expected": "ltr",
+    "mostlyLatin": true,
+    "direction": "ltr-isolate"
+   },
+   {
+    "id": "json",
+    "text": "{\"root\":\"ك-ت-ب\",\"count\":279}",
+    "expected": "auto",
+    "mostlyLatin": true,
+    "direction": "auto-isolate"
+   },
+   {
+    "id": "arabic-json-label",
+    "text": "المصدر: data/word-index.json",
+    "expected": "auto",
+    "mostlyLatin": false,
+    "direction": "auto-isolate"
+   },
+   {
+    "id": "arabic-number",
+    "text": "ورد 279 مرة في 279 آية",
+    "expected": "auto",
+    "mostlyLatin": false,
+    "direction": "auto-isolate"
+   },
+   {
+    "id": "root-path",
+    "text": "ك-ت-ب ← كتاب ← كاتب",
+    "expected": "auto",
+    "mostlyLatin": false,
+    "direction": "auto-isolate"
+   },
+   {
+    "id": "latin-id",
+    "text": "SRC-QURAN-TEXT-SIMPLE",
+    "expected": "ltr",
+    "mostlyLatin": true,
+    "direction": "ltr-isolate"
+   },
+   {
+    "id": "mixed-field",
+    "text": "evidence أو الأدلة",
+    "expected": "auto",
+    "mostlyLatin": false,
+    "direction": "auto-isolate"
+   }
+  ],
+  "fixes": [
+   "applyBidi: عزل ومحاذاة start وdir=auto للعربي/المختلط بدل left الفيزيائية",
+   "تصنيف اللاتيني: عنوان عربي + مسار لاتيني طويل لا يُفرض LTR إلا بغلبة لاتينية ثلاثة أضعاف",
+   "بريد وأرقام ومرجع آية LTR معزولة؛ حقول طبقة evidence/الأدلة dir=auto",
+   "معاينة التصدير ونصا الاستيراد/النسخ dir=auto بلا text-align:right أو width فيزيائي",
+   "خلايا corpusTable اللاتينية/الرقمية/المعرفات داخل bdi LTR والمختلطة dir=auto",
+   "شريط لوحة المؤشرات inline-size وmargin-inline-start بدل width",
+   "روابط/نطاقات المصادر والرخصة معزولة bdi/bidi-ltr"
+  ],
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "verses": 6236,
+   "quranMismatch": 0,
+   "ktbVerses": 279,
+   "elmVerses": 728,
+   "coveragePct": 98.53,
+   "meanings": 317,
+   "senses": 407,
+   "evidence": 82427,
+   "patterns": 41,
+   "gold": {
+    "correct": 14529,
+    "covered": 14544,
+    "wrong": 12,
+    "wrongTokens": 27,
+    "override": 0
+   }
+  },
+  "sourceHashes": {
+   "roots": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39",
+   "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
+   "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
+   "meanings": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2"
+  },
+  "limitations": [
+   "التحقق البصري الفعلي على هاتف المستخدم صباحًا؛ لا متصفح رسومي متاح هنا فالدليل بنيوي من HTML/CSS/JS.",
+   "لا dialog أصلي ولا Canvas في التطبيق؛ اللوحات وdetails والشريط الجدولي هي الأسطح الفعلية المدققة.",
+   "dir=auto للنص الذي يدخله المستخدم يتبع أول حرف قوي؛ النص المختلط بلا حرف قوي يبقى على اتجاه الحاوية RTL."
+  ],
+  "entryCriteria": [
+   "صفر خصائص يسار/يمين فيزيائية وصفر اختصارات غير متماثلة.",
+   "كل سطح من السبعة له دليل بنيوي وعينة مختلطة معلنة.",
+   "سجل RTL مشتق من index.html ولا يُجلب في الرئيسية ولا يُحفظ مسبقًا."
+  ],
+  "sources": [
+   "index.html",
+   "data/roots.json",
+   "data/quran.json"
+  ]
+ }
+}

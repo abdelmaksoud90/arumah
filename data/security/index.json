@@ -1,0 +1,184 @@
+{
+ "meta": {
+  "phase": 57,
+  "name": "Security",
+  "builtAt": "2026-12-14T11:29:32.924Z",
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "verses": 6236,
+   "quranMismatch": 0,
+   "ktbVerses": 279,
+   "elmVerses": 728,
+   "coveragePct": 98.53,
+   "meanings": 317,
+   "senses": 407,
+   "evidence": 82427,
+   "patterns": 41,
+   "gold": {
+    "correct": 14529,
+    "covered": 14544,
+    "wrong": 12,
+    "wrongTokens": 27,
+    "override": 0
+   }
+  },
+  "summary": {
+   "areas": 14,
+   "notApplicable": 5,
+   "partial": 2,
+   "present": 7,
+   "fixes": 2,
+   "secretHits": 0,
+   "scannedFiles": 162,
+   "newNavButtons": 0,
+   "fetchedOnHomepage": false,
+   "precached": false
+  },
+  "sinks": {
+   "innerHTMLWrites": 121,
+   "innerHTMLNonEmptyWrites": 0,
+   "insertAdjacentHTML": 0,
+   "documentWrite": 1,
+   "documentWriteEscaped": 1,
+   "evalCalls": 0,
+   "newFunction": 0,
+   "outerHTMLWrites": 0,
+   "textContentUses": 298,
+   "createElementUses": 41,
+   "objectAssign": 0,
+   "postMessage": 0,
+   "inlineEventHandlers": 0,
+   "javascriptUrls": 0,
+   "iframes": 0,
+   "externalScripts": 0
+  },
+  "links": {
+   "blankLinks": 2,
+   "blankNoopener": 7,
+   "dynamicHrefs": 15,
+   "guardedHrefs": 5,
+   "externalHosts": [
+    "http://schemas.openxmlformats.org",
+    "https://arumah.vercel.app",
+    "https://fonts.googleapis.com",
+    "https://fonts.gstatic.com",
+    "https://huggingface.co"
+   ]
+  },
+  "storage": {
+   "localStorageLiteralKeys": [
+    "arumah-analytics-v1",
+    "arumah-backup-rollback-v1"
+   ],
+   "fileInputs": 5,
+   "jsonParse": 14,
+   "decodeGuarded": 2
+  },
+  "areas": [
+   {
+    "id": "authentication",
+    "status": "not-applicable-declared",
+    "evidence": "لا حسابات ولا تسجيل دخول في السطح الثابت؛ لا كلمات مرور تُجمع أو تُخزن"
+   },
+   {
+    "id": "authorization",
+    "status": "not-applicable-declared",
+    "evidence": "لا أدوار خادم؛ لوحات الإدارة المحلية على جهاز المستخدم فقط بلا صلاحية خادم"
+   },
+   {
+    "id": "input-validation",
+    "status": "present-measured",
+    "evidence": "فك هاش محمي try/catch ×2؛ استيراد يمر بتحقق مرحّلي بلا دمج آلي؛ JSON.parse ×14"
+   },
+   {
+    "id": "sql-injection",
+    "status": "not-applicable-declared",
+    "evidence": "لا قاعدة بيانات ولا استعلامات SQL في السطح؛ ملف .sql المستورد يُحلَّل نصًا مرحّليًا فقط"
+   },
+   {
+    "id": "xss",
+    "status": "present-measured",
+    "evidence": "innerHTML كتابات 121 كلها تفريغ، غير الفارغة 0؛ textContent ×298؛ eval 0"
+   },
+   {
+    "id": "csrf",
+    "status": "not-applicable-declared",
+    "evidence": "لا جلسات ولا كوكيز ولا طلبات تغيير حالة لخادم؛ الجلب GET لملفات ثابتة فقط"
+   },
+   {
+    "id": "api-security",
+    "status": "present-measured",
+    "evidence": "API ثابتة Phase 58: GET/HEAD لملفات JSON فقط، لا كتابة ولا مفاتيح ولا مصادقة مدعاة"
+   },
+   {
+    "id": "file-upload",
+    "status": "partial-declared",
+    "evidence": "مداخل ملفات 5 تُقرأ محليًا file.text بلا رفع لخادم وبلا تنفيذ؛ لا سقف حجم — خطر تجميد محلي على جهاز المستخدم فقط معلن"
+   },
+   {
+    "id": "secrets",
+    "status": "present-measured",
+    "evidence": "مسح 162 ملفًا منشورًا بأنماط مفاتيح معروفة: إصابات 0"
+   },
+   {
+    "id": "rate-limiting",
+    "status": "not-applicable-declared",
+    "evidence": "استضافة ثابتة بلا خادم تطبيق؛ حدود الاستضافة خارج الكود ومعلنة"
+   },
+   {
+    "id": "external-links",
+    "status": "present-measured",
+    "evidence": "target=_blank ×2 كلها rel=noopener؛ روابط ديناميكية 15 منها محروسة البروتوكول 5"
+   },
+   {
+    "id": "csp",
+    "status": "partial-declared",
+    "evidence": "لا CSP meta: سكربت وستايل مضمّنان في ملف واحد، وCSP صارمة بلا unsafe-inline تكسر الصفحة؛ خطوط Google الخارجية وحدها — جدوى CSP بهيدر استضافة عند النشر معلنة لا مُدّعاة"
+   },
+   {
+    "id": "csv-formula",
+    "status": "present-measured",
+    "evidence": "csvCell يسبق خلايا = + - @ بفاصلة عليا (Phase 57) فلا تُنفَّذ صيغة في جداول البيانات"
+   },
+   {
+    "id": "prototype-pollution",
+    "status": "present-measured",
+    "evidence": "Object.assign ×0 وpostMessage ×0؛ لا دمج عميق لJSON مستورد"
+   }
+  ],
+  "fixes": [
+   {
+    "id": "safe-external-href",
+    "evidence": "safeExternalHref على 5 مواضع روابط مصدر ديناميكية: http/https فقط وغيرها #"
+   },
+   {
+    "id": "csv-formula-guard",
+    "evidence": "csvCell: بادئة فاصلة عليا لخلايا تبدأ = + - @ أو tab/CR"
+   }
+  ],
+  "markers": {
+   "registryNotFetched": true,
+   "registryNotPrecached": true,
+   "safeHrefPresent": true,
+   "csvGuardPresent": true,
+   "noEval": true,
+   "innerHtmlClearOnly": true,
+   "noSecrets": true,
+   "swV106": true
+  },
+  "limitations": [
+   "لا CSP مطبقة: السكربت والستايل مضمّنان؛ CSP صارمة تحتاج هيدر استضافة أو إعادة هيكلة — معلنة لا مخفية",
+   "مداخل الملفات بلا سقف حجم: ملف ضخم يجمّد تبويب المستخدم نفسه فقط، لا خادم ولا مستخدم آخر",
+   "روابط مصادر المعاجم http لا https كما هي مسجلة في البيانات؛ الحارس يسمح بالبروتوكولين ولا يغيّر المصدر",
+   "المسح أنماط معروفة على السطح المنشور فقط؛ data/raw خارج النشر وخارج المسح"
+  ],
+  "publishState": {
+   "liveVersion": "v80",
+   "localServiceWorker": "v108",
+   "held": true,
+   "syncEntries": 217,
+   "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
+  }
+ }
+}

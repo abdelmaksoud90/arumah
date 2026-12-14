@@ -1,0 +1,851 @@
+{
+ "meta": {
+  "phase": 50,
+  "name": "UX/UI",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-14T12:00:00.440Z",
+  "declaration": "مراجعة تجربة الاستخدام والواجهة: أزرار التنقل الستة والثلاثون مجمعة في ست مجموعات معنونة بترتيبها القائم بلا حذف ولا تغيير منطق، وقاعدة إخفاء عامة مضمونة، ومنع تمرير أفقي، وتركيز ظاهر للوحة المفاتيح، واحترام تقليل الحركة، وإعلان حالات الحالة والخطأ لقارئات الشاشة — وسجل التدقيق هذا مشتق من بنية الصفحة نفسها ولا يُجلب في الرئيسية.",
+  "method": "بناء حتمي من index.html: تحليل منطقة التنقل (عناوين المجموعات والأزرار بترتيب ظهورها وعناوينها)، والعروض الاثنين والأربعين وحالتها الابتدائية المخفية، وجرد عناصر الحالة والخطأ والتحميل والفراغ بمعرّفاتها، وفحص قواعد CSS العامة والوضع الداكن وRTL ومنفذ العرض؛ أي اختلاف عن المعلن يوقف البناء.",
+  "publishState": {
+   "liveVersion": "v80",
+   "localServiceWorker": "v99",
+   "held": true,
+   "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127",
+   "syncEntries": 217,
+   "note": "محلي فقط بلا نشر حتى تحقق المستخدم صباحًا"
+  },
+  "summary": {
+   "navGroups": 6,
+   "navButtons": 58,
+   "views": 64,
+   "hiddenViews": 64,
+   "ids": 767,
+   "uniqueIds": 767,
+   "duplicateIds": 0,
+   "statusElements": 57,
+   "errorElements": 57,
+   "loadingElements": 11,
+   "emptyElements": 3,
+   "ariaLivePolite": 116,
+   "homepageBytes": 1688975,
+   "newNavButtons": 0,
+   "fetchedOnHomepage": false,
+   "precached": false
+  },
+  "navGroups": [
+   {
+    "title": "البحث والاستكشاف",
+    "buttons": [
+     {
+      "id": "browseBtn",
+      "label": "تصفح الحروف"
+     },
+     {
+      "id": "compareBtn",
+      "label": "قارن جذرين"
+     }
+    ]
+   },
+   {
+    "title": "النصوص والتحليل",
+    "buttons": [
+     {
+      "id": "analyzerBtn",
+      "label": "حلّل نص"
+     },
+     {
+      "id": "sentenceBtn",
+      "label": "البحث بالجملة"
+     },
+     {
+      "id": "corpusBtn",
+      "label": "المدونات"
+     },
+     {
+      "id": "classicalBtn",
+      "label": "النصوص الكلاسيكية"
+     },
+     {
+      "id": "verificationBtn",
+      "label": "التحقق"
+     },
+     {
+      "id": "nlpBtn",
+      "label": "معالجة اللغة"
+     },
+     {
+      "id": "syntaxBtn",
+      "label": "النحو والإعراب"
+     },
+     {
+      "id": "diacBtn",
+      "label": "التشكيل"
+     },
+     {
+      "id": "sentAnBtn",
+      "label": "محلل الجمل"
+     }
+    ]
+   },
+   {
+    "title": "البحث المتخصص",
+    "buttons": [
+     {
+      "id": "rootFinderBtn",
+      "label": "باحث الجذور"
+     },
+     {
+      "id": "wordFinderBtn",
+      "label": "باحث الكلمات"
+     },
+     {
+      "id": "advancedSearchBtn",
+      "label": "البحث المتقدم"
+     },
+     {
+      "id": "queryBuilderBtn",
+      "label": "منشئ الاستعلامات"
+     },
+     {
+      "id": "zeroResultBtn",
+      "label": "صفر النتائج"
+     },
+     {
+      "id": "knowledgeGraphBtn",
+      "label": "الرسم المعرفي"
+     }
+    ]
+   },
+   {
+    "title": "البحث العلمي",
+    "buttons": [
+     {
+      "id": "workspaceBtn",
+      "label": "مساحة البحث"
+     },
+     {
+      "id": "academicExportBtn",
+      "label": "التصدير الأكاديمي"
+     },
+     {
+      "id": "assistantBtn",
+      "label": "المساعد المؤسس"
+     },
+     {
+      "id": "antiHallucinationBtn",
+      "label": "منع الهلوسة"
+     }
+    ]
+   },
+   {
+    "title": "الجودة والبيانات",
+    "buttons": [
+     {
+      "id": "rootCompletenessBtn",
+      "label": "اكتمال الجذور"
+     },
+     {
+      "id": "dataQualityBtn",
+      "label": "جودة البيانات"
+     },
+     {
+      "id": "humanReviewBtn",
+      "label": "المراجعة البشرية"
+     },
+     {
+      "id": "conflictBtn",
+      "label": "التعارضات"
+     },
+     {
+      "id": "missingDataBtn",
+      "label": "البيانات المفقودة"
+     },
+     {
+      "id": "versionedDataBtn",
+      "label": "إصدارات البيانات"
+     },
+     {
+      "id": "dataLineageBtn",
+      "label": "سلسلة مصدر البيانات"
+     }
+    ]
+   },
+   {
+    "title": "الإدارة والأدوات",
+    "buttons": [
+     {
+      "id": "adminCenterBtn",
+      "label": "مركز الإدارة"
+     },
+     {
+      "id": "importBtn",
+      "label": "الاستيراد"
+     },
+     {
+      "id": "dataRepairBtn",
+      "label": "إصلاح البيانات"
+     },
+     {
+      "id": "backupRestoreBtn",
+      "label": "النسخ الاحتياطي"
+     },
+     {
+      "id": "dashboardBtn",
+      "label": "لوحة المؤشرات"
+     },
+     {
+      "id": "analyticsBtn",
+      "label": "التحليلات"
+     },
+     {
+      "id": "offlineBtn",
+      "label": "دون اتصال"
+     },
+     {
+      "id": "benchmarkBtn",
+      "label": "المقارنة المرجعية"
+     },
+     {
+      "id": "benchmarkDatasetBtn",
+      "label": "بيانات القياس"
+     },
+     {
+      "id": "adversarialBtn",
+      "label": "اختبارات عدائية"
+     },
+     {
+      "id": "automatedTestingBtn",
+      "label": "اختبارات آلية"
+     },
+     {
+      "id": "regressionBtn",
+      "label": "اختبار الانحدار"
+     },
+     {
+      "id": "systemTestBtn",
+      "label": "اختبار النظام الكامل"
+     },
+     {
+      "id": "finalRebuildBtn",
+      "label": "إعادة البناء النهائية"
+     },
+     {
+      "id": "finalRootAuditBtn",
+      "label": "تدقيق الجذور النهائي"
+     },
+     {
+      "id": "finalCodeAuditBtn",
+      "label": "تدقيق الكود النهائي"
+     },
+     {
+      "id": "codeCleanupBtn",
+      "label": "تنظيف الكود"
+     },
+     {
+      "id": "documentationBtn",
+      "label": "التوثيق الكامل"
+     },
+     {
+      "id": "finalSecurityBtn",
+      "label": "فحص الأمان النهائي"
+     },
+     {
+      "id": "finalPerformanceBtn",
+      "label": "فحص الأداء النهائي"
+     },
+     {
+      "id": "finalUxBtn",
+      "label": "فحص تجربة الاستخدام النهائي"
+     },
+     {
+      "id": "finalScientificBtn",
+      "label": "الفحص العلمي النهائي"
+     },
+     {
+      "id": "finalAiBtn",
+      "label": "فحص الذكاء الاصطناعي النهائي"
+     },
+     {
+      "id": "finalBenchmarkBtn",
+      "label": "القياس المرجعي النهائي"
+     },
+     {
+      "id": "finalRegressionBtn",
+      "label": "الانحدار الكامل النهائي"
+     },
+     {
+      "id": "finalGapBtn",
+      "label": "تحليل الفجوات النهائي"
+     },
+     {
+      "id": "finalCompletenessBtn",
+      "label": "الاكتمال النهائي"
+     },
+     {
+      "id": "finalGateBtn",
+      "label": "البوابة النهائية"
+     },
+     {
+      "id": "weightsBtn",
+      "label": "الأوزان"
+     },
+     {
+      "id": "docsBtn",
+      "label": "التوثيق"
+     }
+    ]
+   }
+  ],
+  "views": [
+   {
+    "id": "rootView",
+    "hiddenInitially": true,
+    "labelledBy": "rootTitle"
+   },
+   {
+    "id": "wordView",
+    "hiddenInitially": true,
+    "labelledBy": "wordTitle"
+   },
+   {
+    "id": "browseView",
+    "hiddenInitially": true,
+    "labelledBy": "browseTitle"
+   },
+   {
+    "id": "letterView",
+    "hiddenInitially": true,
+    "labelledBy": "letterTitle"
+   },
+   {
+    "id": "compareView",
+    "hiddenInitially": true,
+    "labelledBy": "compareTitle"
+   },
+   {
+    "id": "analyzerView",
+    "hiddenInitially": true,
+    "labelledBy": "analyzerTitle"
+   },
+   {
+    "id": "sentenceView",
+    "hiddenInitially": true,
+    "labelledBy": "sentenceTitle"
+   },
+   {
+    "id": "corpusView",
+    "hiddenInitially": true,
+    "labelledBy": "corpusTitle"
+   },
+   {
+    "id": "classicalView",
+    "hiddenInitially": true,
+    "labelledBy": "classicalTitle"
+   },
+   {
+    "id": "verificationView",
+    "hiddenInitially": true,
+    "labelledBy": "verificationTitle"
+   },
+   {
+    "id": "nlpView",
+    "hiddenInitially": true,
+    "labelledBy": "nlpTitle"
+   },
+   {
+    "id": "syntaxView",
+    "hiddenInitially": true,
+    "labelledBy": "syntaxTitle"
+   },
+   {
+    "id": "diacView",
+    "hiddenInitially": true,
+    "labelledBy": "diacTitle"
+   },
+   {
+    "id": "sentAnView",
+    "hiddenInitially": true,
+    "labelledBy": "sentAnTitle"
+   },
+   {
+    "id": "rootFinderView",
+    "hiddenInitially": true,
+    "labelledBy": "rootFinderTitle"
+   },
+   {
+    "id": "wordFinderView",
+    "hiddenInitially": true,
+    "labelledBy": "wordFinderTitle"
+   },
+   {
+    "id": "advancedSearchView",
+    "hiddenInitially": true,
+    "labelledBy": "advancedSearchTitle"
+   },
+   {
+    "id": "queryBuilderView",
+    "hiddenInitially": true,
+    "labelledBy": "queryBuilderTitle"
+   },
+   {
+    "id": "zeroResultView",
+    "hiddenInitially": true,
+    "labelledBy": "zeroResultTitle"
+   },
+   {
+    "id": "knowledgeGraphView",
+    "hiddenInitially": true,
+    "labelledBy": "knowledgeGraphTitle"
+   },
+   {
+    "id": "workspaceView",
+    "hiddenInitially": true,
+    "labelledBy": "workspaceTitle"
+   },
+   {
+    "id": "academicExportView",
+    "hiddenInitially": true,
+    "labelledBy": "academicExportTitle"
+   },
+   {
+    "id": "assistantView",
+    "hiddenInitially": true,
+    "labelledBy": "assistantTitle"
+   },
+   {
+    "id": "antiHallucinationView",
+    "hiddenInitially": true,
+    "labelledBy": "antiHallucinationTitle"
+   },
+   {
+    "id": "rootCompletenessView",
+    "hiddenInitially": true,
+    "labelledBy": "rootCompletenessTitle"
+   },
+   {
+    "id": "dataQualityView",
+    "hiddenInitially": true,
+    "labelledBy": "dataQualityTitle"
+   },
+   {
+    "id": "humanReviewView",
+    "hiddenInitially": true,
+    "labelledBy": "humanReviewTitle"
+   },
+   {
+    "id": "conflictView",
+    "hiddenInitially": true,
+    "labelledBy": "conflictTitle"
+   },
+   {
+    "id": "missingDataView",
+    "hiddenInitially": true,
+    "labelledBy": "missingDataTitle"
+   },
+   {
+    "id": "versionedDataView",
+    "hiddenInitially": true,
+    "labelledBy": "versionedDataTitle"
+   },
+   {
+    "id": "dataLineageView",
+    "hiddenInitially": true,
+    "labelledBy": "dataLineageTitle"
+   },
+   {
+    "id": "adminCenterView",
+    "hiddenInitially": true,
+    "labelledBy": "adminCenterTitle"
+   },
+   {
+    "id": "importView",
+    "hiddenInitially": true,
+    "labelledBy": "importTitle"
+   },
+   {
+    "id": "dataRepairView",
+    "hiddenInitially": true,
+    "labelledBy": "dataRepairTitle"
+   },
+   {
+    "id": "backupRestoreView",
+    "hiddenInitially": true,
+    "labelledBy": "backupRestoreTitle"
+   },
+   {
+    "id": "dashboardView",
+    "hiddenInitially": true,
+    "labelledBy": "dashboardTitle"
+   },
+   {
+    "id": "offlineView",
+    "hiddenInitially": true,
+    "labelledBy": "offlineTitle"
+   },
+   {
+    "id": "benchmarkView",
+    "hiddenInitially": true,
+    "labelledBy": "benchmarkTitle"
+   },
+   {
+    "id": "benchmarkDatasetView",
+    "hiddenInitially": true,
+    "labelledBy": "benchmarkDatasetTitle"
+   },
+   {
+    "id": "adversarialView",
+    "hiddenInitially": true,
+    "labelledBy": "adversarialTitle"
+   },
+   {
+    "id": "automatedTestingView",
+    "hiddenInitially": true,
+    "labelledBy": "automatedTestingTitle"
+   },
+   {
+    "id": "regressionView",
+    "hiddenInitially": true,
+    "labelledBy": "regressionTitle"
+   },
+   {
+    "id": "systemTestView",
+    "hiddenInitially": true,
+    "labelledBy": "systemTestTitle"
+   },
+   {
+    "id": "finalRebuildView",
+    "hiddenInitially": true,
+    "labelledBy": "finalRebuildTitle"
+   },
+   {
+    "id": "finalRootAuditView",
+    "hiddenInitially": true,
+    "labelledBy": "finalRootAuditTitle"
+   },
+   {
+    "id": "finalCodeAuditView",
+    "hiddenInitially": true,
+    "labelledBy": "finalCodeAuditTitle"
+   },
+   {
+    "id": "codeCleanupView",
+    "hiddenInitially": true,
+    "labelledBy": "codeCleanupTitle"
+   },
+   {
+    "id": "documentationView",
+    "hiddenInitially": true,
+    "labelledBy": "documentationTitle"
+   },
+   {
+    "id": "finalSecurityView",
+    "hiddenInitially": true,
+    "labelledBy": "finalSecurityTitle"
+   },
+   {
+    "id": "finalPerformanceView",
+    "hiddenInitially": true,
+    "labelledBy": "finalPerformanceTitle"
+   },
+   {
+    "id": "finalUxView",
+    "hiddenInitially": true,
+    "labelledBy": "finalUxTitle"
+   },
+   {
+    "id": "finalScientificView",
+    "hiddenInitially": true,
+    "labelledBy": "finalScientificTitle"
+   },
+   {
+    "id": "finalAiView",
+    "hiddenInitially": true,
+    "labelledBy": "finalAiTitle"
+   },
+   {
+    "id": "finalBenchmarkView",
+    "hiddenInitially": true,
+    "labelledBy": "finalBenchmarkTitle"
+   },
+   {
+    "id": "finalRegressionView",
+    "hiddenInitially": true,
+    "labelledBy": "finalRegressionTitle"
+   },
+   {
+    "id": "finalGapView",
+    "hiddenInitially": true,
+    "labelledBy": "finalGapTitle"
+   },
+   {
+    "id": "finalCompletenessView",
+    "hiddenInitially": true,
+    "labelledBy": "finalCompletenessTitle"
+   },
+   {
+    "id": "finalGateView",
+    "hiddenInitially": true,
+    "labelledBy": "finalGateTitle"
+   },
+   {
+    "id": "analyticsView",
+    "hiddenInitially": true,
+    "labelledBy": "analyticsTitle"
+   },
+   {
+    "id": "weightsView",
+    "hiddenInitially": true,
+    "labelledBy": "weightsTitle"
+   },
+   {
+    "id": "docsView",
+    "hiddenInitially": true,
+    "labelledBy": "docsTitle"
+   },
+   {
+    "id": "aboutView",
+    "hiddenInitially": true,
+    "labelledBy": "aboutTitle"
+   },
+   {
+    "id": "sourcesView",
+    "hiddenInitially": true,
+    "labelledBy": "sourcesTitle"
+   },
+   {
+    "id": "methodologyView",
+    "hiddenInitially": true,
+    "labelledBy": "methodologyTitle"
+   }
+  ],
+  "states": {
+   "status": [
+    "academicExportStatus",
+    "adminCenterStatus",
+    "advancedSearchStatus",
+    "adversarialStatus",
+    "analyticsActionStatus",
+    "analyticsStatus",
+    "analyzerStatus",
+    "antiHallucinationStatus",
+    "assistantStatus",
+    "automatedTestingStatus",
+    "backupRestoreActionStatus",
+    "backupRestoreStatus",
+    "benchmarkDatasetStatus",
+    "benchmarkStatus",
+    "classicalStatus",
+    "codeCleanupStatus",
+    "conflictStatus",
+    "corpusStatus",
+    "dashboardActionStatus",
+    "dashboardStatus",
+    "dataLineageStatus",
+    "dataQualityStatus",
+    "dataRepairStatus",
+    "diacStatus",
+    "documentationStatus",
+    "finalAiStatus",
+    "finalBenchmarkStatus",
+    "finalCodeAuditStatus",
+    "finalCompletenessStatus",
+    "finalGapStatus",
+    "finalGateStatus",
+    "finalPerformanceStatus",
+    "finalRebuildStatus",
+    "finalRegressionStatus",
+    "finalRootAuditStatus",
+    "finalScientificStatus",
+    "finalSecurityStatus",
+    "finalUxStatus",
+    "humanReviewStatus",
+    "importStatus",
+    "knowledgeGraphStatus",
+    "missingDataStatus",
+    "nlpStatus",
+    "offlineStatus",
+    "queryBuilderStatus",
+    "regressionStatus",
+    "rootCompletenessStatus",
+    "rootFinderStatus",
+    "sentAnStatus",
+    "sentenceStatus",
+    "syntaxStatus",
+    "systemTestStatus",
+    "verificationStatus",
+    "versionedDataStatus",
+    "wordFinderStatus",
+    "workspaceStatus",
+    "zeroResultStatus"
+   ],
+   "error": [
+    "academicExportError",
+    "adminCenterError",
+    "advancedSearchError",
+    "adversarialError",
+    "analyticsError",
+    "analyzerError",
+    "antiHallucinationError",
+    "assistantError",
+    "automatedTestingError",
+    "backupRestoreError",
+    "benchmarkDatasetError",
+    "benchmarkError",
+    "classicalError",
+    "codeCleanupError",
+    "conflictError",
+    "corpusError",
+    "dashboardError",
+    "dataLineageError",
+    "dataQualityError",
+    "dataRepairError",
+    "diacError",
+    "docsError",
+    "documentationError",
+    "finalAiError",
+    "finalBenchmarkError",
+    "finalCodeAuditError",
+    "finalCompletenessError",
+    "finalGapError",
+    "finalGateError",
+    "finalPerformanceError",
+    "finalRebuildError",
+    "finalRegressionError",
+    "finalRootAuditError",
+    "finalScientificError",
+    "finalSecurityError",
+    "finalUxError",
+    "humanReviewError",
+    "importError",
+    "knowledgeGraphError",
+    "missingDataError",
+    "nlpError",
+    "offlineError",
+    "queryBuilderError",
+    "regressionError",
+    "rootCompletenessError",
+    "rootFinderError",
+    "sentAnError",
+    "sentenceError",
+    "syntaxError",
+    "systemTestError",
+    "verificationError",
+    "versionedDataError",
+    "weightsError",
+    "wordError",
+    "wordFinderError",
+    "workspaceError",
+    "zeroResultError"
+   ],
+   "loading": [
+    "derivationLoading",
+    "derivativesLoading",
+    "docsLoading",
+    "evidenceLoading",
+    "evolutionLoading",
+    "lexiconsLoading",
+    "meaningsLoading",
+    "semanticLoading",
+    "versesLoading",
+    "weightsLoading",
+    "wordLoading"
+   ],
+   "empty": [
+    "adminShowEmpty",
+    "sentenceEmpty",
+    "verifiedSensesEmpty"
+   ]
+  },
+  "rules": {
+   "globalHidden": true,
+   "overflowXHidden": true,
+   "mediaMaxWidth": true,
+   "tableMaxWidth": true,
+   "focusVisible": true,
+   "reducedMotion": true,
+   "darkMode": true,
+   "rtl": true,
+   "viewport": true,
+   "navAriaLabel": true
+  },
+  "auditAreas": [
+   {
+    "area": "Information architecture",
+    "finding": "37 زر تنقل في 6 مجموعات معنونة بترتيبها القائم"
+   },
+   {
+    "area": "Navigation",
+    "finding": "حاوية تنقل بدور navigation ووسم عربي، وعناوين مجموعات بعرض كامل"
+   },
+   {
+    "area": "Search UX",
+    "finding": "بحث رئيسي بدور search ووسم، ونتائج aria-live polite، بلا تغيير منطق"
+   },
+   {
+    "area": "Root pages",
+    "finding": "rootView مخفي ابتدائيًا وموسوم بعنوانه، وحالات تحميله مجردة بالمعرّفات"
+   },
+   {
+    "area": "Word pages",
+    "finding": "wordView مخفي ابتدائيًا، وwordError معلن aria-live polite"
+   },
+   {
+    "area": "Dictionary pages",
+    "finding": "عروض المعاجم والتوثيق والأوزان ضمن الجرد، مخفية ابتدائيًا وموسومة"
+   },
+   {
+    "area": "Graph",
+    "finding": "knowledgeGraphView بحالتي حالة وخطأ معلنتين، بلا تغيير منطق"
+   },
+   {
+    "area": "Dashboard",
+    "finding": "dashboardView بحالات حالة وخطأ وفعل معلنة، بلا تغيير منطق"
+   },
+   {
+    "area": "Research workspace",
+    "finding": "workspaceView بحالتي حالة وخطأ معلنتين، بلا تغيير منطق"
+   }
+  ],
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "verses": 6236,
+   "quranMismatch": 0,
+   "ktbVerses": 279,
+   "elmVerses": 728,
+   "coveragePct": 98.53,
+   "meanings": 317,
+   "senses": 407,
+   "evidence": 82427,
+   "patterns": 41,
+   "gold": {
+    "correct": 14529,
+    "covered": 14544,
+    "wrong": 12,
+    "wrongTokens": 27,
+    "override": 0
+   }
+  },
+  "sourceHashes": {
+   "roots": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39",
+   "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
+   "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
+   "meanings": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2"
+  },
+  "limitations": [
+   "التحقق البصري الفعلي على هاتف المستخدم؛ لا متصفح رسومي متاح هنا، فالفحص بنيوي من HTML/CSS.",
+   "عناوين المجموعات تضيف ارتفاعًا للصفحة الرئيسية؛ الأزرار وترتيبها ومنطقها كما هي.",
+   "حالات التحميل والفراغ مجردة بالمعرّفات كما هي في الكود؛ لم يُخترع نص حالة جديد."
+  ],
+  "entryCriteria": [
+   "لا حذف ميزة ولا تغيير منطق بحث أو محلل أو بيانات في مرحلة واجهة.",
+   "كل زر تنقل قائم يبقى مرة واحدة وبترتيبه، وكل عرض مخفي ابتدائيًا.",
+   "سجل التدقيق مشتق من الصفحة نفسها ولا يُجلب في الرئيسية ولا يُحفظ مسبقًا."
+  ],
+  "sources": [
+   "index.html",
+   "data/roots.json",
+   "data/quran.json"
+  ]
+ }
+}

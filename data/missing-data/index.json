@@ -1,0 +1,605 @@
+{
+ "meta": {
+  "phase": 41,
+  "name": "MISSING DATA CENTER",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-14T02:01:29.115Z",
+  "declaration": "مركز البيانات المفقودة: لوحة موحدة لكل فجوة مسجلة — جذور وكلمات ومعانٍ ومصادر وشواهد وصرف وتعارضات وغير موثق — بعدّها ومقامها وأولويتها والمصدر المطلوب ومعيار دخولها. لا فجوة تُملأ بلا مصدر معتمد مراجع، ولا غياب يُخفى.",
+  "method": "كل فجوة عدّها من طبقتها المسجلة نفسها (اكتمال الجذور/جودة البيانات/الأدلة/الكلاسيكية/المعجمية/البحث المتقدم/التعارضات/المراجعة)؛ الأولوية معلنة بالقاعدة: عالٍ ما يمس هوية الجذر أو المعنى القرآني أو نوع شاهد كاملًا أو حسم نسبة، ومتوسط ما ينقص سجلًا قائمًا، ومنخفض ما هو تحسين عرض/اكتمال. الفجوات متداخلة بطبيعتها (الجذر العاري يظهر في أكثر من نوع) فلا يُجمع عدّها مجموعًا واحدًا. سجل اكتشاف صفر النتائج المحلي يُستورد للعرض والتصنيف فقط ولا يملأ شيئًا.",
+  "types": [
+   {
+    "id": "missing-roots",
+    "label": "جذور مفقودة/عارية"
+   },
+   {
+    "id": "missing-words",
+    "label": "كلمات مفقودة/بلا نسبة"
+   },
+   {
+    "id": "missing-meanings",
+    "label": "معانٍ مفقودة"
+   },
+   {
+    "id": "missing-sources",
+    "label": "مصادر مفقودة"
+   },
+   {
+    "id": "missing-evidence",
+    "label": "شواهد مفقودة"
+   },
+   {
+    "id": "missing-morphology",
+    "label": "صرف مفقود"
+   },
+   {
+    "id": "conflicts",
+    "label": "تعارضات"
+   },
+   {
+    "id": "unverified",
+    "label": "سجلات غير موثقة"
+   }
+  ],
+  "priorities": [
+   "high",
+   "medium",
+   "low"
+  ],
+  "priorityLabels": {
+   "high": "عالية",
+   "medium": "متوسطة",
+   "low": "منخفضة"
+  },
+  "gaps": [
+   {
+    "id": "bare-roots",
+    "type": "missing-roots",
+    "label": "جذور عارية بلا مقتطف معجمي مسجل",
+    "count": 12,
+    "denominator": 9281,
+    "pct": 0.13,
+    "priority": "high",
+    "sourceNeeded": "مصدر معجمي معتمد مراجع بترتيب الكتب الحاكم، مسجل في سجل المصادر بترخيصه قبل أي إدخال",
+    "entryCriteria": "مقتطف حرفي من كتاب حاكم أو حالة موثقة معلنة؛ لا صفحة فارغة صامتة",
+    "sourceLayer": "data/zero-result",
+    "samples": [
+     "أ-ح-و",
+     "ت-ي-و",
+     "د-ك-و",
+     "ذ-ي-و",
+     "س-ه-ه",
+     "ش-س-و",
+     "ش-ش-و",
+     "ك-ي-و",
+     "ل-ن-ب",
+     "ن-ن-د",
+     "ه-ي-و",
+     "ي-ب-و"
+    ],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "quran-roots-unlinked",
+    "type": "missing-roots",
+    "label": "جذور مصدر قرآنية بلا رابط جذر–آية (صيغ خلافية/نسبة موثقة)",
+    "count": 18,
+    "denominator": 1642,
+    "pct": 1.1,
+    "priority": "medium",
+    "sourceNeeded": "حسم نسبة بمصدر معجمي مراجع يعرض الطرفين",
+    "entryCriteria": "لا جذر مكرر؛ الصيغة الخلافية تُربط بالجذر القائم مع إظهار الخلاف",
+    "sourceLayer": "data/root-completeness",
+    "samples": [],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "unknown-forms",
+    "type": "missing-words",
+    "label": "صيغ معجمية مجهولة التصنيف بلا جذر",
+    "count": 2182,
+    "denominator": 16629,
+    "pct": 13.12,
+    "priority": "medium",
+    "sourceNeeded": "تحليل صرفي موثق أو مصدر معجمي يصنف الصيغة",
+    "entryCriteria": "لا جذر قسري؛ الحرف والضمير والعلم بلا جذر بتصميم معلن",
+    "sourceLayer": "data/lexical",
+    "samples": [],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "forms-no-lemma",
+    "type": "missing-words",
+    "label": "صيغ بلا لمّة مرتبطة",
+    "count": 4794,
+    "denominator": 16629,
+    "pct": 28.83,
+    "priority": "medium",
+    "sourceNeeded": "ربط لمّة من مدوّنة/مصدر صرفي موثق",
+    "entryCriteria": "الربط الغامض يُعرض بكل مرشحيه لا باختيار صامت",
+    "sourceLayer": "data/lexical",
+    "samples": [],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "arabized-unconfirmed",
+    "type": "missing-words",
+    "label": "مرشحو معرّب بلا تأكيد",
+    "count": 319,
+    "denominator": 319,
+    "pct": 100,
+    "priority": "low",
+    "sourceNeeded": "مصدر تأثيل موثق لكل مرشح",
+    "entryCriteria": "التصنيف null حتى التأكيد؛ لا معرّب مؤكد بلا مصدر",
+    "sourceLayer": "data/lexical",
+    "samples": [],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "roots-no-meaning",
+    "type": "missing-meanings",
+    "label": "جذور بلا معنى/حس مسجل",
+    "count": 8964,
+    "denominator": 9281,
+    "pct": 96.58,
+    "priority": "high",
+    "sourceNeeded": "مصدر معجمي معتمد مراجع بترتيب الكتب الحاكم، مسجل في سجل المصادر بترخيصه قبل أي إدخال",
+    "entryCriteria": "ملخص منقول/تحريري موسوم من كتاب حاكم؛ المسودة موسومة لا موثقة",
+    "sourceLayer": "data/root-completeness",
+    "samples": [],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "quran-no-meaning",
+    "type": "missing-meanings",
+    "label": "جذور قرآنية بلا معنى مسجل",
+    "count": 1307,
+    "denominator": 1624,
+    "pct": 80.48,
+    "priority": "high",
+    "sourceNeeded": "مصدر معجمي معتمد مراجع بترتيب الكتب الحاكم، مسجل في سجل المصادر بترخيصه قبل أي إدخال",
+    "entryCriteria": "أولوية التكرار القرآني؛ المعنى من كتاب حاكم باقتباس قابل للرجوع",
+    "sourceLayer": "data/root-completeness",
+    "samples": [],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "lemma-no-meaning",
+    "type": "missing-meanings",
+    "label": "لمّات بلا معنى مسجل",
+    "count": 4224,
+    "denominator": 4284,
+    "pct": 98.6,
+    "priority": "medium",
+    "sourceNeeded": "مصدر معجمي معتمد مراجع بترتيب الكتب الحاكم، مسجل في سجل المصادر بترخيصه قبل أي إدخال",
+    "entryCriteria": "معنى لمّة منقول بمصدره؛ معنى الجذر لا يُنسخ للّمة",
+    "sourceLayer": "data/data-quality",
+    "samples": [],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "records-no-meaning",
+    "type": "missing-meanings",
+    "label": "سجلات بحث متقدم بلا معنى مسجل",
+    "count": 18962,
+    "denominator": 30194,
+    "pct": 62.8,
+    "priority": "medium",
+    "sourceNeeded": "مصدر معجمي معتمد مراجع بترتيب الكتب الحاكم، مسجل في سجل المصادر بترخيصه قبل أي إدخال",
+    "entryCriteria": "المعنى حيث سُجل فقط؛ الغياب معلن لا ممتلئ تخمينًا",
+    "sourceLayer": "data/advanced-search",
+    "samples": [],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "dictionary-edition",
+    "type": "missing-sources",
+    "label": "مداخل معجمية بلا طبعة/مجلد/صفحة",
+    "count": 34799,
+    "denominator": 34799,
+    "pct": 100,
+    "priority": "medium",
+    "sourceNeeded": "بيانات طبعة موثقة لكل كتاب من التسعة",
+    "entryCriteria": "null صريح حتى التوثيق؛ لا طبعة أو صفحة مخترعة",
+    "sourceLayer": "data/data-quality",
+    "samples": [],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "dictionary-truncated",
+    "type": "missing-sources",
+    "label": "مقتطفات معجمية مقتطعة (أفضل 4)",
+    "count": 21726,
+    "denominator": 34799,
+    "pct": 62.43,
+    "priority": "low",
+    "sourceNeeded": "نص مدخل كامل مرخّص من مصدره",
+    "entryCriteria": "الاقتطاع موسوم؛ المقتطف لا يُقدَّم نصًا كاملًا",
+    "sourceLayer": "data/data-quality",
+    "samples": [],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "classical-empty",
+    "type": "missing-sources",
+    "label": "فئات نصوص كلاسيكية فارغة صريحة",
+    "count": 7,
+    "denominator": 9,
+    "pct": 77.78,
+    "priority": "high",
+    "sourceNeeded": "مصدر موثق مرخّص لكل فئة (تفسير/حديث/شعر/نثر/تاريخي/حديث/نقوش)",
+    "entryCriteria": "قاعدة مقام التغطية: هوية وطبعة وترخيص مسجلة قبل الاستيراد",
+    "sourceLayer": "data/classical",
+    "samples": [
+     "التفسير",
+     "الحديث ودواوينه",
+     "الشعر والدواوين",
+     "النثر الكلاسيكي",
+     "النصوص التاريخية",
+     "النصوص الحديثة",
+     "النقوش"
+    ],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "claimed-references",
+    "type": "missing-sources",
+    "label": "مراجع مدّعاة بلا سجلات على القرص",
+    "count": 3,
+    "denominator": 3,
+    "pct": 100,
+    "priority": "medium",
+    "sourceNeeded": "نسخة موثقة مرخّصة من المرجع نفسه",
+    "entryCriteria": "لا نسبة سجلية لمرجع بلا سجلات؛ الادعاء معروض بلا تأكيد",
+    "sourceLayer": "data/classical",
+    "samples": [
+     "مقاييس اللغة",
+     "المعجم الوسيط",
+     "معجم اللغة العربية المعاصرة"
+    ],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "unsupported-evidence",
+    "type": "missing-evidence",
+    "label": "أنواع شواهد صفر صريح (حديث/شعر/نثر/نقش)",
+    "count": 4,
+    "denominator": 6,
+    "pct": 66.67,
+    "priority": "high",
+    "sourceNeeded": "مصدر موثق مرخّص لكل نوع بمجموعته وطبعتها",
+    "entryCriteria": "لا شاهد مخترع ولا حكم توثيق بلا مصدر مسمى",
+    "sourceLayer": "data/evidence",
+    "samples": [
+     "شواهد حديثية",
+     "شواهد شعرية",
+     "شواهد نثرية",
+     "شواهد نقشية"
+    ],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "claims-no-evidence",
+    "type": "missing-evidence",
+    "label": "حسس/ادعاءات بلا سجل دليل محلول",
+    "count": 104,
+    "denominator": 407,
+    "pct": 25.55,
+    "priority": "medium",
+    "sourceNeeded": "دليل حرفي محلول من مصدر مسجل",
+    "entryCriteria": "تبقى موسومة مسودة/تحريرية؛ لا ترقية لشاهد منقول",
+    "sourceLayer": "data/evidence",
+    "samples": [],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "roots-no-evidence",
+    "type": "missing-evidence",
+    "label": "جذور بلا شاهد قرآني ولا معجمي",
+    "count": 12,
+    "denominator": 9281,
+    "pct": 0.13,
+    "priority": "high",
+    "sourceNeeded": "مصدر معجمي معتمد مراجع بترتيب الكتب الحاكم، مسجل في سجل المصادر بترخيصه قبل أي إدخال",
+    "entryCriteria": "مقتطف معجمي أو شاهد موثق؛ الحالة الفارغة صريحة حتى الملء الموثق",
+    "sourceLayer": "data/evidence",
+    "samples": [
+     "أ-ح-و",
+     "ت-ي-و",
+     "د-ك-و",
+     "ذ-ي-و",
+     "س-ه-ه",
+     "ش-س-و",
+     "ش-ش-و",
+     "ك-ي-و",
+     "ل-ن-ب",
+     "ن-ن-د",
+     "ه-ي-و",
+     "ي-ب-و"
+    ],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "roots-no-quran-context",
+    "type": "missing-evidence",
+    "label": "جذور بلا سياق قرآني مربوط",
+    "count": 7657,
+    "denominator": 9281,
+    "pct": 82.5,
+    "priority": "low",
+    "sourceNeeded": "ربط آية من مدوّنة موثقة حيث الورود حقيقي",
+    "entryCriteria": "لا سياق مخترع لجذر غير وارد؛ الغياب حقيقة مسجلة",
+    "sourceLayer": "data/root-completeness",
+    "samples": [],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "records-no-pattern",
+    "type": "missing-morphology",
+    "label": "سجلات بلا وزن مسجل",
+    "count": 17589,
+    "denominator": 30194,
+    "pct": 58.25,
+    "priority": "medium",
+    "sourceNeeded": "وزن مثبت من قائمة الأوزان القانونية بمثال مسجل",
+    "entryCriteria": "المولّد موسوم غير مثبت ولا يُحسب؛ أفعلاء غير مثبت معلن",
+    "sourceLayer": "data/advanced-search",
+    "samples": [],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "records-no-pos",
+    "type": "missing-morphology",
+    "label": "سجلات بلا قسم كلام مسجل",
+    "count": 11362,
+    "denominator": 30194,
+    "pct": 37.63,
+    "priority": "medium",
+    "sourceNeeded": "وسم قسم كلام من مصدر صرفي موثق داخل التصنيف",
+    "entryCriteria": "null صريح حيث لا وسم؛ لا وسم تخميني",
+    "sourceLayer": "data/advanced-search",
+    "samples": [],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "derivatives-no-pattern",
+    "type": "missing-morphology",
+    "label": "لمّات مشتقات بلا وزن مسجل",
+    "count": 1241,
+    "denominator": 4253,
+    "pct": 29.18,
+    "priority": "low",
+    "sourceNeeded": "وزن صارم مطابق بقاعدة معلنة",
+    "entryCriteria": "لا وزن يُفرض على لمّة لا تطابق القاعدة",
+    "sourceLayer": "data/data-quality",
+    "samples": [],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "conflicts-open",
+    "type": "conflicts",
+    "label": "تعارضات مسجلة بلا حسم",
+    "count": 234,
+    "denominator": 234,
+    "pct": 100,
+    "priority": "high",
+    "sourceNeeded": "مصدر حسم مراجع يعرض الطرفين",
+    "entryCriteria": "لا حسم صامت ولا إخفاء طرف؛ الحالة متنازع حتى الحسم الموثق",
+    "sourceLayer": "data/conflict",
+    "samples": [],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "conflicts-high",
+    "type": "conflicts",
+    "label": "تعارضات عالية الشدة (صيغة/نسبة)",
+    "count": 44,
+    "denominator": 234,
+    "pct": 18.8,
+    "priority": "high",
+    "sourceNeeded": "مصدر حسم مراجع يعرض الطرفين",
+    "entryCriteria": "خلاف النسبة يمس هوية الجذر؛ يُحسم بمصدر لا بترجيح صامت",
+    "sourceLayer": "data/conflict",
+    "samples": [],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "verified-by-empty",
+    "type": "unverified",
+    "label": "جذور بحقل verifiedBy فارغ",
+    "count": 9281,
+    "denominator": 9281,
+    "pct": 100,
+    "priority": "medium",
+    "sourceNeeded": "مراجع بشري مسمى بقرار وتاريخ",
+    "entryCriteria": "لا مراجع مخترع؛ القرار المحلي لا يملأ الحقل بلا مرحلة تحرير",
+    "sourceLayer": "data/data-quality",
+    "samples": [],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "review-queue",
+    "type": "unverified",
+    "label": "عناصر قائمة المراجعة البشرية المفتوحة",
+    "count": 291,
+    "denominator": 291,
+    "pct": 100,
+    "priority": "medium",
+    "sourceNeeded": "قرار مراجع بشري مسمى لكل عنصر",
+    "entryCriteria": "الحالات الست معلنة؛ لا اعتماد آلي",
+    "sourceLayer": "data/human-review",
+    "samples": [],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "draft-senses",
+    "type": "unverified",
+    "label": "حسس مسودة لم تُراجَع",
+    "count": 29,
+    "denominator": 407,
+    "pct": 7.13,
+    "priority": "high",
+    "sourceNeeded": "مصدر معجمي معتمد مراجع بترتيب الكتب الحاكم، مسجل في سجل المصادر بترخيصه قبل أي إدخال",
+    "entryCriteria": "اقتباس حرفي من كتاب حاكم أو إبقاء وسم المسودة",
+    "sourceLayer": "المسودة لا تُعرض موثقة أبدًا",
+    "samples": "data/human-review",
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   },
+   {
+    "id": "gold-wrong",
+    "type": "unverified",
+    "label": "صيغ ذهبية بجذر أساسي خاطئ",
+    "count": 12,
+    "denominator": 14544,
+    "pct": 0.08,
+    "priority": "high",
+    "sourceNeeded": "تصحيح محلل مقيس على الذهب بلا حذف مداخل فهرس",
+    "entryCriteria": "أي رقم يختلف يقف؛ الذهب لا يُصلح بحذف",
+    "sourceLayer": "data/advanced-search",
+    "samples": [],
+    "status": "open-no-approved-source-yet",
+    "filledInPhase": 0
+   }
+  ],
+  "summary": {
+   "gapItems": 26,
+   "byType": {
+    "missing-roots": 2,
+    "missing-words": 3,
+    "missing-meanings": 4,
+    "missing-sources": 4,
+    "missing-evidence": 4,
+    "missing-morphology": 3,
+    "conflicts": 2,
+    "unverified": 4
+   },
+   "byPriority": {
+    "high": 10,
+    "medium": 12,
+    "low": 4
+   },
+   "filledInPhase": 0,
+   "overlapNote": "الفجوات متداخلة؛ لا مجموع كلي واحد لعدّاتها"
+  },
+  "zeroDiscovery": {
+   "storageKey": "arumah-zero-result-log-v1",
+   "reasons": [
+    {
+     "id": "unknown-word",
+     "label": "كلمة غير معروفة"
+    },
+    {
+     "id": "missing-root",
+     "label": "جذر مفقود من السجل"
+    },
+    {
+     "id": "missing-word",
+     "label": "كلمة/صيغة مفقودة من السجل"
+    },
+    {
+     "id": "missing-meaning",
+     "label": "معنى مفقود"
+    },
+    {
+     "id": "missing-source",
+     "label": "مصدر مفقود"
+    },
+    {
+     "id": "unsupported-evidence",
+     "label": "نوع شاهد غير مدعوم بعد"
+    },
+    {
+     "id": "filter-too-narrow",
+     "label": "معايير أضيق من البيانات"
+    },
+    {
+     "id": "no-record",
+     "label": "لا سجل مطابق"
+    }
+   ],
+   "declaredCases": 16,
+   "note": "الاستيراد محلي على الجهاز: يُقرأ سجل صفر النتائج أو ملف JSON مصدَّر منه ويُصنف بالسبب والمفقود للعرض فقط؛ لا إرسال ولا ملء آلي."
+  },
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "verses": 6236,
+   "quranMismatch": 0,
+   "ktbVerses": 279,
+   "elmVerses": 728,
+   "coveragePct": 98.53,
+   "meanings": 317,
+   "senses": 407,
+   "evidence": 82427,
+   "patterns": 41,
+   "conflicts": 234,
+   "reviewQueue": 291,
+   "qualityScore": 84.78,
+   "completenessAverage": 37.24,
+   "gold": {
+    "correct": 14529,
+    "covered": 14544,
+    "wrong": 12,
+    "wrongTokens": 27,
+    "override": 0
+   }
+  },
+  "limitations": [
+   "العدّات من الطبقات المسجلة الحالية؛ غياب من سجل أرومة لا يعني غيابًا من العربية.",
+   "الفجوات متداخلة بين الأنواع فلا تُجمع في رقم واحد.",
+   "الأولوية قاعدة معلنة لا حكم أهمية لغوية مطلق.",
+   "سجل الاكتشاف المحلي يمحوه مسح بيانات المتصفح؛ الاستيراد عرض وتصنيف فقط."
+  ],
+  "entryCriteria": [
+   "أي ملء يحتاج مصدرًا معتمدًا مراجعًا مسجلًا بترخيصه قبل الإدخال.",
+   "لا جذر أو معنى أو شاهد أو طبعة أو مراجع مخترع لملء فجوة.",
+   "كل فجوة تُغلق بعدّ مقيس قبل/بعد ومرحلة تحرير معلنة."
+  ],
+  "sources": [
+   "data/root-completeness",
+   "data/data-quality",
+   "data/evidence",
+   "data/classical",
+   "data/lexical",
+   "data/advanced-search",
+   "data/conflict",
+   "data/human-review",
+   "data/zero-result"
+  ],
+  "sourceHashes": {
+   "data/root-completeness/index.json": "7b0ae15682ee7d4a9d54a15c64aae2d48fe7d2c580d2a834dc51c25e74e13b0d",
+   "data/data-quality/index.json": "3017ab2fc93424abfe906e2c06d74d864eb8353ca86eeba8d3c6cec40154d732",
+   "data/evidence/index.json": "ca0f2104f71a84ec8475343ac330f20d414c051d1fc2f64b37ed6e82d5a91001",
+   "data/classical/index.json": "9b82cd81d46696de123000ea0b8a53cb3c0da8773444133375da0c5a9f79d406",
+   "data/lexical/index.json": "33d271d75b54210e7a1a7f16c1e9fc28632bd7c7266bb1ce28cc5517386bfb25",
+   "data/advanced-search/index.json": "78693a75c4289f71b1019c97177df6ea3af18dd6cc6f716d048daf0dc5730f70",
+   "data/conflict/index.json": "7396e1afc089591145e8b80a91fb0d64f8aa5115033b62469eb0781af37fd904",
+   "data/human-review/index.json": "24e8f9eb441602789ab0859148fd7b8f043e2f17e1ea7e2660e4f65866f2d6b7",
+   "data/zero-result/index.json": "babbbbcc07a704fc2d47c89f1a8a7f2c1281e6672c2ddee842abf53b862b47a1"
+  }
+ }
+}

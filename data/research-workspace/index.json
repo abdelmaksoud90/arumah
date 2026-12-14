@@ -1,0 +1,241 @@
+{
+ "meta": {
+  "phase": 33,
+  "name": "RESEARCH WORKSPACE",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-14T04:03:01.883Z",
+  "declaration": "مساحة بحث محلية على جهاز المستخدم فقط — لا حسابات ولا خادم ولا مزامنة وهمية؛ التصدير والاستيراد ورابط مجموعة واحدة هي وسائل النقل، ولا مصدر أو استشهاد أو طبعة أو صفحة تُخترع.",
+  "method": "حالة JSON بمخطط معلن في localStorage، تحقق كامل قبل الحفظ والاستيراد، حدود صريحة بلا إسقاط صامت عدا سجل الفتح المحلي، وروابط فتح للجذر والكلمة حيث المرجع مسجل.",
+  "storageKey": "arumah-research-workspace-v1",
+  "caps": {
+   "collections": 100,
+   "items": 5000,
+   "notes": 2000,
+   "highlights": 2000,
+   "questions": 1000,
+   "citations": 2000,
+   "history": 500,
+   "titleChars": 120,
+   "descriptionChars": 1000,
+   "bodyChars": 5000,
+   "quoteChars": 2000,
+   "queryChars": 2000,
+   "sourceChars": 1000,
+   "citationChars": 2000,
+   "serializedChars": 4500000,
+   "shareUrlChars": 12000
+  },
+  "features": [
+   {
+    "id": "collections",
+    "label": "المجموعات والمجلدات",
+    "status": "supported",
+    "method": "إنشاء وإعادة تسمية وحذف متسلسل معلن محليًا"
+   },
+   {
+    "id": "saved",
+    "label": "الجذور والكلمات والآيات والبحوث والمصادر المحفوظة",
+    "status": "supported",
+    "method": "عناصر بمرجع ونوع ومصدر واستشهاد اختياري، ومنع تكرار داخل المجموعة"
+   },
+   {
+    "id": "notes",
+    "label": "الملاحظات ودفتر عابر للكتب",
+    "status": "supported",
+    "method": "ملاحظات مرتبطة بمجموعة أو عنصر أو حرة في الدفتر، بحث نصي محلي"
+   },
+   {
+    "id": "highlights",
+    "label": "التظليلات",
+    "status": "supported",
+    "method": "اقتباس وسياق ومصدر كما يدخلها الباحث، بلا توليد أو نسبة آلية"
+   },
+   {
+    "id": "questions",
+    "label": "أسئلة البحث",
+    "status": "supported",
+    "method": "سؤال مفتوح أو مُجاب داخل مجموعة أو الدفتر"
+   },
+   {
+    "id": "citations",
+    "label": "الاستشهادات",
+    "status": "supported",
+    "method": "نص استشهاد ومصدر وموضع كما سجلها الباحث، بلا اختراع طبعة أو صفحة"
+   },
+   {
+    "id": "history",
+    "label": "السجل المحلي",
+    "status": "supported",
+    "method": "فتح جذر أو كلمة وحفظ بحث داخل مساحة البحث، بسقف معلن وأقدم قيود تُزال من السجل فقط"
+   },
+   {
+    "id": "export-import",
+    "label": "التصدير والاستيراد JSON",
+    "status": "supported",
+    "method": "تحقق مخطط كامل قبل أي كتابة؛ استيراد مدمج يعيد ترقيم المعرفات المتعارضة أو استبدال صريح"
+   },
+   {
+    "id": "share-link",
+    "label": "مشاركة مجموعة برابط",
+    "status": "partial",
+    "method": "حالة مجموعة واحدة في هاش الرابط بسقف طول معلن، وتأكيد استيراد قبل الدمج"
+   },
+   {
+    "id": "accounts-sync",
+    "label": "الحسابات والمزامنة السحابية",
+    "status": "unsupported",
+    "method": "لا خادم ولا حسابات في أرومة حاليًا — لا مزامنة وهمية، والنقل بالتصدير/الاستيراد أو رابط مجموعة"
+   }
+  ],
+  "cases": [
+   {
+    "id": "crud-collection",
+    "label": "إنشاء مجموعة وإعادة تسميتها وحذفها متسلسلًا"
+   },
+   {
+    "id": "saved-kinds",
+    "label": "حفظ جذر وكلمة وآية وبحث ومصدر ومنع التكرار"
+   },
+   {
+    "id": "notebook",
+    "label": "ملاحظة مرتبطة وملاحظة دفتر حرة وتعديل وحذف"
+   },
+   {
+    "id": "highlight-question-citation",
+    "label": "تظليل وسؤال بحث واستشهاد بمصدر وموضع"
+   },
+   {
+    "id": "history-cap",
+    "label": "سجل محلي بسقف معلن وإزالة الأقدم من السجل فقط"
+   },
+   {
+    "id": "export-roundtrip",
+    "label": "تصدير JSON ثم استيراد واستعادة مطابقة"
+   },
+   {
+    "id": "merge-remap",
+    "label": "استيراد مدمج بمعرفات متعارضة وإعادة ترقيم حتمية"
+   },
+   {
+    "id": "invalid-import",
+    "label": "استيراد تالف أو فوق السقف مرفوض كليًا بلا كتابة جزئية"
+   },
+   {
+    "id": "share-roundtrip",
+    "label": "رابط مجموعة عربي UTF-8 ذهابًا وعودة"
+   },
+   {
+    "id": "corrupt-storage",
+    "label": "تخزين محلي تالف لا يُكتب فوقه صامتًا"
+   }
+  ],
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "lemmas": 4284,
+   "forms": 16629,
+   "verses": 6236,
+   "verseLinks": 44056,
+   "ktbVerses": 279,
+   "elmVerses": 728,
+   "quranMismatch": 0,
+   "graphNodes": 119673,
+   "graphEdges": 535563,
+   "evidence": 82427,
+   "meanings": 317,
+   "senses": 407,
+   "patterns": 41,
+   "zeroCases": 16,
+   "gold": {
+    "correctDistinct": 14529,
+    "coveredDistinct": 14544,
+    "wrongDistinct": 12,
+    "wrongTokens": 27,
+    "particleOverrideDistinct": 0,
+    "particleOverrideTokens": 0
+   },
+   "coveragePct": 98.53,
+   "coverageSummaryKeys": [
+    "analyzedDistinct",
+    "analyzedDistinctPct",
+    "analyzedTokens",
+    "analyzedTokensPct",
+    "elapsedMs",
+    "goldCorrectDistinct",
+    "goldCorrectFromRootsDistinct",
+    "goldCorrectOfRootedPct",
+    "goldCorrectPct",
+    "goldCorrectTokensPct",
+    "goldCoveredDistinct",
+    "goldCoveredTokens",
+    "goldParticleOverrideDistinct",
+    "goldParticleOverrideTokens",
+    "goldRootedDistinct",
+    "goldUnknownDistinct",
+    "goldUnknownTokens",
+    "pauseMarksExcludedDistinct",
+    "pauseMarksExcludedTokens",
+    "totalDistinctForms",
+    "totalTokens",
+    "uncoveredDistinct",
+    "uncoveredTokens",
+    "withParticleDistinct",
+    "withParticleDistinctPct",
+    "withParticleTokens",
+    "withParticleTokensPct",
+    "withRootDistinct",
+    "withRootDistinctPct",
+    "withRootTokens",
+    "withRootTokensPct",
+    "wrongDistinct",
+    "wrongTokens"
+   ]
+  },
+  "limitations": [
+   "البيانات على هذا المتصفح والجهاز فقط؛ مسح بيانات المتصفح يمحوها إن لم تُصدَّر.",
+   "لا حسابات ولا مزامنة بين الأجهزة ولا نسخ احتياطي سحابي — لا خادم في أرومة حاليًا.",
+   "رابط المشاركة لمجموعة واحدة وبسقف طول معلن؛ المجموعات الكبيرة تُنقل بملف JSON.",
+   "الملاحظات والتظليلات والاستشهادات نصوص يدخلها الباحث؛ أرومة لا تتحقق من نسبتها ولا تولّدها.",
+   "سجل الفتح المحلي وحده يُقص عند سقفه المعلن؛ المجموعات والعناصر والملاحظات لا تُسقط صامتًا بل تُرفض الإضافة فوق السقف.",
+   "لا فحص بصري في صندوق البناء؛ الدليل بنيوي وكود واختبارات، والفحص على هاتف المستخدم بعد النشر المؤجل."
+  ],
+  "entryCriteria": [
+   "أي مزامنة مستقبلية تحتاج خادمًا وحسابات وسياسة خصوصية معلنة قبل ادعائها.",
+   "أي استشهاد آلي يحتاج مصدرًا وطبعة وموضعًا مسجلين، وإلا بقي نص الباحث كما أدخله."
+  ],
+  "sources": [
+   {
+    "path": "data/roots.json",
+    "sha256": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
+   },
+   {
+    "path": "data/quran.json",
+    "sha256": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7"
+   },
+   {
+    "path": "data/raw/quran-text-simple.json",
+    "sha256": "e430798cdda553f703b54f5601835bbbd8e9a81dce3db42c7e6f09314a4ec3cb"
+   },
+   {
+    "path": "data/advanced-search/index.json",
+    "sha256": "78693a75c4289f71b1019c97177df6ea3af18dd6cc6f716d048daf0dc5730f70"
+   },
+   {
+    "path": "data/knowledge-graph/index.json",
+    "sha256": "a9966a5032fbc5826a51b20520f071dccb722cc145143111b295c1a0013c7474"
+   },
+   {
+    "path": "data/zero-result/index.json",
+    "sha256": "babbbbcc07a704fc2d47c89f1a8a7f2c1281e6672c2ddee842abf53b862b47a1"
+   },
+   {
+    "path": "data/analyzer-coverage.json",
+    "sha256": "b8b9b3f0bdfd2b3ecf422e98fc03169cef6b0e72c71a5f196484c0dcb368e9f6"
+   },
+   {
+    "path": "data/patterns.json",
+    "sha256": "c87f2e79ee77aa77f8dc413ffe91a5e65e64e4f66a349c4dcc158a07c6251571"
+   }
+  ]
+ }
+}
