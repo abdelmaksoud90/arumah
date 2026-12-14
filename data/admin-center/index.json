@@ -3,7 +3,7 @@
   "phase": 44,
   "name": "ADMIN CENTER",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T14:43:30.392Z",
+  "builtAt": "2026-12-14T16:19:27.713Z",
   "declaration": "مركز إدارة محلي على الجهاز فقط: لوحة تجمع حالة الجذور والكلمات والمصادر والمعاجم والاستيرادات والمراجعات والتعارضات والمستخدمين والسجلات والنسخ والصحة من طبقات مسجلة، بإعدادات وسجل تدقيق محليين وتصدير تقرير — بلا خادم ولا حسابات ولا تسجيل دخول ولا ادعاء حماية، وأفعال الإدارة لا تغيّر البيانات المنشورة.",
   "method": "كل عدّ من بيان طبقته المسجلة (جودة/اكتمال/مراجعة/تعارض/مفقود/إصدارات/نسب) أو من البيانات نفسها؛ الاستيرادات والمستخدمون صفر صريح لأنه لا محرك استيراد ولا حسابات بعد؛ الإعدادات والسجل في localStorage على الجهاز بسقف معلن وتصدير JSON.",
   "publishState": {
@@ -25,9 +25,9 @@
    "conflictTotal": 234,
    "conflictResolved": 0,
    "missingGaps": 26,
-   "qualityScore": 85.26,
+   "qualityScore": 85.6,
    "criticalViolations": 0,
-   "completenessAverage": 37.36,
+   "completenessAverage": 37.48,
    "versionLayers": 39,
    "versionFiles": 1025,
    "lineageChains": 41,
@@ -44,7 +44,7 @@
     "label": "الجذور",
     "status": "recorded",
     "count": 9281,
-    "detail": "جذور مسجلة؛ معانٍ موثقة 417، عارية 12، مكتملة الطبقات الأربع 417",
+    "detail": "جذور مسجلة؛ معانٍ موثقة 517، عارية 12، مكتملة الطبقات الأربع 517",
     "source": "data/roots.json + data/meanings.json"
    },
    {
@@ -108,7 +108,7 @@
     "label": "جودة البيانات",
     "status": "recorded",
     "count": 35,
-    "detail": "قواعد تحقق؛ ناجحة 19 ومنتظرة 16؛ مخالفات حرجة 0؛ درجة 85.26/100",
+    "detail": "قواعد تحقق؛ ناجحة 19 ومنتظرة 16؛ مخالفات حرجة 0؛ درجة 85.6/100",
     "source": "data/data-quality/index.json"
    },
    {
@@ -116,7 +116,7 @@
     "label": "اكتمال الجذور",
     "status": "recorded",
     "count": 9281,
-    "detail": "متوسط اكتمال 37.36/100 بعشرة أبعاد مسجلة",
+    "detail": "متوسط اكتمال 37.48/100 بعشرة أبعاد مسجلة",
     "source": "data/root-completeness/index.json"
    },
    {
@@ -176,8 +176,8 @@
    "ktbVerses": 279,
    "elmVerses": 728,
    "coveragePct": 98.53,
-   "meanings": 417,
-   "senses": 507,
+   "meanings": 517,
+   "senses": 607,
    "evidence": 82427,
    "patterns": 41,
    "gold": {
