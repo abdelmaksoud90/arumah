@@ -3,7 +3,7 @@
   "phase": 71,
   "name": "Final Security Check",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T14:13:53.398Z",
+  "builtAt": "2026-12-14T14:43:39.272Z",
   "declaration": "إعادة مسح الأمان كاملة على السطح الحالي بكل ما أضيف منذ Phase 57: أسرار ومصارف XSS وحقن وروابط وتخزين واستيراد مقيسة من الكود والملفات، وغير المنطبق والجزئي معلنان، ولا إصلاح إلا المثبت. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "v80",
@@ -31,7 +31,7 @@
     "label": "الأسرار",
     "count": 0,
     "pass": true,
-    "evidence": "مسح 177 ملفًا منشورًا (صفحة وSW وREADME ووثائق وسكربتات) بأنماط مفاتيح معروفة: إصابات 0؛ كان المسح في Phase 57 على 162 ملفًا"
+    "evidence": "مسح 177 ملفًا منشورًا (صفحة وSW وREADME ووثائق وسكربتات) بأنماط مفاتيح معروفة: إصابات 0؛ كان المسح في Phase 57 على 166 ملفًا"
    },
    {
     "id": "xss-sinks",
@@ -162,7 +162,7 @@
    "innerHTMLNonEmptyWrites": 0,
    "suites": 78,
    "runnerJobs": 80,
-   "phase57ScannedFiles": 162,
+   "phase57ScannedFiles": 166,
    "phase57SecretHits": 0
   },
   "reachability": {
@@ -310,7 +310,7 @@
   },
   "local": {
    "indexBytes": 1696166,
-   "indexSha256": "08a128efc47f50caa287b670ed9ade0f29676442c0ed321ae54c6d78774ec6da"
+   "indexSha256": "ac18d82dee59ac31837937fd85c7090a24a9aec98533539719a0d98aebf39a4b"
   },
   "limits": [
    "لا CSP مطبقة: السكربت والستايل مضمّنان؛ CSP صارمة تحتاج هيدر استضافة أو إعادة هيكلة — معلنة لا مخفية",
