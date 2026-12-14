@@ -3,9 +3,9 @@
   "phase": 42,
   "name": "VERSIONED DATA",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T19:25:30.885Z",
+  "builtAt": "2026-12-14T21:01:53.794Z",
   "datasetVersion": "arumah-data-phase42-2026-12-14",
-  "datasetHash": "1e2e9323d7a9db4594fa321287d297aa00705990862beeae697d23a7baee8d03",
+  "datasetHash": "da1b9bd14cd25116cbeb1cf38b4991b5c636bcd08d77c06e79a58a3e786d1a41",
   "declaration": "البيانات المُصدَّرة: بيان نسخة واحد لمجموعة البيانات المنشورة — كل طبقة بنسختها وبصمة محتواها وعدّاتها ومصدرها وطريق رجوعها، وسجل تغيير من سجلات البوابات بقيمة قبل وقيمة بعد وتاريخ ومصدر وسبب وفاعل. البيان يكشف أي اختلاف بايت واحد؛ والرجوع الفعلي يحتاج ملفات النسخة الاحتياطية لا البيان وحده.",
   "method": "بصمة الملف SHA256 على بايتاته؛ بصمة الطبقة SHA256 على أسطر مرتبة «المسار\\0البايت\\0بصمة الملف»؛ بصمة مجموعة البيانات SHA256 على أسطر «الطبقة\\0البايت\\0بصمة المحتوى». إعادة الإنتاج تعيد حساب كل بصمة من القرص وتقارنها؛ builtAt وحده يتغير عند إعادة البناء فلا يدخل بصمات الطبقات. data/raw مستبعد من بيان النشر لأنه خام لا يُنشر، ومجلد versioned-data مستبعد من نفسه منعًا للإحالة الذاتية.",
   "publishState": {
@@ -55,14 +55,14 @@
     "label": "التصدير الأكاديمي",
     "path": "data/academic-export",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:4e819c453d2a",
+    "version": "arumah-data-phase42-2026-12-14:d73f31abad5d",
     "schemaVersion": 1,
     "introducedPhase": 34,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:22:09.620Z",
+    "builtAt": "2026-12-14T20:55:17.792Z",
     "files": 1,
     "bytes": 13123,
-    "contentHash": "4e819c453d2af79544687b726f44fbed987c051aa1619de4dc6aa97403f66125",
+    "contentHash": "d73f31abad5d2800bad35605b96639844909e2385d713417bcee25fad92aad6b",
     "counts": {
      "phase": 34,
      "schemaVersion": 1,
@@ -94,15 +94,15 @@
      },
      {
       "path": "data/dictionary/index.json",
-      "sha256": "59ba9e2cbfc4923b1ed764eb7df5c78da8b09ecfc4f3bcc66d5aba9157ca232c"
+      "sha256": "ce4f92660a03db67ac6f3e5bfbc85d6dac01c543af067126ebebd873bfd57c08"
      },
      {
       "path": "data/advanced-search/index.json",
-      "sha256": "07e0da450475bc8e1ccd0320a4e650d4757d97f29244a286304b0a7ef0f0867e"
+      "sha256": "60494e51f4de673f5f8ae8c96a9573204ace2e71f364dbab58910b9d7b23ae56"
      },
      {
       "path": "data/research-workspace/index.json",
-      "sha256": "2b9d5eef0feeb49c5a8c8029501d0216de1dd18d2da83e9d739de82fc678f60a"
+      "sha256": "9154de8906dfb741f5e89f3f052e4c833eea8b4a20362b37821c02d24dea3104"
      },
      {
       "path": "data/analyzer-coverage.json",
@@ -110,7 +110,7 @@
      }
     ],
     "rollback": {
-     "targetContentHash": "4e819c453d2af79544687b726f44fbed987c051aa1619de4dc6aa97403f66125",
+     "targetContentHash": "d73f31abad5d2800bad35605b96639844909e2385d713417bcee25fad92aad6b",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -119,7 +119,7 @@
      {
       "path": "data/academic-export/index.json",
       "bytes": 13123,
-      "sha256": "3753fe5ceba493f000f386d1a7f0918dc746e59691e28d41348b5001231eaaef"
+      "sha256": "365d43c20c4ac0425ec9c25bca0c3e9a19408a03290e92ac19d8954cc77b7a8a"
      }
     ]
    },
@@ -128,14 +128,14 @@
     "label": "البحث المتقدم",
     "path": "data/advanced-search",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:7d9a5c7ca4ea",
+    "version": "arumah-data-phase42-2026-12-14:8772e0bca2fa",
     "schemaVersion": 1,
     "introducedPhase": 29,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:21:08.556Z",
+    "builtAt": "2026-12-14T20:55:09.434Z",
     "files": 29,
     "bytes": 9854176,
-    "contentHash": "7d9a5c7ca4ea8f850d81e1863250aed577b559348023f8a173a845bf8ae48b13",
+    "contentHash": "8772e0bca2fa7d9205a956feb61c246c912b0928882b81c5d2f340fcd50c5075",
     "counts": {
      "phase": 29,
      "schemaVersion": 1,
@@ -168,7 +168,7 @@
      {
       "id": "meanings",
       "file": "data/meanings/index.json",
-      "sha256": "37bd225f19a699766e2631f5deae42c195a50526581fdb269021326209a5b42a"
+      "sha256": "d7fe59dd199f8a643b31e3e590f47077b8887d24fc66a9f32952ad98df1480b3"
      },
      {
       "id": "quran",
@@ -178,22 +178,22 @@
      {
       "id": "lexical-index",
       "file": "data/lexical/index.json",
-      "sha256": "4bc17970359658d52e317a11490a7da9f5acab9efa460c4693ac3764cf112726"
+      "sha256": "b259c20dc00a405ac7086d15510da40ee5d9a75b684fd1bbd866cba324f02c4a"
      },
      {
       "id": "semantic-index",
       "file": "data/semantic/index.json",
-      "sha256": "9cc778689a0af2ab9e96a6ad410c799a247e318cf1bed7fa00b6a25f7187325f"
+      "sha256": "74031480bae8b9d4e8f60f2489657958dd22e8be6caf62a95a74779a7164ea0e"
      },
      {
       "id": "evolution-index",
       "file": "data/evolution/index.json",
-      "sha256": "543a455bf4f1da0222c88f4ae087844811ef730371c94af965a89c848f87b25e"
+      "sha256": "08bae6008aedf7cc436c0a1d4590cbe6b9d0e9d1d30dbe66a196184079e74e94"
      },
      {
       "id": "dictionary-index",
       "file": "data/dictionary/index.json",
-      "sha256": "59ba9e2cbfc4923b1ed764eb7df5c78da8b09ecfc4f3bcc66d5aba9157ca232c"
+      "sha256": "ce4f92660a03db67ac6f3e5bfbc85d6dac01c543af067126ebebd873bfd57c08"
      },
      {
       "id": "evidence-index",
@@ -207,7 +207,7 @@
      }
     ],
     "rollback": {
-     "targetContentHash": "7d9a5c7ca4ea8f850d81e1863250aed577b559348023f8a173a845bf8ae48b13",
+     "targetContentHash": "8772e0bca2fa7d9205a956feb61c246c912b0928882b81c5d2f340fcd50c5075",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -216,7 +216,7 @@
      {
       "path": "data/advanced-search/index.json",
       "bytes": 173037,
-      "sha256": "07e0da450475bc8e1ccd0320a4e650d4757d97f29244a286304b0a7ef0f0867e"
+      "sha256": "60494e51f4de673f5f8ae8c96a9573204ace2e71f364dbab58910b9d7b23ae56"
      },
      {
       "path": "data/advanced-search/shard-00.json",
@@ -428,14 +428,14 @@
     "label": "لمّات المحلل",
     "path": "data/analyzer-lemmas.json",
     "kind": "file",
-    "version": "arumah-data-phase42-2026-12-14:0cb738970ee4",
+    "version": "arumah-data-phase42-2026-12-14:2b5c3915b345",
     "schemaVersion": null,
     "introducedPhase": null,
     "versionStatus": "legacy-recorded-before-version-manifest",
-    "builtAt": "2026-12-14T14:35:26.518Z",
+    "builtAt": "2026-12-14T20:53:39.159Z",
     "files": 1,
     "bytes": 192842,
-    "contentHash": "0cb738970ee46aff4650eff5a2e06408220b7d90b38d0b8c51e2b5c0870330bc",
+    "contentHash": "2b5c3915b345bd5ffebbb72eadcc51a8fd831fce57119b1cd793e2a2f8c4f089",
     "counts": {
      "totalLemmas": 4253,
      "totalRecords": 4248,
@@ -444,7 +444,7 @@
     },
     "source": "data/derivatives/*.json (4253 merged lemmas)",
     "rollback": {
-     "targetContentHash": "0cb738970ee46aff4650eff5a2e06408220b7d90b38d0b8c51e2b5c0870330bc",
+     "targetContentHash": "2b5c3915b345bd5ffebbb72eadcc51a8fd831fce57119b1cd793e2a2f8c4f089",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -453,7 +453,7 @@
      {
       "path": "data/analyzer-lemmas.json",
       "bytes": 192842,
-      "sha256": "06aac65e5c9da15e8b27c1255530269ed1dd99139ab3caa495ead1219c1ecd30"
+      "sha256": "cfb0730ef0581bb3bbdb22e6d88b37bf941d7d5bdc7fef575ba9089de05e45c7"
      }
     ]
    },
@@ -462,14 +462,14 @@
     "label": "منع الهلوسة",
     "path": "data/anti-hallucination",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:ec45ef67ccf3",
+    "version": "arumah-data-phase42-2026-12-14:df3881fbc9d5",
     "schemaVersion": 1,
     "introducedPhase": 36,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:22:10.150Z",
+    "builtAt": "2026-12-14T20:55:18.373Z",
     "files": 1,
     "bytes": 13092,
-    "contentHash": "ec45ef67ccf3ae21889f10b8e39c1570c627cbb3e5b4f9cd2c0cd7fcaee3af3d",
+    "contentHash": "df3881fbc9d5a884a35f31038e5e2108c82aafc6f96d70016d6d84ae23f0572e",
     "counts": {
      "phase": 36,
      "schemaVersion": 1,
@@ -501,11 +501,11 @@
      },
      {
       "path": "data/meanings/index.json",
-      "sha256": "37bd225f19a699766e2631f5deae42c195a50526581fdb269021326209a5b42a"
+      "sha256": "d7fe59dd199f8a643b31e3e590f47077b8887d24fc66a9f32952ad98df1480b3"
      },
      {
       "path": "data/patterns.json",
-      "sha256": "f25557451f17a099a8917a4cd542a4c75b62d18912e7be7e99aeebeffe303616"
+      "sha256": "fe6b03b9539a0eea263d6f909f28f34147412da39cb9b6a2a933cedd451086bf"
      },
      {
       "path": "data/quran.json",
@@ -517,11 +517,11 @@
      },
      {
       "path": "data/grounded-assistant/index.json",
-      "sha256": "22c3746b3869c4fdfd4f6b008a8a2f4d29285a81bb25f20c8d594df85f433b57"
+      "sha256": "a5bfb52b2b3f76e05d9a3cd9c27a299dd1a47caddb72f5a1f2218409a83619b9"
      },
      {
       "path": "data/academic-export/index.json",
-      "sha256": "3753fe5ceba493f000f386d1a7f0918dc746e59691e28d41348b5001231eaaef"
+      "sha256": "365d43c20c4ac0425ec9c25bca0c3e9a19408a03290e92ac19d8954cc77b7a8a"
      },
      {
       "path": "data/evidence/index.json",
@@ -529,7 +529,7 @@
      }
     ],
     "rollback": {
-     "targetContentHash": "ec45ef67ccf3ae21889f10b8e39c1570c627cbb3e5b4f9cd2c0cd7fcaee3af3d",
+     "targetContentHash": "df3881fbc9d5a884a35f31038e5e2108c82aafc6f96d70016d6d84ae23f0572e",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -538,7 +538,7 @@
      {
       "path": "data/anti-hallucination/index.json",
       "bytes": 13092,
-      "sha256": "de6dae5024eced8476dc740d76a1f8db7837c16965798ecb4ec204ef005037e7"
+      "sha256": "ad8f4a60e03d50bebbaae894b4691d01567cb0dd3dfa79b4fd4995128bcd0e2f"
      }
     ]
    },
@@ -547,14 +547,14 @@
     "label": "النصوص الكلاسيكية",
     "path": "data/classical",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:40fbc40abaf6",
+    "version": "arumah-data-phase42-2026-12-14:aedb64053af7",
     "schemaVersion": 1,
     "introducedPhase": 21,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:20:56.782Z",
+    "builtAt": "2026-12-14T20:54:16.373Z",
     "files": 1,
     "bytes": 25627,
-    "contentHash": "40fbc40abaf62ea3eaf6e316600a8094a8757b02a4613768bd485791f7aa4fbe",
+    "contentHash": "aedb64053af78b1459bb99bc8016a656a2109ced8ed1189b93aa3115bc9e8aff",
     "counts": {
      "phase": 21,
      "schemaVersion": 1,
@@ -579,7 +579,7 @@
      "SRC-CLAIM-MUASIRA"
     ],
     "rollback": {
-     "targetContentHash": "40fbc40abaf62ea3eaf6e316600a8094a8757b02a4613768bd485791f7aa4fbe",
+     "targetContentHash": "aedb64053af78b1459bb99bc8016a656a2109ced8ed1189b93aa3115bc9e8aff",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -588,7 +588,7 @@
      {
       "path": "data/classical/index.json",
       "bytes": 25627,
-      "sha256": "7c614a0854e776cca20d848c63ad493b0a59a7e2cafe90c0c0fbc71cf80ed06b"
+      "sha256": "5aec73cfee72c13340133e6eb0363c6505fe1d4bf08b1012734ad8e156afc7ad"
      }
     ]
    },
@@ -597,14 +597,14 @@
     "label": "المقارنة بين المعاجم",
     "path": "data/comparison",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:ca069e4b3039",
+    "version": "arumah-data-phase42-2026-12-14:5d4c0d6f3723",
     "schemaVersion": 1,
     "introducedPhase": 18,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:20:55.944Z",
+    "builtAt": "2026-12-14T20:54:09.023Z",
     "files": 29,
     "bytes": 30469835,
-    "contentHash": "ca069e4b30398fd171bd4fd21d09b252b385caa8e861c67e57eb1895cff4d387",
+    "contentHash": "5d4c0d6f37232d8093026e5d87b44152aa27888658c28b73609f3a672707442c",
     "counts": {
      "phase": 18,
      "schemaVersion": 1,
@@ -634,7 +634,7 @@
      "SRC-PROJECT-ORIGINAL"
     ],
     "rollback": {
-     "targetContentHash": "ca069e4b30398fd171bd4fd21d09b252b385caa8e861c67e57eb1895cff4d387",
+     "targetContentHash": "5d4c0d6f37232d8093026e5d87b44152aa27888658c28b73609f3a672707442c",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -783,7 +783,7 @@
      {
       "path": "data/comparison/index.json",
       "bytes": 11823,
-      "sha256": "aeba99966560624bbbb1613a4945e6290e8b178a0677010cc2556bf7ede3afd6"
+      "sha256": "0e95a33ac4fd3bc35605a3ca23749baab1e249df18e9a07353e6ae0ad1139eff"
      }
     ]
    },
@@ -792,14 +792,14 @@
     "label": "التعارضات",
     "path": "data/conflict",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:65633f1e9a2e",
+    "version": "arumah-data-phase42-2026-12-14:1af18f415453",
     "schemaVersion": 1,
     "introducedPhase": 40,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:24:53.635Z",
+    "builtAt": "2026-12-14T20:55:26.474Z",
     "files": 1,
     "bytes": 366189,
-    "contentHash": "65633f1e9a2e7de035f620d66d42e65447cc544c0dcee134274086abf5e0f2bd",
+    "contentHash": "1af18f4154539692689586881fec6ee0259cebf0a16f183ee8cc5d0b60c34162",
     "counts": {
      "phase": 40,
      "schemaVersion": 1,
@@ -822,7 +822,7 @@
      "data/human-review"
     ],
     "rollback": {
-     "targetContentHash": "65633f1e9a2e7de035f620d66d42e65447cc544c0dcee134274086abf5e0f2bd",
+     "targetContentHash": "1af18f4154539692689586881fec6ee0259cebf0a16f183ee8cc5d0b60c34162",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -831,7 +831,7 @@
      {
       "path": "data/conflict/index.json",
       "bytes": 366189,
-      "sha256": "aadef60fcbaaf86555cf7bba18e37d6ebbf668051b65d04eb75a003eeb728148"
+      "sha256": "68e80975ce9fe2b18101bf79569d46d7f712e6c957f9e8591f6939c5fbdadf83"
      }
     ]
    },
@@ -840,21 +840,21 @@
     "label": "المدونات",
     "path": "data/corpus",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:200f34c232c3",
+    "version": "arumah-data-phase42-2026-12-14:a2c7529c9737",
     "schemaVersion": 1,
     "introducedPhase": 20,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:21:01.415Z",
+    "builtAt": "2026-12-14T20:54:16.170Z",
     "files": 29,
     "bytes": 22237717,
-    "contentHash": "200f34c232c3fb00184e7ee0922f0c88419672a6c715ee751b673eb36fb3192f",
+    "contentHash": "a2c7529c9737f2afc568904d53e0300d3a05d719692d69c23be809d117658a44",
     "counts": {
      "phase": 20,
      "schemaVersion": 1
     },
     "source": "طبقة مسجلة في أرومة؛ مصدرها التفصيلي في سجل المصادر وتقرير مرحلتها",
     "rollback": {
-     "targetContentHash": "200f34c232c3fb00184e7ee0922f0c88419672a6c715ee751b673eb36fb3192f",
+     "targetContentHash": "a2c7529c9737f2afc568904d53e0300d3a05d719692d69c23be809d117658a44",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -1003,7 +1003,7 @@
      {
       "path": "data/corpus/index.json",
       "bytes": 670214,
-      "sha256": "c77d5e650ffc1998cd7c7724348cd8321caacca5e33cd3405347ba7b23493bac"
+      "sha256": "8df23d24ad607f12fa4629fd66dd5b7c416fe0095ce2198c4142250b5e2a1a52"
      }
     ]
    },
@@ -1012,14 +1012,14 @@
     "label": "جودة البيانات",
     "path": "data/data-quality",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:deccac4ddc88",
+    "version": "arumah-data-phase42-2026-12-14:e7b207f163f0",
     "schemaVersion": 1,
     "introducedPhase": 38,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:22:06.958Z",
+    "builtAt": "2026-12-14T20:55:24.862Z",
     "files": 1,
     "bytes": 29057,
-    "contentHash": "deccac4ddc88f24a8c761fffa0cf02d90196a498db92cf8148b61ecf3138321d",
+    "contentHash": "e7b207f163f09b66a17759a0bf73ca6520873fd487290cb17ee475c58f86250e",
     "counts": {
      "phase": 38,
      "schemaVersion": 1,
@@ -1061,23 +1061,23 @@
      },
      {
       "path": "data/meanings/index.json",
-      "sha256": "37bd225f19a699766e2631f5deae42c195a50526581fdb269021326209a5b42a"
+      "sha256": "d7fe59dd199f8a643b31e3e590f47077b8887d24fc66a9f32952ad98df1480b3"
      },
      {
       "path": "data/patterns.json",
-      "sha256": "f25557451f17a099a8917a4cd542a4c75b62d18912e7be7e99aeebeffe303616"
+      "sha256": "fe6b03b9539a0eea263d6f909f28f34147412da39cb9b6a2a933cedd451086bf"
      },
      {
       "path": "data/advanced-search/index.json",
-      "sha256": "07e0da450475bc8e1ccd0320a4e650d4757d97f29244a286304b0a7ef0f0867e"
+      "sha256": "60494e51f4de673f5f8ae8c96a9573204ace2e71f364dbab58910b9d7b23ae56"
      },
      {
       "path": "data/lexical/index.json",
-      "sha256": "4bc17970359658d52e317a11490a7da9f5acab9efa460c4693ac3764cf112726"
+      "sha256": "b259c20dc00a405ac7086d15510da40ee5d9a75b684fd1bbd866cba324f02c4a"
      },
      {
       "path": "data/dictionary/index.json",
-      "sha256": "59ba9e2cbfc4923b1ed764eb7df5c78da8b09ecfc4f3bcc66d5aba9157ca232c"
+      "sha256": "ce4f92660a03db67ac6f3e5bfbc85d6dac01c543af067126ebebd873bfd57c08"
      },
      {
       "path": "data/evidence/index.json",
@@ -1085,35 +1085,35 @@
      },
      {
       "path": "data/semantic/index.json",
-      "sha256": "9cc778689a0af2ab9e96a6ad410c799a247e318cf1bed7fa00b6a25f7187325f"
+      "sha256": "74031480bae8b9d4e8f60f2489657958dd22e8be6caf62a95a74779a7164ea0e"
      },
      {
       "path": "data/evolution/index.json",
-      "sha256": "543a455bf4f1da0222c88f4ae087844811ef730371c94af965a89c848f87b25e"
+      "sha256": "08bae6008aedf7cc436c0a1d4590cbe6b9d0e9d1d30dbe66a196184079e74e94"
      },
      {
       "path": "data/derivation/index.json",
-      "sha256": "5f806aef4b900f652ae3ec3b36274ea965e57478032ef82e35dce96017ed5027"
+      "sha256": "9ceee1003c1bc14bde67cc890ca68383044637eaf7763f96561d763f639d15bc"
      },
      {
       "path": "data/comparison/index.json",
-      "sha256": "aeba99966560624bbbb1613a4945e6290e8b178a0677010cc2556bf7ede3afd6"
+      "sha256": "0e95a33ac4fd3bc35605a3ca23749baab1e249df18e9a07353e6ae0ad1139eff"
      },
      {
       "path": "data/root-completeness/index.json",
-      "sha256": "5726b0d3edd18a1ccf6745dfb683f12feeddb70f652041397dfdd058e2c4c14c"
+      "sha256": "c04f6edcc07991c74614fe105b4d8a70fdb908751470b7b55a30dfb2e2c38a7c"
      },
      {
       "path": "data/derivatives/index.json",
-      "sha256": "d2d1e9f2aae4932ac12f938fc57e8020d958ce450d51c05d31da1db050ca606b"
+      "sha256": "ea0486981f2e59ba8cecd582a8e1b03764efa89e9941c8df5361417a2163ec4d"
      },
      {
       "path": "data/lexicons/index.json",
-      "sha256": "497c03edc0361ceb3a6dcf3297ac9c0e1db439cf4ae36e2edc08a8290a57942e"
+      "sha256": "d7bf5b30fc84913f968273bda388e5bfd583a72c30b5636032727773741ec6c9"
      }
     ],
     "rollback": {
-     "targetContentHash": "deccac4ddc88f24a8c761fffa0cf02d90196a498db92cf8148b61ecf3138321d",
+     "targetContentHash": "e7b207f163f09b66a17759a0bf73ca6520873fd487290cb17ee475c58f86250e",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -1122,7 +1122,7 @@
      {
       "path": "data/data-quality/index.json",
       "bytes": 29057,
-      "sha256": "4d173bf535d357fb2ab8876341ea7b629253cafba0df4651123d931c98cb316b"
+      "sha256": "abfea87ec8eebac3b1ab2e6cb4c678a45cb0579608ab351795d35990caccd345"
      }
     ]
    },
@@ -1131,14 +1131,14 @@
     "label": "الاشتقاق",
     "path": "data/derivation",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:82eb6230f228",
+    "version": "arumah-data-phase42-2026-12-14:5aabb3ae106c",
     "schemaVersion": 1,
     "introducedPhase": 14,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:20:51.126Z",
+    "builtAt": "2026-12-14T20:53:49.240Z",
     "files": 29,
     "bytes": 12949125,
-    "contentHash": "82eb6230f22881b16fcc86276e82a276e6c4e76f6dc268ccb4e3e899674c1a96",
+    "contentHash": "5aabb3ae106c84613a736caeb85348744b524160d1e0fb62b80b8db675883acc",
     "counts": {
      "phase": 14,
      "schemaVersion": 1,
@@ -1167,7 +1167,7 @@
      "SRC-PROJECT-ORIGINAL"
     ],
     "rollback": {
-     "targetContentHash": "82eb6230f22881b16fcc86276e82a276e6c4e76f6dc268ccb4e3e899674c1a96",
+     "targetContentHash": "5aabb3ae106c84613a736caeb85348744b524160d1e0fb62b80b8db675883acc",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -1316,7 +1316,7 @@
      {
       "path": "data/derivation/index.json",
       "bytes": 6745,
-      "sha256": "5f806aef4b900f652ae3ec3b36274ea965e57478032ef82e35dce96017ed5027"
+      "sha256": "9ceee1003c1bc14bde67cc890ca68383044637eaf7763f96561d763f639d15bc"
      }
     ]
    },
@@ -1325,14 +1325,14 @@
     "label": "المشتقات",
     "path": "data/derivatives",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:3666134c6543",
+    "version": "arumah-data-phase42-2026-12-14:c65ebcb2cb2f",
     "schemaVersion": null,
     "introducedPhase": null,
     "versionStatus": "legacy-recorded-before-version-manifest",
-    "builtAt": "2026-12-14T14:35:50.998Z",
+    "builtAt": "2026-12-14T20:53:39.596Z",
     "files": 29,
     "bytes": 744088,
-    "contentHash": "3666134c6543bd65c6318f2df24074973ca739f8a584665ed0298902539def54",
+    "contentHash": "c65ebcb2cb2f79bee17297f0ac9e0407c45540e46124d60b9ddb2815f4cce3e4",
     "counts": {
      "totalSourceRoots": 1642,
      "matchedRoots": 1619,
@@ -1352,7 +1352,7 @@
     },
     "source": "طبقة مسجلة في أرومة؛ مصدرها التفصيلي في سجل المصادر وتقرير مرحلتها",
     "rollback": {
-     "targetContentHash": "3666134c6543bd65c6318f2df24074973ca739f8a584665ed0298902539def54",
+     "targetContentHash": "c65ebcb2cb2f79bee17297f0ac9e0407c45540e46124d60b9ddb2815f4cce3e4",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -1501,7 +1501,7 @@
      {
       "path": "data/derivatives/index.json",
       "bytes": 46003,
-      "sha256": "d2d1e9f2aae4932ac12f938fc57e8020d958ce450d51c05d31da1db050ca606b"
+      "sha256": "ea0486981f2e59ba8cecd582a8e1b03764efa89e9941c8df5361417a2163ec4d"
      }
     ]
    },
@@ -1510,14 +1510,14 @@
     "label": "التشكيل",
     "path": "data/diacritization",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:1b268ebf234c",
+    "version": "arumah-data-phase42-2026-12-14:d7bcf0dc0603",
     "schemaVersion": 1,
     "introducedPhase": 25,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T16:18:24.029Z",
+    "builtAt": "2026-12-14T20:54:19.635Z",
     "files": 29,
     "bytes": 2973681,
-    "contentHash": "1b268ebf234c08583c721aae5ac37944e42089f97dc3894f3804ba35bc8f6d77",
+    "contentHash": "d7bcf0dc0603aba3bdc255c54bf88c507f8d1475477d054394a10fa7d3207a80",
     "counts": {
      "phase": 25,
      "schemaVersion": 1,
@@ -1548,13 +1548,13 @@
       "id": "lexical",
       "label": "الصيغة المشكولة في السجل المعجمي",
       "file": "data/lexical/index.json",
-      "sha256": "3a2111f39752889f770710ff762629530a5357c21440a2f76d353b6bf7a5c507"
+      "sha256": "b259c20dc00a405ac7086d15510da40ee5d9a75b684fd1bbd866cba324f02c4a"
      },
      {
       "id": "hand-pattern",
       "label": "أمثلة الأوزان اليدوية المشكولة",
       "file": "data/patterns.json",
-      "sha256": "f25557451f17a099a8917a4cd542a4c75b62d18912e7be7e99aeebeffe303616"
+      "sha256": "fe6b03b9539a0eea263d6f909f28f34147412da39cb9b6a2a933cedd451086bf"
      },
      {
       "id": "word-index",
@@ -1564,7 +1564,7 @@
      }
     ],
     "rollback": {
-     "targetContentHash": "1b268ebf234c08583c721aae5ac37944e42089f97dc3894f3804ba35bc8f6d77",
+     "targetContentHash": "d7bcf0dc0603aba3bdc255c54bf88c507f8d1475477d054394a10fa7d3207a80",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -1713,7 +1713,7 @@
      {
       "path": "data/diacritization/index.json",
       "bytes": 12721,
-      "sha256": "d779c59e7fd684b4aa299dd35767e2286c4c22bee0a7c874ca37e7b6af19ac19"
+      "sha256": "258001e96a99c4498c40f0ee8b7d7354a6713a504b340c94259f04ebc257007f"
      }
     ]
    },
@@ -1722,14 +1722,14 @@
     "label": "المعاجم",
     "path": "data/dictionary",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:49172f4f792e",
+    "version": "arumah-data-phase42-2026-12-14:4687a92ed164",
     "schemaVersion": 1,
     "introducedPhase": 17,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:20:50.150Z",
+    "builtAt": "2026-12-14T20:54:05.815Z",
     "files": 29,
     "bytes": 40810566,
-    "contentHash": "49172f4f792ef800bbe539502da91fcc23465dcb5b0fe4adab43c1de1142dc20",
+    "contentHash": "4687a92ed1649247b63df1437ea5fd459c2947e0e9118db2f1875e191390b893",
     "counts": {
      "phase": 17,
      "schemaVersion": 1,
@@ -1761,7 +1761,7 @@
      "SRC-QURAN-CORPUS-DD"
     ],
     "rollback": {
-     "targetContentHash": "49172f4f792ef800bbe539502da91fcc23465dcb5b0fe4adab43c1de1142dc20",
+     "targetContentHash": "4687a92ed1649247b63df1437ea5fd459c2947e0e9118db2f1875e191390b893",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -1910,7 +1910,7 @@
      {
       "path": "data/dictionary/index.json",
       "bytes": 19708,
-      "sha256": "59ba9e2cbfc4923b1ed764eb7df5c78da8b09ecfc4f3bcc66d5aba9157ca232c"
+      "sha256": "ce4f92660a03db67ac6f3e5bfbc85d6dac01c543af067126ebebd873bfd57c08"
      }
     ]
    },
@@ -2174,14 +2174,14 @@
     "label": "تطور المعنى",
     "path": "data/evolution",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:a222645afe5d",
+    "version": "arumah-data-phase42-2026-12-14:c9967b726c21",
     "schemaVersion": 1,
     "introducedPhase": 16,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:20:52.705Z",
+    "builtAt": "2026-12-14T20:54:01.124Z",
     "files": 29,
     "bytes": 23257177,
-    "contentHash": "a222645afe5d1ea98962ade08184f4262f64061cde6b056013e2ef00fe97fddc",
+    "contentHash": "c9967b726c21ccb45291289a50a1697a3b05bfb58fe0e61ef2042a822cfdd620",
     "counts": {
      "phase": 16,
      "schemaVersion": 1,
@@ -2215,7 +2215,7 @@
      "SRC-PROJECT-MEANING-SUMMARIES"
     ],
     "rollback": {
-     "targetContentHash": "a222645afe5d1ea98962ade08184f4262f64061cde6b056013e2ef00fe97fddc",
+     "targetContentHash": "c9967b726c21ccb45291289a50a1697a3b05bfb58fe0e61ef2042a822cfdd620",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -2364,7 +2364,7 @@
      {
       "path": "data/evolution/index.json",
       "bytes": 13753,
-      "sha256": "543a455bf4f1da0222c88f4ae087844811ef730371c94af965a89c848f87b25e"
+      "sha256": "08bae6008aedf7cc436c0a1d4590cbe6b9d0e9d1d30dbe66a196184079e74e94"
      }
     ]
    },
@@ -2373,14 +2373,14 @@
     "label": "المساعد المؤسس",
     "path": "data/grounded-assistant",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:f018177577c4",
+    "version": "arumah-data-phase42-2026-12-14:8db141ff05d4",
     "schemaVersion": 1,
     "introducedPhase": 35,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:22:09.935Z",
+    "builtAt": "2026-12-14T20:55:18.124Z",
     "files": 1,
     "bytes": 7283,
-    "contentHash": "f018177577c4145fb111afccf6374349bc452ac7e8ba47681e0d3a5fc677c563",
+    "contentHash": "8db141ff05d4f430e54858008a9e17249ec6dc99cd9e2f073cfe3910cff1ad37",
     "counts": {
      "phase": 35,
      "schemaVersion": 1,
@@ -2408,11 +2408,11 @@
      },
      {
       "path": "data/meanings/index.json",
-      "sha256": "37bd225f19a699766e2631f5deae42c195a50526581fdb269021326209a5b42a"
+      "sha256": "d7fe59dd199f8a643b31e3e590f47077b8887d24fc66a9f32952ad98df1480b3"
      },
      {
       "path": "data/patterns.json",
-      "sha256": "f25557451f17a099a8917a4cd542a4c75b62d18912e7be7e99aeebeffe303616"
+      "sha256": "fe6b03b9539a0eea263d6f909f28f34147412da39cb9b6a2a933cedd451086bf"
      },
      {
       "path": "data/quran.json",
@@ -2424,7 +2424,7 @@
      },
      {
       "path": "data/advanced-search/index.json",
-      "sha256": "07e0da450475bc8e1ccd0320a4e650d4757d97f29244a286304b0a7ef0f0867e"
+      "sha256": "60494e51f4de673f5f8ae8c96a9573204ace2e71f364dbab58910b9d7b23ae56"
      },
      {
       "path": "data/analyzer-coverage.json",
@@ -2432,7 +2432,7 @@
      }
     ],
     "rollback": {
-     "targetContentHash": "f018177577c4145fb111afccf6374349bc452ac7e8ba47681e0d3a5fc677c563",
+     "targetContentHash": "8db141ff05d4f430e54858008a9e17249ec6dc99cd9e2f073cfe3910cff1ad37",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -2441,7 +2441,7 @@
      {
       "path": "data/grounded-assistant/index.json",
       "bytes": 7283,
-      "sha256": "22c3746b3869c4fdfd4f6b008a8a2f4d29285a81bb25f20c8d594df85f433b57"
+      "sha256": "a5bfb52b2b3f76e05d9a3cd9c27a299dd1a47caddb72f5a1f2218409a83619b9"
      }
     ]
    },
@@ -2450,14 +2450,14 @@
     "label": "المراجعة البشرية",
     "path": "data/human-review",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:acca9dd3452e",
+    "version": "arumah-data-phase42-2026-12-14:dc6b3999c75f",
     "schemaVersion": 1,
     "introducedPhase": 39,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:24:52.931Z",
+    "builtAt": "2026-12-14T20:55:25.810Z",
     "files": 1,
     "bytes": 189989,
-    "contentHash": "acca9dd3452eca6660e5fd65523b7838987b2f1fd992a8a5635b38a7034176bd",
+    "contentHash": "dc6b3999c75f29b62028631817ada6034aceb25117dc3407ca5418b1e8e47097",
     "counts": {
      "phase": 39,
      "schemaVersion": 1,
@@ -2485,7 +2485,7 @@
      "data/roots.json"
     ],
     "rollback": {
-     "targetContentHash": "acca9dd3452eca6660e5fd65523b7838987b2f1fd992a8a5635b38a7034176bd",
+     "targetContentHash": "dc6b3999c75f29b62028631817ada6034aceb25117dc3407ca5418b1e8e47097",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -2494,7 +2494,7 @@
      {
       "path": "data/human-review/index.json",
       "bytes": 189989,
-      "sha256": "3507a07928a341200cb4e1815a1abe6e88bc3da005640d3bbc0308b61783f05e"
+      "sha256": "39e23bb4ce1ad74cd97a8169674189e4a6c07874950d53b36cbe7f7f9cffd859"
      }
     ]
    },
@@ -2503,14 +2503,14 @@
     "label": "الرسم المعرفي",
     "path": "data/knowledge-graph",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:07ec0f207463",
+    "version": "arumah-data-phase42-2026-12-14:6c9b1a683b67",
     "schemaVersion": 1,
     "introducedPhase": 32,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:21:59.704Z",
+    "builtAt": "2026-12-14T20:55:17.005Z",
     "files": 30,
     "bytes": 16990172,
-    "contentHash": "07ec0f207463d0b63ef66355ef746653c3b2d84bcd8c8175df4df23a2a20160c",
+    "contentHash": "6c9b1a683b67ec37fa5f22158f6ffd7118b3a7f622f3cdd0c6c77a0bf9da3587",
     "counts": {
      "phase": 32,
      "schemaVersion": 1,
@@ -2547,7 +2547,7 @@
      {
       "id": "meanings",
       "file": "data/meanings/index.json",
-      "sha256": "37bd225f19a699766e2631f5deae42c195a50526581fdb269021326209a5b42a"
+      "sha256": "d7fe59dd199f8a643b31e3e590f47077b8887d24fc66a9f32952ad98df1480b3"
      },
      {
       "id": "quran",
@@ -2557,17 +2557,17 @@
      {
       "id": "patterns",
       "file": "data/patterns.json",
-      "sha256": "f25557451f17a099a8917a4cd542a4c75b62d18912e7be7e99aeebeffe303616"
+      "sha256": "fe6b03b9539a0eea263d6f909f28f34147412da39cb9b6a2a933cedd451086bf"
      },
      {
       "id": "advanced-search-index",
       "file": "data/advanced-search/index.json",
-      "sha256": "07e0da450475bc8e1ccd0320a4e650d4757d97f29244a286304b0a7ef0f0867e"
+      "sha256": "60494e51f4de673f5f8ae8c96a9573204ace2e71f364dbab58910b9d7b23ae56"
      },
      {
       "id": "semantic-index",
       "file": "data/semantic/index.json",
-      "sha256": "9cc778689a0af2ab9e96a6ad410c799a247e318cf1bed7fa00b6a25f7187325f"
+      "sha256": "74031480bae8b9d4e8f60f2489657958dd22e8be6caf62a95a74779a7164ea0e"
      },
      {
       "id": "evidence-index",
@@ -2577,12 +2577,12 @@
      {
       "id": "dictionary-index",
       "file": "data/dictionary/index.json",
-      "sha256": "59ba9e2cbfc4923b1ed764eb7df5c78da8b09ecfc4f3bcc66d5aba9157ca232c"
+      "sha256": "ce4f92660a03db67ac6f3e5bfbc85d6dac01c543af067126ebebd873bfd57c08"
      },
      {
       "id": "lexical-index",
       "file": "data/lexical/index.json",
-      "sha256": "4bc17970359658d52e317a11490a7da9f5acab9efa460c4693ac3764cf112726"
+      "sha256": "b259c20dc00a405ac7086d15510da40ee5d9a75b684fd1bbd866cba324f02c4a"
      },
      {
       "id": "analyzer-coverage",
@@ -2591,7 +2591,7 @@
      }
     ],
     "rollback": {
-     "targetContentHash": "07ec0f207463d0b63ef66355ef746653c3b2d84bcd8c8175df4df23a2a20160c",
+     "targetContentHash": "6c9b1a683b67ec37fa5f22158f6ffd7118b3a7f622f3cdd0c6c77a0bf9da3587",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -2600,7 +2600,7 @@
      {
       "path": "data/knowledge-graph/index.json",
       "bytes": 1814755,
-      "sha256": "c532f82756678d0636d27863bc65d9c2f212cb6de620b9faba25e3c1aae49529"
+      "sha256": "c54e2fb0b10a7cd926e2db960a6b3a0e04f77de328342d6112a2cdde83a74c7f"
      },
      {
       "path": "data/knowledge-graph/rootless.json",
@@ -2754,14 +2754,14 @@
     "label": "السجل المعجمي",
     "path": "data/lexical",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:202971ebe1ed",
+    "version": "arumah-data-phase42-2026-12-14:5f5037153b31",
     "schemaVersion": 1,
     "introducedPhase": 9,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:20:35.203Z",
+    "builtAt": "2026-12-14T20:53:48.174Z",
     "files": 622,
     "bytes": 22172715,
-    "contentHash": "202971ebe1edc7d3b2c92f95fc477dd66d7ff25c4020c3be68989c95ccee8e2e",
+    "contentHash": "5f5037153b3140114f8deca1dcf14a9a5ab47631114712a9bf398e00b7f0ebb5",
     "counts": {
      "phase": 9,
      "schemaVersion": 1,
@@ -2790,7 +2790,7 @@
      "SRC-PROJECT-ORIGINAL"
     ],
     "rollback": {
-     "targetContentHash": "202971ebe1edc7d3b2c92f95fc477dd66d7ff25c4020c3be68989c95ccee8e2e",
+     "targetContentHash": "5f5037153b3140114f8deca1dcf14a9a5ab47631114712a9bf398e00b7f0ebb5",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -5764,7 +5764,7 @@
      {
       "path": "data/lexical/index.json",
       "bytes": 97921,
-      "sha256": "4bc17970359658d52e317a11490a7da9f5acab9efa460c4693ac3764cf112726"
+      "sha256": "b259c20dc00a405ac7086d15510da40ee5d9a75b684fd1bbd866cba324f02c4a"
      },
      {
       "path": "data/lexical/lemmas/أ.json",
@@ -5913,21 +5913,21 @@
     "label": "مقتطفات المعاجم",
     "path": "data/lexicons",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:788c4e2e2627",
+    "version": "arumah-data-phase42-2026-12-14:420ad7436b60",
     "schemaVersion": null,
     "introducedPhase": null,
     "versionStatus": "legacy-recorded-before-version-manifest",
-    "builtAt": "2026-12-14T14:36:07.695Z",
+    "builtAt": "2026-12-14T20:53:42.788Z",
     "files": 29,
     "bytes": 24673001,
-    "contentHash": "788c4e2e2627043b6db80c7b2450c7bdf346fb2e9897aa567e58fe2465f7d827",
+    "contentHash": "420ad7436b6098b6d14a5fe9b638e889c7c0ae946c3eb3fede3aaa7f13f48832",
     "counts": {
      "totalEntries": 56606,
      "roots": 9269
     },
     "source": "https://huggingface.co/datasets/MohamedRashad/arabic-roots/resolve/main/data/train-00000-of-00001.parquet",
     "rollback": {
-     "targetContentHash": "788c4e2e2627043b6db80c7b2450c7bdf346fb2e9897aa567e58fe2465f7d827",
+     "targetContentHash": "420ad7436b6098b6d14a5fe9b638e889c7c0ae946c3eb3fede3aaa7f13f48832",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -6076,7 +6076,7 @@
      {
       "path": "data/lexicons/index.json",
       "bytes": 203654,
-      "sha256": "497c03edc0361ceb3a6dcf3297ac9c0e1db439cf4ae36e2edc08a8290a57942e"
+      "sha256": "d7bf5b30fc84913f968273bda388e5bfd583a72c30b5636032727773741ec6c9"
      }
     ]
    },
@@ -6085,14 +6085,14 @@
     "label": "المعاني",
     "path": "data/meanings",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:b52be7847681",
+    "version": "arumah-data-phase42-2026-12-14:de85f022eaeb",
     "schemaVersion": null,
     "introducedPhase": null,
     "versionStatus": "legacy-recorded-before-version-manifest",
-    "builtAt": "2026-12-14T19:04:00.932Z",
+    "builtAt": "2026-12-14T20:53:43.582Z",
     "files": 29,
     "bytes": 7154223,
-    "contentHash": "b52be7847681b24fb0d601ede499f20b260fce7c14f4f40fc32d5490e7d7c3a1",
+    "contentHash": "de85f022eaeb492772edf2ccd72a80c2820e88c9b204bb40e6b903746acf2253",
     "counts": {
      "totalRoots": 9006,
      "withSummary": 9006,
@@ -6101,9 +6101,9 @@
      "withEditorial": 6,
      "meanings": 9006
     },
-    "source": "data/lexicons (first excerpt, order: لسان العرب > تاج العروس > المحكم; 11 roots resolved from fallback entries in order: تاج العروس > المحكم > الصحاح > أساس البلاغة > المعجم العربي; 2026-12-05 Qur'anic-usage review: 94 summaries rewritten to lead with the Qur'anic meaning — 52 quotes switched to the entry covering it, 42 editorial summaries tagged «ملخص تحريري»; 2026-12-06 weak-entries fix: 5 roots reordered to lead with the Qur'anic meaning with summaries from the full entry text (ن-و-ر، م-ل-ك، ك-و-ن، ق-ر-ر، ع-ي-ن), ق-ب-ل quote/summary from the full الصحاح text, 34 of the remaining 39 editorial roots converted to «ملخص بالمعنى» from the full entry text of the covering book (new book order: المفردات > تاج العروس > لسان العرب > المحكم > الصحاح > أساس البلاغة > القاموس المحيط > كتاب العين), 5 roots stay editorial, quotes re-windowed to start at the Qur'anic-meaning passage; 2026-12-06 pre-publish fixes: 400-char summary cap — 8 over-long summaries shortened to the shortest connected passage covering the Qur'anic meaning (أ-ذ-ن، ض-ر-ب، ب-ش-ر، م-ل-ك، ن-و-ر، ب-ي-ن، ع-ر-ف، ش-ط-ن), ش-ط-ن switched to تاج العروس, س-م-و switched to المحكم, ج-ن-ن and م-ر-أ switched to لسان العرب (Taj brackets removed), ع-ي-ن trailing fragment removed, ق-ر-ر kept on الصحاح after checking المفردات (no entry) and تاج العروس (no clean bracket-free passage covering القرار والمستقر)); 2026-12-14 meanings-expansion batch 1: +100 Qur'anic roots (quranCount 28..18, part-8 summaries بالمعنى ≤400 chars from the named book excerpt in data/lexicons only, governing order المفردات > تاج العروس > لسان العرب > المحكم > الصحاح > أساس البلاغة > القاموس المحيط > كتاب العين, next covering book where تاج excerpt missed the Qur'anic sense; skipped insufficient خ-ز-و/م-ن-ي/ن-ش-ر and took غ-ر-ب/ف-ك-ه/ث-ب-ت to reach 100); 2026-12-14 meanings-expansion batch 2: +100 Qur'anic roots (quranCount 18..12, part-9 summaries بالمعنى ≤400 chars from the named book excerpt in data/lexicons only, same governing order, next covering book where the earlier excerpt missed the Qur'anic sense; skipped insufficient خ-ز-و/م-ن-ي/ن-ش-ر still, plus م-ل-ل/س-و-ر/ل-ب-ب/ث-و-و/ع-ش-و/ح-و-ر/ج-ب-ي/ح-س-ر, and took through ط-ي-ن to reach 100); 2026-12-14 meanings-expansion batch 3: +100 Qur'anic roots (quranCount 12..8, part-10 summaries بالمعنى ≤400 chars from the named book excerpt in data/lexicons only, same governing order, next covering book where the earlier excerpt missed the Qur'anic sense; skipped insufficient ل-ح-م/ض-ح-ك/د-و-م/ص-ف-ح plus earlier skipped still, and took through ت-ر-ف to reach 100); 2026-12-14 meanings-expansion batches 4-13: +939 remaining Qur'anic roots (part-11..20, 54 skipped insufficient, Qur'anic without meaning 68); batches 14-23: +999 non-Qur'anic wave 1 (part-21..30, 1 skipped); batches 24-43: +1,990 non-Qur'anic wave 2 (part-31..50, 10 skipped); wave 3: +4,471 remaining non-Qur'anic roots with excerpts (part-51..95, 184 skipped insufficient) — same method throughout: summaries بالمعنى ≤400 chars from the named book excerpt in data/lexicons only, governing order المفردات > تاج العروس > لسان العرب > المحكم > الصحاح > أساس البلاغة > القاموس المحيط > كتاب العين, المعجم العربي الإنجليزي last resort only, verbatim quote verified exact substring, never invented; total entries 9,006)",
+    "source": "data/lexicons (first excerpt, order: لسان العرب > تاج العروس > المحكم; 11 roots resolved from fallback entries in order: تاج العروس > المحكم > الصحاح > أساس البلاغة > المعجم العربي; 2026-12-05 Qur'anic-usage review: 94 summaries rewritten to lead with the Qur'anic meaning — 52 quotes switched to the entry covering it, 42 editorial summaries tagged «ملخص تحريري»; 2026-12-06 weak-entries fix: 5 roots reordered to lead with the Qur'anic meaning with summaries from the full entry text (ن-و-ر، م-ل-ك، ك-و-ن، ق-ر-ر، ع-ي-ن), ق-ب-ل quote/summary from the full الصحاح text, 34 of the remaining 39 editorial roots converted to «ملخص بالمعنى» from the full entry text of the covering book (new book order: المفردات > تاج العروس > لسان العرب > المحكم > الصحاح > أساس البلاغة > القاموس المحيط > كتاب العين), 5 roots stay editorial, quotes re-windowed to start at the Qur'anic-meaning passage; 2026-12-06 pre-publish fixes: 400-char summary cap — 8 over-long summaries shortened to the shortest connected passage covering the Qur'anic meaning (أ-ذ-ن، ض-ر-ب، ب-ش-ر، م-ل-ك، ن-و-ر، ب-ي-ن، ع-ر-ف، ش-ط-ن), ش-ط-ن switched to تاج العروس, س-م-و switched to المحكم, ج-ن-ن and م-ر-أ switched to لسان العرب (Taj brackets removed), ع-ي-ن trailing fragment removed, ق-ر-ر kept on الصحاح after checking المفردات (no entry) and تاج العروس (no clean bracket-free passage covering القرار والمستقر)); 2026-12-14 meanings-expansion batch 1: +100 Qur'anic roots (quranCount 28..18, part-8 summaries بالمعنى ≤400 chars from the named book excerpt in data/lexicons only, governing order المفردات > تاج العروس > لسان العرب > المحكم > الصحاح > أساس البلاغة > القاموس المحيط > كتاب العين, next covering book where تاج excerpt missed the Qur'anic sense; skipped insufficient خ-ز-و/م-ن-ي/ن-ش-ر and took غ-ر-ب/ف-ك-ه/ث-ب-ت to reach 100); 2026-12-14 meanings-expansion batch 2: +100 Qur'anic roots (quranCount 18..12, part-9 summaries بالمعنى ≤400 chars from the named book excerpt in data/lexicons only, same governing order, next covering book where the earlier excerpt missed the Qur'anic sense; skipped insufficient خ-ز-و/م-ن-ي/ن-ش-ر still, plus م-ل-ل/س-و-ر/ل-ب-ب/ث-و-و/ع-ش-و/ح-و-ر/ج-ب-ي/ح-س-ر, and took through ط-ي-ن to reach 100); 2026-12-14 meanings-expansion batch 3: +100 Qur'anic roots (quranCount 12..8, part-10 summaries بالمعنى ≤400 chars from the named book excerpt in data/lexicons only, same governing order, next covering book where the earlier excerpt missed the Qur'anic sense; skipped insufficient ل-ح-م/ض-ح-ك/د-و-م/ص-ف-ح plus earlier skipped still, and took through ت-ر-ف to reach 100); 2026-12-14 meanings-expansion batches 4-13: +939 remaining Qur'anic roots (part-11..20, 54 skipped insufficient, Qur'anic without meaning 69); batches 14-23: +999 non-Qur'anic wave 1 (part-21..30, 1 skipped); batches 24-43: +1,990 non-Qur'anic wave 2 (part-31..50, 10 skipped); wave 3: +4,471 remaining non-Qur'anic roots with excerpts (part-51..95, 184 skipped insufficient) — same method throughout: summaries بالمعنى ≤400 chars from the named book excerpt in data/lexicons only, governing order المفردات > تاج العروس > لسان العرب > المحكم > الصحاح > أساس البلاغة > القاموس المحيط > كتاب العين, المعجم العربي الإنجليزي last resort only, verbatim quote verified exact substring, never invented; total entries 9,006)",
     "rollback": {
-     "targetContentHash": "b52be7847681b24fb0d601ede499f20b260fce7c14f4f40fc32d5490e7d7c3a1",
+     "targetContentHash": "de85f022eaeb492772edf2ccd72a80c2820e88c9b204bb40e6b903746acf2253",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -6252,7 +6252,7 @@
      {
       "path": "data/meanings/index.json",
       "bytes": 10209,
-      "sha256": "37bd225f19a699766e2631f5deae42c195a50526581fdb269021326209a5b42a"
+      "sha256": "d7fe59dd199f8a643b31e3e590f47077b8887d24fc66a9f32952ad98df1480b3"
      }
     ]
    },
@@ -6261,14 +6261,14 @@
     "label": "البيانات المفقودة",
     "path": "data/missing-data",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:c5c98e91db95",
+    "version": "arumah-data-phase42-2026-12-14:ecc45ff08168",
     "schemaVersion": 1,
     "introducedPhase": 41,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:24:53.842Z",
+    "builtAt": "2026-12-14T20:55:26.688Z",
     "files": 1,
     "bytes": 22288,
-    "contentHash": "c5c98e91db9557db300db52d8d2492ed7d8808a4812282a694ccb6618f091851",
+    "contentHash": "ecc45ff081687d50b8dc5e6ddd67c6cd07f163101ccaaac968f4dc6e2d2d2e23",
     "counts": {
      "phase": 41,
      "schemaVersion": 1,
@@ -6302,7 +6302,7 @@
      "data/zero-result"
     ],
     "rollback": {
-     "targetContentHash": "c5c98e91db9557db300db52d8d2492ed7d8808a4812282a694ccb6618f091851",
+     "targetContentHash": "ecc45ff081687d50b8dc5e6ddd67c6cd07f163101ccaaac968f4dc6e2d2d2e23",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -6311,7 +6311,7 @@
      {
       "path": "data/missing-data/index.json",
       "bytes": 22288,
-      "sha256": "ec9756d291cc9a5ede834b8d8f599b00b9f886f68cdebc36be99c28108593647"
+      "sha256": "e082cc630c7151319a5d5bdbec56b4f45230fa75ad2740282c7696dfe0178e7c"
      }
     ]
    },
@@ -6320,14 +6320,14 @@
     "label": "معالجة اللغة",
     "path": "data/nlp",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:db051fb59e4a",
+    "version": "arumah-data-phase42-2026-12-14:ff1ed300adeb",
     "schemaVersion": 1,
     "introducedPhase": 23,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:21:01.855Z",
+    "builtAt": "2026-12-14T20:54:17.986Z",
     "files": 1,
     "bytes": 8987,
-    "contentHash": "db051fb59e4af8494bba9cb29d41c392be7c841f42a74c8eedfb2976898a5d8d",
+    "contentHash": "ff1ed300adeb0c412bb29421601f87a8d37e17427042544c62414e7e8cabca8b",
     "counts": {
      "phase": 23,
      "schemaVersion": 1
@@ -6343,7 +6343,7 @@
      },
      {
       "file": "data/lexical/index.json",
-      "sha256": "4bc17970359658d52e317a11490a7da9f5acab9efa460c4693ac3764cf112726"
+      "sha256": "b259c20dc00a405ac7086d15510da40ee5d9a75b684fd1bbd866cba324f02c4a"
      },
      {
       "file": "data/word-index.json",
@@ -6351,7 +6351,7 @@
      }
     ],
     "rollback": {
-     "targetContentHash": "db051fb59e4af8494bba9cb29d41c392be7c841f42a74c8eedfb2976898a5d8d",
+     "targetContentHash": "ff1ed300adeb0c412bb29421601f87a8d37e17427042544c62414e7e8cabca8b",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -6360,7 +6360,7 @@
      {
       "path": "data/nlp/index.json",
       "bytes": 8987,
-      "sha256": "46789d2b6c24b13af5317888ba0d7a9a13af3f8a5d642253561639e690b598d8"
+      "sha256": "1e569e384352c6cdaa5f7d8f8a19b9a31854160344a22c8bca700da2117f3c96"
      }
     ]
    },
@@ -6369,14 +6369,14 @@
     "label": "الأوزان",
     "path": "data/patterns.json",
     "kind": "file",
-    "version": "arumah-data-phase42-2026-12-14:527d471ee6ac",
+    "version": "arumah-data-phase42-2026-12-14:ebde4505cd43",
     "schemaVersion": 1,
     "introducedPhase": 12,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T16:17:59.772Z",
+    "builtAt": "2026-12-14T20:53:44.553Z",
     "files": 1,
     "bytes": 1977735,
-    "contentHash": "527d471ee6ac50573ef3594133ff58e5782422e221fe35eda0d41d17bbba0091",
+    "contentHash": "ebde4505cd43b3ec8737f49ee14ee1b8977102e4e1eb8a4d86398e15d2f3300f",
     "counts": {
      "phase": 12,
      "schemaVersion": 1,
@@ -6404,7 +6404,7 @@
      "SRC-QURAN-TEXT-SIMPLE"
     ],
     "rollback": {
-     "targetContentHash": "527d471ee6ac50573ef3594133ff58e5782422e221fe35eda0d41d17bbba0091",
+     "targetContentHash": "ebde4505cd43b3ec8737f49ee14ee1b8977102e4e1eb8a4d86398e15d2f3300f",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -6413,7 +6413,7 @@
      {
       "path": "data/patterns.json",
       "bytes": 1977735,
-      "sha256": "f25557451f17a099a8917a4cd542a4c75b62d18912e7be7e99aeebeffe303616"
+      "sha256": "fe6b03b9539a0eea263d6f909f28f34147412da39cb9b6a2a933cedd451086bf"
      }
     ]
    },
@@ -6422,14 +6422,14 @@
     "label": "منشئ الاستعلامات",
     "path": "data/query-builder",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:ddf3a132acbc",
+    "version": "arumah-data-phase42-2026-12-14:10debb4eaa3c",
     "schemaVersion": 1,
     "introducedPhase": 30,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:21:55.796Z",
+    "builtAt": "2026-12-14T20:55:12.307Z",
     "files": 1,
     "bytes": 31483,
-    "contentHash": "ddf3a132acbc9322eb8071832a2768070bb509a67032a59c8040260427129554",
+    "contentHash": "10debb4eaa3c0abe8143d44664415fc75e10ff32e57a279da35f7fd1052f658a",
     "counts": {
      "phase": 30,
      "schemaVersion": 1,
@@ -6444,11 +6444,11 @@
      {
       "id": "advanced-search-index",
       "file": "data/advanced-search/index.json",
-      "sha256": "07e0da450475bc8e1ccd0320a4e650d4757d97f29244a286304b0a7ef0f0867e"
+      "sha256": "60494e51f4de673f5f8ae8c96a9573204ace2e71f364dbab58910b9d7b23ae56"
      }
     ],
     "rollback": {
-     "targetContentHash": "ddf3a132acbc9322eb8071832a2768070bb509a67032a59c8040260427129554",
+     "targetContentHash": "10debb4eaa3c0abe8143d44664415fc75e10ff32e57a279da35f7fd1052f658a",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -6457,7 +6457,7 @@
      {
       "path": "data/query-builder/index.json",
       "bytes": 31483,
-      "sha256": "9aba43f85603d60e81f574b71e659a0ed2f6b33e301d320ae255d172023f67b3"
+      "sha256": "f08680bed92a8bed68ebd65832aa1e434093510786a3989ee0b651d4871accbe"
      }
     ]
    },
@@ -6499,14 +6499,14 @@
     "label": "مساحة البحث",
     "path": "data/research-workspace",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:9d96f29e31ad",
+    "version": "arumah-data-phase42-2026-12-14:df282cc39f9b",
     "schemaVersion": 1,
     "introducedPhase": 33,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:22:09.385Z",
+    "builtAt": "2026-12-14T20:55:17.550Z",
     "files": 1,
     "bytes": 9043,
-    "contentHash": "9d96f29e31ad6d08f3d023aea92a98660b000af781bba22c46fb108bcdbd9f97",
+    "contentHash": "df282cc39f9b327aaaa3dde59f8a47af6b173996823c51a9e44b4eb17e921948",
     "counts": {
      "phase": 33,
      "schemaVersion": 1,
@@ -6543,15 +6543,15 @@
      },
      {
       "path": "data/advanced-search/index.json",
-      "sha256": "07e0da450475bc8e1ccd0320a4e650d4757d97f29244a286304b0a7ef0f0867e"
+      "sha256": "60494e51f4de673f5f8ae8c96a9573204ace2e71f364dbab58910b9d7b23ae56"
      },
      {
       "path": "data/knowledge-graph/index.json",
-      "sha256": "c532f82756678d0636d27863bc65d9c2f212cb6de620b9faba25e3c1aae49529"
+      "sha256": "c54e2fb0b10a7cd926e2db960a6b3a0e04f77de328342d6112a2cdde83a74c7f"
      },
      {
       "path": "data/zero-result/index.json",
-      "sha256": "8fabcd6a327a16c1168f9f6732e86cf637a2419b294fa451118a61d077001d38"
+      "sha256": "1f0cd2ffee818c524d055295cbdd01c698be8a9aea33a0ed7fdbb3674f559827"
      },
      {
       "path": "data/analyzer-coverage.json",
@@ -6559,11 +6559,11 @@
      },
      {
       "path": "data/patterns.json",
-      "sha256": "f25557451f17a099a8917a4cd542a4c75b62d18912e7be7e99aeebeffe303616"
+      "sha256": "fe6b03b9539a0eea263d6f909f28f34147412da39cb9b6a2a933cedd451086bf"
      }
     ],
     "rollback": {
-     "targetContentHash": "9d96f29e31ad6d08f3d023aea92a98660b000af781bba22c46fb108bcdbd9f97",
+     "targetContentHash": "df282cc39f9b327aaaa3dde59f8a47af6b173996823c51a9e44b4eb17e921948",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -6572,7 +6572,7 @@
      {
       "path": "data/research-workspace/index.json",
       "bytes": 9043,
-      "sha256": "2b9d5eef0feeb49c5a8c8029501d0216de1dd18d2da83e9d739de82fc678f60a"
+      "sha256": "9154de8906dfb741f5e89f3f052e4c833eea8b4a20362b37821c02d24dea3104"
      }
     ]
    },
@@ -6581,14 +6581,14 @@
     "label": "اكتمال الجذور",
     "path": "data/root-completeness",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:30d1daf4f1b5",
+    "version": "arumah-data-phase42-2026-12-14:7ebce00b46ad",
     "schemaVersion": 1,
     "introducedPhase": 37,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:22:04.592Z",
+    "builtAt": "2026-12-14T20:55:21.333Z",
     "files": 29,
     "bytes": 736954,
-    "contentHash": "30d1daf4f1b5f72c1020fa93cfc54e27c68c5a65b4d6f44cda7308c3b21700d7",
+    "contentHash": "7ebce00b46adf332fbc1b1933b6b929a81e23b306c45f721dc5428624e84301b",
     "counts": {
      "phase": 37,
      "schemaVersion": 1,
@@ -6620,11 +6620,11 @@
      },
      {
       "path": "data/meanings/index.json",
-      "sha256": "37bd225f19a699766e2631f5deae42c195a50526581fdb269021326209a5b42a"
+      "sha256": "d7fe59dd199f8a643b31e3e590f47077b8887d24fc66a9f32952ad98df1480b3"
      },
      {
       "path": "data/patterns.json",
-      "sha256": "f25557451f17a099a8917a4cd542a4c75b62d18912e7be7e99aeebeffe303616"
+      "sha256": "fe6b03b9539a0eea263d6f909f28f34147412da39cb9b6a2a933cedd451086bf"
      },
      {
       "path": "data/quran.json",
@@ -6632,7 +6632,7 @@
      },
      {
       "path": "data/dictionary/index.json",
-      "sha256": "59ba9e2cbfc4923b1ed764eb7df5c78da8b09ecfc4f3bcc66d5aba9157ca232c"
+      "sha256": "ce4f92660a03db67ac6f3e5bfbc85d6dac01c543af067126ebebd873bfd57c08"
      },
      {
       "path": "data/evidence/index.json",
@@ -6640,27 +6640,27 @@
      },
      {
       "path": "data/evolution/index.json",
-      "sha256": "543a455bf4f1da0222c88f4ae087844811ef730371c94af965a89c848f87b25e"
+      "sha256": "08bae6008aedf7cc436c0a1d4590cbe6b9d0e9d1d30dbe66a196184079e74e94"
      },
      {
       "path": "data/semantic/index.json",
-      "sha256": "9cc778689a0af2ab9e96a6ad410c799a247e318cf1bed7fa00b6a25f7187325f"
+      "sha256": "74031480bae8b9d4e8f60f2489657958dd22e8be6caf62a95a74779a7164ea0e"
      },
      {
       "path": "data/derivatives/index.json",
-      "sha256": "d2d1e9f2aae4932ac12f938fc57e8020d958ce450d51c05d31da1db050ca606b"
+      "sha256": "ea0486981f2e59ba8cecd582a8e1b03764efa89e9941c8df5361417a2163ec4d"
      },
      {
       "path": "data/lexicons/index.json",
-      "sha256": "497c03edc0361ceb3a6dcf3297ac9c0e1db439cf4ae36e2edc08a8290a57942e"
+      "sha256": "d7bf5b30fc84913f968273bda388e5bfd583a72c30b5636032727773741ec6c9"
      },
      {
       "path": "data/advanced-search/index.json",
-      "sha256": "07e0da450475bc8e1ccd0320a4e650d4757d97f29244a286304b0a7ef0f0867e"
+      "sha256": "60494e51f4de673f5f8ae8c96a9573204ace2e71f364dbab58910b9d7b23ae56"
      }
     ],
     "rollback": {
-     "targetContentHash": "30d1daf4f1b5f72c1020fa93cfc54e27c68c5a65b4d6f44cda7308c3b21700d7",
+     "targetContentHash": "7ebce00b46adf332fbc1b1933b6b929a81e23b306c45f721dc5428624e84301b",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -6809,7 +6809,7 @@
      {
       "path": "data/root-completeness/index.json",
       "bytes": 50152,
-      "sha256": "5726b0d3edd18a1ccf6745dfb683f12feeddb70f652041397dfdd058e2c4c14c"
+      "sha256": "c04f6edcc07991c74614fe105b4d8a70fdb908751470b7b55a30dfb2e2c38a7c"
      }
     ]
    },
@@ -6818,14 +6818,14 @@
     "label": "باحث الجذور",
     "path": "data/root-finder",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:0604e46f29e2",
+    "version": "arumah-data-phase42-2026-12-14:6a7baba7127b",
     "schemaVersion": 1,
     "introducedPhase": 27,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:21:32.634Z",
+    "builtAt": "2026-12-14T20:55:01.760Z",
     "files": 1,
     "bytes": 11603,
-    "contentHash": "0604e46f29e22ae4f727816f1450abb1c11e0a3505c83f15d439b2f2aed12279",
+    "contentHash": "6a7baba7127bde52ed54533bd270aac8a62371a8c1b122edf3f1c54f96d4c5e1",
     "counts": {
      "phase": 27,
      "schemaVersion": 1,
@@ -6857,7 +6857,7 @@
      {
       "id": "analyzer-lemmas",
       "file": "data/analyzer-lemmas.json",
-      "sha256": "06aac65e5c9da15e8b27c1255530269ed1dd99139ab3caa495ead1219c1ecd30"
+      "sha256": "cfb0730ef0581bb3bbdb22e6d88b37bf941d7d5bdc7fef575ba9089de05e45c7"
      },
      {
       "id": "meanings",
@@ -6867,7 +6867,7 @@
      {
       "id": "lexical-index",
       "file": "data/lexical/index.json",
-      "sha256": "4bc17970359658d52e317a11490a7da9f5acab9efa460c4693ac3764cf112726"
+      "sha256": "b259c20dc00a405ac7086d15510da40ee5d9a75b684fd1bbd866cba324f02c4a"
      },
      {
       "id": "analyzer-coverage",
@@ -6876,7 +6876,7 @@
      }
     ],
     "rollback": {
-     "targetContentHash": "0604e46f29e22ae4f727816f1450abb1c11e0a3505c83f15d439b2f2aed12279",
+     "targetContentHash": "6a7baba7127bde52ed54533bd270aac8a62371a8c1b122edf3f1c54f96d4c5e1",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -6885,7 +6885,7 @@
      {
       "path": "data/root-finder/index.json",
       "bytes": 11603,
-      "sha256": "c517e07fb4920c7433cad4ca3001658edd469b775224ea547c5b584982737bb7"
+      "sha256": "01925b5319f49745dd523335819d32a9db8bebb906241a3b9fca0152e88c2b8b"
      }
     ]
    },
@@ -6925,14 +6925,14 @@
     "label": "الدلالة",
     "path": "data/semantic",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:bd27a76b5922",
+    "version": "arumah-data-phase42-2026-12-14:f100fc6507ed",
     "schemaVersion": 1,
     "introducedPhase": 15,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:20:45.475Z",
+    "builtAt": "2026-12-14T20:53:59.489Z",
     "files": 29,
     "bytes": 18325246,
-    "contentHash": "bd27a76b59226463912d923f9ab481b02ecbd389ea2b811cc36d15841ce4325a",
+    "contentHash": "f100fc6507ed71d2c6c594bded45b1ea0f3ceeaa50631a46835d783edd1ef57c",
     "counts": {
      "phase": 15,
      "schemaVersion": 1,
@@ -6957,7 +6957,7 @@
      "SRC-QURAN-CORPUS-DD"
     ],
     "rollback": {
-     "targetContentHash": "bd27a76b59226463912d923f9ab481b02ecbd389ea2b811cc36d15841ce4325a",
+     "targetContentHash": "f100fc6507ed71d2c6c594bded45b1ea0f3ceeaa50631a46835d783edd1ef57c",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -7106,7 +7106,7 @@
      {
       "path": "data/semantic/index.json",
       "bytes": 11238,
-      "sha256": "9cc778689a0af2ab9e96a6ad410c799a247e318cf1bed7fa00b6a25f7187325f"
+      "sha256": "74031480bae8b9d4e8f60f2489657958dd22e8be6caf62a95a74779a7164ea0e"
      }
     ]
    },
@@ -7115,14 +7115,14 @@
     "label": "محلل الجمل",
     "path": "data/sentence-analyzer",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:8df2db35549d",
+    "version": "arumah-data-phase42-2026-12-14:9a46f28012c1",
     "schemaVersion": 1,
     "introducedPhase": 26,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:21:53.656Z",
+    "builtAt": "2026-12-14T20:54:40.655Z",
     "files": 1,
     "bytes": 15890,
-    "contentHash": "8df2db35549d385056718bc873078f0bfe146d744f06dac230d254446af8d492",
+    "contentHash": "9a46f28012c111230fd09e280d806a9fce328e8e20ae341d52ffdefa340ea6a6",
     "counts": {
      "phase": 26,
      "schemaVersion": 1,
@@ -7155,7 +7155,7 @@
      {
       "id": "analyzer-lemmas",
       "file": "data/analyzer-lemmas.json",
-      "sha256": "06aac65e5c9da15e8b27c1255530269ed1dd99139ab3caa495ead1219c1ecd30"
+      "sha256": "cfb0730ef0581bb3bbdb22e6d88b37bf941d7d5bdc7fef575ba9089de05e45c7"
      },
      {
       "id": "meanings",
@@ -7165,12 +7165,12 @@
      {
       "id": "diacritization-index",
       "file": "data/diacritization/index.json",
-      "sha256": "d779c59e7fd684b4aa299dd35767e2286c4c22bee0a7c874ca37e7b6af19ac19"
+      "sha256": "258001e96a99c4498c40f0ee8b7d7354a6713a504b340c94259f04ebc257007f"
      },
      {
       "id": "lexical-index",
       "file": "data/lexical/index.json",
-      "sha256": "4bc17970359658d52e317a11490a7da9f5acab9efa460c4693ac3764cf112726"
+      "sha256": "b259c20dc00a405ac7086d15510da40ee5d9a75b684fd1bbd866cba324f02c4a"
      },
      {
       "id": "analyzer-coverage",
@@ -7179,7 +7179,7 @@
      }
     ],
     "rollback": {
-     "targetContentHash": "8df2db35549d385056718bc873078f0bfe146d744f06dac230d254446af8d492",
+     "targetContentHash": "9a46f28012c111230fd09e280d806a9fce328e8e20ae341d52ffdefa340ea6a6",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -7188,7 +7188,7 @@
      {
       "path": "data/sentence-analyzer/index.json",
       "bytes": 15890,
-      "sha256": "d7043592656105211b8671c284fa7b0643dc08cb6080b51a1732e361de502378"
+      "sha256": "d83e9fdbcd73ae932c440ca79d04d36edfd1a265d6ab1b512b2ef031589a388d"
      }
     ]
    },
@@ -7197,14 +7197,14 @@
     "label": "النحو",
     "path": "data/syntax",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:29621a96d665",
+    "version": "arumah-data-phase42-2026-12-14:725d8a9bd02d",
     "schemaVersion": 1,
     "introducedPhase": 24,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:21:02.528Z",
+    "builtAt": "2026-12-14T20:54:18.728Z",
     "files": 1,
     "bytes": 16870,
-    "contentHash": "29621a96d6659a483a480e4f0c61fd3bc5a7a65a85e29f73a1c96b10653d827e",
+    "contentHash": "725d8a9bd02d48b7284731020e2c1fb143b743eeef1814f124fe0c98c7da9069",
     "counts": {
      "phase": 24,
      "schemaVersion": 1,
@@ -7226,11 +7226,11 @@
      },
      {
       "file": "data/lexical/index.json",
-      "sha256": "4bc17970359658d52e317a11490a7da9f5acab9efa460c4693ac3764cf112726"
+      "sha256": "b259c20dc00a405ac7086d15510da40ee5d9a75b684fd1bbd866cba324f02c4a"
      },
      {
       "file": "data/nlp/index.json",
-      "sha256": "46789d2b6c24b13af5317888ba0d7a9a13af3f8a5d642253561639e690b598d8"
+      "sha256": "1e569e384352c6cdaa5f7d8f8a19b9a31854160344a22c8bca700da2117f3c96"
      },
      {
       "file": "data/quran.json",
@@ -7242,7 +7242,7 @@
      }
     ],
     "rollback": {
-     "targetContentHash": "29621a96d6659a483a480e4f0c61fd3bc5a7a65a85e29f73a1c96b10653d827e",
+     "targetContentHash": "725d8a9bd02d48b7284731020e2c1fb143b743eeef1814f124fe0c98c7da9069",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -7251,7 +7251,7 @@
      {
       "path": "data/syntax/index.json",
       "bytes": 16870,
-      "sha256": "4973dadc3d123381072e4a6e96bfd5e80d16a622c92bd828db0f330c6330502c"
+      "sha256": "a8dd4b2c7a0cf71efe43e3850729c69b4e8c96f2d6e630414846cadb25df9118"
      }
     ]
    },
@@ -7260,14 +7260,14 @@
     "label": "التحقق",
     "path": "data/verification",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:a76aebf098ca",
+    "version": "arumah-data-phase42-2026-12-14:cee6e8f72312",
     "schemaVersion": 1,
     "introducedPhase": 22,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:21:03.102Z",
+    "builtAt": "2026-12-14T20:54:17.554Z",
     "files": 1,
     "bytes": 10967,
-    "contentHash": "a76aebf098ca92d048923daf6af27c9fd43e4d7d70c5e0ea150f3d118b35802c",
+    "contentHash": "cee6e8f723125f87269e21456eff22cb7ef58d45af498360045353698f44834b",
     "counts": {
      "phase": 22,
      "schemaVersion": 1
@@ -7278,7 +7278,7 @@
      "SRC-LEXICON-DATASET-HF"
     ],
     "rollback": {
-     "targetContentHash": "a76aebf098ca92d048923daf6af27c9fd43e4d7d70c5e0ea150f3d118b35802c",
+     "targetContentHash": "cee6e8f723125f87269e21456eff22cb7ef58d45af498360045353698f44834b",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -7287,7 +7287,7 @@
      {
       "path": "data/verification/index.json",
       "bytes": 10967,
-      "sha256": "355cb80ad25f498e46250447ea559509583e135ea4177db66f0db85b96fbd0ef"
+      "sha256": "6a153893ab14273ff31c1f2fe336d83c2a4674a0ecdd50e2b03d39b7b63efce6"
      }
     ]
    },
@@ -7296,14 +7296,14 @@
     "label": "أوزان المشتقات",
     "path": "data/weights.json",
     "kind": "file",
-    "version": "arumah-data-phase42-2026-12-14:99c28de5430d",
+    "version": "arumah-data-phase42-2026-12-14:e7567c18a8db",
     "schemaVersion": null,
     "introducedPhase": null,
     "versionStatus": "legacy-recorded-before-version-manifest",
-    "builtAt": "2026-12-14T14:37:19.257Z",
+    "builtAt": "2026-12-14T20:53:45.590Z",
     "files": 1,
     "bytes": 16609,
-    "contentHash": "99c28de5430d69b6a0195e3f5fea2651c5f6474c2252337410ec39e93f38b8f5",
+    "contentHash": "e7567c18a8db33a8bc5cffaf1b31f7329587510c30293969566e0115fc3f1495",
     "counts": {
      "totalWords": 4253,
      "withPattern": 3012,
@@ -7313,7 +7313,7 @@
     },
     "source": "طبقة مسجلة في أرومة؛ مصدرها التفصيلي في سجل المصادر وتقرير مرحلتها",
     "rollback": {
-     "targetContentHash": "99c28de5430d69b6a0195e3f5fea2651c5f6474c2252337410ec39e93f38b8f5",
+     "targetContentHash": "e7567c18a8db33a8bc5cffaf1b31f7329587510c30293969566e0115fc3f1495",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -7322,7 +7322,7 @@
      {
       "path": "data/weights.json",
       "bytes": 16609,
-      "sha256": "afee5ecb1650445821dca8494150d3e7e8873ebcca2b3c0b83a8426b8db809d0"
+      "sha256": "e7a3946e43afff4dc1bcacaa29e2733cdea15ac589e0f612e8dde6cadc7ba100"
      }
     ]
    },
@@ -7331,14 +7331,14 @@
     "label": "باحث الكلمات",
     "path": "data/word-finder",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:09eb6f0a533e",
+    "version": "arumah-data-phase42-2026-12-14:9fbb704ce4d3",
     "schemaVersion": 1,
     "introducedPhase": 28,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:21:10.608Z",
+    "builtAt": "2026-12-14T20:55:02.872Z",
     "files": 1,
     "bytes": 3335078,
-    "contentHash": "09eb6f0a533e01a477a8b22bf64047014fcfb4ec71084d7722966db3cd6856de",
+    "contentHash": "9fbb704ce4d3aa84664213ebddd2462befaccf62665f53a49a9cfb07fdadc66e",
     "counts": {
      "phase": 28,
      "schemaVersion": 1,
@@ -7364,12 +7364,12 @@
      {
       "id": "lexical-index",
       "file": "data/lexical/index.json",
-      "sha256": "4bc17970359658d52e317a11490a7da9f5acab9efa460c4693ac3764cf112726"
+      "sha256": "b259c20dc00a405ac7086d15510da40ee5d9a75b684fd1bbd866cba324f02c4a"
      },
      {
       "id": "patterns",
       "file": "data/patterns.json",
-      "sha256": "f25557451f17a099a8917a4cd542a4c75b62d18912e7be7e99aeebeffe303616"
+      "sha256": "fe6b03b9539a0eea263d6f909f28f34147412da39cb9b6a2a933cedd451086bf"
      },
      {
       "id": "meanings",
@@ -7393,7 +7393,7 @@
      }
     ],
     "rollback": {
-     "targetContentHash": "09eb6f0a533e01a477a8b22bf64047014fcfb4ec71084d7722966db3cd6856de",
+     "targetContentHash": "9fbb704ce4d3aa84664213ebddd2462befaccf62665f53a49a9cfb07fdadc66e",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -7402,7 +7402,7 @@
      {
       "path": "data/word-finder/index.json",
       "bytes": 3335078,
-      "sha256": "8b052af290d4c0aaca009e0538913fda1999c3f48a60c7545c53f5c6055a00a7"
+      "sha256": "2a3b3b42a43f4282c2d864bdd8cc7c3e50e09236688e841de41309c79e77403c"
      }
     ]
    },
@@ -7442,14 +7442,14 @@
     "label": "صفر النتائج",
     "path": "data/zero-result",
     "kind": "directory",
-    "version": "arumah-data-phase42-2026-12-14:84391d1204bb",
+    "version": "arumah-data-phase42-2026-12-14:65e46a653b5a",
     "schemaVersion": 1,
     "introducedPhase": 31,
     "versionStatus": "schema-versioned",
-    "builtAt": "2026-12-14T19:21:57.473Z",
+    "builtAt": "2026-12-14T20:55:14.003Z",
     "files": 1,
     "bytes": 17801,
-    "contentHash": "84391d1204bbefe75fdb8efd05b62b81ad3f5baf45cf7c8758559f8370976a7d",
+    "contentHash": "65e46a653b5a0e3ea015fed4ca670054696ffa853c2ae4fdfa76705f4adb23bd",
     "counts": {
      "phase": 31,
      "schemaVersion": 1,
@@ -7473,16 +7473,16 @@
      {
       "id": "advanced-search-index",
       "file": "data/advanced-search/index.json",
-      "sha256": "07e0da450475bc8e1ccd0320a4e650d4757d97f29244a286304b0a7ef0f0867e"
+      "sha256": "60494e51f4de673f5f8ae8c96a9573204ace2e71f364dbab58910b9d7b23ae56"
      },
      {
       "id": "query-builder-index",
       "file": "data/query-builder/index.json",
-      "sha256": "9aba43f85603d60e81f574b71e659a0ed2f6b33e301d320ae255d172023f67b3"
+      "sha256": "f08680bed92a8bed68ebd65832aa1e434093510786a3989ee0b651d4871accbe"
      }
     ],
     "rollback": {
-     "targetContentHash": "84391d1204bbefe75fdb8efd05b62b81ad3f5baf45cf7c8758559f8370976a7d",
+     "targetContentHash": "65e46a653b5a0e3ea015fed4ca670054696ffa853c2ae4fdfa76705f4adb23bd",
      "method": "استعادة ملفات الطبقة من نسخة مرحلتها الاحتياطية أو لقطة النشر المحتجزة ثم إعادة حساب بصمة المحتوى ومطابقتها",
      "previousContentHash": null,
      "previousHashNote": "بصمة ما قبل بيان Phase 42 غير مسجلة لهذه الطبقة؛ لا تُخترع"
@@ -7491,7 +7491,7 @@
      {
       "path": "data/zero-result/index.json",
       "bytes": 17801,
-      "sha256": "8fabcd6a327a16c1168f9f6732e86cf637a2419b294fa451118a61d077001d38"
+      "sha256": "1f0cd2ffee818c524d055295cbdd01c698be8a9aea33a0ed7fdbb3674f559827"
      }
     ]
    }
