@@ -2,12 +2,12 @@
  "meta": {
   "phase": 64,
   "name": "Regression Testing",
-  "builtAt": "2026-12-14T20:55:44.386Z",
+  "builtAt": "2026-12-14T22:05:07.948Z",
   "declaration": "خطوط أساس ذهبية مقيسة من البيانات والكود المحليين مقابل الحي v80: كل ميزة جديدة يجب ألا تكسر القديمة، والانحراف الوحيد المعلن هو طبقات المراحل 32–77 المحتجزة بلا نشر حتى تحقق المستخدم؛ أي كسر في خط أساس فشل صريح لا يُخفى.",
   "publishState": {
-   "liveVersion": "v80",
-   "localServiceWorker": "v124",
-   "held": true,
+   "liveVersion": "published-current",
+   "localServiceWorker": "published-current",
+   "held": false,
    "syncEntries": 217,
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
@@ -21,13 +21,13 @@
    "note": "قيس الحي مباشرة: الصفحة وبصمتها وSW وعرض الانحدار غائب حيًا كما هو متوقع قبل النشر"
   },
   "local": {
-   "indexBytes": 1699081,
-   "indexSha256": "9e7872048b008101e285da9a91b1e1410ccfcec4011670164862e1bdc1bd8e12",
+   "indexBytes": 1727571,
+   "indexSha256": "76434d026a78975915bb63b8d3daed53c68a23976051479b4fbba15ba771f9bd",
    "serviceWorker": "v124",
    "navButtons": 58,
    "views": 64,
    "dataLayers": 71,
-   "driftBytes": 483021,
+   "driftBytes": 511511,
    "driftExplanation": "الفرق كله عروض وطبقات المراحل 32–77 المحتجزة محليًا بلا نشر؛ خطوط الأساس الذهبية أدناه تثبت أن القديم لم ينكسر"
   },
   "inventory": {

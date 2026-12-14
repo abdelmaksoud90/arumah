@@ -2,7 +2,7 @@
  "meta": {
   "phase": 59,
   "name": "العمل دون اتصال — Offline",
-  "builtAt": "2026-12-14T21:12:54.169Z",
+  "builtAt": "2026-12-14T22:26:14.474Z",
   "declaration": "دون اتصال جزئي صادق: precache صغير مقيس للأساسيات، وطبقات كسولة تُخزَّن بعد أول استعمال أو بحزم اختيارية بطلبك وبأحجام معلنة. لا ادعاء أن التطبيق كامل دون اتصال، ولا مزامنة ولا حساب.",
   "inventory": {
    "roots": 9281,
@@ -18,19 +18,13 @@
    "quranMismatch": 0
   },
   "precache": {
-   "cache": "arumah-static-v135",
+   "cache": "arumah-static-v136",
    "entries": [
-    {
-     "url": "./",
-     "file": "index.html",
-     "bytes": 1699081,
-     "sha256": "9e7872048b008101e285da9a91b1e1410ccfcec4011670164862e1bdc1bd8e12"
-    },
     {
      "url": "index.html",
      "file": "index.html",
-     "bytes": 1699081,
-     "sha256": "9e7872048b008101e285da9a91b1e1410ccfcec4011670164862e1bdc1bd8e12"
+     "bytes": 1727571,
+     "sha256": "76434d026a78975915bb63b8d3daed53c68a23976051479b4fbba15ba771f9bd"
     },
     {
      "url": "data/roots.json",
@@ -43,6 +37,30 @@
      "file": "data/word-index.json",
      "bytes": 345656,
      "sha256": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8"
+    },
+    {
+     "url": "data/analyzer-lemmas.json",
+     "file": "data/analyzer-lemmas.json",
+     "bytes": 192842,
+     "sha256": "cfb0730ef0581bb3bbdb22e6d88b37bf941d7d5bdc7fef575ba9089de05e45c7"
+    },
+    {
+     "url": "data/meanings/index.json",
+     "file": "data/meanings/index.json",
+     "bytes": 10428,
+     "sha256": "b74c86bbd04627eda680c7c082c6c909c86d5451090cfcb423be1f897ffdcbe4"
+    },
+    {
+     "url": "data/weights.json",
+     "file": "data/weights.json",
+     "bytes": 16609,
+     "sha256": "269f0462a66681fda9d3a66b3993c84d68f137e91eb21f7cbb0770a12dabd01f"
+    },
+    {
+     "url": "data/offline/index.json",
+     "file": "data/offline/index.json",
+     "bytes": 39724,
+     "sha256": "986c2b9fb56525b38f5a6290bd06caf886a4b9e8bdcc78b10942b761a16b2020"
     },
     {
      "url": "assets/manifest.json",
@@ -81,11 +99,11 @@
      "sha256": "a1986b91b76b305253da61900b4cd86c15c6c0bea4d01f93739e9b8d89acb82e"
     }
    ],
-   "entryCount": 10,
-   "bytes": 4983247,
-   "uniqueFiles": 9,
-   "uniqueBytes": 3284166,
-   "note": "مدخل الجذر ./ وindex.html ملف واحد؛ البايتات الفريدة بلا تكرار"
+   "entryCount": 13,
+   "bytes": 3572259,
+   "uniqueFiles": 13,
+   "uniqueBytes": 3572259,
+   "note": "data/offline/index.json مرجع ذاتي: حجمه وبصمته داخل نفسه لا يثبتان بعد إعادة البناء، ويُحدَّث بـSWR؛ بلا تكرار ./؛ ملفات حرجة صغيرة مضافة (analyzer-lemmas/meanings-index/weights/offline-index) ضمن ميزانية معاد تأسيسها موثقة"
   },
   "runtime": {
    "strategies": [
@@ -95,9 +113,9 @@
      "fallback": "النسخة المخزنة ثم assets/offline.html"
     },
     {
-     "scope": "fonts.googleapis/gstatic",
-     "strategy": "cache-first-revalidate",
-     "fallback": "خط النظام قبل أول تحميل"
+     "scope": "fonts",
+     "strategy": "local-system-stack",
+     "fallback": "لا طلب خارجي؛ خط عربي محلي من الجهاز"
     },
     {
      "scope": "same-origin GET",
@@ -111,9 +129,10 @@
     }
    ],
    "caches": [
-    "arumah-static-v135",
+    "arumah-static-v136",
     "arumah-fonts-v1",
-    "arumah-packs-v1"
+    "arumah-packs-v1",
+    "arumah-data-v1"
    ],
    "packCachePreservedOnActivate": true,
    "skipWaiting": true,
@@ -131,13 +150,13 @@
     {
      "layer": "accessibility",
      "files": 1,
-     "bytes": 14357,
+     "bytes": 14386,
      "precached": false
     },
     {
      "layer": "admin-center",
      "files": 1,
-     "bytes": 8481,
+     "bytes": 8510,
      "precached": false
     },
     {
@@ -149,13 +168,13 @@
     {
      "layer": "adversarial",
      "files": 1,
-     "bytes": 51631,
+     "bytes": 51659,
      "precached": false
     },
     {
      "layer": "analytics",
      "files": 1,
-     "bytes": 15486,
+     "bytes": 15515,
      "precached": false
     },
     {
@@ -168,7 +187,7 @@
      "layer": "analyzer-lemmas.json",
      "files": 1,
      "bytes": 192842,
-     "precached": false
+     "precached": true
     },
     {
      "layer": "anti-hallucination",
@@ -179,31 +198,31 @@
     {
      "layer": "api",
      "files": 2,
-     "bytes": 82316,
+     "bytes": 82344,
      "precached": false
     },
     {
      "layer": "automated-testing",
      "files": 1,
-     "bytes": 26745,
+     "bytes": 26773,
      "precached": false
     },
     {
      "layer": "backup-restore",
      "files": 1,
-     "bytes": 276422,
+     "bytes": 276451,
      "precached": false
     },
     {
      "layer": "benchmark",
      "files": 1,
-     "bytes": 11255,
+     "bytes": 11281,
      "precached": false
     },
     {
      "layer": "benchmark-dataset",
      "files": 1,
-     "bytes": 445628,
+     "bytes": 445656,
      "precached": false
     },
     {
@@ -215,7 +234,7 @@
     {
      "layer": "code-cleanup",
      "files": 1,
-     "bytes": 12416,
+     "bytes": 12866,
      "precached": false
     },
     {
@@ -239,13 +258,13 @@
     {
      "layer": "dashboard",
      "files": 1,
-     "bytes": 11417,
+     "bytes": 11446,
      "precached": false
     },
     {
      "layer": "data-lineage",
      "files": 1,
-     "bytes": 124189,
+     "bytes": 124218,
      "precached": false
     },
     {
@@ -257,7 +276,7 @@
     {
      "layer": "data-repair",
      "files": 1,
-     "bytes": 30110,
+     "bytes": 30139,
      "precached": false
     },
     {
@@ -275,7 +294,7 @@
     {
      "layer": "design-system",
      "files": 1,
-     "bytes": 13466,
+     "bytes": 13578,
      "precached": false
     },
     {
@@ -293,7 +312,7 @@
     {
      "layer": "documentation",
      "files": 1,
-     "bytes": 11590,
+     "bytes": 11624,
      "precached": false
     },
     {
@@ -311,79 +330,79 @@
     {
      "layer": "final-ai",
      "files": 1,
-     "bytes": 26278,
+     "bytes": 26306,
      "precached": false
     },
     {
      "layer": "final-benchmark",
      "files": 1,
-     "bytes": 20507,
+     "bytes": 20532,
      "precached": false
     },
     {
      "layer": "final-code-audit",
      "files": 1,
-     "bytes": 9815,
+     "bytes": 9843,
      "precached": false
     },
     {
      "layer": "final-completeness",
      "files": 1,
-     "bytes": 44344,
+     "bytes": 44372,
      "precached": false
     },
     {
      "layer": "final-gap-analysis",
      "files": 1,
-     "bytes": 23038,
+     "bytes": 23002,
      "precached": false
     },
     {
      "layer": "final-gate",
      "files": 1,
-     "bytes": 15797,
+     "bytes": 15755,
      "precached": false
     },
     {
      "layer": "final-performance",
      "files": 1,
-     "bytes": 14787,
+     "bytes": 16000,
      "precached": false
     },
     {
      "layer": "final-rebuild",
      "files": 1,
-     "bytes": 7558,
+     "bytes": 7586,
      "precached": false
     },
     {
      "layer": "final-regression",
      "files": 1,
-     "bytes": 12502,
+     "bytes": 12316,
      "precached": false
     },
     {
      "layer": "final-root-audit",
      "files": 1,
-     "bytes": 8701,
+     "bytes": 8729,
      "precached": false
     },
     {
      "layer": "final-scientific",
      "files": 1,
-     "bytes": 9790,
+     "bytes": 9818,
      "precached": false
     },
     {
      "layer": "final-security",
      "files": 1,
-     "bytes": 9992,
+     "bytes": 9937,
      "precached": false
     },
     {
      "layer": "final-ux",
      "files": 1,
-     "bytes": 8265,
+     "bytes": 8293,
      "precached": false
     },
     {
@@ -401,7 +420,7 @@
     {
      "layer": "import",
      "files": 1,
-     "bytes": 10356,
+     "bytes": 10385,
      "precached": false
     },
     {
@@ -419,14 +438,14 @@
     {
      "layer": "lexicons",
      "files": 29,
-     "bytes": 24673001,
+     "bytes": 24691781,
      "precached": false
     },
     {
      "layer": "meanings",
      "files": 29,
-     "bytes": 7154223,
-     "precached": false
+     "bytes": 7505634,
+     "precached": true
     },
     {
      "layer": "missing-data",
@@ -437,7 +456,7 @@
     {
      "layer": "mobile",
      "files": 1,
-     "bytes": 11102,
+     "bytes": 11606,
      "precached": false
     },
     {
@@ -455,7 +474,7 @@
     {
      "layer": "performance",
      "files": 1,
-     "bytes": 16001,
+     "bytes": 17500,
      "precached": false
     },
     {
@@ -473,7 +492,7 @@
     {
      "layer": "regression",
      "files": 1,
-     "bytes": 5851,
+     "bytes": 5879,
      "precached": false
     },
     {
@@ -503,19 +522,19 @@
     {
      "layer": "rtl",
      "files": 1,
-     "bytes": 8892,
+     "bytes": 8920,
      "precached": false
     },
     {
      "layer": "scalability",
      "files": 1,
-     "bytes": 18614,
+     "bytes": 19500,
      "precached": false
     },
     {
      "layer": "security",
      "files": 1,
-     "bytes": 6234,
+     "bytes": 6218,
      "precached": false
     },
     {
@@ -539,13 +558,13 @@
     {
      "layer": "system-test",
      "files": 1,
-     "bytes": 8600,
+     "bytes": 8628,
      "precached": false
     },
     {
      "layer": "ux-ui",
      "files": 1,
-     "bytes": 20900,
+     "bytes": 20929,
      "precached": false
     },
     {
@@ -557,14 +576,14 @@
     {
      "layer": "versioned-data",
      "files": 1,
-     "bytes": 288700,
+     "bytes": 288825,
      "precached": false
     },
     {
      "layer": "weights.json",
      "files": 1,
      "bytes": 16609,
-     "precached": false
+     "precached": true
     },
     {
      "layer": "word-finder",
@@ -586,7 +605,7 @@
     }
    ],
    "files": 1092,
-   "bytes": 296629182,
+   "bytes": 297004565,
    "note": "كل طبقات data عدا raw وoffline؛ لا تُحفظ مسبقًا عدا roots وword-index"
   },
   "packs": [
@@ -602,7 +621,119 @@
      },
      {
       "file": "data/meanings/index.json",
-      "bytes": 10209
+      "bytes": 10428
+     },
+     {
+      "file": "data/meanings/أ.json",
+      "bytes": 242996
+     },
+     {
+      "file": "data/meanings/ب.json",
+      "bytes": 379685
+     },
+     {
+      "file": "data/meanings/ت.json",
+      "bytes": 148114
+     },
+     {
+      "file": "data/meanings/ث.json",
+      "bytes": 125794
+     },
+     {
+      "file": "data/meanings/ج.json",
+      "bytes": 320521
+     },
+     {
+      "file": "data/meanings/ح.json",
+      "bytes": 358046
+     },
+     {
+      "file": "data/meanings/خ.json",
+      "bytes": 346395
+     },
+     {
+      "file": "data/meanings/د.json",
+      "bytes": 312137
+     },
+     {
+      "file": "data/meanings/ذ.json",
+      "bytes": 81631
+     },
+     {
+      "file": "data/meanings/ر.json",
+      "bytes": 261244
+     },
+     {
+      "file": "data/meanings/ز.json",
+      "bytes": 202946
+     },
+     {
+      "file": "data/meanings/س.json",
+      "bytes": 361810
+     },
+     {
+      "file": "data/meanings/ش.json",
+      "bytes": 393253
+     },
+     {
+      "file": "data/meanings/ص.json",
+      "bytes": 244249
+     },
+     {
+      "file": "data/meanings/ض.json",
+      "bytes": 173167
+     },
+     {
+      "file": "data/meanings/ط.json",
+      "bytes": 220461
+     },
+     {
+      "file": "data/meanings/ظ.json",
+      "bytes": 31395
+     },
+     {
+      "file": "data/meanings/ع.json",
+      "bytes": 484507
+     },
+     {
+      "file": "data/meanings/غ.json",
+      "bytes": 222791
+     },
+     {
+      "file": "data/meanings/ف.json",
+      "bytes": 310176
+     },
+     {
+      "file": "data/meanings/ق.json",
+      "bytes": 422704
+     },
+     {
+      "file": "data/meanings/ك.json",
+      "bytes": 297783
+     },
+     {
+      "file": "data/meanings/ل.json",
+      "bytes": 251940
+     },
+     {
+      "file": "data/meanings/م.json",
+      "bytes": 308287
+     },
+     {
+      "file": "data/meanings/ن.json",
+      "bytes": 354939
+     },
+     {
+      "file": "data/meanings/ه.json",
+      "bytes": 303949
+     },
+     {
+      "file": "data/meanings/و.json",
+      "bytes": 286643
+     },
+     {
+      "file": "data/meanings/ي.json",
+      "bytes": 47643
      },
      {
       "file": "data/patterns.json",
@@ -617,8 +748,8 @@
       "bytes": 16609
      }
     ],
-    "fileCount": 5,
-    "bytes": 3941730
+    "fileCount": 33,
+    "bytes": 11437155
    },
    {
     "id": "search",
@@ -1122,7 +1253,7 @@
      },
      {
       "file": "data/lexicons/index.json",
-      "bytes": 203654
+      "bytes": 222434
      },
      {
       "file": "data/lexicons/أ.json",
@@ -1238,7 +1369,7 @@
      }
     ],
     "fileCount": 87,
-    "bytes": 66227655
+    "bytes": 66246435
    },
    {
     "id": "evidence",
@@ -1637,8 +1768,8 @@
    },
    {
     "feature": "الخطوط",
-    "status": "runtime-after-first-load",
-    "basis": "خطوط جوجل تُخزَّن بعد أول تحميل؛ قبلها خط النظام"
+    "status": "local-system-stack",
+    "basis": "لا خطوط خارجية؛ مكدّس خطوط عربية محلية (IBM Plex/Noto/Segoe UI/Tahoma) يعمل دون اتصال"
    },
    {
     "feature": "الروابط الخارجية وأي مصدر خارجي",
@@ -1675,7 +1806,10 @@
    "swV108": true,
    "offlineView": true,
    "offlineLazy": true,
-   "noPrecacheOffline": true
+   "precacheOfflineIndex": true,
+   "dataCachePreserved": true,
+   "navStatusCheck": true,
+   "noDuplicateRoot": true
   },
   "limitations": [
    "precache أساسي فقط؛ أغلب الطبقات كسولة وغير محفوظة مسبقًا — معلن بالأرقام",
@@ -1685,10 +1819,10 @@
    "الفحص البصري والحقيقي دون اتصال على هاتف المستخدم بعد النشر"
   ],
   "publishState": {
-   "liveVersion": "v80",
-   "localServiceWorker": "v108",
-   "held": true,
-   "note": "محتجَز محليًا حتى تحقق المستخدم صباحًا ثم النشر"
+   "liveVersion": "published-current",
+   "localServiceWorker": "published-current",
+   "held": false,
+   "note": "نُشر ويُتحقق حيًا؛ الحالة التاريخية v80 محتجزة كانت وقت البناء الأصلي"
   }
  }
 }
