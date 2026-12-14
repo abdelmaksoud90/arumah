@@ -3,7 +3,7 @@
     "phase": 17,
     "name": "DICTIONARY SYSTEM",
     "schemaVersion": 1,
-    "builtAt": "2026-12-14T14:42:06.182Z",
+    "builtAt": "2026-12-14T16:18:11.163Z",
     "shardKey": "first root letter",
     "governingOrder": [
       "المفردات في غريب القرآن",
@@ -173,10 +173,10 @@
     "textualCrossReferences": 820,
     "textualCrossReferencesResolved": 293,
     "textualCrossReferencesUnresolved": 527,
-    "rootCrossReferences": 1576,
+    "rootCrossReferences": 1794,
     "lemmaEntries": 60,
-    "senses": 507,
-    "sensesAttachedToEntry": 374,
+    "senses": 607,
+    "sensesAttachedToEntry": 474,
     "sensesUnassigned": 133,
     "truncatedExcerpts": 21726,
     "editionKnown": 0,
@@ -266,7 +266,7 @@
       }
     },
     "relationCounts": {
-      "near-meaning": 1000,
+      "near-meaning": 1218,
       "antonym": 396,
       "addad": 30,
       "hypernym": 23,
@@ -284,7 +284,7 @@
       "entry": 34799,
       "definitionExtracted": 5120,
       "evidenceExcerptRef": 34799,
-      "references": 2396
+      "references": 2614
     },
     "extractionRules": {
       "definition": "quoted-definition-prefix-v1: أول «رأس: معنى» في المقتطف حتى أول وقف، بحد 160 حرفًا؛ شريحة حرفية من المقتطف لا تلخيص",
@@ -312,24 +312,24 @@
       "file": "أ.json",
       "roots": 281,
       "entries": 1092,
-      "bytes": 873975,
-      "sha256": "30cb41346b7bfebbe6d18a3ed1271029f81d05f13c7880bbbb994d0c597e6535"
+      "bytes": 878141,
+      "sha256": "958e9b09201ab5e52db55981ca9f76b9cd6bcac222120ebd695c15abc5e99687"
     },
     {
       "letter": "ب",
       "file": "ب.json",
       "roots": 473,
       "entries": 1770,
-      "bytes": 1366408,
-      "sha256": "44ab64938e965ee903045bcb586bd2e7dfa28644245ba2a75a4a7d45350c06a0"
+      "bytes": 1376809,
+      "sha256": "dc8297bfcd5646afea779c3e8bdd20d9bb8f5c07a385a39bd79f7857063db741"
     },
     {
       "letter": "ت",
       "file": "ت.json",
       "roots": 191,
       "entries": 655,
-      "bytes": 519542,
-      "sha256": "7fd1fa7928ce3d2c5ebb067efc29db025033bd10a1b67090f0ea526bada15e10"
+      "bytes": 519493,
+      "sha256": "2b6dc6f5f527433378b4860eba9be5132055952cda6d26fdd9b957d07fe1d153"
     },
     {
       "letter": "ث",
@@ -337,39 +337,39 @@
       "roots": 153,
       "entries": 551,
       "bytes": 426588,
-      "sha256": "ff3426db68d76380cbc34c6f6c6aab2faba04a61e4388d2aaa8265ad6260673b"
+      "sha256": "2248561b85c8786074dcccfaeec4cd36619542ad9646c550d5f1677547ef7cef"
     },
     {
       "letter": "ج",
       "file": "ج.json",
       "roots": 439,
       "entries": 1568,
-      "bytes": 1212787,
-      "sha256": "de9ef05c1c80f52715daf15670ef30bbab112f4d42a52d2661cd7874daa449a7"
+      "bytes": 1218504,
+      "sha256": "f191b1f5b27e449383c14217c6f533668c5da672f5a8f31663a785db4cafede2"
     },
     {
       "letter": "ح",
       "file": "ح.json",
       "roots": 461,
       "entries": 1701,
-      "bytes": 1360913,
-      "sha256": "046d10eceea7529f848c6ac85574a232937753c3f7716e9756aff343e3773ae7"
+      "bytes": 1381583,
+      "sha256": "e71f28c6fe742068af12d9d5219e9418a0e3f6d04c3e8929222b7be9c36f65d2"
     },
     {
       "letter": "خ",
       "file": "خ.json",
       "roots": 399,
       "entries": 1431,
-      "bytes": 1103772,
-      "sha256": "a4cce6ebe93772daa8ea670275a5d41dac24a6fd339fae697c0aa971922ff4de"
+      "bytes": 1127681,
+      "sha256": "c7579cbb099de11c3684806d84b3abcf4c008c63db2b716db116b625fdc469db"
     },
     {
       "letter": "د",
       "file": "د.json",
       "roots": 450,
       "entries": 1565,
-      "bytes": 1199248,
-      "sha256": "c37f4284df2c9a7a47038203ac26bb9c917ee07d9997689fbc61e438573bcedf"
+      "bytes": 1206464,
+      "sha256": "736c396f6c981b0355f220574ebb2e4f6b87d609540ccd6dce4356d44853bd15"
     },
     {
       "letter": "ذ",
@@ -377,135 +377,135 @@
       "roots": 125,
       "entries": 449,
       "bytes": 351878,
-      "sha256": "b73e255ad8339139f7be3d25b4fd7f975ff41f7060b46caea3e62cb8b5b4e932"
+      "sha256": "b62bb589e7c14e30559b8970bccf438507eb99aa7acac88505b9a442ad484e5b"
     },
     {
       "letter": "ر",
       "file": "ر.json",
       "roots": 373,
       "entries": 1545,
-      "bytes": 1189065,
-      "sha256": "93d6bbd9f69b8a4f37960c911b8f2be19969c93d4f70e825abbd63e973256299"
+      "bytes": 1202713,
+      "sha256": "6cf35b1006c8312cb611b986c56edc8c3649f8758b8bcd6fe7302e63016a4fb0"
     },
     {
       "letter": "ز",
       "file": "ز.json",
       "roots": 302,
       "entries": 1094,
-      "bytes": 817495,
-      "sha256": "a215a4d110bcd34945072b7acf103ae40dc3eb1c1edc86952964ec8e5ba26a24"
+      "bytes": 821435,
+      "sha256": "be5283225ad6faca16a7b14c7ef9ba02b9495f7821b6f20b5c0b162de3cff31a"
     },
     {
       "letter": "س",
       "file": "س.json",
       "roots": 439,
       "entries": 1678,
-      "bytes": 1345295,
-      "sha256": "e1ac176cce47ad9c48e3eda723f2c2d5cda639ce791d076b0c155d438ef0ab5d"
+      "bytes": 1354898,
+      "sha256": "afe26bcb98bda1658c5bb122bdb592dae89f1a754de8e9745e225cdd2d3db756"
     },
     {
       "letter": "ش",
       "file": "ش.json",
       "roots": 417,
       "entries": 1517,
-      "bytes": 1179404,
-      "sha256": "641d7cddf16f5cd4c52798b239cb33b6dcf57b0da93b6e1339a3ad9b38fad6bb"
+      "bytes": 1196772,
+      "sha256": "d233080cbfe56ab0d229cad4381cd600b5eff911049ffb67c79ed89a1c5fc9f5"
     },
     {
       "letter": "ص",
       "file": "ص.json",
       "roots": 264,
       "entries": 995,
-      "bytes": 796014,
-      "sha256": "ebc2cbefd09610b6ec5ec602b508fe73073f5198d6ff0bf2304c7c8389f4ac10"
+      "bytes": 806032,
+      "sha256": "0fc0b277b57a625edfff33691c213fad3bbc18cf75c42d01edd95da42ce9d9a4"
     },
     {
       "letter": "ض",
       "file": "ض.json",
       "roots": 197,
       "entries": 707,
-      "bytes": 533732,
-      "sha256": "e62696eae79269d5f927c7b33ec92b709cf2a4ae85b173a6630cbfe1d1fba477"
+      "bytes": 534360,
+      "sha256": "436d936dfdabc287d35be3a03cb232c61b93ab9e914f60e111e2d6b1dea0d042"
     },
     {
       "letter": "ط",
       "file": "ط.json",
       "roots": 249,
       "entries": 883,
-      "bytes": 668760,
-      "sha256": "b27a0062c8a6675c2c9c6b44033362923dc24e4795e51d7da4ae487e940f5a33"
+      "bytes": 675043,
+      "sha256": "78d05bb0adcd47beff55202598b6c2b0ac85a3f84ea25dce91f46111119b1c91"
     },
     {
       "letter": "ظ",
       "file": "ظ.json",
       "roots": 38,
       "entries": 130,
-      "bytes": 118315,
-      "sha256": "460020cf3e8874ebfe57f270bd8de32c3712dbe3a1cdaaff0687f45b47ffe98c"
+      "bytes": 118642,
+      "sha256": "f9ef352a5251432beb858b26536ae47936ebf20bdb9ac962e062de82e9d9b292"
     },
     {
       "letter": "ع",
       "file": "ع.json",
       "roots": 601,
       "entries": 2193,
-      "bytes": 1715101,
-      "sha256": "d3eca41a537514391d1e1948e9749a6d55cf5cc6a52eba4230ffaba4d5778a94"
+      "bytes": 1718533,
+      "sha256": "ba066024332ce0fbd2e0b1822f71c07ca9c284549abf875e73de25d7425e0964"
     },
     {
       "letter": "غ",
       "file": "غ.json",
       "roots": 224,
       "entries": 883,
-      "bytes": 692483,
-      "sha256": "61a1643984763e8e2cd24bd1ca7da9beb1658c08476317e88f78dd6943a4e1fa"
+      "bytes": 698280,
+      "sha256": "816c86510c4fe9ec5955896a3845b41fc4e5a6e031f56da48073895e3a4d7245"
     },
     {
       "letter": "ف",
       "file": "ف.json",
       "roots": 362,
       "entries": 1424,
-      "bytes": 1124358,
-      "sha256": "0b90ce9fb76226425df02e8075ac16e7ce841ae07867d9ddba447a29cdb14f0a"
+      "bytes": 1137036,
+      "sha256": "dcdf32f6de05d5756d49786c41a3524bb4673cfcd0d1a45e3da725575182f161"
     },
     {
       "letter": "ق",
       "file": "ق.json",
       "roots": 547,
       "entries": 1936,
-      "bytes": 1561357,
-      "sha256": "2bb14450d5b1e51fb8a9cb2394387ef6ab4cb38f3a01d5f6bc1f2dfccd073456"
+      "bytes": 1562780,
+      "sha256": "e5fd7f4f5146d6fb7f742a6a29bd57c7a5cf999837c6bf4413362dfd6b845c9d"
     },
     {
       "letter": "ك",
       "file": "ك.json",
       "roots": 402,
       "entries": 1453,
-      "bytes": 1147085,
-      "sha256": "ddb365328b75adb280fcb6a9d82840d00fa4f8deca28e23a6f456806b2b80f08"
+      "bytes": 1153956,
+      "sha256": "24dcdb06f7154ed78e1082a92516d822fd3c8d239356f51d239b314b16884311"
     },
     {
       "letter": "ل",
       "file": "ل.json",
       "roots": 296,
       "entries": 1162,
-      "bytes": 868509,
-      "sha256": "de8e5b9ba133873c482c99036a0bb872806f87a65b4c0f293187df8dc865474f"
+      "bytes": 870364,
+      "sha256": "ff7c4b6af6730db419d0be41ccc0d699f378821a1ceca7a92fe12e53a76608b0"
     },
     {
       "letter": "م",
       "file": "م.json",
       "roots": 342,
       "entries": 1372,
-      "bytes": 1033008,
-      "sha256": "887ce9aecb2026d05df799f4f5c3d73d415a1d242314b31ffee28eb93a199d83"
+      "bytes": 1050816,
+      "sha256": "c844e24c568c6733e0e3132ecd567668bc759ad11403ab5d0ccb4f8a21a1f290"
     },
     {
       "letter": "ن",
       "file": "ن.json",
       "roots": 439,
       "entries": 1850,
-      "bytes": 1427350,
-      "sha256": "6865fb7e9c6c4250f78230dafae38f711d1e6e14603726f70ce45b1d3b1853bd"
+      "bytes": 1434018,
+      "sha256": "bbb1a12c1bf620cbfe2c711171cd966d181fc9318ccfbef4bfb5131cfcd2d30f"
     },
     {
       "letter": "ه",
@@ -513,23 +513,23 @@
       "roots": 381,
       "entries": 1391,
       "bytes": 1052569,
-      "sha256": "ff3569b27c19970c2a14d724d99951374d0175b877eeb3a70df4dda56fd49d96"
+      "sha256": "6bfd8ea7ef86ecd5d7f3a35840b46c959a2f872b6949801613c4e76362639271"
     },
     {
       "letter": "و",
       "file": "و.json",
       "roots": 364,
       "entries": 1542,
-      "bytes": 1166204,
-      "sha256": "85afffbea2c626b859e5a53982201e6d5884284fc6329892c642e5428360f133"
+      "bytes": 1173829,
+      "sha256": "acdcc3823e3324a7bab679eedd15e1ee6531afa429e55b2ddf53778ecdb94708"
     },
     {
       "letter": "ي",
       "file": "ي.json",
       "roots": 72,
       "entries": 262,
-      "bytes": 210845,
-      "sha256": "a2beec0012aa18febd05942ae47b2be2556fdec691d757589a2d4779ab0fde87"
+      "bytes": 211428,
+      "sha256": "18d376d86b7680fa7b57252f0785222a16918ac1ddf2c7d5a17bcd5b11225238"
     }
   ]
 }
