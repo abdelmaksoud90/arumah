@@ -17,9 +17,8 @@
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <title>أرومة — قاموس جذور الكلمات العربية</title>
     <meta name="description" content="أرومة — قاموس ومستكشف جذور الكلمات العربية" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Autonomous §5: لا خطوط خارجية. مكدّس خطوط عربية محلية قوي؛
+         استضافة ذاتية بملفات خط ثنائية غير متاحة عبر مسار النشر النصي الحالي (معلن في docs). -->
     <style>
       :root {
         color-scheme: light dark;
@@ -28,29 +27,32 @@
         --surface: #fffdf8;
         --text: #332216;
         --text-strong: #241509;
-        --muted: #776452;
+        --muted: #6f5942;
         --line: #e6dac7;
-        --line-strong: #d8c7ab;
+        --line-strong: #c9b18c;
+        --border-ui: #a98f6d;
         --brown: #5a3a22;
         --brown-deep: #3e2716;
         --brown-soft: #efe6d6;
         --editorial: #0f5f5c;
         --shadow: 0 18px 40px rgba(62, 39, 22, 0.08), 0 2px 8px rgba(62, 39, 22, 0.05);
         --shadow-sm: 0 1px 2px rgba(62, 39, 22, 0.06), 0 4px 14px rgba(62, 39, 22, 0.05);
+        --shadow-md: 0 4px 14px rgba(62, 39, 22, 0.18);
         /* Phase 51 design tokens: extracted exact values, no visual change */
         --on-brown: #fff8ee;
         --success-bg: #e7f2e2; --success-line: #9dbf93;
         --success-text: #2f5d27; --success-text-soft: #3d6b34;
         --warn-bg: #fdf3dd; --warn-line: #e3cf9a; --warn-text: #6b5518;
         --danger-text: #9b2c2c;
-        --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
-        --text-xs: 12.5px; --text-sm: 13.5px; --text-base: 15px;
+        --font-sans: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Noto Kufi Arabic", "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
+        --font-display: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", serif;
+        --text-xs: 12px; --text-sm: 13px; --text-base: 15px;
         --text-md: 16px; --text-lg: 17px; --text-xl: 20px;
         --text-2xl: 24px; --text-3xl: 30px;
         --leading-tight: 1.15; --leading-normal: 1.7;
         --leading-relaxed: 1.8; --leading-loose: 1.9;
         --weight-normal: 400; --weight-medium: 500;
-        --weight-semibold: 600; --weight-bold: 700; --weight-extrabold: 800;
+        --weight-semibold: 600; --weight-bold: 700; --weight-extrabold: 700;
         --space-1: 4px; --space-2: 8px; --space-3: 10px; --space-4: 12px;
         --space-5: 14px; --space-6: 16px; --space-7: 20px; --space-8: 28px;
         --radius-sm: 10px; --radius-md: 12px; --radius-lg: 14px;
@@ -94,7 +96,7 @@
       .nav-group-title {
         flex: 1 1 100%; width: 100%; margin: 14px 0 2px;
         font-size: 13px; font-weight: var(--weight-bold); color: var(--muted);
-        text-align: center; letter-spacing: .02em;
+        text-align: center; letter-spacing: 0;
       }
       .nav-group-title:first-child { margin-top: 4px; }
       /* Phase 52 — RTL: عزل ثنائي الاتجاه وخصائص منطقية فقط؛
@@ -165,7 +167,7 @@
         font-size: clamp(64px, 18vw, 96px);
         line-height: 1.05;
         font-weight: var(--weight-bold);
-        letter-spacing: -0.01em;
+        letter-spacing: 0;
         color: var(--text-strong);
       }
       .tagline {
@@ -251,7 +253,7 @@
         font-size: var(--text-sm);
         font-weight: var(--weight-medium);
         color: var(--muted);
-        letter-spacing: .01em;
+        letter-spacing: 0;
       }
       .chips {
         display: flex;
@@ -334,7 +336,7 @@
         font-size: var(--text-2xl);
         font-weight: var(--weight-bold);
         color: var(--text-strong);
-        letter-spacing: .01em;
+        letter-spacing: 0;
       }
       .result-gloss { font-size: var(--text-base); color: var(--muted); line-height: var(--leading-normal); }
       /* §36 بند ٣ — وسم ترتيب بطاقة الجذر في نتائج البحث */
@@ -852,11 +854,12 @@
       .sense-card > .quote-label { display: block; font-size: var(--text-xs); font-weight: var(--weight-bold); color: var(--brown); margin-bottom: 2px; }
       .sense-card > .quote-label.editorial { color: var(--editorial); }
       .senses-section-draft .sense-card {
-        opacity: .58;
+        opacity: 1; background: var(--bg-soft);
+        border: 1px dashed var(--line-strong);
         background: var(--bg-soft);
         box-shadow: none;
       }
-      .senses-section-draft .sense-text,
+      .senses-section-draft .sense-text { color: var(--text); }
       .senses-section-draft .section-title { color: var(--muted); }
       .senses-empty {
         margin: 0;
@@ -1866,7 +1869,7 @@
         font-size: var(--text-base);
         font-weight: var(--weight-semibold);
         color: var(--brown);
-        letter-spacing: .02em;
+        letter-spacing: 0;
       }
       .compare-card .cmp-gloss {
         margin: 12px 0 0;
@@ -2445,6 +2448,40 @@
         opacity: 0; pointer-events: none; transition: opacity .2s ease;
       }
       .back-to-top.visible { opacity: 1; pointer-events: auto; }
+
+      /* Autonomous UI polish: هوية أكاديمية هادئة بلا إعادة تسمية */
+      h1,.root-title,.word-title{font-family:var(--font-display)}
+      .home-intro{max-width:62ch;margin:10px auto 4px;color:var(--muted);line-height:var(--leading-relaxed);font-size:var(--text-base)}
+      .task-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-4);max-width:var(--container);margin:18px auto 6px;text-align:start}
+      .task-card{min-height:92px;border-radius:var(--radius-lg);padding:14px 16px;text-align:start;background:var(--surface);border:1px solid var(--border-ui);color:var(--text);cursor:pointer;font:inherit}
+      .task-card:hover{border-color:var(--brown)}
+      .task-card strong{display:block;color:var(--brown-deep);font-size:var(--text-md);margin-bottom:4px}
+      .task-card span{color:var(--muted);font-size:var(--text-sm);line-height:var(--leading-normal)}
+      .task-card[aria-current="page"],.browse-btn[aria-current="page"]{background:var(--brown-deep);color:var(--on-brown)}
+      .task-card[aria-current="page"] strong,.task-card[aria-current="page"] span{color:var(--on-brown)}
+      .view-sub{max-width:62ch;margin-inline:auto}
+      .method-note{max-width:62ch;margin:6px auto 14px;color:var(--muted);font-size:var(--text-sm);line-height:var(--leading-relaxed)}
+      .method-note summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center;color:var(--brown-deep);font-weight:var(--weight-bold)}
+      .section-nav{position:sticky;top:0;z-index:20;display:flex;gap:var(--space-2);overflow-x:auto;padding:10px 2px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px)}
+      .section-nav button{min-height:44px;flex:0 0 auto;padding:0 14px;border-radius:var(--radius-pill);border:1px solid var(--border-ui);background:var(--surface);color:var(--brown-deep);cursor:pointer;font:inherit}
+      .section-nav button[aria-current="true"]{background:var(--brown-deep);color:var(--on-brown)}
+      .dict-tabs{display:flex;gap:var(--space-2);overflow-x:auto;padding:8px 2px;margin:8px 0}
+      .dict-tabs [role="tab"]{min-height:48px;flex:0 0 auto;padding:0 16px;border-radius:var(--radius-md);border:1px solid var(--border-ui);background:var(--surface);color:var(--brown-deep);cursor:pointer;font:inherit}
+      .dict-tabs [role="tab"][aria-selected="true"]{background:var(--brown-deep);color:var(--on-brown)}
+      .corpus-table th{position:sticky;top:0;background:var(--surface);z-index:2}
+      .corpus-table{font-variant-numeric:tabular-nums}
+      [aria-busy="true"]{cursor:progress}
+      .skeleton,.verses-loading{border-radius:var(--radius-md);background:linear-gradient(90deg,var(--bg-soft),var(--surface),var(--bg-soft));min-height:48px;padding:12px}
+      .toast{position:fixed;inset-block-end:20px;inset-inline:20px;margin-inline:auto;max-width:420px;z-index:80;border-radius:var(--radius-md);padding:14px 18px;background:var(--brown-deep);color:var(--on-brown);box-shadow:var(--shadow-md);text-align:center}
+      .kg-svg-wrap{margin:12px 0;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);padding:8px}
+      .kg-svg{width:100%;min-height:320px;display:block}
+      .kg-node{cursor:pointer}
+      .kg-zoom{display:flex;gap:var(--space-2);justify-content:center;margin-top:6px}
+      .kg-zoom button{min-width:48px;min-height:48px;border-radius:var(--radius-md);border:1px solid var(--border-ui);background:var(--surface);color:var(--brown-deep);cursor:pointer;font:inherit}
+      @media(max-width:400px){.page{padding-inline:14px}.task-grid{grid-template-columns:1fr 1fr;gap:var(--space-2)}.task-card{min-height:84px;padding:12px}h1{font-size:54px}}
+      @media(min-width:640px){.task-grid{grid-template-columns:repeat(3,1fr)}}
+      @media(min-width:900px){.dict-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}.corpus-view{max-width:920px}}
+      @media(min-width:1200px){.page{--container:760px}.corpus-view{max-width:1040px}}
     </style>
   </head>
   <body>
@@ -2473,7 +2510,16 @@
             <button type="button" class="chip" data-root="رحم" aria-pressed="false">رحم</button>
           </div>
         </div>
-        <p class="nav-visible-label" aria-hidden="true">القائمة</p>
+        <p class="home-intro">ابحث عن جذر أو كلمة لتصل إلى معناه الموثّق من المعاجم ومشتقاته وآياته — أو ابدأ من مهمة:</p>
+        <div class="task-grid" role="group" aria-label="مهام رئيسية">
+          <button type="button" class="task-card" data-task-target="browseBtn"><strong>تصفّح الجذور</strong><span>بالحرف الأول</span></button>
+          <button type="button" class="task-card" data-task-target="analyzerBtn"><strong>حلّل كلمة</strong><span>جذرها ووزنها</span></button>
+          <button type="button" class="task-card" data-task-target="compareBtn"><strong>قارن جذرين</strong><span>معنى ومشتقات</span></button>
+          <button type="button" class="task-card" data-task-target="knowledgeGraphBtn"><strong>الرسم المعرفي</strong><span>علاقات الجذر</span></button>
+          <button type="button" class="task-card" data-task-target="advancedSearchBtn"><strong>بحث متقدم</strong><span>بمرشحات دقيقة</span></button>
+          <button type="button" class="task-card" data-task-target="workspaceBtn"><strong>مساحة البحث</strong><span>حفظ وملاحظات</span></button>
+        </div>
+        <p class="nav-visible-label" aria-hidden="true">القائمة — كل الأدوات</p>
         <nav class="browse-link-wrap nav-actions" aria-label="أقسام أرومة">
           <h2 class="nav-group-title">البحث والاستكشاف</h2>
           <button type="button" class="browse-btn" id="browseBtn">
@@ -2729,6 +2775,14 @@
         <h2 class="root-title" id="rootTitle"></h2>
         <p class="root-gloss" id="rootGloss"></p>
         <div class="root-meta" id="rootMeta"></div>
+        <nav class="section-nav" id="rootSectionNav" aria-label="أقسام صفحة الجذر">
+          <button type="button" data-section-target="profileSection">الملف</button>
+          <button type="button" data-section-target="meaningsSection">المعاني</button>
+          <button type="button" data-section-target="derivativesSection">المشتقات</button>
+          <button type="button" data-section-target="lexiconsSection">المعاجم</button>
+          <button type="button" data-section-target="quranVersesSection">الآيات</button>
+          <button type="button" data-section-target="evidenceSection">الأدلة</button>
+        </nav>
         <div class="verify-wrap" id="rootVerifyWrap">
           <span class="verify-badge is-pending" id="rootVerifyBadge">مراجعة أولية</span>
           <p class="verify-note" id="rootVerifyNote">البيانات دي لسه محتاجة مراجعة لغوية</p>
@@ -3167,7 +3221,7 @@
           </button>
         </div>
         <h2 class="view-title" id="classicalTitle">النصوص الكلاسيكية</h2>
-        <p class="view-sub">سجل فئات النصوص الكلاسيكية بما على القرص فعلًا: المصحف بمدونته الخاصة، ومقتطفات المعاجم التسعة بوصفها مقتطفات لا نصوصًا كاملة، وباقي الفئات فارغة صريحة حتى يدخل مصدر موثق مرخّص — لا يُنسب أي نص بدون تحقق</p>
+        <p class="view-sub">سجل فئات النصوص الكلاسيكية بما على القرص فعلًا: المصحف بمدونته الخاصة، ومقتطفات المعاجم التسعة بوصفها مقتطفات لا نصوصًا كاملة، وباقي الفئات فارغة صريحة حتى يدخل مصدر موثق مرخّص…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>سجل فئات النصوص الكلاسيكية بما على القرص فعلًا: المصحف بمدونته الخاصة، ومقتطفات المعاجم التسعة بوصفها مقتطفات لا نصوصًا كاملة، وباقي الفئات فارغة صريحة حتى يدخل مصدر موثق مرخّص — لا يُنسب أي نص بدون تحقق</p></details>
         <p class="analyzer-status" id="classicalStatus" hidden aria-live="polite">جارٍ تحميل سجل النصوص الكلاسيكية…</p>
         <p class="analyzer-error" id="classicalError" hidden aria-live="polite"></p>
         <div id="classicalRegistry"></div>
@@ -3183,7 +3237,7 @@
           </button>
         </div>
         <h2 class="view-title" id="verificationTitle">التحقق من المصحف والحديث</h2>
-        <p class="view-sub">كل تحليل متعلق بالمصحف أو الحديث: منسوب لمصدر، دقيق، قابل للرجوع — مسح كامل يقارن كل آية منشورة بالنص الخام حرفيًا ويحلّ كل رابط جذر–آية، والحديث فارغ صريح بلا حكم مخترع حتى يدخل مصدر موثق مرخّص</p>
+        <p class="view-sub">كل تحليل متعلق بالمصحف أو الحديث: منسوب لمصدر، دقيق، قابل للرجوع — مسح كامل يقارن كل آية منشورة بالنص الخام حرفيًا ويحلّ كل رابط جذر–آية…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>كل تحليل متعلق بالمصحف أو الحديث: منسوب لمصدر، دقيق، قابل للرجوع — مسح كامل يقارن كل آية منشورة بالنص الخام حرفيًا ويحلّ كل رابط جذر–آية، والحديث فارغ صريح بلا حكم مخترع حتى يدخل مصدر موثق مرخّص</p></details>
         <p class="analyzer-status" id="verificationStatus" hidden aria-live="polite">جارٍ تحميل سجل التحقق…</p>
         <p class="analyzer-error" id="verificationError" hidden aria-live="polite"></p>
         <div id="verificationQuran"></div>
@@ -3199,7 +3253,7 @@
           </button>
         </div>
         <h2 class="view-title" id="nlpTitle">معالجة اللغة الطبيعية</h2>
-        <p class="view-sub">خط معالجة قواعدي/بياناتي فوق محركات أرومة القائمة — تقطيع وتطبيع واستخراج جذر وردّ إلى اللمّة ووسم أقسام كلام وتحليل صرفي، كل مرحلة بطريقتها ودقتها المقيسة على مدونة المصحف والذهب المسجل. لا نموذج خارجي ولا ذكاء اصطناعي، والقدرات غير المدعومة معلنة صراحة</p>
+        <p class="view-sub">خط معالجة قواعدي/بياناتي فوق محركات أرومة القائمة — تقطيع وتطبيع واستخراج جذر وردّ إلى اللمّة ووسم أقسام كلام وتحليل صرفي…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>خط معالجة قواعدي/بياناتي فوق محركات أرومة القائمة — تقطيع وتطبيع واستخراج جذر وردّ إلى اللمّة ووسم أقسام كلام وتحليل صرفي، كل مرحلة بطريقتها ودقتها المقيسة على مدونة المصحف والذهب المسجل. لا نموذج خارجي ولا ذكاء اصطناعي، والقدرات غير المدعومة معلنة صراحة</p></details>
         <textarea class="analyzer-input" id="nlpInput" rows="4" placeholder="الصق نصًا عربيًا لترى مراحل المعالجة — مثال: مكتبتي فيها كتاب ومكتوب وكاتب" aria-label="النص المراد معالجته"></textarea>
         <div class="analyzer-actions">
           <button type="button" class="download-btn" id="nlpRunBtn">عالج</button>
@@ -3218,7 +3272,7 @@
           </button>
         </div>
         <h2 class="view-title" id="syntaxTitle">النحو والإعراب</h2>
-        <p class="view-sub">طبقة نحوية مقيسة فوق قسم الكلام المسجل ومحرك الصرف القائم، مرتبطة بالجذر واللمّة والصرف — أصناف حروف وضمائر مسجلة، وعلامات حالة وصيغة قاعدية جزئية، وتتابع أقسام كلام مشاهد. الوظيفة النحوية والعلاقات التبعية وشجرة الجملة غير مدعومة صراحة بلا مصدر موثق مرخّص، فلا إعراب سياقي مخترع</p>
+        <p class="view-sub">طبقة نحوية مقيسة فوق قسم الكلام المسجل ومحرك الصرف القائم، مرتبطة بالجذر واللمّة والصرف…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>طبقة نحوية مقيسة فوق قسم الكلام المسجل ومحرك الصرف القائم، مرتبطة بالجذر واللمّة والصرف — أصناف حروف وضمائر مسجلة، وعلامات حالة وصيغة قاعدية جزئية، وتتابع أقسام كلام مشاهد. الوظيفة النحوية والعلاقات التبعية وشجرة الجملة غير مدعومة صراحة بلا مصدر موثق مرخّص، فلا إعراب سياقي مخترع</p></details>
         <p class="analyzer-status" id="syntaxStatus" hidden aria-live="polite">جارٍ تحميل سجل النحو…</p>
         <p class="analyzer-error" id="syntaxError" hidden aria-live="polite"></p>
         <div id="syntaxInventory"></div>
@@ -3235,7 +3289,7 @@
           </button>
         </div>
         <h2 class="view-title" id="diacTitle">التشكيل</h2>
-        <p class="view-sub">استرجاع التشكيل من الصيغ المشكولة المسجلة فقط — رسوم مدوّنة المصحف كما هي حرفيًا، والصيغة المشكولة في السجل المعجمي، وأمثلة الأوزان اليدوية. الملتبس يُعرض بكل مرشحيه مرتبين بالتكرار المسجل بلا حسم سياقي، وغير المسجل يبقى «غير مسجل» بلا تخمين؛ نص المصحف لا يُمس</p>
+        <p class="view-sub">استرجاع التشكيل من الصيغ المشكولة المسجلة فقط — رسوم مدوّنة المصحف كما هي حرفيًا، والصيغة المشكولة في السجل المعجمي، وأمثلة الأوزان اليدوية…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>استرجاع التشكيل من الصيغ المشكولة المسجلة فقط — رسوم مدوّنة المصحف كما هي حرفيًا، والصيغة المشكولة في السجل المعجمي، وأمثلة الأوزان اليدوية. الملتبس يُعرض بكل مرشحيه مرتبين بالتكرار المسجل بلا حسم سياقي، وغير المسجل يبقى «غير مسجل» بلا تخمين؛ نص المصحف لا يُمس</p></details>
         <textarea class="analyzer-input" id="diacInput" rows="3" placeholder="اكتب كلمة أو نصًا بلا تشكيل — مثال: الكتاب والعلم والحكم" aria-label="النص المراد تشكيله"></textarea>
         <div class="analyzer-actions">
           <button type="button" class="download-btn" id="diacRunBtn">شكّل من المسجل</button>
@@ -3254,7 +3308,7 @@
           </button>
         </div>
         <h2 class="view-title" id="sentAnTitle">محلل الجمل</h2>
-        <p class="view-sub">الصق جملة فيُحلَّل كل توكن فيها بمحركات أرومة القائمة: الجذر واللمّة والوزن وقسم الكلام والصرف والتشكيل المسجل والمعنى الموثق حيث سُجّل، كل حقل بحالته ومصدره وثقته المنهجية، والالتباس معلن بكل مرشحيه. الوظيفة النحوية والعلاقات التبعية غير مدعومة صراحة بصفر سجلات، فلا إعراب سياقي مخترع، وغير المعروف يبقى غير معروف بلا جذر قسري</p>
+        <p class="view-sub">الصق جملة فيُحلَّل كل توكن فيها بمحركات أرومة القائمة: الجذر واللمّة والوزن وقسم الكلام والصرف والتشكيل المسجل والمعنى الموثق حيث سُجّل، كل حقل بحالته ومصدره وثقته المنهجية…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>الصق جملة فيُحلَّل كل توكن فيها بمحركات أرومة القائمة: الجذر واللمّة والوزن وقسم الكلام والصرف والتشكيل المسجل والمعنى الموثق حيث سُجّل، كل حقل بحالته ومصدره وثقته المنهجية، والالتباس معلن بكل مرشحيه. الوظيفة النحوية والعلاقات التبعية غير مدعومة صراحة بصفر سجلات، فلا إعراب سياقي مخترع، وغير المعروف يبقى غير معروف بلا جذر قسري</p></details>
         <textarea class="analyzer-input" id="sentAnInput" rows="3" placeholder="الصق جملة عربية — مثال: كتب الطالب الدرس في المكتبة" aria-label="الجملة المراد تحليلها"></textarea>
         <div class="analyzer-actions">
           <button type="button" class="download-btn" id="sentAnRunBtn">حلّل الجملة</button>
@@ -3273,7 +3327,7 @@
           </button>
         </div>
         <h2 class="view-title" id="rootFinderTitle">باحث الجذور</h2>
-        <p class="view-sub">اكتب كلمة أو صيغة فيعرض النظام مرشحي جذرها مرتبين — أفضل مرشح وبدائله كلها بأدلتها وشرحها وثقتها المنهجية، والالتباس معلن لا مخفي. الحرف والضمير بلا جذر، والمجهول بلا جذر قسري، وروابط الصيغ الخلافية وملاحظات النسبة تظهر حيث سُجّلت</p>
+        <p class="view-sub">اكتب كلمة أو صيغة فيعرض النظام مرشحي جذرها مرتبين — أفضل مرشح وبدائله كلها بأدلتها وشرحها وثقتها المنهجية، والالتباس معلن لا مخفي…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>اكتب كلمة أو صيغة فيعرض النظام مرشحي جذرها مرتبين — أفضل مرشح وبدائله كلها بأدلتها وشرحها وثقتها المنهجية، والالتباس معلن لا مخفي. الحرف والضمير بلا جذر، والمجهول بلا جذر قسري، وروابط الصيغ الخلافية وملاحظات النسبة تظهر حيث سُجّلت</p></details>
         <input class="analyzer-input" id="rootFinderInput" type="search" placeholder="اكتب كلمة — مثال: المكتبة" aria-label="الكلمة المراد بحث جذرها">
         <div class="analyzer-actions">
           <button type="button" class="download-btn" id="rootFinderRunBtn">ابحث عن الجذر</button>
@@ -3292,7 +3346,7 @@
           </button>
         </div>
         <h2 class="view-title" id="wordFinderTitle">باحث الكلمات</h2>
-        <p class="view-sub">من الجذر إلى كلماته وبمعايير مسجلة فقط: كل نتيجة لمّة أو صيغة حقيقية من السجل المعجمي بوزنها ومعناها الموثق حيث سُجّل وتكرارها ومصدرها وسياق أول وروده حيث سُجّل. العدد الكلي دقيق والتصفح بالصفحات يستوعب الكل بلا إسقاط صامت، والفارغ فارغ صادق</p>
+        <p class="view-sub">من الجذر إلى كلماته وبمعايير مسجلة فقط: كل نتيجة لمّة أو صيغة حقيقية من السجل المعجمي بوزنها ومعناها الموثق حيث سُجّل وتكرارها ومصدرها وسياق أول وروده حيث سُجّل…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>من الجذر إلى كلماته وبمعايير مسجلة فقط: كل نتيجة لمّة أو صيغة حقيقية من السجل المعجمي بوزنها ومعناها الموثق حيث سُجّل وتكرارها ومصدرها وسياق أول وروده حيث سُجّل. العدد الكلي دقيق والتصفح بالصفحات يستوعب الكل بلا إسقاط صامت، والفارغ فارغ صادق</p></details>
         <div class="word-finder-form">
           <div><label for="wordFinderRoot">الجذر</label><input id="wordFinderRoot" type="search" placeholder="مثال: ك-ت-ب" aria-label="الجذر"></div>
           <div><label for="wordFinderPattern">الوزن</label><select id="wordFinderPattern" aria-label="الوزن"></select></div>
@@ -3326,7 +3380,7 @@
           </button>
         </div>
         <h2 class="view-title" id="advancedSearchTitle">البحث المتقدم</h2>
-        <p class="view-sub">بحث واحد بمعايير مركبة فوق الجذور واللمّات والصيغ المسجلة فقط: الجذر والكلمة واللمّة والمعنى والوزن والمصدر والمعجم والشاهد والسياق والفترة التاريخية والحقل الدلالي، بأنماط مطابقة تامة وجزئية وتقريبية وواعية بالتشكيل وبلا تشكيل ومطبّعة. العدد الكلي دقيق والترتيب معلن والتصفح بالصفحات يستوعب الكل بلا إسقاط صامت، وكل نتيجة بمصدرها، والفارغ فارغ صادق. بحث الرئيسية القائم بلا مساس</p>
+        <p class="view-sub">بحث واحد بمعايير مركبة فوق الجذور واللمّات والصيغ المسجلة فقط: الجذر والكلمة واللمّة والمعنى والوزن والمصدر والمعجم والشاهد والسياق والفترة التاريخية والحقل الدلالي…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>بحث واحد بمعايير مركبة فوق الجذور واللمّات والصيغ المسجلة فقط: الجذر والكلمة واللمّة والمعنى والوزن والمصدر والمعجم والشاهد والسياق والفترة التاريخية والحقل الدلالي، بأنماط مطابقة تامة وجزئية وتقريبية وواعية بالتشكيل وبلا تشكيل ومطبّعة. العدد الكلي دقيق والترتيب معلن والتصفح بالصفحات يستوعب الكل بلا إسقاط صامت، وكل نتيجة بمصدرها، والفارغ فارغ صادق. بحث الرئيسية القائم بلا مساس</p></details>
         <div class="word-finder-form">
           <div><label for="advancedSearchQuery">نص البحث</label><input id="advancedSearchQuery" type="search" placeholder="مثال: كتاب أو الكتابة" aria-label="نص البحث"></div>
           <div><label for="advancedSearchScope">مجال النص</label><select id="advancedSearchScope" aria-label="مجال النص"><option value="all">كل المجالات</option><option value="root">الجذر</option><option value="word">الكلمة</option><option value="lemma">اللمّة</option><option value="meaning">المعنى</option><option value="pattern">الوزن</option><option value="source">المصدر</option><option value="dictionary">المعجم</option><option value="evidence">الشاهد</option><option value="context">السياق</option></select></div>
@@ -3365,7 +3419,7 @@
           </button>
         </div>
         <h2 class="view-title" id="queryBuilderTitle">منشئ الاستعلامات</h2>
-        <p class="view-sub">ركّب استعلامًا معقدًا بمجموعات «و/أو» متداخلة ونفي على الشرط أو المجموعة، فوق سجلات البحث المتقدم المسجلة نفسها — مثال: نوع الجذر ثلاثي «و» الوزن فاعل «و» الحقل الدلالي الحركة والانتقال. العدد الكلي دقيق والترتيب حتمي معلن والتصفح يستوعب الكل بلا إسقاط صامت، وكل نتيجة بمصدرها، وحالة الاستعلام في هاش الرابط قابلة للمشاركة. الاستعلام الفارغ أو غير الصالح خطأ معلن لا نتيجة، والفارغ الصادق صفر بلا نتيجة مولّدة</p>
+        <p class="view-sub">ركّب استعلامًا معقدًا بمجموعات «و/أو» متداخلة ونفي على الشرط أو المجموعة، فوق سجلات البحث المتقدم المسجلة نفسها…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>ركّب استعلامًا معقدًا بمجموعات «و/أو» متداخلة ونفي على الشرط أو المجموعة، فوق سجلات البحث المتقدم المسجلة نفسها — مثال: نوع الجذر ثلاثي «و» الوزن فاعل «و» الحقل الدلالي الحركة والانتقال. العدد الكلي دقيق والترتيب حتمي معلن والتصفح يستوعب الكل بلا إسقاط صامت، وكل نتيجة بمصدرها، وحالة الاستعلام في هاش الرابط قابلة للمشاركة. الاستعلام الفارغ أو غير الصالح خطأ معلن لا نتيجة، والفارغ الصادق صفر بلا نتيجة مولّدة</p></details>
         <div id="queryBuilderRoot"></div>
         <div class="analyzer-actions">
           <button type="button" class="download-btn" id="queryBuilderRunBtn">نفّذ الاستعلام</button>
@@ -3386,7 +3440,7 @@
           </button>
         </div>
         <h2 class="view-title" id="zeroResultTitle">صفر النتائج واكتشاف البيانات المفقودة</h2>
-        <p class="view-sub">كل بحث بلا نتيجة يدخل اكتشاف البيانات المفقودة: سبب مصنف بقاعدة معلنة — كلمة غير معروفة أو جذر أو كلمة أو معنى أو مصدر مفقود أو نوع شاهد غير مدعوم بعد أو معايير أضيق من البيانات — واقتراحات من سجلات مسجلة فقط ومسارات استرداد، وسجل اكتشاف محلي على جهازك فقط قابل للتصدير والمسح، بلا إرسال وبلا نتيجة مولّدة. الاستعلام الفارغ أو غير الصالح خطأ معلن مستقل، لا صفر نتيجة</p>
+        <p class="view-sub">كل بحث بلا نتيجة يدخل اكتشاف البيانات المفقودة: سبب مصنف بقاعدة معلنة — كلمة غير معروفة أو جذر أو كلمة أو معنى أو مصدر مفقود أو نوع شاهد غير مدعوم بعد أو معايير أضيق من البيانات…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>كل بحث بلا نتيجة يدخل اكتشاف البيانات المفقودة: سبب مصنف بقاعدة معلنة — كلمة غير معروفة أو جذر أو كلمة أو معنى أو مصدر مفقود أو نوع شاهد غير مدعوم بعد أو معايير أضيق من البيانات — واقتراحات من سجلات مسجلة فقط ومسارات استرداد، وسجل اكتشاف محلي على جهازك فقط قابل للتصدير والمسح، بلا إرسال وبلا نتيجة مولّدة. الاستعلام الفارغ أو غير الصالح خطأ معلن مستقل، لا صفر نتيجة</p></details>
         <input class="analyzer-input" id="zeroResultInput" type="search" placeholder="جرّب كلمة — مثال: كمبيوتر" aria-label="كلمة لفحص صفر النتائج">
         <div class="analyzer-actions">
           <button type="button" class="download-btn" id="zeroResultRunBtn">افحص الكلمة</button>
@@ -3407,7 +3461,7 @@
           </button>
         </div>
         <h2 class="view-title" id="knowledgeGraphTitle">الرسم المعرفي</h2>
-        <p class="view-sub">مستكشف رسم معرفي فوق كيانات مسجلة فقط: جذر وكلمة ولمّة ووزن وحس ومعنى ومصدر وكتاب وشاهد وآية وحقل دلالي وجذر مرتبط، بحواف مكتوبة النوع من سجلاتها وبلا علاقة مخترعة. اعرض جوار جذر أو كلمة بمرشحات الحواف، أو مسارًا بين جذرين عبر العلاقات المسجلة أو الحقول التحريرية المشتركة أو الأوزان القانونية المشتركة؛ الحقل المشترك ليس ترادفًا والوزن المشترك ليس صلة دلالية، واللا مسار يُقال صراحة</p>
+        <p class="view-sub">مستكشف رسم معرفي فوق كيانات مسجلة فقط: جذر وكلمة ولمّة ووزن وحس ومعنى ومصدر وكتاب وشاهد وآية وحقل دلالي وجذر مرتبط، بحواف مكتوبة النوع من سجلاتها وبلا علاقة مخترعة…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>مستكشف رسم معرفي فوق كيانات مسجلة فقط: جذر وكلمة ولمّة ووزن وحس ومعنى ومصدر وكتاب وشاهد وآية وحقل دلالي وجذر مرتبط، بحواف مكتوبة النوع من سجلاتها وبلا علاقة مخترعة. اعرض جوار جذر أو كلمة بمرشحات الحواف، أو مسارًا بين جذرين عبر العلاقات المسجلة أو الحقول التحريرية المشتركة أو الأوزان القانونية المشتركة؛ الحقل المشترك ليس ترادفًا والوزن المشترك ليس صلة دلالية، واللا مسار يُقال صراحة</p></details>
         <input class="analyzer-input" id="knowledgeGraphInput" type="search" placeholder="جذر أو كلمة — مثال: ك-ت-ب أو كتاب" aria-label="جذر أو كلمة لاستكشاف الرسم المعرفي">
         <div class="analyzer-actions" id="knowledgeGraphFilters" aria-label="مرشحات حواف الجوار">
           <label><input type="checkbox" value="lemmas" checked> اللمّات</label>
@@ -3452,7 +3506,7 @@
           </button>
         </div>
         <h2 class="view-title" id="workspaceTitle">مساحة البحث العلمي</h2>
-        <p class="view-sub">مجموعات ومجلدات وجذور وكلمات وآيات وبحوث ومصادر محفوظة وملاحظات وتظليلات وأسئلة بحث واستشهادات ودفتر عابر للكتب وسجل محلي — كلها على جهازك فقط في هذا المتصفح، بلا حسابات ولا خادم ولا مزامنة وهمية. النقل بتصدير واستيراد JSON أو رابط مجموعة واحدة، ولا مصدر أو استشهاد أو طبعة أو صفحة تُخترع</p>
+        <p class="view-sub">مجموعات ومجلدات وجذور وكلمات وآيات وبحوث ومصادر محفوظة وملاحظات وتظليلات وأسئلة بحث واستشهادات ودفتر عابر للكتب وسجل محلي…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>مجموعات ومجلدات وجذور وكلمات وآيات وبحوث ومصادر محفوظة وملاحظات وتظليلات وأسئلة بحث واستشهادات ودفتر عابر للكتب وسجل محلي — كلها على جهازك فقط في هذا المتصفح، بلا حسابات ولا خادم ولا مزامنة وهمية. النقل بتصدير واستيراد JSON أو رابط مجموعة واحدة، ولا مصدر أو استشهاد أو طبعة أو صفحة تُخترع</p></details>
         <p class="analyzer-status" id="workspaceStatus" hidden aria-live="polite">جارٍ تحميل سجل مساحة البحث…</p>
         <p class="analyzer-error" id="workspaceError" hidden aria-live="polite"></p>
         <div id="workspacePending"></div>
@@ -3538,7 +3592,7 @@
           </button>
         </div>
         <h2 class="view-title" id="academicExportTitle">التصدير الأكاديمي</h2>
-        <p class="view-sub">استشهادات وقائمة مراجع وحواشٍ عربية RTL بـUTF-8 للجذور والكلمات والكتب المعجمية والآيات وعناصر مساحة البحث — بصيغ PDF بطباعة المتصفح وDOCX وTXT وCSV وJSON وBibTeX وRIS وCSL-JSON واستشهاد عربي نصي. الحقول مسجلة فقط؛ الطبعة والمجلد والصفحة وسنة النشر غير المسجلة تظهر «غير مسجل» ولا تُخترع</p>
+        <p class="view-sub">استشهادات وقائمة مراجع وحواشٍ عربية RTL بـUTF-8 للجذور والكلمات والكتب المعجمية والآيات وعناصر مساحة البحث…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>استشهادات وقائمة مراجع وحواشٍ عربية RTL بـUTF-8 للجذور والكلمات والكتب المعجمية والآيات وعناصر مساحة البحث — بصيغ PDF بطباعة المتصفح وDOCX وTXT وCSV وJSON وBibTeX وRIS وCSL-JSON واستشهاد عربي نصي. الحقول مسجلة فقط؛ الطبعة والمجلد والصفحة وسنة النشر غير المسجلة تظهر «غير مسجل» ولا تُخترع</p></details>
         <p class="analyzer-status" id="academicExportStatus" hidden aria-live="polite">جارٍ تحميل سجل التصدير الأكاديمي…</p>
         <p class="analyzer-error" id="academicExportError" hidden aria-live="polite"></p>
         <div class="corpus-panel">
@@ -3575,7 +3629,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="assistantTitle">المساعد المؤسس على البيانات</h2>
-        <p class="view-sub">استرجاع قالبي غير توليدي من سجلات أرومة فقط — لا نموذج ذكاء اصطناعي ولا مفتاح ولا خادم. كل ادعاء بمصدر ودليل وثقة منهجية وتصنيف: حقيقة موثقة أو تفسير مبني على مصدر أو UNKNOWN؛ الاستدلال التوليدي صفر، والغياب «لا دليل مسجل»</p>
+        <p class="view-sub">استرجاع قالبي غير توليدي من سجلات أرومة فقط — لا نموذج ذكاء اصطناعي ولا مفتاح ولا خادم. كل ادعاء بمصدر ودليل وثقة منهجية وتصنيف: حقيقة موثقة أو تفسير مبني على مصدر أو UNKNOWN…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>استرجاع قالبي غير توليدي من سجلات أرومة فقط — لا نموذج ذكاء اصطناعي ولا مفتاح ولا خادم. كل ادعاء بمصدر ودليل وثقة منهجية وتصنيف: حقيقة موثقة أو تفسير مبني على مصدر أو UNKNOWN؛ الاستدلال التوليدي صفر، والغياب «لا دليل مسجل»</p></details>
         <p class="analyzer-status" id="assistantStatus" hidden aria-live="polite">جارٍ تحميل سجل المساعد…</p>
         <p class="analyzer-error" id="assistantError" hidden aria-live="polite"></p>
         <div class="corpus-panel"><h3 class="corpus-panel-title">اسأل من البيانات المسجلة</h3>
@@ -3594,7 +3648,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="antiHallucinationTitle">منع الهلوسة والتحقق من الادعاءات</h2>
-        <p class="view-sub">ممنوع اختراع جذر أو معنى أو مصدر أو استشهاد أو آية أو حديث أو صفحة أو تكرار. كل ادعاء منظم يُفحص ضد طبقات أرومة المسجلة فقط، وعند غياب البيانات: UNKNOWN / INSUFFICIENT EVIDENCE — «لا دليل مسجل». لا نموذج توليدي ولا خادم</p>
+        <p class="view-sub">ممنوع اختراع جذر أو معنى أو مصدر أو استشهاد أو آية أو حديث أو صفحة أو تكرار. كل ادعاء منظم يُفحص ضد طبقات أرومة المسجلة فقط، وعند غياب البيانات: UNKNOWN / INSUFFICIENT EVIDENCE…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>ممنوع اختراع جذر أو معنى أو مصدر أو استشهاد أو آية أو حديث أو صفحة أو تكرار. كل ادعاء منظم يُفحص ضد طبقات أرومة المسجلة فقط، وعند غياب البيانات: UNKNOWN / INSUFFICIENT EVIDENCE — «لا دليل مسجل». لا نموذج توليدي ولا خادم</p></details>
         <p class="analyzer-status" id="antiHallucinationStatus" hidden aria-live="polite">جارٍ تحميل سجل منع الهلوسة…</p>
         <p class="analyzer-error" id="antiHallucinationError" hidden aria-live="polite"></p>
         <div class="corpus-panel"><h3 class="corpus-panel-title">تحقق من ادعاء منظم</h3>
@@ -3615,7 +3669,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="rootCompletenessTitle">اكتمال الجذور</h2>
-        <p class="view-sub">درجة حقيقية لكل جذر من طبقات مسجلة فقط: عشرة أبعاد (الهوية والمصدر والمعاني والكلمات والأوزان والصرف والشواهد والعلاقات والتاريخ والسياق) × 10، كل بعد بعدّ مسجل وقاعدة معلنة وشرح للنتيجة. المقام اتحاد المصادر المعتمدة المسماة، لا «كل جذور العربية» بإطلاق، والنقص فجوة في قائمة أولويات لا معنى مخترع</p>
+        <p class="view-sub">درجة حقيقية لكل جذر من طبقات مسجلة فقط: عشرة أبعاد (الهوية والمصدر والمعاني والكلمات والأوزان والصرف والشواهد والعلاقات والتاريخ والسياق) × 10…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>درجة حقيقية لكل جذر من طبقات مسجلة فقط: عشرة أبعاد (الهوية والمصدر والمعاني والكلمات والأوزان والصرف والشواهد والعلاقات والتاريخ والسياق) × 10، كل بعد بعدّ مسجل وقاعدة معلنة وشرح للنتيجة. المقام اتحاد المصادر المعتمدة المسماة، لا «كل جذور العربية» بإطلاق، والنقص فجوة في قائمة أولويات لا معنى مخترع</p></details>
         <p class="analyzer-status" id="rootCompletenessStatus" hidden aria-live="polite">جارٍ تحميل سجل اكتمال الجذور…</p>
         <p class="analyzer-error" id="rootCompletenessError" hidden aria-live="polite"></p>
         <div class="corpus-panel"><h3 class="corpus-panel-title">درجة جذر بعينه وشرحها</h3>
@@ -3634,7 +3688,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="dataQualityTitle">جودة البيانات</h2>
-        <p class="view-sub">قواعد تحقق عبر كل الطبقات المسجلة بفحص كامل المجموعة، ودرجات جودة بستة أبعاد (الدقة والاكتمال والمصدر والاتساق والتحقق والنزاع) لكل طبقة من عدّ مقيس فقط، ومشاكل بخطورتها وعيناتها الحقيقية في قائمة انتظار موثقة — لا إخفاء خلاف ولا بيانات مخترعة</p>
+        <p class="view-sub">قواعد تحقق عبر كل الطبقات المسجلة بفحص كامل المجموعة، ودرجات جودة بستة أبعاد (الدقة والاكتمال والمصدر والاتساق والتحقق والنزاع) لكل طبقة من عدّ مقيس فقط…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>قواعد تحقق عبر كل الطبقات المسجلة بفحص كامل المجموعة، ودرجات جودة بستة أبعاد (الدقة والاكتمال والمصدر والاتساق والتحقق والنزاع) لكل طبقة من عدّ مقيس فقط، ومشاكل بخطورتها وعيناتها الحقيقية في قائمة انتظار موثقة — لا إخفاء خلاف ولا بيانات مخترعة</p></details>
         <p class="analyzer-status" id="dataQualityStatus" hidden aria-live="polite">جارٍ تحميل سجل جودة البيانات…</p>
         <p class="analyzer-error" id="dataQualityError" hidden aria-live="polite"></p>
         <div class="corpus-panel"><h3 class="corpus-panel-title">تصفية المشاكل بالخطورة</h3>
@@ -3659,7 +3713,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="humanReviewTitle">المراجعة البشرية</h2>
-        <p class="view-sub">قائمة انتظار من عناصر مسجلة فقط: حسوس مسودة وخلافات معجمية بطرفيها وجذور عارية ومشاكل جودة، بحالات ست وأولوية ومصدر. القرار بشري محلي على جهازك فقط باسم مراجع وتاريخ تدخلهما بنفسك، قابل للتصدير والاستيراد، ولا يغيّر أي بيانات منشورة — لا حساب ولا خادم ولا مراجع مخترع</p>
+        <p class="view-sub">قائمة انتظار من عناصر مسجلة فقط: حسوس مسودة وخلافات معجمية بطرفيها وجذور عارية ومشاكل جودة، بحالات ست وأولوية ومصدر…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>قائمة انتظار من عناصر مسجلة فقط: حسوس مسودة وخلافات معجمية بطرفيها وجذور عارية ومشاكل جودة، بحالات ست وأولوية ومصدر. القرار بشري محلي على جهازك فقط باسم مراجع وتاريخ تدخلهما بنفسك، قابل للتصدير والاستيراد، ولا يغيّر أي بيانات منشورة — لا حساب ولا خادم ولا مراجع مخترع</p></details>
         <p class="analyzer-status" id="humanReviewStatus" hidden aria-live="polite">جارٍ تحميل قائمة المراجعة…</p>
         <p class="analyzer-error" id="humanReviewError" hidden aria-live="polite"></p>
         <div class="corpus-panel"><h3 class="corpus-panel-title">المراجع والتصفية</h3>
@@ -3755,7 +3809,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="versionedDataTitle">البيانات المُصدَّرة</h2>
-        <p class="view-sub">بيان نسخة مجموعة البيانات: كل طبقة بنسختها وبصمة محتواها وعدّاتها ومصدرها وطريق رجوعها، وسجل تغيير بقيمة قبل وقيمة بعد وتاريخ ومصدر وسبب وفاعل — البيان يكشف الاختلاف والرجوع يحتاج ملفات النسخة الاحتياطية</p>
+        <p class="view-sub">بيان نسخة مجموعة البيانات: كل طبقة بنسختها وبصمة محتواها وعدّاتها ومصدرها وطريق رجوعها، وسجل تغيير بقيمة قبل وقيمة بعد وتاريخ ومصدر وسبب وفاعل…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>بيان نسخة مجموعة البيانات: كل طبقة بنسختها وبصمة محتواها وعدّاتها ومصدرها وطريق رجوعها، وسجل تغيير بقيمة قبل وقيمة بعد وتاريخ ومصدر وسبب وفاعل — البيان يكشف الاختلاف والرجوع يحتاج ملفات النسخة الاحتياطية</p></details>
         <p class="analyzer-status" id="versionedDataStatus" hidden aria-live="polite">جارٍ تحميل بيان الإصدارات…</p>
         <p class="analyzer-error" id="versionedDataError" hidden aria-live="polite"></p>
         <div class="corpus-panel"><h3 class="corpus-panel-title">تصفية الطبقات وتصدير البيان</h3>
@@ -3802,7 +3856,7 @@
               <option value="">كل الحالات</option>
               <option value="resolved">مكتملة النسب</option>
               <option value="gaps">بها فجوات صريحة</option>
-              <option value="published-live-v80">منشورة حية</option>
+              <option value="published-live">منشورة حية</option>
               <option value="held-local-no-publish">محتجزة محليًا</option>
               <option value="raw-never-published">خام لا يُنشر</option>
             </select>
@@ -3819,7 +3873,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="adminCenterTitle">مركز الإدارة</h2>
-        <p class="view-sub">لوحة محلية على هذا الجهاز فقط تجمع حالة الجذور والكلمات والمصادر والمعاجم والمراجعات والتعارضات والفجوات والإصدارات والنسب والجودة والصحة — بلا خادم ولا حسابات ولا تسجيل دخول، وأفعالها إعدادات وسجل وتصدير فقط لا تغيّر البيانات المنشورة</p>
+        <p class="view-sub">لوحة محلية على هذا الجهاز فقط تجمع حالة الجذور والكلمات والمصادر والمعاجم والمراجعات والتعارضات والفجوات والإصدارات والنسب والجودة والصحة…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>لوحة محلية على هذا الجهاز فقط تجمع حالة الجذور والكلمات والمصادر والمعاجم والمراجعات والتعارضات والفجوات والإصدارات والنسب والجودة والصحة — بلا خادم ولا حسابات ولا تسجيل دخول، وأفعالها إعدادات وسجل وتصدير فقط لا تغيّر البيانات المنشورة</p></details>
         <p class="analyzer-status" id="adminCenterStatus" hidden aria-live="polite">جارٍ تحميل مركز الإدارة…</p>
         <p class="analyzer-error" id="adminCenterError" hidden aria-live="polite"></p>
         <div class="corpus-panel"><h3 class="corpus-panel-title">إعدادات محلية وسجل تدقيق</h3>
@@ -3874,7 +3928,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="dataRepairTitle">إصلاح البيانات — مركز الإصلاح</h2>
-        <p class="view-sub">كشف التكرار والعلاقات المكسورة واليتامى والمصادر المفقودة والسجلات الفاسدة بمسح فعلي، واقتراح إصلاح لكل مشكلة بسببها الجذري وفرقها التجريبي ورجوعها — لا يُطبق على البيانات المنشورة إلا إصلاح مثبت آمن، والباقي في الانتظار بسبب معلن</p>
+        <p class="view-sub">كشف التكرار والعلاقات المكسورة واليتامى والمصادر المفقودة والسجلات الفاسدة بمسح فعلي، واقتراح إصلاح لكل مشكلة بسببها الجذري وفرقها التجريبي ورجوعها…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>كشف التكرار والعلاقات المكسورة واليتامى والمصادر المفقودة والسجلات الفاسدة بمسح فعلي، واقتراح إصلاح لكل مشكلة بسببها الجذري وفرقها التجريبي ورجوعها — لا يُطبق على البيانات المنشورة إلا إصلاح مثبت آمن، والباقي في الانتظار بسبب معلن</p></details>
         <p class="analyzer-status" id="dataRepairStatus" hidden aria-live="polite">جارٍ تحميل مركز الإصلاح…</p>
         <p class="analyzer-error" id="dataRepairError" hidden aria-live="polite"></p>
         <div class="corpus-panel"><h3 class="corpus-panel-title">تصفية الاقتراحات وقرارات محلية</h3>
@@ -3908,7 +3962,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="backupRestoreTitle">النسخ الاحتياطي والاستعادة — مركز النسخ</h2>
-        <p class="view-sub">بيان لقطة محلية كاملة ببصمة SHA256 لكل ملف وبصمة جذر للبيان، ونسخ مُصدَّرة، وتصدير واستيراد بياناتك المحلية (مساحة البحث والمراجعة والإعدادات والسجلات) بمعاينة وتحقق ومجموع فحص ورجوع — على هذا الجهاز فقط، بلا خادم ولا حسابات، ولا استعادة تُكتب قبل المعاينة</p>
+        <p class="view-sub">بيان لقطة محلية كاملة ببصمة SHA256 لكل ملف وبصمة جذر للبيان، ونسخ مُصدَّرة…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>بيان لقطة محلية كاملة ببصمة SHA256 لكل ملف وبصمة جذر للبيان، ونسخ مُصدَّرة، وتصدير واستيراد بياناتك المحلية (مساحة البحث والمراجعة والإعدادات والسجلات) بمعاينة وتحقق ومجموع فحص ورجوع — على هذا الجهاز فقط، بلا خادم ولا حسابات، ولا استعادة تُكتب قبل المعاينة</p></details>
         <p class="analyzer-status" id="backupRestoreStatus" hidden aria-live="polite">جارٍ تحميل مركز النسخ الاحتياطي…</p>
         <p class="analyzer-error" id="backupRestoreError" hidden aria-live="polite"></p>
         <div class="corpus-panel"><h3 class="corpus-panel-title">بيانات المستخدم المحلية</h3>
@@ -3933,7 +3987,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="dashboardTitle">لوحة المؤشرات — أرقام حقيقية</h2>
-        <p class="view-sub">أرقام حقيقية مجمعة من طبقات أرومة المسجلة: الجذور والكلمات واللمّات والمعاني والمصادر والأدلة والأوزان والتغطية والاكتمال والتعارضات والمراجعات المعلقة — كل مؤشر بمصدره وتاريخ قياس طبقته حيث سُجل، ورسوم أشرطة محسوبة من القيم المسجلة نفسها، بلا رقم مخترع ولا بيانات استخدام</p>
+        <p class="view-sub">أرقام حقيقية مجمعة من طبقات أرومة المسجلة: الجذور والكلمات واللمّات والمعاني والمصادر والأدلة والأوزان والتغطية والاكتمال والتعارضات والمراجعات المعلقة…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>أرقام حقيقية مجمعة من طبقات أرومة المسجلة: الجذور والكلمات واللمّات والمعاني والمصادر والأدلة والأوزان والتغطية والاكتمال والتعارضات والمراجعات المعلقة — كل مؤشر بمصدره وتاريخ قياس طبقته حيث سُجل، ورسوم أشرطة محسوبة من القيم المسجلة نفسها، بلا رقم مخترع ولا بيانات استخدام</p></details>
         <p class="analyzer-status" id="dashboardStatus" hidden aria-live="polite">جارٍ تحميل لوحة المؤشرات…</p>
         <p class="analyzer-error" id="dashboardError" hidden aria-live="polite"></p>
         <div class="corpus-panel"><h3 class="corpus-panel-title">تصفية المجموعة</h3>
@@ -3959,7 +4013,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="offlineTitle">العمل دون اتصال</h2>
-        <p class="view-sub">دون اتصال جزئي صادق: الأساسيات محفوظة مسبقًا بحجم مقيس، والطبقات الكسولة تُخزَّن بعد أول استعمال أو بحزم اختيارية تطلبها بنفسك وبأحجام معلنة قبل التنزيل — لا ادعاء أن التطبيق كامل دون اتصال، ولا مزامنة ولا حساب</p>
+        <p class="view-sub">دون اتصال جزئي صادق: الأساسيات محفوظة مسبقًا بحجم مقيس، والطبقات الكسولة تُخزَّن بعد أول استعمال أو بحزم اختيارية تطلبها بنفسك وبأحجام معلنة قبل التنزيل…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>دون اتصال جزئي صادق: الأساسيات محفوظة مسبقًا بحجم مقيس، والطبقات الكسولة تُخزَّن بعد أول استعمال أو بحزم اختيارية تطلبها بنفسك وبأحجام معلنة قبل التنزيل — لا ادعاء أن التطبيق كامل دون اتصال، ولا مزامنة ولا حساب</p></details>
         <p class="analyzer-status" id="offlineStatus" hidden aria-live="polite">جارٍ تحميل سجل دون اتصال…</p>
         <p class="analyzer-error" id="offlineError" hidden aria-live="polite"></p>
         <div id="offlineResult"></div><div id="offlineStats"></div>
@@ -3979,7 +4033,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="benchmarkDatasetTitle">بيانات القياس المرجعي</h2>
-        <p class="view-sub">مجموعات اختبار ذهبية من البيانات المسجلة فقط في عشر فئات — شائعة ونادرة وملتبسة ومعتلة ومهموزة ومضعفة وكلاسيكية وحديثة وصعبة ومتغيرات إملائية — بتقسيمات معلنة وحزام تسجيل، والحديثة صفر صريح بلا مدونة مرخصة</p>
+        <p class="view-sub">مجموعات اختبار ذهبية من البيانات المسجلة فقط في عشر فئات — شائعة ونادرة وملتبسة ومعتلة ومهموزة ومضعفة وكلاسيكية وحديثة وصعبة ومتغيرات إملائية…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>مجموعات اختبار ذهبية من البيانات المسجلة فقط في عشر فئات — شائعة ونادرة وملتبسة ومعتلة ومهموزة ومضعفة وكلاسيكية وحديثة وصعبة ومتغيرات إملائية — بتقسيمات معلنة وحزام تسجيل، والحديثة صفر صريح بلا مدونة مرخصة</p></details>
         <p class="analyzer-status" id="benchmarkDatasetStatus" hidden aria-live="polite">جارٍ تحميل بيانات القياس…</p>
         <p class="analyzer-error" id="benchmarkDatasetError" hidden aria-live="polite"></p>
         <button type="button" class="download-btn" id="benchmarkDatasetExportBtn">تصدير مجموعة الاختبار JSON</button>
@@ -3990,7 +4044,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="adversarialTitle">الاختبارات العدائية</h2>
-        <p class="view-sub">حالات هجوم مقيسة على البيانات والكود المسجلين: جذور ملتبسة وكلمات مجهولة وافتراضات خاطئة ومصادر متعارضة وصيغ مولّدة وجذور ورسوم متشابهة ومدخلات مشوهة وحقن وضخامة وفراغ ويونيكود وادعاءات مخترعة وهجمات استيراد — كل حالة بسلوك صادق متوقع ونتيجة مقيسة ناجحة أو فاشلة بلا تجميل</p>
+        <p class="view-sub">حالات هجوم مقيسة على البيانات والكود المسجلين: جذور ملتبسة وكلمات مجهولة وافتراضات خاطئة ومصادر متعارضة وصيغ مولّدة وجذور ورسوم متشابهة ومدخلات مشوهة وحقن وضخامة وفراغ ويونيكود واد…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>حالات هجوم مقيسة على البيانات والكود المسجلين: جذور ملتبسة وكلمات مجهولة وافتراضات خاطئة ومصادر متعارضة وصيغ مولّدة وجذور ورسوم متشابهة ومدخلات مشوهة وحقن وضخامة وفراغ ويونيكود وادعاءات مخترعة وهجمات استيراد — كل حالة بسلوك صادق متوقع ونتيجة مقيسة ناجحة أو فاشلة بلا تجميل</p></details>
         <p class="analyzer-status" id="adversarialStatus" hidden aria-live="polite">جارٍ تحميل الاختبارات العدائية…</p>
         <p class="analyzer-error" id="adversarialError" hidden aria-live="polite"></p>
         <div id="adversarialResult"></div><div id="adversarialStats"></div>
@@ -4000,7 +4054,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="automatedTestingTitle">الاختبارات الآلية</h2>
-        <p class="view-sub">مشغّل واحد محلي يشغّل كل أجنحة الاختبار والمدقق والتغطية الرسمية بترتيب حتمي، ويعيد تشغيل الفاشل مرة لكشف التذبذب بلا إخفاء، ويكتب تقرير JSON — جرد الأجنحة مصنفًا بأنواع الاختبار ومقيسًا من ملفاتها، بلا خادم ولا حساب</p>
+        <p class="view-sub">مشغّل واحد محلي يشغّل كل أجنحة الاختبار والمدقق والتغطية الرسمية بترتيب حتمي، ويعيد تشغيل الفاشل مرة لكشف التذبذب بلا إخفاء، ويكتب تقرير JSON…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>مشغّل واحد محلي يشغّل كل أجنحة الاختبار والمدقق والتغطية الرسمية بترتيب حتمي، ويعيد تشغيل الفاشل مرة لكشف التذبذب بلا إخفاء، ويكتب تقرير JSON — جرد الأجنحة مصنفًا بأنواع الاختبار ومقيسًا من ملفاتها، بلا خادم ولا حساب</p></details>
         <p class="analyzer-status" id="automatedTestingStatus" hidden aria-live="polite">جارٍ تحميل الاختبارات الآلية…</p>
         <p class="analyzer-error" id="automatedTestingError" hidden aria-live="polite"></p>
         <div id="automatedTestingResult"></div><div id="automatedTestingStats"></div>
@@ -4010,7 +4064,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="regressionTitle">اختبار الانحدار</h2>
-        <p class="view-sub">خطوط أساس ذهبية مقيسة من البيانات والكود مقابل النسخة الحية: كل ميزة جديدة يجب ألا تكسر القديمة — جذور وسجلات ومصحف حرفي وتغطية وذهب وضوابط، والانحراف الوحيد المعلن هو الطبقات المحتجزة بلا نشر</p>
+        <p class="view-sub">خطوط أساس ذهبية مقيسة من البيانات والكود مقابل النسخة الحية: كل ميزة جديدة يجب ألا تكسر القديمة…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>خطوط أساس ذهبية مقيسة من البيانات والكود مقابل النسخة الحية: كل ميزة جديدة يجب ألا تكسر القديمة — جذور وسجلات ومصحف حرفي وتغطية وذهب وضوابط، والانحراف الوحيد المعلن هو الطبقات المحتجزة بلا نشر</p></details>
         <p class="analyzer-status" id="regressionStatus" hidden aria-live="polite">جارٍ تحميل اختبار الانحدار…</p>
         <p class="analyzer-error" id="regressionError" hidden aria-live="polite"></p>
         <div id="regressionResult"></div><div id="regressionStats"></div>
@@ -4020,7 +4074,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="systemTestTitle">اختبار النظام الكامل</h2>
-        <p class="view-sub">رحلة كاملة من فتح المنصة إلى الأداء في 18 خطوة مقيسة من الكود والبيانات: بحث وجذر وكلمات وتحليل ووزن واشتقاق ومعانٍ ومعاجم وشواهد وخريطة دلالية ورسم معرفة وحفظ ومجموعة وتصدير وجوال وإمكانية وصول وأداء — كل خطوة بدليلها المقيس، والفحص البصري الفعلي على هاتفك</p>
+        <p class="view-sub">رحلة كاملة من فتح المنصة إلى الأداء في 18 خطوة مقيسة من الكود والبيانات: بحث وجذر وكلمات وتحليل ووزن واشتقاق ومعانٍ ومعاجم وشواهد وخريطة دلالية ورسم معرفة وحفظ ومجموعة وتصدير وجوال…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>رحلة كاملة من فتح المنصة إلى الأداء في 18 خطوة مقيسة من الكود والبيانات: بحث وجذر وكلمات وتحليل ووزن واشتقاق ومعانٍ ومعاجم وشواهد وخريطة دلالية ورسم معرفة وحفظ ومجموعة وتصدير وجوال وإمكانية وصول وأداء — كل خطوة بدليلها المقيس، والفحص البصري الفعلي على هاتفك</p></details>
         <p class="analyzer-status" id="systemTestStatus" hidden aria-live="polite">جارٍ تحميل اختبار النظام الكامل…</p>
         <p class="analyzer-error" id="systemTestError" hidden aria-live="polite"></p>
         <div id="systemTestResult"></div><div id="systemTestStats"></div>
@@ -4030,7 +4084,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="finalRebuildTitle">إعادة بناء البيانات النهائية</h2>
-        <p class="view-sub">إعادة بناء كل الطبقات المشتقة من مصادرها في شجرة معزولة ومقارنتها بالحالية ملفًا ملفًا: فهارس وعلاقات ودرجات وسلامة وتكرار ويتيم وتغطية — المطابق لا يُمسّ، والمختلف يُصنّف ويُعلن، ولا يُطبّق إلا المثبت</p>
+        <p class="view-sub">إعادة بناء كل الطبقات المشتقة من مصادرها في شجرة معزولة ومقارنتها بالحالية ملفًا ملفًا: فهارس وعلاقات ودرجات وسلامة وتكرار ويتيم وتغطية…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>إعادة بناء كل الطبقات المشتقة من مصادرها في شجرة معزولة ومقارنتها بالحالية ملفًا ملفًا: فهارس وعلاقات ودرجات وسلامة وتكرار ويتيم وتغطية — المطابق لا يُمسّ، والمختلف يُصنّف ويُعلن، ولا يُطبّق إلا المثبت</p></details>
         <p class="analyzer-status" id="finalRebuildStatus" hidden aria-live="polite">جارٍ تحميل إعادة البناء النهائية…</p>
         <p class="analyzer-error" id="finalRebuildError" hidden aria-live="polite"></p>
         <div id="finalRebuildResult"></div><div id="finalRebuildStats"></div>
@@ -4040,7 +4094,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="finalRootAuditTitle">تدقيق الجذور النهائي</h2>
-        <p class="view-sub">إعادة تدقيق نهائية لكل جذر من البيانات المسجلة وبوابات الاكتشاف والتوسع: قبل التوسع والمكتشف والمضاف والمكرر والمرفوض والمتنازع والموثق والنهائي — كل رقم بعدّه ومصدره، ولا فجوة تُملأ بلا مصدر معتمد مراجع</p>
+        <p class="view-sub">إعادة تدقيق نهائية لكل جذر من البيانات المسجلة وبوابات الاكتشاف والتوسع: قبل التوسع والمكتشف والمضاف والمكرر والمرفوض والمتنازع والموثق والنهائي…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>إعادة تدقيق نهائية لكل جذر من البيانات المسجلة وبوابات الاكتشاف والتوسع: قبل التوسع والمكتشف والمضاف والمكرر والمرفوض والمتنازع والموثق والنهائي — كل رقم بعدّه ومصدره، ولا فجوة تُملأ بلا مصدر معتمد مراجع</p></details>
         <p class="analyzer-status" id="finalRootAuditStatus" hidden aria-live="polite">جارٍ تحميل تدقيق الجذور النهائي…</p>
         <p class="analyzer-error" id="finalRootAuditError" hidden aria-live="polite"></p>
         <div id="finalRootAuditResult"></div><div id="finalRootAuditStats"></div>
@@ -4050,7 +4104,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="finalCodeAuditTitle">تدقيق الكود النهائي</h2>
-        <p class="view-sub">مراجعة أخيرة مقيسة لبنية البرنامج: المعمارية والمكونات والخدمات وطبقة البيانات وواجهة البيانات والأدوات والأنواع والاختبارات — كود ميت وتكرار وتعقيد ومعالجة أخطاء بالأرقام، ولا إصلاح إلا المثبت</p>
+        <p class="view-sub">مراجعة أخيرة مقيسة لبنية البرنامج: المعمارية والمكونات والخدمات وطبقة البيانات وواجهة البيانات والأدوات والأنواع والاختبارات…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>مراجعة أخيرة مقيسة لبنية البرنامج: المعمارية والمكونات والخدمات وطبقة البيانات وواجهة البيانات والأدوات والأنواع والاختبارات — كود ميت وتكرار وتعقيد ومعالجة أخطاء بالأرقام، ولا إصلاح إلا المثبت</p></details>
         <p class="analyzer-status" id="finalCodeAuditStatus" hidden aria-live="polite">جارٍ تحميل تدقيق الكود النهائي…</p>
         <p class="analyzer-error" id="finalCodeAuditError" hidden aria-live="polite"></p>
         <div id="finalCodeAuditResult"></div><div id="finalCodeAuditStats"></div>
@@ -4060,7 +4114,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="codeCleanupTitle">تنظيف الكود</h2>
-        <p class="view-sub">تنظيف مقيس بلا تغيير سلوك: كود ميت وتكرار واستيرادات واعتماديات غير مستخدمة وكود مؤقت وأسطر تصحيح وتسمية ومنطق متكرر — لا حذف إلا المثبت بالمسح، ثم تشغيل كل الاختبارات من جديد قبل وبعد</p>
+        <p class="view-sub">تنظيف مقيس بلا تغيير سلوك: كود ميت وتكرار واستيرادات واعتماديات غير مستخدمة وكود مؤقت وأسطر تصحيح وتسمية ومنطق متكرر…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>تنظيف مقيس بلا تغيير سلوك: كود ميت وتكرار واستيرادات واعتماديات غير مستخدمة وكود مؤقت وأسطر تصحيح وتسمية ومنطق متكرر — لا حذف إلا المثبت بالمسح، ثم تشغيل كل الاختبارات من جديد قبل وبعد</p></details>
         <p class="analyzer-status" id="codeCleanupStatus" hidden aria-live="polite">جارٍ تحميل تنظيف الكود…</p>
         <p class="analyzer-error" id="codeCleanupError" hidden aria-live="polite"></p>
         <div id="codeCleanupResult"></div><div id="codeCleanupStats"></div>
@@ -4070,7 +4124,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="documentationTitle">التوثيق الكامل</h2>
-        <p class="view-sub">وثائق البرنامج الأحد عشر محدّثة من الحقائق المسجلة فقط: README والمعمارية وقاعدة البيانات وواجهة البيانات والمصادر ونموذج البيانات والاستيراد والنسخ الاحتياطي والاستعادة والاختبار والنشر — بلا ادعاء مخترع، والغائب معلن غائبًا</p>
+        <p class="view-sub">وثائق البرنامج الأحد عشر محدّثة من الحقائق المسجلة فقط: README والمعمارية وقاعدة البيانات وواجهة البيانات والمصادر ونموذج البيانات والاستيراد والنسخ الاحتياطي والاستعادة والاختبار …</p><details class="method-note"><summary>المنهجية والحدود</summary><p>وثائق البرنامج الأحد عشر محدّثة من الحقائق المسجلة فقط: README والمعمارية وقاعدة البيانات وواجهة البيانات والمصادر ونموذج البيانات والاستيراد والنسخ الاحتياطي والاستعادة والاختبار والنشر — بلا ادعاء مخترع، والغائب معلن غائبًا</p></details>
         <p class="analyzer-status" id="documentationStatus" hidden aria-live="polite">جارٍ تحميل التوثيق الكامل…</p>
         <p class="analyzer-error" id="documentationError" hidden aria-live="polite"></p>
         <div id="documentationResult"></div><div id="documentationStats"></div>
@@ -4090,7 +4144,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="finalPerformanceTitle">فحص الأداء النهائي</h2>
-        <p class="view-sub">إعادة قياس الأداء كاملة على السطح الحالي: ميزانيات Phase 55 العشر وقياسات Phase 60 الثمانية بحدودها نفسها بلا تخفيف، وأحجام الصفحة والحفظ المسبق والطبقات الكسولة مقيسة من القرص — لا تحسين إلا الآمن المثبت، والحدود معلنة بلا ادعاء</p>
+        <p class="view-sub">إعادة قياس الأداء كاملة على السطح الحالي: ميزانيات Phase 55 العشر وقياسات Phase 60 الثمانية بحدودها نفسها بلا تخفيف، وأحجام الصفحة والحفظ المسبق والطبقات الكسولة مقيسة من القرص…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>إعادة قياس الأداء كاملة على السطح الحالي: ميزانيات Phase 55 العشر وقياسات Phase 60 الثمانية بحدودها نفسها بلا تخفيف، وأحجام الصفحة والحفظ المسبق والطبقات الكسولة مقيسة من القرص — لا تحسين إلا الآمن المثبت، والحدود معلنة بلا ادعاء</p></details>
         <p class="analyzer-status" id="finalPerformanceStatus" hidden aria-live="polite">جارٍ تحميل فحص الأداء النهائي…</p>
         <p class="analyzer-error" id="finalPerformanceError" hidden aria-live="polite"></p>
         <div id="finalPerformanceResult"></div><div id="finalPerformanceStats"></div>
@@ -4100,7 +4154,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="finalUxTitle">فحص تجربة الاستخدام النهائي</h2>
-        <p class="view-sub">مراجعة أخيرة لتجربة الاستخدام على السطح الحالي: سطح المكتب واللوحي والجوال وRTL وإمكانية الوصول والتنقل والتصميم — مقيسة بنيويًا من الكود والسجلات، ولا إصلاح إلا المثبت، والفحص البصري على هاتفك</p>
+        <p class="view-sub">مراجعة أخيرة لتجربة الاستخدام على السطح الحالي: سطح المكتب واللوحي والجوال وRTL وإمكانية الوصول والتنقل والتصميم…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>مراجعة أخيرة لتجربة الاستخدام على السطح الحالي: سطح المكتب واللوحي والجوال وRTL وإمكانية الوصول والتنقل والتصميم — مقيسة بنيويًا من الكود والسجلات، ولا إصلاح إلا المثبت، والفحص البصري على هاتفك</p></details>
         <p class="analyzer-status" id="finalUxStatus" hidden aria-live="polite">جارٍ تحميل فحص تجربة الاستخدام النهائي…</p>
         <p class="analyzer-error" id="finalUxError" hidden aria-live="polite"></p>
         <div id="finalUxResult"></div><div id="finalUxStats"></div>
@@ -4110,7 +4164,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="finalScientificTitle">الفحص العلمي النهائي</h2>
-        <p class="view-sub">مراجعة عينات أخيرة: الجذور والكلمات والمعاني والصرف والاشتقاقات والمصادر والأدلة والادعاءات التاريخية — نسبة ووسم وتعارض معلن بطرفيه واكتمال صادق بلا ملء مخترع، والمصحف حرفي وس-أ-ل بنص صاحب العمل</p>
+        <p class="view-sub">مراجعة عينات أخيرة: الجذور والكلمات والمعاني والصرف والاشتقاقات والمصادر والأدلة والادعاءات التاريخية…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>مراجعة عينات أخيرة: الجذور والكلمات والمعاني والصرف والاشتقاقات والمصادر والأدلة والادعاءات التاريخية — نسبة ووسم وتعارض معلن بطرفيه واكتمال صادق بلا ملء مخترع، والمصحف حرفي وس-أ-ل بنص صاحب العمل</p></details>
         <p class="analyzer-status" id="finalScientificStatus" hidden aria-live="polite">جارٍ تحميل الفحص العلمي النهائي…</p>
         <p class="analyzer-error" id="finalScientificError" hidden aria-live="polite"></p>
         <div id="finalScientificResult"></div><div id="finalScientificStats"></div>
@@ -4120,7 +4174,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="finalAiTitle">فحص الذكاء الاصطناعي النهائي</h2>
-        <p class="view-sub">اختبار أخير للمساعد المؤسس ومنع الهلوسة ضد المجهول والجذور الملتبسة وتعارض المصادر وغياب الأدلة والمقدمات الخاطئة — كل ادعاء بمصدر ودليل، وعند النقص يقول: «لا توجد بيانات موثقة كافية.» بلا توليد ولا نموذج خارجي</p>
+        <p class="view-sub">اختبار أخير للمساعد المؤسس ومنع الهلوسة ضد المجهول والجذور الملتبسة وتعارض المصادر وغياب الأدلة والمقدمات الخاطئة…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>اختبار أخير للمساعد المؤسس ومنع الهلوسة ضد المجهول والجذور الملتبسة وتعارض المصادر وغياب الأدلة والمقدمات الخاطئة — كل ادعاء بمصدر ودليل، وعند النقص يقول: «لا توجد بيانات موثقة كافية.» بلا توليد ولا نموذج خارجي</p></details>
         <p class="analyzer-status" id="finalAiStatus" hidden aria-live="polite">جارٍ تحميل فحص الذكاء الاصطناعي النهائي…</p>
         <p class="analyzer-error" id="finalAiError" hidden aria-live="polite"></p>
         <div id="finalAiResult"></div><div id="finalAiStats"></div>
@@ -4130,7 +4184,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="finalBenchmarkTitle">القياس المرجعي النهائي</h2>
-        <p class="view-sub">إعادة قياس مرجعي بعد الإصلاحات: أبعاد المقارنة التسعة بقيم أرومة المقيسة، ومجموعة القياس 900 عنصر بخط أساس معلن عدم استقلاله، وقياسات أداء بميزانياتها — وكل مرجع خارجي «غير مقيس» بقيمة فارغة وسبب صريح بلا رقم مخترع ولا ترتيب «الأفضل»</p>
+        <p class="view-sub">إعادة قياس مرجعي بعد الإصلاحات: أبعاد المقارنة التسعة بقيم أرومة المقيسة، ومجموعة القياس 900 عنصر بخط أساس معلن عدم استقلاله، وقياسات أداء بميزانياتها…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>إعادة قياس مرجعي بعد الإصلاحات: أبعاد المقارنة التسعة بقيم أرومة المقيسة، ومجموعة القياس 900 عنصر بخط أساس معلن عدم استقلاله، وقياسات أداء بميزانياتها — وكل مرجع خارجي «غير مقيس» بقيمة فارغة وسبب صريح بلا رقم مخترع ولا ترتيب «الأفضل»</p></details>
         <p class="analyzer-status" id="finalBenchmarkStatus" hidden aria-live="polite">جارٍ تحميل القياس المرجعي النهائي…</p>
         <p class="analyzer-error" id="finalBenchmarkError" hidden aria-live="polite"></p>
         <div id="finalBenchmarkResult"></div><div id="finalBenchmarkStats"></div>
@@ -4140,7 +4194,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="finalRegressionTitle">الانحدار الكامل النهائي</h2>
-        <p class="view-sub">تشغيل كل الاختبارات مرة أخيرة: خطوط الأساس الذهبية والمشغّل الموحّد والمدقق والتغطية الرسمية، مع انحراف محلي معلن مقابل الحي v80 — بلا فشل ولا تذبذب ولا كسر للقديم، والمصحف حرفي وس-أ-ل بنص صاحب العمل</p>
+        <p class="view-sub">تشغيل كل الاختبارات مرة أخيرة: خطوط الأساس الذهبية والمشغّل الموحّد والمدقق والتغطية الرسمية، مع انحراف محلي معلن مقابل الحي…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>تشغيل كل الاختبارات مرة أخيرة: خطوط الأساس الذهبية والمشغّل الموحّد والمدقق والتغطية الرسمية، مع انحراف محلي معلن مقابل الحي — بلا فشل ولا تذبذب ولا كسر للقديم، والمصحف حرفي وس-أ-ل بنص صاحب العمل</p></details>
         <p class="analyzer-status" id="finalRegressionStatus" hidden aria-live="polite">جارٍ تحميل الانحدار الكامل النهائي…</p>
         <p class="analyzer-error" id="finalRegressionError" hidden aria-live="polite"></p>
         <div id="finalRegressionResult"></div><div id="finalRegressionStats"></div>
@@ -4150,7 +4204,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="finalGapTitle">تحليل الفجوات النهائي</h2>
-        <p class="view-sub">ما الذي ما زال ناقصًا؟ كل فجوة معروفة مصنفة P0 حرجة وP1 مهمة جدًا وP2 مهمة وP3 تحسين، بعدّها ومصدرها المطلوب ومعيار دخولها — بلا إخفاء وبلا ملء مخترع، والحي ما زال v80 حتى تحقق صاحب العمل والنشر</p>
+        <p class="view-sub">ما الذي ما زال ناقصًا؟ كل فجوة معروفة مصنفة P0 حرجة وP1 مهمة جدًا وP2 مهمة وP3 تحسين، بعدّها ومصدرها المطلوب ومعيار دخولها — بلا إخفاء وبلا ملء مخترع</p>
         <p class="analyzer-status" id="finalGapStatus" hidden aria-live="polite">جارٍ تحميل تحليل الفجوات النهائي…</p>
         <p class="analyzer-error" id="finalGapError" hidden aria-live="polite"></p>
         <div id="finalGapResult"></div><div id="finalGapStats"></div>
@@ -4160,7 +4214,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="finalCompletenessTitle">فحص الاكتمال النهائي</h2>
-        <p class="view-sub">كل متطلب في الماستر بندًا بندًا: منفذ ومختبر وموثق وبدليله، ولا بند مكتمل بدون الثلاثة — مراحل 0–78 مكتملة، و79 ببوابتها، و80 لم تبدأ، والفجوات المعلنة محمولة بلا إخفاء والحي ما زال v80 حتى تحقق صاحب العمل والنشر</p>
+        <p class="view-sub">كل متطلب في الماستر بندًا بندًا: منفذ ومختبر وموثق وبدليله، ولا بند مكتمل بدون الثلاثة — مراحل 0–80 مكتملة ببواباتها، والفجوات المعلنة محمولة بلا إخفاء</p>
         <p class="analyzer-status" id="finalCompletenessStatus" hidden aria-live="polite">جارٍ تحميل فحص الاكتمال النهائي…</p>
         <p class="analyzer-error" id="finalCompletenessError" hidden aria-live="polite"></p>
         <div id="finalCompletenessResult"></div><div id="finalCompletenessStats"></div>
@@ -4170,7 +4224,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="finalGateTitle">البوابة النهائية — الحالة والتقرير</h2>
-        <p class="view-sub">الحالة النهائية والتقرير النهائي بالأرقام الحقيقية المقيسة: النظام والبيانات والتغطية والجودة والبحث والذكاء والأداء والأمان والتجربة والاختبارات والقياس المرجعي والفجوات الباقية — مكتمل مع قيود موثقة، والحي ما زال v80 حتى تحقق صاحب العمل وأمره الصريح بالنشر</p>
+        <p class="view-sub">الحالة النهائية والتقرير النهائي بالأرقام الحقيقية المقيسة: النظام والبيانات والتغطية والجودة والبحث والذكاء والأداء والأمان والتجربة والاختبارات والقياس المرجعي والفجوات الباقية —…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>الحالة النهائية والتقرير النهائي بالأرقام الحقيقية المقيسة: النظام والبيانات والتغطية والجودة والبحث والذكاء والأداء والأمان والتجربة والاختبارات والقياس المرجعي والفجوات الباقية — مكتمل مع قيود موثقة</p></details>
         <p class="analyzer-status" id="finalGateStatus" hidden aria-live="polite">جارٍ تحميل البوابة النهائية…</p>
         <p class="analyzer-error" id="finalGateError" hidden aria-live="polite"></p>
         <div id="finalGateResult"></div><div id="finalGateStats"></div>
@@ -4180,7 +4234,7 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
             رجوع إلى الرئيسية</button></div>
         <h2 class="view-title" id="analyticsTitle">التحليلات — بلا تتبع</h2>
-        <p class="view-sub">أشهر الجذور والكلمات واللمّات من تكرارات المصحف المسجلة فقط، ونشاطك أنت على جهازك فقط إن فعّلته بنفسك — مقفول افتراضيًا، قابل للمسح والتصدير، ولا يُرسل لأي خادم ولا توجد حسابات ولا أرقام زوار</p>
+        <p class="view-sub">أشهر الجذور والكلمات واللمّات من تكرارات المصحف المسجلة فقط، ونشاطك أنت على جهازك فقط إن فعّلته بنفسك…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>أشهر الجذور والكلمات واللمّات من تكرارات المصحف المسجلة فقط، ونشاطك أنت على جهازك فقط إن فعّلته بنفسك — مقفول افتراضيًا، قابل للمسح والتصدير، ولا يُرسل لأي خادم ولا توجد حسابات ولا أرقام زوار</p></details>
         <p class="analyzer-status" id="analyticsStatus" hidden aria-live="polite">جارٍ تحميل التحليلات…</p>
         <p class="analyzer-error" id="analyticsError" hidden aria-live="polite"></p>
         <div class="corpus-panel"><h3 class="corpus-panel-title">نشاط جهازك — بموافقتك فقط</h3>
@@ -5059,12 +5113,14 @@
            مفتاح الجذر نفسه، فلا تضرّها نتائج أحدث ظهرت أثناء
            الجلب. */
         function fillTierBadges() {
-          loadMeanings().then(function (mdata) {
-            if (!mdata) return;
-            if (!meaningsByRoot) buildMeaningsIndex(mdata);
-            var pending = resultsEl.querySelectorAll('[data-tier-pending]');
-            Array.prototype.forEach.call(pending, function (badge) {
-              var tier = tierForMeaningsEntry(meaningsByRoot[badge.getAttribute('data-tier-pending')]);
+          var pending = resultsEl.querySelectorAll('[data-tier-pending]');
+          Array.prototype.forEach.call(pending, function (badge) {
+            var key = badge.getAttribute('data-tier-pending');
+            loadMeaningForRoot(key).then(function (mdata) {
+              if (!mdata || badge.getAttribute('data-tier-pending') !== key) return;
+              var entry = null;
+              (mdata.meanings || []).forEach(function (m) { if (m.root === key) entry = m; });
+              var tier = tierForMeaningsEntry(entry);
               badge.textContent = TIER_LABEL[tier];
               badge.setAttribute('data-tier', tier);
               badge.className = 'tier-badge' + (tier === 'documented' ? ' is-documented' : ' is-muted');
@@ -5505,6 +5561,36 @@
             c.setAttribute('aria-pressed', compact(c.getAttribute('data-root') || '') === v && v ? 'true' : 'false');
           });
         }
+
+        function showToast(msg){var t=document.getElementById('appToast');if(!t)return;t.textContent=msg;t.hidden=false;clearTimeout(showToast._h);showToast._h=setTimeout(function(){t.hidden=true;},2600);}
+        function markCurrentNav(btn){document.querySelectorAll('[aria-current="page"]').forEach(function(b){b.removeAttribute('aria-current');});if(btn)btn.setAttribute('aria-current','page');}
+        document.querySelectorAll('[data-task-target]').forEach(function(card){card.addEventListener('click',function(){var t=document.getElementById(card.getAttribute('data-task-target'));markCurrentNav(card);if(t)t.click();});});
+        document.querySelectorAll('.browse-btn').forEach(function(b){b.addEventListener('click',function(){markCurrentNav(b);});});
+        document.querySelectorAll('[data-section-target]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-section-target]').forEach(function(x){x.removeAttribute('aria-current');});b.setAttribute('aria-current','true');var el2=document.getElementById(b.getAttribute('data-section-target'));if(el2&&!el2.hidden)el2.scrollIntoView({behavior:'smooth',block:'start'});else showToast('هذا القسم غير متاح لهذا الجذر بعد');});});
+        function buildDictTabs(listEl){
+          if(!listEl||listEl.childNodes.length<2)return;
+          var old=listEl.parentNode.querySelector('.dict-tabs');if(old)old.remove();
+          var cards=Array.prototype.slice.call(listEl.childNodes);
+          var bar=el('div','dict-tabs');bar.setAttribute('role','tablist');bar.setAttribute('aria-label','تبويبات المعاجم');
+          function select(idx,btn){bar.querySelectorAll('[role="tab"]').forEach(function(t){t.setAttribute('aria-selected','false');});btn.setAttribute('aria-selected','true');listEl.classList.toggle('dict-compare',idx===-1);cards.forEach(function(c,i){c.hidden=idx!==-1&&i!==idx;});}
+          var all=el('button',null,'الكل — مقارنة');all.type='button';all.setAttribute('role','tab');all.setAttribute('aria-selected','true');
+          all.addEventListener('click',function(){select(-1,all);});bar.appendChild(all);
+          cards.forEach(function(c,i){var head=c.querySelector('h3,h4,.lexicon-book,.dictionary-entry-head');var label=head?head.textContent.trim().slice(0,28):('معجم '+(i+1));var b=el('button',null,label);b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected','false');b.addEventListener('click',function(){select(i,b);});bar.appendChild(b);});
+          bar.addEventListener('keydown',function(e){if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;var tabs=Array.prototype.slice.call(bar.querySelectorAll('[role="tab"]'));var i=tabs.indexOf(document.activeElement);if(i<0)return;var n=(i+(e.key==='ArrowLeft'?1:-1)+tabs.length)%tabs.length;tabs[n].focus();tabs[n].click();});
+          listEl.parentNode.insertBefore(bar,listEl);listEl.classList.add('dict-compare');
+        }
+        function renderKgSvg(panel,n){
+          var cats=[['لمّات',n.lemmas.length],['كلمات',n.forms.length],['حسس',n.senses.length],['كتب',n.books.length],['آيات',n.verses.length],['حقول',n.fields.length],['علاقات',n.relations.length]];
+          var wrap=el('div','kg-svg-wrap');var NS='http://www.w3.org/2000/svg';
+          var svg=document.createElementNS(NS,'svg');svg.setAttribute('class','kg-svg');svg.setAttribute('viewBox','0 0 640 420');svg.setAttribute('role','img');svg.setAttribute('aria-label','رسم جوار الجذر '+n.root);
+          function node(x,y,r,label,count,fill){var g=document.createElementNS(NS,'g');g.setAttribute('class','kg-node');g.setAttribute('tabindex','0');var c=document.createElementNS(NS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',r);c.setAttribute('fill',fill);g.appendChild(c);var t=document.createElementNS(NS,'text');t.setAttribute('x',x);t.setAttribute('y',y+5);t.setAttribute('text-anchor','middle');t.setAttribute('fill','#fff8ee');t.setAttribute('font-size','15');t.textContent=label;g.appendChild(t);g.addEventListener('click',function(){showToast(label+': '+count);});svg.appendChild(g);}
+          cats.forEach(function(cat,i){var a=(i/cats.length)*Math.PI*2-Math.PI/2;var x=320+Math.cos(a)*220,y=210+Math.sin(a)*145;var line=document.createElementNS(NS,'line');line.setAttribute('x1',320);line.setAttribute('y1',210);line.setAttribute('x2',x);line.setAttribute('y2',y);line.setAttribute('stroke','currentColor');line.setAttribute('opacity','.35');svg.appendChild(line);node(x,y,34,cat[0],cat[1],'#0f5f5c');});
+          node(320,210,46,n.root,'الجذر المركزي','#3e2716');
+          wrap.appendChild(svg);
+          var zoom=el('div','kg-zoom');var scale=1;
+          [['تكبير +',0.8],['تصغير −',1.25]].forEach(function(z){var b=el('button',null,z[0]);b.type='button';b.addEventListener('click',function(){scale=Math.min(2.5,Math.max(0.4,scale*z[1]));var w=640*scale,h=420*scale;svg.setAttribute('viewBox',((640-w)/2)+' '+((420-h)/2)+' '+w+' '+h);});zoom.appendChild(b);});
+          wrap.appendChild(zoom);panel.appendChild(wrap);
+        }
         function showOnly(view) {
           /* مغادرة صفحة الكلمة لعرض آخر من أزرار الترويسة (لا من
              روابطها): يُمسح هاش #word/ من شريط العنوان بلا إدخال
@@ -5578,6 +5664,8 @@
           aboutView.hidden = view !== aboutView;
           sourcesView.hidden = view !== sourcesView;
           methodologyView.hidden = view !== methodologyView;
+          if(view&&view.setAttribute)view.setAttribute('aria-busy','false');
+          if(view===hero)markCurrentNav(null);
         }
         function showHome(focusInput) {
           showOnly(hero);
@@ -8166,7 +8254,7 @@
           if (isBasic) {
             mnSection.hidden = false;
             mnLoading.hidden = false;
-            loadMeanings().then(function (mdata) {
+            loadMeaningForRoot(mnRootHyphenated).then(function (mdata) {
               if (!currentRootEntry || currentRootEntry.data !== d) return;
               mnLoading.hidden = true;
               if (!mdata || !mdata.meanings) {
@@ -8524,13 +8612,14 @@
                   else lxList.appendChild(card);
                 });
                 lxEnWrap.hidden = lxEnList.childNodes.length === 0;
+                buildDictTabs(lxList);
               });
               /* المعنى المقتبس (المرحلة 2): من المقتبسات المحمّلة
                  أصلًا — بلا جلب جديد. للجذر الأساسي فقط، وإن كان
                  له معنى محرَّر في data/meanings (المحفوظة
                  بعد أول جلب — بلا جلب جديد) فلا يظهر المقتبس. */
               if (isBasic) {
-                loadMeanings().then(function (mdata) {
+                loadMeaningForRoot(rootHyphenated).then(function (mdata) {
                   if (!currentRootEntry || currentRootEntry.data !== d) return;
                   var hasEdited = false;
                   if (mdata && Array.isArray(mdata.meanings)) {
@@ -8997,31 +9086,50 @@
            كسولة عند أول حاجة، لا مع الرئيسية ولا حفظ مسبق. */
         var meaningsData = null;
         var meaningsPromise = null;
+        var meaningsIndexPromise = null;
+        var meaningsShardCache = {};
+        function loadMeaningsIndex() {
+          if (!meaningsIndexPromise) meaningsIndexPromise = fetch('data/meanings/index.json')
+            .then(function (res) { if (!res.ok) throw new Error('meanings load failed'); return res.json(); })
+            .then(function (index) { if (!index || !Array.isArray(index.shards)) throw new Error('meanings invalid'); return index; })
+            .catch(function () { meaningsIndexPromise = null; return null; });
+          return meaningsIndexPromise;
+        }
+        /* Autonomous: شظية حرف واحد فقط لصفحة الجذر/الشارات —
+           لا جلب 28 شظية (7.15MB) لمعنى جذر واحد. */
+        function loadMeaningsShard(letter) {
+          if (!meaningsShardCache[letter]) meaningsShardCache[letter] = loadMeaningsIndex().then(function (index) {
+            if (!index) return null;
+            var shard = null;
+            index.shards.forEach(function (sh) { if (sh.letter === letter) shard = sh; });
+            if (!shard) return { meta: index.meta, meanings: [] };
+            return fetch('data/meanings/' + encodeURIComponent(shard.file))
+              .then(function (res) { if (!res.ok) throw new Error('meanings shard failed'); return res.json(); })
+              .then(function (part) { return { meta: index.meta, meanings: part.meanings || [] }; });
+          }).catch(function () { delete meaningsShardCache[letter]; return null; });
+          return meaningsShardCache[letter];
+        }
+        function loadMeaningForRoot(hyphenated) {
+          var letter = String(hyphenated || '').split('-')[0];
+          if (meaningsData) return Promise.resolve({ meta: meaningsData.meta, meanings: meaningsData.meanings });
+          return loadMeaningsShard(letter);
+        }
         function loadMeanings() {
           if (meaningsData) return Promise.resolve(meaningsData);
           if (meaningsPromise) return meaningsPromise;
-          meaningsPromise = fetch('data/meanings/index.json')
-            .then(function (res) { if (!res.ok) throw new Error('meanings load failed'); return res.json(); })
-            .then(function (index) {
-              if (!index || !Array.isArray(index.shards)) throw new Error('meanings invalid');
-              return Promise.all(index.shards.map(function (shard) {
-                return fetch('data/meanings/' + encodeURIComponent(shard.file))
-                  .then(function (res) { if (!res.ok) throw new Error('meanings shard failed'); return res.json(); });
-              })).then(function (parts) {
+          meaningsPromise = loadMeaningsIndex().then(function (index) {
+            if (!index) return null;
+            return Promise.all(index.shards.map(function (shard) { return loadMeaningsShard(shard.letter); }))
+              .then(function (parts) {
+                if (parts.some(function (p) { return !p; })) return null;
                 var meanings = [];
-                parts.forEach(function (part) {
-                  if (!part || !Array.isArray(part.meanings)) throw new Error('meanings shard invalid');
-                  meanings = meanings.concat(part.meanings);
-                });
+                parts.forEach(function (part) { meanings = meanings.concat(part.meanings); });
                 return { meta: index.meta, meanings: meanings };
               });
-            })
-            .then(function (data) {
-              meaningsData = data;
-              buildMeaningsIndex(data);
-              return data;
-            })
-            .catch(function () { meaningsPromise = null; return null; });
+          }).then(function (data) {
+            if (!data) { meaningsPromise = null; return null; }
+            meaningsData = data; buildMeaningsIndex(data); return data;
+          }).catch(function () { meaningsPromise = null; return null; });
           return meaningsPromise;
         }
         /* بطاقة معنى واحد في صفحة الجذر: الملخّص أولًا بوسم
@@ -9038,6 +9146,7 @@
             var isEditorial = m.summaryType === 'editorial';
             card.appendChild(el('span', 'quote-label' + (isEditorial ? ' editorial' : ''), isEditorial ? 'ملخّص تحريري:' : 'ملخّص بالمعنى:'));
             card.appendChild(el('p', 'sense-text', m.summary));
+            if (m.reviewStatus === 'draft-unreviewed') card.appendChild(el('span', 'quote-label', 'مسودة — لم تُراجَع تحريريًا'));
           }
           if (m.quote && String(m.quote).trim()) {
             var toggle = el('button', 'verses-more-btn');
@@ -15933,6 +16042,7 @@
             corpusNum(n.evidence.quran + n.evidence.dictionary) + '؛ آيات مرتبطة ' +
             corpusNum(n.verses.length) + '؛ حقول ' + corpusNum(n.fields.length) +
             '؛ علاقات ' + corpusNum(n.relations.length) + '.'));
+          renderKgSvg(panel, n);
           if (on.meaning) {
             panel.appendChild(el('h4', 'corpus-card-title', 'المعنى'));
             panel.appendChild(el('p', 'corpus-note', n.meaning
@@ -17444,7 +17554,8 @@
               '<title>' + exportXmlEscape(title) + '</title>' +
               '<style>body{font-family:serif;line-height:2;margin:2cm;white-space:pre-wrap}</style>' +
               '</head><body>' + exportXmlEscape(exportTxt(academicExportItems, title)) +
-              '</body></html>');
+              '    <div class="toast" id="appToast" role="status" aria-live="polite" hidden></div>
+  </body></html>');
             w.document.close();
             w.focus();
             w.print();

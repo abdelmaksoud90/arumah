@@ -2,10 +2,12 @@
    يخزّن صفحة التطبيق وملف البيانات والخطوط والأيقونات ليعمل التطبيق بدون إنترنت،
    ويعرض صفحة احتياطية عند فشل التنقّل بدون اتصال. */
 
-var STATIC_CACHE = 'arumah-static-v135';
+var STATIC_CACHE = 'arumah-static-v136';
 var FONT_CACHE = 'arumah-fonts-v1';
 /* Phase 59: حزم اختيارية بطلب المستخدم — لا تُمسح عند التفعيل */
 var PACK_CACHE = 'arumah-packs-v1';
+/* Autonomous: بيانات كسولة مخزنة أثناء الاستعمال في كاش دائم لا يُمسح عند رفع إصدار SW */
+var DATA_CACHE = 'arumah-data-v1';
 
 /* جذر التطبيق: مجلد هذا الملف نفسه — النسخة الأساسية بجانب index.html في الجذر،
    ونسخة assets/ احتياطية لبيئات لا تخدم ملفات الجذر */
@@ -20,10 +22,13 @@ var OFFLINE_URL = appUrl('assets/offline.html');
 /* ملفات تُخزَّن وقت التثبيت — كل ملف على حدة حتى لا يفشل التثبيت كله
    إن تعذّر الوصول لملف واحد (مثل data/roots.json في بعض بيئات النشر) */
 var PRECACHE_URLS = [
-  appUrl(''),
   appUrl('index.html'),
   appUrl('data/roots.json'),
   appUrl('data/word-index.json'),
+  appUrl('data/analyzer-lemmas.json'),
+  appUrl('data/meanings/index.json'),
+  appUrl('data/weights.json'),
+  appUrl('data/offline/index.json'),
   appUrl('assets/manifest.json'),
   appUrl('assets/icon-192.png'),
   appUrl('assets/icon-512.png'),
@@ -51,7 +56,7 @@ self.addEventListener('activate', function (event) {
     caches.keys().then(function (keys) {
       return Promise.all(
         keys.map(function (key) {
-          if (key !== STATIC_CACHE && key !== FONT_CACHE && key !== PACK_CACHE) return caches.delete(key);
+          if (key !== STATIC_CACHE && key !== FONT_CACHE && key !== PACK_CACHE && key !== DATA_CACHE) return caches.delete(key);
         })
       );
     }).then(function () {
@@ -81,11 +86,15 @@ self.addEventListener('fetch', function (event) {
       Promise.resolve(event.preloadResponse).then(function (preloaded) {
         return preloaded || fetch(request);
       }).then(function (response) {
-        var copy = response.clone();
-        caches.open(STATIC_CACHE).then(function (cache) { cache.put(request, copy); });
+        if (response && response.ok) {
+          var copy = response.clone();
+          caches.open(STATIC_CACHE).then(function (cache) { cache.put(appUrl('index.html'), copy); });
+        }
         return response;
       }).catch(function () {
         return caches.match(request, { ignoreSearch: true }).then(function (cached) {
+          return cached || caches.match(appUrl('index.html'));
+        }).then(function (cached) {
           return cached || caches.match(OFFLINE_URL);
         });
       })
@@ -118,7 +127,7 @@ self.addEventListener('fetch', function (event) {
         var network = fetch(request).then(function (response) {
           if (response && response.status === 200) {
             var copy = response.clone();
-            caches.open(STATIC_CACHE).then(function (cache) { cache.put(request, copy); });
+            caches.open(DATA_CACHE).then(function (cache) { cache.put(request, copy); });
           }
           return response;
         }).catch(function () { return cached; });
