@@ -52,7 +52,7 @@ check('footer link',html.includes('href="data/api/openapi.json"'));
 check('held v80/v108',meta.publishState.liveVersion==='v80'&&
  meta.publishState.localServiceWorker==='v108'&&meta.publishState.held===true);
 check('sw v108 both no precache',['sw.js','assets/sw.js'].every(f=>{
- const s=raw(f);return s.includes('arumah-static-v131')&&!s.includes('data/api');}));
+ const s=raw(f);return s.includes('arumah-static-v132')&&!s.includes('data/api');}));
 check('gold unchanged',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
  meta.inventory.coveragePct===98.53);

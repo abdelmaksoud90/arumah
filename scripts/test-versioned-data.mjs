@@ -12,14 +12,14 @@ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 check('meta',meta.phase===42&&meta.schemaVersion===1&&
  meta.datasetVersion==='arumah-data-phase42-2026-12-14');
 check('summary',meta.summary.layers===39&&meta.summary.files===1025&&
- meta.summary.bytes===234837398&&meta.summary.schemaVersioned===30&&
+ meta.summary.bytes===235914372&&meta.summary.schemaVersioned===30&&
  meta.summary.legacyUnversioned===9&&meta.summary.changelogEntries===24&&
  meta.summary.missingGateRecords===18);
 check('inventory',meta.inventory.roots===9281&&meta.inventory.records===30194&&
  meta.inventory.verses===6236&&meta.inventory.quranMismatch===0&&
  meta.inventory.ktbVerses===279&&meta.inventory.elmVerses===728&&
- meta.inventory.coveragePct===98.53&&meta.inventory.meanings===417&&
- meta.inventory.senses===507&&meta.inventory.evidence===82427&&
+ meta.inventory.coveragePct===98.53&&meta.inventory.meanings===517&&
+ meta.inventory.senses===607&&meta.inventory.evidence===82427&&
  meta.inventory.patterns===41);
 check('gold',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
@@ -51,7 +51,7 @@ for(const l of meta.layers){
  if(bytes!==l.bytes||sha(Buffer.from(canonical,'utf8'))!==l.contentHash)
   layerMismatches++;}
 check('all 1025 file hashes recomputed',filesSeen===1025&&fileMismatches===0);
-check('all 39 layer hashes recomputed',layerMismatches===0&&bytesSeen===234837398);
+check('all 39 layer hashes recomputed',layerMismatches===0&&bytesSeen===235914372);
 check('no duplicate file paths',seenPaths.size===1025);
 const datasetHash=sha(Buffer.from(meta.layers.map(l=>
  l.id+'\0'+l.bytes+'\0'+l.contentHash).join('\n'),'utf8'));
@@ -73,7 +73,7 @@ check('core counts',layer('roots.json').counts.roots===9281&&
  layer('quran.json').counts.verses===6236&&
  layer('quran.json').counts.rootVerseLinks===44056&&
  layer('word-index.json').counts.entries===13988&&
- layer('meanings.json').counts.meanings===407&&
+ layer('meanings.json').counts.meanings===507&&
  layer('patterns.json').counts.patterns===41);
 check('legacy explicit',layer('roots.json').schemaVersion===null&&
  layer('roots.json').versionStatus===
@@ -116,7 +116,7 @@ check('ui lazy',['versionedDataView','versionedDataBtn','البيانات الم
  'versionedExportBtn','versionedChangeExportBtn'].every(m=>html.includes(m))&&
  html.split("fetch('data/versioned-data/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v91 lazy',sw.includes('arumah-static-v131')&&!sw.includes('data/versioned-data'));}
+ check(f+' v91 lazy',sw.includes('arumah-static-v132')&&!sw.includes('data/versioned-data'));}
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  raw=read('data/raw/quran-text-simple.json').quran,
  wordIndex=read('data/word-index.json'),meanings=read('data/meanings.json').meanings;

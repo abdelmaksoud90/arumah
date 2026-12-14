@@ -51,7 +51,7 @@ check('markers all true',Object.values(meta.markers).every(Boolean));
 check('held v80/v108',meta.publishState.liveVersion==='v80'&&
  meta.publishState.localServiceWorker==='v108'&&meta.publishState.held===true);
 check('sw v108 both',['sw.js','assets/sw.js'].every(f=>{
- const s=raw(f);return s.includes('arumah-static-v131')&&!s.includes('data/security');}));
+ const s=raw(f);return s.includes('arumah-static-v132')&&!s.includes('data/security');}));
 check('registry not fetched',!html.includes('data/security'));
 check('gold unchanged',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&

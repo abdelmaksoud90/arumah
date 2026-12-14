@@ -26,8 +26,8 @@ check('schemas source+license required',meta.schemas.every(s=>
 check('inventory',meta.inventory.roots===9281&&meta.inventory.records===30194&&
  meta.inventory.verses===6236&&meta.inventory.quranMismatch===0&&
  meta.inventory.ktbVerses===279&&meta.inventory.elmVerses===728&&
- meta.inventory.coveragePct===98.53&&meta.inventory.meanings===417&&
- meta.inventory.senses===507&&meta.inventory.evidence===82427&&
+ meta.inventory.coveragePct===98.53&&meta.inventory.meanings===517&&
+ meta.inventory.senses===607&&meta.inventory.evidence===82427&&
  meta.inventory.patterns===41);
 check('gold',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
@@ -44,7 +44,7 @@ check('ui lazy',['importView','importBtn','الاستيراد — تجهيز م�
  'arumah-import-staging-v1'].every(m=>html.includes(m))&&
  html.split("fetch('data/import/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v94 lazy',sw.includes('arumah-static-v131')&&!sw.includes('data/import'));}
+ check(f+' v94 lazy',sw.includes('arumah-static-v132')&&!sw.includes('data/import'));}
 const raw=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))if(rawMap.get(r)!==t)mismatch++;
