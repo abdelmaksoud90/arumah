@@ -3,7 +3,7 @@
   "phase": 46,
   "name": "DATA REPAIR ENGINE",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T16:19:28.328Z",
+  "builtAt": "2026-12-14T19:24:54.403Z",
   "declaration": "محرك إصلاح بيانات: كشف بمسح فعلي للتكرار والعلاقات المكسورة واليتامى والمصادر المفقودة والسجلات الفاسدة، واقتراح إصلاح لكل مشكلة جودة في الانتظار بسببها الجذري وفرقها التجريبي ورجوعها. المكرر الحرفي وحده إصلاح آمن مثبت في التجهيز التجريبي؛ لا إصلاح يُطبق على البيانات المنشورة بلا مصدر معتمد أو مراجعة بشرية أو بوابة قياس، والباقي في الانتظار بسبب معلن.",
   "method": "مسوح كاملة على الجذور وفهرس الكلمات وشرائح البحث المتقدم وروابط المصحف ومصفوفة الأوزان والملخصات؛ اقتراحات مشتقة من مشاكل جودة Phase 38 الست عشرة بتصنيف سلامة (مصدر/مراجعة/بوابة قياس) وفرق تجريبي يرفض التعبئة الآلية؛ سبع حالات معلنة تقيس نواة الواجهة: كشف وتصنيف وتطبيق آمن للمكرر الحرفي في التجهيز ورجوع يعيد الأصل.",
   "publishState": {
@@ -17,7 +17,7 @@
   "summary": {
    "categories": 6,
    "scans": 11,
-   "scanChecked": 160716,
+   "scanChecked": 169215,
    "criticalViolations": 0,
    "qualityIssues": 16,
    "proposals": 16,
@@ -61,7 +61,7 @@
    {
     "id": "orphan-records",
     "label": "سجلات يتيمة",
-    "checked": 14495,
+    "checked": 22994,
     "violations": 0,
     "scans": 2,
     "status": "pass"
@@ -158,7 +158,7 @@
     "id": "orphan-meanings",
     "category": "orphan-records",
     "label": "ملخصات معنى يتيمة/مكررة/فارغة",
-    "checked": 507,
+    "checked": 9006,
     "violations": 0,
     "status": "pass",
     "method": "كل ملخص لجذر مسجل وبلا تكرار وبنص غير فارغ",
@@ -293,30 +293,6 @@
     "queueReason": "يحتاج قرارًا/مراجعة بشرية حقيقية — لا يُخترع"
    },
    {
-    "id": "repair-roots-no-meaning",
-    "issueId": "roots-no-meaning",
-    "category": "missing-sources",
-    "layer": "المعاني",
-    "severity": "medium",
-    "definition": "جذر بمعنى/حس مسجل",
-    "checked": 9281,
-    "violations": 8764,
-    "violationPct": 94.43,
-    "rootCause": "تُملأ من معجم معتمد فقط",
-    "requiredEvidence": "معنى من معجم معتمد بنقل قابل للتحقق",
-    "safetyClass": "source-required",
-    "status": "queued",
-    "appliedToPublishedData": false,
-    "dryRun": {
-     "wouldChangeRecords": 8764,
-     "naiveFillRejected": true,
-     "diff": "تعبئة آلية كانت ستغيّر 8764 سجلًا بلا مصدر/مراجعة — مرفوضة في الفرق التجريبي",
-     "publishedDataChanged": 0
-    },
-    "rollback": "لا تغيير منشور ليرجع؛ عند أي تطبيق مستقبلي: نسخة قبلية ببصماتها + استرجاع الملفات المتغيرة + إعادة البوابات كاملة",
-    "queueReason": "يحتاج مصدرًا معتمدًا مراجعًا — لا يُخترع"
-   },
-   {
     "id": "repair-lexical-lemma-meaning",
     "issueId": "lexical-lemma-meaning",
     "category": "missing-sources",
@@ -365,15 +341,39 @@
     "queueReason": "يحتاج مصدرًا معتمدًا مراجعًا — لا يُخترع"
    },
    {
+    "id": "repair-roots-no-meaning",
+    "issueId": "roots-no-meaning",
+    "category": "missing-sources",
+    "layer": "المعاني",
+    "severity": "medium",
+    "definition": "جذر بمعنى/حس مسجل",
+    "checked": 9281,
+    "violations": 265,
+    "violationPct": 2.86,
+    "rootCause": "تُملأ من معجم معتمد فقط",
+    "requiredEvidence": "معنى من معجم معتمد بنقل قابل للتحقق",
+    "safetyClass": "source-required",
+    "status": "queued",
+    "appliedToPublishedData": false,
+    "dryRun": {
+     "wouldChangeRecords": 265,
+     "naiveFillRejected": true,
+     "diff": "تعبئة آلية كانت ستغيّر 265 سجلًا بلا مصدر/مراجعة — مرفوضة في الفرق التجريبي",
+     "publishedDataChanged": 0
+    },
+    "rollback": "لا تغيير منشور ليرجع؛ عند أي تطبيق مستقبلي: نسخة قبلية ببصماتها + استرجاع الملفات المتغيرة + إعادة البوابات كاملة",
+    "queueReason": "يحتاج مصدرًا معتمدًا مراجعًا — لا يُخترع"
+   },
+   {
     "id": "repair-evidence-claims",
     "issueId": "evidence-claims",
     "category": "missing-sources",
     "layer": "الأدلة",
     "severity": "medium",
     "definition": "كل ادعاء/حس مربوط بسجل دليل محلول",
-    "checked": 607,
+    "checked": 9106,
     "violations": 104,
-    "violationPct": 17.13,
+    "violationPct": 1.14,
     "rootCause": "يبقى موسومًا مسودة/تحريريًا لا يُرقّى لشاهد منقول",
     "requiredEvidence": "ربط كل حس بسجل دليل محلول أو بقاء الوسم",
     "safetyClass": "source-required",
@@ -515,9 +515,9 @@
     "layer": "الدلالة",
     "severity": "low",
     "definition": "حس غير مسودة (منقول أو موثق)",
-    "checked": 607,
+    "checked": 9106,
     "violations": 29,
-    "violationPct": 4.78,
+    "violationPct": 0.32,
     "rootCause": "المسودة موسومة «مسودة — لم تُراجَع» حتى مراجعة بشرية",
     "requiredEvidence": "مراجعة بشرية أو نقل حرفي لكل مسودة",
     "safetyClass": "human-review",
@@ -731,9 +731,9 @@
    "roots": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39",
    "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
    "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
-   "meanings": "c5fd83e4c06582490edad4fa2f44a1c1b88f505a7fb140f7325c6bb58a678adc",
+   "meanings": "6ce67af0d33c95b6d35c0e51ec539cbd0a291844cb10cb8c0416eb038ddf4aa8",
    "patterns": "f25557451f17a099a8917a4cd542a4c75b62d18912e7be7e99aeebeffe303616",
-   "quality": "7f0d1c0646c46a065e699cc1fa08302aea7af08dfece0096e71a0aba16296c36"
+   "quality": "4d173bf535d357fb2ab8876341ea7b629253cafba0df4651123d931c98cb316b"
   },
   "inventory": {
    "roots": 9281,
@@ -743,8 +743,8 @@
    "ktbVerses": 279,
    "elmVerses": 728,
    "coveragePct": 98.53,
-   "meanings": 517,
-   "senses": 607,
+   "meanings": 9016,
+   "senses": 9106,
    "evidence": 82427,
    "patterns": 41,
    "qualityIssues": 16,
@@ -771,7 +771,7 @@
    "data/roots.json",
    "data/word-index.json",
    "data/quran.json",
-   "data/meanings.json",
+   "data/meanings/index.json",
    "data/patterns.json",
    "data/advanced-search/shard-*.json",
    "data/data-quality/index.json"
