@@ -3,7 +3,7 @@
   "phase": 76,
   "name": "Final Benchmark",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T14:43:33.511Z",
+  "builtAt": "2026-12-14T16:29:39.831Z",
   "declaration": "إعادة قياس مرجعي بعد الإصلاحات: أبعاد Phase 60 التسعة معاد حسابها من البيانات الحالية، ومجموعة Phase 61 معاد تسجيلها ببحث فهرس حرفي معلن عدم استقلاله، وقياسات أداء ثمانية بميزانيات Phase 60 نفسها. كل مرجع خارجي «غير مقيس» بقيمة null وسبب صريح — لا رقم مخترع ولا ترتيب «الأفضل». المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.",
   "publishState": {
    "liveVersion": "v80",
@@ -33,9 +33,9 @@
      "roots": 9281,
      "records": 30194,
      "quranicRootsLinked": 1624,
-     "complete4": 417,
+     "complete4": 517,
      "bare": 12,
-     "completenessAverage": 37.36
+     "completenessAverage": 37.48
     },
     "reference": {
      "classes": [
@@ -122,10 +122,10 @@
     "id": "semantic-tools",
     "label": "الأدوات الدلالية",
     "arumah": {
-     "senses": 507,
-     "rootsWithSenses": 417,
-     "fieldAssignments": 257,
-     "meaningsRoots": 417
+     "senses": 607,
+     "rootsWithSenses": 517,
+     "fieldAssignments": 307,
+     "meaningsRoots": 517
     },
     "reference": {
      "classes": [
@@ -205,7 +205,7 @@
     "id": "data-transparency",
     "label": "شفافية البيانات",
     "arumah": {
-     "qualityScore": 85.26,
+     "qualityScore": 85.6,
      "criticalViolations": 0,
      "lineageChains": 41,
      "lineageGapStages": 18,
@@ -324,12 +324,12 @@
     "label": "تحليل roots.json كاملًا",
     "iterations": 30,
     "resultCount": 9281,
-    "medianMs": 8.76,
-    "p95Ms": 12.04,
-    "minMs": 8.43,
+    "medianMs": 14.09,
+    "p95Ms": 58.65,
+    "minMs": 8.51,
     "budgetMs": 150,
     "regressionThresholdMs": 150,
-    "phase60MedianMs": 10.56,
+    "phase60MedianMs": 10.57,
     "pass": true,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
@@ -339,8 +339,8 @@
     "iterations": 100,
     "resultCount": 1,
     "medianMs": 0.3,
-    "p95Ms": 0.35,
-    "minMs": 0.29,
+    "p95Ms": 0.36,
+    "minMs": 0.3,
     "budgetMs": 50,
     "regressionThresholdMs": 50,
     "phase60MedianMs": 0.3,
@@ -366,12 +366,12 @@
     "label": "ترشيح سجلات باحث الكلمات",
     "iterations": 50,
     "resultCount": 20913,
-    "medianMs": 0.48,
-    "p95Ms": 0.53,
-    "minMs": 0.46,
+    "medianMs": 0.85,
+    "p95Ms": 0.92,
+    "minMs": 0.8,
     "budgetMs": 150,
     "regressionThresholdMs": 150,
-    "phase60MedianMs": 0.52,
+    "phase60MedianMs": 0.5,
     "pass": true,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
@@ -381,11 +381,11 @@
     "iterations": 30,
     "resultCount": 2,
     "medianMs": 0.84,
-    "p95Ms": 1,
+    "p95Ms": 1.07,
     "minMs": 0.81,
     "budgetMs": 300,
     "regressionThresholdMs": 300,
-    "phase60MedianMs": 0.83,
+    "phase60MedianMs": 0.84,
     "pass": true,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
@@ -394,12 +394,12 @@
     "label": "تحليل شريحة رسم معرفي",
     "iterations": 30,
     "resultCount": 2,
-    "medianMs": 1.61,
-    "p95Ms": 1.69,
-    "minMs": 1.58,
+    "medianMs": 1.6,
+    "p95Ms": 1.87,
+    "minMs": 1.57,
     "budgetMs": 300,
     "regressionThresholdMs": 300,
-    "phase60MedianMs": 1.62,
+    "phase60MedianMs": 1.64,
     "pass": true,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
@@ -422,12 +422,12 @@
     "label": "تصدير الجذور JSON",
     "iterations": 30,
     "resultCount": 1039321,
-    "medianMs": 5.92,
-    "p95Ms": 8.21,
-    "minMs": 5.77,
+    "medianMs": 9.14,
+    "p95Ms": 12.19,
+    "minMs": 5.66,
     "budgetMs": 300,
     "regressionThresholdMs": 300,
-    "phase60MedianMs": 6.1,
+    "phase60MedianMs": 6.16,
     "pass": true,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    }
@@ -438,7 +438,7 @@
     "label": "أبعاد المقارنة التسعة معاد حسابها",
     "count": 9,
     "pass": true,
-    "evidence": "قيم أرومة في الأبعاد الثابتة السبعة مطابقة لمسجل Phase 60 اختلافات 0 (جذور 9281 وسجلات 30194 وتغطية 98.53% وgold 14529/14544 ومعاجم 9 كتب و34799 مدخلًا وحسوس 507 وأدلة 82427)، وبعدا UX والأداء محدثان بنمو الواجهة والقياس الجديد"
+    "evidence": "قيم أرومة في الأبعاد الثابتة السبعة مطابقة لمسجل Phase 60 اختلافات 0 (جذور 9281 وسجلات 30194 وتغطية 98.53% وgold 14529/14544 ومعاجم 9 كتب و34799 مدخلًا وحسوس 607 وأدلة 82427)، وبعدا UX والأداء محدثان بنمو الواجهة والقياس الجديد"
    },
    {
     "id": "external-null",
@@ -459,7 +459,7 @@
     "label": "قياسات الأداء الثمانية بميزانياتها",
     "count": 8,
     "pass": true,
-    "evidence": "تحليل roots.json كاملًا وسيط 8.76ms/ميزانية 150ms؛ مسح بحث جذور بجزء نصي وسيط 0.3ms/ميزانية 50ms؛ بحث كلمة في فهرس الكلمات وسيط 0ms/ميزانية 5ms؛ ترشيح سجلات باحث الكلمات وسيط 0.48ms/ميزانية 150ms؛ تحليل شريحة بحث متقدم وسيط 0.84ms/ميزانية 300ms؛ تحليل شريحة رسم معرفي وسيط 1.61ms/ميزانية 300ms؛ جلب آية وروابط جذر وسيط 0ms/ميزانية 5ms؛ تصدير الجذور JSON وسيط 5.92ms/ميزانية 300ms؛ فشل ميزانية 0 وقاعدة التراجع قائمة: تجاوز الوسيط ميزانيته في إعادة قياس على الجهاز نفسه"
+    "evidence": "تحليل roots.json كاملًا وسيط 14.09ms/ميزانية 150ms؛ مسح بحث جذور بجزء نصي وسيط 0.3ms/ميزانية 50ms؛ بحث كلمة في فهرس الكلمات وسيط 0ms/ميزانية 5ms؛ ترشيح سجلات باحث الكلمات وسيط 0.85ms/ميزانية 150ms؛ تحليل شريحة بحث متقدم وسيط 0.84ms/ميزانية 300ms؛ تحليل شريحة رسم معرفي وسيط 1.6ms/ميزانية 300ms؛ جلب آية وروابط جذر وسيط 0ms/ميزانية 5ms؛ تصدير الجذور JSON وسيط 9.14ms/ميزانية 300ms؛ فشل ميزانية 0 وقاعدة التراجع قائمة: تجاوز الوسيط ميزانيته في إعادة قياس على الجهاز نفسه"
    },
    {
     "id": "performance-budgets",
@@ -616,7 +616,7 @@
   },
   "local": {
    "indexBytes": 1696166,
-   "indexSha256": "ac18d82dee59ac31837937fd85c7090a24a9aec98533539719a0d98aebf39a4b"
+   "indexSha256": "25b4610f05d44b494940f75ace53ddac688318a8407850cd466acd6476978248"
   },
   "limits": [
    "لا مقارنة عددية مع مرجع خارجي حتى يتوفر قياس موثق المصدر والطريقة والرخصة؛ لا ترتيب «الأفضل»",

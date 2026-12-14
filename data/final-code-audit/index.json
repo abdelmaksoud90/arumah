@@ -3,7 +3,7 @@
   "phase": 68,
   "name": "Final Code Audit",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T14:43:36.441Z",
+  "builtAt": "2026-12-14T16:29:30.703Z",
   "declaration": "تدقيق كود نهائي مقيس من القرص ببنود الماستر الثمانية: معمارية ومكونات وخدمات وطبقة بيانات وواجهة بيانات وأدوات وأنواع واختبارات، مع كود ميت وتكرار وتعقيد ومعالجة أخطاء بالأرقام. لا عيب مثبت فالمطبق صفر، والتنظيف مرحلة 69. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "v80",
@@ -71,13 +71,13 @@
    "jsdocTags": 0,
    "varDecls": 3056,
    "arrowFns": 0,
-   "scriptFiles": 179,
+   "scriptFiles": 180,
    "buildScripts": 76,
    "testSuites": 78,
-   "otherScripts": 25,
-   "buildLines": 18344,
-   "testLines": 13327,
-   "otherLines": 18544,
+   "otherScripts": 26,
+   "buildLines": 18347,
+   "testLines": 13328,
+   "otherLines": 20346,
    "imports": [
     "./root-variants.mjs",
     "./strict-weights.mjs",
@@ -92,10 +92,10 @@
    ],
    "scriptsConsole": 642,
    "scriptsTodo": 13,
-   "dupLongLines": 1139,
+   "dupLongLines": 1138,
    "dataLayers": 70,
    "dataFiles": 1057,
-   "dataBytes": 230594255,
+   "dataBytes": 231551250,
    "apiPaths": 80,
    "views": 64,
    "navButtons": 58,
@@ -129,7 +129,7 @@
     "label": "Database layer — طبقة البيانات",
     "count": 70,
     "pass": true,
-    "evidence": "70 طبقة JSON ثابتة و1057 ملفًا و230594255 بايت (عدا raw)؛ لا قاعدة بيانات ولا كتابة خادمية، وبيانات المستخدم محلية على جهازه فقط"
+    "evidence": "70 طبقة JSON ثابتة و1057 ملفًا و231551250 بايت (عدا raw)؛ لا قاعدة بيانات ولا كتابة خادمية، وبيانات المستخدم محلية على جهازه فقط"
    },
    {
     "id": "api",
@@ -143,7 +143,7 @@
     "label": "Utilities — الأدوات والبناة",
     "count": 76,
     "pass": true,
-    "evidence": "76 بانٍ و25 أداة أخرى (18344 و18544 سطرًا)، استيراداتها ./root-variants.mjs، ./strict-weights.mjs، node:child_process، node:crypto، node:fs، node:path، node:perf_hooks، node:url، node:vm، node:zlib فقط؛ كود ميت مقيس: دوال غير مستخدمة 0 وconsole في الصفحة 0 وTODO/FIXME 0"
+    "evidence": "76 بانٍ و26 أداة أخرى (18347 و20346 سطرًا)، استيراداتها ./root-variants.mjs، ./strict-weights.mjs، node:child_process، node:crypto، node:fs، node:path، node:perf_hooks، node:url، node:vm، node:zlib فقط؛ كود ميت مقيس: دوال غير مستخدمة 0 وconsole في الصفحة 0 وTODO/FIXME 0"
    },
    {
     "id": "types",
@@ -157,7 +157,7 @@
     "label": "Tests — الاختبارات",
     "count": 78,
     "pass": true,
-    "evidence": "78 جناح اختبار (13327 سطرًا) بمشغّل موحّد واحد مع المدقق والتغطية الرسمية؛ تعقيد مقيس: 722 دالة وسيطها 13 سطرًا وأطولها openRoot ‏544 سطرًا و5 فوق 200 سطر و2266 كلمة تفرع"
+    "evidence": "78 جناح اختبار (13328 سطرًا) بمشغّل موحّد واحد مع المدقق والتغطية الرسمية؛ تعقيد مقيس: 722 دالة وسيطها 13 سطرًا وأطولها openRoot ‏544 سطرًا و5 فوق 200 سطر و2266 كلمة تفرع"
    }
   ],
   "summary": {
@@ -312,12 +312,12 @@
   },
   "local": {
    "indexBytes": 1696166,
-   "indexSha256": "ac18d82dee59ac31837937fd85c7090a24a9aec98533539719a0d98aebf39a4b"
+   "indexSha256": "25b4610f05d44b494940f75ace53ddac688318a8407850cd466acd6476978248"
   },
   "limits": [
    "قياس الدوال نصي بلا محلل AST: أطوال الدوال بمطابقة أقواس و1 مدى شاذ مستبعد معلن (أقواس داخل نصوص/تعبيرات)",
    "أسماء مكررة 3 في نطاقات متداخلة منفصلة (countLabel، start، fill) لا تصادم عام",
-   "أسطر طويلة مكررة عبر الملفات 1139 أغلبها نصوص عربية مشتركة بين البناة والصفحة؛ توحيدها تنظيف Phase 69",
+   "أسطر طويلة مكررة عبر الملفات 1138 أغلبها نصوص عربية مشتركة بين البناة والصفحة؛ توحيدها تنظيف Phase 69",
    "catch فارغ واحد حارس حصّة localStorage معلن؛ لا إصلاح مثبت فالمطبق صفر",
    "الفحص البصري على هاتف المستخدم بعد تحققه والنشر"
   ],
