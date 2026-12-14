@@ -299,6 +299,9 @@
         background: var(--brown-deep);
         border-color: var(--brown-deep);
         color: var(--on-brown);
+        font-weight: var(--weight-extrabold);
+        outline: 2px solid var(--brown-deep);
+        outline-offset: 2px;
       }
       @media (prefers-color-scheme: dark) {
         .chip[aria-pressed="true"] {
@@ -1839,7 +1842,7 @@
       .corpus-chip { font: inherit; font-size: 14.5px; font-weight: var(--weight-bold); color: var(--brown-deep); background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 6px 12px; cursor: pointer; overflow-wrap: anywhere; }
       .corpus-chip:hover, .corpus-chip:focus-visible { border-color: var(--brown); }
       .corpus-table-wrap { overflow-x: auto; margin-top: 10px; }
-      .corpus-table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: var(--leading-relaxed); }
+      .corpus-table { width: 100%; border-collapse: collapse; font-size: var(--text-md); line-height: var(--leading-relaxed); }
       .corpus-table th, .corpus-table td { padding: 7px 9px; border-bottom: 1px solid var(--line); text-align: start; white-space: nowrap; }
       .corpus-table th { color: var(--muted); font-weight: var(--weight-bold); }
       .corpus-link-btn { font: inherit; font-weight: var(--weight-bold); color: var(--brown-deep); background: none; border: 0; padding: 0; cursor: pointer; }
@@ -2505,6 +2508,18 @@
         }
         .skip-link { border: 2px solid CanvasText; }
       }
+
+      /* إصلاحات عيوب 2026-12-14: زر عودة للأعلى وتسمية القائمة */
+      .nav-visible-label { margin: 18px 0 6px; font-weight: var(--weight-extrabold); color: var(--muted); }
+      .back-to-top {
+        position: fixed; inset-block-end: 18px; inset-inline-end: 18px; z-index: 60;
+        min-width: 48px; min-height: 48px; padding: 10px 14px;
+        border-radius: var(--radius-pill); border: 1px solid var(--brown-deep);
+        background: var(--brown-deep); color: var(--on-brown);
+        font-weight: var(--weight-extrabold); cursor: pointer; box-shadow: var(--shadow-md, 0 4px 14px rgba(0,0,0,.25));
+        opacity: 0; pointer-events: none; transition: opacity .2s ease;
+      }
+      .back-to-top.visible { opacity: 1; pointer-events: auto; }
     </style>
   </head>
   <body>
@@ -2538,6 +2553,7 @@
           </div>
         </div>
 
+        <p class="nav-visible-label" aria-hidden="true">القائمة</p>
         <nav class="browse-link-wrap nav-actions" aria-label="أقسام أرومة">
           <h2 class="nav-group-title">البحث والاستكشاف</h2>
           <button type="button" class="browse-btn" id="browseBtn">
@@ -2846,7 +2862,7 @@
           <p class="basic-notice-title">بيانات أساسية — المعاني لسه مش موثّقة</p>
           <p class="basic-notice-text">هذا الجذر مُدرج من فهرس جذور لسان العرب، ولسه ما اتوثّقتش معانيه ومشتقاته من المعاجم. لو تقدر تساعد في توثيقه أو لاحظت خطأ في حروفه أو نوعه، استخدم زر «اقترح تصحيح» فوق.</p>
         </div>
-        <!-- بانر الجذر الموثّق من المعاجم (data/meanings.json): يظهر
+        <!-- بانر الجذر الموثّق من المعاجم (data/meanings): يظهر
              بدل بانر «بيانات أساسية» لأي جذر أساسي له مدخل في
              المعاني — بشكل مختلف تمامًا (حدّ أخضر متصل لا متقطع)،
              وبلا جملة «لسه مش موثّقة» إطلاقًا. -->
@@ -2857,7 +2873,7 @@
         <!-- المعنى المقتبس (المرحلة 2): أول مقتبس عربي من المعاجم
              المحمّلة أصلًا في صفحة الجذر — بلا جلب جديد. يظهر
              للجذر الأساسي فقط، وإن كان له معنى محرَّر في
-             data/meanings.json فلا يظهر المقتبس؛ وإن ظهر
+             data/meanings فلا يظهر المقتبس؛ وإن ظهر
              المقتبس يُخفى بانر «بيانات أساسية». -->
         <div class="quoted-meaning" id="quotedMeaningSection" hidden>
           <p class="quoted-meaning-text" id="quotedMeaningText"></p>
@@ -2874,7 +2890,7 @@
           <p class="draft-note">دي نقطة بداية ولازم تتوثّق من المعاجم قبل النشر</p>
         </div>
         <!-- المعاني — بداية: ملخّص + نقل حرفي من المعاجم لأكثر الجذور
-             ورودًا في القرآن (data/meanings.json)، يُجلب كسولًا عند
+             ورودًا في القرآن (data/meanings)، يُجلب كسولًا عند
              فتح جذر له معنى فقط. الوسم «منقولة من المعاجم» هنا على البلوك
              نفسه لأن شارة المراجعة العلوية مخفية للجذور الأساسية. -->
         <div id="meaningsSection" hidden>
@@ -3386,9 +3402,9 @@
           <div><label for="wordFinderVerse">ورود آية</label><select id="wordFinderVerse" aria-label="ورود آية"><option value="">الكل</option><option value="has">بأول ورود مسجل</option><option value="none">بلا ورود مسجل</option></select></div>
           <div><label for="wordFinderMeaning">المعنى الموثق</label><select id="wordFinderMeaning" aria-label="المعنى الموثق"><option value="">الكل</option><option value="has">بمعنى موثق</option><option value="none">بلا معنى موثق</option></select></div>
           <div><label for="wordFinderSort">الترتيب</label><select id="wordFinderSort" aria-label="الترتيب"><option value="freq">التكرار تنازليًا</option><option value="alpha">أبجديًا</option><option value="root">بالجذر</option></select></div>
-          <div><label for="wordFinderStarts">تبدأ بـ</label><input id="wordFinderStarts" type="search" placeholder="حرف أو أكثر" aria-label="تبدأ بـ"></div>
-          <div><label for="wordFinderEnds">تنتهي بـ</label><input id="wordFinderEnds" type="search" placeholder="حرف أو أكثر" aria-label="تنتهي بـ"></div>
-          <div><label for="wordFinderContains">تحتوي</label><input id="wordFinderContains" type="search" placeholder="حروف" aria-label="تحتوي"></div>
+          <div><label for="wordFinderStarts">تبدأ بـ</label><input id="wordFinderStarts" type="search" placeholder="حرف أو أكثر — مثال: ك" aria-label="تبدأ بـ"></div>
+          <div><label for="wordFinderEnds">تنتهي بـ</label><input id="wordFinderEnds" type="search" placeholder="حرف أو أكثر — مثال: ك" aria-label="تنتهي بـ"></div>
+          <div><label for="wordFinderContains">تحتوي</label><input id="wordFinderContains" type="search" placeholder="حروف — مثال: ك ت ب" aria-label="تحتوي"></div>
           <div><label for="wordFinderMinLen">أقل طول (حروف مطبعة)</label><input id="wordFinderMinLen" type="number" min="1" max="30" aria-label="أقل طول"></div>
           <div><label for="wordFinderMaxLen">أكبر طول (حروف مطبعة)</label><input id="wordFinderMaxLen" type="number" min="1" max="30" aria-label="أكبر طول"></div>
         </div>
@@ -3585,7 +3601,7 @@
             <textarea id="workspaceHighlightQuote" maxlength="2000" placeholder="اقتباس التظليل كما هو" aria-label="اقتباس التظليل"></textarea>
             <textarea id="workspaceHighlightContext" maxlength="2000" placeholder="سياق التظليل" aria-label="سياق التظليل"></textarea>
             <input id="workspaceHighlightSource" type="text" maxlength="1000" placeholder="مصدر التظليل كما سجلته" aria-label="مصدر التظليل">
-            <textarea id="workspaceQuestionBody" maxlength="5000" placeholder="سؤال بحث" aria-label="سؤال البحث"></textarea>
+            <textarea id="workspaceQuestionBody" maxlength="5000" placeholder="سؤال بحث — مثال: ما جذر مكتبة؟" aria-label="سؤال البحث"></textarea>
             <textarea id="workspaceCitationText" maxlength="2000" placeholder="نص الاستشهاد" aria-label="نص الاستشهاد"></textarea>
             <input id="workspaceCitationSource" type="text" maxlength="1000" placeholder="مصدر الاستشهاد كما سجلته" aria-label="مصدر الاستشهاد">
             <input id="workspaceCitationLocator" type="text" maxlength="1000" placeholder="الموضع كما سجلته — بلا طبعة أو صفحة مخترعة" aria-label="موضع الاستشهاد">
@@ -3600,7 +3616,7 @@
         <div class="corpus-panel">
           <h3 class="corpus-panel-title">بحث وتصدير واستيراد</h3>
           <div class="workspace-form">
-            <input id="workspaceSearchInput" type="search" maxlength="500" placeholder="ابحث في مساحة بحثك المحلية" aria-label="بحث في مساحة البحث">
+            <input id="workspaceSearchInput" type="search" maxlength="500" placeholder="ابحث في مساحة بحثك المحلية — مثال: ك-ت-ب" aria-label="بحث في مساحة البحث">
             <select id="workspaceImportMode" aria-label="طريقة الاستيراد">
               <option value="merge">استيراد مدمج — بلا حذف الحالي</option>
               <option value="replace">استيراد مستبدل — يستبدل الحالي بعد التأكيد</option>
@@ -5119,7 +5135,7 @@
         /* ——— تصنيف الجذر (شارة التوثيق) ———
            من الداتا فقط — بلا أي تصنيف مكتوب بإيد لجذر بعينه:
            «موثّق من المعاجم»: جذر موثّق بإيد (tier «verified» في
-           data/roots.json — العشرة) أو مدخل في data/meanings.json
+           data/roots.json — العشرة) أو مدخل في data/meanings
            فيه نقل حرفي + كتاب + مصدر وملخّصه «بالمعنى»؛
            «ملخّص تحريري»: مدخل ملخّصه تحريري (summaryType
            «editorial» — ملخّص مكتوب بإيدنا من الاستخدام القرآني،
@@ -6785,10 +6801,10 @@
             method = 'عدّ المدوّنة المسجل كما هو';
           } else if (entry.k === 'documented-meaning') {
             uncertainty = 'الطبعة والمجلد والصفحة غير مسجلة؛ الملخص بالمعنى لا لفظ المعجم';
-            method = 'ملخص بالمعنى من اقتباس الكتاب المسمى في data/meanings.json';
+            method = 'ملخص بالمعنى من اقتباس الكتاب المسمى في data/meanings';
           } else if (entry.k === 'editorial-meaning') {
             uncertainty = 'صياغة تحريرية لم تُراجَع كشاهد تاريخي مستقل';
-            method = 'ملخص تحريري مسجل في data/meanings.json';
+            method = 'ملخص تحريري مسجل في data/meanings';
           } else if (entry.k === 'lemma-contextual-sense') {
             uncertainty = 'الحس مسجل لللمّة؛ تعميمه على كل مواضع الجذر غير مدعى';
             method = 'حس لمّة Phase 15 بأول ورود قرآني مسجل';
@@ -8218,7 +8234,7 @@
             meta.appendChild(el('span', 'meta-pill', 'المصدر: المدوّنة القرآنية'));
           }
           /* البانر: للجذر الأساسي يُحسم بعد جلب المعاني — إن كان
-             له مدخل في data/meanings.json يظهر بانر «موثّقة من
+             له مدخل في data/meanings يظهر بانر «موثّقة من
              المعاجم» بشكل مختلف، وإلا يظهر بانر «بيانات أساسية»
              كما كان؛ الجذر الموثّق (العشرة) لا يظهر له أي بانر.
              يُخفى البانران هنا مؤقتًا حتى يحسم الجلب، فلا تظهر
@@ -8309,13 +8325,8 @@
           verifiedWrap.hidden = isBasic || sensesAll.length === 0;
           draftWrap.hidden = isBasic || draftSenses.length === 0;
 
-          /* المعاني (data/meanings.json): للجذور الأساسية فقط —
-             الجذور العشرة الموثّقة تحتفظ بعرضها كما هو ولا تُمس.
-             تُجلب كسولًا عند فتح أول جذر أساسي، وتُحفظ بعد أول
-             جلب؛ الجذر بلا معنى يبقى قسمه مخفيًا تمامًا، والفشل
-             في الجلب يخفي القسم بهدوء مثل قسمي المشتقات والمعاجم.
-             المستخدم قد يكون انتقل لجذر آخر أثناء الجلب — لا تعرض
-             معنى جذر قديم. */
+          /* المعاني (data/meanings): للجذور الأساسية فقط، كسولة؛
+             العشرة الموثّقة لا تُمس، ولا عرض لمعنى جذر قديم. */
           var mnSection = document.getElementById('meaningsSection');
           var mnList = document.getElementById('rootMeanings');
           var mnLoading = document.getElementById('meaningsLoading');
@@ -8697,7 +8708,7 @@
               });
               /* المعنى المقتبس (المرحلة 2): من المقتبسات المحمّلة
                  أصلًا — بلا جلب جديد. للجذر الأساسي فقط، وإن كان
-                 له معنى محرَّر في data/meanings.json (المحفوظة
+                 له معنى محرَّر في data/meanings (المحفوظة
                  بعد أول جلب — بلا جلب جديد) فلا يظهر المقتبس. */
               if (isBasic) {
                 loadMeanings().then(function (mdata) {
@@ -8750,7 +8761,7 @@
 
         /* صفحة المنهجية: الأعداد تُحسب من الداتا وقت التحميل —
            إجمالي الجذور من data/roots.json، والتصنيفات الثلاثة
-           عبر rootTier لكل جذر بعد جلب data/meanings.json — لا
+           عبر rootTier لكل جذر بعد جلب data/meanings — لا
            أعداد مكتوبة بإيد. */
         function renderMethodologyCounts(mdata) {
           var countsEl = document.getElementById('methodologyCounts');
@@ -9183,19 +9194,30 @@
           window.scrollTo(0, 0);
         }
 
-        /* المعاني (data/meanings.json): نفس نمط الأوزان الكسول —
-           ملف واحد عند فتح أول جذر له معنى أو صفحة التوثيق، لا
-           مع الصفحة الرئيسية، ولا يُحفَظ مسبقًا في Service
-           Worker. يُحفظ الوعد والبيانات بعد أول جلب. */
+        /* المعاني (data/meanings + شرائح بالحرف الأول):
+           كسولة عند أول حاجة، لا مع الرئيسية ولا حفظ مسبق. */
         var meaningsData = null;
         var meaningsPromise = null;
         function loadMeanings() {
           if (meaningsData) return Promise.resolve(meaningsData);
           if (meaningsPromise) return meaningsPromise;
-          meaningsPromise = fetch('data/meanings.json')
+          meaningsPromise = fetch('data/meanings/index.json')
             .then(function (res) { if (!res.ok) throw new Error('meanings load failed'); return res.json(); })
+            .then(function (index) {
+              if (!index || !Array.isArray(index.shards)) throw new Error('meanings invalid');
+              return Promise.all(index.shards.map(function (shard) {
+                return fetch('data/meanings/' + encodeURIComponent(shard.file))
+                  .then(function (res) { if (!res.ok) throw new Error('meanings shard failed'); return res.json(); });
+              })).then(function (parts) {
+                var meanings = [];
+                parts.forEach(function (part) {
+                  if (!part || !Array.isArray(part.meanings)) throw new Error('meanings shard invalid');
+                  meanings = meanings.concat(part.meanings);
+                });
+                return { meta: index.meta, meanings: meanings };
+              });
+            })
             .then(function (data) {
-              if (!data || !Array.isArray(data.meanings)) throw new Error('meanings invalid');
               meaningsData = data;
               buildMeaningsIndex(data);
               return data;
@@ -9249,7 +9271,7 @@
           listEl.appendChild(card);
         }
         /* صفحة التوثيق: عدد الجذور الموثّقة من 9,263 — 10 موثّقة
-           بإيد من data/roots.json + 289 جديدة من data/meanings.json
+           بإيد من data/roots.json + 289 جديدة من data/meanings
            — مع التفصيل الصادق (بملخص / محتاج مراجعة)، وقائمة
            الجذور الموثّقة مقسومة على الحروف، وكل جذر لينك يفتح
            صفحته. */
@@ -17915,11 +17937,11 @@
             var m = meanings.filter(function (x) { return x.root === hyph; })[0];
             if (m) return assistantWithConflicts({ status: 'answered', intent: 'root-meaning', claims: [
               assistantClaim('معنى جذر ' + hyph + ' كما سُجل: ' + m.summary,
-                'SOURCE-BASED INTERPRETATION', m.book || 'data/meanings.json',
+                'SOURCE-BASED INTERPRETATION', m.book || 'data/meanings',
                 m.source || ('meanings:' + hyph), 'medium'),
               assistantClaim('نوع الملخص المسجل: ' +
                 (m.summaryType === 'editorial' ? 'ملخص تحريري' : 'ملخص بالمعنى') + '.',
-                'VERIFIED FACT', 'data/meanings.json', 'meanings:' + hyph, 'high')] }, hyph, ctx);
+                'VERIFIED FACT', 'data/meanings', 'meanings:' + hyph, 'high')] }, hyph, ctx);
             if (root.senses && root.senses.length) {
               return assistantWithConflicts({ status: 'answered', intent: 'root-meaning',
                 claims: root.senses.map(function (sn) {
@@ -17931,7 +17953,7 @@
                 }) }, hyph, ctx);
             }
             return assistantUnknown('لا ملخص معنى موثق مسجل لجذر ' + hyph + ' في طبقة المعاني.',
-              'data/meanings.json: 507 جذور بملخص');
+              'data/meanings: 9006 جذور بملخص');
           }
           return assistantWithConflicts({ status: 'answered', intent: 'root', claims: [
             assistantClaim('الجذر ' + hyph + ' مسجل في قائمة جذور أرومة.',
@@ -17980,16 +18002,16 @@
           if (type === 'root-meaning') {
             if (!root) return antiHallucinationResult(false, 'لا جذر مسجل بهذا الموضوع.', 'data/roots.json', subject);
             var nv = assistantNorm(value);
-            if (nv.length < 8) return antiHallucinationResult(false, 'قيمة المعنى أقصر من حد المطابقة المعلن.', 'data/meanings.json', hyph);
+            if (nv.length < 8) return antiHallucinationResult(false, 'قيمة المعنى أقصر من حد المطابقة المعلن.', 'data/meanings', hyph);
             var m = (ctx.meanings || []).filter(function (x) { return x.root === hyph; })[0];
             if (m && assistantNorm(m.summary).indexOf(nv) >= 0)
-              return antiHallucinationResult(true, 'القيمة جزء من ملخص معنى مسجل.', m.book || 'data/meanings.json', m.source || hyph);
+              return antiHallucinationResult(true, 'القيمة جزء من ملخص معنى مسجل.', m.book || 'data/meanings', m.source || hyph);
             var senses = root.senses || [];
             for (var si = 0; si < senses.length; si++) {
               if (assistantNorm(senses[si].text).indexOf(nv) >= 0)
                 return antiHallucinationResult(true, 'القيمة جزء من حس مسجل بوسمه.', senses[si].source, 'root:' + root.root);
             }
-            return antiHallucinationResult(false, 'لا ملخص/حس مسجل يطابق المعنى المدعى لهذا الجذر.', 'data/meanings.json', hyph);
+            return antiHallucinationResult(false, 'لا ملخص/حس مسجل يطابق المعنى المدعى لهذا الجذر.', 'data/meanings', hyph);
           }
           if (type === 'word-root') {
             var recorded = (ctx.wordIndex || {})[subject];
@@ -18644,7 +18666,7 @@
         function loadAssistantCtx() {
           if (assistantCtx) return Promise.resolve(assistantCtx);
           return Promise.all([
-            fetch('data/meanings.json').then(function (r) { return r.json(); }),
+            loadMeanings(),
             fetch('data/patterns.json').then(function (r) { return r.json(); }),
             fetch('data/quran.json').then(function (r) { return r.json(); }),
             fetch('data/word-index.json').then(function (r) { return r.json(); }),
@@ -20811,7 +20833,7 @@
             fetch('data/import/index.json').then(function (r) {
               if (!r.ok) throw new Error('fetch'); return r.json(); }),
             fetch('data/roots.json').then(function (r) { return r.json(); }),
-            fetch('data/meanings.json').then(function (r) { return r.json(); })
+            loadMeanings()
           ]).then(function (all) {
             importMeta = all[0].meta;
             var meanings = {};
@@ -23410,6 +23432,64 @@
         window.addEventListener('appinstalled', function () {
           deferredPrompt = null;
           if (installBtn) installBtn.hidden = true;
+        });
+      })();
+    </script>
+
+    <button type="button" class="back-to-top" id="backToTopBtn" aria-label="العودة إلى أعلى الصفحة">↑ الأعلى</button>
+    <script>
+      /* إصلاحات عيوب 2026-12-14: عودة للأعلى + أرقام عربية مشرقية في العرض فقط.
+         لا مساس بالبيانات أو قيم الإدخال أو الروابط أو البصمات أو الإصدارات. */
+      (function () {
+        var btn = document.getElementById('backToTopBtn');
+        function onScroll() {
+          if (window.scrollY > 600) btn.classList.add('visible');
+          else btn.classList.remove('visible');
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+        btn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        var EAST = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+        function convertText(node) {
+          var t = node.nodeValue;
+          if (!t || !/[0-9]/.test(t)) return;
+          if (/[0-9a-f]{16,}/i.test(t)) return; /* بصمات */
+          if (/https?:|data\/|\.json|\.html/.test(t)) return; /* روابط ومسارات */
+          if (/\bv\d/.test(t)) return; /* إصدارات */
+          var out = t.replace(/[0-9]/g, function (d) { return EAST[+d]; });
+          if (out !== t) node.nodeValue = out;
+        }
+        function walk(root) {
+          var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode: function (n) {
+              var p = n.parentElement;
+              if (!p) return NodeFilter.FILTER_REJECT;
+              var tag = p.tagName;
+              if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'CODE' ||
+                  tag === 'PRE' || tag === 'TEXTAREA' || tag === 'INPUT' ||
+                  tag === 'OPTION') return NodeFilter.FILTER_REJECT;
+              if (p.closest && p.closest('[data-no-ar-num]')) return NodeFilter.FILTER_REJECT;
+              return NodeFilter.FILTER_ACCEPT;
+            }
+          });
+          var nodes = [];
+          while (walker.nextNode()) nodes.push(walker.currentNode);
+          nodes.forEach(convertText);
+        }
+        var scheduled = false;
+        function schedule() {
+          if (scheduled) return;
+          scheduled = true;
+          requestAnimationFrame(function () {
+            scheduled = false;
+            walk(document.body);
+          });
+        }
+        walk(document.body);
+        new MutationObserver(schedule).observe(document.body, {
+          childList: true, subtree: true, characterData: true
         });
       })();
     </script>
