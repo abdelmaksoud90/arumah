@@ -54,7 +54,7 @@ const rows=[
   'تعارضات مسجلة '+disputed+' على جذورها بطرفيها (صيغة 35 ونسبة 9 وأضداد 30 واختلاف ظاهري 160)، محسوم صفر بلا حسم صامت؛ والمتنازعان القرآنيان محتجَزان'),
  C('verified','VERIFIED — موثّق',tiers.verified||0,(tiers.verified||0)===10,
   'عشرة جذور موثقة بطبقة verified: '+verifiedRoots.join('، ')+
-  '؛ وبقية '+ (tiers.basic||0) +' بطبقة basic مسجلة، ومعانٍ موثقة الملخص 417 جذرًا و407 حسوس'),
+  '؛ وبقية '+ (tiers.basic||0) +' بطبقة basic مسجلة، ومعانٍ موثقة الملخص 517 جذرًا و407 حسوس'),
  C('final','FINAL — النهائي الحالي',roots.length,roots.length===9281,
   roots.length+' جذرًا (ثلاثي '+(byLen[3]||0)+' ورباعي '+(byLen[4]||0)+
   ' وخماسي '+(byLen[5]||0)+')، '+lexical.lemmas+' لمّة و'+lexical.forms+

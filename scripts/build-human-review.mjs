@@ -23,7 +23,7 @@ if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||ktb!=
  inv.records!==30194||gold.correctDistinct!==14529||gold.coveredDistinct!==14544||
  gold.wrongDistinct!==12||gold.wrongTokens!==27||inv.coveragePct!==98.53||
  semantic.draftSenses!==29||comparison.disagreements!==234||comparison.rootsNoEntry!==12||
- quality.summary.queued!==16||quality.overallScore!==85.26||
+ quality.summary.queued!==16||quality.overallScore!==85.6||
  roots.some(r=>r.verifiedBy)) throw new Error('baseline differs');
 const shards=dir=>fs.readdirSync(path.join(root,'data',dir))
  .filter(f=>f.endsWith('.json')&&f!=='index.json').sort()
@@ -67,12 +67,12 @@ const meta={phase:39,name:'HUMAN REVIEW',schemaVersion:1,builtAt:new Date().toIS
   byPriority:by('priority'),draftSenses:29,disagreements:234,bareRoots:12,
   qualityGaps:16,verifiedByFilled:0,reviewersRecorded:0},
  inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,qualityScore:85.26,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,qualityScore:85.6,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  limitations:['القرارات محلية على الجهاز فقط: مسح بيانات المتصفح يمحوها، والتصدير JSON هو النسخة القابلة للنقل — لا مزامنة ولا حساب.',
   'اعتماد عنصر محليًا لا يغيّر البيانات المنشورة ولا يملأ verifiedBy؛ الإدخال في البيانات يحتاج مرحلة تحرير بمصدر مراجع.',
   'اسم المراجع وتاريخه يدخلهما المستخدم بنفسه؛ لا تحقق هوية ولا مراجع مسجل مسبقًا.',
-  'عناصر الفجوات الجماعية (مثل جذور بلا معنى 8864) عنصر واحد بعدّها في قائمة الجودة، لا 8864 عنصرًا منفصلًا.'],
+  'عناصر الفجوات الجماعية (مثل جذور بلا معنى 8764) عنصر واحد بعدّها في قائمة الجودة، لا 8764 عنصرًا منفصلًا.'],
  entryCriteria:['قرار يُدخل في البيانات فقط بمصدر معتمد مراجع ومرحلة تحرير معلنة، لا من هذه القائمة مباشرة.',
   'حس مسودة يُوثَّق باقتباس حرفي من كتاب مسمى أو يبقى مسودة موسومة.',
   'خلاف يُحسم بعرض طرفيه ومصدر الحسم، لا بإخفاء طرف.'],

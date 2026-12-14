@@ -64,7 +64,7 @@ const markers={
  safeArea:count(css,/safe-area-inset/g)>0,
  container860:css.includes('max-width: 860px'),
  swV122:['sw.js','assets/sw.js'].every(f=>
-  raw(f).toString('utf8').includes('arumah-static-v131')),
+  raw(f).toString('utf8').includes('arumah-static-v132')),
  registryLazyFetch:(html.match(/data\/final-ux/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-ux'),
  textContentOnly:!html.includes('finalUxResultEl.innerHTML')&&

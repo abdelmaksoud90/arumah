@@ -23,8 +23,8 @@ const ktb=(quran.byRoot['ك-ت-ب']||[]).length,elm=(quran.byRoot['ع-ل-م']||[
 if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||ktb!==279||elm!==728||
  inv.records!==30194||gold.correctDistinct!==14529||gold.coveredDistinct!==14544||
  gold.wrongDistinct!==12||gold.wrongTokens!==27||inv.coveragePct!==98.53||
- cf.summary.total!==234||hr.summary.total!==291||dq.summary.overallScore!==85.26||
- rc.averageScore!==37.36)throw new Error('baseline differs');
+ cf.summary.total!==234||hr.summary.total!==291||dq.summary.overallScore!==85.6||
+ rc.averageScore!==37.48)throw new Error('baseline differs');
 const issue=id=>dq.issues.find(i=>i.id===id);
 const gapCat=id=>rc.gapCategories.find(g=>g.id===id).roots;
 const TYPES=[
@@ -139,7 +139,7 @@ add('review-queue','unverified','عناصر قائمة المراجعة البش
  'قرار مراجع بشري مسمى لكل عنصر',
  'الحالات الست معلنة؛ لا اعتماد آلي','data/human-review');
 add('draft-senses','unverified','حسس مسودة لم تُراجَع',
- hr.summary.draftSenses,507,'high',SRC,
+ hr.summary.draftSenses,607,'high',SRC,
  'اقتباس حرفي من كتاب حاكم أو إبقاء وسم المسودة',
  'المسودة لا تُعرض موثقة أبدًا','data/human-review');
 add('gold-wrong','unverified','صيغ ذهبية بجذر أساسي خاطئ',
@@ -162,9 +162,9 @@ const meta={phase:41,name:'MISSING DATA CENTER',schemaVersion:1,
   declaredCases:zero.inventory.declaredCases,
   note:'الاستيراد محلي على الجهاز: يُقرأ سجل صفر النتائج أو ملف JSON مصدَّر منه ويُصنف بالسبب والمفقود للعرض فقط؛ لا إرسال ولا ملء آلي.'},
  inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:417,senses:507,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:517,senses:607,
   evidence:82427,patterns:41,conflicts:234,reviewQueue:291,
-  qualityScore:85.26,completenessAverage:37.36,
+  qualityScore:85.6,completenessAverage:37.48,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  limitations:['العدّات من الطبقات المسجلة الحالية؛ غياب من سجل أرومة لا يعني غيابًا من العربية.',
   'الفجوات متداخلة بين الأنواع فلا تُجمع في رقم واحد.',

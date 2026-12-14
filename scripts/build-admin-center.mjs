@@ -27,7 +27,7 @@ if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
 const num=(o,...ks)=>{for(const k of ks)if(typeof o?.[k]==='number')return o[k];return null;};
 const sections=[
  {id:'roots',label:'الجذور',status:'recorded',count:roots.length,
-  detail:'جذور مسجلة؛ معانٍ موثقة 417، عارية 12، مكتملة الطبقات الأربع 417',
+  detail:'جذور مسجلة؛ معانٍ موثقة 517، عارية 12، مكتملة الطبقات الأربع 517',
   source:'data/roots.json + data/meanings.json'},
  {id:'words',label:'الكلمات',status:'recorded',
   count:missing.inventory.records,
@@ -114,7 +114,7 @@ const meta={phase:44,name:'ADMIN CENTER',schemaVersion:1,
   note:'محلي فقط بلا نشر حتى تحقق المستخدم صباحًا'},
  summary,sections,
  inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:417,senses:507,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:517,senses:607,
   evidence:82427,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  localSettings:{storageKey:'arumah-admin-settings-v1',

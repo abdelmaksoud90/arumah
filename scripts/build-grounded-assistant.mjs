@@ -19,7 +19,7 @@ const ktb=(quran.byRoot['ك-ت-ب']||[]).length, elm=(quran.byRoot['ع-ل-م']||
 if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||ktb!==279||elm!==728||
  inv.records!==30194||gold.correctDistinct!==14529||gold.coveredDistinct!==14544||
  gold.wrongDistinct!==12||gold.wrongTokens!==27||inv.coveragePct!==98.53||
- meanings.meanings.length!==407||patterns.patterns.length!==41) throw new Error('baseline differs');
+ meanings.meanings.length!==507||patterns.patterns.length!==41) throw new Error('baseline differs');
 const classifications=[
  {id:'VERIFIED FACT',label:'حقيقة موثقة من سجل',method:'قيمة منقولة كما هي من سجل مسجل بمعرفه'},
  {id:'SOURCE-BASED INTERPRETATION',label:'تفسير مبني على مصدر',method:'ملخص بالمعنى أو ملخص تحريري موسوم في سجل المعنى نفسه'},

@@ -28,7 +28,7 @@ if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
  missing.inventory.gold.covered!==14544||
  missing.inventory.gold.wrong!==12||
  missing.inventory.gold.wrongTokens!==27||
- missing.inventory.coveragePct!==98.53||meanings.length!==407||
+ missing.inventory.coveragePct!==98.53||meanings.length!==507||
  quality.summary.queued!==16||quality.summary.criticalViolations!==0)
  throw new Error('baseline differs');
 const hyph=r=>String(r||'').split('').join('-');
@@ -204,7 +204,7 @@ const meta={phase:46,name:'DATA REPAIR ENGINE',schemaVersion:1,
   meanings:sha('data/meanings.json'),patterns:sha('data/patterns.json'),
   quality:sha('data/data-quality/index.json')},
  inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:417,senses:507,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:517,senses:607,
   evidence:82427,patterns:41,qualityIssues:16,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  limitations:['لا إصلاح منشور في هذه المرحلة: المشاكل الست عشرة كلها تحتاج مصدرًا أو مراجعة أو بوابة قياس.',

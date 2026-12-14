@@ -428,7 +428,7 @@ if (totals.byType.dictionary !== 38371) fail('dictionary evidence total mismatch
 if (totals.records !== 82427) fail('evidence records total mismatch: ' + totals.records);
 if (UNSUPPORTED_TYPES.some((t) => totals.byType[t] !== 0)) fail('unsupported type has records');
 if (totals.authenticityLabelled !== totals.records) fail('authenticity labels are not 100%');
-if (totals.claimLinks !== 507) fail('sense claim links total mismatch: ' + totals.claimLinks);
+if (totals.claimLinks !== 607) fail('sense claim links total mismatch: ' + totals.claimLinks);
 
 const index = {
   meta: {
