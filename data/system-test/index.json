@@ -2,7 +2,7 @@
  "meta": {
   "phase": 65,
   "name": "Full System Test",
-  "builtAt": "2026-12-14T16:29:27.785Z",
+  "builtAt": "2026-12-14T19:22:14.758Z",
   "declaration": "رحلة كاملة 18 خطوة من فتح المنصة إلى الأداء، كل خطوة مقيسة من الكود والبيانات المحليين بدليلها؛ الاختبار بنيوي من الكود لتعذر المتصفح الرسومي في الصندوق، ولا ادعاء تجربة متصفح أو هاتف — الفحص البصري الفعلي على هاتف المستخدم بعد تحققه والنشر.",
   "publishState": {
    "liveVersion": "v80",
@@ -12,12 +12,12 @@
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
   "local": {
-   "indexBytes": 1696166,
-   "indexSha256": "25b4610f05d44b494940f75ace53ddac688318a8407850cd466acd6476978248",
+   "indexBytes": 1699813,
+   "indexSha256": "e5977a66fd7c4508b6e2f9ba49a3497762add3a19e7ffca987b97a41bbf00003",
    "serviceWorker": "v124",
    "navButtons": 58,
    "views": 64,
-   "dataLayers": 70
+   "dataLayers": 71
   },
   "reachability": {
    "views": 64,
@@ -148,8 +148,8 @@
     "weightsBtn",
     "docsBtn"
    ],
-   "dataLayers": 70,
-   "layersWithIndex": 70,
+   "dataLayers": 71,
+   "layersWithIndex": 71,
    "layersWithoutIndex": [],
    "suites": 78,
    "runnerJobs": 80
@@ -221,7 +221,7 @@
     "id": "meanings",
     "label": "عرض المعاني",
     "pass": true,
-    "evidence": "607 معنى مفصلًا و40 معنى محوريًا، ولجذر كتب 3 معانٍ مسجلة"
+    "evidence": "9106 معنى مفصلًا و40 معنى محوريًا، ولجذر كتب 3 معانٍ مسجلة"
    },
    {
     "n": 9,
@@ -242,14 +242,14 @@
     "id": "semantic-map",
     "label": "فتح الخريطة الدلالية",
     "pass": true,
-    "evidence": "الخريطة الدلالية في الواجهة على 607 معنى و40 محورًا"
+    "evidence": "الخريطة الدلالية في الواجهة على 9106 معنى و40 محورًا"
    },
    {
     "n": 12,
     "id": "knowledge-graph",
     "label": "فتح رسم المعرفة",
     "pass": true,
-    "evidence": "عرض رسم المعرفة: 120073 عقدة"
+    "evidence": "عرض رسم المعرفة: 137071 عقدة"
    },
    {
     "n": 13,

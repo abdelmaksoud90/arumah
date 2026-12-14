@@ -3,7 +3,7 @@
   "phase": 26,
   "name": "SENTENCE ANALYZER",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T16:18:45.258Z",
+  "builtAt": "2026-12-14T19:21:53.656Z",
   "declaration": "محلل جمل فوق محركات أرومة القائمة: تقطيع وتطبيع وجذر ولمّة ووزن وقسم كلام وصرف وتشكيل مسجل ومعنى موثق حيث سُجّل، كل حقل بحالته ومصدره وثقته المنهجية، والالتباس معلن بكل مرشحيه. الوظيفة النحوية والعلاقات التبعية غير مدعومة صراحة بصفر سجلات (Phase 24) فلا إعراب سياقي مخترع، وغير المعروف يبقى غير معروف بلا جذر قسري.",
   "method": "القياس على آيات المصحف الستة آلاف ومئتين وست وثلاثين بوصفها جمل اختبار: نص كل آية يدخل نواة المحلل المشحونة نفسها (analyzeText المستخرجة حرفيًا من index.html) بفهرس الكلمات وخريطة الألفاظ وبحث السجل المعجمي نفسه في الواجهة. دقة الجذر مقيسة على التوكنات ذات الجذر التي لصيغتها المطبعة سجل معجمي بجذر مسجل: مطابقة الجذر الأساسي لذلك الجذر. لا ذهب خارجي؛ الذهب المسجل للمحلل من ملف التغطية.",
   "sources": [
@@ -29,8 +29,8 @@
    },
    {
     "id": "meanings",
-    "file": "data/meanings.json",
-    "sha256": "c5fd83e4c06582490edad4fa2f44a1c1b88f505a7fb140f7325c6bb58a678adc"
+    "file": "data/meanings/index.json",
+    "sha256": "6ce67af0d33c95b6d35c0e51ec539cbd0a291844cb10cb8c0416eb038ddf4aa8"
    },
    {
     "id": "diacritization-index",
@@ -40,7 +40,7 @@
    {
     "id": "lexical-index",
     "file": "data/lexical/index.json",
-    "sha256": "3a2111f39752889f770710ff762629530a5357c21440a2f76d353b6bf7a5c507"
+    "sha256": "4bc17970359658d52e317a11490a7da9f5acab9efa460c4693ac3764cf112726"
    },
    {
     "id": "analyzer-coverage",
@@ -66,7 +66,7 @@
    "versesWithUnknown": 729,
    "avgTokensPerSentence": 12.55,
    "avgDistinctRootsPerSentence": 7.87,
-   "meaningRoots": 507,
+   "meaningRoots": 9006,
    "diacKeys": 14691
   },
   "accuracy": {
@@ -118,8 +118,8 @@
     "pct": 49.93
    },
    "meaning": {
-    "tokens": 44069,
-    "pct": 56.32
+    "tokens": 51615,
+    "pct": 65.97
    },
    "confidence": {
     "tokens": 77413,
@@ -195,7 +195,7 @@
     "id": "meaning",
     "label": "المعنى الموثق",
     "status": "partial",
-    "method": "ملخص موثق مسجل لجذر الكلمة من data/meanings.json حيث وُجد فقط؛ غيره «لا معنى موثق مختصر مسجل» بلا توليد."
+    "method": "ملخص موثق مسجل لجذر الكلمة من data/meanings/index.json حيث وُجد فقط؛ غيره «لا معنى موثق مختصر مسجل» بلا توليد."
    },
    {
     "id": "syntax",
@@ -256,7 +256,7 @@
    {
     "id": "no-meaning",
     "label": "توكن بلا معنى موثق مختصر لجذره",
-    "tokens": 34176,
+    "tokens": 26630,
     "distinct": null
    },
    {

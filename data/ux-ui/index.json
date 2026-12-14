@@ -3,7 +3,7 @@
   "phase": 50,
   "name": "UX/UI",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T16:19:29.329Z",
+  "builtAt": "2026-12-14T19:24:23.397Z",
   "declaration": "مراجعة تجربة الاستخدام والواجهة: أزرار التنقل الستة والثلاثون مجمعة في ست مجموعات معنونة بترتيبها القائم بلا حذف ولا تغيير منطق، وقاعدة إخفاء عامة مضمونة، ومنع تمرير أفقي، وتركيز ظاهر للوحة المفاتيح، واحترام تقليل الحركة، وإعلان حالات الحالة والخطأ لقارئات الشاشة — وسجل التدقيق هذا مشتق من بنية الصفحة نفسها ولا يُجلب في الرئيسية.",
   "method": "بناء حتمي من index.html: تحليل منطقة التنقل (عناوين المجموعات والأزرار بترتيب ظهورها وعناوينها)، والعروض الاثنين والأربعين وحالتها الابتدائية المخفية، وجرد عناصر الحالة والخطأ والتحميل والفراغ بمعرّفاتها، وفحص قواعد CSS العامة والوضع الداكن وRTL ومنفذ العرض؛ أي اختلاف عن المعلن يوقف البناء.",
   "publishState": {
@@ -19,15 +19,15 @@
    "navButtons": 58,
    "views": 64,
    "hiddenViews": 64,
-   "ids": 767,
-   "uniqueIds": 767,
+   "ids": 768,
+   "uniqueIds": 768,
    "duplicateIds": 0,
    "statusElements": 57,
    "errorElements": 57,
    "loadingElements": 11,
    "emptyElements": 3,
    "ariaLivePolite": 116,
-   "homepageBytes": 1696166,
+   "homepageBytes": 1699813,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
@@ -814,8 +814,8 @@
    "ktbVerses": 279,
    "elmVerses": 728,
    "coveragePct": 98.53,
-   "meanings": 517,
-   "senses": 607,
+   "meanings": 9016,
+   "senses": 9106,
    "evidence": 82427,
    "patterns": 41,
    "gold": {
@@ -830,7 +830,7 @@
    "roots": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39",
    "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
    "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
-   "meanings": "c5fd83e4c06582490edad4fa2f44a1c1b88f505a7fb140f7325c6bb58a678adc"
+   "meanings": "6ce67af0d33c95b6d35c0e51ec539cbd0a291844cb10cb8c0416eb038ddf4aa8"
   },
   "limitations": [
    "التحقق البصري الفعلي على هاتف المستخدم؛ لا متصفح رسومي متاح هنا، فالفحص بنيوي من HTML/CSS.",
