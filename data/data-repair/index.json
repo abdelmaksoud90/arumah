@@ -3,13 +3,13 @@
   "phase": 46,
   "name": "DATA REPAIR ENGINE",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T20:55:27.755Z",
+  "builtAt": "2026-12-14T22:04:48.726Z",
   "declaration": "محرك إصلاح بيانات: كشف بمسح فعلي للتكرار والعلاقات المكسورة واليتامى والمصادر المفقودة والسجلات الفاسدة، واقتراح إصلاح لكل مشكلة جودة في الانتظار بسببها الجذري وفرقها التجريبي ورجوعها. المكرر الحرفي وحده إصلاح آمن مثبت في التجهيز التجريبي؛ لا إصلاح يُطبق على البيانات المنشورة بلا مصدر معتمد أو مراجعة بشرية أو بوابة قياس، والباقي في الانتظار بسبب معلن.",
   "method": "مسوح كاملة على الجذور وفهرس الكلمات وشرائح البحث المتقدم وروابط المصحف ومصفوفة الأوزان والملخصات؛ اقتراحات مشتقة من مشاكل جودة Phase 38 الست عشرة بتصنيف سلامة (مصدر/مراجعة/بوابة قياس) وفرق تجريبي يرفض التعبئة الآلية؛ سبع حالات معلنة تقيس نواة الواجهة: كشف وتصنيف وتطبيق آمن للمكرر الحرفي في التجهيز ورجوع يعيد الأصل.",
   "publishState": {
-   "liveVersion": "v80",
-   "localServiceWorker": "v95",
-   "held": true,
+   "liveVersion": "published-current",
+   "localServiceWorker": "published-current",
+   "held": false,
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127",
    "syncEntries": 217,
    "note": "محلي فقط بلا نشر حتى تحقق المستخدم صباحًا"
@@ -731,9 +731,9 @@
    "roots": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39",
    "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
    "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
-   "meanings": "6ce67af0d33c95b6d35c0e51ec539cbd0a291844cb10cb8c0416eb038ddf4aa8",
+   "meanings": "84709082d54edb0af13eb543c6a8ed6ac39750a1cec8d44c76b64245123d183e",
    "patterns": "fe6b03b9539a0eea263d6f909f28f34147412da39cb9b6a2a933cedd451086bf",
-   "quality": "abfea87ec8eebac3b1ab2e6cb4c678a45cb0579608ab351795d35990caccd345"
+   "quality": "90fba78952e5e14d7d76c8ae8e34ef88222d1a1f9911cb5cec049876d67d4296"
   },
   "inventory": {
    "roots": 9281,

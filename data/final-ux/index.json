@@ -3,12 +3,12 @@
   "phase": 73,
   "name": "Final UX Check",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T20:55:58.237Z",
+  "builtAt": "2026-12-14T22:07:46.945Z",
   "declaration": "مراجعة أخيرة لتجربة الاستخدام على السطح الحالي: سطح مكتب ولوحي وجوال وRTL وإمكانية وصول وتنقل وتصميم وحالات، مقيسة بنيويًا من الكود وسجلات المراحل، ولا إصلاح إلا المثبت. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
-   "liveVersion": "v80",
-   "localServiceWorker": "v124",
-   "held": true,
+   "liveVersion": "published-current",
+   "localServiceWorker": "published-current",
+   "held": false,
    "syncEntries": 217,
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
@@ -45,28 +45,28 @@
     "label": "الجوال",
     "count": 0,
     "pass": true,
-    "evidence": "viewport بعرض الجهاز وviewport-fit=cover، وقواعد min-height ‏30 كلها ≥44px فأهداف صغيرة 0، وsafe-area مستخدمة، وخط حقول ≥16px في سجل الجوال — الفحص اللمسي الفعلي على هاتف المستخدم"
+    "evidence": "viewport بعرض الجهاز وviewport-fit=cover، وقواعد min-height ‏38 كلها ≥44px فأهداف صغيرة 0، وsafe-area مستخدمة، وخط حقول ≥16px في سجل الجوال — الفحص اللمسي الفعلي على هاتف المستخدم"
    },
    {
     "id": "rtl",
     "label": "RTL",
     "count": 0,
     "pass": true,
-    "evidence": "html lang=ar dir=rtl، وتصريحات فيزيائية left/right في CSS ‏0، وخصائص منطقية 44، وbdi وdir=ltr/auto للمعزولات — عربي أولًا من اليمين لليسار"
+    "evidence": "html lang=ar dir=rtl، وتصريحات فيزيائية left/right في CSS ‏0، وخصائص منطقية 51، وbdi وdir=ltr/auto للمعزولات — عربي أولًا من اليمين لليسار"
    },
    {
     "id": "accessibility",
     "label": "إمكانية الوصول",
     "count": 0,
     "pass": true,
-    "evidence": "تباين فاشل 0 من 38 زوجًا (أدنى 4.55:1)، وأزرار 226 بلا اسم 0، وaria-live ‏116، ورابط تخطٍّ وحلقات focus-visible وforced-colors ‏1 وحركة مخفضة 2 — لا قارئ شاشة هنا فالدليل بنيوي"
+    "evidence": "تباين فاشل 0 من 38 زوجًا (أدنى 5.33:1)، وأزرار 238 بلا اسم 0، وaria-live ‏117، ورابط تخطٍّ وحلقات focus-visible وforced-colors ‏1 وحركة مخفضة 2 — لا قارئ شاشة هنا فالدليل بنيوي"
    },
    {
     "id": "nav-views",
     "label": "التنقل والعروض",
     "count": 64,
     "pass": true,
-    "evidence": "أزرار تنقل 58 وعروض 64 مخفية ابتداءً 64 ومعرّفات 768 بتكرار 0 — كل عرض بزر وكل زر بعرض، وعرض هذا الفحص نفسه كسول وtextContent فقط"
+    "evidence": "أزرار تنقل 58 وعروض 64 مخفية ابتداءً 64 ومعرّفات 770 بتكرار 0 — كل عرض بزر وكل زر بعرض، وعرض هذا الفحص نفسه كسول وtextContent فقط"
    },
    {
     "id": "design-dark",
@@ -80,7 +80,7 @@
     "label": "حالات التحميل والخطأ",
     "count": 57,
     "pass": true,
-    "evidence": "عناصر حالة 57 وخطأ 57 وaria-live ‏116 — كل عرض كسول بحالة تحميل وخطأ معلنة لقارئ الشاشة، بلا صمت عند فشل الجلب"
+    "evidence": "عناصر حالة 57 وخطأ 57 وaria-live ‏117 — كل عرض كسول بحالة تحميل وخطأ معلنة لقارئ الشاشة، بلا صمت عند فشل الجلب"
    },
    {
     "id": "fixes",
@@ -128,25 +128,25 @@
    ],
    "views": 64,
    "hiddenViews": 64,
-   "ids": 768,
+   "ids": 770,
    "duplicateIds": 0,
-   "ariaLive": 116,
+   "ariaLive": 117,
    "statusElements": 57,
    "errorElements": 57,
-   "buttons": 226,
+   "buttons": 238,
    "unnamedButtons": 0,
    "controls": 136,
    "breakpoints": 9,
    "darkMedia": 13,
    "reducedMotion": 2,
    "forcedColors": 1,
-   "minHeightRules": 30,
+   "minHeightRules": 38,
    "smallTargets": 0,
    "physical": 0,
-   "logical": 44,
+   "logical": 51,
    "contrastPairs": 38,
    "contrastFailures": 0,
-   "minContrast": 4.55,
+   "minContrast": 5.33,
    "designTokens": 56,
    "suites": 78,
    "runnerJobs": 80
@@ -223,8 +223,8 @@
    "dataLayers": 71
   },
   "local": {
-   "indexBytes": 1699081,
-   "indexSha256": "9e7872048b008101e285da9a91b1e1410ccfcec4011670164862e1bdc1bd8e12"
+   "indexBytes": 1727571,
+   "indexSha256": "76434d026a78975915bb63b8d3daed53c68a23976051479b4fbba15ba771f9bd"
   },
   "limits": [
    "لا متصفح رسومي ولا قارئ شاشة في الصندوق؛ الدليل بنيوي من الكود وحساب تباين، والفحص الفعلي على هاتف المستخدم بعد تحققه والنشر",

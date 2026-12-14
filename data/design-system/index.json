@@ -3,13 +3,13 @@
   "phase": 51,
   "name": "Design System",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T20:55:29.433Z",
+  "builtAt": "2026-12-14T22:04:49.074Z",
   "declaration": "نظام تصميم موحد: رموز لون وخط ومسافة ونصف قطر وظل مستخرجة حرفيًا من CSS القائم، واستُبدلت بها القيم المطابقة تمامًا في مواضعها (528 استبدالًا) فالقيمة المحسوبة كما هي؛ الوضع الداكن له قيمة لكل رمز لون، وسجل المكونات مشتق من أصناف CSS نفسها ولا يُجلب في الرئيسية.",
   "method": "بناء حتمي من index.html: تحليل كتلتي :root الفاتحة والداكنة وعدّ استعمال كل رمز، وفحص غياب أي متغير غير معرّف وغياب أي قيمة صلبة مستهدفة خارج التعريفات، وجرد أصناف المكونات (بطاقات وأزرار ونماذج وجداول وتنبيهات وتحميل وفراغ وأخطاء) بقواعد تسمية معلنة؛ أي اختلاف يوقف البناء.",
   "publishState": {
-   "liveVersion": "v80",
-   "localServiceWorker": "v100",
-   "held": true,
+   "liveVersion": "published-current",
+   "localServiceWorker": "published-current",
+   "held": false,
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127",
    "syncEntries": 217,
    "note": "محلي فقط بلا نشر حتى تحقق المستخدم صباحًا"
@@ -18,13 +18,13 @@
    "tokens": 56,
    "colorTokens": 21,
    "darkParity": 21,
-   "tokenUses": 1086,
+   "tokenUses": 1140,
    "undefinedVars": 0,
    "hardcodedHexOutsideTokens": 0,
-   "cssClasses": 386,
+   "cssClasses": 399,
    "componentGroups": 12,
-   "componentClasses": 88,
-   "homepageBytes": 1699081,
+   "componentClasses": 90,
+   "homepageBytes": 1727571,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
@@ -102,25 +102,25 @@
     "group": "color",
     "light": "#faf6ef",
     "dark": "#17110c",
-    "uses": 3
+    "uses": 4
    },
    "--bg-soft": {
     "group": "color",
     "light": "#f3ecdf",
     "dark": "#1e1710",
-    "uses": 15
+    "uses": 18
    },
    "--surface": {
     "group": "color",
     "light": "#fffdf8",
     "dark": "#241b12",
-    "uses": 62
+    "uses": 69
    },
    "--text": {
     "group": "color",
     "light": "#332216",
     "dark": "#ede3d3",
-    "uses": 29
+    "uses": 31
    },
    "--text-strong": {
     "group": "color",
@@ -130,33 +130,33 @@
    },
    "--muted": {
     "group": "color",
-    "light": "#776452",
+    "light": "#6f5942",
     "dark": "#b3a08a",
-    "uses": 80
+    "uses": 83
    },
    "--line": {
     "group": "color",
     "light": "#e6dac7",
     "dark": "#3a2c1e",
-    "uses": 67
+    "uses": 68
    },
    "--line-strong": {
     "group": "color",
-    "light": "#d8c7ab",
+    "light": "#c9b18c",
     "dark": "#4a3826",
-    "uses": 45
+    "uses": 46
    },
    "--brown": {
     "group": "color",
     "light": "#5a3a22",
     "dark": "#d9b48a",
-    "uses": 67
+    "uses": 68
    },
    "--brown-deep": {
     "group": "color",
     "light": "#3e2716",
     "dark": "#ecd3ac",
-    "uses": 58
+    "uses": 67
    },
    "--brown-soft": {
     "group": "color",
@@ -174,7 +174,7 @@
     "group": "color",
     "light": "#fff8ee",
     "dark": "#241708",
-    "uses": 14
+    "uses": 19
    },
    "--success-bg": {
     "group": "color",
@@ -244,33 +244,33 @@
    },
    "--font-sans": {
     "group": "typography",
-    "light": "\"IBM Plex Sans Arabic\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "light": "\"IBM Plex Sans Arabic\", \"Noto Sans Arabic\", \"Noto Kufi Arabic\", \"Segoe UI\", Tahoma, system-ui, -apple-system, sans-serif",
     "dark": null,
     "uses": 1
    },
    "--text-xs": {
     "group": "typography",
-    "light": "12.5px",
+    "light": "12px",
     "dark": null,
     "uses": 11
    },
    "--text-sm": {
     "group": "typography",
-    "light": "13.5px",
+    "light": "13px",
     "dark": null,
-    "uses": 25
+    "uses": 27
    },
    "--text-base": {
     "group": "typography",
     "light": "15px",
     "dark": null,
-    "uses": 22
+    "uses": 23
    },
    "--text-md": {
     "group": "typography",
     "light": "16px",
     "dark": null,
-    "uses": 21
+    "uses": 22
    },
    "--text-lg": {
     "group": "typography",
@@ -306,13 +306,13 @@
     "group": "typography",
     "light": "1.7",
     "dark": null,
-    "uses": 8
+    "uses": 9
    },
    "--leading-relaxed": {
     "group": "typography",
     "light": "1.8",
     "dark": null,
-    "uses": 37
+    "uses": 39
    },
    "--leading-loose": {
     "group": "typography",
@@ -342,11 +342,11 @@
     "group": "typography",
     "light": "700",
     "dark": null,
-    "uses": 90
+    "uses": 91
    },
    "--weight-extrabold": {
     "group": "typography",
-    "light": "800",
+    "light": "700",
     "dark": null,
     "uses": 7
    },
@@ -360,7 +360,7 @@
     "group": "spacing",
     "light": "8px",
     "dark": null,
-    "uses": 21
+    "uses": 25
    },
    "--space-3": {
     "group": "spacing",
@@ -372,7 +372,7 @@
     "group": "spacing",
     "light": "12px",
     "dark": null,
-    "uses": 12
+    "uses": 13
    },
    "--space-5": {
     "group": "spacing",
@@ -402,7 +402,7 @@
     "group": "spacing",
     "light": "680px",
     "dark": null,
-    "uses": 7
+    "uses": 8
    },
    "--radius-sm": {
     "group": "radius",
@@ -414,13 +414,13 @@
     "group": "radius",
     "light": "12px",
     "dark": null,
-    "uses": 31
+    "uses": 35
    },
    "--radius-lg": {
     "group": "radius",
     "light": "14px",
     "dark": null,
-    "uses": 15
+    "uses": 17
    },
    "--radius-xl": {
     "group": "radius",
@@ -432,7 +432,7 @@
     "group": "radius",
     "light": "999px",
     "dark": null,
-    "uses": 30
+    "uses": 31
    }
   },
   "targetedLiterals": {
@@ -456,6 +456,7 @@
     "semantic-card",
     "sense-card",
     "source-card",
+    "task-card",
     "weight-card",
     "word-lexical-card"
    ],
@@ -507,6 +508,7 @@
     "examples-note",
     "footer-note",
     "generator-warning",
+    "method-note",
     "quran-words-note",
     "results-note",
     "semantic-note",
@@ -558,12 +560,12 @@
    ]
   },
   "elementRules": {
-   "button": 16,
+   "button": 19,
    "input": 16,
    "select": 13,
    "textarea": 8,
    "table": 1,
-   "th": 3,
+   "th": 4,
    "td": 2
   },
   "inventory": {
@@ -590,7 +592,7 @@
    "roots": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39",
    "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
    "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
-   "meanings": "6ce67af0d33c95b6d35c0e51ec539cbd0a291844cb10cb8c0416eb038ddf4aa8"
+   "meanings": "84709082d54edb0af13eb543c6a8ed6ac39750a1cec8d44c76b64245123d183e"
   },
   "limitations": [
    "التحقق البصري الفعلي على هاتف المستخدم؛ لا متصفح رسومي متاح هنا، فالدليل بنيوي: قيمة كل رمز تساوي حرفيًا القيمة التي حلّ محلها.",

@@ -3,12 +3,12 @@
   "phase": 71,
   "name": "Final Security Check",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T20:55:56.282Z",
+  "builtAt": "2026-12-14T22:07:46.712Z",
   "declaration": "إعادة مسح الأمان كاملة على السطح الحالي بكل ما أضيف منذ Phase 57: أسرار ومصارف XSS وحقن وروابط وتخزين واستيراد مقيسة من الكود والملفات، وغير المنطبق والجزئي معلنان، ولا إصلاح إلا المثبت. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
-   "liveVersion": "v80",
-   "localServiceWorker": "v124",
-   "held": true,
+   "liveVersion": "published-current",
+   "localServiceWorker": "published-current",
+   "held": false,
    "syncEntries": 217,
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
@@ -31,21 +31,21 @@
     "label": "الأسرار",
     "count": 0,
     "pass": true,
-    "evidence": "مسح 178 ملفًا منشورًا (صفحة وSW وREADME ووثائق وسكربتات) بأنماط مفاتيح معروفة: إصابات 0؛ كان المسح في Phase 57 على 167 ملفًا"
+    "evidence": "مسح 184 ملفًا منشورًا (صفحة وSW وREADME ووثائق وسكربتات) بأنماط مفاتيح معروفة: إصابات 0؛ كان المسح في Phase 57 على 167 ملفًا"
    },
    {
     "id": "xss-sinks",
     "label": "مصارف XSS",
     "count": 0,
     "pass": true,
-    "evidence": "innerHTML كتابات 121 كلها تفريغ وغير الفارغة 0؛ textContent ×305؛ eval/new Function/insertAdjacentHTML/outerHTML/معالجات مضمّنة/javascript:/iframes/سكربتات خارجية كلها صفر؛ document.write ×1 بمحتوى مهرَّب ×1"
+    "evidence": "innerHTML كتابات 121 كلها تفريغ وغير الفارغة 0؛ textContent ×308؛ eval/new Function/insertAdjacentHTML/outerHTML/معالجات مضمّنة/javascript:/iframes/سكربتات خارجية كلها صفر؛ document.write ×1 بمحتوى مهرَّب ×1"
    },
    {
     "id": "external-links",
     "label": "الروابط الخارجية",
     "count": 2,
     "pass": true,
-    "evidence": "target=_blank ×2 كلها rel=noopener (مقيسة 7)؛ روابط ديناميكية 15 منها محروسة البروتوكول 5 بحارس safeExternalHref والباقي blob تنزيل محلي أو مرساة داخلية؛ مضيفون خارجيون: http://schemas.openxmlformats.org، https://arumah.vercel.app، https://fonts.googleapis.com، https://fonts.gstatic.com، https://huggingface.co"
+    "evidence": "target=_blank ×2 كلها rel=noopener (مقيسة 7)؛ روابط ديناميكية 15 منها محروسة البروتوكول 5 بحارس safeExternalHref والباقي blob تنزيل محلي أو مرساة داخلية؛ مضيفون خارجيون: http://schemas.openxmlformats.org، http://www.w3.org، https://arumah.vercel.app، https://huggingface.co"
    },
    {
     "id": "csv-formula",
@@ -120,8 +120,8 @@
    "evalCalls": 0,
    "newFunction": 0,
    "outerHTMLWrites": 0,
-   "textContentUses": 305,
-   "createElementUses": 41,
+   "textContentUses": 308,
+   "createElementUses": 46,
    "objectAssign": 0,
    "postMessage": 0,
    "inlineEventHandlers": 0,
@@ -137,9 +137,8 @@
    "guardedHrefs": 5,
    "externalHosts": [
     "http://schemas.openxmlformats.org",
+    "http://www.w3.org",
     "https://arumah.vercel.app",
-    "https://fonts.googleapis.com",
-    "https://fonts.gstatic.com",
     "https://huggingface.co"
    ]
   },
@@ -157,7 +156,7 @@
    "passed": 12,
    "failed": 0,
    "secretHits": 0,
-   "scannedFiles": 178,
+   "scannedFiles": 184,
    "fixes": 0,
    "innerHTMLNonEmptyWrites": 0,
    "suites": 78,
@@ -310,8 +309,8 @@
    ]
   },
   "local": {
-   "indexBytes": 1699081,
-   "indexSha256": "9e7872048b008101e285da9a91b1e1410ccfcec4011670164862e1bdc1bd8e12"
+   "indexBytes": 1727571,
+   "indexSha256": "76434d026a78975915bb63b8d3daed53c68a23976051479b4fbba15ba771f9bd"
   },
   "limits": [
    "لا CSP مطبقة: السكربت والستايل مضمّنان؛ CSP صارمة تحتاج هيدر استضافة أو إعادة هيكلة — معلنة لا مخفية",

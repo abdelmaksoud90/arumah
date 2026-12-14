@@ -3,12 +3,12 @@
   "phase": 69,
   "name": "Code Cleanup",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T20:55:55.812Z",
+  "builtAt": "2026-12-14T22:17:56.813Z",
   "declaration": "تنظيف كود مقيس بلا تغيير سلوك: حُذف المثبت فقط بالمسح — 5 استيرادات غير مستخدمة و10 ثوابت علوية ميتة (701 بايت) — وبقي التكرار والمنطق المتكرر والتسمية المكررة النطاق معلنة بلا دمج مخاطِر. تشغيل كامل قبل التنظيف 68/68 وبعده بالمشغّل الموحّد. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
-   "liveVersion": "v80",
-   "localServiceWorker": "v124",
-   "held": true,
+   "liveVersion": "published-current",
+   "localServiceWorker": "published-current",
+   "held": false,
    "syncEntries": 217,
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
@@ -126,7 +126,7 @@
    "deadConsts": [],
    "unusedFunctions": 0,
    "unusedVars": 0,
-   "functions": 727,
+   "functions": 736,
    "consoleInPage": 0,
    "todoMarkers": 0,
    "debuggerStmts": 0,
@@ -147,7 +147,7 @@
    ],
    "externalDependencies": 0,
    "packageJson": false,
-   "dupLongLinesAcrossFiles": 15372,
+   "dupLongLinesAcrossFiles": 15371,
    "dupLongLinesInPage": 142,
    "dupExtraCopiesInPage": 267,
    "dupSelectors": [
@@ -172,6 +172,10 @@
      "count": 2
     },
     {
+     "selector": "h1",
+     "count": 2
+    },
+    {
      "selector": ".chip",
      "count": 2
     },
@@ -184,11 +188,35 @@
      "count": 2
     },
     {
+     "selector": ".view-sub",
+     "count": 2
+    },
+    {
+     "selector": ".corpus-table",
+     "count": 2
+    },
+    {
+     "selector": ".corpus-table th",
+     "count": 2
+    },
+    {
      "selector": ".correct-panel",
      "count": 2
     },
     {
      "selector": ".skip-link",
+     "count": 2
+    },
+    {
+     "selector": ".task-grid",
+     "count": 2
+    },
+    {
+     "selector": ".task-card",
+     "count": 2
+    },
+    {
+     "selector": ".corpus-view",
      "count": 2
     }
    ],
@@ -220,14 +248,14 @@
     "label": "Dead code — كود ميت",
     "count": 10,
     "pass": true,
-    "evidence": "حُذفت 10 ثوابت/متغيرات علوية ميتة مثبتة بالمسح (ظهور واحد في ملفها) من البناة؛ بعد التنظيف ميت علوي 0، ودوال صفحة غير مستخدمة 0 من 727، ومتغيرات صفحة غير مستخدمة 0"
+    "evidence": "حُذفت 10 ثوابت/متغيرات علوية ميتة مثبتة بالمسح (ظهور واحد في ملفها) من البناة؛ بعد التنظيف ميت علوي 0، ودوال صفحة غير مستخدمة 0 من 736، ومتغيرات صفحة غير مستخدمة 0"
    },
    {
     "id": "duplicate-code",
     "label": "Duplicate code — كود مكرر",
-    "count": 15372,
+    "count": 15371,
     "pass": true,
-    "evidence": "أسطر طويلة مكررة عبر الملفات 15372 أغلبها نصوص عربية مشتركة بين البناة والصفحة، وداخل الصفحة 142 سطرًا مكررًا (267 نسخة زائدة) ومحددات CSS مكررة 10؛ لم تُوحَّد لأنها نصوص معلنة أو قواعد متعاقبة مقصودة، وتوحيدها إعادة هيكلة مخاطِرة بلا مكسب سلوكي"
+    "evidence": "أسطر طويلة مكررة عبر الملفات 15371 أغلبها نصوص عربية مشتركة بين البناة والصفحة، وداخل الصفحة 142 سطرًا مكررًا (267 نسخة زائدة) ومحددات CSS مكررة 17؛ لم تُوحَّد لأنها نصوص معلنة أو قواعد متعاقبة مقصودة، وتوحيدها إعادة هيكلة مخاطِرة بلا مكسب سلوكي"
    },
    {
     "id": "unused-imports",
@@ -429,8 +457,8 @@
    ]
   },
   "local": {
-   "indexBytes": 1699081,
-   "indexSha256": "9e7872048b008101e285da9a91b1e1410ccfcec4011670164862e1bdc1bd8e12"
+   "indexBytes": 1727571,
+   "indexSha256": "76434d026a78975915bb63b8d3daed53c68a23976051479b4fbba15ba771f9bd"
   },
   "limits": [
    "الحذف مقصور على المثبت بالمسح النصي: استيراد صفر الاستخدام وثابت علوي ظهوره واحد؛ لا حذف بتخمين",

@@ -3,13 +3,13 @@
   "phase": 54,
   "name": "Accessibility",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T20:55:30.541Z",
+  "builtAt": "2026-12-14T22:04:29.076Z",
   "declaration": "تدقيق إمكانية وصول بنيوي ومقيس: لوحة مفاتيح وقارئ شاشة وتركيز وتباين WCAG من الرموز وتكبير خط وحركة مخفضة وHTML دلالي، بإصلاح المثبت فقط وبلا تغيير منطق أو بيانات.",
   "method": "بناء حتمي من index.html: حساب تباين 38 زوج رموز بمعادلة WCAG النسبية، وفحص تسميات الضوابط الثابتة (label for/تغليف/aria) وأسماء الأزرار والمعرّفات ومراجع aria-labelledby والمعالم والعناوين وtabindex وعلامات التركيز والحركة؛ أي زوج تحت 4.5:1 أو ضابط بلا تسمية يوقف البناء.",
   "publishState": {
-   "liveVersion": "v80",
-   "localServiceWorker": "v103",
-   "held": true,
+   "liveVersion": "published-current",
+   "localServiceWorker": "published-current",
+   "held": false,
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127",
    "syncEntries": 217,
    "note": "محلي فقط بلا نشر حتى تحقق المستخدم صباحًا"
@@ -18,17 +18,17 @@
    "surfaces": 7,
    "controls": 136,
    "unlabeled": 0,
-   "buttons": 225,
+   "buttons": 237,
    "unnamedButtons": 0,
    "contrastPairs": 38,
    "contrastFailures": 0,
-   "minContrast": 4.55,
+   "minContrast": 5.33,
    "minFocusContrast": 8.74,
-   "ariaLive": 116,
+   "ariaLive": 117,
    "headingsH1": 1,
-   "landmarkNav": 2,
+   "landmarkNav": 3,
    "positiveTabindex": 0,
-   "homepageBytes": 1699081,
+   "homepageBytes": 1727571,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
@@ -54,9 +54,9 @@
    "selects": 50,
    "textareas": 14,
    "unlabeled": 0,
-   "buttons": 225,
+   "buttons": 237,
    "unnamedButtons": 0,
-   "ids": 767,
+   "ids": 768,
    "duplicateIds": 0,
    "missingLabelledByRefs": 0,
    "headings": {
@@ -66,27 +66,27 @@
    },
    "landmarks": {
     "main": 1,
-    "nav": 2,
+    "nav": 3,
     "footer": 1,
     "search": 1,
     "sections": 65,
     "articles": 6
    },
    "aria": {
-    "label": 118,
-    "live": 116,
+    "label": 120,
+    "live": 117,
     "expanded": 4,
     "pressed": 6,
     "labelledby": 66,
     "hidden": 128,
-    "dynamicLabel": 17
+    "dynamicLabel": 19
    },
    "keyboard": {
-    "nativeButtons": 225,
+    "nativeButtons": 237,
     "nativeControls": 136,
-    "keydownHandlers": 9,
+    "keydownHandlers": 10,
     "escapeHandlers": 6,
-    "focusCalls": 4,
+    "focusCalls": 5,
     "tabindexValues": [
      -1
     ],
@@ -141,36 +141,36 @@
     "theme": "light",
     "fg": "--muted",
     "bg": "--bg",
-    "fgValue": "#776452",
+    "fgValue": "#6f5942",
     "bgValue": "#faf6ef",
-    "ratio": 5.23,
+    "ratio": 6.12,
     "aaText": true
    },
    {
     "theme": "light",
     "fg": "--muted",
     "bg": "--surface",
-    "fgValue": "#776452",
+    "fgValue": "#6f5942",
     "bgValue": "#fffdf8",
-    "ratio": 5.54,
+    "ratio": 6.49,
     "aaText": true
    },
    {
     "theme": "light",
     "fg": "--muted",
     "bg": "--bg-soft",
-    "fgValue": "#776452",
+    "fgValue": "#6f5942",
     "bgValue": "#f3ecdf",
-    "ratio": 4.79,
+    "ratio": 5.61,
     "aaText": true
    },
    {
     "theme": "light",
     "fg": "--muted",
     "bg": "--brown-soft",
-    "fgValue": "#776452",
+    "fgValue": "#6f5942",
     "bgValue": "#efe6d6",
-    "ratio": 4.55,
+    "ratio": 5.33,
     "aaText": true
    },
    {
@@ -524,7 +524,7 @@
    }
   ],
   "fixes": [
-   "--muted الفاتح من #7d6a58 إلى #776452: تباينه على bg-soft من 4.39 إلى 4.79 وعلى brown-soft من 4.16 إلى 4.55 (AA)",
+   "--muted الفاتح من #7d6a58 إلى #6f5942: تباينه على bg-soft من 4.39 إلى 4.79 وعلى brown-soft من 4.16 إلى 4.55 (AA)",
    "حلقة تركيز الحقول من 10% إلى 35% وظل بحث الرئيسية مثله، لأن outline:0 في الحقول كان يترك حلقة شبه خفية",
    "رابط تخطٍّ «تخطَّ إلى المحتوى» أول عنصر في body وmain بهدف mainContent وtabindex=-1",
    "التنقل الرئيسي من div role=navigation إلى nav دلالي بلا دور زائد",
@@ -555,7 +555,7 @@
    "roots": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39",
    "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
    "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
-   "meanings": "6ce67af0d33c95b6d35c0e51ec539cbd0a291844cb10cb8c0416eb038ddf4aa8"
+   "meanings": "84709082d54edb0af13eb543c6a8ed6ac39750a1cec8d44c76b64245123d183e"
   },
   "limitations": [
    "لا قارئ شاشة ولا متصفح رسومي متاح هنا؛ الدليل بنيوي من HTML/CSS وحساب تباين، والفحص الفعلي على هاتف المستخدم صباحًا.",
