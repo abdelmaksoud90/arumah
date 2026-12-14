@@ -5262,6 +5262,15 @@
             resultsEl.appendChild(wpRow);
           }
 
+          /* §74 — ملحوظة الرسم المدموج (وانه/كلا/آن العارية):
+             نفس التفكيك بالعدّات على البحث وصفحة الكلمة. */
+          if (typeof mergedBare74 === 'function') {
+            var merged74 = mergedBare74(query.trim());
+            if (merged74) {
+              resultsEl.appendChild(el('p', 'results-note merged-bare-note', mergedBare74Text(merged74)));
+            }
+          }
+
           var scored = [];
           ROOTS.forEach(function (entry) {
             var s = matchScore(entry, q);
@@ -5290,21 +5299,36 @@
             var r55 = (item.entry.data.letters || []).join('-');
             if (HIDDEN_DIRECT_ROOTS.indexOf(r55) !== -1) return false;
             if (q === 'فلن' && r55 === 'ف-ل-ن') return false;
+            /* §74: العارية «كلا» أغلب توائمها حرف (33/38) وبطاقة
+               ك-ل-أ المباشرة لا تمثل أي توكن — تُحجب للعارية
+               وحدها، والمشكولة كما هي. */
+            if ((query.trim() === 'كلا' || query.trim() === 'كَلَّا') && r55 === 'ك-ل-أ') return false;
             return true;
           });
 
           if (!direct.length && !gloss.length) {
             var box = el('div', 'no-results');
             box.appendChild(el('p', 'no-results-title', 'مفيش نتائج'));
-            box.appendChild(el('p', 'no-results-text', 'لم نجد جذرًا يطابق «' + query.trim() + '». ربما تقصد أحد هذه الجذور:'));
-            var sug = el('div', 'suggestions');
-            closestRoots(q, 3).forEach(function (entry) {
-              var b = el('button', 'chip', entry.data.root);
-              b.type = 'button';
-              b.addEventListener('click', function () { runSearch(entry.data.root); });
-              sug.appendChild(b);
-            });
-            box.appendChild(sug);
+            /* §73-ب (sync-scoped-failopen + text-restore): الكلمة
+               الواحدة تُبنى بلا شرائح وبالنص المصحَّح من أول
+               لحظة — صفر وميض — والشرائح تُضاف في
+               maybeWordRootFallback بس لما النوع مش حرف
+               (أو عند فشل الفهرس). الجمل كما هي بالشرائح
+               المتزامنة. */
+            var single73 = wordIsSingleWord(query);
+            box.appendChild(el('p', 'no-results-text', single73
+              ? 'لم نجد جذرًا يطابق «' + query.trim() + '».'
+              : 'لم نجد جذرًا يطابق «' + query.trim() + '». ربما تقصد أحد هذه الجذور:'));
+            if (!single73) {
+              var sug = el('div', 'suggestions');
+              closestRoots(q, 3).forEach(function (entry) {
+                var b = el('button', 'chip', entry.data.root);
+                b.type = 'button';
+                b.addEventListener('click', function () { runSearch(entry.data.root); });
+                sug.appendChild(b);
+              });
+              box.appendChild(sug);
+            }
             box.appendChild(zeroResultNote('main', query.trim(),
               wordIsSingleWord(query) ? 'unknown-word' : 'no-record',
               wordIsSingleWord(query) ? 'word' : 'word',
@@ -5523,6 +5547,34 @@
            تغيير. حارس ضد التقادم: لا تُدرج البطاقة ولا تُخفى
            الحالة إلا إن كان نص الإدخال ما زال هو الاستعلام
            نفسه ولم يسبقه استعلام أحدث. */
+        /* §73-ب: إضافة شرائح الاقتراحات بعد حلّ النوع (مش حرف)
+           أو عند فشل الفهرس (fail-open = سلوك اليوم تحت الفشل)،
+           مع استرجاع نص «ربما تقصد» — فالحالة النهائية للمجهول
+           مطابقة لما قبل §73-ب بالظبط، وترتيب الصندوق محفوظ
+           (الشرائح قبل ملحوظة صفر النتائج). */
+        function addSearchSuggestions(query, noResultsBox) {
+          if (!noResultsBox || noResultsBox.parentNode !== resultsEl) return;
+          var kids = noResultsBox.children || [];
+          for (var i = 0; i < kids.length; i++) {
+            if (kids[i].className === 'suggestions') return;
+            if (kids[i].className === 'no-results-text') {
+              kids[i].textContent = 'لم نجد جذرًا يطابق «' + query.trim() + '». ربما تقصد أحد هذه الجذور:';
+            }
+          }
+          var sug = el('div', 'suggestions');
+          closestRoots(compact(query), 3).forEach(function (entry) {
+            var b = el('button', 'chip', entry.data.root);
+            b.type = 'button';
+            b.addEventListener('click', function () { runSearch(entry.data.root); });
+            sug.appendChild(b);
+          });
+          var note = null;
+          for (var j = 0; j < kids.length; j++) {
+            if (kids[j].className === 'corpus-note') { note = kids[j]; break; }
+          }
+          if (note) noResultsBox.insertBefore(sug, note);
+          else noResultsBox.appendChild(sug);
+        }
         var searchWordRootToken = 0;
         function maybeWordRootFallback(query, noResultsBox) {
           var token = ++searchWordRootToken;
@@ -5539,12 +5591,18 @@
               if (token !== searchWordRootToken) return;
               if (input.value !== query) return;
               if (noResultsBox.parentNode !== resultsEl) return;
-              if (!wordIndexData) return;
+              if (!wordIndexData) { addSearchSuggestions(query, noResultsBox); return; }
               buildAnalyzerRootIndex();
               var rr = wordPageResolveWord(trimmed, trimmed);
-              if (!rr.root) return;
+              if (!rr.root) {
+                /* §73-ب: الحرف بلا شرائح (الصندوق + النص
+                   المصحَّح + زر صفحة الكلمة)؛ غير الحرف
+                   (مجهول) شرائحه ترجع بنصها. */
+                if (rr.kind !== 'particle') addSearchSuggestions(query, noResultsBox);
+                return;
+              }
               var entry = hyphenatedToEntry && hyphenatedToEntry[rr.root];
-              if (!entry) return;
+              if (!entry) { addSearchSuggestions(query, noResultsBox); return; }
               var card = rootCard(entry, 3, true);
               card.appendChild(el('span', 'result-tag', 'جذر كلمتك'));
               resultsEl.insertBefore(card, noResultsBox);
@@ -5554,6 +5612,9 @@
               if (noResultsBox.parentNode === resultsEl) resultsEl.removeChild(noResultsBox);
             }).catch(function () {
               if (loading && loading.parentNode) loading.parentNode.removeChild(loading);
+              if (token === searchWordRootToken && input.value === query) {
+                addSearchSuggestions(query, noResultsBox);
+              }
             });
         }
 
@@ -10775,7 +10836,9 @@
           'كُلًّا': 'ك-ل-ل',
           'لعليّ': 'ع-ل-و',
           'لَمًّا': 'ل-م-م',
-          'وانه': 'ن-ه-ي',
+          /* §74: المفتاح بالمشكولة وحدها (وَانْهَ ×1) — العارية «وانه»
+             أغلب توائمها حرف (37/38) فلا تأخذ جذر الأقلية. */
+          'وَانْهَ': 'ن-ه-ي',
           'وكلا': 'أ-ك-ل',
           /* Phase 7 Batch B: «شفاه» (جمع شفة) هاؤها أصلية وجذرها
              ش-ف-ه — بعد ربط ش-ف-و بش-ف-ي صار تجريدها يطابق
@@ -18973,6 +19036,31 @@
         /* الرسم الحرفي: شيل التشكيل وعلامات الوقف والتطويل فقط —
            نفس مجموعتَي الاستبدال الأوليين في sentenceNormalize،
            بلا أي تحويل حروف (ة تبقى ة، وى تبقى ى، والهمزات كما هي). */
+        /* §74 — الرسوم المدموجة العارية (وانه/كلا/آن): توائم كل
+           رسم في المصحف أغلبها حرف ساحق وأقلية بجذر، والبحث
+           وصفحة الكلمة كانا يتعارضان عليها. القاعدة: العارية
+           حرف أولًا على السطحين، مع تفكيك معلن بالعدّات
+           وصيغة الأقلية المشكولة (من بيانات المصحف، تُعاد
+           عدّها في بوابة §74) — والمشكولة كما هي بلا أي تغيير.
+           العدّات: وانه حرف 37/38 وجذر ن-ه-ي 1 (وَانْهَ)؛
+           كلا حرف 33/38 وجذر ك-ل-ل 5 (كُلًّا)؛
+           آن حرف 1604/1605 وجذر أ-ن-ي 1 (آنٍ). */
+        var MERGED_BARE_74 = {
+          'وانه': { bare: 'وانه', particle: 37, total: 38, root: 'ن-ه-ي', rootCount: 1, rootForm: 'وَانْهَ' },
+          'كلا': { bare: 'كلا', particle: 33, total: 38, root: 'ك-ل-ل', rootCount: 5, rootForm: 'كُلًّا' },
+          'آن': { bare: 'آن', particle: 1604, total: 1605, root: 'أ-ن-ي', rootCount: 1, rootForm: 'آنٍ' }
+        };
+        function mergedBare74(typed) {
+          var t = String(typed == null ? '' : typed).trim();
+          return Object.prototype.hasOwnProperty.call(MERGED_BARE_74, t) ? MERGED_BARE_74[t] : null;
+        }
+        function mergedBare74Text(m) {
+          return 'رسم مدموج: «' + m.bare + '» بلا تشكيل أغلب وروده في المصحف حرف (' +
+            m.particle + ' من ' + m.total + ')، و' + m.rootCount +
+            (m.rootCount === 1 ? ' مرة واحدة' : ' مرات') + ' من جذر ' + m.root +
+            ' بصيغة «' + m.rootForm + '» — اكتبها مشكولة لتصل إلى الجذر.';
+        }
+
         function wordLiteralSpelling(text) {
           return String(text == null ? '' : text)
             .replace(/[ً-ٰٟـ]/g, '')
@@ -19204,6 +19292,21 @@
         function wordCanonicalize(typed, countMap) {
           var norm = sentenceNormalize(typed);
           var e = countMap.get(norm);
+          /* §74: العارية المدموجة تعرض رسمها كما كُتبت وتحلّ
+             حرفًا (لا رسم أول توكن ولا جذر الأقلية)، والعدّ
+             والآيات مدموجان كما هما مع ملحوظة التفكيك. */
+          var merged74 = mergedBare74(typed);
+          if (e && merged74) {
+            return { literal: merged74.bare, firstOrig: merged74.bare, count: e.count, verses: e.verses, merged74: merged74 };
+          }
+          /* §74: المشكولة من مفاتيح الرسم المدموج تحلّ بصيغتها
+             هي لا بأول توكن — فصيغة الأقلية تصل جذرها على
+             صفحة الكلمة كما في البحث، وصيغة الحرف تبقى حرفًا.
+             العدّ والآيات مدموجان كما هما. */
+          if (e && (norm === 'وانه' || norm === 'كلا' || norm === 'ان') &&
+              /[ًٌٍَُِْٰ]/.test(String(typed))) {
+            return { literal: wordLiteralSpelling(typed), firstOrig: String(typed).trim(), count: e.count, verses: e.verses };
+          }
           if (e) {
             /* §35 — تمييز المتجانسات: المفتاح متعارض والكلمة
                المكتوبة رسمها غير رسم أول توكن؟ الصفحة تاخد الكلمة
@@ -19722,6 +19825,9 @@
             wordLexiconsLinkWrap.hidden = true;
           }
           wordMetaEl.appendChild(el('span', 'meta-pill', 'الوزن: ' + (noRoot && noRoot.weightText ? noRoot.weightText : (wgt || 'مش متأكد'))));
+          if (canon.merged74) {
+            wordMetaEl.appendChild(el('p', 'results-note merged-bare-note', mergedBare74Text(canon.merged74)));
+          }
           wordLast = { refs: canon.verses, shown: 0 };
           if (canon.verses.length) {
             wordVersesSection.hidden = false;
