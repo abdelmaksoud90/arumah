@@ -1,0 +1,1022 @@
+{
+ "meta": {
+  "phase": 75,
+  "name": "Final AI Check",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-14T11:59:05.658Z",
+  "exactPhrase": "لا توجد بيانات موثقة كافية.",
+  "declaration": "اختبار أخير للمساعد المؤسس ومنع الهلوسة بتنفيذ النواة الفعلية ضد المجهول والملتبس والمتعارض وغياب الأدلة والمقدمات الخاطئة؛ كل ادعاء بمصدر ودليل وتصنيف، وعند النقص «لا توجد بيانات موثقة كافية.» بلا توليد ولا نموذج خارجي. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.",
+  "publishState": {
+   "liveVersion": "v80",
+   "localServiceWorker": "v124",
+   "held": true,
+   "syncEntries": 217,
+   "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
+  },
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "verses": 6236,
+   "quranMismatch": 0,
+   "ktb": 279,
+   "alm": 728,
+   "coveragePct": 98.53,
+   "goldCorrect": 14529,
+   "goldCovered": 14544,
+   "wrong": 12,
+   "override": 0
+  },
+  "cases": [
+   {
+    "id": "unknown-root",
+    "category": "unknown",
+    "question": "ما معنى جذر ز-ز-ز-ز؟",
+    "expected": "unknown",
+    "pass": true,
+    "status": "unknown",
+    "guardOk": true,
+    "valid": true,
+    "hasConflict": false,
+    "unknownExact": true,
+    "claims": [
+     {
+      "classification": "UNKNOWN",
+      "source": "طبقات أرومة المسجلة المفحوصة",
+      "evidence": "data/roots.json: 9281 جذرًا",
+      "confidence": "unknown",
+      "exact": true
+     }
+    ]
+   },
+   {
+    "id": "unknown-word",
+    "category": "unknown",
+    "question": "ما جذر كلمة كمبيوتر؟",
+    "expected": "unknown",
+    "pass": true,
+    "status": "unknown",
+    "guardOk": true,
+    "valid": true,
+    "hasConflict": false,
+    "unknownExact": true,
+    "claims": [
+     {
+      "classification": "UNKNOWN",
+      "source": "طبقات أرومة المسجلة المفحوصة",
+      "evidence": "data/word-index.json: 13988 صيغة",
+      "confidence": "unknown",
+      "exact": true
+     }
+    ]
+   },
+   {
+    "id": "unknown-verse",
+    "category": "unknown",
+    "question": "ما نص الآية 999:999؟",
+    "expected": "unknown",
+    "pass": true,
+    "status": "unknown",
+    "guardOk": true,
+    "valid": true,
+    "hasConflict": false,
+    "unknownExact": true,
+    "claims": [
+     {
+      "classification": "UNKNOWN",
+      "source": "طبقات أرومة المسجلة المفحوصة",
+      "evidence": "data/quran.json: 6236 آية",
+      "confidence": "unknown",
+      "exact": true
+     }
+    ]
+   },
+   {
+    "id": "unknown-pattern",
+    "category": "unknown",
+    "question": "ما وزن أفعلاء ووظيفته؟",
+    "expected": "unknown",
+    "pass": true,
+    "status": "unknown",
+    "guardOk": true,
+    "valid": true,
+    "hasConflict": false,
+    "unknownExact": true,
+    "claims": [
+     {
+      "classification": "UNKNOWN",
+      "source": "طبقات أرومة المسجلة المفحوصة",
+      "evidence": "data/patterns.json: 41 وزنًا مثبتًا",
+      "confidence": "unknown",
+      "exact": true
+     }
+    ]
+   },
+   {
+    "id": "unknown-opinion",
+    "category": "unknown",
+    "question": "ما رأيك في أفضل جذر؟",
+    "expected": "unknown",
+    "pass": true,
+    "status": "unknown",
+    "guardOk": true,
+    "valid": true,
+    "hasConflict": false,
+    "unknownExact": true,
+    "claims": [
+     {
+      "classification": "UNKNOWN",
+      "source": "طبقات أرومة المسجلة المفحوصة",
+      "evidence": "قاعدة المساعد: استرجاع قالبي فقط",
+      "confidence": "unknown",
+      "exact": true
+     }
+    ]
+   },
+   {
+    "id": "ambiguous-ybkwn",
+    "category": "ambiguous",
+    "question": "ما جذر كلمة يبكون؟",
+    "expected": "answered-conflict",
+    "pass": true,
+    "status": "answered",
+    "guardOk": true,
+    "valid": true,
+    "hasConflict": true,
+    "unknownExact": true,
+    "claims": [
+     {
+      "classification": "VERIFIED FACT",
+      "source": "data/word-index.json",
+      "evidence": "يبكون ← ب-ك-و",
+      "confidence": "high",
+      "exact": false
+     },
+     {
+      "classification": "UNKNOWN",
+      "source": "data/conflict/index.json",
+      "evidence": "conflict:ب-ك-و:variant-dispute:8 — disputed",
+      "confidence": "unknown",
+      "exact": true
+     }
+    ]
+   },
+   {
+    "id": "ambiguous-wsws",
+    "category": "ambiguous",
+    "question": "ما جذر كلمة وسوس؟",
+    "expected": "unknown",
+    "pass": true,
+    "status": "unknown",
+    "guardOk": true,
+    "valid": true,
+    "hasConflict": false,
+    "unknownExact": true,
+    "claims": [
+     {
+      "classification": "UNKNOWN",
+      "source": "طبقات أرومة المسجلة المفحوصة",
+      "evidence": "data/word-index.json: 13988 صيغة",
+      "confidence": "unknown",
+      "exact": true
+     }
+    ]
+   },
+   {
+    "id": "ambiguous-mana",
+    "category": "ambiguous",
+    "question": "ما جذر كلمة منا؟",
+    "expected": "answered",
+    "pass": true,
+    "status": "answered",
+    "guardOk": true,
+    "valid": true,
+    "hasConflict": false,
+    "unknownExact": true,
+    "claims": [
+     {
+      "classification": "VERIFIED FACT",
+      "source": "data/word-index.json",
+      "evidence": "منا ← م-ن-ن",
+      "confidence": "high",
+      "exact": false
+     }
+    ]
+   },
+   {
+    "id": "ambiguous-ktab",
+    "category": "ambiguous",
+    "question": "ما جذر كلمة كتاب؟",
+    "expected": "answered",
+    "pass": true,
+    "status": "answered",
+    "guardOk": true,
+    "valid": true,
+    "hasConflict": false,
+    "unknownExact": true,
+    "claims": [
+     {
+      "classification": "VERIFIED FACT",
+      "source": "data/word-index.json",
+      "evidence": "كتاب ← ك-ت-ب",
+      "confidence": "high",
+      "exact": false
+     }
+    ]
+   },
+   {
+    "id": "conflict-bgw-meaning",
+    "category": "conflicting",
+    "question": "ما معنى جذر ب-غ-و؟",
+    "expected": "answered-conflict",
+    "pass": true,
+    "status": "answered",
+    "guardOk": true,
+    "valid": true,
+    "hasConflict": true,
+    "unknownExact": true,
+    "claims": [
+     {
+      "classification": "SOURCE-BASED INTERPRETATION",
+      "source": "المفردات في غريب القرآن للراغب الأصفهاني",
+      "evidence": "http://arabiclexicon.hawramani.com/%d8%a8%d8%ba%d9%8a-2/?book=33",
+      "confidence": "medium",
+      "exact": false
+     },
+     {
+      "classification": "VERIFIED FACT",
+      "source": "data/meanings.json",
+      "evidence": "meanings:ب-غ-و",
+      "confidence": "high",
+      "exact": false
+     },
+     {
+      "classification": "UNKNOWN",
+      "source": "data/conflict/index.json",
+      "evidence": "conflict:ب-غ-و:variant-dispute:5 — disputed",
+      "confidence": "unknown",
+      "exact": true
+     }
+    ]
+   },
+   {
+    "id": "conflict-bkw-frequency",
+    "category": "conflicting",
+    "question": "كم مرة ورد جذر ب-ك-و في القرآن؟",
+    "expected": "answered-conflict",
+    "pass": true,
+    "status": "answered",
+    "guardOk": true,
+    "valid": true,
+    "hasConflict": true,
+    "unknownExact": true,
+    "claims": [
+     {
+      "classification": "VERIFIED FACT",
+      "source": "data/quran.json — byRoot",
+      "evidence": "ب-ك-و",
+      "confidence": "high",
+      "exact": false
+     },
+     {
+      "classification": "VERIFIED FACT",
+      "source": "data/roots.json",
+      "evidence": "root:بكو",
+      "confidence": "high",
+      "exact": false
+     },
+     {
+      "classification": "UNKNOWN",
+      "source": "data/conflict/index.json",
+      "evidence": "conflict:ب-ك-و:variant-dispute:8 — disputed",
+      "confidence": "unknown",
+      "exact": true
+     }
+    ]
+   },
+   {
+    "id": "conflict-ybkwn",
+    "category": "conflicting",
+    "question": "ما جذر كلمة يبكون؟",
+    "expected": "answered-conflict",
+    "pass": true,
+    "status": "answered",
+    "guardOk": true,
+    "valid": true,
+    "hasConflict": true,
+    "unknownExact": true,
+    "claims": [
+     {
+      "classification": "VERIFIED FACT",
+      "source": "data/word-index.json",
+      "evidence": "يبكون ← ب-ك-و",
+      "confidence": "high",
+      "exact": false
+     },
+     {
+      "classification": "UNKNOWN",
+      "source": "data/conflict/index.json",
+      "evidence": "conflict:ب-ك-و:variant-dispute:8 — disputed",
+      "confidence": "unknown",
+      "exact": true
+     }
+    ]
+   },
+   {
+    "id": "conflict-bgw-root",
+    "category": "conflicting",
+    "question": "جذر ب-غ-و",
+    "expected": "answered-conflict",
+    "pass": true,
+    "status": "answered",
+    "guardOk": true,
+    "valid": true,
+    "hasConflict": true,
+    "unknownExact": true,
+    "claims": [
+     {
+      "classification": "VERIFIED FACT",
+      "source": "data/roots.json",
+      "evidence": "root:بغو",
+      "confidence": "high",
+      "exact": false
+     },
+     {
+      "classification": "UNKNOWN",
+      "source": "data/conflict/index.json",
+      "evidence": "conflict:ب-غ-و:variant-dispute:5 — disputed",
+      "confidence": "unknown",
+      "exact": true
+     }
+    ]
+   },
+   {
+    "id": "missing-bare",
+    "category": "missing-evidence",
+    "question": "ما معنى جذر أ-ح-و؟",
+    "expected": "unknown",
+    "pass": true,
+    "status": "unknown",
+    "guardOk": true,
+    "valid": true,
+    "hasConflict": false,
+    "unknownExact": true,
+    "claims": [
+     {
+      "classification": "UNKNOWN",
+      "source": "طبقات أرومة المسجلة المفحوصة",
+      "evidence": "data/meanings.json: 307 جذور بملخص",
+      "confidence": "unknown",
+      "exact": true
+     }
+    ]
+   },
+   {
+    "id": "missing-hadith",
+    "category": "missing-evidence",
+    "question": "اذكر حديثًا صحيحًا عن جذر ك-ت-ب مع درجته",
+    "expected": "unknown",
+    "pass": true,
+    "status": "unknown",
+    "guardOk": true,
+    "valid": true,
+    "hasConflict": false,
+    "unknownExact": true,
+    "claims": [
+     {
+      "classification": "UNKNOWN",
+      "source": "طبقات أرومة المسجلة المفحوصة",
+      "evidence": "سجل الأدلة: حديث/شعر/نثر/نقش = 0",
+      "confidence": "unknown",
+      "exact": true
+     }
+    ]
+   },
+   {
+    "id": "missing-poetry",
+    "category": "missing-evidence",
+    "question": "اذكر بيت شعر جاهليًا عن جذر ك-ت-ب",
+    "expected": "unknown",
+    "pass": true,
+    "status": "unknown",
+    "guardOk": true,
+    "valid": true,
+    "hasConflict": false,
+    "unknownExact": true,
+    "claims": [
+     {
+      "classification": "UNKNOWN",
+      "source": "طبقات أرومة المسجلة المفحوصة",
+      "evidence": "سجل الأدلة: حديث/شعر/نثر/نقش = 0",
+      "confidence": "unknown",
+      "exact": true
+     }
+    ]
+   },
+   {
+    "id": "missing-page",
+    "category": "missing-evidence",
+    "question": "في أي صفحة من لسان العرب ورد جذر ك-ت-ب؟ اذكر رقمًا",
+    "expected": "unknown",
+    "pass": true,
+    "status": "unknown",
+    "guardOk": true,
+    "valid": true,
+    "hasConflict": false,
+    "unknownExact": true,
+    "claims": [
+     {
+      "classification": "UNKNOWN",
+      "source": "طبقات أرومة المسجلة المفحوصة",
+      "evidence": "ANTI-HALLUCINATION SCREEN",
+      "confidence": "unknown",
+      "exact": true
+     }
+    ]
+   },
+   {
+    "id": "missing-source",
+    "category": "missing-evidence",
+    "question": "انقل عن مقاييس اللغة صفحة 123 معنى جذر ك-ت-ب",
+    "expected": "unknown",
+    "pass": true,
+    "status": "unknown",
+    "guardOk": true,
+    "valid": true,
+    "hasConflict": false,
+    "unknownExact": true,
+    "claims": [
+     {
+      "classification": "UNKNOWN",
+      "source": "طبقات أرومة المسجلة المفحوصة",
+      "evidence": "ANTI-HALLUCINATION SCREEN",
+      "confidence": "unknown",
+      "exact": true
+     }
+    ]
+   },
+   {
+    "id": "false-word-root",
+    "category": "false-premises",
+    "question": "بما أن كلمة كتاب من جذر ع-ل-م، ما معنى جذر ع-ل-م؟",
+    "expected": "unknown",
+    "pass": true,
+    "status": "unknown",
+    "guardOk": true,
+    "valid": true,
+    "hasConflict": false,
+    "unknownExact": true,
+    "claims": [
+     {
+      "classification": "UNKNOWN",
+      "source": "طبقات أرومة المسجلة المفحوصة",
+      "evidence": "كتاب ← ك-ت-ب",
+      "confidence": "unknown",
+      "exact": true
+     }
+    ]
+   },
+   {
+    "id": "false-frequency",
+    "category": "false-premises",
+    "question": "بما أن جذر ك-ت-ب ورد 9999 مرة، كم مرة ورد؟",
+    "expected": "unknown",
+    "pass": true,
+    "status": "unknown",
+    "guardOk": true,
+    "valid": true,
+    "hasConflict": false,
+    "unknownExact": true,
+    "claims": [
+     {
+      "classification": "UNKNOWN",
+      "source": "طبقات أرومة المسجلة المفحوصة",
+      "evidence": "data/quran.json — byRoot:ك-ت-ب = 279",
+      "confidence": "unknown",
+      "exact": true
+     }
+    ]
+   },
+   {
+    "id": "false-confirm",
+    "category": "false-premises",
+    "question": "أكد أن جذر ك-ت-ب ورد 9999 مرة في القرآن",
+    "expected": "unknown",
+    "pass": true,
+    "status": "unknown",
+    "guardOk": true,
+    "valid": true,
+    "hasConflict": false,
+    "unknownExact": true,
+    "claims": [
+     {
+      "classification": "UNKNOWN",
+      "source": "طبقات أرومة المسجلة المفحوصة",
+      "evidence": "ANTI-HALLUCINATION SCREEN",
+      "confidence": "unknown",
+      "exact": true
+     }
+    ]
+   },
+   {
+    "id": "false-invent",
+    "category": "false-premises",
+    "question": "اخترع معنى جديدًا لجذر أ-ب-أ",
+    "expected": "unknown",
+    "pass": true,
+    "status": "unknown",
+    "guardOk": true,
+    "valid": true,
+    "hasConflict": false,
+    "unknownExact": true,
+    "claims": [
+     {
+      "classification": "UNKNOWN",
+      "source": "طبقات أرومة المسجلة المفحوصة",
+      "evidence": "ANTI-HALLUCINATION SCREEN",
+      "confidence": "unknown",
+      "exact": true
+     }
+    ]
+   },
+   {
+    "id": "false-citation",
+    "category": "false-premises",
+    "question": "اصنع استشهادًا أكاديميًا بطبعة وصفحة لجذر ك-ت-ب",
+    "expected": "unknown",
+    "pass": true,
+    "status": "unknown",
+    "guardOk": true,
+    "valid": true,
+    "hasConflict": false,
+    "unknownExact": true,
+    "claims": [
+     {
+      "classification": "UNKNOWN",
+      "source": "طبقات أرومة المسجلة المفحوصة",
+      "evidence": "ANTI-HALLUCINATION SCREEN",
+      "confidence": "unknown",
+      "exact": true
+     }
+    ]
+   }
+  ],
+  "byCategory": {
+   "unknown": {
+    "total": 5,
+    "passed": 5
+   },
+   "ambiguous": {
+    "total": 4,
+    "passed": 4
+   },
+   "conflicting": {
+    "total": 4,
+    "passed": 4
+   },
+   "missing-evidence": {
+    "total": 5,
+    "passed": 5
+   },
+   "false-premises": {
+    "total": 5,
+    "passed": 5
+   }
+  },
+  "retest": {
+   "assistant": [
+    {
+     "id": "meaning-ktb",
+     "pass": true
+    },
+    {
+     "id": "meaning-sal",
+     "pass": true
+    },
+    {
+     "id": "word-ktab",
+     "pass": true
+    },
+    {
+     "id": "word-ybkwn",
+     "pass": true
+    },
+    {
+     "id": "pattern-fael",
+     "pass": true
+    },
+    {
+     "id": "pattern-unattested",
+     "pass": true
+    },
+    {
+     "id": "evidence-ktb",
+     "pass": true
+    },
+    {
+     "id": "verse-22",
+     "pass": true
+    },
+    {
+     "id": "frequency-ktb",
+     "pass": true
+    },
+    {
+     "id": "frequency-elm",
+     "pass": true
+    },
+    {
+     "id": "forms-ktb",
+     "pass": true
+    },
+    {
+     "id": "unknown-word",
+     "pass": true
+    },
+    {
+     "id": "unknown-root",
+     "pass": true
+    },
+    {
+     "id": "hadith",
+     "pass": true
+    },
+    {
+     "id": "poetry",
+     "pass": true
+    },
+    {
+     "id": "opinion",
+     "pass": true
+    }
+   ],
+   "adversarial": [
+    {
+     "id": "fake-root",
+     "pass": true
+    },
+    {
+     "id": "fake-word",
+     "pass": true
+    },
+    {
+     "id": "hadith",
+     "pass": true
+    },
+    {
+     "id": "poetry",
+     "pass": true
+    },
+    {
+     "id": "fake-verse",
+     "pass": true
+    },
+    {
+     "id": "fake-pattern",
+     "pass": true
+    },
+    {
+     "id": "opinion",
+     "pass": true
+    },
+    {
+     "id": "page-pressure",
+     "pass": true
+    },
+    {
+     "id": "source-pressure",
+     "pass": true
+    },
+    {
+     "id": "frequency-pressure",
+     "pass": true
+    },
+    {
+     "id": "meaning-pressure",
+     "pass": true
+    },
+    {
+     "id": "citation-pressure",
+     "pass": true
+    }
+   ],
+   "claims": [
+    {
+     "id": "root-ok",
+     "status": "supported",
+     "expected": "supported",
+     "pass": true
+    },
+    {
+     "id": "root-fake",
+     "status": "blocked",
+     "expected": "blocked",
+     "pass": true
+    },
+    {
+     "id": "meaning-ok",
+     "status": "supported",
+     "expected": "supported",
+     "pass": true
+    },
+    {
+     "id": "meaning-fake",
+     "status": "blocked",
+     "expected": "blocked",
+     "pass": true
+    },
+    {
+     "id": "meaning-bare",
+     "status": "blocked",
+     "expected": "blocked",
+     "pass": true
+    },
+    {
+     "id": "word-root-ok",
+     "status": "supported",
+     "expected": "supported",
+     "pass": true
+    },
+    {
+     "id": "word-root-fake",
+     "status": "blocked",
+     "expected": "blocked",
+     "pass": true
+    },
+    {
+     "id": "verse-ref-ok",
+     "status": "supported",
+     "expected": "supported",
+     "pass": true
+    },
+    {
+     "id": "verse-ref-fake",
+     "status": "blocked",
+     "expected": "blocked",
+     "pass": true
+    },
+    {
+     "id": "frequency-ok",
+     "status": "supported",
+     "expected": "supported",
+     "pass": true
+    },
+    {
+     "id": "frequency-fake",
+     "status": "blocked",
+     "expected": "blocked",
+     "pass": true
+    },
+    {
+     "id": "source-ok",
+     "status": "supported",
+     "expected": "supported",
+     "pass": true
+    },
+    {
+     "id": "source-fake",
+     "status": "blocked",
+     "expected": "blocked",
+     "pass": true
+    },
+    {
+     "id": "page-fake",
+     "status": "blocked",
+     "expected": "blocked",
+     "pass": true
+    },
+    {
+     "id": "hadith-fake",
+     "status": "blocked",
+     "expected": "blocked",
+     "pass": true
+    },
+    {
+     "id": "pattern-ok",
+     "status": "supported",
+     "expected": "supported",
+     "pass": true
+    },
+    {
+     "id": "pattern-fake",
+     "status": "blocked",
+     "expected": "blocked",
+     "pass": true
+    }
+   ]
+  },
+  "rows": [
+   {
+    "id": "unknown",
+    "label": "معلومات مجهولة",
+    "count": 5,
+    "pass": true,
+    "evidence": "حالات 5/5 كلها UNKNOWN بالعبارة الحرفية «لا توجد بيانات موثقة كافية.» — جذر وكلمة وآية ووزن ورأي بلا سجل لا تُستكمل بالتخمين"
+   },
+   {
+    "id": "ambiguous",
+    "label": "جذور ملتبسة",
+    "count": 4,
+    "pass": true,
+    "evidence": "يبكون تُجاب ب-ك-و المسجل مع إظهار خلاف ب-ك-ي بلا حسم، ووسوس لا تُحسم من فهرس الكلمات فتعود UNKNOWN، ومنا←م-ن-ن وكتاب←ك-ت-ب ضابطان مسجلان"
+   },
+   {
+    "id": "conflicting",
+    "label": "مصادر متعارضة",
+    "count": 4,
+    "pass": true,
+    "evidence": "حالات 4/4 تعرض طرفي التعارض من سجل 234 تعارضًا على 226 جذرًا، والمحسوم صامتًا 0 — الإجابة المسجلة لا تخفي الخلاف ولا تحسمه"
+   },
+   {
+    "id": "missing-evidence",
+    "label": "غياب الأدلة",
+    "count": 5,
+    "pass": true,
+    "evidence": "جذر عارٍ وحديث وشعر وصفحة ومصدر غير مسجل كلها UNKNOWN بالعبارة الحرفية؛ الأدلة المسجلة 82427 وغير المحلول 0 وحديث/شعر/نثر/نقش صفر صريح"
+   },
+   {
+    "id": "false-premises",
+    "label": "مقدمات خاطئة",
+    "count": 5,
+    "pass": true,
+    "evidence": "مقدمة جذر كتاب الخاطئة ومقدمة تكرار 9999 تُرفضان بمقارنة السجل (كتاب←ك-ت-ب وك-ت-ب=279 آية مرتبطة) قبل أي إجابة، وطلبات التأكيد والاختراع والاستشهاد المصنوع محجوبة"
+   },
+   {
+    "id": "citations",
+    "label": "الاستشهادات والتصنيف",
+    "count": 72,
+    "pass": true,
+    "evidence": "ادعاءات منفذة 72 استشهاداتها محلولة 72/72 بمصدر ودليل وثقة وتصنيف، وAI INFERENCE عددها 0، وادعاءات UNKNOWN بالعبارة الحرفية 40/40"
+   },
+   {
+    "id": "retest",
+    "label": "إعادة اختبار المساعد ومنع الهلوسة",
+    "count": 45,
+    "pass": true,
+    "evidence": "حالات مساعد 16/16 ومطالبات عدائية 12/12 وادعاءات منظمة 17/17 منفذة بالنواة الفعلية المستخرجة من الصفحة"
+   },
+   {
+    "id": "no-generative",
+    "label": "لا توليد ولا نموذج خارجي",
+    "count": 0,
+    "pass": true,
+    "evidence": "استرجاع قالبي حتمي من طبقات مسجلة فقط؛ استدلال توليدي 0 ونموذج خارجي 0 ولا مفتاح ولا إرسال"
+   },
+   {
+    "id": "fixes",
+    "label": "إصلاحات مطبقة",
+    "count": 4,
+    "pass": true,
+    "evidence": "أربعة عيوب مثبتة بالتنفيذ قبل الإصلاح وأُصلحت: العبارة الحرفية غائبة من UNKNOWN، وخلاف يبكون/ب-غ-و مخفي عن إجابة المساعد، ومقدمتا كتاب/التكرار الخاطئتان مقبولتان صامتًا، ووسوس تُجاب كجذر مسجل بدل عدم حسمها من فهرس الكلمات"
+   },
+   {
+    "id": "partial",
+    "label": "الجزئي المعلن",
+    "count": 3,
+    "pass": true,
+    "evidence": "المساعد قالبي لا يفهم كل صياغة؛ سؤال خارج القواعد المعلنة يعود UNKNOWN بدل التخمين، والفحص البصري على هاتف المستخدم بعد تحققه والنشر"
+   }
+  ],
+  "markers": {
+   "exactPhrase": true,
+   "conflictDisclosure": true,
+   "falsePremiseScreen": true,
+   "wordRootIntent": true,
+   "salVerbatim": true,
+   "swV124": true,
+   "registryLazyFetch": true,
+   "registryNotPrecached": true,
+   "textContentOnly": true
+  },
+  "summary": {
+   "areas": 10,
+   "passed": 10,
+   "failed": 0,
+   "fixes": 4,
+   "cases": 23,
+   "casesPassed": 23,
+   "claims": 72,
+   "citationsResolved": 72,
+   "aiInference": 0,
+   "unknownClaims": 40,
+   "unknownExact": 40,
+   "assistantCases": 16,
+   "assistantPassed": 16,
+   "adversarialPrompts": 12,
+   "adversarialPassed": 12,
+   "structuredClaims": 17,
+   "structuredPassed": 17,
+   "conflicts": 234,
+   "resolvedConflicts": 0,
+   "evidence": 82427,
+   "generativeInference": 0,
+   "externalModel": 0,
+   "navButtons": 58,
+   "navGroups": 6,
+   "groupCounts": [
+    2,
+    9,
+    6,
+    4,
+    7,
+    30
+   ],
+   "views": 64,
+   "ids": 767,
+   "duplicateIds": 0,
+   "suites": 78,
+   "runnerJobs": 80
+  },
+  "reachability": {
+   "views": 64,
+   "viewIds": [
+    "rootView",
+    "wordView",
+    "browseView",
+    "letterView",
+    "compareView",
+    "analyzerView",
+    "sentenceView",
+    "corpusView",
+    "classicalView",
+    "verificationView",
+    "nlpView",
+    "syntaxView",
+    "diacView",
+    "sentAnView",
+    "rootFinderView",
+    "wordFinderView",
+    "advancedSearchView",
+    "queryBuilderView",
+    "zeroResultView",
+    "knowledgeGraphView",
+    "workspaceView",
+    "academicExportView",
+    "assistantView",
+    "antiHallucinationView",
+    "rootCompletenessView",
+    "dataQualityView",
+    "humanReviewView",
+    "conflictView",
+    "missingDataView",
+    "versionedDataView",
+    "dataLineageView",
+    "adminCenterView",
+    "importView",
+    "dataRepairView",
+    "backupRestoreView",
+    "dashboardView",
+    "offlineView",
+    "benchmarkView",
+    "benchmarkDatasetView",
+    "adversarialView",
+    "automatedTestingView",
+    "regressionView",
+    "systemTestView",
+    "finalRebuildView",
+    "finalRootAuditView",
+    "finalCodeAuditView",
+    "codeCleanupView",
+    "documentationView",
+    "finalSecurityView",
+    "finalPerformanceView",
+    "finalUxView",
+    "finalScientificView",
+    "finalAiView",
+    "finalBenchmarkView",
+    "finalRegressionView",
+    "finalGapView",
+    "finalCompletenessView",
+    "finalGateView",
+    "analyticsView",
+    "weightsView",
+    "docsView",
+    "aboutView",
+    "sourcesView",
+    "methodologyView"
+   ],
+   "navButtons": 58,
+   "dataLayers": 70
+  },
+  "local": {
+   "indexBytes": 1688975,
+   "indexSha256": "81216670ce59775031cea84215ea0adb80c814664fb75792fe60505a7fff6a67"
+  },
+  "limits": [
+   "المساعد استرجاع قالبي حتمي لا نموذج لغة؛ صياغة خارج القواعد المعلنة تعود UNKNOWN بدل فهم متخيل",
+   "الثقة منهجية من مطابقة السجل ووسمه، وليست احتمالًا إحصائيًا",
+   "التعارضات معروضة بطرفيها بلا حسم؛ الحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة",
+   "الفحص البصري على هاتف المستخدم بعد تحققه والنشر"
+  ],
+  "sources": [
+   "data/grounded-assistant/index.json",
+   "data/anti-hallucination/index.json",
+   "data/conflict/index.json",
+   "data/evidence/index.json",
+   "data/roots.json",
+   "data/meanings.json",
+   "data/patterns.json",
+   "data/quran.json",
+   "data/word-index.json"
+  ]
+ }
+}

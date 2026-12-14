@@ -1,0 +1,780 @@
+{
+ "meta": {
+  "phase": 46,
+  "name": "DATA REPAIR ENGINE",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-14T02:24:24.908Z",
+  "declaration": "محرك إصلاح بيانات: كشف بمسح فعلي للتكرار والعلاقات المكسورة واليتامى والمصادر المفقودة والسجلات الفاسدة، واقتراح إصلاح لكل مشكلة جودة في الانتظار بسببها الجذري وفرقها التجريبي ورجوعها. المكرر الحرفي وحده إصلاح آمن مثبت في التجهيز التجريبي؛ لا إصلاح يُطبق على البيانات المنشورة بلا مصدر معتمد أو مراجعة بشرية أو بوابة قياس، والباقي في الانتظار بسبب معلن.",
+  "method": "مسوح كاملة على الجذور وفهرس الكلمات وشرائح البحث المتقدم وروابط المصحف ومصفوفة الأوزان والملخصات؛ اقتراحات مشتقة من مشاكل جودة Phase 38 الست عشرة بتصنيف سلامة (مصدر/مراجعة/بوابة قياس) وفرق تجريبي يرفض التعبئة الآلية؛ سبع حالات معلنة تقيس نواة الواجهة: كشف وتصنيف وتطبيق آمن للمكرر الحرفي في التجهيز ورجوع يعيد الأصل.",
+  "publishState": {
+   "liveVersion": "v80",
+   "localServiceWorker": "v95",
+   "held": true,
+   "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127",
+   "syncEntries": 217,
+   "note": "محلي فقط بلا نشر حتى تحقق المستخدم صباحًا"
+  },
+  "summary": {
+   "categories": 6,
+   "scans": 11,
+   "scanChecked": 160516,
+   "criticalViolations": 0,
+   "qualityIssues": 16,
+   "proposals": 16,
+   "queued": 16,
+   "appliedToPublishedData": 0,
+   "safePublishedRepairs": 0,
+   "cases": 7,
+   "caseDetected": 6,
+   "caseSafe": 1,
+   "caseQueued": 5,
+   "autoRepairPublished": false,
+   "backend": false,
+   "decisionStorageKey": "arumah-data-repair-decisions-v1",
+   "decisionCap": 200
+  },
+  "categories": [
+   {
+    "id": "duplicate-roots",
+    "label": "جذور مكررة",
+    "checked": 9281,
+    "violations": 0,
+    "scans": 1,
+    "status": "pass"
+   },
+   {
+    "id": "duplicate-words",
+    "label": "كلمات مكررة",
+    "checked": 44182,
+    "violations": 0,
+    "scans": 2,
+    "status": "pass"
+   },
+   {
+    "id": "broken-relations",
+    "label": "علاقات مكسورة",
+    "checked": 77225,
+    "violations": 0,
+    "scans": 3,
+    "status": "pass"
+   },
+   {
+    "id": "orphan-records",
+    "label": "سجلات يتيمة",
+    "checked": 14295,
+    "violations": 0,
+    "scans": 2,
+    "status": "pass"
+   },
+   {
+    "id": "missing-sources",
+    "label": "مصادر مفقودة",
+    "checked": 16,
+    "violations": 7,
+    "scans": 1,
+    "status": "queued"
+   },
+   {
+    "id": "invalid-records",
+    "label": "سجلات فاسدة",
+    "checked": 15517,
+    "violations": 0,
+    "scans": 2,
+    "status": "pass"
+   }
+  ],
+  "scans": [
+   {
+    "id": "duplicate-roots",
+    "category": "duplicate-roots",
+    "label": "جذور مكررة",
+    "checked": 9281,
+    "violations": 0,
+    "status": "pass",
+    "method": "مسح قائمة الجذور كلها بمفتاح root",
+    "samples": []
+   },
+   {
+    "id": "duplicate-words",
+    "category": "duplicate-words",
+    "label": "سجلات كلمات/لمّات/صيغ مكررة بكاملها",
+    "checked": 30194,
+    "violations": 0,
+    "status": "pass",
+    "method": "بصمة السجل الكامل في شرائح البحث المتقدم الـ28",
+    "samples": []
+   },
+   {
+    "id": "duplicate-word-index",
+    "category": "duplicate-words",
+    "label": "مفاتيح فهرس كلمات مكررة",
+    "checked": 13988,
+    "violations": 0,
+    "status": "pass",
+    "method": "مفاتيح JSON فريدة بنيويًا؛ الفحص على القيم في اليتامى",
+    "samples": []
+   },
+   {
+    "id": "broken-quran-relations",
+    "category": "broken-relations",
+    "label": "روابط جذر×آية مكسورة/مكررة",
+    "checked": 44056,
+    "violations": 0,
+    "status": "pass",
+    "method": "كل رابط يحل إلى جذر وآية مسجلين بلا تكرار",
+    "samples": []
+   },
+   {
+    "id": "broken-pattern-relations",
+    "category": "broken-relations",
+    "label": "روابط جذر×وزن مكسورة/مكررة",
+    "checked": 2975,
+    "violations": 0,
+    "status": "pass",
+    "method": "كل رابط لجذر ووزن مسجلين بلا تكرار",
+    "samples": []
+   },
+   {
+    "id": "broken-record-root",
+    "category": "broken-relations",
+    "label": "مؤشر جذر سجل لا يحل",
+    "checked": 30194,
+    "violations": 0,
+    "status": "pass",
+    "method": "مؤشر الجذر -1 أو داخل قاموس الجذور",
+    "samples": []
+   },
+   {
+    "id": "orphan-word-index",
+    "category": "orphan-records",
+    "label": "كلمات مفهرسة بلا جذر مسجل",
+    "checked": 13988,
+    "violations": 0,
+    "status": "pass",
+    "method": "كل قيمة جذر مسجل",
+    "samples": []
+   },
+   {
+    "id": "orphan-meanings",
+    "category": "orphan-records",
+    "label": "ملخصات معنى يتيمة/مكررة/فارغة",
+    "checked": 307,
+    "violations": 0,
+    "status": "pass",
+    "method": "كل ملخص لجذر مسجل وبلا تكرار وبنص غير فارغ",
+    "samples": []
+   },
+   {
+    "id": "missing-sources",
+    "category": "missing-sources",
+    "label": "مصادر/طبعات/مراجع مفقودة في الانتظار",
+    "checked": 16,
+    "violations": 7,
+    "status": "queued",
+    "method": "مشاكل الجودة ذات سبب مصدر/مراجعة، مفصلة في الاقتراحات",
+    "samples": []
+   },
+   {
+    "id": "invalid-roots",
+    "category": "invalid-records",
+    "label": "جذور فاسدة البنية",
+    "checked": 9281,
+    "violations": 0,
+    "status": "pass",
+    "method": "الحروف تجمع إلى الجذر وطولها 3-5 والنوع يطابقها",
+    "samples": []
+   },
+   {
+    "id": "invalid-quran",
+    "category": "invalid-records",
+    "label": "آيات مختلفة عن الخام",
+    "checked": 6236,
+    "violations": 0,
+    "status": "pass",
+    "method": "مطابقة بايت ببايت مع data/raw/quran-text-simple.json",
+    "samples": []
+   }
+  ],
+  "proposals": [
+   {
+    "id": "repair-roots-bare",
+    "issueId": "roots-bare",
+    "category": "missing-sources",
+    "layer": "المعاجم",
+    "severity": "high",
+    "definition": "جذر بمقتطف معجمي مسجل واحد على الأقل",
+    "checked": 9281,
+    "violations": 12,
+    "violationPct": 0.13,
+    "rootCause": "تُملأ من مصدر معتمد أو حالة موثقة معلنة",
+    "requiredEvidence": "مصدر معجمي معتمد مراجع لكل جذر عارٍ",
+    "safetyClass": "source-required",
+    "status": "queued",
+    "appliedToPublishedData": false,
+    "dryRun": {
+     "wouldChangeRecords": 12,
+     "naiveFillRejected": true,
+     "diff": "تعبئة آلية كانت ستغيّر 12 سجلًا بلا مصدر/مراجعة — مرفوضة في الفرق التجريبي",
+     "publishedDataChanged": 0
+    },
+    "rollback": "لا تغيير منشور ليرجع؛ عند أي تطبيق مستقبلي: نسخة قبلية ببصماتها + استرجاع الملفات المتغيرة + إعادة البوابات كاملة",
+    "queueReason": "يحتاج مصدرًا معتمدًا مراجعًا — لا يُخترع"
+   },
+   {
+    "id": "repair-gold-wrong",
+    "issueId": "gold-wrong",
+    "category": "invalid-records",
+    "layer": "المحلل",
+    "severity": "high",
+    "definition": "صيغة ذهبية بجذر أساسي صحيح",
+    "checked": 14544,
+    "violations": 12,
+    "violationPct": 0.08,
+    "rootCause": "إصلاحها ببوابة قياس خاصة لا رقعة",
+    "requiredEvidence": "بوابة قياس خاصة للمحلل بلا رقعة",
+    "safetyClass": "measurement-gate",
+    "status": "queued",
+    "appliedToPublishedData": false,
+    "dryRun": {
+     "wouldChangeRecords": 12,
+     "naiveFillRejected": true,
+     "diff": "تعبئة آلية كانت ستغيّر 12 سجلًا بلا مصدر/مراجعة — مرفوضة في الفرق التجريبي",
+     "publishedDataChanged": 0
+    },
+    "rollback": "لا تغيير منشور ليرجع؛ عند أي تطبيق مستقبلي: نسخة قبلية ببصماتها + استرجاع الملفات المتغيرة + إعادة البوابات كاملة",
+    "queueReason": "يحتاج بوابة قياس خاصة — لا رقعة فوق رقعة"
+   },
+   {
+    "id": "repair-dictionary-edition",
+    "issueId": "dictionary-edition",
+    "category": "missing-sources",
+    "layer": "المعاجم",
+    "severity": "medium",
+    "definition": "طبعة/مجلد/صفحة مسجلة للمدخل",
+    "checked": 34799,
+    "violations": 34799,
+    "violationPct": 100,
+    "rootCause": "لا تُخترع؛ تدخل بمصدر موثق الطبعة",
+    "requiredEvidence": "طبعة موثقة لكل مدخل من مصدرها",
+    "safetyClass": "source-required",
+    "status": "queued",
+    "appliedToPublishedData": false,
+    "dryRun": {
+     "wouldChangeRecords": 34799,
+     "naiveFillRejected": true,
+     "diff": "تعبئة آلية كانت ستغيّر 34799 سجلًا بلا مصدر/مراجعة — مرفوضة في الفرق التجريبي",
+     "publishedDataChanged": 0
+    },
+    "rollback": "لا تغيير منشور ليرجع؛ عند أي تطبيق مستقبلي: نسخة قبلية ببصماتها + استرجاع الملفات المتغيرة + إعادة البوابات كاملة",
+    "queueReason": "يحتاج مصدرًا معتمدًا مراجعًا — لا يُخترع"
+   },
+   {
+    "id": "repair-roots-verified-by",
+    "issueId": "roots-verified-by",
+    "category": "missing-sources",
+    "layer": "الجذور",
+    "severity": "medium",
+    "definition": "حقل verifiedBy ممتلئ باسم مراجع",
+    "checked": 9281,
+    "violations": 9281,
+    "violationPct": 100,
+    "rootCause": "يُملأ بمراجعة بشرية (Phase 39) لا باختراع اسم",
+    "requiredEvidence": "مراجعة بشرية مسجلة باسم مراجع حقيقي",
+    "safetyClass": "human-review",
+    "status": "queued",
+    "appliedToPublishedData": false,
+    "dryRun": {
+     "wouldChangeRecords": 9281,
+     "naiveFillRejected": true,
+     "diff": "تعبئة آلية كانت ستغيّر 9281 سجلًا بلا مصدر/مراجعة — مرفوضة في الفرق التجريبي",
+     "publishedDataChanged": 0
+    },
+    "rollback": "لا تغيير منشور ليرجع؛ عند أي تطبيق مستقبلي: نسخة قبلية ببصماتها + استرجاع الملفات المتغيرة + إعادة البوابات كاملة",
+    "queueReason": "يحتاج قرارًا/مراجعة بشرية حقيقية — لا يُخترع"
+   },
+   {
+    "id": "repair-roots-no-meaning",
+    "issueId": "roots-no-meaning",
+    "category": "missing-sources",
+    "layer": "المعاني",
+    "severity": "medium",
+    "definition": "جذر بمعنى/حس مسجل",
+    "checked": 9281,
+    "violations": 8964,
+    "violationPct": 96.58,
+    "rootCause": "تُملأ من معجم معتمد فقط",
+    "requiredEvidence": "معنى من معجم معتمد بنقل قابل للتحقق",
+    "safetyClass": "source-required",
+    "status": "queued",
+    "appliedToPublishedData": false,
+    "dryRun": {
+     "wouldChangeRecords": 8964,
+     "naiveFillRejected": true,
+     "diff": "تعبئة آلية كانت ستغيّر 8964 سجلًا بلا مصدر/مراجعة — مرفوضة في الفرق التجريبي",
+     "publishedDataChanged": 0
+    },
+    "rollback": "لا تغيير منشور ليرجع؛ عند أي تطبيق مستقبلي: نسخة قبلية ببصماتها + استرجاع الملفات المتغيرة + إعادة البوابات كاملة",
+    "queueReason": "يحتاج مصدرًا معتمدًا مراجعًا — لا يُخترع"
+   },
+   {
+    "id": "repair-lexical-lemma-meaning",
+    "issueId": "lexical-lemma-meaning",
+    "category": "missing-sources",
+    "layer": "المعجمي",
+    "severity": "medium",
+    "definition": "لمّة بمعنى مسجل",
+    "checked": 4284,
+    "violations": 4224,
+    "violationPct": 98.6,
+    "rootCause": "تُملأ من مصدر معتمد فقط",
+    "requiredEvidence": "معنى لمّة من مصدر معتمد",
+    "safetyClass": "source-required",
+    "status": "queued",
+    "appliedToPublishedData": false,
+    "dryRun": {
+     "wouldChangeRecords": 4224,
+     "naiveFillRejected": true,
+     "diff": "تعبئة آلية كانت ستغيّر 4224 سجلًا بلا مصدر/مراجعة — مرفوضة في الفرق التجريبي",
+     "publishedDataChanged": 0
+    },
+    "rollback": "لا تغيير منشور ليرجع؛ عند أي تطبيق مستقبلي: نسخة قبلية ببصماتها + استرجاع الملفات المتغيرة + إعادة البوابات كاملة",
+    "queueReason": "يحتاج مصدرًا معتمدًا مراجعًا — لا يُخترع"
+   },
+   {
+    "id": "repair-lexical-forms-root",
+    "issueId": "lexical-forms-root",
+    "category": "orphan-records",
+    "layer": "المعجمي",
+    "severity": "medium",
+    "definition": "صيغة بجذر مسجل",
+    "checked": 16629,
+    "violations": 2641,
+    "violationPct": 15.88,
+    "rootCause": "لا جذر قسري؛ المجهول يبقى مجهولًا",
+    "requiredEvidence": "حسم نسبة كل صيغة بمصدر صرفي",
+    "safetyClass": "source-required",
+    "status": "queued",
+    "appliedToPublishedData": false,
+    "dryRun": {
+     "wouldChangeRecords": 2641,
+     "naiveFillRejected": true,
+     "diff": "تعبئة آلية كانت ستغيّر 2641 سجلًا بلا مصدر/مراجعة — مرفوضة في الفرق التجريبي",
+     "publishedDataChanged": 0
+    },
+    "rollback": "لا تغيير منشور ليرجع؛ عند أي تطبيق مستقبلي: نسخة قبلية ببصماتها + استرجاع الملفات المتغيرة + إعادة البوابات كاملة",
+    "queueReason": "يحتاج مصدرًا معتمدًا مراجعًا — لا يُخترع"
+   },
+   {
+    "id": "repair-evidence-claims",
+    "issueId": "evidence-claims",
+    "category": "missing-sources",
+    "layer": "الأدلة",
+    "severity": "medium",
+    "definition": "كل ادعاء/حس مربوط بسجل دليل محلول",
+    "checked": 407,
+    "violations": 104,
+    "violationPct": 25.55,
+    "rootCause": "يبقى موسومًا مسودة/تحريريًا لا يُرقّى لشاهد منقول",
+    "requiredEvidence": "ربط كل حس بسجل دليل محلول أو بقاء الوسم",
+    "safetyClass": "source-required",
+    "status": "queued",
+    "appliedToPublishedData": false,
+    "dryRun": {
+     "wouldChangeRecords": 104,
+     "naiveFillRejected": true,
+     "diff": "تعبئة آلية كانت ستغيّر 104 سجلًا بلا مصدر/مراجعة — مرفوضة في الفرق التجريبي",
+     "publishedDataChanged": 0
+    },
+    "rollback": "لا تغيير منشور ليرجع؛ عند أي تطبيق مستقبلي: نسخة قبلية ببصماتها + استرجاع الملفات المتغيرة + إعادة البوابات كاملة",
+    "queueReason": "يحتاج مصدرًا معتمدًا مراجعًا — لا يُخترع"
+   },
+   {
+    "id": "repair-quran-count-link",
+    "issueId": "quran-count-link",
+    "category": "broken-relations",
+    "layer": "المصحف",
+    "severity": "medium",
+    "definition": "كل جذر بعدّ ورود قرآني له آيات مربوطة",
+    "checked": 1625,
+    "violations": 1,
+    "violationPct": 0.06,
+    "rootCause": "موثق معروف: يُربط بمصدره أو يُوسم، لا اختراع آيات",
+    "requiredEvidence": "ربط غ-ش-ي بآيتيه من مصدر النسبة أو توثيق الفجوة",
+    "safetyClass": "source-required",
+    "status": "queued",
+    "appliedToPublishedData": false,
+    "dryRun": {
+     "wouldChangeRecords": 1,
+     "naiveFillRejected": true,
+     "diff": "تعبئة آلية كانت ستغيّر 1 سجلًا بلا مصدر/مراجعة — مرفوضة في الفرق التجريبي",
+     "publishedDataChanged": 0
+    },
+    "rollback": "لا تغيير منشور ليرجع؛ عند أي تطبيق مستقبلي: نسخة قبلية ببصماتها + استرجاع الملفات المتغيرة + إعادة البوابات كاملة",
+    "queueReason": "يحتاج مصدرًا معتمدًا مراجعًا — لا يُخترع"
+   },
+   {
+    "id": "repair-dictionary-truncated",
+    "issueId": "dictionary-truncated",
+    "category": "missing-sources",
+    "layer": "المعاجم",
+    "severity": "low",
+    "definition": "مقتطف معجمي غير مقتطع (أفضل 4)",
+    "checked": 34799,
+    "violations": 21726,
+    "violationPct": 62.43,
+    "rootCause": "حدّ مصدر معلن؛ النص الكامل يحتاج مصدرًا مرخصًا",
+    "requiredEvidence": "نص مدخل كامل من مصدر مرخص",
+    "safetyClass": "source-required",
+    "status": "queued",
+    "appliedToPublishedData": false,
+    "dryRun": {
+     "wouldChangeRecords": 21726,
+     "naiveFillRejected": true,
+     "diff": "تعبئة آلية كانت ستغيّر 21726 سجلًا بلا مصدر/مراجعة — مرفوضة في الفرق التجريبي",
+     "publishedDataChanged": 0
+    },
+    "rollback": "لا تغيير منشور ليرجع؛ عند أي تطبيق مستقبلي: نسخة قبلية ببصماتها + استرجاع الملفات المتغيرة + إعادة البوابات كاملة",
+    "queueReason": "يحتاج مصدرًا معتمدًا مراجعًا — لا يُخترع"
+   },
+   {
+    "id": "repair-evolution-undated",
+    "issueId": "evolution-undated",
+    "category": "missing-sources",
+    "layer": "التطور",
+    "severity": "low",
+    "definition": "مدخل معجمي مؤرخ بوفاة مؤلف مثبتة",
+    "checked": 34799,
+    "violations": 11689,
+    "violationPct": 33.59,
+    "rootCause": "لا تاريخ مخترع؛ التأريخ للمحكم ولسان العرب وتاج العروس فقط",
+    "requiredEvidence": "تاريخ وفاة مثبت في سجل المصادر",
+    "safetyClass": "source-required",
+    "status": "queued",
+    "appliedToPublishedData": false,
+    "dryRun": {
+     "wouldChangeRecords": 11689,
+     "naiveFillRejected": true,
+     "diff": "تعبئة آلية كانت ستغيّر 11689 سجلًا بلا مصدر/مراجعة — مرفوضة في الفرق التجريبي",
+     "publishedDataChanged": 0
+    },
+    "rollback": "لا تغيير منشور ليرجع؛ عند أي تطبيق مستقبلي: نسخة قبلية ببصماتها + استرجاع الملفات المتغيرة + إعادة البوابات كاملة",
+    "queueReason": "يحتاج مصدرًا معتمدًا مراجعًا — لا يُخترع"
+   },
+   {
+    "id": "repair-derivatives-pattern",
+    "issueId": "derivatives-pattern",
+    "category": "invalid-records",
+    "layer": "المشتقات",
+    "severity": "low",
+    "definition": "لمّة مشتق بوزن مسجل",
+    "checked": 4253,
+    "violations": 1241,
+    "violationPct": 29.18,
+    "rootCause": "الوزن الصفري «غير مسجل» لا يُخمّن",
+    "requiredEvidence": "وزن مسجل من مصدر صرفي لا تخمين",
+    "safetyClass": "source-required",
+    "status": "queued",
+    "appliedToPublishedData": false,
+    "dryRun": {
+     "wouldChangeRecords": 1241,
+     "naiveFillRejected": true,
+     "diff": "تعبئة آلية كانت ستغيّر 1241 سجلًا بلا مصدر/مراجعة — مرفوضة في الفرق التجريبي",
+     "publishedDataChanged": 0
+    },
+    "rollback": "لا تغيير منشور ليرجع؛ عند أي تطبيق مستقبلي: نسخة قبلية ببصماتها + استرجاع الملفات المتغيرة + إعادة البوابات كاملة",
+    "queueReason": "يحتاج مصدرًا معتمدًا مراجعًا — لا يُخترع"
+   },
+   {
+    "id": "repair-dictionary-crossref",
+    "issueId": "dictionary-crossref",
+    "category": "broken-relations",
+    "layer": "المعاجم",
+    "severity": "low",
+    "definition": "إحالة نصية داخل المقتطف محلولة إلى جذر",
+    "checked": 820,
+    "violations": 527,
+    "violationPct": 64.27,
+    "rootCause": "تبقى موسومة غير محلولة لا تُخمّن",
+    "requiredEvidence": "حسم الإحالة من نص المعجم الكامل",
+    "safetyClass": "source-required",
+    "status": "queued",
+    "appliedToPublishedData": false,
+    "dryRun": {
+     "wouldChangeRecords": 527,
+     "naiveFillRejected": true,
+     "diff": "تعبئة آلية كانت ستغيّر 527 سجلًا بلا مصدر/مراجعة — مرفوضة في الفرق التجريبي",
+     "publishedDataChanged": 0
+    },
+    "rollback": "لا تغيير منشور ليرجع؛ عند أي تطبيق مستقبلي: نسخة قبلية ببصماتها + استرجاع الملفات المتغيرة + إعادة البوابات كاملة",
+    "queueReason": "يحتاج مصدرًا معتمدًا مراجعًا — لا يُخترع"
+   },
+   {
+    "id": "repair-semantic-draft",
+    "issueId": "semantic-draft",
+    "category": "missing-sources",
+    "layer": "الدلالة",
+    "severity": "low",
+    "definition": "حس غير مسودة (منقول أو موثق)",
+    "checked": 407,
+    "violations": 29,
+    "violationPct": 7.13,
+    "rootCause": "المسودة موسومة «مسودة — لم تُراجَع» حتى مراجعة بشرية",
+    "requiredEvidence": "مراجعة بشرية أو نقل حرفي لكل مسودة",
+    "safetyClass": "human-review",
+    "status": "queued",
+    "appliedToPublishedData": false,
+    "dryRun": {
+     "wouldChangeRecords": 29,
+     "naiveFillRejected": true,
+     "diff": "تعبئة آلية كانت ستغيّر 29 سجلًا بلا مصدر/مراجعة — مرفوضة في الفرق التجريبي",
+     "publishedDataChanged": 0
+    },
+    "rollback": "لا تغيير منشور ليرجع؛ عند أي تطبيق مستقبلي: نسخة قبلية ببصماتها + استرجاع الملفات المتغيرة + إعادة البوابات كاملة",
+    "queueReason": "يحتاج قرارًا/مراجعة بشرية حقيقية — لا يُخترع"
+   },
+   {
+    "id": "repair-comparison-disagreements",
+    "issueId": "comparison-disagreements",
+    "category": "broken-relations",
+    "layer": "المقارنة",
+    "severity": "info",
+    "definition": "خلاف معجمي معروض بطرفيه ومصدره",
+    "checked": 8987,
+    "violations": 234,
+    "violationPct": 2.6,
+    "rootCause": "الخلاف يُعرض لا يُخفى ولا يُحسم بلا مصدر",
+    "requiredEvidence": "مصدر حسم مراجع لكل خلاف",
+    "safetyClass": "human-review",
+    "status": "queued",
+    "appliedToPublishedData": false,
+    "dryRun": {
+     "wouldChangeRecords": 234,
+     "naiveFillRejected": true,
+     "diff": "تعبئة آلية كانت ستغيّر 234 سجلًا بلا مصدر/مراجعة — مرفوضة في الفرق التجريبي",
+     "publishedDataChanged": 0
+    },
+    "rollback": "لا تغيير منشور ليرجع؛ عند أي تطبيق مستقبلي: نسخة قبلية ببصماتها + استرجاع الملفات المتغيرة + إعادة البوابات كاملة",
+    "queueReason": "يحتاج قرارًا/مراجعة بشرية حقيقية — لا يُخترع"
+   },
+   {
+    "id": "repair-evidence-unsupported",
+    "issueId": "evidence-unsupported",
+    "category": "missing-sources",
+    "layer": "الأدلة",
+    "severity": "info",
+    "definition": "شواهد حديث/شعر/نثر/نقش مسجلة",
+    "checked": 4,
+    "violations": 4,
+    "violationPct": 100,
+    "rootCause": "تدخل بقاعدة المقام ومصدر مرخص فقط",
+    "requiredEvidence": "مصدر موثق مرخص بقاعدة المقام",
+    "safetyClass": "source-required",
+    "status": "queued",
+    "appliedToPublishedData": false,
+    "dryRun": {
+     "wouldChangeRecords": 4,
+     "naiveFillRejected": true,
+     "diff": "تعبئة آلية كانت ستغيّر 4 سجلًا بلا مصدر/مراجعة — مرفوضة في الفرق التجريبي",
+     "publishedDataChanged": 0
+    },
+    "rollback": "لا تغيير منشور ليرجع؛ عند أي تطبيق مستقبلي: نسخة قبلية ببصماتها + استرجاع الملفات المتغيرة + إعادة البوابات كاملة",
+    "queueReason": "يحتاج مصدرًا معتمدًا مراجعًا — لا يُخترع"
+   }
+  ],
+  "cases": [
+   {
+    "id": "exact-duplicate-word",
+    "kind": "duplicate-words",
+    "records": [
+     {
+      "id": "w1",
+      "word": "كتاب",
+      "root": "ك-ت-ب",
+      "source": "s"
+     },
+     {
+      "id": "w1",
+      "word": "كتاب",
+      "root": "ك-ت-ب",
+      "source": "s"
+     }
+    ],
+    "expected": {
+     "detected": 1,
+     "safe": 1,
+     "queued": 0,
+     "after": 1,
+     "rollbackAfter": 2
+    }
+   },
+   {
+    "id": "duplicate-root-conflict",
+    "kind": "duplicate-roots",
+    "records": [
+     {
+      "id": "r1",
+      "root": "ك-ت-ب",
+      "gloss": "أ",
+      "source": "s"
+     },
+     {
+      "id": "r2",
+      "root": "ك-ت-ب",
+      "gloss": "ب",
+      "source": "t"
+     }
+    ],
+    "expected": {
+     "detected": 1,
+     "safe": 0,
+     "queued": 1,
+     "after": 2,
+     "rollbackAfter": 2
+    }
+   },
+   {
+    "id": "broken-relation",
+    "kind": "broken-relations",
+    "records": [
+     {
+      "id": "x1",
+      "root": "ز-ز-ز",
+      "verse": "2:2",
+      "source": "s"
+     }
+    ],
+    "expected": {
+     "detected": 1,
+     "safe": 0,
+     "queued": 1,
+     "after": 1,
+     "rollbackAfter": 1
+    }
+   },
+   {
+    "id": "orphan-record",
+    "kind": "orphan-records",
+    "records": [
+     {
+      "id": "x2",
+      "word": "يتيمة",
+      "root": null,
+      "source": "s"
+     }
+    ],
+    "expected": {
+     "detected": 1,
+     "safe": 0,
+     "queued": 1,
+     "after": 1,
+     "rollbackAfter": 1
+    }
+   },
+   {
+    "id": "missing-source",
+    "kind": "missing-sources",
+    "records": [
+     {
+      "id": "x3",
+      "root": "ك-ت-ب",
+      "summary": "معنى بلا مصدر"
+     }
+    ],
+    "expected": {
+     "detected": 1,
+     "safe": 0,
+     "queued": 1,
+     "after": 1,
+     "rollbackAfter": 1
+    }
+   },
+   {
+    "id": "invalid-record",
+    "kind": "invalid-records",
+    "records": [
+     {
+      "id": "x4",
+      "root": "ك",
+      "summary": "",
+      "source": "s"
+     }
+    ],
+    "expected": {
+     "detected": 1,
+     "safe": 0,
+     "queued": 1,
+     "after": 1,
+     "rollbackAfter": 1
+    }
+   },
+   {
+    "id": "clean-record",
+    "kind": "invalid-records",
+    "records": [
+     {
+      "id": "x5",
+      "root": "ك-ت-ب",
+      "summary": "معنى",
+      "source": "s"
+     }
+    ],
+    "expected": {
+     "detected": 0,
+     "safe": 0,
+     "queued": 0,
+     "after": 1,
+     "rollbackAfter": 1
+    }
+   }
+  ],
+  "sourceHashes": {
+   "roots": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39",
+   "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
+   "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
+   "meanings": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2",
+   "patterns": "c87f2e79ee77aa77f8dc413ffe91a5e65e64e4f66a349c4dcc158a07c6251571",
+   "quality": "3017ab2fc93424abfe906e2c06d74d864eb8353ca86eeba8d3c6cec40154d732"
+  },
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "verses": 6236,
+   "quranMismatch": 0,
+   "ktbVerses": 279,
+   "elmVerses": 728,
+   "coveragePct": 98.53,
+   "meanings": 317,
+   "senses": 407,
+   "evidence": 82427,
+   "patterns": 41,
+   "qualityIssues": 16,
+   "gold": {
+    "correct": 14529,
+    "covered": 14544,
+    "wrong": 12,
+    "wrongTokens": 27,
+    "override": 0
+   }
+  },
+  "limitations": [
+   "لا إصلاح منشور في هذه المرحلة: المشاكل الست عشرة كلها تحتاج مصدرًا أو مراجعة أو بوابة قياس.",
+   "التطبيق الآمن المثبت مقصور على المكرر الحرفي داخل تجهيز تجريبي مع رجوع، لا على البيانات المنشورة.",
+   "قرارات المركز محلية على الجهاز؛ مسح بيانات المتصفح يمحوها والتصدير هو الحفظ.",
+   "الكشف على الطبقات المسجلة الحالية؛ غياب مخالفة في مسح لا يدعي كمال العربية كلها."
+  ],
+  "entryCriteria": [
+   "أي إصلاح منشور بمصدر معتمد مراجع أو قرار بشري مسجل أو بوابة قياس ناجحة.",
+   "فرق تجريبي ونسخة قبلية ببصماتها ورجوع موثق قبل التطبيق.",
+   "لا حذف ولا تعبئة ولا حسم خلاف صامتًا أبدًا."
+  ],
+  "sources": [
+   "data/roots.json",
+   "data/word-index.json",
+   "data/quran.json",
+   "data/meanings.json",
+   "data/patterns.json",
+   "data/advanced-search/shard-*.json",
+   "data/data-quality/index.json"
+  ]
+ }
+}

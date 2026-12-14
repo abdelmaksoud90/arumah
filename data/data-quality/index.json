@@ -1,0 +1,949 @@
+{
+ "meta": {
+  "phase": 38,
+  "name": "DATA QUALITY",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-14T01:44:03.133Z",
+  "declaration": "جودة بيانات مقيسة عبر الطبقات المسجلة: قواعد تحقق بفحص كامل المجموعة ودرجات ستة أبعاد لكل طبقة ومشاكل بخطورتها — العيب المثبت يُصلح باسترجاع والباقي قائمة انتظار موثقة، ولا بيانات مخترعة ولا إخفاء خلاف.",
+  "method": "كل قاعدة عدّها ومخالفاتها من مسح الطبقة نفسها؛ درجة البعد نسبة مقيسة معلنة في الطبقة، والمتوسط حسابي بسيط معلن لا حكم لغوي.",
+  "dimensions": [
+   {
+    "id": "accuracy",
+    "label": "الدقة"
+   },
+   {
+    "id": "completeness",
+    "label": "الاكتمال"
+   },
+   {
+    "id": "provenance",
+    "label": "المصدر"
+   },
+   {
+    "id": "consistency",
+    "label": "الاتساق"
+   },
+   {
+    "id": "verification",
+    "label": "التحقق"
+   },
+   {
+    "id": "conflict",
+    "label": "النزاع"
+   }
+  ],
+  "layers": [
+   {
+    "id": "roots",
+    "label": "الجذور",
+    "records": 9281,
+    "scores": {
+     "accuracy": 100,
+     "completeness": 99.89,
+     "provenance": 99.87,
+     "consistency": 100,
+     "verification": 0,
+     "conflict": 99.53,
+     "overall": 83.21
+    },
+    "note": "verifiedBy فارغ للكل: التحقق البشري لم يُسجل بعد"
+   },
+   {
+    "id": "quran",
+    "label": "المصحف وروابطه",
+    "records": 50292,
+    "scores": {
+     "accuracy": 100,
+     "completeness": 100,
+     "provenance": 100,
+     "consistency": 99.94,
+     "verification": 100,
+     "conflict": 100,
+     "overall": 99.99
+    },
+    "note": "نص حرفي 6,236/6,236؛ غ-ش-ي عدّه 2 بلا آيات مربوطة موثق"
+   },
+   {
+    "id": "meanings",
+    "label": "المعاني والحسوس",
+    "records": 407,
+    "scores": {
+     "accuracy": 74.45,
+     "completeness": 3.42,
+     "provenance": 92.87,
+     "consistency": 100,
+     "verification": 74.45,
+     "conflict": 100,
+     "overall": 74.2
+    },
+    "note": "317 جذرًا بمعنى من 9,281؛ 29 حسًا مسودة موسومة"
+   },
+   {
+    "id": "dictionary",
+    "label": "المعاجم",
+    "records": 34799,
+    "scores": {
+     "accuracy": 100,
+     "completeness": 99.87,
+     "provenance": 0,
+     "consistency": 35.73,
+     "verification": 37.57,
+     "conflict": 97.4,
+     "overall": 61.76
+    },
+    "note": "طبعة/مجلد/صفحة null صريحة؛ 21,726 مقتطفًا مقتطعًا موسومًا"
+   },
+   {
+    "id": "evidence",
+    "label": "الأدلة والشواهد",
+    "records": 82427,
+    "scores": {
+     "accuracy": 100,
+     "completeness": 17.5,
+     "provenance": 100,
+     "consistency": 100,
+     "verification": 74.45,
+     "conflict": 100,
+     "overall": 81.99
+    },
+    "note": "حديث/شعر/نثر/نقش صفر صريح بلا مصدر مرخص"
+   },
+   {
+    "id": "lexical",
+    "label": "السجل المعجمي",
+    "records": 20913,
+    "scores": {
+     "accuracy": 99.9,
+     "completeness": 84.12,
+     "provenance": 100,
+     "consistency": 71.17,
+     "verification": 99.28,
+     "conflict": 100,
+     "overall": 92.41
+    },
+    "note": "معنى اللمّة 60/4,284؛ صيغ بلا جذر 2,641 بلا قسر"
+   },
+   {
+    "id": "patterns",
+    "label": "الأوزان والمشتقات",
+    "records": 2975,
+    "scores": {
+     "accuracy": 100,
+     "completeness": 70.82,
+     "provenance": 100,
+     "consistency": 100,
+     "verification": 100,
+     "conflict": 100,
+     "overall": 95.14
+    },
+    "note": "41 وزنًا مثبتًا؛ أفعلاء غير مثبت معلن"
+   },
+   {
+    "id": "advanced",
+    "label": "سجلات البحث",
+    "records": 30194,
+    "scores": {
+     "accuracy": 100,
+     "completeness": 37.2,
+     "provenance": 100,
+     "consistency": 100,
+     "verification": 100,
+     "conflict": 100,
+     "overall": 89.53
+    },
+    "note": "30,194 سجلًا بلا معرف مكرر وكل جذر يحل"
+   }
+  ],
+  "overallScore": 84.78,
+  "rules": [
+   {
+    "id": "roots-duplicate",
+    "layer": "الجذور",
+    "severity": "critical",
+    "definition": "لا جذر مكرر في قائمة الجذور",
+    "checked": 9281,
+    "violations": 0,
+    "violationPct": 0,
+    "status": "pass",
+    "samples": [],
+    "action": "إصلاح فوري باسترجاع إن ظهر"
+   },
+   {
+    "id": "roots-letters",
+    "layer": "الجذور",
+    "severity": "critical",
+    "definition": "حروف الجذر تجمع إلى نصه المسجل وطولها 3-5",
+    "checked": 9281,
+    "violations": 0,
+    "violationPct": 0,
+    "status": "pass",
+    "samples": [],
+    "action": "إصلاح فوري باسترجاع إن ظهر"
+   },
+   {
+    "id": "roots-kind-length",
+    "layer": "الجذور",
+    "severity": "high",
+    "definition": "نوع الجذر (ثلاثي/رباعي/خماسي) يطابق طول حروفه حيث سُجّل",
+    "checked": 9271,
+    "violations": 0,
+    "violationPct": 0,
+    "status": "pass",
+    "samples": [],
+    "action": "قائمة انتظار بمراجعة مصدر"
+   },
+   {
+    "id": "roots-verified-by",
+    "layer": "الجذور",
+    "severity": "medium",
+    "definition": "حقل verifiedBy ممتلئ باسم مراجع",
+    "checked": 9281,
+    "violations": 9281,
+    "violationPct": 100,
+    "status": "queued",
+    "samples": [
+     "كل الجذور: الحقل فارغ — التحقق بشري لم يُسجل بعد"
+    ],
+    "action": "يُملأ بمراجعة بشرية (Phase 39) لا باختراع اسم"
+   },
+   {
+    "id": "quran-verbatim",
+    "layer": "المصحف",
+    "severity": "critical",
+    "definition": "كل آية مطابقة بايت ببايت للملف الخام",
+    "checked": 6236,
+    "violations": 0,
+    "violationPct": 0,
+    "status": "pass",
+    "samples": [],
+    "action": "ممنوع أي تعديل على نص المصحف"
+   },
+   {
+    "id": "quran-byroot-resolve",
+    "layer": "المصحف",
+    "severity": "critical",
+    "definition": "كل رابط جذر×آية يحل إلى جذر وآية مسجلين بلا تكرار",
+    "checked": 44056,
+    "violations": 0,
+    "violationPct": 0,
+    "status": "pass",
+    "samples": [],
+    "action": "إصلاح فوري باسترجاع إن ظهر"
+   },
+   {
+    "id": "quran-count-link",
+    "layer": "المصحف",
+    "severity": "medium",
+    "definition": "كل جذر بعدّ ورود قرآني له آيات مربوطة",
+    "checked": 1625,
+    "violations": 1,
+    "violationPct": 0.06,
+    "status": "queued",
+    "samples": [
+     "غ-ش-ي عدّه 2 بلا آيات مربوطة"
+    ],
+    "action": "موثق معروف: يُربط بمصدره أو يُوسم، لا اختراع آيات"
+   },
+   {
+    "id": "quran-count-vs-verses",
+    "layer": "المصحف",
+    "severity": "high",
+    "definition": "عدّ الورود لا يقل عن عدد الآيات المربوطة",
+    "checked": 1624,
+    "violations": 0,
+    "violationPct": 0,
+    "status": "pass",
+    "samples": [],
+    "action": "مراجعة عدّ بمصدره"
+   },
+   {
+    "id": "word-index-resolve",
+    "layer": "فهرس الكلمات",
+    "severity": "critical",
+    "definition": "كل كلمة مفهرسة تحل إلى جذر مسجل",
+    "checked": 13988,
+    "violations": 0,
+    "violationPct": 0,
+    "status": "pass",
+    "samples": [],
+    "action": "إصلاح فوري باسترجاع إن ظهر"
+   },
+   {
+    "id": "meanings-resolve",
+    "layer": "المعاني",
+    "severity": "critical",
+    "definition": "كل ملخص معنى لجذر مسجل وبلا تكرار وبنص غير فارغ",
+    "checked": 307,
+    "violations": 0,
+    "violationPct": 0,
+    "status": "pass",
+    "samples": [],
+    "action": "إصلاح فوري باسترجاع إن ظهر"
+   },
+   {
+    "id": "roots-no-meaning",
+    "layer": "المعاني",
+    "severity": "medium",
+    "definition": "جذر بمعنى/حس مسجل",
+    "checked": 9281,
+    "violations": 8964,
+    "violationPct": 96.58,
+    "status": "queued",
+    "samples": [
+     "فجوة اكتمال مقيسة في Phase 37"
+    ],
+    "action": "تُملأ من معجم معتمد فقط"
+   },
+   {
+    "id": "roots-bare",
+    "layer": "المعاجم",
+    "severity": "high",
+    "definition": "جذر بمقتطف معجمي مسجل واحد على الأقل",
+    "checked": 9281,
+    "violations": 12,
+    "violationPct": 0.13,
+    "status": "queued",
+    "samples": [
+     "العارية الاثنا عشر في قائمة فجوات Phase 37"
+    ],
+    "action": "تُملأ من مصدر معتمد أو حالة موثقة معلنة"
+   },
+   {
+    "id": "dictionary-truncated",
+    "layer": "المعاجم",
+    "severity": "low",
+    "definition": "مقتطف معجمي غير مقتطع (أفضل 4)",
+    "checked": 34799,
+    "violations": 21726,
+    "violationPct": 62.43,
+    "status": "queued",
+    "samples": [],
+    "action": "حدّ مصدر معلن؛ النص الكامل يحتاج مصدرًا مرخصًا"
+   },
+   {
+    "id": "dictionary-edition",
+    "layer": "المعاجم",
+    "severity": "medium",
+    "definition": "طبعة/مجلد/صفحة مسجلة للمدخل",
+    "checked": 34799,
+    "violations": 34799,
+    "violationPct": 100,
+    "status": "queued",
+    "samples": [
+     "كل المداخل: طبعة ومجلد وصفحة null صريحة"
+    ],
+    "action": "لا تُخترع؛ تدخل بمصدر موثق الطبعة"
+   },
+   {
+    "id": "dictionary-crossref",
+    "layer": "المعاجم",
+    "severity": "low",
+    "definition": "إحالة نصية داخل المقتطف محلولة إلى جذر",
+    "checked": 820,
+    "violations": 527,
+    "violationPct": 64.27,
+    "status": "queued",
+    "samples": [],
+    "action": "تبقى موسومة غير محلولة لا تُخمّن"
+   },
+   {
+    "id": "evidence-resolve",
+    "layer": "الأدلة",
+    "severity": "critical",
+    "definition": "كل سجل دليل محلول بمصدره ووسم أصالته",
+    "checked": 82427,
+    "violations": 0,
+    "violationPct": 0,
+    "status": "pass",
+    "samples": [],
+    "action": "إصلاح فوري باسترجاع إن ظهر"
+   },
+   {
+    "id": "evidence-claims",
+    "layer": "الأدلة",
+    "severity": "medium",
+    "definition": "كل ادعاء/حس مربوط بسجل دليل محلول",
+    "checked": 407,
+    "violations": 104,
+    "violationPct": 25.55,
+    "status": "queued",
+    "samples": [],
+    "action": "يبقى موسومًا مسودة/تحريريًا لا يُرقّى لشاهد منقول"
+   },
+   {
+    "id": "evidence-unsupported",
+    "layer": "الأدلة",
+    "severity": "info",
+    "definition": "شواهد حديث/شعر/نثر/نقش مسجلة",
+    "checked": 4,
+    "violations": 4,
+    "violationPct": 100,
+    "status": "queued",
+    "samples": [
+     "الأنواع الأربعة صفر صريح: لا مصدر موثق مرخّص بعد"
+    ],
+    "action": "تدخل بقاعدة المقام ومصدر مرخص فقط"
+   },
+   {
+    "id": "semantic-draft",
+    "layer": "الدلالة",
+    "severity": "low",
+    "definition": "حس غير مسودة (منقول أو موثق)",
+    "checked": 407,
+    "violations": 29,
+    "violationPct": 7.13,
+    "status": "queued",
+    "samples": [],
+    "action": "المسودة موسومة «مسودة — لم تُراجَع» حتى مراجعة بشرية"
+   },
+   {
+    "id": "evolution-undated",
+    "layer": "التطور",
+    "severity": "low",
+    "definition": "مدخل معجمي مؤرخ بوفاة مؤلف مثبتة",
+    "checked": 34799,
+    "violations": 11689,
+    "violationPct": 33.59,
+    "status": "queued",
+    "samples": [],
+    "action": "لا تاريخ مخترع؛ التأريخ للمحكم ولسان العرب وتاج العروس فقط"
+   },
+   {
+    "id": "patterns-matrix",
+    "layer": "الأوزان",
+    "severity": "critical",
+    "definition": "كل رابط جذر×وزن لجذر مسجل وبلا تكرار",
+    "checked": 2975,
+    "violations": 0,
+    "violationPct": 0,
+    "status": "pass",
+    "samples": [],
+    "action": "إصلاح فوري باسترجاع إن ظهر"
+   },
+   {
+    "id": "derivatives-pattern",
+    "layer": "المشتقات",
+    "severity": "low",
+    "definition": "لمّة مشتق بوزن مسجل",
+    "checked": 4253,
+    "violations": 1241,
+    "violationPct": 29.18,
+    "status": "queued",
+    "samples": [],
+    "action": "الوزن الصفري «غير مسجل» لا يُخمّن"
+   },
+   {
+    "id": "lexical-forms-root",
+    "layer": "المعجمي",
+    "severity": "medium",
+    "definition": "صيغة بجذر مسجل",
+    "checked": 16629,
+    "violations": 2641,
+    "violationPct": 15.88,
+    "status": "queued",
+    "samples": [
+     "حروف وضمائر وأعلام ومجهول بلا جذر قسري"
+    ],
+    "action": "لا جذر قسري؛ المجهول يبقى مجهولًا"
+   },
+   {
+    "id": "lexical-lemma-meaning",
+    "layer": "المعجمي",
+    "severity": "medium",
+    "definition": "لمّة بمعنى مسجل",
+    "checked": 4284,
+    "violations": 4224,
+    "violationPct": 98.6,
+    "status": "queued",
+    "samples": [],
+    "action": "تُملأ من مصدر معتمد فقط"
+   },
+   {
+    "id": "advanced-duplicate",
+    "layer": "البحث المتقدم",
+    "severity": "critical",
+    "definition": "لا سجل مكرر بكامله في سجلات البحث المتقدم",
+    "checked": 30194,
+    "violations": 0,
+    "violationPct": 0,
+    "status": "pass",
+    "samples": [],
+    "action": "إصلاح فوري باسترجاع إن ظهر"
+   },
+   {
+    "id": "advanced-root-resolve",
+    "layer": "البحث المتقدم",
+    "severity": "high",
+    "definition": "مؤشر جذر كل سجل يحل إلى جذر مسجل أو -1 بلا جذر",
+    "checked": 30194,
+    "violations": 0,
+    "violationPct": 0,
+    "status": "pass",
+    "samples": [],
+    "action": "إصلاح فوري باسترجاع إن ظهر"
+   },
+   {
+    "id": "layer-roots-dictionary",
+    "layer": "المعاجم",
+    "severity": "critical",
+    "definition": "طبقة المعاجم تغطي الجذور كلها بلا تكرار ولا يتيم",
+    "checked": 9281,
+    "violations": 0,
+    "violationPct": 0,
+    "status": "pass",
+    "samples": [],
+    "action": "إصلاح فوري باسترجاع إن ظهر"
+   },
+   {
+    "id": "layer-roots-evidence",
+    "layer": "الأدلة",
+    "severity": "critical",
+    "definition": "طبقة الأدلة تغطي الجذور كلها بلا تكرار ولا يتيم",
+    "checked": 9281,
+    "violations": 0,
+    "violationPct": 0,
+    "status": "pass",
+    "samples": [],
+    "action": "إصلاح فوري باسترجاع إن ظهر"
+   },
+   {
+    "id": "layer-roots-semantic",
+    "layer": "الدلالة",
+    "severity": "critical",
+    "definition": "طبقة الدلالة تغطي الجذور كلها بلا تكرار ولا يتيم",
+    "checked": 9281,
+    "violations": 0,
+    "violationPct": 0,
+    "status": "pass",
+    "samples": [],
+    "action": "إصلاح فوري باسترجاع إن ظهر"
+   },
+   {
+    "id": "layer-roots-evolution",
+    "layer": "التطور",
+    "severity": "critical",
+    "definition": "طبقة التطور تغطي الجذور كلها بلا تكرار ولا يتيم",
+    "checked": 9281,
+    "violations": 0,
+    "violationPct": 0,
+    "status": "pass",
+    "samples": [],
+    "action": "إصلاح فوري باسترجاع إن ظهر"
+   },
+   {
+    "id": "layer-roots-derivation",
+    "layer": "الاشتقاق",
+    "severity": "critical",
+    "definition": "طبقة الاشتقاق تغطي الجذور كلها بلا تكرار ولا يتيم",
+    "checked": 9281,
+    "violations": 0,
+    "violationPct": 0,
+    "status": "pass",
+    "samples": [],
+    "action": "إصلاح فوري باسترجاع إن ظهر"
+   },
+   {
+    "id": "layer-roots-comparison",
+    "layer": "المقارنة",
+    "severity": "critical",
+    "definition": "طبقة المقارنة تغطي الجذور كلها بلا تكرار ولا يتيم",
+    "checked": 9281,
+    "violations": 0,
+    "violationPct": 0,
+    "status": "pass",
+    "samples": [],
+    "action": "إصلاح فوري باسترجاع إن ظهر"
+   },
+   {
+    "id": "layer-roots-root-completeness",
+    "layer": "اكتمال الجذور",
+    "severity": "critical",
+    "definition": "طبقة اكتمال الجذور تغطي الجذور كلها بلا تكرار ولا يتيم",
+    "checked": 9281,
+    "violations": 0,
+    "violationPct": 0,
+    "status": "pass",
+    "samples": [],
+    "action": "إصلاح فوري باسترجاع إن ظهر"
+   },
+   {
+    "id": "comparison-disagreements",
+    "layer": "المقارنة",
+    "severity": "info",
+    "definition": "خلاف معجمي معروض بطرفيه ومصدره",
+    "checked": 8987,
+    "violations": 234,
+    "violationPct": 2.6,
+    "status": "queued",
+    "samples": [
+     "35 خلاف صيغة + 9 نسبة + 30 أضداد + 160 اختلاف ظاهري"
+    ],
+    "action": "الخلاف يُعرض لا يُخفى ولا يُحسم بلا مصدر"
+   },
+   {
+    "id": "gold-wrong",
+    "layer": "المحلل",
+    "severity": "high",
+    "definition": "صيغة ذهبية بجذر أساسي صحيح",
+    "checked": 14544,
+    "violations": 12,
+    "violationPct": 0.08,
+    "status": "queued",
+    "samples": [
+     "12 صيغة / 27 توكنًا موثقة في قياس gold"
+    ],
+    "action": "إصلاحها ببوابة قياس خاصة لا رقعة"
+   }
+  ],
+  "issues": [
+   {
+    "id": "roots-bare",
+    "layer": "المعاجم",
+    "severity": "high",
+    "definition": "جذر بمقتطف معجمي مسجل واحد على الأقل",
+    "checked": 9281,
+    "violations": 12,
+    "violationPct": 0.13,
+    "status": "queued",
+    "samples": [
+     "العارية الاثنا عشر في قائمة فجوات Phase 37"
+    ],
+    "action": "تُملأ من مصدر معتمد أو حالة موثقة معلنة"
+   },
+   {
+    "id": "gold-wrong",
+    "layer": "المحلل",
+    "severity": "high",
+    "definition": "صيغة ذهبية بجذر أساسي صحيح",
+    "checked": 14544,
+    "violations": 12,
+    "violationPct": 0.08,
+    "status": "queued",
+    "samples": [
+     "12 صيغة / 27 توكنًا موثقة في قياس gold"
+    ],
+    "action": "إصلاحها ببوابة قياس خاصة لا رقعة"
+   },
+   {
+    "id": "dictionary-edition",
+    "layer": "المعاجم",
+    "severity": "medium",
+    "definition": "طبعة/مجلد/صفحة مسجلة للمدخل",
+    "checked": 34799,
+    "violations": 34799,
+    "violationPct": 100,
+    "status": "queued",
+    "samples": [
+     "كل المداخل: طبعة ومجلد وصفحة null صريحة"
+    ],
+    "action": "لا تُخترع؛ تدخل بمصدر موثق الطبعة"
+   },
+   {
+    "id": "roots-verified-by",
+    "layer": "الجذور",
+    "severity": "medium",
+    "definition": "حقل verifiedBy ممتلئ باسم مراجع",
+    "checked": 9281,
+    "violations": 9281,
+    "violationPct": 100,
+    "status": "queued",
+    "samples": [
+     "كل الجذور: الحقل فارغ — التحقق بشري لم يُسجل بعد"
+    ],
+    "action": "يُملأ بمراجعة بشرية (Phase 39) لا باختراع اسم"
+   },
+   {
+    "id": "roots-no-meaning",
+    "layer": "المعاني",
+    "severity": "medium",
+    "definition": "جذر بمعنى/حس مسجل",
+    "checked": 9281,
+    "violations": 8964,
+    "violationPct": 96.58,
+    "status": "queued",
+    "samples": [
+     "فجوة اكتمال مقيسة في Phase 37"
+    ],
+    "action": "تُملأ من معجم معتمد فقط"
+   },
+   {
+    "id": "lexical-lemma-meaning",
+    "layer": "المعجمي",
+    "severity": "medium",
+    "definition": "لمّة بمعنى مسجل",
+    "checked": 4284,
+    "violations": 4224,
+    "violationPct": 98.6,
+    "status": "queued",
+    "samples": [],
+    "action": "تُملأ من مصدر معتمد فقط"
+   },
+   {
+    "id": "lexical-forms-root",
+    "layer": "المعجمي",
+    "severity": "medium",
+    "definition": "صيغة بجذر مسجل",
+    "checked": 16629,
+    "violations": 2641,
+    "violationPct": 15.88,
+    "status": "queued",
+    "samples": [
+     "حروف وضمائر وأعلام ومجهول بلا جذر قسري"
+    ],
+    "action": "لا جذر قسري؛ المجهول يبقى مجهولًا"
+   },
+   {
+    "id": "evidence-claims",
+    "layer": "الأدلة",
+    "severity": "medium",
+    "definition": "كل ادعاء/حس مربوط بسجل دليل محلول",
+    "checked": 407,
+    "violations": 104,
+    "violationPct": 25.55,
+    "status": "queued",
+    "samples": [],
+    "action": "يبقى موسومًا مسودة/تحريريًا لا يُرقّى لشاهد منقول"
+   },
+   {
+    "id": "quran-count-link",
+    "layer": "المصحف",
+    "severity": "medium",
+    "definition": "كل جذر بعدّ ورود قرآني له آيات مربوطة",
+    "checked": 1625,
+    "violations": 1,
+    "violationPct": 0.06,
+    "status": "queued",
+    "samples": [
+     "غ-ش-ي عدّه 2 بلا آيات مربوطة"
+    ],
+    "action": "موثق معروف: يُربط بمصدره أو يُوسم، لا اختراع آيات"
+   },
+   {
+    "id": "dictionary-truncated",
+    "layer": "المعاجم",
+    "severity": "low",
+    "definition": "مقتطف معجمي غير مقتطع (أفضل 4)",
+    "checked": 34799,
+    "violations": 21726,
+    "violationPct": 62.43,
+    "status": "queued",
+    "samples": [],
+    "action": "حدّ مصدر معلن؛ النص الكامل يحتاج مصدرًا مرخصًا"
+   },
+   {
+    "id": "evolution-undated",
+    "layer": "التطور",
+    "severity": "low",
+    "definition": "مدخل معجمي مؤرخ بوفاة مؤلف مثبتة",
+    "checked": 34799,
+    "violations": 11689,
+    "violationPct": 33.59,
+    "status": "queued",
+    "samples": [],
+    "action": "لا تاريخ مخترع؛ التأريخ للمحكم ولسان العرب وتاج العروس فقط"
+   },
+   {
+    "id": "derivatives-pattern",
+    "layer": "المشتقات",
+    "severity": "low",
+    "definition": "لمّة مشتق بوزن مسجل",
+    "checked": 4253,
+    "violations": 1241,
+    "violationPct": 29.18,
+    "status": "queued",
+    "samples": [],
+    "action": "الوزن الصفري «غير مسجل» لا يُخمّن"
+   },
+   {
+    "id": "dictionary-crossref",
+    "layer": "المعاجم",
+    "severity": "low",
+    "definition": "إحالة نصية داخل المقتطف محلولة إلى جذر",
+    "checked": 820,
+    "violations": 527,
+    "violationPct": 64.27,
+    "status": "queued",
+    "samples": [],
+    "action": "تبقى موسومة غير محلولة لا تُخمّن"
+   },
+   {
+    "id": "semantic-draft",
+    "layer": "الدلالة",
+    "severity": "low",
+    "definition": "حس غير مسودة (منقول أو موثق)",
+    "checked": 407,
+    "violations": 29,
+    "violationPct": 7.13,
+    "status": "queued",
+    "samples": [],
+    "action": "المسودة موسومة «مسودة — لم تُراجَع» حتى مراجعة بشرية"
+   },
+   {
+    "id": "comparison-disagreements",
+    "layer": "المقارنة",
+    "severity": "info",
+    "definition": "خلاف معجمي معروض بطرفيه ومصدره",
+    "checked": 8987,
+    "violations": 234,
+    "violationPct": 2.6,
+    "status": "queued",
+    "samples": [
+     "35 خلاف صيغة + 9 نسبة + 30 أضداد + 160 اختلاف ظاهري"
+    ],
+    "action": "الخلاف يُعرض لا يُخفى ولا يُحسم بلا مصدر"
+   },
+   {
+    "id": "evidence-unsupported",
+    "layer": "الأدلة",
+    "severity": "info",
+    "definition": "شواهد حديث/شعر/نثر/نقش مسجلة",
+    "checked": 4,
+    "violations": 4,
+    "violationPct": 100,
+    "status": "queued",
+    "samples": [
+     "الأنواع الأربعة صفر صريح: لا مصدر موثق مرخّص بعد"
+    ],
+    "action": "تدخل بقاعدة المقام ومصدر مرخص فقط"
+   }
+  ],
+  "bySeverity": {
+   "critical": {
+    "rules": 16,
+    "failing": 0,
+    "violations": 0
+   },
+   "high": {
+    "rules": 5,
+    "failing": 2,
+    "violations": 24
+   },
+   "medium": {
+    "rules": 7,
+    "failing": 7,
+    "violations": 60014
+   },
+   "low": {
+    "rules": 5,
+    "failing": 5,
+    "violations": 35212
+   },
+   "info": {
+    "rules": 2,
+    "failing": 2,
+    "violations": 238
+   }
+  },
+  "summary": {
+   "rules": 35,
+   "passing": 19,
+   "queued": 16,
+   "criticalViolations": 0,
+   "fixedInPhase": 0,
+   "overallScore": 84.78
+  },
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "verses": 6236,
+   "meanings": 317,
+   "senses": 407,
+   "evidence": 82427,
+   "patterns": 41,
+   "completenessAverage": 37.24,
+   "quranMismatch": 0,
+   "ktbVerses": 279,
+   "elmVerses": 728,
+   "gold": {
+    "correctDistinct": 14529,
+    "coveredDistinct": 14544,
+    "wrongDistinct": 12,
+    "wrongTokens": 27,
+    "particleOverrideDistinct": 0,
+    "particleOverrideTokens": 0
+   },
+   "coveragePct": 98.53,
+   "hadithRecords": 0,
+   "poetryRecords": 0,
+   "proseRecords": 0,
+   "inscriptionRecords": 0
+  },
+  "limitations": [
+   "الدرجة نسبة مقيسة على السجل الحالي، لا حكم على صحة اللغة ولا اكتمال العربية كلها.",
+   "verifiedBy فارغ لكل الجذور: درجة تحقق الجذور صفر بصدق حتى مراجعة بشرية مسجلة.",
+   "طبعة/مجلد/صفحة المعاجم null صريحة فمصدر طبقة المعاجم صفر بصدق، لا يُخترع موضع.",
+   "مشاكل الاكتمال (معنى/مقتطف/وزن غائب) فجوات مصدر لا أخطاء إدخال، وتُملأ بمصدر معتمد فقط.",
+   "لم يظهر عيب مثبت قابل للإصلاح الآمن في هذه المرحلة؛ كل مخالفة في قائمة انتظار موثقة بخطورتها."
+  ],
+  "entryCriteria": [
+   "أي قاعدة جديدة تحتاج تعريفًا وفحص كامل مجموعة وخطورة معلنة قبل إعلانها.",
+   "أي إصلاح يحتاج عيبًا مثبتًا بعدّ قبل/بعد واسترجاعًا موثقًا وعدم تراجع gold."
+  ],
+  "sources": [
+   {
+    "path": "data/roots.json",
+    "sha256": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
+   },
+   {
+    "path": "data/quran.json",
+    "sha256": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7"
+   },
+   {
+    "path": "data/word-index.json",
+    "sha256": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8"
+   },
+   {
+    "path": "data/meanings.json",
+    "sha256": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2"
+   },
+   {
+    "path": "data/patterns.json",
+    "sha256": "c87f2e79ee77aa77f8dc413ffe91a5e65e64e4f66a349c4dcc158a07c6251571"
+   },
+   {
+    "path": "data/advanced-search/index.json",
+    "sha256": "78693a75c4289f71b1019c97177df6ea3af18dd6cc6f716d048daf0dc5730f70"
+   },
+   {
+    "path": "data/lexical/index.json",
+    "sha256": "33d271d75b54210e7a1a7f16c1e9fc28632bd7c7266bb1ce28cc5517386bfb25"
+   },
+   {
+    "path": "data/dictionary/index.json",
+    "sha256": "8119268c43dd8ac77c83be5fb754ab12b3e3b14aec1ee0cecc532cc82960c6e2"
+   },
+   {
+    "path": "data/evidence/index.json",
+    "sha256": "ca0f2104f71a84ec8475343ac330f20d414c051d1fc2f64b37ed6e82d5a91001"
+   },
+   {
+    "path": "data/semantic/index.json",
+    "sha256": "69ea1c5d36df0783e3d5404875957df02628a48dbcda1e27b1762f17de19895d"
+   },
+   {
+    "path": "data/evolution/index.json",
+    "sha256": "b68314f11e8c59f9799f1b9acdabe9f01f7b14cebf8ec0dbad1164024aba7e96"
+   },
+   {
+    "path": "data/derivation/index.json",
+    "sha256": "6f317f79f57312d224ae6702a753c5e89c9e42cc548cc61fc810fcea7b29c9b9"
+   },
+   {
+    "path": "data/comparison/index.json",
+    "sha256": "a612079d0098e196dcb3a95692665a53d771c5f00577984e29b2d2f9cdc2ef76"
+   },
+   {
+    "path": "data/root-completeness/index.json",
+    "sha256": "7b0ae15682ee7d4a9d54a15c64aae2d48fe7d2c580d2a834dc51c25e74e13b0d"
+   },
+   {
+    "path": "data/derivatives/index.json",
+    "sha256": "bd6aa7fcff4668fa30c33012fab098d98ee550561777bae59ff813a29c006dee"
+   },
+   {
+    "path": "data/lexicons/index.json",
+    "sha256": "fec4a89d17ab40211d2df1027123d22d262d4dde487ff4c3bd8a99c84a397abe"
+   }
+  ]
+ }
+}

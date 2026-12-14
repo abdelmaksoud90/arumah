@@ -1,0 +1,236 @@
+{
+ "meta": {
+  "phase": 44,
+  "name": "ADMIN CENTER",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-14T02:12:54.090Z",
+  "declaration": "مركز إدارة محلي على الجهاز فقط: لوحة تجمع حالة الجذور والكلمات والمصادر والمعاجم والاستيرادات والمراجعات والتعارضات والمستخدمين والسجلات والنسخ والصحة من طبقات مسجلة، بإعدادات وسجل تدقيق محليين وتصدير تقرير — بلا خادم ولا حسابات ولا تسجيل دخول ولا ادعاء حماية، وأفعال الإدارة لا تغيّر البيانات المنشورة.",
+  "method": "كل عدّ من بيان طبقته المسجلة (جودة/اكتمال/مراجعة/تعارض/مفقود/إصدارات/نسب) أو من البيانات نفسها؛ الاستيرادات والمستخدمون صفر صريح لأنه لا محرك استيراد ولا حسابات بعد؛ الإعدادات والسجل في localStorage على الجهاز بسقف معلن وتصدير JSON.",
+  "publishState": {
+   "liveVersion": "v80",
+   "localServiceWorker": "v93",
+   "held": true,
+   "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127",
+   "syncEntries": 217,
+   "note": "محلي فقط بلا نشر حتى تحقق المستخدم صباحًا"
+  },
+  "summary": {
+   "sections": 16,
+   "recorded": 13,
+   "explicitEmpty": 2,
+   "localOnly": 1,
+   "roots": 9281,
+   "records": 30194,
+   "reviewTotal": 291,
+   "conflictTotal": 234,
+   "conflictResolved": 0,
+   "missingGaps": 26,
+   "qualityScore": 84.78,
+   "criticalViolations": 0,
+   "completenessAverage": 37.24,
+   "versionLayers": 39,
+   "versionFiles": 1025,
+   "lineageChains": 41,
+   "lineageGaps": 18,
+   "users": 0,
+   "imports": 0,
+   "backend": false,
+   "accounts": false,
+   "auth": false
+  },
+  "sections": [
+   {
+    "id": "roots",
+    "label": "الجذور",
+    "status": "recorded",
+    "count": 9281,
+    "detail": "جذور مسجلة؛ معانٍ موثقة 317، عارية 12، مكتملة الطبقات الأربع 317",
+    "source": "data/roots.json + data/meanings.json"
+   },
+   {
+    "id": "words",
+    "label": "الكلمات",
+    "status": "recorded",
+    "count": 30194,
+    "detail": "سجلات بحث (جذور+لمّات+صيغ)؛ لمّات 4284 وصيغ 16629",
+    "source": "data/advanced-search + data/lexical"
+   },
+   {
+    "id": "sources",
+    "label": "المصادر",
+    "status": "recorded",
+    "count": 34,
+    "detail": "طبقات بمصدر مسجل من 40 طبقة منشورة؛ الباقي فجوة نسب صريحة في Phase 43",
+    "source": "data/data-lineage/index.json"
+   },
+   {
+    "id": "dictionaries",
+    "label": "المعاجم",
+    "status": "recorded",
+    "count": 9,
+    "detail": "تسعة كتب مقتطفات؛ مداخل 34799؛ طبعة/مجلد/صفحة null صريح",
+    "source": "data/dictionary + data/lexicons"
+   },
+   {
+    "id": "imports",
+    "label": "الاستيرادات",
+    "status": "explicit-empty",
+    "count": 0,
+    "detail": "لا محرك استيراد بعد (Phase 45)؛ لا استيراد آلي ولا إضافة بلا مصدر مراجع",
+    "source": "لا سجل — صريح"
+   },
+   {
+    "id": "reviews",
+    "label": "المراجعات",
+    "status": "recorded",
+    "count": 291,
+    "detail": "قائمة مراجعة بشرية محلية القرار؛ عالية الأولوية 87؛ مراجعون مسجلون 0",
+    "source": "data/human-review/index.json"
+   },
+   {
+    "id": "conflicts",
+    "label": "التعارضات",
+    "status": "recorded",
+    "count": 234,
+    "detail": "محلولة 0 وغير محلولة 234؛ الطرفان معروضان بمصدرهما",
+    "source": "data/conflict/index.json"
+   },
+   {
+    "id": "missing",
+    "label": "البيانات المفقودة",
+    "status": "recorded",
+    "count": 26,
+    "detail": "بنود فجوة؛ عالية الأولوية 10؛ ممتلئ بلا مصدر معتمد 0",
+    "source": "data/missing-data/index.json"
+   },
+   {
+    "id": "quality",
+    "label": "جودة البيانات",
+    "status": "recorded",
+    "count": 35,
+    "detail": "قواعد تحقق؛ ناجحة 19 ومنتظرة 16؛ مخالفات حرجة 0؛ درجة 84.78/100",
+    "source": "data/data-quality/index.json"
+   },
+   {
+    "id": "completeness",
+    "label": "اكتمال الجذور",
+    "status": "recorded",
+    "count": 9281,
+    "detail": "متوسط اكتمال 37.24/100 بعشرة أبعاد مسجلة",
+    "source": "data/root-completeness/index.json"
+   },
+   {
+    "id": "versions",
+    "label": "الإصدارات",
+    "status": "recorded",
+    "count": 39,
+    "detail": "طبقات مُصدَّرة؛ ملفات 1025 ببصماتها؛ سجل تغيير 24 قيدًا",
+    "source": "data/versioned-data/index.json"
+   },
+   {
+    "id": "lineage",
+    "label": "سلسلة المصدر",
+    "status": "recorded",
+    "count": 41,
+    "detail": "سلاسل؛ مراحل موثقة 223 من 246؛ فجوات صريحة 18",
+    "source": "data/data-lineage/index.json"
+   },
+   {
+    "id": "users",
+    "label": "المستخدمون",
+    "status": "explicit-empty",
+    "count": 0,
+    "detail": "لا حسابات ولا خادم ولا تسجيل دخول؛ القرارات والإعدادات على هذا الجهاز فقط",
+    "source": "لا سجل — صريح"
+   },
+   {
+    "id": "logs",
+    "label": "السجلات",
+    "status": "local-only",
+    "count": 0,
+    "detail": "سجل تدقيق محلي في متصفح هذا الجهاز (سقف 200 قيد)؛ لا يُرسل لأي خادم",
+    "source": "localStorage على الجهاز"
+   },
+   {
+    "id": "backups",
+    "label": "النسخ الاحتياطية",
+    "status": "recorded",
+    "count": 123,
+    "detail": "ملفات خام محفوظة لا تُنشر؛ نسخ بوابات محلية في مجلد البوابات؛ الرجوع يدوي موثق",
+    "source": "data/raw (جرد فقط) + phase backups"
+   },
+   {
+    "id": "health",
+    "label": "الصحة",
+    "status": "recorded",
+    "count": 0,
+    "detail": "مخالفات حرجة؛ تغطية محلل 98.53%؛ gold 14529/14544؛ الحي v80 والمحلي محتجَز",
+    "source": "data/data-quality + coverage"
+   }
+  ],
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "verses": 6236,
+   "quranMismatch": 0,
+   "ktbVerses": 279,
+   "elmVerses": 728,
+   "coveragePct": 98.53,
+   "meanings": 317,
+   "senses": 407,
+   "evidence": 82427,
+   "patterns": 41,
+   "gold": {
+    "correct": 14529,
+    "covered": 14544,
+    "wrong": 12,
+    "wrongTokens": 27,
+    "override": 0
+   }
+  },
+  "localSettings": {
+   "storageKey": "arumah-admin-settings-v1",
+   "fields": [
+    "density",
+    "showExplicitEmpty",
+    "auditCap"
+   ],
+   "defaults": {
+    "density": "comfortable",
+    "showExplicitEmpty": true,
+    "auditCap": 200
+   }
+  },
+  "auditLog": {
+   "storageKey": "arumah-admin-audit-v1",
+   "cap": 200,
+   "localOnly": true,
+   "events": [
+    "open",
+    "settings-change",
+    "export-report",
+    "clear-log"
+   ]
+  },
+  "limitations": [
+   "لا خادم ولا حسابات ولا مصادقة: أي شخص يفتح الصفحة على الجهاز يراها؛ لا ادعاء حماية أو صلاحيات.",
+   "أفعال الإدارة قرارات وإعدادات وتصدير فقط؛ البيانات المنشورة لا تتغير من الواجهة.",
+   "السجل والإعدادات محليان يمحوهما مسح بيانات المتصفح؛ لا مزامنة بين الأجهزة.",
+   "الاستيرادات صفر صريح حتى محرك Phase 45 بمعاينة وتحقق ورجوع."
+  ],
+  "entryCriteria": [
+   "أي قسم إداري جديد بعدّه من طبقة مسجلة أو صفر صريح معلن.",
+   "أي حساب/خادم مستقبلًا بقرار معماري صريح لا ادعاء وهمي.",
+   "أي فعل يغيّر بيانات منشورة ببوابة ونسخة احتياطية ورجوع موثق."
+  ],
+  "sources": [
+   "data/data-quality/index.json",
+   "data/root-completeness/index.json",
+   "data/human-review/index.json",
+   "data/conflict/index.json",
+   "data/missing-data/index.json",
+   "data/versioned-data/index.json",
+   "data/data-lineage/index.json"
+  ]
+ }
+}

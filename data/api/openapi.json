@@ -1,0 +1,1934 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Arumah Static JSON API",
+  "version": "1.0.0",
+  "description": "Documented static JSON endpoints. No server, no auth, no write API, no rate limit in code."
+ },
+ "servers": [
+  {
+   "url": "https://arumah.vercel.app"
+  }
+ ],
+ "paths": {
+  "/data/academic-export/index.json": {
+   "get": {
+    "operationId": "get_academic_export",
+    "summary": "Static JSON layer academic-export (1 files, 13121 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/accessibility/index.json": {
+   "get": {
+    "operationId": "get_accessibility",
+    "summary": "Static JSON layer accessibility (1 files, 14355 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/admin-center/index.json": {
+   "get": {
+    "operationId": "get_admin_center",
+    "summary": "Static JSON layer admin-center (1 files, 8471 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/advanced-search/{file}.json": {
+   "get": {
+    "operationId": "get_advanced_search",
+    "summary": "Static JSON layer advanced-search (29 files, 6451409 bytes)",
+    "parameters": [
+     {
+      "name": "file",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "shard file name without .json"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/adversarial/index.json": {
+   "get": {
+    "operationId": "get_adversarial",
+    "summary": "Static JSON layer adversarial (1 files, 51631 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/analytics/index.json": {
+   "get": {
+    "operationId": "get_analytics",
+    "summary": "Static JSON layer analytics (1 files, 15484 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/analyzer-coverage.json": {
+   "get": {
+    "operationId": "get_analyzer_coverage",
+    "summary": "Static JSON layer analyzer-coverage (1 files, 28038 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/analyzer-lemmas.json": {
+   "get": {
+    "operationId": "get_analyzer_lemmas",
+    "summary": "Static JSON layer analyzer-lemmas (1 files, 192842 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/anti-hallucination/index.json": {
+   "get": {
+    "operationId": "get_anti_hallucination",
+    "summary": "Static JSON layer anti-hallucination (1 files, 13084 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/automated-testing/index.json": {
+   "get": {
+    "operationId": "get_automated_testing",
+    "summary": "Static JSON layer automated-testing (1 files, 26745 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/backup-restore/index.json": {
+   "get": {
+    "operationId": "get_backup_restore",
+    "summary": "Static JSON layer backup-restore (1 files, 276422 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/benchmark/index.json": {
+   "get": {
+    "operationId": "get_benchmark",
+    "summary": "Static JSON layer benchmark (1 files, 11248 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/benchmark-dataset/index.json": {
+   "get": {
+    "operationId": "get_benchmark_dataset",
+    "summary": "Static JSON layer benchmark-dataset (1 files, 445628 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/classical/index.json": {
+   "get": {
+    "operationId": "get_classical",
+    "summary": "Static JSON layer classical (1 files, 25627 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/code-cleanup/index.json": {
+   "get": {
+    "operationId": "get_code_cleanup",
+    "summary": "Static JSON layer code-cleanup (1 files, 12293 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/comparison/{file}.json": {
+   "get": {
+    "operationId": "get_comparison",
+    "summary": "Static JSON layer comparison (29 files, 30469835 bytes)",
+    "parameters": [
+     {
+      "name": "file",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "shard file name without .json"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/conflict/index.json": {
+   "get": {
+    "operationId": "get_conflict",
+    "summary": "Static JSON layer conflict (1 files, 366189 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/corpus/{file}.json": {
+   "get": {
+    "operationId": "get_corpus",
+    "summary": "Static JSON layer corpus (29 files, 22237717 bytes)",
+    "parameters": [
+     {
+      "name": "file",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "shard file name without .json"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/dashboard/index.json": {
+   "get": {
+    "operationId": "get_dashboard",
+    "summary": "Static JSON layer dashboard (1 files, 11404 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/data-lineage/index.json": {
+   "get": {
+    "operationId": "get_data_lineage",
+    "summary": "Static JSON layer data-lineage (1 files, 121961 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/data-quality/index.json": {
+   "get": {
+    "operationId": "get_data_quality",
+    "summary": "Static JSON layer data-quality (1 files, 29047 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/data-repair/index.json": {
+   "get": {
+    "operationId": "get_data_repair",
+    "summary": "Static JSON layer data-repair (1 files, 30104 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/derivation/{file}.json": {
+   "get": {
+    "operationId": "get_derivation",
+    "summary": "Static JSON layer derivation (29 files, 10170015 bytes)",
+    "parameters": [
+     {
+      "name": "file",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "shard file name without .json"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/derivatives/{file}.json": {
+   "get": {
+    "operationId": "get_derivatives",
+    "summary": "Static JSON layer derivatives (29 files, 744088 bytes)",
+    "parameters": [
+     {
+      "name": "file",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "shard file name without .json"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/design-system/index.json": {
+   "get": {
+    "operationId": "get_design_system",
+    "summary": "Static JSON layer design-system (1 files, 13481 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/diacritization/{file}.json": {
+   "get": {
+    "operationId": "get_diacritization",
+    "summary": "Static JSON layer diacritization (29 files, 2973681 bytes)",
+    "parameters": [
+     {
+      "name": "file",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "shard file name without .json"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/dictionary/{file}.json": {
+   "get": {
+    "operationId": "get_dictionary",
+    "summary": "Static JSON layer dictionary (29 files, 26896505 bytes)",
+    "parameters": [
+     {
+      "name": "file",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "shard file name without .json"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/documentation/index.json": {
+   "get": {
+    "operationId": "get_documentation",
+    "summary": "Static JSON layer documentation (1 files, 11574 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/evidence/{file}.json": {
+   "get": {
+    "operationId": "get_evidence",
+    "summary": "Static JSON layer evidence (29 files, 49918912 bytes)",
+    "parameters": [
+     {
+      "name": "file",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "shard file name without .json"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/evolution/{file}.json": {
+   "get": {
+    "operationId": "get_evolution",
+    "summary": "Static JSON layer evolution (29 files, 17824730 bytes)",
+    "parameters": [
+     {
+      "name": "file",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "shard file name without .json"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/final-ai/index.json": {
+   "get": {
+    "operationId": "get_final_ai",
+    "summary": "Static JSON layer final-ai (1 files, 26281 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/final-benchmark/index.json": {
+   "get": {
+    "operationId": "get_final_benchmark",
+    "summary": "Static JSON layer final-benchmark (1 files, 20502 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/final-code-audit/index.json": {
+   "get": {
+    "operationId": "get_final_code_audit",
+    "summary": "Static JSON layer final-code-audit (1 files, 9689 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/final-completeness/index.json": {
+   "get": {
+    "operationId": "get_final_completeness",
+    "summary": "Static JSON layer final-completeness (1 files, 44338 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/final-gap-analysis/index.json": {
+   "get": {
+    "operationId": "get_final_gap_analysis",
+    "summary": "Static JSON layer final-gap-analysis (1 files, 23041 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/final-gate/index.json": {
+   "get": {
+    "operationId": "get_final_gate",
+    "summary": "Static JSON layer final-gate (1 files, 15794 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/final-performance/index.json": {
+   "get": {
+    "operationId": "get_final_performance",
+    "summary": "Static JSON layer final-performance (1 files, 14782 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/final-rebuild/index.json": {
+   "get": {
+    "operationId": "get_final_rebuild",
+    "summary": "Static JSON layer final-rebuild (1 files, 7542 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/final-regression/index.json": {
+   "get": {
+    "operationId": "get_final_regression",
+    "summary": "Static JSON layer final-regression (1 files, 12492 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/final-root-audit/index.json": {
+   "get": {
+    "operationId": "get_final_root_audit",
+    "summary": "Static JSON layer final-root-audit (1 files, 8681 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/final-scientific/index.json": {
+   "get": {
+    "operationId": "get_final_scientific",
+    "summary": "Static JSON layer final-scientific (1 files, 9774 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/final-security/index.json": {
+   "get": {
+    "operationId": "get_final_security",
+    "summary": "Static JSON layer final-security (1 files, 9976 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/final-ux/index.json": {
+   "get": {
+    "operationId": "get_final_ux",
+    "summary": "Static JSON layer final-ux (1 files, 8265 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/grounded-assistant/index.json": {
+   "get": {
+    "operationId": "get_grounded_assistant",
+    "summary": "Static JSON layer grounded-assistant (1 files, 7269 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/human-review/index.json": {
+   "get": {
+    "operationId": "get_human_review",
+    "summary": "Static JSON layer human-review (1 files, 189992 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/import/index.json": {
+   "get": {
+    "operationId": "get_import",
+    "summary": "Static JSON layer import (1 files, 10348 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/knowledge-graph/{file}.json": {
+   "get": {
+    "operationId": "get_knowledge_graph",
+    "summary": "Static JSON layer knowledge-graph (30 files, 7483960 bytes)",
+    "parameters": [
+     {
+      "name": "file",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "shard file name without .json"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/lexical/{file}.json": {
+   "get": {
+    "operationId": "get_lexical",
+    "summary": "Static JSON layer lexical (622 files, 22172715 bytes)",
+    "parameters": [
+     {
+      "name": "file",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "shard file name without .json"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/lexical/forms/{file}.json": {
+   "get": {
+    "operationId": "get_lexical",
+    "summary": "Static JSON layer lexical (622 files, 22172715 bytes)",
+    "parameters": [
+     {
+      "name": "file",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "shard file name without .json"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/lexical/lemmas/{file}.json": {
+   "get": {
+    "operationId": "get_lexical",
+    "summary": "Static JSON layer lexical (622 files, 22172715 bytes)",
+    "parameters": [
+     {
+      "name": "file",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "shard file name without .json"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/lexicons/{file}.json": {
+   "get": {
+    "operationId": "get_lexicons",
+    "summary": "Static JSON layer lexicons (29 files, 24673001 bytes)",
+    "parameters": [
+     {
+      "name": "file",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "shard file name without .json"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/meanings.json": {
+   "get": {
+    "operationId": "get_meanings",
+    "summary": "Static JSON layer meanings (1 files, 371376 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/missing-data/index.json": {
+   "get": {
+    "operationId": "get_missing_data",
+    "summary": "Static JSON layer missing-data (1 files, 22291 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/mobile/index.json": {
+   "get": {
+    "operationId": "get_mobile",
+    "summary": "Static JSON layer mobile (1 files, 10928 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/nlp/index.json": {
+   "get": {
+    "operationId": "get_nlp",
+    "summary": "Static JSON layer nlp (1 files, 8985 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/offline/index.json": {
+   "get": {
+    "operationId": "get_offline",
+    "summary": "Static JSON layer offline (1 files, 36526 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/patterns.json": {
+   "get": {
+    "operationId": "get_patterns",
+    "summary": "Static JSON layer patterns (1 files, 1977735 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/performance/index.json": {
+   "get": {
+    "operationId": "get_performance",
+    "summary": "Static JSON layer performance (1 files, 15926 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/query-builder/index.json": {
+   "get": {
+    "operationId": "get_query_builder",
+    "summary": "Static JSON layer query-builder (1 files, 31480 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/quran.json": {
+   "get": {
+    "operationId": "get_quran",
+    "summary": "Static JSON layer quran (1 files, 1744335 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/regression/index.json": {
+   "get": {
+    "operationId": "get_regression",
+    "summary": "Static JSON layer regression (1 files, 5847 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/research-workspace/index.json": {
+   "get": {
+    "operationId": "get_research_workspace",
+    "summary": "Static JSON layer research-workspace (1 files, 9041 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/root-completeness/{file}.json": {
+   "get": {
+    "operationId": "get_root_completeness",
+    "summary": "Static JSON layer root-completeness (29 files, 735119 bytes)",
+    "parameters": [
+     {
+      "name": "file",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "shard file name without .json"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/root-finder/index.json": {
+   "get": {
+    "operationId": "get_root_finder",
+    "summary": "Static JSON layer root-finder (1 files, 11590 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/roots.json": {
+   "get": {
+    "operationId": "get_roots",
+    "summary": "Static JSON layer roots (1 files, 1213705 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/rtl/index.json": {
+   "get": {
+    "operationId": "get_rtl",
+    "summary": "Static JSON layer rtl (1 files, 8890 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/scalability/index.json": {
+   "get": {
+    "operationId": "get_scalability",
+    "summary": "Static JSON layer scalability (1 files, 18609 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/security/index.json": {
+   "get": {
+    "operationId": "get_security",
+    "summary": "Static JSON layer security (1 files, 6232 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/semantic/{file}.json": {
+   "get": {
+    "operationId": "get_semantic",
+    "summary": "Static JSON layer semantic (29 files, 2623532 bytes)",
+    "parameters": [
+     {
+      "name": "file",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "shard file name without .json"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/sentence-analyzer/index.json": {
+   "get": {
+    "operationId": "get_sentence_analyzer",
+    "summary": "Static JSON layer sentence-analyzer (1 files, 15877 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/syntax/index.json": {
+   "get": {
+    "operationId": "get_syntax",
+    "summary": "Static JSON layer syntax (1 files, 16870 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/system-test/index.json": {
+   "get": {
+    "operationId": "get_system_test",
+    "summary": "Static JSON layer system-test (1 files, 8598 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/ux-ui/index.json": {
+   "get": {
+    "operationId": "get_ux_ui",
+    "summary": "Static JSON layer ux-ui (1 files, 20898 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/verification/index.json": {
+   "get": {
+    "operationId": "get_verification",
+    "summary": "Static JSON layer verification (1 files, 10967 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/versioned-data/index.json": {
+   "get": {
+    "operationId": "get_versioned_data",
+    "summary": "Static JSON layer versioned-data (1 files, 281900 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/weights.json": {
+   "get": {
+    "operationId": "get_weights",
+    "summary": "Static JSON layer weights (1 files, 16609 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/word-finder/index.json": {
+   "get": {
+    "operationId": "get_word_finder",
+    "summary": "Static JSON layer word-finder (1 files, 1620932 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/word-index.json": {
+   "get": {
+    "operationId": "get_word_index",
+    "summary": "Static JSON layer word-index (1 files, 345656 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/zero-result/index.json": {
+   "get": {
+    "operationId": "get_zero_result",
+    "summary": "Static JSON layer zero-result (1 files, 17802 bytes)",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "JSON document",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown path (static hosting)"
+     }
+    }
+   }
+  },
+  "/data/api/index.json": {
+   "get": {
+    "operationId": "get_api_catalog",
+    "summary": "This catalog",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "API catalog JSON"
+     }
+    }
+   }
+  }
+ },
+ "x-arumah": {
+  "authentication": "none-declared",
+  "rateLimits": "none-in-code-declared",
+  "methods": [
+   "GET",
+   "HEAD"
+  ],
+  "writeApi": false
+ }
+}

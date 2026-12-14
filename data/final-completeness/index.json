@@ -1,0 +1,1339 @@
+{
+ "meta": {
+  "phase": 79,
+  "name": "Final Completeness Check",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-14T12:01:11.854Z",
+  "declaration": "فحص اكتمال نهائي: كل متطلب في الماستر بندًا بندًا في جدول Requirement | Implemented | Tested | Verified | Evidence، ولا بند مكتمل بدون الثلاثة. مراحل 0–78 مكتملة بأقسام تقرير وملفات بوابة وقرارات مسجلة؛ Phase 79 منفذة ومختبرة وتحققها ببوابتها؛ Phase 80 لم تبدأ وتشمل الحالة والتقرير النهائيين وبوابة الإصدار. الفجوات المعلنة في Phase 78 محمولة بلا إخفاء. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.",
+  "publishState": {
+   "liveVersion": "v80",
+   "localServiceWorker": "v129",
+   "held": true,
+   "syncEntries": 217,
+   "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
+  },
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "verses": 6236,
+   "quranMismatch": 0,
+   "ktb": 279,
+   "alm": 728,
+   "coveragePct": 98.53,
+   "goldCorrect": 14529,
+   "goldCovered": 14544,
+   "wrong": 12,
+   "override": 0
+  },
+  "requirements": [
+   {
+    "phase": 0,
+    "requirement": "PHASE 0 — SNAPSHOT / BACKUP / SAFETY",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 5813,
+    "gateFiles": [
+     "phase0-backup-gate.json"
+    ],
+    "evidence": "تقرير سطر 5813؛ ملفات بوابة: phase0-backup-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 1,
+    "requirement": "PHASE 1 — FULL PROJECT AUDIT",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 5918,
+    "gateFiles": [
+     "phase1-audit-gate.json"
+    ],
+    "evidence": "تقرير سطر 5918؛ ملفات بوابة: phase1-audit-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 2,
+    "requirement": "PHASE 2 — DATA AUDIT",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 6064,
+    "gateFiles": [
+     "phase2-data-audit-gate.json"
+    ],
+    "evidence": "تقرير سطر 6064؛ ملفات بوابة: phase2-data-audit-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 3,
+    "requirement": "PHASE 3 — COVERAGE STANDARD",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 6221,
+    "gateFiles": [
+     "phase3-coverage-gate.json"
+    ],
+    "evidence": "تقرير سطر 6221؛ ملفات بوابة: phase3-coverage-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 4,
+    "requirement": "PHASE 4 — DATA ARCHITECTURE",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 6370,
+    "gateFiles": [
+     "phase4-data-architecture-gate.json"
+    ],
+    "evidence": "تقرير سطر 6370؛ ملفات بوابة: phase4-data-architecture-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 5,
+    "requirement": "PHASE 5 — SOURCE REGISTRY",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 6492,
+    "gateFiles": [
+     "phase5-source-registry-gate.json"
+    ],
+    "evidence": "تقرير سطر 6492؛ ملفات بوابة: phase5-source-registry-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 6,
+    "requirement": "PHASE 6 — ROOT DISCOVERY ENGINE",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 6595,
+    "gateFiles": [
+     "phase6-root-discovery-gate.json"
+    ],
+    "evidence": "تقرير سطر 6595؛ ملفات بوابة: phase6-root-discovery-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 7,
+    "requirement": "PHASE 7 — ROOT EXPANSION",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 6701,
+    "gateFiles": [
+     "phase7-root-expansion-gate.json"
+    ],
+    "evidence": "تقرير سطر 6701؛ ملفات بوابة: phase7-root-expansion-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 8,
+    "requirement": "PHASE 8 — ROOT PROFILE ENGINE",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 6772,
+    "gateFiles": [
+     "phase8-root-profile-gate.json"
+    ],
+    "evidence": "تقرير سطر 6772؛ ملفات بوابة: phase8-root-profile-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 9,
+    "requirement": "PHASE 9 — LEXICAL DATABASE",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 6885,
+    "gateFiles": [
+     "phase9-lexical-gate.json"
+    ],
+    "evidence": "تقرير سطر 6885؛ ملفات بوابة: phase9-lexical-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 10,
+    "requirement": "PHASE 10 — MORPHOLOGY ENGINE",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 7072,
+    "gateFiles": [
+     "phase10-morphology-gate.json"
+    ],
+    "evidence": "تقرير سطر 7072؛ ملفات بوابة: phase10-morphology-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 11,
+    "requirement": "PHASE 11 — ADVANCED ARABIC MORPHOLOGY",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 7184,
+    "gateFiles": [
+     "phase11-advanced-morphology-gate.json"
+    ],
+    "evidence": "تقرير سطر 7184؛ ملفات بوابة: phase11-advanced-morphology-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 12,
+    "requirement": "PHASE 12 — PATTERN ENGINE",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 7266,
+    "gateFiles": [
+     "phase12-pattern-gate.json"
+    ],
+    "evidence": "تقرير سطر 7266؛ ملفات بوابة: phase12-pattern-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 13,
+    "requirement": "PHASE 13 — MORPHOLOGICAL GENERATOR",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 7400,
+    "gateFiles": [
+     "phase13-generator-gate.json"
+    ],
+    "evidence": "تقرير سطر 7400؛ ملفات بوابة: phase13-generator-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 14,
+    "requirement": "PHASE 14 — DERIVATION ENGINE",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 7515,
+    "gateFiles": [
+     "phase14-derivation-gate.json"
+    ],
+    "evidence": "تقرير سطر 7515؛ ملفات بوابة: phase14-derivation-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 15,
+    "requirement": "PHASE 15 — SEMANTIC ENGINE",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 7642,
+    "gateFiles": [
+     "phase15-semantic-gate.json"
+    ],
+    "evidence": "تقرير سطر 7642؛ ملفات بوابة: phase15-semantic-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 16,
+    "requirement": "PHASE 16 — SEMANTIC EVOLUTION",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 7699,
+    "gateFiles": [
+     "phase16-evolution-gate.json"
+    ],
+    "evidence": "تقرير سطر 7699؛ ملفات بوابة: phase16-evolution-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 17,
+    "requirement": "PHASE 17 — DICTIONARY ENGINE",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 7766,
+    "gateFiles": [
+     "phase17-gate.json"
+    ],
+    "evidence": "تقرير سطر 7766؛ ملفات بوابة: phase17-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 18,
+    "requirement": "PHASE 18 — CROSS DICTIONARY COMPARISON",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 7902,
+    "gateFiles": [
+     "phase18-gate.json"
+    ],
+    "evidence": "تقرير سطر 7902؛ ملفات بوابة: phase18-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 19,
+    "requirement": "PHASE 19 — EVIDENCE ENGINE",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 8006,
+    "gateFiles": [
+     "phase19-gate.json"
+    ],
+    "evidence": "تقرير سطر 8006؛ ملفات بوابة: phase19-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 20,
+    "requirement": "PHASE 20 — CORPUS ENGINE",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 8147,
+    "gateFiles": [
+     "phase20-gate.json"
+    ],
+    "evidence": "تقرير سطر 8147؛ ملفات بوابة: phase20-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 21,
+    "requirement": "PHASE 21 — CLASSICAL TEXT ENGINE",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 8346,
+    "gateFiles": [
+     "phase21-gate.json"
+    ],
+    "evidence": "تقرير سطر 8346؛ ملفات بوابة: phase21-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 22,
+    "requirement": "PHASE 22 — QURAN / HADITH VERIFICATION",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 8468,
+    "gateFiles": [],
+    "evidence": "تقرير سطر 8468؛ ملفات بوابة: قسم التقرير؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 23,
+    "requirement": "PHASE 23 — NLP ENGINE",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 8565,
+    "gateFiles": [
+     "phase23-gate.json"
+    ],
+    "evidence": "تقرير سطر 8565؛ ملفات بوابة: phase23-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 24,
+    "requirement": "PHASE 24 — SYNTAX / NAHW",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 8598,
+    "gateFiles": [
+     "phase24-gate.json"
+    ],
+    "evidence": "تقرير سطر 8598؛ ملفات بوابة: phase24-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 25,
+    "requirement": "PHASE 25 — DIACRITIZATION",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 8685,
+    "gateFiles": [
+     "phase25-gate.json"
+    ],
+    "evidence": "تقرير سطر 8685؛ ملفات بوابة: phase25-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 26,
+    "requirement": "PHASE 26 — SENTENCE ANALYZER",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 8768,
+    "gateFiles": [
+     "phase26-gate.json"
+    ],
+    "evidence": "تقرير سطر 8768؛ ملفات بوابة: phase26-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 27,
+    "requirement": "PHASE 27 — ROOT FINDER",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 8853,
+    "gateFiles": [
+     "phase27-gate.json"
+    ],
+    "evidence": "تقرير سطر 8853؛ ملفات بوابة: phase27-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 28,
+    "requirement": "PHASE 28 — WORD FINDER",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 8943,
+    "gateFiles": [
+     "phase28-gate.json"
+    ],
+    "evidence": "تقرير سطر 8943؛ ملفات بوابة: phase28-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 29,
+    "requirement": "PHASE 29 — ADVANCED SEARCH",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 9029,
+    "gateFiles": [
+     "phase29-gate.json"
+    ],
+    "evidence": "تقرير سطر 9029؛ ملفات بوابة: phase29-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 30,
+    "requirement": "PHASE 30 — QUERY BUILDER",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 9203,
+    "gateFiles": [
+     "phase30-gate.json"
+    ],
+    "evidence": "تقرير سطر 9203؛ ملفات بوابة: phase30-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 31,
+    "requirement": "PHASE 31 — ZERO RESULT ENGINE",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 9316,
+    "gateFiles": [
+     "phase31-gate.json"
+    ],
+    "evidence": "تقرير سطر 9316؛ ملفات بوابة: phase31-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 32,
+    "requirement": "PHASE 32 — KNOWLEDGE GRAPH",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 9434,
+    "gateFiles": [
+     "phase32-gate.json"
+    ],
+    "evidence": "تقرير سطر 9434؛ ملفات بوابة: phase32-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 33,
+    "requirement": "PHASE 33 — RESEARCH WORKSPACE",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 9655,
+    "gateFiles": [
+     "phase33-gate.json"
+    ],
+    "evidence": "تقرير سطر 9655؛ ملفات بوابة: phase33-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 34,
+    "requirement": "PHASE 34 — ACADEMIC EXPORT",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 9848,
+    "gateFiles": [
+     "phase34-gate.json"
+    ],
+    "evidence": "تقرير سطر 9848؛ ملفات بوابة: phase34-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 35,
+    "requirement": "PHASE 35 — AI GROUNDED ASSISTANT",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 9902,
+    "gateFiles": [
+     "phase35-gate.json"
+    ],
+    "evidence": "تقرير سطر 9902؛ ملفات بوابة: phase35-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 36,
+    "requirement": "PHASE 36 — AI ANTI-HALLUCINATION",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 9978,
+    "gateFiles": [
+     "phase36-gate.json"
+    ],
+    "evidence": "تقرير سطر 9978؛ ملفات بوابة: phase36-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 37,
+    "requirement": "PHASE 37 — ROOT COMPLETENESS",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 10073,
+    "gateFiles": [
+     "phase37-gate.json"
+    ],
+    "evidence": "تقرير سطر 10073؛ ملفات بوابة: phase37-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 38,
+    "requirement": "PHASE 38 — DATA QUALITY",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 10197,
+    "gateFiles": [
+     "phase38-gate.json"
+    ],
+    "evidence": "تقرير سطر 10197؛ ملفات بوابة: phase38-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 39,
+    "requirement": "PHASE 39 — HUMAN REVIEW",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 10291,
+    "gateFiles": [
+     "phase39-gate.json"
+    ],
+    "evidence": "تقرير سطر 10291؛ ملفات بوابة: phase39-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 40,
+    "requirement": "PHASE 40 — CONFLICT ENGINE",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 10360,
+    "gateFiles": [
+     "phase40-gate.json"
+    ],
+    "evidence": "تقرير سطر 10360؛ ملفات بوابة: phase40-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 41,
+    "requirement": "PHASE 41 — MISSING DATA CENTER",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 10430,
+    "gateFiles": [
+     "phase41-gate.json"
+    ],
+    "evidence": "تقرير سطر 10430؛ ملفات بوابة: phase41-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 42,
+    "requirement": "PHASE 42 — VERSIONED DATA",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 10522,
+    "gateFiles": [
+     "phase42-gate.json"
+    ],
+    "evidence": "تقرير سطر 10522؛ ملفات بوابة: phase42-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 43,
+    "requirement": "PHASE 43 — DATA LINEAGE",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 10628,
+    "gateFiles": [
+     "phase43-gate.json"
+    ],
+    "evidence": "تقرير سطر 10628؛ ملفات بوابة: phase43-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 44,
+    "requirement": "PHASE 44 — ADMIN CENTER",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 10738,
+    "gateFiles": [
+     "phase44-gate.json"
+    ],
+    "evidence": "تقرير سطر 10738؛ ملفات بوابة: phase44-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 45,
+    "requirement": "PHASE 45 — IMPORT ENGINE",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 10824,
+    "gateFiles": [
+     "phase45-gate.json"
+    ],
+    "evidence": "تقرير سطر 10824؛ ملفات بوابة: phase45-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 46,
+    "requirement": "PHASE 46 — DATA REPAIR ENGINE",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 10905,
+    "gateFiles": [
+     "phase46-gate.json"
+    ],
+    "evidence": "تقرير سطر 10905؛ ملفات بوابة: phase46-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 47,
+    "requirement": "PHASE 47 — BACKUP / RESTORE",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 10993,
+    "gateFiles": [
+     "phase47-gate.json"
+    ],
+    "evidence": "تقرير سطر 10993؛ ملفات بوابة: phase47-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 48,
+    "requirement": "PHASE 48 — DASHBOARD",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 11086,
+    "gateFiles": [
+     "phase48-gate.json"
+    ],
+    "evidence": "تقرير سطر 11086؛ ملفات بوابة: phase48-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 49,
+    "requirement": "PHASE 49 — ANALYTICS",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 11189,
+    "gateFiles": [
+     "phase49-gate.json"
+    ],
+    "evidence": "تقرير سطر 11189؛ ملفات بوابة: phase49-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 50,
+    "requirement": "PHASE 50 — UX/UI",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 11296,
+    "gateFiles": [
+     "phase50-gate.json"
+    ],
+    "evidence": "تقرير سطر 11296؛ ملفات بوابة: phase50-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 51,
+    "requirement": "PHASE 51 — DESIGN SYSTEM",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 11377,
+    "gateFiles": [
+     "phase51-gate.json"
+    ],
+    "evidence": "تقرير سطر 11377؛ ملفات بوابة: phase51-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 52,
+    "requirement": "PHASE 52 — RTL",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 11448,
+    "gateFiles": [
+     "phase52-gate.json"
+    ],
+    "evidence": "تقرير سطر 11448؛ ملفات بوابة: phase52-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 53,
+    "requirement": "PHASE 53 — MOBILE",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 11533,
+    "gateFiles": [
+     "phase53-gate.json"
+    ],
+    "evidence": "تقرير سطر 11533؛ ملفات بوابة: phase53-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 54,
+    "requirement": "PHASE 54 — ACCESSIBILITY",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 11619,
+    "gateFiles": [
+     "phase54-gate.json"
+    ],
+    "evidence": "تقرير سطر 11619؛ ملفات بوابة: phase54-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 55,
+    "requirement": "PHASE 55 — PERFORMANCE",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 11748,
+    "gateFiles": [
+     "phase55-gate.json"
+    ],
+    "evidence": "تقرير سطر 11748؛ ملفات بوابة: phase55-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 56,
+    "requirement": "PHASE 56 — SCALABILITY",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 11851,
+    "gateFiles": [
+     "phase56-gate.json"
+    ],
+    "evidence": "تقرير سطر 11851؛ ملفات بوابة: phase56-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 57,
+    "requirement": "PHASE 57 — SECURITY",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 11965,
+    "gateFiles": [
+     "phase57-gate.json"
+    ],
+    "evidence": "تقرير سطر 11965؛ ملفات بوابة: phase57-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 58,
+    "requirement": "PHASE 58 — API",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 12064,
+    "gateFiles": [
+     "phase58-gate.json"
+    ],
+    "evidence": "تقرير سطر 12064؛ ملفات بوابة: phase58-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 59,
+    "requirement": "PHASE 59 — OFFLINE",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 12222,
+    "gateFiles": [
+     "phase59-gate.json"
+    ],
+    "evidence": "تقرير سطر 12222؛ ملفات بوابة: phase59-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 60,
+    "requirement": "PHASE 60 — BENCHMARK",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 12424,
+    "gateFiles": [
+     "phase60-gate.json"
+    ],
+    "evidence": "تقرير سطر 12424؛ ملفات بوابة: phase60-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 61,
+    "requirement": "PHASE 61 — BENCHMARK DATASET",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 12646,
+    "gateFiles": [
+     "phase61-gate.json"
+    ],
+    "evidence": "تقرير سطر 12646؛ ملفات بوابة: phase61-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 62,
+    "requirement": "PHASE 62 — ADVERSARIAL TESTING",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 12860,
+    "gateFiles": [
+     "phase62-gate.json"
+    ],
+    "evidence": "تقرير سطر 12860؛ ملفات بوابة: phase62-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 63,
+    "requirement": "PHASE 63 — AUTOMATED TESTING",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 13079,
+    "gateFiles": [
+     "phase63-gate.json"
+    ],
+    "evidence": "تقرير سطر 13079؛ ملفات بوابة: phase63-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 64,
+    "requirement": "PHASE 64 — REGRESSION TESTING",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 13299,
+    "gateFiles": [
+     "phase64-gate.json"
+    ],
+    "evidence": "تقرير سطر 13299؛ ملفات بوابة: phase64-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 65,
+    "requirement": "PHASE 65 — FULL SYSTEM TEST",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 13536,
+    "gateFiles": [
+     "phase65-gate.json"
+    ],
+    "evidence": "تقرير سطر 13536؛ ملفات بوابة: phase65-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 66,
+    "requirement": "PHASE 66 — FINAL DATA REBUILD",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 13771,
+    "gateFiles": [
+     "phase66-gate.json"
+    ],
+    "evidence": "تقرير سطر 13771؛ ملفات بوابة: phase66-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 67,
+    "requirement": "PHASE 67 — FINAL ROOT AUDIT",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 14004,
+    "gateFiles": [
+     "phase67-gate.json"
+    ],
+    "evidence": "تقرير سطر 14004؛ ملفات بوابة: phase67-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 68,
+    "requirement": "PHASE 68 — FINAL CODE AUDIT",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 14233,
+    "gateFiles": [
+     "phase68-gate.json"
+    ],
+    "evidence": "تقرير سطر 14233؛ ملفات بوابة: phase68-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 69,
+    "requirement": "PHASE 69 — CODE CLEANUP",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 14471,
+    "gateFiles": [
+     "phase69-gate.json"
+    ],
+    "evidence": "تقرير سطر 14471؛ ملفات بوابة: phase69-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 70,
+    "requirement": "PHASE 70 — DOCUMENTATION",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 14737,
+    "gateFiles": [
+     "phase70-gate.json"
+    ],
+    "evidence": "تقرير سطر 14737؛ ملفات بوابة: phase70-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 71,
+    "requirement": "PHASE 71 — FINAL SECURITY CHECK",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 15000,
+    "gateFiles": [
+     "phase71-gate.json"
+    ],
+    "evidence": "تقرير سطر 15000؛ ملفات بوابة: phase71-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 72,
+    "requirement": "PHASE 72 — FINAL PERFORMANCE CHECK",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 15271,
+    "gateFiles": [
+     "phase72-gate.json"
+    ],
+    "evidence": "تقرير سطر 15271؛ ملفات بوابة: phase72-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 73,
+    "requirement": "PHASE 73 — FINAL UX CHECK",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 15572,
+    "gateFiles": [
+     "phase73-gate.json"
+    ],
+    "evidence": "تقرير سطر 15572؛ ملفات بوابة: phase73-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 74,
+    "requirement": "PHASE 74 — FINAL SCIENTIFIC CHECK",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 15847,
+    "gateFiles": [
+     "phase74-gate.json"
+    ],
+    "evidence": "تقرير سطر 15847؛ ملفات بوابة: phase74-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 75,
+    "requirement": "PHASE 75 — FINAL AI CHECK",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 16127,
+    "gateFiles": [
+     "phase75-gate.json"
+    ],
+    "evidence": "تقرير سطر 16127؛ ملفات بوابة: phase75-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 76,
+    "requirement": "PHASE 76 — FINAL BENCHMARK",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 16406,
+    "gateFiles": [
+     "phase76-gate.json"
+    ],
+    "evidence": "تقرير سطر 16406؛ ملفات بوابة: phase76-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 77,
+    "requirement": "PHASE 77 — FINAL FULL REGRESSION",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 16690,
+    "gateFiles": [
+     "phase77-gate.json"
+    ],
+    "evidence": "تقرير سطر 16690؛ ملفات بوابة: phase77-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 78,
+    "requirement": "PHASE 78 — FINAL GAP ANALYSIS",
+    "implemented": true,
+    "tested": true,
+    "verified": true,
+    "decision": "PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "reportLine": 16976,
+    "gateFiles": [
+     "phase78-gate.json"
+    ],
+    "evidence": "تقرير سطر 16976؛ ملفات بوابة: phase78-gate.json؛ القرار: PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS",
+    "status": "complete"
+   },
+   {
+    "phase": 79,
+    "requirement": "PHASE 79 — FINAL COMPLETENESS CHECK",
+    "implemented": true,
+    "tested": true,
+    "verified": false,
+    "decision": null,
+    "reportLine": null,
+    "gateFiles": [],
+    "evidence": "هذه الطبقة واختبار test-final-completeness والمشغّل الكامل؛ التحقق ببوابة Phase 79 بعد التشغيل",
+    "status": "implemented-tested-pending-gate"
+   },
+   {
+    "phase": 80,
+    "requirement": "PHASE 80 — FINAL GATE",
+    "implemented": false,
+    "tested": false,
+    "verified": false,
+    "decision": null,
+    "reportLine": null,
+    "gateFiles": [],
+    "evidence": "لم تبدأ؛ تشمل FINAL STATUS وFINAL REPORT في الماستر، وبوابة الإصدار بتحقق صاحب العمل وأمره بالنشر",
+    "status": "not-started"
+   }
+  ],
+  "rows": [
+   {
+    "id": "master-phases",
+    "label": "متطلبات الماستر مرحلة مرحلة",
+    "count": 81,
+    "pass": true,
+    "evidence": "الماستر 81 مرحلة (0–80) كلها في الجدول بعناوينها من نصه نفسه؛ قسما FINAL STATUS وFINAL REPORT محسوبان في نطاق Phase 80 — لا بند خارج الجدول"
+   },
+   {
+    "id": "complete-0-78",
+    "label": "مراحل 0–78 منفذة ومختبرة وموثقة",
+    "count": 79,
+    "pass": true,
+    "evidence": "79 مرحلة (0–78) لكلٍّ قسم تقرير بسطره وملفات بوابة وقرار PASS أو PASS WITH DOCUMENTED NON-BLOCKING LIMITATIONS مسجل — مكتملة بالثلاثة: Implemented + Tested + Verified"
+   },
+   {
+    "id": "pending-honest",
+    "label": "الباقي معلن بلا ادعاء اكتمال",
+    "count": 2,
+    "pass": true,
+    "evidence": "Phase 79 منفذة ومختبرة وتحققها ببوابتها بعد التشغيل الكامل؛ Phase 80 لم تبدأ — لا بند يُعتبر مكتملًا قبل تحققه"
+   },
+   {
+    "id": "gaps-carried",
+    "label": "فجوات Phase 78 محمولة بلا إخفاء",
+    "count": 24,
+    "pass": true,
+    "evidence": "فجوات مصنفة 24 (P0 بوابة إصدار وحدها الحرجة، عيوب حرجة 0) ومملوء بلا مصدر 0 — الاكتمال لا يعني غياب الفجوات المعلنة"
+   },
+   {
+    "id": "gold",
+    "label": "gold والتغطية بلا تراجع",
+    "count": 14529,
+    "pass": true,
+    "evidence": "gold 14529/14544 وخاطئ 12/27 وتجاوز 0/0 والتغطية 98.53%"
+   },
+   {
+    "id": "quran-controls",
+    "label": "المصحف حرفي والضوابط",
+    "count": 6236,
+    "pass": true,
+    "evidence": "مصحف حرفي 6,236/6,236 وك-ت-ب 279 وع-ل-م 728؛ س-أ-ل بنص صاحب العمل بلا مساس؛ كتاب←ك-ت-ب ويبكون←ب-ك-و وكمبيوتر غائب ومنا←م-ن-ن"
+   },
+   {
+    "id": "reachability",
+    "label": "قابلية الوصول والواجهة",
+    "count": 64,
+    "pass": true,
+    "evidence": "تنقل 58 زرًا بمجموعات 2/9/6/4/7/30 وعروض 64 ومعرّفات 767 بتكرار 0 وطبقات بيانات 70 وأجنحة 78؛ سجل كسول لا يُجلب عند الرئيسية ولا يُحفظ مسبقًا وعرضه بـtextContent فقط"
+   },
+   {
+    "id": "fixes",
+    "label": "إصلاحات مطبقة",
+    "count": 0,
+    "pass": true,
+    "evidence": "المرحلة فحص اكتمال وجدول متطلبات؛ لا تغيير بيانات ولا سلوك — الإصلاحات المطبقة 0"
+   }
+  ],
+  "markers": {
+   "salVerbatim": true,
+   "swV128": true,
+   "registryLazyFetch": true,
+   "registryNotPrecached": true,
+   "textContentOnly": true,
+   "gapRecordMatches": true
+  },
+  "summary": {
+   "areas": 8,
+   "passed": 8,
+   "failed": 0,
+   "fixes": 0,
+   "requirements": 81,
+   "complete": 79,
+   "pending": 2,
+   "masterPhases": 81,
+   "masterLines": 2359,
+   "reportLines": 17667,
+   "navButtons": 58,
+   "navGroups": 6,
+   "groupCounts": [
+    2,
+    9,
+    6,
+    4,
+    7,
+    30
+   ],
+   "views": 64,
+   "ids": 767,
+   "duplicateIds": 0,
+   "dataLayers": 70,
+   "suites": 78,
+   "runnerJobs": 80
+  },
+  "reachability": {
+   "views": 64,
+   "viewIds": [
+    "rootView",
+    "wordView",
+    "browseView",
+    "letterView",
+    "compareView",
+    "analyzerView",
+    "sentenceView",
+    "corpusView",
+    "classicalView",
+    "verificationView",
+    "nlpView",
+    "syntaxView",
+    "diacView",
+    "sentAnView",
+    "rootFinderView",
+    "wordFinderView",
+    "advancedSearchView",
+    "queryBuilderView",
+    "zeroResultView",
+    "knowledgeGraphView",
+    "workspaceView",
+    "academicExportView",
+    "assistantView",
+    "antiHallucinationView",
+    "rootCompletenessView",
+    "dataQualityView",
+    "humanReviewView",
+    "conflictView",
+    "missingDataView",
+    "versionedDataView",
+    "dataLineageView",
+    "adminCenterView",
+    "importView",
+    "dataRepairView",
+    "backupRestoreView",
+    "dashboardView",
+    "offlineView",
+    "benchmarkView",
+    "benchmarkDatasetView",
+    "adversarialView",
+    "automatedTestingView",
+    "regressionView",
+    "systemTestView",
+    "finalRebuildView",
+    "finalRootAuditView",
+    "finalCodeAuditView",
+    "codeCleanupView",
+    "documentationView",
+    "finalSecurityView",
+    "finalPerformanceView",
+    "finalUxView",
+    "finalScientificView",
+    "finalAiView",
+    "finalBenchmarkView",
+    "finalRegressionView",
+    "finalGapView",
+    "finalCompletenessView",
+    "finalGateView",
+    "analyticsView",
+    "weightsView",
+    "docsView",
+    "aboutView",
+    "sourcesView",
+    "methodologyView"
+   ],
+   "navButtons": 58,
+   "dataLayers": 70
+  },
+  "limits": [
+   "الدليل أقسام التقرير وملفات البوابة والقرارات المسجلة، لا حكم خارجي جديد",
+   "Phase 79 تحققها ببوابتها بعد التشغيل الكامل، وPhase 80 لم تبدأ",
+   "الاكتمال بالثلاثة لا يلغي فجوات Phase 78 المعلنة ولا بوابة الإصدار",
+   "الفحص البصري واللمسي على هاتف صاحب العمل بعد تحققه والنشر"
+  ],
+  "sources": [
+   "data/final-gap-analysis/index.json",
+   "data/roots.json",
+   "data/quran.json",
+   "data/lexical/index.json",
+   "data/analyzer-coverage.json",
+   "data/meanings.json",
+   "data/word-index.json"
+  ]
+ }
+}

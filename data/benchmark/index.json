@@ -1,0 +1,374 @@
+{
+ "meta": {
+  "phase": 60,
+  "name": "Benchmark",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-14T11:58:59.640Z",
+  "declaration": "مقارنة مرجعية صادقة: قيم أرومة مقيسة من بياناتها، وكل مرجع خارجي «غير مقيس» بلا رقم مخترع حتى يدخل بمصدر وطريقة موثقين؛ قياسات الأداء من Node على هذا الجهاز لا من هاتف، والوسيط أساس الحكم على الميزانية.",
+  "publishState": {
+   "liveVersion": "v80",
+   "localServiceWorker": "v109",
+   "held": true,
+   "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127",
+   "syncEntries": 217,
+   "note": "محلي فقط بلا نشر حتى تحقق المستخدم صباحًا"
+  },
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "verses": 6236,
+   "quranMismatch": 0,
+   "ktb": 279,
+   "alm": 728,
+   "coveragePct": 98.53,
+   "goldCorrect": 14529,
+   "goldCovered": 14544,
+   "wrong": 12,
+   "override": 0
+  },
+  "summary": {
+   "dimensions": 9,
+   "externalMeasured": 0,
+   "benchmarks": 8,
+   "budgetFailures": 0,
+   "homepageBytes": 1688975,
+   "navButtons": 60,
+   "views": 52,
+   "fetchedOnHomepage": false,
+   "precached": false
+  },
+  "dimensions": [
+   {
+    "id": "root-coverage",
+    "label": "تغطية الجذور",
+    "arumah": {
+     "roots": 9281,
+     "records": 30194,
+     "quranicRootsLinked": 1624,
+     "complete4": 317,
+     "bare": 12,
+     "completenessAverage": 37.24
+    },
+    "reference": {
+     "classes": [
+      "معاجم جذور مطبوعة",
+      "قوائم جذور رقمية"
+     ],
+     "status": "not-measured-external",
+     "value": null,
+     "reason": "لا قياس خارجي موثق مرخّص على القرص؛ لا رقم منقول بلا مصدر وطريقة"
+    }
+   },
+   {
+    "id": "search",
+    "label": "البحث",
+    "arumah": {
+     "coveragePct": 98.53,
+     "goldCorrect": 14529,
+     "goldCovered": 14544,
+     "wordIndexEntries": 13988,
+     "surfaces": [
+      "رئيسية",
+      "جملة",
+      "متقدم",
+      "منشئ استعلامات",
+      "باحث جذور",
+      "باحث كلمات",
+      "صفر نتائج"
+     ]
+    },
+    "reference": {
+     "classes": [
+      "محركات بحث معجمية",
+      "مدونات محللة صرفيًا"
+     ],
+     "status": "not-measured-external",
+     "value": null,
+     "reason": "لا قياس خارجي موثق مرخّص على القرص؛ لا رقم منقول بلا مصدر وطريقة"
+    }
+   },
+   {
+    "id": "morphology",
+    "label": "الصرف",
+    "arumah": {
+     "patterns": 41,
+     "lemmas": 4284,
+     "forms": 16629,
+     "goldWrong": 12,
+     "goldWrongTokens": 27,
+     "override": 0
+    },
+    "reference": {
+     "classes": [
+      "محللات صرفية عربية",
+      "قواعد أوزان مرجعية"
+     ],
+     "status": "not-measured-external",
+     "value": null,
+     "reason": "لا قياس خارجي موثق مرخّص على القرص؛ لا رقم منقول بلا مصدر وطريقة"
+    }
+   },
+   {
+    "id": "dictionary-depth",
+    "label": "عمق المعاجم",
+    "arumah": {
+     "books": 9,
+     "entries": 34799,
+     "rootsWithEntries": 9269,
+     "definitionsExtracted": 5120,
+     "truncatedExcerpts": 21726,
+     "editionKnown": 0,
+     "pageKnown": 0
+    },
+    "reference": {
+     "classes": [
+      "المعاجم التسعة نفسها كاملة",
+      "منصات معجمية رقمية"
+     ],
+     "status": "not-measured-external",
+     "value": null,
+     "reason": "لا قياس خارجي موثق مرخّص على القرص؛ لا رقم منقول بلا مصدر وطريقة"
+    }
+   },
+   {
+    "id": "semantic-tools",
+    "label": "الأدوات الدلالية",
+    "arumah": {
+     "senses": 407,
+     "rootsWithSenses": 317,
+     "fieldAssignments": 214,
+     "meaningsRoots": 317
+    },
+    "reference": {
+     "classes": [
+      "شبكات دلالية عربية",
+      "معاجم مترادفات"
+     ],
+     "status": "not-measured-external",
+     "value": null,
+     "reason": "لا قياس خارجي موثق مرخّص على القرص؛ لا رقم منقول بلا مصدر وطريقة"
+    }
+   },
+   {
+    "id": "research-tools",
+    "label": "أدوات البحث العلمي",
+    "arumah": {
+     "evidence": 82427,
+     "verses": 6236,
+     "tools": [
+      "مدونات",
+      "رسم معرفي",
+      "مساحة بحث",
+      "تصدير أكاديمي",
+      "مساعد مؤسس",
+      "مقارنة معاجم",
+      "تطور معنى"
+     ]
+    },
+    "reference": {
+     "classes": [
+      "منصات نصوص كلاسيكية",
+      "أدوات مدونات عربية"
+     ],
+     "status": "not-measured-external",
+     "value": null,
+     "reason": "لا قياس خارجي موثق مرخّص على القرص؛ لا رقم منقول بلا مصدر وطريقة"
+    }
+   },
+   {
+    "id": "ux",
+    "label": "تجربة الاستخدام",
+    "arumah": {
+     "navButtons": 60,
+     "views": 52,
+     "homepageBytes": 1688975,
+     "rtl": true,
+     "darkMode": true,
+     "mobileFirst": true
+    },
+    "reference": {
+     "classes": [
+      "منصات معجمية عربية حديثة"
+     ],
+     "status": "not-measured-external",
+     "value": null,
+     "reason": "لا قياس خارجي موثق مرخّص على القرص؛ لا رقم منقول بلا مصدر وطريقة"
+    }
+   },
+   {
+    "id": "performance",
+    "label": "الأداء",
+    "arumah": {
+     "benchmarks": 8,
+     "budgetFailures": 0,
+     "performanceBudgets": 10,
+     "performanceBudgetFailures": 0
+    },
+    "reference": {
+     "classes": [
+      "مواقع ثابتة مماثلة الحجم"
+     ],
+     "status": "not-measured-external",
+     "value": null,
+     "reason": "لا قياس خارجي موثق مرخّص على القرص؛ لا رقم منقول بلا مصدر وطريقة"
+    }
+   },
+   {
+    "id": "data-transparency",
+    "label": "شفافية البيانات",
+    "arumah": {
+     "qualityScore": 84.78,
+     "criticalViolations": 0,
+     "lineageChains": 41,
+     "lineageGapStages": 18,
+     "hadithRecords": 0,
+     "poetryRecords": 0,
+     "proseRecords": 0,
+     "inscriptionRecords": 0
+    },
+    "reference": {
+     "classes": [
+      "مجموعات بيانات مفتوحة موثقة المصدر"
+     ],
+     "status": "not-measured-external",
+     "value": null,
+     "reason": "لا قياس خارجي موثق مرخّص على القرص؛ لا رقم منقول بلا مصدر وطريقة"
+    }
+   }
+  ],
+  "benchmarks": [
+   {
+    "id": "roots-parse",
+    "label": "تحليل roots.json كاملًا",
+    "iterations": 30,
+    "resultCount": 9281,
+    "medianMs": 10.6,
+    "p95Ms": 12.13,
+    "minMs": 8.79,
+    "budgetMs": 150,
+    "regressionThresholdMs": 150,
+    "pass": true,
+    "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
+   },
+   {
+    "id": "root-search-scan",
+    "label": "مسح بحث جذور بجزء نصي",
+    "iterations": 100,
+    "resultCount": 1,
+    "medianMs": 0.32,
+    "p95Ms": 0.4,
+    "minMs": 0.3,
+    "budgetMs": 50,
+    "regressionThresholdMs": 50,
+    "pass": true,
+    "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
+   },
+   {
+    "id": "word-index-lookup",
+    "label": "بحث كلمة في فهرس الكلمات",
+    "iterations": 200,
+    "resultCount": 1,
+    "medianMs": 0,
+    "p95Ms": 0,
+    "minMs": 0,
+    "budgetMs": 5,
+    "regressionThresholdMs": 5,
+    "pass": true,
+    "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
+   },
+   {
+    "id": "word-finder-filter",
+    "label": "ترشيح سجلات باحث الكلمات",
+    "iterations": 50,
+    "resultCount": 20913,
+    "medianMs": 0.48,
+    "p95Ms": 0.62,
+    "minMs": 0.45,
+    "budgetMs": 150,
+    "regressionThresholdMs": 150,
+    "pass": true,
+    "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
+   },
+   {
+    "id": "advanced-shard-parse",
+    "label": "تحليل شريحة بحث متقدم",
+    "iterations": 30,
+    "resultCount": 2,
+    "medianMs": 0.84,
+    "p95Ms": 1.07,
+    "minMs": 0.81,
+    "budgetMs": 300,
+    "regressionThresholdMs": 300,
+    "pass": true,
+    "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
+   },
+   {
+    "id": "graph-shard-parse",
+    "label": "تحليل شريحة رسم معرفي",
+    "iterations": 30,
+    "resultCount": 2,
+    "medianMs": 1.65,
+    "p95Ms": 1.93,
+    "minMs": 1.59,
+    "budgetMs": 300,
+    "regressionThresholdMs": 300,
+    "pass": true,
+    "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
+   },
+   {
+    "id": "quran-verse-lookup",
+    "label": "جلب آية وروابط جذر",
+    "iterations": 200,
+    "resultCount": 279,
+    "medianMs": 0,
+    "p95Ms": 0,
+    "minMs": 0,
+    "budgetMs": 5,
+    "regressionThresholdMs": 5,
+    "pass": true,
+    "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
+   },
+   {
+    "id": "export-stringify",
+    "label": "تصدير الجذور JSON",
+    "iterations": 30,
+    "resultCount": 1039321,
+    "medianMs": 5.78,
+    "p95Ms": 7.61,
+    "minMs": 5.69,
+    "budgetMs": 300,
+    "regressionThresholdMs": 300,
+    "pass": true,
+    "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
+   }
+  ],
+  "regressionRule": "تراجع معلن إن تجاوز وسيط أي قياس ميزانيته في إعادة قياس على الجهاز نفسه؛ التوقيتات تختلف بالجهاز فلا تُقارن بين أجهزة بلا إعادة خط أساس.",
+  "limitations": [
+   "لا مقارنة عددية مع مرجع خارجي حتى يتوفر قياس موثق المصدر والطريقة والرخصة.",
+   "قياسات Node لا تمثل هاتف المستخدم؛ الفحص البصري والأداء الحقيقي على هاتفه.",
+   "مقتطفات المعاجم أفضل-4 ومقتطعة، فعمق المعاجم دون النصوص الكاملة.",
+   "حديث وشعر ونثر ونقش صفر صريح بلا مصدر موثق مرخّص."
+  ],
+  "entryCriteria": [
+   "مرجع خارجي يدخل برقم ومصدر وطريقة قياس وتاريخ ورخصة موثقة.",
+   "إعادة قياس الأداء على الجهاز نفسه قبل الحكم على تراجع.",
+   "لا ترتيب «الأفضل» بلا قياسات خارجية موثقة لكل الأبعاد."
+  ],
+  "sources": [
+   "data/roots.json",
+   "data/quran.json",
+   "data/lexical/index.json",
+   "data/analyzer-coverage.json",
+   "data/dictionary/index.json",
+   "data/semantic/index.json",
+   "data/root-completeness/index.json",
+   "data/data-quality/index.json",
+   "data/data-lineage/index.json",
+   "data/performance/index.json",
+   "data/word-index.json",
+   "data/word-finder/index.json",
+   "data/advanced-search/",
+   "data/knowledge-graph/"
+  ]
+ }
+}

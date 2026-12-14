@@ -1,0 +1,577 @@
+{
+ "meta": {
+  "phase": 54,
+  "name": "Accessibility",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-14T11:58:56.396Z",
+  "declaration": "تدقيق إمكانية وصول بنيوي ومقيس: لوحة مفاتيح وقارئ شاشة وتركيز وتباين WCAG من الرموز وتكبير خط وحركة مخفضة وHTML دلالي، بإصلاح المثبت فقط وبلا تغيير منطق أو بيانات.",
+  "method": "بناء حتمي من index.html: حساب تباين 38 زوج رموز بمعادلة WCAG النسبية، وفحص تسميات الضوابط الثابتة (label for/تغليف/aria) وأسماء الأزرار والمعرّفات ومراجع aria-labelledby والمعالم والعناوين وtabindex وعلامات التركيز والحركة؛ أي زوج تحت 4.5:1 أو ضابط بلا تسمية يوقف البناء.",
+  "publishState": {
+   "liveVersion": "v80",
+   "localServiceWorker": "v103",
+   "held": true,
+   "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127",
+   "syncEntries": 217,
+   "note": "محلي فقط بلا نشر حتى تحقق المستخدم صباحًا"
+  },
+  "summary": {
+   "surfaces": 7,
+   "controls": 136,
+   "unlabeled": 0,
+   "buttons": 225,
+   "unnamedButtons": 0,
+   "contrastPairs": 38,
+   "contrastFailures": 0,
+   "minContrast": 4.55,
+   "minFocusContrast": 8.74,
+   "ariaLive": 116,
+   "headingsH1": 1,
+   "landmarkNav": 2,
+   "positiveTabindex": 0,
+   "homepageBytes": 1688975,
+   "newNavButtons": 0,
+   "fetchedOnHomepage": false,
+   "precached": false
+  },
+  "markers": {
+   "langDir": true,
+   "skipLink": true,
+   "mainTarget": true,
+   "semanticNav": true,
+   "footerNav": true,
+   "searchLandmark": true,
+   "focusVisible": true,
+   "focusRing35": true,
+   "forcedColors": true,
+   "reducedMotion": true,
+   "fontScale": true,
+   "tableScope": true,
+   "mutedFixed": true
+  },
+  "inventoryA11y": {
+   "controls": 136,
+   "inputs": 72,
+   "selects": 50,
+   "textareas": 14,
+   "unlabeled": 0,
+   "buttons": 225,
+   "unnamedButtons": 0,
+   "ids": 767,
+   "duplicateIds": 0,
+   "missingLabelledByRefs": 0,
+   "headings": {
+    "h1": 1,
+    "h2": 70,
+    "h3": 63
+   },
+   "landmarks": {
+    "main": 1,
+    "nav": 2,
+    "footer": 1,
+    "search": 1,
+    "sections": 65,
+    "articles": 6
+   },
+   "aria": {
+    "label": 117,
+    "live": 116,
+    "expanded": 4,
+    "pressed": 6,
+    "labelledby": 66,
+    "hidden": 127,
+    "dynamicLabel": 17
+   },
+   "keyboard": {
+    "nativeButtons": 225,
+    "nativeControls": 136,
+    "keydownHandlers": 9,
+    "escapeHandlers": 6,
+    "focusCalls": 4,
+    "tabindexValues": [
+     -1
+    ],
+    "positiveTabindex": 0
+   },
+   "focus": {
+    "focusVisibleRules": 23,
+    "focusWithinRules": 2,
+    "outlineZero": 4
+   },
+   "motion": {
+    "reducedBlocks": 2,
+    "transitions": 18,
+    "animations": 0
+   },
+   "media": {
+    "images": 0,
+    "canvas": 0,
+    "svg": 126,
+    "svgHidden": 125
+   }
+  },
+  "contrast": [
+   {
+    "theme": "light",
+    "fg": "--text",
+    "bg": "--bg",
+    "fgValue": "#332216",
+    "bgValue": "#faf6ef",
+    "ratio": 14.11,
+    "aaText": true
+   },
+   {
+    "theme": "light",
+    "fg": "--text",
+    "bg": "--surface",
+    "fgValue": "#332216",
+    "bgValue": "#fffdf8",
+    "ratio": 14.96,
+    "aaText": true
+   },
+   {
+    "theme": "light",
+    "fg": "--text-strong",
+    "bg": "--bg",
+    "fgValue": "#241509",
+    "bgValue": "#faf6ef",
+    "ratio": 16.43,
+    "aaText": true
+   },
+   {
+    "theme": "light",
+    "fg": "--muted",
+    "bg": "--bg",
+    "fgValue": "#776452",
+    "bgValue": "#faf6ef",
+    "ratio": 5.23,
+    "aaText": true
+   },
+   {
+    "theme": "light",
+    "fg": "--muted",
+    "bg": "--surface",
+    "fgValue": "#776452",
+    "bgValue": "#fffdf8",
+    "ratio": 5.54,
+    "aaText": true
+   },
+   {
+    "theme": "light",
+    "fg": "--muted",
+    "bg": "--bg-soft",
+    "fgValue": "#776452",
+    "bgValue": "#f3ecdf",
+    "ratio": 4.79,
+    "aaText": true
+   },
+   {
+    "theme": "light",
+    "fg": "--muted",
+    "bg": "--brown-soft",
+    "fgValue": "#776452",
+    "bgValue": "#efe6d6",
+    "ratio": 4.55,
+    "aaText": true
+   },
+   {
+    "theme": "light",
+    "fg": "--brown",
+    "bg": "--bg",
+    "fgValue": "#5a3a22",
+    "bgValue": "#faf6ef",
+    "ratio": 9.45,
+    "aaText": true
+   },
+   {
+    "theme": "light",
+    "fg": "--brown",
+    "bg": "--surface",
+    "fgValue": "#5a3a22",
+    "bgValue": "#fffdf8",
+    "ratio": 10.01,
+    "aaText": true
+   },
+   {
+    "theme": "light",
+    "fg": "--brown-deep",
+    "bg": "--bg",
+    "fgValue": "#3e2716",
+    "bgValue": "#faf6ef",
+    "ratio": 12.94,
+    "aaText": true
+   },
+   {
+    "theme": "light",
+    "fg": "--on-brown",
+    "bg": "--brown-deep",
+    "fgValue": "#fff8ee",
+    "bgValue": "#3e2716",
+    "ratio": 13.22,
+    "aaText": true
+   },
+   {
+    "theme": "light",
+    "fg": "--on-brown",
+    "bg": "--brown",
+    "fgValue": "#fff8ee",
+    "bgValue": "#5a3a22",
+    "ratio": 9.65,
+    "aaText": true
+   },
+   {
+    "theme": "light",
+    "fg": "--editorial",
+    "bg": "--bg",
+    "fgValue": "#0f5f5c",
+    "bgValue": "#faf6ef",
+    "ratio": 6.93,
+    "aaText": true
+   },
+   {
+    "theme": "light",
+    "fg": "--editorial",
+    "bg": "--surface",
+    "fgValue": "#0f5f5c",
+    "bgValue": "#fffdf8",
+    "ratio": 7.35,
+    "aaText": true
+   },
+   {
+    "theme": "light",
+    "fg": "--success-text",
+    "bg": "--success-bg",
+    "fgValue": "#2f5d27",
+    "bgValue": "#e7f2e2",
+    "ratio": 6.7,
+    "aaText": true
+   },
+   {
+    "theme": "light",
+    "fg": "--success-text-soft",
+    "bg": "--success-bg",
+    "fgValue": "#3d6b34",
+    "bgValue": "#e7f2e2",
+    "ratio": 5.43,
+    "aaText": true
+   },
+   {
+    "theme": "light",
+    "fg": "--warn-text",
+    "bg": "--warn-bg",
+    "fgValue": "#6b5518",
+    "bgValue": "#fdf3dd",
+    "ratio": 6.48,
+    "aaText": true
+   },
+   {
+    "theme": "light",
+    "fg": "--danger-text",
+    "bg": "--surface",
+    "fgValue": "#9b2c2c",
+    "bgValue": "#fffdf8",
+    "ratio": 7.4,
+    "aaText": true
+   },
+   {
+    "theme": "light",
+    "fg": "--danger-text",
+    "bg": "--bg",
+    "fgValue": "#9b2c2c",
+    "bgValue": "#faf6ef",
+    "ratio": 6.99,
+    "aaText": true
+   },
+   {
+    "theme": "dark",
+    "fg": "--text",
+    "bg": "--bg",
+    "fgValue": "#ede3d3",
+    "bgValue": "#17110c",
+    "ratio": 14.73,
+    "aaText": true
+   },
+   {
+    "theme": "dark",
+    "fg": "--text",
+    "bg": "--surface",
+    "fgValue": "#ede3d3",
+    "bgValue": "#241b12",
+    "ratio": 13.32,
+    "aaText": true
+   },
+   {
+    "theme": "dark",
+    "fg": "--text-strong",
+    "bg": "--bg",
+    "fgValue": "#f7efe1",
+    "bgValue": "#17110c",
+    "ratio": 16.39,
+    "aaText": true
+   },
+   {
+    "theme": "dark",
+    "fg": "--muted",
+    "bg": "--bg",
+    "fgValue": "#b3a08a",
+    "bgValue": "#17110c",
+    "ratio": 7.41,
+    "aaText": true
+   },
+   {
+    "theme": "dark",
+    "fg": "--muted",
+    "bg": "--surface",
+    "fgValue": "#b3a08a",
+    "bgValue": "#241b12",
+    "ratio": 6.7,
+    "aaText": true
+   },
+   {
+    "theme": "dark",
+    "fg": "--muted",
+    "bg": "--bg-soft",
+    "fgValue": "#b3a08a",
+    "bgValue": "#1e1710",
+    "ratio": 7.01,
+    "aaText": true
+   },
+   {
+    "theme": "dark",
+    "fg": "--muted",
+    "bg": "--brown-soft",
+    "fgValue": "#b3a08a",
+    "bgValue": "#2e2115",
+    "ratio": 6.18,
+    "aaText": true
+   },
+   {
+    "theme": "dark",
+    "fg": "--brown",
+    "bg": "--bg",
+    "fgValue": "#d9b48a",
+    "bgValue": "#17110c",
+    "ratio": 9.67,
+    "aaText": true
+   },
+   {
+    "theme": "dark",
+    "fg": "--brown",
+    "bg": "--surface",
+    "fgValue": "#d9b48a",
+    "bgValue": "#241b12",
+    "ratio": 8.74,
+    "aaText": true
+   },
+   {
+    "theme": "dark",
+    "fg": "--brown-deep",
+    "bg": "--bg",
+    "fgValue": "#ecd3ac",
+    "bgValue": "#17110c",
+    "ratio": 12.91,
+    "aaText": true
+   },
+   {
+    "theme": "dark",
+    "fg": "--on-brown",
+    "bg": "--brown-deep",
+    "fgValue": "#241708",
+    "bgValue": "#ecd3ac",
+    "ratio": 12.06,
+    "aaText": true
+   },
+   {
+    "theme": "dark",
+    "fg": "--on-brown",
+    "bg": "--brown",
+    "fgValue": "#241708",
+    "bgValue": "#d9b48a",
+    "ratio": 9.03,
+    "aaText": true
+   },
+   {
+    "theme": "dark",
+    "fg": "--editorial",
+    "bg": "--bg",
+    "fgValue": "#7fd1c8",
+    "bgValue": "#17110c",
+    "ratio": 10.57,
+    "aaText": true
+   },
+   {
+    "theme": "dark",
+    "fg": "--editorial",
+    "bg": "--surface",
+    "fgValue": "#7fd1c8",
+    "bgValue": "#241b12",
+    "ratio": 9.56,
+    "aaText": true
+   },
+   {
+    "theme": "dark",
+    "fg": "--success-text",
+    "bg": "--success-bg",
+    "fgValue": "#b9ddb0",
+    "bgValue": "#22331d",
+    "ratio": 9,
+    "aaText": true
+   },
+   {
+    "theme": "dark",
+    "fg": "--success-text-soft",
+    "bg": "--success-bg",
+    "fgValue": "#a8cfa0",
+    "bgValue": "#22331d",
+    "ratio": 7.76,
+    "aaText": true
+   },
+   {
+    "theme": "dark",
+    "fg": "--warn-text",
+    "bg": "--warn-bg",
+    "fgValue": "#ecd9a0",
+    "bgValue": "#332a14",
+    "ratio": 10.12,
+    "aaText": true
+   },
+   {
+    "theme": "dark",
+    "fg": "--danger-text",
+    "bg": "--surface",
+    "fgValue": "#f6ad55",
+    "bgValue": "#241b12",
+    "ratio": 8.89,
+    "aaText": true
+   },
+   {
+    "theme": "dark",
+    "fg": "--danger-text",
+    "bg": "--bg",
+    "fgValue": "#f6ad55",
+    "bgValue": "#17110c",
+    "ratio": 9.83,
+    "aaText": true
+   }
+  ],
+  "focusContrast": [
+   {
+    "theme": "light",
+    "fg": "--brown",
+    "bg": "--bg",
+    "ratio": 9.45
+   },
+   {
+    "theme": "light",
+    "fg": "--brown",
+    "bg": "--surface",
+    "ratio": 10.01
+   },
+   {
+    "theme": "dark",
+    "fg": "--brown",
+    "bg": "--bg",
+    "ratio": 9.67
+   },
+   {
+    "theme": "dark",
+    "fg": "--brown",
+    "bg": "--surface",
+    "ratio": 8.74
+   }
+  ],
+  "surfaces": [
+   {
+    "id": "keyboard",
+    "label": "لوحة المفاتيح",
+    "status": "pass-structural",
+    "evidence": "أزرار وضوابط أصلية ورابط تخطٍّ أول عنصر وصفر tabindex موجب ومعالجات Escape وتركيز برمجي عند فتح العروض"
+   },
+   {
+    "id": "screen-readers",
+    "label": "قارئات الشاشة",
+    "status": "pass-structural",
+    "evidence": "lang=ar وdir=rtl ومعالم main/nav/footer/search وتسميات كل الضوابط الثابتة وaria-live للحالات وجداول scope=col"
+   },
+   {
+    "id": "focus",
+    "label": "التركيز",
+    "status": "pass-structural",
+    "evidence": "outline ‏2px عند focus-visible وحلقة 35% للحقول وألوان قسرية CanvasText وتباين مؤشر التركيز فوق 3:1"
+   },
+   {
+    "id": "contrast",
+    "label": "التباين",
+    "status": "pass-measured",
+    "evidence": "38 زوج رموز فاتح/داكن محسوبًا بمعادلة WCAG وكلها AA نص 4.5:1 فأكثر بعد إصلاح muted الفاتح"
+   },
+   {
+    "id": "font-scaling",
+    "label": "تكبير الخط",
+    "status": "pass-structural",
+    "evidence": "viewport بلا قفل تزويـم وhtml ‏100% وtext-size-adjust ‏100% وعناوين clamp وحقول 16px فأكثر"
+   },
+   {
+    "id": "reduced-motion",
+    "label": "الحركة المخفضة",
+    "status": "pass-structural",
+    "evidence": "كتلتا prefers-reduced-motion: إيقاف الانتقالات والرسوم وسلوك تمرير تلقائي"
+   },
+   {
+    "id": "semantic-html",
+    "label": "HTML الدلالي",
+    "status": "pass-structural",
+    "evidence": "h1 واحد وmain واحد وnav دلالي للتنقل الرئيسي وfooter وsections معنونة وجداول thead/th scope"
+   }
+  ],
+  "fixes": [
+   "--muted الفاتح من #7d6a58 إلى #776452: تباينه على bg-soft من 4.39 إلى 4.79 وعلى brown-soft من 4.16 إلى 4.55 (AA)",
+   "حلقة تركيز الحقول من 10% إلى 35% وظل بحث الرئيسية مثله، لأن outline:0 في الحقول كان يترك حلقة شبه خفية",
+   "رابط تخطٍّ «تخطَّ إلى المحتوى» أول عنصر في body وmain بهدف mainContent وtabindex=-1",
+   "التنقل الرئيسي من div role=navigation إلى nav دلالي بلا دور زائد",
+   "عناوين جداول corpusTable صارت th scope=col لقارئات الشاشة",
+   "ألوان قسرية forced-colors بمؤشر CanvasText وhtml font-size:100% صريح"
+  ],
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "verses": 6236,
+   "quranMismatch": 0,
+   "ktbVerses": 279,
+   "elmVerses": 728,
+   "coveragePct": 98.53,
+   "meanings": 317,
+   "senses": 407,
+   "evidence": 82427,
+   "patterns": 41,
+   "gold": {
+    "correct": 14529,
+    "covered": 14544,
+    "wrong": 12,
+    "wrongTokens": 27,
+    "override": 0
+   }
+  },
+  "sourceHashes": {
+   "roots": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39",
+   "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
+   "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
+   "meanings": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2"
+  },
+  "limitations": [
+   "لا قارئ شاشة ولا متصفح رسومي متاح هنا؛ الدليل بنيوي من HTML/CSS وحساب تباين، والفحص الفعلي على هاتف المستخدم صباحًا.",
+   "أحجام الخط رموز px: تكبير الصفحة والمتصفح يعمل بلا قفل، لكن تفضيل حجم خط المتصفح وحده لا يغيّر رموز px.",
+   "التباين مقيس لأزواج الرموز المعلنة؛ التدرجات والظلال وحالات hover العابرة ليست أزواج نص مستقلة.",
+   "المحتوى الديناميكي مفحوص بنيويًا من منشئاته (aria-label وscope وaria-live) لا بتشغيل قارئ شاشة."
+  ],
+  "entryCriteria": [
+   "صفر زوج تباين نص تحت 4.5:1 وصفر ضابط ثابت بلا تسمية.",
+   "صفر tabindex موجب وh1 واحد وmain واحد ورابط تخطٍّ عامل بنيويًا.",
+   "سجل إمكانية الوصول مشتق من index.html ولا يُجلب في الرئيسية ولا يُحفظ مسبقًا."
+  ],
+  "sources": [
+   "index.html",
+   "data/roots.json",
+   "data/quran.json"
+  ]
+ }
+}

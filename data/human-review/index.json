@@ -1,0 +1,3018 @@
+{
+ "meta": {
+  "phase": 39,
+  "name": "HUMAN REVIEW",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-14T01:48:44.911Z",
+  "declaration": "قائمة مراجعة بشرية من عناصر مسجلة فقط: حسوس مسودة وخلافات معجمية بطرفيها وجذور عارية ومشاكل جودة في الانتظار، بحالات ست (جديد/يحتاج مراجعة/موثّق/متنازع/مرفوض/مهمل) وأولوية ومصدر لكل عنصر. القرار بشري محلي على جهاز المستخدم فقط باسم مراجع وملاحظات وتاريخ يدخلها بنفسه، قابل للتصدير والاستيراد JSON، ولا يغيّر أي بيانات منشورة ولا يملأ verifiedBy — لا حساب ولا خادم ولا مراجع مخترع.",
+  "method": "العناصر مشتقة آليًا من طبقات مسجلة بعدّ مقيس: مسودة semantic حيث status=draft-unreviewed؛ خلافات comparison بأنواعها الأربعة؛ عارية حيث status=no-entry-recorded؛ مشاكل data-quality في الانتظار. الحالة الابتدائية معلنة لكل نوع، والقرارات المحلية (اعتماد/رفض/تعليم متنازع/إهمال) تُحفظ في localStorage بمفتاح معلن وتُصدَّر/تُستورد JSON بتحقق من المعرف والحالة. سجل صفر النتائج المحلي (Phase 31) يُستورد عناصرَ جديدة بمعرفات مشتقة من محتواه بلا تكرار.",
+  "statuses": [
+   "new",
+   "needs-review",
+   "verified",
+   "disputed",
+   "rejected",
+   "deprecated"
+  ],
+  "statusLabels": {
+   "new": "جديد",
+   "needs-review": "يحتاج مراجعة",
+   "verified": "موثّق",
+   "disputed": "متنازع",
+   "rejected": "مرفوض",
+   "deprecated": "مهمل"
+  },
+  "decisions": {
+   "approve": "verified",
+   "reject": "rejected",
+   "flag": "disputed",
+   "deprecate": "deprecated"
+  },
+  "priorities": [
+   "critical",
+   "high",
+   "medium",
+   "low"
+  ],
+  "storageKey": "arumah-human-review-v1",
+  "zeroLogKey": "arumah-zero-result-log-v1",
+  "queue": [
+   {
+    "id": "review:sense:ح-ك-م:hand-0",
+    "type": "draft-sense",
+    "root": "ح-ك-م",
+    "title": "حس مسودة — لم تُراجَع: المنع والردع عن الفساد",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:ح-ك-م:hand-1",
+    "type": "draft-sense",
+    "root": "ح-ك-م",
+    "title": "حس مسودة — لم تُراجَع: القضاء والفصل بين الخصوم",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:ح-ك-م:hand-2",
+    "type": "draft-sense",
+    "root": "ح-ك-م",
+    "title": "حس مسودة — لم تُراجَع: الحكمة: إتقان الأمور ووضعها في مواضعها الصحيحة",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:د-ر-س:hand-0",
+    "type": "draft-sense",
+    "root": "د-ر-س",
+    "title": "حس مسودة — لم تُراجَع: تتبّع الشيء وتكراره، ومن الأثر إذا انمحى وعفا",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:د-ر-س:hand-1",
+    "type": "draft-sense",
+    "root": "د-ر-س",
+    "title": "حس مسودة — لم تُراجَع: تعلّم العلم وتفهّمه بالمذاكرة والقراءة",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:د-ر-س:hand-2",
+    "type": "draft-sense",
+    "root": "د-ر-س",
+    "title": "حس مسودة — لم تُراجَع: الدراسة: البحث العلمي المنهجي المتأنّي",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:ر-ح-م:hand-0",
+    "type": "draft-sense",
+    "root": "ر-ح-م",
+    "title": "حس مسودة — لم تُراجَع: الرقّة والتعطّف والشفقة",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:ر-ح-م:hand-1",
+    "type": "draft-sense",
+    "root": "ر-ح-م",
+    "title": "حس مسودة — لم تُراجَع: الرحمة الإلهية الشاملة والإحسان إلى الخلق",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:ر-ح-م:hand-2",
+    "type": "draft-sense",
+    "root": "ر-ح-م",
+    "title": "حس مسودة — لم تُراجَع: القرابة وصلة الأرحام، وهي موضع العطف بين الأقارب",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:س-ف-ر:hand-0",
+    "type": "draft-sense",
+    "root": "س-ف-ر",
+    "title": "حس مسودة — لم تُراجَع: الكشف والإظهار، نحو: أسفر الصبح إذا أضاء",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:س-ف-ر:hand-1",
+    "type": "draft-sense",
+    "root": "س-ف-ر",
+    "title": "حس مسودة — لم تُراجَع: قطع المسافة والارتحال بين البلدان",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:س-ف-ر:hand-2",
+    "type": "draft-sense",
+    "root": "س-ف-ر",
+    "title": "حس مسودة — لم تُراجَع: السفير: الرسول المُصلح بين القوم",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:ش-ر-ب:hand-0",
+    "type": "draft-sense",
+    "root": "ش-ر-ب",
+    "title": "حس مسودة — لم تُراجَع: تناول الماء ونحوه من السوائل",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:ش-ر-ب:hand-1",
+    "type": "draft-sense",
+    "root": "ش-ر-ب",
+    "title": "حس مسودة — لم تُراجَع: الشِّرب: الحصة والنصيب من الماء",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:ش-ر-ب:hand-2",
+    "type": "draft-sense",
+    "root": "ش-ر-ب",
+    "title": "حس مسودة — لم تُراجَع: مجازًا: تمكّن الشيء من القلب، نحو: أُشرب قلبُه حبَّ الشيء",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:ع-ل-م:hand-0",
+    "type": "draft-sense",
+    "root": "ع-ل-م",
+    "title": "حس مسودة — لم تُراجَع: الأثر والعلامة التي يُستدلّ بها على الشيء",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:ع-ل-م:hand-1",
+    "type": "draft-sense",
+    "root": "ع-ل-م",
+    "title": "حس مسودة — لم تُراجَع: إدراك الشيء بحقيقته واليقين به",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:ع-ل-م:hand-2",
+    "type": "draft-sense",
+    "root": "ع-ل-م",
+    "title": "حس مسودة — لم تُراجَع: المعرفة المنظّمة، وفي الحديث: العلوم التجريبية القائمة على الملاحظة والتجربة",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:ف-ت-ح:hand-0",
+    "type": "draft-sense",
+    "root": "ف-ت-ح",
+    "title": "حس مسودة — لم تُراجَع: إزالة الإغلاق ونقيض الإقفال",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:ف-ت-ح:hand-1",
+    "type": "draft-sense",
+    "root": "ف-ت-ح",
+    "title": "حس مسودة — لم تُراجَع: النصر ودخول البلاد فتوحًا",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:ف-ت-ح:hand-2",
+    "type": "draft-sense",
+    "root": "ف-ت-ح",
+    "title": "حس مسودة — لم تُراجَع: الفصل والقضاء بين الخصوم",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:ق-ل-م:hand-0",
+    "type": "draft-sense",
+    "root": "ق-ل-م",
+    "title": "حس مسودة — لم تُراجَع: القطع والبري، نحو: قلمتُ الظفر إذا قطعته",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:ق-ل-م:hand-1",
+    "type": "draft-sense",
+    "root": "ق-ل-م",
+    "title": "حس مسودة — لم تُراجَع: أداة الكتابة المعروفة، ورمز العلم والتدوين",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:ق-ل-م:hand-2",
+    "type": "draft-sense",
+    "root": "ق-ل-م",
+    "title": "حس مسودة — لم تُراجَع: الأقلام كناية عن الكتّاب والصحفيين",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:ك-ت-ب:hand-1",
+    "type": "draft-sense",
+    "root": "ك-ت-ب",
+    "title": "حس مسودة — لم تُراجَع: التدوين والخطّ بالقلم",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:ك-ت-ب:hand-2",
+    "type": "draft-sense",
+    "root": "ك-ت-ب",
+    "title": "حس مسودة — لم تُراجَع: الفرض والإيجاب، نحو: كُتب عليكم الصيام",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:ن-ص-ر:hand-0",
+    "type": "draft-sense",
+    "root": "ن-ص-ر",
+    "title": "حس مسودة — لم تُراجَع: إتيان الخير والعون",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:ن-ص-ر:hand-1",
+    "type": "draft-sense",
+    "root": "ن-ص-ر",
+    "title": "حس مسودة — لم تُراجَع: التأييد والغلبة على العدوّ",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:sense:ن-ص-ر:hand-2",
+    "type": "draft-sense",
+    "root": "ن-ص-ر",
+    "title": "حس مسودة — لم تُراجَع: المناصرة: دعم القضايا بالحملات والإعلام",
+    "detail": "مسودة — لم تُراجَع: بلا اقتباس، لا تُعرض كموثّقة",
+    "source": "data/semantic (مسودة — لم تُراجَع)",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:bare:أ-ح-و",
+    "type": "bare-root",
+    "root": "أ-ح-و",
+    "title": "جذر عارٍ بلا مدخل معجمي مسجل — أ-ح-و",
+    "detail": "لا مدخل معجم مسجل لهذا الجذر في بياناتنا الحالية — لا مقارنة ممكنة، ولا مقارنة مخترعة",
+    "source": "data/comparison",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:disagreement:ب-ب-ر:apparent-definition-difference:1",
+    "type": "disagreement",
+    "root": "ب-ب-ر",
+    "title": "اختلاف تعريف ظاهري — ب-ب-ر",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | ببرت: مِمّا يُسْتَدْرَكُ عَلَيْهِ فِيهِ:بابِرْتُ، بِكَسْر الباءِ الثّانية وَسُكُون الرّاءِ: مدينةٌ حَسَنَةٌ من نواحي أَرْزَنِ الرُّوم وأَرْمِينِيَة، كَذَا فِي ا ‖ البَبْرُ: واحدُ البُبُور، وهو الفُرانِقُ الذي يعادي الأَسد",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ب-ث-ر:addad:2",
+    "type": "disagreement",
+    "root": "ب-ث-ر",
+    "title": "أضداد — ب-ث-ر",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ب-ذ-ل:apparent-definition-difference:3",
+    "type": "disagreement",
+    "root": "ب-ذ-ل",
+    "title": "اختلاف تعريف ظاهري — ب-ذ-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | بذلالبَذْلُ: م معروفٌ، وَهُوَ الإعطاءُ عَن طِيبِ نَفْسٍ ‖ البَذْل: ضد المَنْع",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ب-ر-ض:apparent-definition-difference:4",
+    "type": "disagreement",
+    "root": "ب-ر-ض",
+    "title": "اختلاف تعريف ظاهري — ب-ر-ض",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | برضالبَرْضُ: القَلِيلُ، كالبُرَاضِ، بِالضَّمِّ ‖ البارِض: أَول ما يظهر من نبت الأَرض وخص بعضهم به الجَعْدةوالنَّزَعةَ والبهْمَى والهَلْتَى والقَبْأَةَ وبَنات الأَرض، وقيل: هو أَول مايُعْرف من النبات وتَتناوَلُ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ب-غ-و:variant-dispute:5",
+    "type": "disagreement",
+    "root": "ب-غ-و",
+    "title": "خلاف صيغة مرتبطة — ب-غ-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ب-غ-ي» (96 مرة)، والمعاجم تذكر المدخلين: «ب-غ-ي» في المفردات، تاج العروس، المحكم، الصحاح، أساس البلاغة و«ب-غ-و» في تاج العروس، المحكم — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «ب-غ-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ب-ك-ك:addad:6",
+    "type": "disagreement",
+    "root": "ب-ك-ك",
+    "title": "أضداد — ب-ك-ك",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ب-ك-ل:apparent-definition-difference:7",
+    "type": "disagreement",
+    "root": "ب-ك-ل",
+    "title": "اختلاف تعريف ظاهري — ب-ك-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | بكلالبَكْلُ: الخَلْطُ يُ ‖ البَكْل: الدَّقِيق بالرُّبّ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ب-ك-و:variant-dispute:8",
+    "type": "disagreement",
+    "root": "ب-ك-و",
+    "title": "خلاف صيغة مرتبطة — ب-ك-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ب-ك-ي» (7 مرة)، والمعاجم الحاكمة تذكر المدخل بصيغة «ب-ك-ي» في المفردات، تاج العروس، المحكم، الصحاح، أساس البلاغة، القاموس المحيط ولا تذكر «ب-ك-و» — وتُعرض هنا تحت «ب-ك-و» المسجل في قائمة الجذور، مع بيان أن صيغة المعاجم هي «ب-ك-ي».",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ب-ي-ز:addad:9",
+    "type": "disagreement",
+    "root": "ب-ي-ز",
+    "title": "أضداد — ب-ي-ز",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ب-ي-ع:addad:10",
+    "type": "disagreement",
+    "root": "ب-ي-ع",
+    "title": "أضداد — ب-ي-ع",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ب-ي-ن:addad:11",
+    "type": "disagreement",
+    "root": "ب-ي-ن",
+    "title": "أضداد — ب-ي-ن",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ب-ر-ش-م:apparent-definition-difference:12",
+    "type": "disagreement",
+    "root": "ب-ر-ش-م",
+    "title": "اختلاف تعريف ظاهري — ب-ر-ش-م",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | البَرْشَمةُ: تلوين النُّقَطِ ‖ البرشمة: إدامةُ النّظر",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ب-ر-غ-ل:apparent-definition-difference:13",
+    "type": "disagreement",
+    "root": "ب-ر-غ-ل",
+    "title": "اختلاف تعريف ظاهري — ب-ر-غ-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | برغلالبَراغِيلُ: الْقُرَى عَن ثَعْلَبٍ، فعَمَّ بهَا، وَلم يَذْكُر لَهَا واحِداً ‖ البَراغيل: البلاد التي بين الرِّيف والبَرِّ مثل الأَنباروالقادسية ونحوهما، واحدها بِرغيل، وهي المَزالف أَيضاً",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ب-ل-ث-ق:apparent-definition-difference:14",
+    "type": "disagreement",
+    "root": "ب-ل-ث-ق",
+    "title": "اختلاف تعريف ظاهري — ب-ل-ث-ق",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | بلثقالبَلاثِقُ: المِياهُ المُسْتَنْقِعَةُ كَمَا فِي الصِّحاح، قالَ امرؤُ القَيْسِ:(فأَوْرَدَها من آخِرِ اللَّيلِ مَشْرَبا ‖ البَلاثِق: الماء الكثير، وقيل: البَلاثِقُ المِياهالمُسْتَنْقِعاتُ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ب-ه-ل-ق:apparent-definition-difference:15",
+    "type": "disagreement",
+    "root": "ب-ه-ل-ق",
+    "title": "اختلاف تعريف ظاهري — ب-ه-ل-ق",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | البِهْلِقُ: الزَّرِيُّ الخُلُقِ ‖ البَهْلَقُ: الضَّجُورُ الكثيرُ الصَّخْبِ، و [تقول] : امرأة بَهْلَق، والجميعُ: بَهالقُ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ت-ع-س:apparent-definition-difference:16",
+    "type": "disagreement",
+    "root": "ت-ع-س",
+    "title": "اختلاف تعريف ظاهري — ت-ع-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | تعسالتَّعْسُ: الهَلاكُ، قَالَه أَبو عَمْرو ابنُ العَلاءِ نقلا عَن العَرَب، وأَنشدَ:(الوَقْسُ يُعْدِي فتَعَدَّ الوَقْسَا ‖ التَعْسُ: العَثْرُ: والتَّعْسُ: أَن لا يَنْتَعِشُ العاثِرُ منعَثْرَتِه وأَن يُنَكَّسَ في سَِفال، وقيل: التَّعْسُ الانحطاط والعُثُورُ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ت-ل-ع:addad:17",
+    "type": "disagreement",
+    "root": "ت-ل-ع",
+    "title": "أضداد — ت-ل-ع",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:bare:ت-ي-و",
+    "type": "bare-root",
+    "root": "ت-ي-و",
+    "title": "جذر عارٍ بلا مدخل معجمي مسجل — ت-ي-و",
+    "detail": "لا مدخل معجم مسجل لهذا الجذر في بياناتنا الحالية — لا مقارنة ممكنة، ولا مقارنة مخترعة",
+    "source": "data/comparison",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:disagreement:ث-ب-و:variant-dispute:18",
+    "type": "disagreement",
+    "root": "ث-ب-و",
+    "title": "خلاف صيغة مرتبطة — ث-ب-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ث-ب-ي» (1 مرة)، والمعاجم تذكر المدخلين: «ث-ب-ي» في تاج العروس، المحكم و«ث-ب-و» في تاج العروس، المحكم، أساس البلاغة — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «ث-ب-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ث-ر-و:variant-dispute:19",
+    "type": "disagreement",
+    "root": "ث-ر-و",
+    "title": "خلاف صيغة مرتبطة — ث-ر-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ث-ر-ي» (1 مرة)، والمعاجم تذكر المدخلين: «ث-ر-ي» في تاج العروس، المحكم، أساس البلاغة و«ث-ر-و» في تاج العروس، المحكم، كتاب العين — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «ث-ر-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ث-ه-ل:apparent-definition-difference:20",
+    "type": "disagreement",
+    "root": "ث-ه-ل",
+    "title": "اختلاف تعريف ظاهري — ث-ه-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | ثهـلثَهْلان: جَبَلٌ فِي بِلاد بني تَمِيمٍ، كَذَا وَقع فِي العُباب، والصَّوابُ لبني نُمَير، كَمَا فِي كتاب نَصْر، وَسَيَأْتِي، قَالَ الفَرَزْدقُ:(فادْفَعْ بكَفِّ ‖ الثَّهَل: الانبساط على الأَرض",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ث-و-و:variant-dispute:21",
+    "type": "disagreement",
+    "root": "ث-و-و",
+    "title": "خلاف صيغة مرتبطة — ث-و-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ث-و-ي» (14 مرة)، والمعاجم تذكر المدخلين: «ث-و-ي» في المفردات، تاج العروس، المحكم، الصحاح، أساس البلاغة، القاموس المحيط، كتاب العين و«ث-و-و» في المحكم — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «ث-و-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ج-ح-م:addad:22",
+    "type": "disagreement",
+    "root": "ج-ح-م",
+    "title": "أضداد — ج-ح-م",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ج-ع-س:apparent-definition-difference:23",
+    "type": "disagreement",
+    "root": "ج-ع-س",
+    "title": "اختلاف تعريف ظاهري — ج-ع-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | جعسالجَعْس: الرَّجيع، مُوَلَّدٌ، نَقله الجَوْهَرِيّ ‖ الجَعْسُ: العَذِرَة",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ج-و-ن:addad:24",
+    "type": "disagreement",
+    "root": "ج-و-ن",
+    "title": "أضداد — ج-و-ن",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ج-ر-م-ق:apparent-definition-difference:25",
+    "type": "disagreement",
+    "root": "ج-ر-م-ق",
+    "title": "اختلاف تعريف ظاهري — ج-ر-م-ق",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | جرمقالجَرامِقَةُ: قومٌ من العَجَم صارُوا بالمَوْصِلِ كَمَا فِي الصِّحاح، زادَ غَيره: فِي أَوائل الإِسْلام وقالَ اللَّيْثُ: جَرامِقَةُ الشّام: أنباطُها الواحِدُ  ‖ الجُرْمُوق: خُفّ صغير، وقيل خف صغير يُلبس فوق الخف",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ج-ر-م-ق:apparent-definition-difference:26",
+    "type": "disagreement",
+    "root": "ج-ر-م-ق",
+    "title": "اختلاف تعريف ظاهري — ج-ر-م-ق",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | جرمقالجَرامِقَةُ: قومٌ من العَجَم صارُوا بالمَوْصِلِ كَمَا فِي الصِّحاح، زادَ غَيره: فِي أَوائل الإِسْلام وقالَ اللَّيْثُ: جَرامِقَةُ الشّام: أنباطُها الواحِدُ  ‖ الجُرْموق: خف صغير",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ج-ع-د-ب:apparent-definition-difference:27",
+    "type": "disagreement",
+    "root": "ج-ع-د-ب",
+    "title": "اختلاف تعريف ظاهري — ج-ع-د-ب",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الجُعْدُبةُ: الحَجاةُ والحَبابةُ، وفي حديث عَمْرو أَنه قاللمعاوية، رضي اللّه عنهما: لقد رأَيتُكَ بالعراقِ، وإِنّ أَمْرَكَ كحُقِّالكَهُولِ، أَو كالجُعْدُبةِ، أَو ‖ جُعْدُبةُ: اسم رجل من المدينة",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ج-ل-ف-ع:apparent-definition-difference:28",
+    "type": "disagreement",
+    "root": "ج-ل-ف-ع",
+    "title": "اختلاف تعريف ظاهري — ج-ل-ف-ع",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الجَلَنْفَع: المسنّ، أَكثر ما توصف به الإناث ‖ الجَلَنْفَعُ: الغَليظُ من الإبِلِ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ج-ن-د-ف:apparent-definition-difference:29",
+    "type": "disagreement",
+    "root": "ج-ن-د-ف",
+    "title": "اختلاف تعريف ظاهري — ج-ن-د-ف",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الجُنْدُفُ: القَصِيرُ الـمُلَزَّزُ ‖ الجُنادفُ: الجافي الجسيم من الناس والإبل",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ج-ن-ع-ظ:apparent-definition-difference:30",
+    "type": "disagreement",
+    "root": "ج-ن-ع-ظ",
+    "title": "اختلاف تعريف ظاهري — ج-ن-ع-ظ",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الجِنْعِيظ: الأَكُول، وقيل: القصير الرجلين الغَلِيظ الأَشَمُّ ‖ الجِنعاظةُ: الرجل الذي يَتَسَخَّط عند الطعام من سُوء خُلُقه،",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ح-د-س:apparent-definition-difference:31",
+    "type": "disagreement",
+    "root": "ح-د-س",
+    "title": "اختلاف تعريف ظاهري — ح-د-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | حدسالحَدْس: الظَّنُّ والتَّخمين، يُ ‖ الأَزهري: الحَدْسُ التوهم في معاني الكلام والأُمور",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ح-ص-ص:attribution-note:32",
+    "type": "disagreement",
+    "root": "ح-ص-ص",
+    "title": "ملاحظة نسبة — ح-ص-ص",
+    "detail": "المدوّنة القرآنية تنسب الصيغة المكررة «ح-ص-ح-ص» (1 مرة) جذرًا مستقلًا، والمعاجم تعالجها تحت الجذر الثلاثي «ح-ص-ص» (تاج العروس، لسان العرب، الصحاح، أساس البلاغة). ولا مدخل مستقل لها في المعاجم الحاكمة. فلا يُنشأ لها جذر مستقل هنا، وتبقى نسبتها موثقة كما هي دون ربط آياتها بهذه الصفحة.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ح-و-و:variant-dispute:33",
+    "type": "disagreement",
+    "root": "ح-و-و",
+    "title": "خلاف صيغة مرتبطة — ح-و-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ح-و-ي» (2 مرة)، والمعاجم تذكر المدخلين: «ح-و-ي» في تاج العروس، أساس البلاغة، كتاب العين و«ح-و-و» في تاج العروس — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «ح-و-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ح-ب-ر-ك:apparent-definition-difference:34",
+    "type": "disagreement",
+    "root": "ح-ب-ر-ك",
+    "title": "اختلاف تعريف ظاهري — ح-ب-ر-ك",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | حبركالحَبَركَى: القَوْمُ الهَلْكَى، كَمَا فِي المُحْكَم ‖ الحَبَرْكَى: الطويل الظهر القصير الرجلين، وفي التهذيب الضعيفالرجلين الذي كاد يكون مُقْعَداً من ضعفهما، وحكى السيرافي عن الجرمي عكسذلك",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ح-ث-ف-ل:apparent-definition-difference:35",
+    "type": "disagreement",
+    "root": "ح-ث-ف-ل",
+    "title": "اختلاف تعريف ظاهري — ح-ث-ف-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الحُثْفُل: ما بقي في أَسفل القِدْر، وقد ذكرت بالتاء، وقيل:الحُثْفُل سِفْلة الناس ‖ الحُثْفُلُ: ثُرْثُمُ المَرَقَةِ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ح-ر-ش-ف:apparent-definition-difference:36",
+    "type": "disagreement",
+    "root": "ح-ر-ش-ف",
+    "title": "اختلاف تعريف ظاهري — ح-ر-ش-ف",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الحَرْشَفُ: صِغار كل شيء ‖ الحَرْشَفُ: فُلُوسُ السَّمَكَة",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ح-ر-م-ل:apparent-definition-difference:37",
+    "type": "disagreement",
+    "root": "ح-ر-م-ل",
+    "title": "اختلاف تعريف ظاهري — ح-ر-م-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | حرملالحَرْمَلُ: حَبُّ نَباتٍ م معروفٌ، وَهُوَ الَّذِي يُدَخَّنُ بِهِ، مُقَطِّع مُلَطِّفٌ، جَيدٌ لوَجَعِ المَفاصِلِ ‖ الحَرْمَلُ: حبّ كالسمسم",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ح-ز-ب-ل:apparent-definition-difference:38",
+    "type": "disagreement",
+    "root": "ح-ز-ب-ل",
+    "title": "اختلاف تعريف ظاهري — ح-ز-ب-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الحَزَنْبَل: الحَمْقاء، وقيل: العجوز المُتَهِدِّمة ‖ الحَزَنْبَلُ: القصير من الرجال",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ح-ص-ر-م:apparent-definition-difference:39",
+    "type": "disagreement",
+    "root": "ح-ص-ر-م",
+    "title": "اختلاف تعريف ظاهري — ح-ص-ر-م",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الحِصْرِمُ: أَولُ العِنَب، ولا يزال العنبُ ما دام أَخضرحِصْرِماً ‖ الحِصْرِم: العَوْدَقُ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ح-ن-ب-ج:apparent-definition-difference:40",
+    "type": "disagreement",
+    "root": "ح-ن-ب-ج",
+    "title": "اختلاف تعريف ظاهري — ح-ن-ب-ج",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الحِنْبِجُ: البخيل ‖ الحُنْبُجُ: الضّخْمُ المُمْتلِىُء من كلّ شيءٍ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ح-ن-ب-ل:apparent-definition-difference:41",
+    "type": "disagreement",
+    "root": "ح-ن-ب-ل",
+    "title": "اختلاف تعريف ظاهري — ح-ن-ب-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | حنبلالحَنْبَلُ: القَصِيرُ مِن الرِّجال ‖ الحَنْبَلُ: الضَّخْمُ البَطْنِ في قِصَر",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ح-ن-ت-ر:apparent-definition-difference:42",
+    "type": "disagreement",
+    "root": "ح-ن-ت-ر",
+    "title": "اختلاف تعريف ظاهري — ح-ن-ت-ر",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الحَنْتَرُ: الضَّيقُ ‖ الحِنْتارُ: القصير الصّغير",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ح-ن-ج-ر:apparent-definition-difference:43",
+    "type": "disagreement",
+    "root": "ح-ن-ج-ر",
+    "title": "اختلاف تعريف ظاهري — ح-ن-ج-ر",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الحُنْجُورُ: الحَلْقُ ‖ الحَنْجَرَة: جوفُ الحلقوم، والحُنْجُور: الحَنْجَرة في قول العجاج: في شعشعانٍ عنُقٍ يَمخْوُرِ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:خ-ز-و:variant-dispute:44",
+    "type": "disagreement",
+    "root": "خ-ز-و",
+    "title": "خلاف صيغة مرتبطة — خ-ز-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «خ-ز-ي» (26 مرة)، والمعاجم تذكر المدخلين: «خ-ز-ي» في المفردات، تاج العروس، المحكم، أساس البلاغة، القاموس المحيط، كتاب العين و«خ-ز-و» في تاج العروس، المحكم — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «خ-ز-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:خ-ص-ل:apparent-definition-difference:45",
+    "type": "disagreement",
+    "root": "خ-ص-ل",
+    "title": "اختلاف تعريف ظاهري — خ-ص-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | خَصلالخَصْلَةُ: الخَلَّةُ نَقله الصاغانيُّ ‖ الخَصْلة: الفَضِيلة والرَّذيلة تكون في الإِنسان، وقد غلب علىالفضيلة، وجمعها خِصَال",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:خ-ن-ذ:addad:46",
+    "type": "disagreement",
+    "root": "خ-ن-ذ",
+    "title": "أضداد — خ-ن-ذ",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:خ-ن-ع:apparent-definition-difference:47",
+    "type": "disagreement",
+    "root": "خ-ن-ع",
+    "title": "اختلاف تعريف ظاهري — خ-ن-ع",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | خَنعالخَانِعُ: المُرِيبُ الَفاجِرُ، كَمَا فِي الصّحاح ‖ الخُنُوع: الخُضوع والذّلُّ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:خ-ذ-ر-ف:apparent-definition-difference:48",
+    "type": "disagreement",
+    "root": "خ-ذ-ر-ف",
+    "title": "اختلاف تعريف ظاهري — خ-ذ-ر-ف",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | خذْرَفَ: زَجَّ بقوائمِه، وقيل: الخَذْرَفةُ اسْتِدارةُالقوائِمِ ‖ الخُذْرُوف: السريع في جريه",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:خ-ر-ن-ق:apparent-definition-difference:49",
+    "type": "disagreement",
+    "root": "خ-ر-ن-ق",
+    "title": "اختلاف تعريف ظاهري — خ-ر-ن-ق",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الخِرْنِق: ولد الأَرنب، يكون للذكر والأُنثى ‖ الخِرْنِقُ: الفتي من الأرانب",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:خ-ش-ر-م:apparent-definition-difference:50",
+    "type": "disagreement",
+    "root": "خ-ش-ر-م",
+    "title": "اختلاف تعريف ظاهري — خ-ش-ر-م",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الخَشْرَمُ: جماعة النحل والزنابير، لا واحد لها من لفظها ‖ الخَشْرَمُ: مأوى الزنابير والنخل، وبيتها ذو النخاريب",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:خ-ط-ر-ف:apparent-definition-difference:51",
+    "type": "disagreement",
+    "root": "خ-ط-ر-ف",
+    "title": "اختلاف تعريف ظاهري — خ-ط-ر-ف",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الخُطْرُوفُ: الـمُسْتَديرُ ‖ الخَنْطَرِف: العجوز الفانية",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:خ-ن-ف-ق:apparent-definition-difference:52",
+    "type": "disagreement",
+    "root": "خ-ن-ف-ق",
+    "title": "اختلاف تعريف ظاهري — خ-ن-ف-ق",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | خنفقالخَنْفَقيقُ: الدّاهِيَةُ، عَن اللَّيْثِ، قَالَ بَعضُهم: النُّونُ أصْلِيَّة، وَقد أَعادَه صاحِبُ اللِّسانِ أَيْضاً ‖ الخَنْفَقيقُ: في حكاية جري الخيل",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:خ-ن-ف-ق:apparent-definition-difference:53",
+    "type": "disagreement",
+    "root": "خ-ن-ف-ق",
+    "title": "اختلاف تعريف ظاهري — خ-ن-ف-ق",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الليث: الخَنْفَقِيق والعَنْقَفِير وهو الداهية ‖ الخَنْفَقيقُ: في حكاية جري الخيل",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:خ-ف-ي:addad:54",
+    "type": "disagreement",
+    "root": "خ-ف-ي",
+    "title": "أضداد — خ-ف-ي",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:د-ك-س:apparent-definition-difference:55",
+    "type": "disagreement",
+    "root": "د-ك-س",
+    "title": "اختلاف تعريف ظاهري — د-ك-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | دكسالدَّكْسُ: الحَثْوُ، وقَد دَكَسَ الشَّيْءَ دَكْساً، إِذا حَثَاهُ ‖ الدُّكاسُ: ما يَغْشَى الإِنسانَ من النعاسِ ويتراكب عليه",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:bare:د-ك-و",
+    "type": "bare-root",
+    "root": "د-ك-و",
+    "title": "جذر عارٍ بلا مدخل معجمي مسجل — د-ك-و",
+    "detail": "لا مدخل معجم مسجل لهذا الجذر في بياناتنا الحالية — لا مقارنة ممكنة، ولا مقارنة مخترعة",
+    "source": "data/comparison",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:disagreement:د-م-ي:variant-dispute:56",
+    "type": "disagreement",
+    "root": "د-م-ي",
+    "title": "خلاف صيغة مرتبطة — د-م-ي",
+    "detail": "المدوّنة القرآنية تنسبها إلى «د-م-و» (10 مرة)، والمعاجم الحاكمة تذكر المدخل بصيغة «د-م-ي» في تاج العروس، لسان العرب، المحكم، أساس البلاغة ولا تذكر «د-م-و» — فتُعرض هنا تحت «د-م-ي» مع بيان صيغة المدوّنة.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:د-ه-ق:addad:57",
+    "type": "disagreement",
+    "root": "د-ه-ق",
+    "title": "أضداد — د-ه-ق",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:د-ه-و:variant-dispute:58",
+    "type": "disagreement",
+    "root": "د-ه-و",
+    "title": "خلاف صيغة مرتبطة — د-ه-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «د-ه-ي» (1 مرة)، والمعاجم تذكر المدخلين: «د-ه-ي» في تاج العروس، المحكم، الصحاح، أساس البلاغة و«د-ه-و» في تاج العروس، المحكم — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «د-ه-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:د-ر-ب-س:apparent-definition-difference:59",
+    "type": "disagreement",
+    "root": "د-ر-ب-س",
+    "title": "اختلاف تعريف ظاهري — د-ر-ب-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الدِّرْباسُ: الكلب العقور ‖ الدُّرابِسُ: الضّخم",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:د-ر-م-ك:apparent-definition-difference:60",
+    "type": "disagreement",
+    "root": "د-ر-م-ك",
+    "title": "اختلاف تعريف ظاهري — د-ر-م-ك",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الدُّرْمُوك: الطِّنْفَسَةُ كالدُّرْنُوك ‖ الدَّرْمَكُ: الدقيق الحوارى",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:د-ع-ل-ج:apparent-definition-difference:61",
+    "type": "disagreement",
+    "root": "د-ع-ل-ج",
+    "title": "اختلاف تعريف ظاهري — د-ع-ل-ج",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الدَّعْلَجُ: الحِمارُ ‖ الدَّعْلَجُ: ألوان الثياب",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:د-غ-ر-ق:apparent-definition-difference:62",
+    "type": "disagreement",
+    "root": "د-غ-ر-ق",
+    "title": "اختلاف تعريف ظاهري — د-غ-ر-ق",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الدَّغْرَقة: إلباسُ الليل كلَّ شيء ‖ الدَّغْرَقةُ: كدورةٌ في الماء،",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:د-ل-غ-ف:apparent-definition-difference:63",
+    "type": "disagreement",
+    "root": "د-ل-غ-ف",
+    "title": "اختلاف تعريف ظاهري — د-ل-غ-ف",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | ادْلَغَفَّ: جاء للسَّرِقة في خَتْلٍ واسْتِتارٍ ‖ يقال: قدِ ادْلَغَفِّ إلى متاعي، وهو لا يراني",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:د-ن-ق-س:apparent-definition-difference:64",
+    "type": "disagreement",
+    "root": "د-ن-ق-س",
+    "title": "اختلاف تعريف ظاهري — د-ن-ق-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | دنقسالدَّنْقَسَةُ: الإِفْسَادُ بَيْنَ القَوْمِ، رَوَاه الأَمَوِيُّ هَكَذَا بالقَافِ والسِّينِ، وَ ‖ الدَّنْقَسَةُ: تَطَأْطؤُ الرأْس",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:د-ن-ق-س:apparent-definition-difference:65",
+    "type": "disagreement",
+    "root": "د-ن-ق-س",
+    "title": "اختلاف تعريف ظاهري — د-ن-ق-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | دنقسالدَّنْقَسَةُ: الإِفْسَادُ بَيْنَ القَوْمِ، رَوَاه الأَمَوِيُّ هَكَذَا بالقَافِ والسِّينِ، وَ ‖ الدَّنْقَسَةُ: تطأطؤ الرأس ذلاً وخضوعا، وخفض البصر",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:د-ر-د-ب-س:apparent-definition-difference:66",
+    "type": "disagreement",
+    "root": "د-ر-د-ب-س",
+    "title": "اختلاف تعريف ظاهري — د-ر-د-ب-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | دردبسالدَّرْدَبِيسُ: الدَّاهِيَةُ، قَالَ جُرَيٌّ الكاهِلِيُّ:(وَلَو جَرَّبْتَنِي فِي ذَاكَ يَوْماً ‖ الدَرْدَبِيسُ: خَرَزَةٌ سوداءٌ كأَن سوادَها لونُ الكبد، إِذارفعتها واستَشْفَفْتَها رأَيتها تَشِفُّ مثل لون العنبة الحمراء،تَتَجَبَّبُ بها المرأَة إِلى زوجها، تو",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ذ-ب-ب:attribution-note:67",
+    "type": "disagreement",
+    "root": "ذ-ب-ب",
+    "title": "ملاحظة نسبة — ذ-ب-ب",
+    "detail": "المدوّنة القرآنية تنسب الصيغة المكررة «ذ-ب-ذ-ب» (1 مرة) جذرًا مستقلًا، والمعاجم تعالجها تحت الجذر الثلاثي «ذ-ب-ب» (تاج العروس، لسان العرب، المحكم، الصحاح، أساس البلاغة). ولا مدخل مستقل لها في المعاجم الحاكمة. فلا يُنشأ لها جذر مستقل هنا، وتبقى نسبتها موثقة كما هي دون ربط آياتها بهذه الصفحة.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:bare:ذ-ي-و",
+    "type": "bare-root",
+    "root": "ذ-ي-و",
+    "title": "جذر عارٍ بلا مدخل معجمي مسجل — ذ-ي-و",
+    "detail": "لا مدخل معجم مسجل لهذا الجذر في بياناتنا الحالية — لا مقارنة ممكنة، ولا مقارنة مخترعة",
+    "source": "data/comparison",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:disagreement:ذ-ر-م-ل:apparent-definition-difference:68",
+    "type": "disagreement",
+    "root": "ذ-ر-م-ل",
+    "title": "اختلاف تعريف ظاهري — ذ-ر-م-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | التهذيب: ذَرْمَل الرجُل إِذا أَخرج خُبْزته مُرَمَّدَةً ليعجلهاعلى الضيف ‖ الذَّرْمَلةُ: السَّلْحُ بهذا تم حرف الذال ولا خماسي له والحمد لله",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ر-ض-ي:variant-dispute:69",
+    "type": "disagreement",
+    "root": "ر-ض-ي",
+    "title": "خلاف صيغة مرتبطة — ر-ض-ي",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ر-ض-و» (73 مرة)، والمعاجم تذكر المدخلين: «ر-ض-و» في المحكم و«ر-ض-ي» في المفردات، تاج العروس، لسان العرب، القاموس المحيط — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «ر-ض-ي» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ر-ف-ف:attribution-note:70",
+    "type": "disagreement",
+    "root": "ر-ف-ف",
+    "title": "ملاحظة نسبة — ر-ف-ف",
+    "detail": "المدوّنة القرآنية تنسب الصيغة المكررة «ر-ف-ر-ف» (1 مرة) جذرًا مستقلًا، والمعاجم تعالجها تحت الجذر الثلاثي «ر-ف-ف» (تاج العروس، لسان العرب، المحكم، الصحاح، أساس البلاغة). ولا مدخل مستقل لها في المعاجم الحاكمة. فلا يُنشأ لها جذر مستقل هنا، وتبقى نسبتها موثقة كما هي دون ربط آياتها بهذه الصفحة.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ر-ق-و:variant-dispute:71",
+    "type": "disagreement",
+    "root": "ر-ق-و",
+    "title": "خلاف صيغة مرتبطة — ر-ق-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ر-ق-ي» (4 مرة)، والمعاجم تذكر المدخلين: «ر-ق-ي» في المفردات، تاج العروس، المحكم، الصحاح، أساس البلاغة، القاموس المحيط و«ر-ق-و» في تاج العروس، المحكم — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «ر-ق-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ر-م-س:apparent-definition-difference:72",
+    "type": "disagreement",
+    "root": "ر-م-س",
+    "title": "اختلاف تعريف ظاهري — ر-م-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | رمسالرَّمْسُ: كِتْمانُ الخَبرِ، يُ ‖ الرَّمْسُ: الصوت الخَفِيُّ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ر-ه-أ:addad:73",
+    "type": "disagreement",
+    "root": "ر-ه-أ",
+    "title": "أضداد — ر-ه-أ",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ز-ب-ي:addad:74",
+    "type": "disagreement",
+    "root": "ز-ب-ي",
+    "title": "أضداد — ز-ب-ي",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ز-ل-ل:attribution-note:75",
+    "type": "disagreement",
+    "root": "ز-ل-ل",
+    "title": "ملاحظة نسبة — ز-ل-ل",
+    "detail": "المدوّنة القرآنية تنسب الصيغة المكررة «ز-ل-ز-ل» (6 مرات) جذرًا مستقلًا، والمعاجم تعالجها تحت الجذر الثلاثي «ز-ل-ل» (تاج العروس، لسان العرب، المحكم، الصحاح، أساس البلاغة). ولا مدخل مستقل لها في المعاجم الحاكمة. فلا يُنشأ لها جذر مستقل هنا، وتبقى نسبتها موثقة كما هي دون ربط آياتها بهذه الصفحة.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ز-ر-د-م:apparent-definition-difference:76",
+    "type": "disagreement",
+    "root": "ز-ر-د-م",
+    "title": "اختلاف تعريف ظاهري — ز-ر-د-م",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | زَرْدَمَهُ: خنقه وزَرْدَبَه كذلك ‖ الزَّرْدَمَةُ: الابتلاعُ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ز-ر-ف-ق:apparent-definition-difference:77",
+    "type": "disagreement",
+    "root": "ز-ر-ف-ق",
+    "title": "اختلاف تعريف ظاهري — ز-ر-ف-ق",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | زرفقزَرْفَق: أَسرع، مثلُ هَزْرَقَ ‖ الزَّرْفَقةُ: السُّرْعة",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ز-ر-ن-ق:apparent-definition-difference:78",
+    "type": "disagreement",
+    "root": "ز-ر-ن-ق",
+    "title": "اختلاف تعريف ظاهري — ز-ر-ن-ق",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الزُّرْنُوقانِ: حائطان، وفي المحكم: مَنارتانِ تُبْنَيانِ علىرأْس البئر من جانبيها فتُوضع عليهما النَّعامةُ، وهي خشبة تُعَرَّض عليهماثم تعلق فيها البَكْرة فيُسْت ‖ الزُّرْنُوق: ظرف يستقى به الماء",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ز-ع-ن-ف:apparent-definition-difference:79",
+    "type": "disagreement",
+    "root": "ز-ع-ن-ف",
+    "title": "اختلاف تعريف ظاهري — ز-ع-ن-ف",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الزِّعْنِفةُ: طائفةٌ من كل شيء، وجَمْعُها زَعانِفُ ‖ الزِّعْنِفةُ: صِنْفةٌ من ثَوب وطائفة من قبيلة يَشِذُّ ويَنْفَرِدُ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ز-ه-م-ق:apparent-definition-difference:80",
+    "type": "disagreement",
+    "root": "ز-ه-م-ق",
+    "title": "اختلاف تعريف ظاهري — ز-ه-م-ق",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الزَّهْمَقَة: نَتْن العِرْض، وقيل: هو خُبث الريح عامة، وقيل: أيخَبيثُها مُنْتِنُها ‖ الزَّهَمَقَةُ: الزُّهُومةُ السَّيِّئةُ تجدُها من اللَّحْمِ الغثَ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:س-د-ف:addad:81",
+    "type": "disagreement",
+    "root": "س-د-ف",
+    "title": "أضداد — س-د-ف",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:س-د-و:variant-dispute:82",
+    "type": "disagreement",
+    "root": "س-د-و",
+    "title": "خلاف صيغة مرتبطة — س-د-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «س-د-ي» (1 مرة)، والمعاجم تذكر المدخلين: «س-د-ي» في تاج العروس، المحكم، أساس البلاغة و«س-د-و» في تاج العروس، المحكم، كتاب العين — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «س-د-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:س-ر-ر:addad:83",
+    "type": "disagreement",
+    "root": "س-ر-ر",
+    "title": "أضداد — س-ر-ر",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:س-ر-و:variant-dispute:84",
+    "type": "disagreement",
+    "root": "س-ر-و",
+    "title": "خلاف صيغة مرتبطة — س-ر-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «س-ر-ي» (8 مرة)، والمعاجم تذكر المدخلين: «س-ر-ي» في المفردات، تاج العروس، المحكم و«س-ر-و» في تاج العروس، المحكم، أساس البلاغة، كتاب العين — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «س-ر-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:س-ع-و:variant-dispute:85",
+    "type": "disagreement",
+    "root": "س-ع-و",
+    "title": "خلاف صيغة مرتبطة — س-ع-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «س-ع-ي» (30 مرة)، والمعاجم تذكر المدخلين: «س-ع-ي» في المفردات، تاج العروس، المحكم، الصحاح، أساس البلاغة، القاموس المحيط و«س-ع-و» في المحكم — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «س-ع-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:س-ل-ع:apparent-definition-difference:86",
+    "type": "disagreement",
+    "root": "س-ل-ع",
+    "title": "اختلاف تعريف ظاهري — س-ل-ع",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | سلعالسَّلْعُ: الشَّقُّ فِي القدَمِ، ج: سُلوعٌ، نَقله الجَوْهَرِيُّ ‖ السَّلَعُ: البَرَصُ، والأَسْلَعُ: الأَبْرَصُ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:س-ن-ط:apparent-definition-difference:87",
+    "type": "disagreement",
+    "root": "س-ن-ط",
+    "title": "اختلاف تعريف ظاهري — س-ن-ط",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | سنطالسَّنْطُ: قَرَظٌ يَنْبُتُ بمِصْرَ، قالَ الدِّينَوَريُّ: بالصَّعيدِ، وَهُوَ أَجْوَدُ حَطَبِهم، يَزْعُمونَ أنَّه أَكْثَرُه نَارا، وأَقَلُّه رَماداً، ‖ السِّنْطُ: المَفْصِلُ بين الكَفِّ والساعِدِ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:bare:س-ه-ه",
+    "type": "bare-root",
+    "root": "س-ه-ه",
+    "title": "جذر عارٍ بلا مدخل معجمي مسجل — س-ه-ه",
+    "detail": "لا مدخل معجم مسجل لهذا الجذر في بياناتنا الحالية — لا مقارنة ممكنة، ولا مقارنة مخترعة",
+    "source": "data/comparison",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:disagreement:س-و-و:variant-dispute:88",
+    "type": "disagreement",
+    "root": "س-و-و",
+    "title": "خلاف صيغة مرتبطة — س-و-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «س-و-ي» (83 مرة)، والمعاجم تذكر المدخلين: «س-و-ي» في المحكم، أساس البلاغة، كتاب العين و«س-و-و» في تاج العروس — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «س-و-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:س-ح-ت-ن:apparent-definition-difference:89",
+    "type": "disagreement",
+    "root": "س-ح-ت-ن",
+    "title": "اختلاف تعريف ظاهري — س-ح-ت-ن",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | سَحْتَنَه: إِذا ذَبَحَه ‖ الأَزهري: ابن الأَعرابي السَّحْتَنةُ الأُبْنة الغليظة فيالغُصن",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:س-ر-ب-خ:apparent-definition-difference:90",
+    "type": "disagreement",
+    "root": "س-ر-ب-خ",
+    "title": "اختلاف تعريف ظاهري — س-ر-ب-خ",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | السَّرْبَخُ: الأَرض الواسعة ‖ السَّرْبَخُ: مفازة لا يهتدى فيها",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:س-ر-ن-د:apparent-definition-difference:91",
+    "type": "disagreement",
+    "root": "س-ر-ن-د",
+    "title": "اختلاف تعريف ظاهري — س-ر-ن-د",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | السرَنْدى: الشديد ‖ السَّرَندَى: الجريء من الرجال الذي لا يَهُولُه شَيْءٌ،",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:س-ل-ح-ب:apparent-definition-difference:92",
+    "type": "disagreement",
+    "root": "س-ل-ح-ب",
+    "title": "اختلاف تعريف ظاهري — س-ل-ح-ب",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الـمُسْلَحِبُّ: الـمُنْبَطِـحُ ‖ المُسْلَحِبُّ: الطّريق البّين",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:س-ل-ط-ح:apparent-definition-difference:93",
+    "type": "disagreement",
+    "root": "س-ل-ط-ح",
+    "title": "اختلاف تعريف ظاهري — س-ل-ط-ح",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الاسْلِنْطاحُ: الطُّول والعَرْضُ ‖ السلاطح: العريض",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:س-م-س-ق:apparent-definition-difference:94",
+    "type": "disagreement",
+    "root": "س-م-س-ق",
+    "title": "اختلاف تعريف ظاهري — س-م-س-ق",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | السَّمْسَق: السِّمْسِم، وقيل: المَرْزَنْجوشْ ‖ والمُستُقة: الياسمين",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:س-م-ه-د:apparent-definition-difference:95",
+    "type": "disagreement",
+    "root": "س-م-ه-د",
+    "title": "اختلاف تعريف ظاهري — س-م-ه-د",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | السَّمْهَدُ: الكثير اللحم الجسيم من الإِبل ‖ السَّمْهَدُ: الشيء اليابس التصلْب",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:س-م-ه-ر:apparent-definition-difference:96",
+    "type": "disagreement",
+    "root": "س-م-ه-ر",
+    "title": "اختلاف تعريف ظاهري — س-م-ه-ر",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | السَّمْهَرِيُّ: الرُّمْحُ الصَّلِيبُ العُودِ ‖ السَّمْهريّ: ضربٌ من صِلاب الرِّماح",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:س-ن-د-ر:apparent-definition-difference:97",
+    "type": "disagreement",
+    "root": "س-ن-د-ر",
+    "title": "اختلاف تعريف ظاهري — س-ن-د-ر",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | السَّنْدَرَةُ: السُّرْعةُ ‖ السّندريّ: ضرب من السّهام والنِّصال مُحكَم الصّنعة",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:س-ل-ن-ط-ع:apparent-definition-difference:98",
+    "type": "disagreement",
+    "root": "س-ل-ن-ط-ع",
+    "title": "اختلاف تعريف ظاهري — س-ل-ن-ط-ع",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | السُّلْطُوعُ: الجَبل الأَملس ‖ السَّلَنْطَعُ: الرّجُل المُتَعَتِّهُ في كلامه كأنه مجنُون",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ش-ر-ي:addad:99",
+    "type": "disagreement",
+    "root": "ش-ر-ي",
+    "title": "أضداد — ش-ر-ي",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:bare:ش-س-و",
+    "type": "bare-root",
+    "root": "ش-س-و",
+    "title": "جذر عارٍ بلا مدخل معجمي مسجل — ش-س-و",
+    "detail": "لا مدخل معجم مسجل لهذا الجذر في بياناتنا الحالية — لا مقارنة ممكنة، ولا مقارنة مخترعة",
+    "source": "data/comparison",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:bare:ش-ش-و",
+    "type": "bare-root",
+    "root": "ش-ش-و",
+    "title": "جذر عارٍ بلا مدخل معجمي مسجل — ش-ش-و",
+    "detail": "لا مدخل معجم مسجل لهذا الجذر في بياناتنا الحالية — لا مقارنة ممكنة، ولا مقارنة مخترعة",
+    "source": "data/comparison",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:disagreement:ش-ع-ب:addad:100",
+    "type": "disagreement",
+    "root": "ش-ع-ب",
+    "title": "أضداد — ش-ع-ب",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ش-ف-ي:variant-dispute:101",
+    "type": "disagreement",
+    "root": "ش-ف-ي",
+    "title": "خلاف صيغة مرتبطة — ش-ف-ي",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ش-ف-و» (2 مرة)، والمعاجم تذكر المدخلين: «ش-ف-و» في تاج العروس، المحكم، كتاب العين و«ش-ف-ي» في تاج العروس، لسان العرب، المحكم، الصحاح، أساس البلاغة — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «ش-ف-ي» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ش-م-ز:apparent-definition-difference:102",
+    "type": "disagreement",
+    "root": "ش-م-ز",
+    "title": "اختلاف تعريف ظاهري — ش-م-ز",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | شمزالشَّمْزُ: نُفورُ النَّفْسِ مِمّا تكرَه، عَن ابْن الأَعرابيّ ‖ الشَّمْزُ: التَّقَبُّض",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ش-و-و:variant-dispute:103",
+    "type": "disagreement",
+    "root": "ش-و-و",
+    "title": "خلاف صيغة مرتبطة — ش-و-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ش-و-ي» (2 مرة)، والمعاجم الحاكمة تذكر المدخل بصيغة «ش-و-ي» في المفردات، تاج العروس، المحكم، الصحاح، أساس البلاغة، القاموس المحيط، كتاب العين ولا تذكر «ش-و-و» — وتُعرض هنا تحت «ش-و-و» المسجل في قائمة الجذور، مع بيان أن صيغة المعاجم هي «ش-و-ي».",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ش-ر-ع-ب:apparent-definition-difference:104",
+    "type": "disagreement",
+    "root": "ش-ر-ع-ب",
+    "title": "اختلاف تعريف ظاهري — ش-ر-ع-ب",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الشَّرْعَبُ: الطويل ‖ الشَرْعَبَةُ: شَقُّ اللَّحم والأديم طُولاً",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ش-ع-ف-ر:apparent-definition-difference:105",
+    "type": "disagreement",
+    "root": "ش-ع-ف-ر",
+    "title": "اختلاف تعريف ظاهري — ش-ع-ف-ر",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | شَعْفَرٌ: من أَسماء النساء ‖ شَعْفَر: بَطْنٌ من بني ثَعْلَبة يقال لهم: بنو السِّعْلاة، قال الشمّاخ:وإني لولا شَعْفُرٌ إن أرَدْتُهم",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ش-م-ع-ل:apparent-definition-difference:106",
+    "type": "disagreement",
+    "root": "ش-م-ع-ل",
+    "title": "اختلاف تعريف ظاهري — ش-م-ع-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | شمعلاشْمَعَلَّ: أشْرَفَ، نَقَلَهُ الصَّاغَانِيُّ، وقالَ أَبُو تُرَابٍ: سَمِعْتُ بعضَ قَيْسٍ يَقولُ: اشْمَعَطَّ الْقَوْمُ فِي الطَّلَبِ، واشْمَعَلُّوا، إِذا بَاد ‖ المُشْمَعِلُّ: المتفرِّق",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ش-ن-خ-ب:apparent-definition-difference:107",
+    "type": "disagreement",
+    "root": "ش-ن-خ-ب",
+    "title": "اختلاف تعريف ظاهري — ش-ن-خ-ب",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الشُّنْخُوب: فَرْعُ الكاهِل ‖ الشُّنْخُوبُ: رأس دهق من الجبل، وجمعه: شَناخيبُ، قالوأبْصَرَتْ شَخْصَه من رأس مرقبة",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ش-ن-ع-ف:apparent-definition-difference:108",
+    "type": "disagreement",
+    "root": "ش-ن-ع-ف",
+    "title": "اختلاف تعريف ظاهري — ش-ن-ع-ف",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الشَّنْعَفَةُ: الطول ‖ الشنعاف: الرّجل الطويلُ العاجز الرِّخْو",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ص-ر-ر:attribution-note:109",
+    "type": "disagreement",
+    "root": "ص-ر-ر",
+    "title": "ملاحظة نسبة — ص-ر-ر",
+    "detail": "المدوّنة القرآنية تنسب الصيغة المكررة «ص-ر-ص-ر» (3 مرات) جذرًا مستقلًا، والمعاجم تعالجها تحت الجذر الثلاثي «ص-ر-ر» (تاج العروس، لسان العرب، المحكم، الصحاح، أساس البلاغة). ولا مدخل مستقل لها في المعاجم الحاكمة. فلا يُنشأ لها جذر مستقل هنا، وتبقى نسبتها موثقة كما هي دون ربط آياتها بهذه الصفحة.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ص-ف-ف:attribution-note:110",
+    "type": "disagreement",
+    "root": "ص-ف-ف",
+    "title": "ملاحظة نسبة — ص-ف-ف",
+    "detail": "المدوّنة القرآنية تنسب الصيغة المكررة «ص-ف-ص-ف» (1 مرة) جذرًا مستقلًا، والمعاجم تعالجها تحت الجذر الثلاثي «ص-ف-ف» (تاج العروس، لسان العرب، المحكم، الصحاح، أساس البلاغة). ولا مدخل مستقل لها في المعاجم الحاكمة. فلا يُنشأ لها جذر مستقل هنا، وتبقى نسبتها موثقة كما هي دون ربط آياتها بهذه الصفحة.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ص-ل-ل:attribution-note:111",
+    "type": "disagreement",
+    "root": "ص-ل-ل",
+    "title": "ملاحظة نسبة — ص-ل-ل",
+    "detail": "المدوّنة القرآنية تنسب الصيغة المكررة «ص-ل-ص-ل» (4 مرات) جذرًا مستقلًا، والمعاجم تعالجها تحت الجذر الثلاثي «ص-ل-ل» (المفردات، تاج العروس، لسان العرب، المحكم، الصحاح، أساس البلاغة). ولا مدخل مستقل لها في المعاجم الحاكمة. فلا يُنشأ لها جذر مستقل هنا، وتبقى نسبتها موثقة كما هي دون ربط آياتها بهذه الصفحة.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ص-ل-و:variant-dispute:112",
+    "type": "disagreement",
+    "root": "ص-ل-و",
+    "title": "خلاف صيغة مرتبطة — ص-ل-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ص-ل-ي» (25 مرة)، والمعاجم تذكر المدخلين: «ص-ل-ي» في تاج العروس، المحكم، أساس البلاغة، القاموس المحيط و«ص-ل-و» في تاج العروس، المحكم — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «ص-ل-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ص-ر-د-ح:apparent-definition-difference:113",
+    "type": "disagreement",
+    "root": "ص-ر-د-ح",
+    "title": "اختلاف تعريف ظاهري — ص-ر-د-ح",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الصَّرْدَحَةُ: الصحراء التي لا تنبت، وهي غَلْظٌ من الأَرضمُسْتَوٍ ‖ الصَّرْدُح: المكانُ الصّلب",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ص-ع-ن-ب:apparent-definition-difference:114",
+    "type": "disagreement",
+    "root": "ص-ع-ن-ب",
+    "title": "اختلاف تعريف ظاهري — ص-ع-ن-ب",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الصَّعْنَبُ: الصغير الرأْس ‖ الصَّعْنَبَةٌ: أن تُصَعْنِبَ الثريدة، تضُمُّ جوانبها وتُكَوِّمُ صَومعتها",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ص-ل-د-ح:apparent-definition-difference:115",
+    "type": "disagreement",
+    "root": "ص-ل-د-ح",
+    "title": "اختلاف تعريف ظاهري — ص-ل-د-ح",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الصَّلَوْدَحُ: الصُّلْبُ ‖ الصَّلْدَحُ: هو الحجرُ العريضُ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ص-ن-ب-ع:apparent-definition-difference:116",
+    "type": "disagreement",
+    "root": "ص-ن-ب-ع",
+    "title": "اختلاف تعريف ظاهري — ص-ن-ب-ع",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الأَزهري: تقول رأَيتُه يُصَنْبِعُ لُؤْماً ‖ والصَّنْبَعَةُ: انقباض البخيل عند المسألة",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ض-ح-ل:apparent-definition-difference:117",
+    "type": "disagreement",
+    "root": "ض-ح-ل",
+    "title": "اختلاف تعريف ظاهري — ض-ح-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | ضحلالضَّحْلُ: الْماءُ الْقَلِيلُ، وهوَ الضَّحْضَاحُ، كَما فِي الصّحاحِ، وَفِي المُحْكَمِ: هوَ الماءُ الرَّقِيقُ عَلى وَجْهِ الأَرْضِ، لَا عُمْقَ لَهُ، قالَ شيخُ ‖ الضَّحْلُ: القريبُ القَعْر",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ض-ز-ز:apparent-definition-difference:118",
+    "type": "disagreement",
+    "root": "ض-ز-ز",
+    "title": "اختلاف تعريف ظاهري — ض-ز-ز",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | ضززالأَضَزُّ: السَّيِّئُ الخلُقِ العَسِرُ، هَكَذَا نَقَلَه الصَّاغانِيّ، وَهُوَ مَجاز ‖ الضَّزَزُ: لُزُوقُ الحنك الأَعلى بالأَسفل إِذا تكلم الرجل تكادأَضراسه العُليا تَمَسُّ السفلى فيتكلم وفُوهُ مُنْضَمٌّ، وقيل: هو ضِيقالشِّدق والفم في دِقَّةٍ من م",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ض-ع-ع:apparent-definition-difference:119",
+    "type": "disagreement",
+    "root": "ض-ع-ع",
+    "title": "اختلاف تعريف ظاهري — ض-ع-ع",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | ضععالضَّعْضاع: الضعيفُ من كلِّ شيءٍ، نَقله الجَوْهَرِيّ ‖ الضَّعْضَعةُ: الخُضُوعُ والتذلُّلُ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ط-ل-ب:addad:120",
+    "type": "disagreement",
+    "root": "ط-ل-ب",
+    "title": "أضداد — ط-ل-ب",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ط-م-ل:apparent-definition-difference:121",
+    "type": "disagreement",
+    "root": "ط-م-ل",
+    "title": "اختلاف تعريف ظاهري — ط-م-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | طملالطَّمْلُ: الْخَلْقُ كُلُّهُمْ ‖ الطَّمْلُ: السَّير العنيف",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ط-ه-ف:apparent-definition-difference:122",
+    "type": "disagreement",
+    "root": "ط-ه-ف",
+    "title": "اختلاف تعريف ظاهري — ط-ه-ف",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | طهـفالطَّهْفَةُ: أَعالِي الجَنْبَةِ الغَضَّةِ إِذا كَانَت غيرَ مُتكاوِسَةٍ، قالَهُ أَبو حَنيفَةَ، وَفِي الصِّحاحِ: أَعالِي الصِّلِّيَانِ ‖ الطَّهْفُ: نبت يُشْبِه الدُّخْنَ إلا أَنه أَرَقّ منه وأَلطف",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ط-غ-م-س:apparent-definition-difference:123",
+    "type": "disagreement",
+    "root": "ط-غ-م-س",
+    "title": "اختلاف تعريف ظاهري — ط-غ-م-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الطُّغْمُوسُ: الذي أَعْيا خُبْثاً ‖ الطُّغْمُوس: المارد من الشياطين، والخبيث من القطارب",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ط-ه-م-ل:apparent-definition-difference:124",
+    "type": "disagreement",
+    "root": "ط-ه-م-ل",
+    "title": "اختلاف تعريف ظاهري — ط-ه-م-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | طهـملالطَّهْمَلُ: الَّذِي لَا يُوجَدُ لَهُ حَجْمٌ إِذا مُسَّ، عَن ابنِ عَبَّادٍ، وَأَيْضًا: الْمَرْأَةُ الدَّقِيقَةُ، هَكَذَا فِي النُّسَخِ، وفيهِ نَظَرٌ، لأَنّ ‖ الطَّهْمَل: الجَسِيم القبيحُ الخِلْقة، والمرأَة طَهْمَلةٌ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ط-ه-م-ل:apparent-definition-difference:125",
+    "type": "disagreement",
+    "root": "ط-ه-م-ل",
+    "title": "اختلاف تعريف ظاهري — ط-ه-م-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | طهـملالطَّهْمَلُ: الَّذِي لَا يُوجَدُ لَهُ حَجْمٌ إِذا مُسَّ، عَن ابنِ عَبَّادٍ، وَأَيْضًا: الْمَرْأَةُ الدَّقِيقَةُ، هَكَذَا فِي النُّسَخِ، وفيهِ نَظَرٌ، لأَنّ ‖ الطَّهْمَل: الجسيم القبيح الخِلقة الأسْود، والمرأة: طهملة،",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ظ-ر-ف:apparent-definition-difference:126",
+    "type": "disagreement",
+    "root": "ظ-ر-ف",
+    "title": "اختلاف تعريف ظاهري — ظ-ر-ف",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | ظرفالظَّرفُ: الوِعاءُ وَمِنْه ظَرْفا الزَّمانِ والمَكانِ عندَ النَّحْوِيين، كَمَا فِي الصِّحَاح والعُبابِ ج: ظُرُوفٌ ‖ الظَّرف: البَراعةُ وذكاء القلب، يُوصَف به الفِتْيانُ الأَزْوالُوالفَتَياتُ الزَّوْلاتُ ولا يوصف به الشيخ ولا السيد، وقيل: الظرفُ حسنُالعِبارة، وقيل: حسن الهيئة،",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-د-ف:apparent-definition-difference:127",
+    "type": "disagreement",
+    "root": "ع-د-ف",
+    "title": "اختلاف تعريف ظاهري — ع-د-ف",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | عدفالعَدْفُ: النَّوالُ القَلِيلُ يُ ‖ العَدْفُ: الأَكل",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-ذ-ل:apparent-definition-difference:128",
+    "type": "disagreement",
+    "root": "ع-ذ-ل",
+    "title": "اختلاف تعريف ظاهري — ع-ذ-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | عذلالْعَذْلُ: الْمَلاَمَةُ، عَذَلَهُ، يَعْذِلُهُ، عَذْلاً، كالتَّعْذِيلِ، شُدِّدَ لِلْكَثْرَةِ، والاِسْمُ: الْعَذَلُ، مُحَرَّكَةً، واعْتَذَلَ الرِّجُلُ، وَتَعَذ ‖ العَذْلُ: اللَّومُ، والعَذُل مثلُه",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-ر-و:variant-dispute:129",
+    "type": "disagreement",
+    "root": "ع-ر-و",
+    "title": "خلاف صيغة مرتبطة — ع-ر-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ع-ر-ي» (3 مرة)، والمعاجم تذكر المدخلين: «ع-ر-ي» في المفردات، تاج العروس، المحكم، أساس البلاغة و«ع-ر-و» في تاج العروس، المحكم، كتاب العين — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «ع-ر-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-س-و:variant-dispute:130",
+    "type": "disagreement",
+    "root": "ع-س-و",
+    "title": "خلاف صيغة مرتبطة — ع-س-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ع-س-ي» (30 مرة)، والمعاجم تذكر المدخلين: «ع-س-ي» في المفردات، تاج العروس، المحكم، أساس البلاغة، القاموس المحيط و«ع-س-و» في تاج العروس، المحكم، كتاب العين — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «ع-س-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-ص-و:variant-dispute:131",
+    "type": "disagreement",
+    "root": "ع-ص-و",
+    "title": "خلاف صيغة مرتبطة — ع-ص-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ع-ص-ي» (32 مرة)، والمعاجم تذكر المدخلين: «ع-ص-ي» في تاج العروس، المحكم، أساس البلاغة و«ع-ص-و» في تاج العروس، المحكم، كتاب العين — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «ع-ص-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-ق-ف:apparent-definition-difference:132",
+    "type": "disagreement",
+    "root": "ع-ق-ف",
+    "title": "اختلاف تعريف ظاهري — ع-ق-ف",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | عقفالعَقْفُ: الثَّعْلَبُ نَقَله الجَوْهرِيُّ وابنُ فارِسٍ، وأَنشدَ الأَوَّلُ لحُميْدِ بنِ ثَوْر: كأَنَّه عَقْفٌ تَوَلَّى يَهْرُبُ من أَكْلُبٍ يَعْقُفُهُنَّ أَكْ ‖ العَقْفُ: العَطْف والتلْوِيةُ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-ي-و:variant-dispute:133",
+    "type": "disagreement",
+    "root": "ع-ي-و",
+    "title": "خلاف صيغة مرتبطة — ع-ي-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ع-ي-ي» (2 مرة)، والمعاجم الحاكمة تذكر المدخل بصيغة «ع-ي-ي» في المفردات، تاج العروس، الصحاح، أساس البلاغة، كتاب العين ولا تذكر «ع-ي-و» — وتُعرض هنا تحت «ع-ي-و» المسجل في قائمة الجذور، مع بيان أن صيغة المعاجم هي «ع-ي-ي».",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-ب-ه-ر:apparent-definition-difference:134",
+    "type": "disagreement",
+    "root": "ع-ب-ه-ر",
+    "title": "اختلاف تعريف ظاهري — ع-ب-ه-ر",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | العَبْهَرُ: الممتلئ شدّةً وغِلَظاً ‖ العَبْهَر: اسْمٌ للنَّرجِس، ويقال للياسَمين",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-ت-ر-ف:apparent-definition-difference:135",
+    "type": "disagreement",
+    "root": "ع-ت-ر-ف",
+    "title": "اختلاف تعريف ظاهري — ع-ت-ر-ف",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | العِتْرِيف: الخبيث الفاجر الذي لا يبالي ما صنع، وجمعه عَتارِيف ‖ العُتْرُفان: الديك",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-ث-ج-ل:apparent-definition-difference:136",
+    "type": "disagreement",
+    "root": "ع-ث-ج-ل",
+    "title": "اختلاف تعريف ظاهري — ع-ث-ج-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | عثجلالعَثْجَلُ: الْعَظِيمُ الْبَطْنِ، مِثْلُ الأَثْجَلِ، نَقَلَهُ الجَوْهَرِيُّ عَن أبي عُبَيْدٍ، كالْعُثَاجِلِ، كعُلاَبِطٍ، عَن ابنِ سِيدَه ‖ العَثْجَل: الواسع الضَّخْم من الأَوْعِيَة والأَسْقِية ونحوها",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-ث-ج-ل:apparent-definition-difference:137",
+    "type": "disagreement",
+    "root": "ع-ث-ج-ل",
+    "title": "اختلاف تعريف ظاهري — ع-ث-ج-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | عثجلالعَثْجَلُ: الْعَظِيمُ الْبَطْنِ، مِثْلُ الأَثْجَلِ، نَقَلَهُ الجَوْهَرِيُّ عَن أبي عُبَيْدٍ، كالْعُثَاجِلِ، كعُلاَبِطٍ، عَن ابنِ سِيدَه ‖ العَثْجَلُ: الواسعُ الضَّخم من الأسقِية والأوعية ونحوها، قال الراجز يصف الناقة:تَسقي به ذاتَ فراغٍ عثْجَلاأي كَرْشاً واسعاً",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-ر-ق-ل:apparent-definition-difference:138",
+    "type": "disagreement",
+    "root": "ع-ر-ق-ل",
+    "title": "اختلاف تعريف ظاهري — ع-ر-ق-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | عرقلالْعَرِاقِيلُ: الدَّوَاهِي، كَما فِي الصِّحاحِ، والْعَراقِيلُ مِنَ الأُمُورِ: صِعَابُها، كَعَراقِيبِها، كَما فِي الصِّحاحِ ‖ العِرْقيلُ: صُفْرةُ البَيْض، قال الشاعر:طِفلةٌ تَحسَبُ المَجاسِدَ منها",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-ر-م-س:apparent-definition-difference:139",
+    "type": "disagreement",
+    "root": "ع-ر-م-س",
+    "title": "اختلاف تعريف ظاهري — ع-ر-م-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | العِرْمِسُ: الصخرة ‖ العِرْمِسُ: اسم للصَّخْرة تُنْعَتُ به الناقةُ الصُلْبة،",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-ر-ه-م:apparent-definition-difference:140",
+    "type": "disagreement",
+    "root": "ع-ر-ه-م",
+    "title": "اختلاف تعريف ظاهري — ع-ر-ه-م",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | العُراهِمُ: الغليظُ من الإِبل ‖ العُراهِم: التّارُّ الناعِمُ من كلّ شيءٍ،",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-س-ق-ل:apparent-definition-difference:141",
+    "type": "disagreement",
+    "root": "ع-س-ق-ل",
+    "title": "اختلاف تعريف ظاهري — ع-س-ق-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | عسقلالْعَسْقَلَةُ: مَكانٌ فيهِ صَلاَبَةٌ، ونُشُوزٌ، وحِجَارَةٌ بِيضٌ كَما فِي المُحِيطِ، والمُحْكَمِ، وأَيضاً: تَرَيُّعُ السَّرابِ، وتَلَمُّعُهُ ‖ والعُسْقُولةُ: ضَرْبٌ من الجَبْأَةِ ، وهي كَمْأَة لَونُها بين البياض والحُمْرة، ويُجْمَعُ عَساقِل،",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-س-ق-ل:apparent-definition-difference:142",
+    "type": "disagreement",
+    "root": "ع-س-ق-ل",
+    "title": "اختلاف تعريف ظاهري — ع-س-ق-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | العَسْقَلة: مكانٌ فيه صَلابةٌ وحجارةٌ بيضٌ ‖ والعُسْقُولةُ: ضَرْبٌ من الجَبْأَةِ ، وهي كَمْأَة لَونُها بين البياض والحُمْرة، ويُجْمَعُ عَساقِل،",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-ش-ر-ق:apparent-definition-difference:143",
+    "type": "disagreement",
+    "root": "ع-ش-ر-ق",
+    "title": "اختلاف تعريف ظاهري — ع-ش-ر-ق",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | العِشْرِقُ: شجر، وقيل نبت، واحدته عِشْرِقَة ‖ العِشْرِقُ: حَشيش وَرَقُه شبيه بوَرَق الغار إلاّ أنَّه أعظم، إذا حَرَّكَتْه الرِّيحُ سَمِعتَ له زَجَلاً شديداً، قال الأعشى: تسمع للحلي وسواسا إذا انصرفت",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-ش-ز-ن:apparent-definition-difference:144",
+    "type": "disagreement",
+    "root": "ع-ش-ز-ن",
+    "title": "اختلاف تعريف ظاهري — ع-ش-ز-ن",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | العَشْزَنةُ: الخلاف ‖ العَشَوْزَنُ: المُلتوي العسِرُ الخُلُق من كلّ شيء، ويُجمع على العَشاوِز بحذف النُّون",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-ش-ن-ق:apparent-definition-difference:145",
+    "type": "disagreement",
+    "root": "ع-ش-ن-ق",
+    "title": "اختلاف تعريف ظاهري — ع-ش-ن-ق",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | العَشْنَقة: الطول ‖ والعَشَنَّق: الطويلُ الجسيم",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-ض-ر-س:apparent-definition-difference:146",
+    "type": "disagreement",
+    "root": "ع-ض-ر-س",
+    "title": "اختلاف تعريف ظاهري — ع-ض-ر-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | العِضْرِسُ: شجر الخِطْميّ ‖ العِضْرِسُ: ضَرْبٌ من النبات",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-ض-م-ر:apparent-definition-difference:147",
+    "type": "disagreement",
+    "root": "ع-ض-م-ر",
+    "title": "اختلاف تعريف ظاهري — ع-ض-م-ر",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | العَضَمَّرُ: البخيل الضّيِّق ‖ العَيْضَمُورُ: الناقةُ الضَّخمةُ مَنَعَها الشَّحْمُ أن تحملَ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-ط-م-س:apparent-definition-difference:148",
+    "type": "disagreement",
+    "root": "ع-ط-م-س",
+    "title": "اختلاف تعريف ظاهري — ع-ط-م-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | عطمسالعَيْطَمُوس: التامَّةُ الخَلْقِ، من الإِبلِ والنِّسَاءِ، قالَهُ الجَوْهَرِيُّ، وَقَالَ ابنُ الأَعْرَابِيِّ: يقَال للنّاقَةِ إِذا كانَت فَتِيَّةً شابَّةً: ه ‖ العَيْطَمُوس: المرأة التّارَّة، ذات قَوامٍ وألواح",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-ل-ج-م:apparent-definition-difference:149",
+    "type": "disagreement",
+    "root": "ع-ل-ج-م",
+    "title": "اختلاف تعريف ظاهري — ع-ل-ج-م",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | العَلْجَمُ: الغدير الكثير الماء ‖ العُلْجُوم: الضِفدِعُ الذَكرَ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-م-ل-س:apparent-definition-difference:150",
+    "type": "disagreement",
+    "root": "ع-م-ل-س",
+    "title": "اختلاف تعريف ظاهري — ع-م-ل-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | العَمْلَسَة: السُّرعة ‖ العَمَلَّسُ: الذئب الخَبيثُ، وي",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-م-ل-ق:apparent-definition-difference:151",
+    "type": "disagreement",
+    "root": "ع-م-ل-ق",
+    "title": "اختلاف تعريف ظاهري — ع-م-ل-ق",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | العَمْلق: الجور والظلم ‖ عِملاقٌ: أبو العَمالِقة وهُم الجَبابرةُ الذينَ كانُوا بالشّام على عَهد مُوسَى ع-",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-م-ه-ج:apparent-definition-difference:152",
+    "type": "disagreement",
+    "root": "ع-م-ه-ج",
+    "title": "اختلاف تعريف ظاهري — ع-م-ه-ج",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الأَزهري: العَمْهَجُ والعَوْهَجُ: الطويلة ‖ العُماهِج: اللَّبَنُ الخاثِرُ من ألبان الإبِل،",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-ن-ج-د:apparent-definition-difference:153",
+    "type": "disagreement",
+    "root": "ع-ن-ج-د",
+    "title": "اختلاف تعريف ظاهري — ع-ن-ج-د",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | العُنْجُدُ: حبُّ العنب ‖ العُنْجُدُ: الزَّبيبُ،",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-ن-ف-ق:apparent-definition-difference:154",
+    "type": "disagreement",
+    "root": "ع-ن-ف-ق",
+    "title": "اختلاف تعريف ظاهري — ع-ن-ف-ق",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | العَنْفَقُ: خفة الشيء وقلته ‖ العَنْفَقَةُ: بينَ الشَّفَةِ السُّفلَى وبينَ الذَّقَن",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ع-ض-ر-ف-ط:apparent-definition-difference:155",
+    "type": "disagreement",
+    "root": "ع-ض-ر-ف-ط",
+    "title": "اختلاف تعريف ظاهري — ع-ض-ر-ف-ط",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | عضرفطالعَضْرَفُوطُ: العُذْفُوطُ، وَهِي العِسْوَدَّةُ الَّتِي تقدَّمَ ذِكْرُها، أَو هُوَ ذَكَرُ العَظَاءِ، كَمَا فِي الصّحاح، قالَ أَبُو حِزامٍ العُكْلِيُّ:(فآصَ ‖ العَضْرَفُوطُ: دويبة بيضاء ناعمة",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:غ-ب-ر:addad:156",
+    "type": "disagreement",
+    "root": "غ-ب-ر",
+    "title": "أضداد — غ-ب-ر",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:غ-ط-ي:variant-dispute:157",
+    "type": "disagreement",
+    "root": "غ-ط-ي",
+    "title": "خلاف صيغة مرتبطة — غ-ط-ي",
+    "detail": "المدوّنة القرآنية تنسبها إلى «غ-ط-و» (2 مرة)، والمعاجم تذكر المدخلين: «غ-ط-و» في تاج العروس، المحكم و«غ-ط-ي» في تاج العروس، لسان العرب، المحكم، أساس البلاغة، القاموس المحيط — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «غ-ط-ي» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:غ-ل-و:variant-dispute:158",
+    "type": "disagreement",
+    "root": "غ-ل-و",
+    "title": "خلاف صيغة مرتبطة — غ-ل-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «غ-ل-ي» (2 مرة)، والمعاجم تذكر المدخلين: «غ-ل-ي» في تاج العروس، المحكم و«غ-ل-و» في تاج العروس، المحكم، أساس البلاغة، كتاب العين — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «غ-ل-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:غ-ن-و:variant-dispute:159",
+    "type": "disagreement",
+    "root": "غ-ن-و",
+    "title": "خلاف صيغة مرتبطة — غ-ن-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «غ-ن-ي» (73 مرة)، والمعاجم تذكر المدخلين: «غ-ن-ي» في المفردات، تاج العروس، المحكم، الصحاح، أساس البلاغة و«غ-ن-و» في تاج العروس، المحكم — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «غ-ن-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:غ-ض-ف-ر:apparent-definition-difference:160",
+    "type": "disagreement",
+    "root": "غ-ض-ف-ر",
+    "title": "اختلاف تعريف ظاهري — غ-ض-ف-ر",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الغَضْفَرُ: الجافي الغليظ، ورجل غَضَنْفَرٌ ‖ الغَضَنْفَرُ: الأسد",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ف-ر-و:variant-dispute:161",
+    "type": "disagreement",
+    "root": "ف-ر-و",
+    "title": "خلاف صيغة مرتبطة — ف-ر-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ف-ر-ي» (60 مرة)، والمعاجم تذكر المدخلين: «ف-ر-ي» في المفردات، تاج العروس، المحكم و«ف-ر-و» في تاج العروس، المحكم، أساس البلاغة، كتاب العين — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «ف-ر-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ف-س-ل:apparent-definition-difference:162",
+    "type": "disagreement",
+    "root": "ف-س-ل",
+    "title": "اختلاف تعريف ظاهري — ف-س-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | فسلالفَسْلُ: قُضبانُ الكَرْمِ للغَرْسِ، وَهُوَ مَا أُخِذَ من أمَّهاتِه ثمّ غُرِسَ، حَكَاهُ أَبُو حنيفَة ‖ الفَسْل: الرَّذْل النَّذْل الذي لا مُروءة له ولا جلد، والجمعأَفْسُل وفُسول وفِسال وفُسْل",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ف-ط-س:apparent-definition-difference:163",
+    "type": "disagreement",
+    "root": "ف-ط-س",
+    "title": "اختلاف تعريف ظاهري — ف-ط-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | فطسالفَطْسُ: حَبُّ الآس، والفَطْسَةُ: وَاحِدَتُه، قَالَه اللَّيْثُ ‖ الفَطَس: عِرَضُ قَصَبَة الأَنف وطُمَأْنِينَتُها، وقيل: الفَطَس،بالتحريك، انخِفاضُ قَصَبَة الأَنف وتَطامُنها وانتِشارُها، والاسمالفَطَسَة لأَنها كالعاهة، وقد فَط",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ف-د-ك-س:apparent-definition-difference:164",
+    "type": "disagreement",
+    "root": "ف-د-ك-س",
+    "title": "اختلاف تعريف ظاهري — ف-د-ك-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | فدكسالفَدَوْكَسْ: الأسَدُ، كالدَّوْكَس ‖ الفَدَوْكَسُ: الشديد، وقيل: الغلِيظ الجافي",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ق-ح-ط:apparent-definition-difference:165",
+    "type": "disagreement",
+    "root": "ق-ح-ط",
+    "title": "اختلاف تعريف ظاهري — ق-ح-ط",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | قحطالقَحْطُ: الضَّرْبُ الشَّديدُ ‖ القَحْط: احتِباس المطر",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ق-ع-ث:addad:166",
+    "type": "disagreement",
+    "root": "ق-ع-ث",
+    "title": "أضداد — ق-ع-ث",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ق-ع-د:addad:167",
+    "type": "disagreement",
+    "root": "ق-ع-د",
+    "title": "أضداد — ق-ع-د",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ق-ل-س:apparent-definition-difference:168",
+    "type": "disagreement",
+    "root": "ق-ل-س",
+    "title": "اختلاف تعريف ظاهري — ق-ل-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | قلسالقَلْسُ: حَبْلٌ ضَخْمٌ من لِيفٍ أَو خُوصِ، قَالَ ابنُ دُرَيْدٍ: لَا أَدْرِي مَا صِحَّتُه ‖ القَلْسُ: أَن يبلغ الطعام إِلى الحَلْق ملْءَ الحلق أَو دونه ثميرجع إِلى الجوف، وقيل: هو القَيء، وقيل: هو القذف بالطعام وغيره، وقيل:هو ما يخرج إِلى الفم من الطعا",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ق-ل-و:variant-dispute:169",
+    "type": "disagreement",
+    "root": "ق-ل-و",
+    "title": "خلاف صيغة مرتبطة — ق-ل-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ق-ل-ي» (2 مرة)، والمعاجم تذكر المدخلين: «ق-ل-ي» في المفردات، تاج العروس، المحكم و«ق-ل-و» في تاج العروس، المحكم، أساس البلاغة، كتاب العين — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «ق-ل-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ق-م-ز:apparent-definition-difference:170",
+    "type": "disagreement",
+    "root": "ق-م-ز",
+    "title": "اختلاف تعريف ظاهري — ق-م-ز",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | قمزالقَمْز: الجَمع، يُ ‖ القَمَزُ: صِغار المال ورَديئه ورُذالُهُ الذي لا خير فيهكالقَزَمِ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ق-ن-و:variant-dispute:171",
+    "type": "disagreement",
+    "root": "ق-ن-و",
+    "title": "خلاف صيغة مرتبطة — ق-ن-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ق-ن-ي» (1 مرة)، والمعاجم تذكر المدخلين: «ق-ن-ي» في المفردات، تاج العروس، المحكم و«ق-ن-و» في المفردات، تاج العروس، المحكم، أساس البلاغة، كتاب العين — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «ق-ن-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ق-و-و:variant-dispute:172",
+    "type": "disagreement",
+    "root": "ق-و-و",
+    "title": "خلاف صيغة مرتبطة — ق-و-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ق-و-ي» (42 مرة)، والمعاجم تذكر المدخلين: «ق-و-ي» في المفردات، تاج العروس، أساس البلاغة، كتاب العين و«ق-و-و» في المحكم — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «ق-و-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ق-ر-د-س:apparent-definition-difference:173",
+    "type": "disagreement",
+    "root": "ق-ر-د-س",
+    "title": "اختلاف تعريف ظاهري — ق-ر-د-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | القَرْدَسَة: الشِّدَّة والصَّلابة ‖ قُردُوس: اسم أبي حي",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ق-ر-ف-ص:apparent-definition-difference:174",
+    "type": "disagreement",
+    "root": "ق-ر-ف-ص",
+    "title": "اختلاف تعريف ظاهري — ق-ر-ف-ص",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | القَرْفَصةُ: شَدُّ اليدين تحت الرجلين، وقد قَرْفَص قَرْفَصةًوقِرْفاصاً ‖ القَرافِصةُ: اللصوص، يُقرْفِصون الناس: يشدونهم وثاقا",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ق-ر-ق-س:apparent-definition-difference:175",
+    "type": "disagreement",
+    "root": "ق-ر-ق-س",
+    "title": "اختلاف تعريف ظاهري — ق-ر-ق-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | القِرْقِسُ: البَعُوض، وقيل: البَقُّ، والقِرْقِسُ الذي يقال لهالجِرْجِس شَبْه البَقّ ‖ القَرَقُوس: القف الصلب",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ق-ر-م-د:apparent-definition-difference:176",
+    "type": "disagreement",
+    "root": "ق-ر-م-د",
+    "title": "اختلاف تعريف ظاهري — ق-ر-م-د",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | القَرْمَد: كل ما طلي به ‖ القَرْمَدُ: كل شيء يطلى به، نحو الجص، حتى ي",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ق-ر-ن-ب:apparent-definition-difference:177",
+    "type": "disagreement",
+    "root": "ق-ر-ن-ب",
+    "title": "اختلاف تعريف ظاهري — ق-ر-ن-ب",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | القَرْنَبُ: اليَرْبوع ‖ القَرَنْبَى: شيء شبيه [بالخنفساء] طويل القوائم",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ق-س-م-ل:apparent-definition-difference:178",
+    "type": "disagreement",
+    "root": "ق-س-م-ل",
+    "title": "اختلاف تعريف ظاهري — ق-س-م-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | القِسْمِل: ولد الأَسد ‖ القساملةُ: حي [من اليمن] ، والنسبة إليهم: قَسْمليّ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ق-ط-ر-ب:apparent-definition-difference:179",
+    "type": "disagreement",
+    "root": "ق-ط-ر-ب",
+    "title": "اختلاف تعريف ظاهري — ق-ط-ر-ب",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | القُطْرُبُ: دويبة كانتْ في الجاهلية، يزعمون أَنها ليس لها قَرارٌ البتة ‖ القُطْرُبُ: الذكر من السعالي",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ق-ع-ن-ب:apparent-definition-difference:180",
+    "type": "disagreement",
+    "root": "ق-ع-ن-ب",
+    "title": "اختلاف تعريف ظاهري — ق-ع-ن-ب",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الأَزهري: القُعْنُبُ الأَنْفُ الـمُعْوَجُّ ‖ القَعْنَب: الشَّديدُ الصلب [من كل شيء] ،",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ق-ن-ب-ض:apparent-definition-difference:181",
+    "type": "disagreement",
+    "root": "ق-ن-ب-ض",
+    "title": "اختلاف تعريف ظاهري — ق-ن-ب-ض",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | القُنْبُضُ: القصير، والأُنثى قُنْبُضةٌ ‖ القُنْبُضةُ: الدميمة الخلق والوجه، اللئيمة، قال الفرزدق: إذا القُنْبُضاتُ السود طوّفْنَ بالضُّحَى",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ق-ن-ف-ع:apparent-definition-difference:182",
+    "type": "disagreement",
+    "root": "ق-ن-ف-ع",
+    "title": "اختلاف تعريف ظاهري — ق-ن-ف-ع",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | القُنْفُعُ: القصيرُ الخسِيسُ ‖ القُنْفُعَةُ: القُنْفُذَةُ إذا تَقَبَّضَتْ، وقد تَقَنْفَعَتْ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ق-ب-ع-ث-ر:apparent-definition-difference:183",
+    "type": "disagreement",
+    "root": "ق-ب-ع-ث-ر",
+    "title": "اختلاف تعريف ظاهري — ق-ب-ع-ث-ر",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | القَبَعْثَرَى: الجمل العظيم، والأُنثى قَبَعْثَراةٌ ‖ القَبَعْثَرَى: الفَصيلُ المهزول، ويُجمعُ على قَبَعْثَرات وقَباعِث",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ق-ف-ن-د-ر:apparent-definition-difference:184",
+    "type": "disagreement",
+    "root": "ق-ف-ن-د-ر",
+    "title": "اختلاف تعريف ظاهري — ق-ف-ن-د-ر",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | القَفَنْدَرُ: القبيح المَنْظَر ‖ القَفَنْدَرُ: الضخم من الإبل، وي",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ك-ب-ب:attribution-note:185",
+    "type": "disagreement",
+    "root": "ك-ب-ب",
+    "title": "ملاحظة نسبة — ك-ب-ب",
+    "detail": "المدوّنة القرآنية تنسب الصيغة المكررة «ك-ب-ك-ب» (1 مرة) جذرًا مستقلًا، والمعاجم تعالجها تحت الجذر الثلاثي «ك-ب-ب» (تاج العروس، لسان العرب، المحكم، الصحاح، أساس البلاغة). ولا مدخل لها في المعاجم العربية الحاكمة، وإنما في المعجم العربي الإنجليزي وحده. فلا يُنشأ لها جذر مستقل هنا، وتبقى نسبتها موثقة كما هي دون ربط آياتها بهذه الصفحة.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ك-د-و:variant-dispute:186",
+    "type": "disagreement",
+    "root": "ك-د-و",
+    "title": "خلاف صيغة مرتبطة — ك-د-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ك-د-ي» (1 مرة)، والمعاجم تذكر المدخلين: «ك-د-ي» في المفردات، تاج العروس، المحكم، الصحاح، أساس البلاغة و«ك-د-و» في تاج العروس، المحكم — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «ك-د-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:bare:ك-ي-و",
+    "type": "bare-root",
+    "root": "ك-ي-و",
+    "title": "جذر عارٍ بلا مدخل معجمي مسجل — ك-ي-و",
+    "detail": "لا مدخل معجم مسجل لهذا الجذر في بياناتنا الحالية — لا مقارنة ممكنة، ولا مقارنة مخترعة",
+    "source": "data/comparison",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:disagreement:ك-ر-ف-س:apparent-definition-difference:187",
+    "type": "disagreement",
+    "root": "ك-ر-ف-س",
+    "title": "اختلاف تعريف ظاهري — ك-ر-ف-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الكَرَفْس: بَقْلَة من أَحرار البُقول معروفٌ، قيل هو دخيل ‖ الكَرْفَسةُ: مشية المقيد",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ك-م-ث-ر:apparent-definition-difference:188",
+    "type": "disagreement",
+    "root": "ك-م-ث-ر",
+    "title": "اختلاف تعريف ظاهري — ك-م-ث-ر",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الكَمْثَرةُ: فِعْلٌ مُمات، وهو تداخل الشيء بعضه في بعض ‖ الكُمَّثْراةُ: معروفة",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ك-ه-م-س:apparent-definition-difference:189",
+    "type": "disagreement",
+    "root": "ك-ه-م-س",
+    "title": "اختلاف تعريف ظاهري — ك-ه-م-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | كهـمسالكَهْمَسُ: من أَسْمَاءِ الأَسَدِ، قالهُ اللَّيْثُ ‖ الكَهْمَسُ: القصير، وقيل: القصير من الرجال",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ك-ه-م-س:apparent-definition-difference:190",
+    "type": "disagreement",
+    "root": "ك-ه-م-س",
+    "title": "اختلاف تعريف ظاهري — ك-ه-م-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الكَهْمَسُ: القصير، وقيل: القصير من الرجال ‖ الكَهْمَسُ: من أسماء الأسد",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ل-ح-و:variant-dispute:191",
+    "type": "disagreement",
+    "root": "ل-ح-و",
+    "title": "خلاف صيغة مرتبطة — ل-ح-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ل-ح-ي» (1 مرة)، والمعاجم تذكر المدخلين: «ل-ح-ي» في تاج العروس، المحكم، الصحاح و«ل-ح-و» في تاج العروس، المحكم، أساس البلاغة — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «ل-ح-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ل-ق-و:variant-dispute:192",
+    "type": "disagreement",
+    "root": "ل-ق-و",
+    "title": "خلاف صيغة مرتبطة — ل-ق-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ل-ق-ي» (146 مرة)، والمعاجم تذكر المدخلين: «ل-ق-ي» في المفردات، تاج العروس، المحكم، الصحاح، أساس البلاغة و«ل-ق-و» في تاج العروس، المحكم — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «ل-ق-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ل-م-ك:apparent-definition-difference:193",
+    "type": "disagreement",
+    "root": "ل-م-ك",
+    "title": "اختلاف تعريف ظاهري — ل-م-ك",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | لمكاللَّمْكُ: الجِلاءُ يُكْحَلُ بِهِ العَيْنُ، كاللُّماكِ، كغُراب قالَه ابنُ الأعْرابيِّ ‖ الليث: لَمَكُ أَبو نوح، ولامَكُ جدُّه، وي",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:bare:ل-ن-ب",
+    "type": "bare-root",
+    "root": "ل-ن-ب",
+    "title": "جذر عارٍ بلا مدخل معجمي مسجل — ل-ن-ب",
+    "detail": "لا مدخل معجم مسجل لهذا الجذر في بياناتنا الحالية — لا مقارنة ممكنة، ولا مقارنة مخترعة",
+    "source": "data/comparison",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:disagreement:ل-ع-م-ظ:apparent-definition-difference:194",
+    "type": "disagreement",
+    "root": "ل-ع-م-ظ",
+    "title": "اختلاف تعريف ظاهري — ل-ع-م-ظ",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | لعمظاللَّعْمَظَةُ: انْتِهَاسُ العَظْمِ مِلْءَ الفَمِ، وَقد لَعْمَظَهُ ‖ اللَّعْمَظَةُ: الحِرْصُ والشَهْوة في الطعام",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:م-ح-ل:apparent-definition-difference:195",
+    "type": "disagreement",
+    "root": "م-ح-ل",
+    "title": "اختلاف تعريف ظاهري — م-ح-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | مَحلالمَحْلُ: المَكرُ والكَيْد، وَمِنْه المِحال، بالكَسْر، على مَا يَأْتِي ‖ المَحْلُ: الشدّة",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:م-ق-ل:apparent-definition-difference:196",
+    "type": "disagreement",
+    "root": "م-ق-ل",
+    "title": "اختلاف تعريف ظاهري — م-ق-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | مقلالمَقْلُ: النَّظَرُ، مَقَلَهُ بعَينِه يَمْقُلُه مَقْلاً: نظَرَ إِلَيْهِ، قَالَ القُطامِيُّ:(ولَقَدْ يَروعُ قُلوبَهُنَّ تَكَلُّمي ‖ المُقْلة: شَحْمة العين التي تجمع السوادَ والبياضَ، وقيل: هيسوادُها وبياضُها الذي يَدُورُ كله في العين، وقيل: هي الحَدَقة",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:م-ك-ر:apparent-definition-difference:197",
+    "type": "disagreement",
+    "root": "م-ك-ر",
+    "title": "اختلاف تعريف ظاهري — م-ك-ر",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | مكرالمَكْرُ: الخديعةُ والاحتيال ‖ الليث: المَكْرُ احتيال في خُفية،",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:م-ك-ل:addad:198",
+    "type": "disagreement",
+    "root": "م-ك-ل",
+    "title": "أضداد — م-ك-ل",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:م-خ-ر-ق:apparent-definition-difference:199",
+    "type": "disagreement",
+    "root": "م-خ-ر-ق",
+    "title": "اختلاف تعريف ظاهري — م-خ-ر-ق",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | مخَرقالمَخْرَقَةُ: إظْهارُ الخُرْقِ توصُّلاً الى حِيلَةٍ، وَقد مَخْرَقَ ‖ المُمَخْرَق: المُمَوَّه، وهي المَخْرقةُ، مأْخوذة من مَخاريقالصبيان",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:م-ر-ج-ل:apparent-definition-difference:200",
+    "type": "disagreement",
+    "root": "م-ر-ج-ل",
+    "title": "اختلاف تعريف ظاهري — م-ر-ج-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | مرجلالمُمَرْجَل: ضَربٌ من ثِيابِ الوَشْيِ نَقله الجَوْهَرِيّ، وأنشدَ للعَجّاج: بِشِيَةٍ كَشِيَةِ المُمَرْجَلِ وَنَقَلَ عَن سِيبَوَيْهٍ أنّ ميمَ مَراجِلَ من نفسِ ‖ المِرجلً: قِدرٌ من نُحاس",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:م-ر-ج-ل:apparent-definition-difference:201",
+    "type": "disagreement",
+    "root": "م-ر-ج-ل",
+    "title": "اختلاف تعريف ظاهري — م-ر-ج-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الليث: المَراجِل ضرْب من بُرود اليمن ‖ المِرجلً: قِدرٌ من نُحاس",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ن-ب-ق:apparent-definition-difference:202",
+    "type": "disagreement",
+    "root": "ن-ب-ق",
+    "title": "اختلاف تعريف ظاهري — ن-ب-ق",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | نبقالنَّبْق: الكِتابَةُ مثل النّمْق ‖ النَّبِق: ثمر السِّدْر",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ن-ج-ل:apparent-definition-difference:203",
+    "type": "disagreement",
+    "root": "ن-ج-ل",
+    "title": "اختلاف تعريف ظاهري — ن-ج-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | نجلالنَّجْل: الولَد، كَمَا فِي المُحْكَم، وَمِنْه حديثُ الزُّهْريِّ: كانَ لَهُ كَلبٌ صائِدٌ يَطْلُبُ لَهَا الفُحولَةَ، يطلبُ نَجْلَها، أَي وَلَدَها، وَفِي العُب ‖ النَّجْل: النَّسْل",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ن-ح-ض:addad:204",
+    "type": "disagreement",
+    "root": "ن-ح-ض",
+    "title": "أضداد — ن-ح-ض",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ن-د-س:apparent-definition-difference:205",
+    "type": "disagreement",
+    "root": "ن-د-س",
+    "title": "اختلاف تعريف ظاهري — ن-د-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | ندسالنَّدْس: الطَّعْنُ قالَهُ الأَصْمَعِيُّ ‖ النَّدْسُ: الصوت الخفي",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ن-د-ي:variant-dispute:206",
+    "type": "disagreement",
+    "root": "ن-د-ي",
+    "title": "خلاف صيغة مرتبطة — ن-د-ي",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ن-د-و» (53 مرة)، والمعاجم تذكر المدخلين: «ن-د-و» في المحكم و«ن-د-ي» في لسان العرب، المحكم، أساس البلاغة — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «ن-د-ي» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ن-س-و:variant-dispute:207",
+    "type": "disagreement",
+    "root": "ن-س-و",
+    "title": "خلاف صيغة مرتبطة — ن-س-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ن-س-ي» (45 مرة)، والمعاجم تذكر المدخلين: «ن-س-ي» في المفردات، تاج العروس، المحكم، أساس البلاغة و«ن-س-و» في تاج العروس، المحكم — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «ن-س-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ن-ص-ل:addad:208",
+    "type": "disagreement",
+    "root": "ن-ص-ل",
+    "title": "أضداد — ن-ص-ل",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ن-ص-و:variant-dispute:209",
+    "type": "disagreement",
+    "root": "ن-ص-و",
+    "title": "خلاف صيغة مرتبطة — ن-ص-و",
+    "detail": "المدوّنة القرآنية تنسبها إلى «ن-ص-ي» (4 مرة)، والمعاجم تذكر المدخلين: «ن-ص-ي» في تاج العروس، المحكم و«ن-ص-و» في تاج العروس، المحكم، أساس البلاغة — فهي صيغة خلافية في الحرف الضعيف الأخير، وتُعرض هنا تحت «ن-ص-و» دون إخفاء الخلاف.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ن-ض-ف:apparent-definition-difference:210",
+    "type": "disagreement",
+    "root": "ن-ض-ف",
+    "title": "اختلاف تعريف ظاهري — ن-ض-ف",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | نضفالنَّضْيفُ: الخِدْمَةُ كالنَّصْفِ، نَقله أَبو عَمْرٍ و، ‖ النَّضَفُ: الصَّعْتر، الواحدة نضَفة",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ن-ق-س:apparent-definition-difference:211",
+    "type": "disagreement",
+    "root": "ن-ق-س",
+    "title": "اختلاف تعريف ظاهري — ن-ق-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | نقسالنَّاقُوسُ: الَّذي يَضْرِبُه النَّصَارَى لأَوْقَاتِ صَلاَتهم، وَهِي خَشَبَةٌ كَبيرةٌ طَويلَةٌ وأُخْرَى قَصيرةٌ، واسمُهَا الوَبِيلُ، قالَ جَريرٌ:(لَمَّا تَذَ ‖ النِّقْسُ: الذي يكتب به، بالكسر",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ن-م-ص:apparent-definition-difference:212",
+    "type": "disagreement",
+    "root": "ن-م-ص",
+    "title": "اختلاف تعريف ظاهري — ن-م-ص",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | نمصالنَّمْصُ: نَتْفُ الشَّعْرِ، كَمَا فِي الصّحاح، وَقد نَمَصَهُ يَنْمصُه نَمْصاً: نَتَفَهُ ‖ النَّمَصُ: قِصَرُ الرِّيشِ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:bare:ن-ن-د",
+    "type": "bare-root",
+    "root": "ن-ن-د",
+    "title": "جذر عارٍ بلا مدخل معجمي مسجل — ن-ن-د",
+    "detail": "لا مدخل معجم مسجل لهذا الجذر في بياناتنا الحالية — لا مقارنة ممكنة، ولا مقارنة مخترعة",
+    "source": "data/comparison",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:disagreement:ن-ه-ل:addad:213",
+    "type": "disagreement",
+    "root": "ن-ه-ل",
+    "title": "أضداد — ن-ه-ل",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ن-و-أ:addad:214",
+    "type": "disagreement",
+    "root": "ن-و-أ",
+    "title": "أضداد — ن-و-أ",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ن-ه-ش-ل:apparent-definition-difference:215",
+    "type": "disagreement",
+    "root": "ن-ه-ش-ل",
+    "title": "اختلاف تعريف ظاهري — ن-ه-ش-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | النَّهْشَل: المُسِنُّ المضطَرب من الكِبَر، وقيل: هو الذي أَسنَّوفيه بقيَّة، والأُنثى نَهْشَلة، وقد نَهْشَل ‖ نَهْشَل: اسمُ للذئب",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ه-ج-د:addad:216",
+    "type": "disagreement",
+    "root": "ه-ج-د",
+    "title": "أضداد — ه-ج-د",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ه-د-د:attribution-note:217",
+    "type": "disagreement",
+    "root": "ه-د-د",
+    "title": "ملاحظة نسبة — ه-د-د",
+    "detail": "المدوّنة القرآنية تنسب الصيغة المكررة «ه-د-ه-د» (1 مرة) جذرًا مستقلًا، والمعاجم تعالجها تحت الجذر الثلاثي «ه-د-د» (المفردات، تاج العروس، لسان العرب، الصحاح، أساس البلاغة). ولا مدخل مستقل لها في المعاجم الحاكمة. فلا يُنشأ لها جذر مستقل هنا، وتبقى نسبتها موثقة كما هي دون ربط آياتها بهذه الصفحة.",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "high",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ه-ر-س:apparent-definition-difference:218",
+    "type": "disagreement",
+    "root": "ه-ر-س",
+    "title": "اختلاف تعريف ظاهري — ه-ر-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | هـرسالهَرْسُ: الأَكْلُ الشَّدِيدُ، عَن ابنِ دُرَيْدٍ ‖ الهَرْسُ: الدَّق، ومنه الهَرِيسَة",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ه-ص-ر:apparent-definition-difference:219",
+    "type": "disagreement",
+    "root": "ه-ص-ر",
+    "title": "اختلاف تعريف ظاهري — ه-ص-ر",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | هصرالهَصْرً: الجَذْبُ والإمالةُ وَالْإِضَافَة، وَفِي الحَدِيث: كَانَ إِذا رَكَعَ هَصَرَ ظَهْرَه أَي ثَناه إِلَى الأَرْض ‖ الهَصْرُ: الكسْرُ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:bare:ه-ي-و",
+    "type": "bare-root",
+    "root": "ه-ي-و",
+    "title": "جذر عارٍ بلا مدخل معجمي مسجل — ه-ي-و",
+    "detail": "لا مدخل معجم مسجل لهذا الجذر في بياناتنا الحالية — لا مقارنة ممكنة، ولا مقارنة مخترعة",
+    "source": "data/comparison",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:disagreement:ه-ب-ر-ج:apparent-definition-difference:220",
+    "type": "disagreement",
+    "root": "ه-ب-ر-ج",
+    "title": "اختلاف تعريف ظاهري — ه-ب-ر-ج",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الهَبْرَجُ: الثَّوْرُ، وهو أَيضاً المُسِنُّ من الظِّباءِ ‖ الهَبْرجةُ: اختلاطٌ في المَشْي، قال العجّاج :يَتْبَعْنَ ذيّالاً موشى هبرجا",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ه-ب-ر-ز:apparent-definition-difference:221",
+    "type": "disagreement",
+    "root": "ه-ب-ر-ز",
+    "title": "اختلاف تعريف ظاهري — ه-ب-ر-ز",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الهِبْرِزِيُّ: الإِسْوارُ من أَساوِرَة فارسَ ‖ الهِبْرِزيّ: الجَلْدُ النّاِفُذ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ه-ج-د-م:apparent-definition-difference:222",
+    "type": "disagreement",
+    "root": "ه-ج-د-م",
+    "title": "اختلاف تعريف ظاهري — ه-ج-د-م",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | هِجْدَمْ: زجر للفَرَس، وقال كراع: إِنما هو هِجْدُمّْ ‖ هِجدَمٌ: لغةٌ في إجدمٌ: في إقدامِك الفرس وزَجْركَهُ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ه-ر-ث-م:apparent-definition-difference:223",
+    "type": "disagreement",
+    "root": "ه-ر-ث-م",
+    "title": "اختلاف تعريف ظاهري — ه-ر-ث-م",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الهَرْثَمةُ: مُقَدَّمُ الأَنف، وهي أَيضاً الوترةُ التي بينمَنْخِرَي الكلبِ ‖ هَرْثَمَة: من اسماء الأسد",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ه-ر-ش-م:apparent-definition-difference:224",
+    "type": "disagreement",
+    "root": "ه-ر-ش-م",
+    "title": "اختلاف تعريف ظاهري — ه-ر-ش-م",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الهِرْشَمَّةُ: الغزيرةُ من الغنَم، وخص بعضهم به المَعَزَ ‖ الهِرْشَمُّ: الرِخّوُ النَّخِرُ من الجِبال",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ه-ر-ط-ل:apparent-definition-difference:225",
+    "type": "disagreement",
+    "root": "ه-ر-ط-ل",
+    "title": "اختلاف تعريف ظاهري — ه-ر-ط-ل",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الجوهري: الهِرْطالُ الطويلُ ‖ الهِرُطالُ: الطُّوال من الرِّجال",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ه-ر-ن-ع:apparent-definition-difference:226",
+    "type": "disagreement",
+    "root": "ه-ر-ن-ع",
+    "title": "اختلاف تعريف ظاهري — ه-ر-ن-ع",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الهُرْنُع: أَصْغَرُ القَملِ، وقيل: هو القمل عامَّةً، والأُنثىهِرْنِعةٌ ‖ الهُرْنُوع: القَمْلةُ الضَخْمة، وي",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ه-ز-ل-ع:apparent-definition-difference:227",
+    "type": "disagreement",
+    "root": "ه-ز-ل-ع",
+    "title": "اختلاف تعريف ظاهري — ه-ز-ل-ع",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الهِزْلاعُ: الخفِيفُ ‖ الهِزْلاع: السِّمْعُ الأزَلُّ",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ه-ط-ل-ع:apparent-definition-difference:228",
+    "type": "disagreement",
+    "root": "ه-ط-ل-ع",
+    "title": "اختلاف تعريف ظاهري — ه-ط-ل-ع",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الهَطَلَّعُ: الجماعةُ من الناس ‖ الهَطَلَّعُ: الرجلُ الجسيم العريض المضطَرِب الطُوال",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ه-م-ل-ج:apparent-definition-difference:229",
+    "type": "disagreement",
+    "root": "ه-م-ل-ج",
+    "title": "اختلاف تعريف ظاهري — ه-م-ل-ج",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الهِمْلاجُ: من البراذين واحد الهَمالِيج، ومشيها الهَمْلَجَة،فارسي معرّب ‖ الهَمْلَجةُ: حسنُ سَيْرِ الدّابّة في سرعة وبخترة",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ه-ن-د-س:apparent-definition-difference:230",
+    "type": "disagreement",
+    "root": "ه-ن-د-س",
+    "title": "اختلاف تعريف ظاهري — ه-ن-د-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | الهِنْدِس: من أَسماء الأَسد: وأَسد هِنْدِس أَي جَرِيء ‖ المُهَنْدِسُ: الذي يقدِّر مجاري القُنِيّ، ومواضعها حيث يحتفر، وهو مشتقّ من الهندزة ، فارسي صُيِّرَتْ الزاي سينا، لأّنه ليس بعد الدّال زايٌ في شيء من كلام العرب",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:و-ر-أ:addad:231",
+    "type": "disagreement",
+    "root": "و-ر-أ",
+    "title": "أضداد — و-ر-أ",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:و-ش-ل:addad:232",
+    "type": "disagreement",
+    "root": "و-ش-ل",
+    "title": "أضداد — و-ش-ل",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:و-ف-ل:addad:233",
+    "type": "disagreement",
+    "root": "و-ف-ل",
+    "title": "أضداد — و-ف-ل",
+    "detail": "",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:disagreement:ي-أ-س:apparent-definition-difference:234",
+    "type": "disagreement",
+    "root": "ي-أ-س",
+    "title": "اختلاف تعريف ظاهري — ي-أ-س",
+    "detail": "تعريفان مستخرجان بلا كلمة محتوى مشتركة بالطريقة المعلنة — اختلاف ظاهري يحتاج مراجعة بشرية، لا حكم تعارض | يأساليَأْسُ: انتفاءُ الطّمعِ، ي ‖ اليَأْس: القُنوط، وقيل: اليَأْس نقيض الرجاء، يَئِسَ من الشيءيَيْأَس ويَيْئِس",
+    "source": "data/comparison (disagreement-v1)",
+    "priority": "medium",
+    "status": "disputed"
+   },
+   {
+    "id": "review:bare:ي-ب-و",
+    "type": "bare-root",
+    "root": "ي-ب-و",
+    "title": "جذر عارٍ بلا مدخل معجمي مسجل — ي-ب-و",
+    "detail": "لا مدخل معجم مسجل لهذا الجذر في بياناتنا الحالية — لا مقارنة ممكنة، ولا مقارنة مخترعة",
+    "source": "data/comparison",
+    "priority": "high",
+    "status": "needs-review"
+   },
+   {
+    "id": "review:quality:roots-bare",
+    "type": "quality-gap",
+    "root": null,
+    "title": "[المعاجم] جذر بمقتطف معجمي مسجل واحد على الأقل",
+    "detail": "مخالفات 12 من 9281 (0.13%) — الإجراء: تُملأ من مصدر معتمد أو حالة موثقة معلنة",
+    "source": "data/data-quality",
+    "priority": "high",
+    "status": "new"
+   },
+   {
+    "id": "review:quality:gold-wrong",
+    "type": "quality-gap",
+    "root": null,
+    "title": "[المحلل] صيغة ذهبية بجذر أساسي صحيح",
+    "detail": "مخالفات 12 من 14544 (0.08%) — الإجراء: إصلاحها ببوابة قياس خاصة لا رقعة",
+    "source": "data/data-quality",
+    "priority": "high",
+    "status": "new"
+   },
+   {
+    "id": "review:quality:dictionary-edition",
+    "type": "quality-gap",
+    "root": null,
+    "title": "[المعاجم] طبعة/مجلد/صفحة مسجلة للمدخل",
+    "detail": "مخالفات 34799 من 34799 (100%) — الإجراء: لا تُخترع؛ تدخل بمصدر موثق الطبعة",
+    "source": "data/data-quality",
+    "priority": "medium",
+    "status": "new"
+   },
+   {
+    "id": "review:quality:roots-verified-by",
+    "type": "quality-gap",
+    "root": null,
+    "title": "[الجذور] حقل verifiedBy ممتلئ باسم مراجع",
+    "detail": "مخالفات 9281 من 9281 (100%) — الإجراء: يُملأ بمراجعة بشرية (Phase 39) لا باختراع اسم",
+    "source": "data/data-quality",
+    "priority": "medium",
+    "status": "new"
+   },
+   {
+    "id": "review:quality:roots-no-meaning",
+    "type": "quality-gap",
+    "root": null,
+    "title": "[المعاني] جذر بمعنى/حس مسجل",
+    "detail": "مخالفات 8964 من 9281 (96.58%) — الإجراء: تُملأ من معجم معتمد فقط",
+    "source": "data/data-quality",
+    "priority": "medium",
+    "status": "new"
+   },
+   {
+    "id": "review:quality:lexical-lemma-meaning",
+    "type": "quality-gap",
+    "root": null,
+    "title": "[المعجمي] لمّة بمعنى مسجل",
+    "detail": "مخالفات 4224 من 4284 (98.6%) — الإجراء: تُملأ من مصدر معتمد فقط",
+    "source": "data/data-quality",
+    "priority": "medium",
+    "status": "new"
+   },
+   {
+    "id": "review:quality:lexical-forms-root",
+    "type": "quality-gap",
+    "root": null,
+    "title": "[المعجمي] صيغة بجذر مسجل",
+    "detail": "مخالفات 2641 من 16629 (15.88%) — الإجراء: لا جذر قسري؛ المجهول يبقى مجهولًا",
+    "source": "data/data-quality",
+    "priority": "medium",
+    "status": "new"
+   },
+   {
+    "id": "review:quality:evidence-claims",
+    "type": "quality-gap",
+    "root": null,
+    "title": "[الأدلة] كل ادعاء/حس مربوط بسجل دليل محلول",
+    "detail": "مخالفات 104 من 407 (25.55%) — الإجراء: يبقى موسومًا مسودة/تحريريًا لا يُرقّى لشاهد منقول",
+    "source": "data/data-quality",
+    "priority": "medium",
+    "status": "new"
+   },
+   {
+    "id": "review:quality:quran-count-link",
+    "type": "quality-gap",
+    "root": null,
+    "title": "[المصحف] كل جذر بعدّ ورود قرآني له آيات مربوطة",
+    "detail": "مخالفات 1 من 1625 (0.06%) — الإجراء: موثق معروف: يُربط بمصدره أو يُوسم، لا اختراع آيات",
+    "source": "data/data-quality",
+    "priority": "medium",
+    "status": "new"
+   },
+   {
+    "id": "review:quality:dictionary-truncated",
+    "type": "quality-gap",
+    "root": null,
+    "title": "[المعاجم] مقتطف معجمي غير مقتطع (أفضل 4)",
+    "detail": "مخالفات 21726 من 34799 (62.43%) — الإجراء: حدّ مصدر معلن؛ النص الكامل يحتاج مصدرًا مرخصًا",
+    "source": "data/data-quality",
+    "priority": "low",
+    "status": "new"
+   },
+   {
+    "id": "review:quality:evolution-undated",
+    "type": "quality-gap",
+    "root": null,
+    "title": "[التطور] مدخل معجمي مؤرخ بوفاة مؤلف مثبتة",
+    "detail": "مخالفات 11689 من 34799 (33.59%) — الإجراء: لا تاريخ مخترع؛ التأريخ للمحكم ولسان العرب وتاج العروس فقط",
+    "source": "data/data-quality",
+    "priority": "low",
+    "status": "new"
+   },
+   {
+    "id": "review:quality:derivatives-pattern",
+    "type": "quality-gap",
+    "root": null,
+    "title": "[المشتقات] لمّة مشتق بوزن مسجل",
+    "detail": "مخالفات 1241 من 4253 (29.18%) — الإجراء: الوزن الصفري «غير مسجل» لا يُخمّن",
+    "source": "data/data-quality",
+    "priority": "low",
+    "status": "new"
+   },
+   {
+    "id": "review:quality:dictionary-crossref",
+    "type": "quality-gap",
+    "root": null,
+    "title": "[المعاجم] إحالة نصية داخل المقتطف محلولة إلى جذر",
+    "detail": "مخالفات 527 من 820 (64.27%) — الإجراء: تبقى موسومة غير محلولة لا تُخمّن",
+    "source": "data/data-quality",
+    "priority": "low",
+    "status": "new"
+   },
+   {
+    "id": "review:quality:semantic-draft",
+    "type": "quality-gap",
+    "root": null,
+    "title": "[الدلالة] حس غير مسودة (منقول أو موثق)",
+    "detail": "مخالفات 29 من 407 (7.13%) — الإجراء: المسودة موسومة «مسودة — لم تُراجَع» حتى مراجعة بشرية",
+    "source": "data/data-quality",
+    "priority": "low",
+    "status": "new"
+   },
+   {
+    "id": "review:quality:comparison-disagreements",
+    "type": "quality-gap",
+    "root": null,
+    "title": "[المقارنة] خلاف معجمي معروض بطرفيه ومصدره",
+    "detail": "مخالفات 234 من 8987 (2.6%) — الإجراء: الخلاف يُعرض لا يُخفى ولا يُحسم بلا مصدر",
+    "source": "data/data-quality",
+    "priority": "low",
+    "status": "new"
+   },
+   {
+    "id": "review:quality:evidence-unsupported",
+    "type": "quality-gap",
+    "root": null,
+    "title": "[الأدلة] شواهد حديث/شعر/نثر/نقش مسجلة",
+    "detail": "مخالفات 4 من 4 (100%) — الإجراء: تدخل بقاعدة المقام ومصدر مرخص فقط",
+    "source": "data/data-quality",
+    "priority": "low",
+    "status": "new"
+   }
+  ],
+  "summary": {
+   "total": 291,
+   "byType": {
+    "draft-sense": 29,
+    "bare-root": 12,
+    "disagreement": 234,
+    "quality-gap": 16
+   },
+   "byStatus": {
+    "needs-review": 41,
+    "disputed": 234,
+    "new": 16
+   },
+   "byPriority": {
+    "high": 87,
+    "medium": 197,
+    "low": 7
+   },
+   "draftSenses": 29,
+   "disagreements": 234,
+   "bareRoots": 12,
+   "qualityGaps": 16,
+   "verifiedByFilled": 0,
+   "reviewersRecorded": 0
+  },
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "verses": 6236,
+   "quranMismatch": 0,
+   "ktbVerses": 279,
+   "elmVerses": 728,
+   "coveragePct": 98.53,
+   "qualityScore": 84.78,
+   "gold": {
+    "correct": 14529,
+    "covered": 14544,
+    "wrong": 12,
+    "wrongTokens": 27,
+    "override": 0
+   }
+  },
+  "limitations": [
+   "القرارات محلية على الجهاز فقط: مسح بيانات المتصفح يمحوها، والتصدير JSON هو النسخة القابلة للنقل — لا مزامنة ولا حساب.",
+   "اعتماد عنصر محليًا لا يغيّر البيانات المنشورة ولا يملأ verifiedBy؛ الإدخال في البيانات يحتاج مرحلة تحرير بمصدر مراجع.",
+   "اسم المراجع وتاريخه يدخلهما المستخدم بنفسه؛ لا تحقق هوية ولا مراجع مسجل مسبقًا.",
+   "عناصر الفجوات الجماعية (مثل جذور بلا معنى 8964) عنصر واحد بعدّها في قائمة الجودة، لا 8964 عنصرًا منفصلًا."
+  ],
+  "entryCriteria": [
+   "قرار يُدخل في البيانات فقط بمصدر معتمد مراجع ومرحلة تحرير معلنة، لا من هذه القائمة مباشرة.",
+   "حس مسودة يُوثَّق باقتباس حرفي من كتاب مسمى أو يبقى مسودة موسومة.",
+   "خلاف يُحسم بعرض طرفيه ومصدر الحسم، لا بإخفاء طرف."
+  ],
+  "sources": [
+   "data/semantic",
+   "data/comparison",
+   "data/data-quality",
+   "data/zero-result",
+   "data/roots.json"
+  ],
+  "sourceHashes": {
+   "data/semantic/index.json": "69ea1c5d36df0783e3d5404875957df02628a48dbcda1e27b1762f17de19895d",
+   "data/comparison/index.json": "a612079d0098e196dcb3a95692665a53d771c5f00577984e29b2d2f9cdc2ef76",
+   "data/data-quality/index.json": "3017ab2fc93424abfe906e2c06d74d864eb8353ca86eeba8d3c6cec40154d732",
+   "data/roots.json": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
+  }
+ }
+}

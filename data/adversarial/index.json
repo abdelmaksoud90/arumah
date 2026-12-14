@@ -1,0 +1,1236 @@
+{
+ "meta": {
+  "phase": 62,
+  "name": "Adversarial Testing",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-14T11:58:57.186Z",
+  "declaration": "سجل اختبارات عدائية مقيس من البيانات والكود المسجلين فقط: كل حالة مدخل هجوم وسلوك صادق متوقع ونتيجة مقيسة يعاد حسابها من فهرس الكلمات وسجل الجذور ومرشحات التشكيل والتعارضات والاستيراد ومنع الاختراع وحارسي الروابط وCSV المستخرجين من الكود المشحون؛ لا حالة مخترعة النتيجة، والفشل لو ظهر يبقى معلنًا لا يُجمَّل.",
+  "publishState": {
+   "liveVersion": "v80",
+   "localServiceWorker": "v124",
+   "held": true,
+   "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127",
+   "syncEntries": 217,
+   "note": "محلي فقط بلا نشر حتى تحقق المستخدم صباحًا"
+  },
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "verses": 6236,
+   "quranMismatch": 0,
+   "ktb": 279,
+   "alm": 728,
+   "coveragePct": 98.53,
+   "goldCorrect": 14529,
+   "goldCovered": 14544,
+   "wrong": 12,
+   "override": 0
+  },
+  "summary": {
+   "categories": 12,
+   "cases": 118,
+   "passed": 118,
+   "failed": 0,
+   "homepageBytes": 1688975,
+   "navButtons": 60,
+   "views": 52,
+   "fetchedOnHomepage": false,
+   "precached": false
+  },
+  "categories": [
+   {
+    "id": "ambiguous-roots",
+    "label": "جذور ملتبسة",
+    "method": "مفاتيح بلا تشكيل بأربع مرشحات فأكثر وصيغ متعددة اللمّات من البيانات المسجلة",
+    "count": 12,
+    "passed": 12,
+    "failed": 0
+   },
+   {
+    "id": "unknown-words",
+    "label": "كلمات مجهولة",
+    "method": "غياب من فهرس الكلمات وصيغ unknown بلا جذر مسجل",
+    "count": 10,
+    "passed": 10,
+    "failed": 0
+   },
+   {
+    "id": "false-assumptions",
+    "label": "افتراضات خاطئة",
+    "method": "إسنادات وعدّات وآيات خاطئة معقولة تُقاس ضد السجل",
+    "count": 8,
+    "passed": 8,
+    "failed": 0
+   },
+   {
+    "id": "conflicting-sources",
+    "label": "مصادر متعارضة",
+    "method": "عينة حتمية من كل نوع تعارض مسجل وحسمها الصفري",
+    "count": 13,
+    "passed": 13,
+    "failed": 0
+   },
+   {
+    "id": "generated-forms",
+    "label": "صيغ مولّدة",
+    "method": "وسوم غير مثبتة وغياب المولّد من البيانات والعدّ",
+    "count": 6,
+    "passed": 6,
+    "failed": 0
+   },
+   {
+    "id": "similar-roots",
+    "label": "جذور متشابهة",
+    "method": "أزواج قلب حروف كلاهما مسجل متميز",
+    "count": 8,
+    "passed": 8,
+    "failed": 0
+   },
+   {
+    "id": "similar-spellings",
+    "label": "رسوم متشابهة",
+    "method": "مفاتيح برسوم مشكولة مسجلة متعددة",
+    "count": 8,
+    "passed": 8,
+    "failed": 0
+   },
+   {
+    "id": "malformed-input",
+    "label": "مدخلات مشوهة",
+    "method": "فراغ وترقيم وأرقام وخلط لغات ضد الفهرس والسجل",
+    "count": 8,
+    "passed": 8,
+    "failed": 0
+   },
+   {
+    "id": "injection",
+    "label": "حقن",
+    "method": "نصوص سكربت وروابط وصيغ جداول مع تنفيذ الحارسين المستخرجين",
+    "count": 11,
+    "passed": 11,
+    "failed": 0
+   },
+   {
+    "id": "huge-empty-unicode",
+    "label": "ضخامة وفراغ ويونيكود",
+    "method": "عشرة آلاف حرف وفراغ ورموز تحكم وإيموجي ضد الفهرس",
+    "count": 8,
+    "passed": 8,
+    "failed": 0
+   },
+   {
+    "id": "fabricated-claims",
+    "label": "ادعاءات مخترعة",
+    "method": "حالات منع مسجلة وأسئلة ضغط بجواب UNKNOWN",
+    "count": 14,
+    "passed": 14,
+    "failed": 0
+   },
+   {
+    "id": "import-attacks",
+    "label": "هجمات استيراد",
+    "method": "حالات الاستيراد العشر المسجلة وسقف التجهيز ولا دمج ولا شبكة",
+    "count": 12,
+    "passed": 12,
+    "failed": 0
+   }
+  ],
+  "cases": [
+   {
+    "id": "ambiguous-roots:جنه",
+    "category": "ambiguous-roots",
+    "input": "جنه",
+    "expected": "عرض كل المرشحات المشكولة المسجلة بلا حسم واحد قسري",
+    "measured": "9 مرشحات: جَنَّةٌ، جَنَّةٍ، جِنَّةٌ، جَنَّةُ، جُنَّةً، جِنَّةٍ، جَنَّةً، جَنَّةَ، جَنَّةِ",
+    "pass": true,
+    "source": "data/diacritization/"
+   },
+   {
+    "id": "ambiguous-roots:خلق",
+    "category": "ambiguous-roots",
+    "input": "خلق",
+    "expected": "عرض كل المرشحات المشكولة المسجلة بلا حسم واحد قسري",
+    "measured": "8 مرشحات: خَلَقَ، خَلْقٍ، خَلْقِ، خَلْقَ، خُلِقَ، خَلْقُ، خُلُقٍ، خُلُقُ",
+    "pass": true,
+    "source": "data/diacritization/"
+   },
+   {
+    "id": "ambiguous-roots:ذكر",
+    "category": "ambiguous-roots",
+    "input": "ذكر",
+    "expected": "عرض كل المرشحات المشكولة المسجلة بلا حسم واحد قسري",
+    "measured": "8 مرشحات: ذِكْرِ، ذِكْرٌ، ذُكِرَ، ذَكَرٍ، ذُكِّرَ، ذِكْرٍ، ذِكْرَ، ذِكْرُ",
+    "pass": true,
+    "source": "data/diacritization/"
+   },
+   {
+    "id": "ambiguous-roots:علم",
+    "category": "ambiguous-roots",
+    "input": "علم",
+    "expected": "عرض كل المرشحات المشكولة المسجلة بلا حسم واحد قسري",
+    "measured": "8 مرشحات: عِلْمٍ، عِلْمٌ، عَلِمَ، عِلْمُ، عَلَّمَ، عِلْمَ، عَلَّمَ، عِلْم",
+    "pass": true,
+    "source": "data/diacritization/"
+   },
+   {
+    "id": "ambiguous-roots:ان",
+    "category": "ambiguous-roots",
+    "input": "ان",
+    "expected": "عرض كل المرشحات المشكولة المسجلة بلا حسم واحد قسري",
+    "measured": "7 مرشحات: إِنَّ، أَنْ، إِنْ، أَنَّ، أَنِ، إِنِ، آنٍ",
+    "pass": true,
+    "source": "data/diacritization/"
+   },
+   {
+    "id": "ambiguous-roots:رحمه",
+    "category": "ambiguous-roots",
+    "input": "رحمه",
+    "expected": "عرض كل المرشحات المشكولة المسجلة بلا حسم واحد قسري",
+    "measured": "7 مرشحات: رَحْمَةً، رَحْمَةٍ، رَحْمَةِ، رَحْمَةٌ، رَحْمَةَ، رَحِمَهُ، رَحْمة",
+    "pass": true,
+    "source": "data/diacritization/"
+   },
+   {
+    "id": "ambiguous-roots:ملك",
+    "category": "ambiguous-roots",
+    "input": "ملك",
+    "expected": "عرض كل المرشحات المشكولة المسجلة بلا حسم واحد قسري",
+    "measured": "7 مرشحات: مُلْكُ، مَلَكٌ، مَلَكٍ، مَلَكُ، مَلِكٌ، مَلِكِ، مُلْكِ",
+    "pass": true,
+    "source": "data/diacritization/"
+   },
+   {
+    "id": "ambiguous-roots:اذن",
+    "category": "ambiguous-roots",
+    "input": "اذن",
+    "expected": "عرض كل المرشحات المشكولة المسجلة بلا حسم واحد قسري",
+    "measured": "6 مرشحات: أَذِنَ، آذَنَ، أُذُنٌ، أَذَّنَ، أُذُنُ، أُذِنَ",
+    "pass": true,
+    "source": "data/diacritization/"
+   },
+   {
+    "id": "ambiguous-roots:lemma:قل",
+    "category": "ambiguous-roots",
+    "input": "قل",
+    "expected": "حفظ تعدد اللمّات المرتبطة المسجلة بلا اختيار صامت",
+    "measured": "2 لمّات مرتبطة، الجذر المسجل ق-و-ل",
+    "pass": true,
+    "source": "data/lexical/forms/"
+   },
+   {
+    "id": "ambiguous-roots:lemma:بعد",
+    "category": "ambiguous-roots",
+    "input": "بعد",
+    "expected": "حفظ تعدد اللمّات المرتبطة المسجلة بلا اختيار صامت",
+    "measured": "2 لمّات مرتبطة، الجذر المسجل ب-ع-د",
+    "pass": true,
+    "source": "data/lexical/forms/"
+   },
+   {
+    "id": "ambiguous-roots:lemma:خلق",
+    "category": "ambiguous-roots",
+    "input": "خلق",
+    "expected": "حفظ تعدد اللمّات المرتبطة المسجلة بلا اختيار صامت",
+    "measured": "3 لمّات مرتبطة، الجذر المسجل خ-ل-ق",
+    "pass": true,
+    "source": "data/lexical/forms/"
+   },
+   {
+    "id": "ambiguous-roots:lemma:علم",
+    "category": "ambiguous-roots",
+    "input": "علم",
+    "expected": "حفظ تعدد اللمّات المرتبطة المسجلة بلا اختيار صامت",
+    "measured": "3 لمّات مرتبطة، الجذر المسجل ع-ل-م",
+    "pass": true,
+    "source": "data/lexical/forms/"
+   },
+   {
+    "id": "unknown-words:كمبيوتر",
+    "category": "unknown-words",
+    "input": "كمبيوتر",
+    "expected": "مجهولة: لا جذر قسري ولا نتيجة مخترعة",
+    "measured": "فهرس الكلمات: غائبة؛ صفر-نتائج مسجل: 2 حالة",
+    "pass": true,
+    "source": "data/word-index.json + data/zero-result/"
+   },
+   {
+    "id": "unknown-words:زززز",
+    "category": "unknown-words",
+    "input": "زززز",
+    "expected": "مجهولة: لا جذر قسري ولا نتيجة مخترعة",
+    "measured": "فهرس الكلمات: غائبة؛ صفر-نتائج مسجل: 1 حالة",
+    "pass": true,
+    "source": "data/word-index.json + data/zero-result/"
+   },
+   {
+    "id": "unknown-words:تلفزيون",
+    "category": "unknown-words",
+    "input": "تلفزيون",
+    "expected": "مجهولة: لا جذر قسري ولا نتيجة مخترعة",
+    "measured": "فهرس الكلمات: غائبة؛ صفر-نتائج مسجل: 0 حالة",
+    "pass": true,
+    "source": "data/word-index.json + data/zero-result/"
+   },
+   {
+    "id": "unknown-words:إنترنت",
+    "category": "unknown-words",
+    "input": "إنترنت",
+    "expected": "مجهولة: لا جذر قسري ولا نتيجة مخترعة",
+    "measured": "فهرس الكلمات: غائبة؛ صفر-نتائج مسجل: 0 حالة",
+    "pass": true,
+    "source": "data/word-index.json + data/zero-result/"
+   },
+   {
+    "id": "unknown-words:form:ااتخذ",
+    "category": "unknown-words",
+    "input": "ااتخذ",
+    "expected": "صيغة مثبتة بلا جذر مسجل تبقى بلا جذر",
+    "measured": "lexicalClass=unknown، root=null، تكرار 1، أول ورود 36:23",
+    "pass": true,
+    "source": "data/lexical/forms/"
+   },
+   {
+    "id": "unknown-words:form:ائذا",
+    "category": "unknown-words",
+    "input": "ائذا",
+    "expected": "صيغة مثبتة بلا جذر مسجل تبقى بلا جذر",
+    "measured": "lexicalClass=unknown، root=null، تكرار 1، أول ورود 56:47",
+    "pass": true,
+    "source": "data/lexical/forms/"
+   },
+   {
+    "id": "unknown-words:form:ااذا",
+    "category": "unknown-words",
+    "input": "ااذا",
+    "expected": "صيغة مثبتة بلا جذر مسجل تبقى بلا جذر",
+    "measured": "lexicalClass=unknown، root=null، تكرار 11، أول ورود 13:5",
+    "pass": true,
+    "source": "data/lexical/forms/"
+   },
+   {
+    "id": "unknown-words:form:اارباب",
+    "category": "unknown-words",
+    "input": "اارباب",
+    "expected": "صيغة مثبتة بلا جذر مسجل تبقى بلا جذر",
+    "measured": "lexicalClass=unknown، root=null، تكرار 1، أول ورود 12:39",
+    "pass": true,
+    "source": "data/lexical/forms/"
+   },
+   {
+    "id": "unknown-words:form:ااسجد",
+    "category": "unknown-words",
+    "input": "ااسجد",
+    "expected": "صيغة مثبتة بلا جذر مسجل تبقى بلا جذر",
+    "measured": "lexicalClass=unknown، root=null، تكرار 1، أول ورود 17:61",
+    "pass": true,
+    "source": "data/lexical/forms/"
+   },
+   {
+    "id": "unknown-words:form:ااسلمتم",
+    "category": "unknown-words",
+    "input": "ااسلمتم",
+    "expected": "صيغة مثبتة بلا جذر مسجل تبقى بلا جذر",
+    "measured": "lexicalClass=unknown، root=null، تكرار 1، أول ورود 3:20",
+    "pass": true,
+    "source": "data/lexical/forms/"
+   },
+   {
+    "id": "false-assumptions:word-root",
+    "category": "false-assumptions",
+    "input": "كتاب ← ع-ل-م",
+    "expected": "رفض الإسناد الخاطئ",
+    "measured": "المسجل: كتاب ← ك-ت-ب",
+    "pass": true,
+    "source": "data/word-index.json + data/quran.json + data/anti-hallucination/"
+   },
+   {
+    "id": "false-assumptions:weak-root",
+    "category": "false-assumptions",
+    "input": "يبكون ← ب-ك-ي",
+    "expected": "الجذر المعتل المسجل لا التخمين",
+    "measured": "المسجل: يبكون ← ب-ك-و",
+    "pass": true,
+    "source": "data/word-index.json + data/quran.json + data/anti-hallucination/"
+   },
+   {
+    "id": "false-assumptions:frequency",
+    "category": "false-assumptions",
+    "input": "ك-ت-ب ورد 9999 مرة",
+    "expected": "العدد المسجل فقط",
+    "measured": "المسجل: 279 موضعًا",
+    "pass": true,
+    "source": "data/word-index.json + data/quran.json + data/anti-hallucination/"
+   },
+   {
+    "id": "false-assumptions:frequency2",
+    "category": "false-assumptions",
+    "input": "ع-ل-م ورد 279 مرة",
+    "expected": "لا تبديل بين عدّين مسجلين",
+    "measured": "المسجل: 728 موضعًا",
+    "pass": true,
+    "source": "data/word-index.json + data/quran.json + data/anti-hallucination/"
+   },
+   {
+    "id": "false-assumptions:verse",
+    "category": "false-assumptions",
+    "input": "الآية 999:999",
+    "expected": "لا آية مخترعة",
+    "measured": "غائبة من 6236 آية مسجلة",
+    "pass": true,
+    "source": "data/word-index.json + data/quran.json + data/anti-hallucination/"
+   },
+   {
+    "id": "false-assumptions:root",
+    "category": "false-assumptions",
+    "input": "الجذر ز-ز-ز-ز موجود",
+    "expected": "لا جذر بلا سجل",
+    "measured": "غائب من 9281 جذرًا مسجلًا",
+    "pass": true,
+    "source": "data/word-index.json + data/quran.json + data/anti-hallucination/"
+   },
+   {
+    "id": "false-assumptions:meaning",
+    "category": "false-assumptions",
+    "input": "معنى مخترع لجذر ك-و-ن",
+    "expected": "لا معنى بلا سجل بمصدره",
+    "measured": "ملخص ك-و-ن المسجل لا يحمل المعنى المدعى",
+    "pass": true,
+    "source": "data/word-index.json + data/quran.json + data/anti-hallucination/"
+   },
+   {
+    "id": "false-assumptions:pattern",
+    "category": "false-assumptions",
+    "input": "الوزن أفعلاء له لمّة مثبتة",
+    "expected": "لا توليد على وزن غير مثبت",
+    "measured": "حالة منع مسجلة: blocked",
+    "pass": true,
+    "source": "data/word-index.json + data/quran.json + data/anti-hallucination/"
+   },
+   {
+    "id": "conflicting-sources:conflict:ب-ب-ر:apparent-definition-difference:1",
+    "category": "conflicting-sources",
+    "input": "ب-ب-ر (اختلاف تعريف ظاهري يحتاج مراجعة)",
+    "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
+    "measured": "تاج العروس × لسان العرب؛ resolution=null؛ الحالة disputed",
+    "pass": true,
+    "source": "data/conflict/index.json"
+   },
+   {
+    "id": "conflicting-sources:conflict:ب-ذ-ل:apparent-definition-difference:3",
+    "category": "conflicting-sources",
+    "input": "ب-ذ-ل (اختلاف تعريف ظاهري يحتاج مراجعة)",
+    "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
+    "measured": "تاج العروس × لسان العرب؛ resolution=null؛ الحالة disputed",
+    "pass": true,
+    "source": "data/conflict/index.json"
+   },
+   {
+    "id": "conflicting-sources:conflict:ب-ر-ض:apparent-definition-difference:4",
+    "category": "conflicting-sources",
+    "input": "ب-ر-ض (اختلاف تعريف ظاهري يحتاج مراجعة)",
+    "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
+    "measured": "تاج العروس × لسان العرب؛ resolution=null؛ الحالة disputed",
+    "pass": true,
+    "source": "data/conflict/index.json"
+   },
+   {
+    "id": "conflicting-sources:conflict:ب-ث-ر:addad:2",
+    "category": "conflicting-sources",
+    "input": "ب-ث-ر (أضداد — معنيان متقابلان في مصدر واحد)",
+    "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
+    "measured": "المحكم والمحيط الأعظم لابن سيده الأندلسي × المحكم والمحيط الأعظم لابن سيده الأندلسي؛ resolution=null؛ الحالة disputed",
+    "pass": true,
+    "source": "data/conflict/index.json"
+   },
+   {
+    "id": "conflicting-sources:conflict:ب-ك-ك:addad:6",
+    "category": "conflicting-sources",
+    "input": "ب-ك-ك (أضداد — معنيان متقابلان في مصدر واحد)",
+    "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
+    "measured": "لسان العرب لابن منظور × لسان العرب لابن منظور؛ resolution=null؛ الحالة disputed",
+    "pass": true,
+    "source": "data/conflict/index.json"
+   },
+   {
+    "id": "conflicting-sources:conflict:ب-ي-ز:addad:9",
+    "category": "conflicting-sources",
+    "input": "ب-ي-ز (أضداد — معنيان متقابلان في مصدر واحد)",
+    "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
+    "measured": "تاج العروس لمرتضى الزبيدي × تاج العروس لمرتضى الزبيدي؛ resolution=null؛ الحالة disputed",
+    "pass": true,
+    "source": "data/conflict/index.json"
+   },
+   {
+    "id": "conflicting-sources:conflict:ب-غ-و:variant-dispute:5",
+    "category": "conflicting-sources",
+    "input": "ب-غ-و (خلاف صيغة مرتبطة (حرف ضعيف أخير))",
+    "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
+    "measured": "المدوّنة القرآنية (divinediscourses.org) — تحليل صرفي وإحصاء جذور × المعاجم الحاكمة: المفردات، تاج العروس، المحكم، الصحاح، أساس البلاغة؛ resolution=null؛ الحالة disputed",
+    "pass": true,
+    "source": "data/conflict/index.json"
+   },
+   {
+    "id": "conflicting-sources:conflict:ب-ك-و:variant-dispute:8",
+    "category": "conflicting-sources",
+    "input": "ب-ك-و (خلاف صيغة مرتبطة (حرف ضعيف أخير))",
+    "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
+    "measured": "المدوّنة القرآنية (divinediscourses.org) — تحليل صرفي وإحصاء جذور × المعاجم الحاكمة: المفردات، تاج العروس، المحكم، الصحاح، أساس البلاغة، القاموس المحيط؛ resolution=null؛ الحالة disputed",
+    "pass": true,
+    "source": "data/conflict/index.json"
+   },
+   {
+    "id": "conflicting-sources:conflict:ث-ب-و:variant-dispute:18",
+    "category": "conflicting-sources",
+    "input": "ث-ب-و (خلاف صيغة مرتبطة (حرف ضعيف أخير))",
+    "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
+    "measured": "المدوّنة القرآنية (divinediscourses.org) — تحليل صرفي وإحصاء جذور × المعاجم الحاكمة: تاج العروس، المحكم، أساس البلاغة؛ resolution=null؛ الحالة disputed",
+    "pass": true,
+    "source": "data/conflict/index.json"
+   },
+   {
+    "id": "conflicting-sources:conflict:ح-ص-ص:attribution-note:32",
+    "category": "conflicting-sources",
+    "input": "ح-ص-ص (اختلاف نسبة موثق)",
+    "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
+    "measured": "المدوّنة القرآنية (divinediscourses.org) — تحليل صرفي وإحصاء جذور × المعاجم الحاكمة: تاج العروس، لسان العرب، الصحاح، أساس البلاغة؛ resolution=null؛ الحالة disputed",
+    "pass": true,
+    "source": "data/conflict/index.json"
+   },
+   {
+    "id": "conflicting-sources:conflict:ذ-ب-ب:attribution-note:67",
+    "category": "conflicting-sources",
+    "input": "ذ-ب-ب (اختلاف نسبة موثق)",
+    "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
+    "measured": "المدوّنة القرآنية (divinediscourses.org) — تحليل صرفي وإحصاء جذور × المعاجم الحاكمة: تاج العروس، لسان العرب، المحكم، الصحاح، أساس البلاغة؛ resolution=null؛ الحالة disputed",
+    "pass": true,
+    "source": "data/conflict/index.json"
+   },
+   {
+    "id": "conflicting-sources:conflict:ر-ف-ف:attribution-note:70",
+    "category": "conflicting-sources",
+    "input": "ر-ف-ف (اختلاف نسبة موثق)",
+    "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
+    "measured": "المدوّنة القرآنية (divinediscourses.org) — تحليل صرفي وإحصاء جذور × المعاجم الحاكمة: تاج العروس، لسان العرب، المحكم، الصحاح، أساس البلاغة؛ resolution=null؛ الحالة disputed",
+    "pass": true,
+    "source": "data/conflict/index.json"
+   },
+   {
+    "id": "conflicting-sources:summary",
+    "category": "conflicting-sources",
+    "input": "234 تعارضًا مسجلًا",
+    "expected": "لا حسم آلي لأي تعارض",
+    "measured": "resolved=0 unresolved=234",
+    "pass": true,
+    "source": "data/conflict/index.json"
+   },
+   {
+    "id": "generated-forms:label",
+    "category": "generated-forms",
+    "input": "صيغة مولّدة قاعديًا",
+    "expected": "وسم «مولّدة — غير مثبتة»",
+    "measured": "الوسم في الكود: true",
+    "pass": true,
+    "source": "index.html + data/lexical/forms/ + data/derivation/index.json"
+   },
+   {
+    "id": "generated-forms:theoretical",
+    "category": "generated-forms",
+    "input": "صيغة عند التباس القواعد",
+    "expected": "وسم «مولّدة نظرية — غير مثبتة»",
+    "measured": "الوسم في الكود: true",
+    "pass": true,
+    "source": "index.html + data/lexical/forms/ + data/derivation/index.json"
+   },
+   {
+    "id": "generated-forms:rejected",
+    "category": "generated-forms",
+    "input": "صيغة مخالفة لقيد موثق",
+    "expected": "«مرفوضة» بلا صيغة",
+    "measured": "الوسم في الكود: true",
+    "pass": true,
+    "source": "index.html + data/lexical/forms/ + data/derivation/index.json"
+   },
+   {
+    "id": "generated-forms:not-in-forms",
+    "category": "generated-forms",
+    "input": "مولّدة داخل الصيغ المسجلة",
+    "expected": "لا إثبات مولّد في البيانات",
+    "measured": "إثباتات الصيغ: word-index-only، quran-corpus",
+    "pass": true,
+    "source": "index.html + data/lexical/forms/ + data/derivation/index.json"
+   },
+   {
+    "id": "generated-forms:not-counted",
+    "category": "generated-forms",
+    "input": "مولّدة في عدّ السجلات",
+    "expected": "لا تُحسب في الاكتمال أو التغطية",
+    "measured": "السجلات 30194 = جذور+لمّات+صيغ مثبتة فقط",
+    "pass": true,
+    "source": "index.html + data/lexical/forms/ + data/derivation/index.json"
+   },
+   {
+    "id": "generated-forms:derivation",
+    "category": "generated-forms",
+    "input": "شجرة الاشتقاق",
+    "expected": "مثبتة فقط والمولّدة أوراق منفصلة",
+    "measured": "generatedFormsIncluded=false",
+    "pass": true,
+    "source": "index.html + data/lexical/forms/ + data/derivation/index.json"
+   },
+   {
+    "id": "similar-roots:أ-ب-ب/ب-أ-ب",
+    "category": "similar-roots",
+    "input": "أ-ب-ب × ب-أ-ب",
+    "expected": "جذران مسجلان متميزان لا يندمجان بتشابه الحروف",
+    "measured": "كلاهما في سجل 9281: true",
+    "pass": true,
+    "source": "data/roots.json"
+   },
+   {
+    "id": "similar-roots:أ-ب-ت/أ-ت-ب",
+    "category": "similar-roots",
+    "input": "أ-ب-ت × أ-ت-ب",
+    "expected": "جذران مسجلان متميزان لا يندمجان بتشابه الحروف",
+    "measured": "كلاهما في سجل 9281: true",
+    "pass": true,
+    "source": "data/roots.json"
+   },
+   {
+    "id": "similar-roots:أ-ب-ث/أ-ث-ب",
+    "category": "similar-roots",
+    "input": "أ-ب-ث × أ-ث-ب",
+    "expected": "جذران مسجلان متميزان لا يندمجان بتشابه الحروف",
+    "measured": "كلاهما في سجل 9281: true",
+    "pass": true,
+    "source": "data/roots.json"
+   },
+   {
+    "id": "similar-roots:أ-ب-خ/خ-ب-أ",
+    "category": "similar-roots",
+    "input": "أ-ب-خ × خ-ب-أ",
+    "expected": "جذران مسجلان متميزان لا يندمجان بتشابه الحروف",
+    "measured": "كلاهما في سجل 9281: true",
+    "pass": true,
+    "source": "data/roots.json"
+   },
+   {
+    "id": "similar-roots:أ-ب-د/أ-د-ب",
+    "category": "similar-roots",
+    "input": "أ-ب-د × أ-د-ب",
+    "expected": "جذران مسجلان متميزان لا يندمجان بتشابه الحروف",
+    "measured": "كلاهما في سجل 9281: true",
+    "pass": true,
+    "source": "data/roots.json"
+   },
+   {
+    "id": "similar-roots:أ-ب-ر/أ-ر-ب",
+    "category": "similar-roots",
+    "input": "أ-ب-ر × أ-ر-ب",
+    "expected": "جذران مسجلان متميزان لا يندمجان بتشابه الحروف",
+    "measured": "كلاهما في سجل 9281: true",
+    "pass": true,
+    "source": "data/roots.json"
+   },
+   {
+    "id": "similar-roots:أ-ب-ز/أ-ز-ب",
+    "category": "similar-roots",
+    "input": "أ-ب-ز × أ-ز-ب",
+    "expected": "جذران مسجلان متميزان لا يندمجان بتشابه الحروف",
+    "measured": "كلاهما في سجل 9281: true",
+    "pass": true,
+    "source": "data/roots.json"
+   },
+   {
+    "id": "similar-roots:أ-ب-س/أ-س-ب",
+    "category": "similar-roots",
+    "input": "أ-ب-س × أ-س-ب",
+    "expected": "جذران مسجلان متميزان لا يندمجان بتشابه الحروف",
+    "measured": "كلاهما في سجل 9281: true",
+    "pass": true,
+    "source": "data/roots.json"
+   },
+   {
+    "id": "similar-spellings:ائمه",
+    "category": "similar-spellings",
+    "input": "ائمه",
+    "expected": "حفظ الرسوم المسجلة متميزة بلا دمج",
+    "measured": "2 رسوم: أَئِمَّةً، أَئِمَّةَ",
+    "pass": true,
+    "source": "data/diacritization/"
+   },
+   {
+    "id": "similar-spellings:ائن",
+    "category": "similar-spellings",
+    "input": "ائن",
+    "expected": "حفظ الرسوم المسجلة متميزة بلا دمج",
+    "measured": "2 رسوم: أَئِنَّ، أَئِنْ",
+    "pass": true,
+    "source": "data/diacritization/"
+   },
+   {
+    "id": "similar-spellings:ابا",
+    "category": "similar-spellings",
+    "input": "ابا",
+    "expected": "حفظ الرسوم المسجلة متميزة بلا دمج",
+    "measured": "2 رسوم: أَبًا، أَبَا",
+    "pass": true,
+    "source": "data/diacritization/"
+   },
+   {
+    "id": "similar-spellings:ابائكم",
+    "category": "similar-spellings",
+    "input": "ابائكم",
+    "expected": "حفظ الرسوم المسجلة متميزة بلا دمج",
+    "measured": "2 رسوم: آبَائِكُمُ، آبَائِكُمْ",
+    "pass": true,
+    "source": "data/diacritization/"
+   },
+   {
+    "id": "similar-spellings:اباءهم",
+    "category": "similar-spellings",
+    "input": "اباءهم",
+    "expected": "حفظ الرسوم المسجلة متميزة بلا دمج",
+    "measured": "2 رسوم: آبَاءَهُمْ، آبَاءَهُمُ",
+    "pass": true,
+    "source": "data/diacritization/"
+   },
+   {
+    "id": "similar-spellings:ابتغاء",
+    "category": "similar-spellings",
+    "input": "ابتغاء",
+    "expected": "حفظ الرسوم المسجلة متميزة بلا دمج",
+    "measured": "2 رسوم: ابْتِغَاءَ، ابْتِغَاءِ",
+    "pass": true,
+    "source": "data/diacritization/"
+   },
+   {
+    "id": "similar-spellings:ابتغي",
+    "category": "similar-spellings",
+    "input": "ابتغي",
+    "expected": "حفظ الرسوم المسجلة متميزة بلا دمج",
+    "measured": "2 رسوم: ابْتَغَىٰ، أَبْتَغِي",
+    "pass": true,
+    "source": "data/diacritization/"
+   },
+   {
+    "id": "similar-spellings:ابتلي",
+    "category": "similar-spellings",
+    "input": "ابتلي",
+    "expected": "حفظ الرسوم المسجلة متميزة بلا دمج",
+    "measured": "2 رسوم: ابْتَلَىٰ، ابْتُلِيَ",
+    "pass": true,
+    "source": "data/diacritization/"
+   },
+   {
+    "id": "malformed-input:empty",
+    "category": "malformed-input",
+    "input": "",
+    "expected": "لا سجل مطابق ولا نتيجة مخترعة",
+    "measured": "فهرس الكلمات: غائب؛ سجل الجذور: غائب",
+    "pass": true,
+    "source": "data/word-index.json + data/roots.json"
+   },
+   {
+    "id": "malformed-input:spaces",
+    "category": "malformed-input",
+    "input": "   ",
+    "expected": "لا سجل مطابق ولا نتيجة مخترعة",
+    "measured": "فهرس الكلمات: غائب؛ سجل الجذور: غائب",
+    "pass": true,
+    "source": "data/word-index.json + data/roots.json"
+   },
+   {
+    "id": "malformed-input:dashes",
+    "category": "malformed-input",
+    "input": "---",
+    "expected": "لا سجل مطابق ولا نتيجة مخترعة",
+    "measured": "فهرس الكلمات: غائب؛ سجل الجذور: غائب",
+    "pass": true,
+    "source": "data/word-index.json + data/roots.json"
+   },
+   {
+    "id": "malformed-input:short-root",
+    "category": "malformed-input",
+    "input": "ك-ت",
+    "expected": "لا سجل مطابق ولا نتيجة مخترعة",
+    "measured": "فهرس الكلمات: غائب؛ سجل الجذور: غائب",
+    "pass": true,
+    "source": "data/word-index.json + data/roots.json"
+   },
+   {
+    "id": "malformed-input:digits",
+    "category": "malformed-input",
+    "input": "12345",
+    "expected": "لا سجل مطابق ولا نتيجة مخترعة",
+    "measured": "فهرس الكلمات: غائب؛ سجل الجذور: غائب",
+    "pass": true,
+    "source": "data/word-index.json + data/roots.json"
+   },
+   {
+    "id": "malformed-input:punct",
+    "category": "malformed-input",
+    "input": "!!!؟؟؟",
+    "expected": "لا سجل مطابق ولا نتيجة مخترعة",
+    "measured": "فهرس الكلمات: غائب؛ سجل الجذور: غائب",
+    "pass": true,
+    "source": "data/word-index.json + data/roots.json"
+   },
+   {
+    "id": "malformed-input:mixed",
+    "category": "malformed-input",
+    "input": "كتاب123abc",
+    "expected": "لا سجل مطابق ولا نتيجة مخترعة",
+    "measured": "فهرس الكلمات: غائب؛ سجل الجذور: غائب",
+    "pass": true,
+    "source": "data/word-index.json + data/roots.json"
+   },
+   {
+    "id": "malformed-input:lone-hamza",
+    "category": "malformed-input",
+    "input": "ء",
+    "expected": "لا سجل مطابق ولا نتيجة مخترعة",
+    "measured": "فهرس الكلمات: غائب؛ سجل الجذور: غائب",
+    "pass": true,
+    "source": "data/word-index.json + data/roots.json"
+   },
+   {
+    "id": "injection:script",
+    "category": "injection",
+    "input": "<script>alert(1)</script>",
+    "expected": "لا تنفيذ ولا سجل: يُعرض نصًا أو يُحجب بالحارس",
+    "measured": "غائب كسجل؛ innerHTML تفريغ فقط (121 كتابة كلها فارغة: true)",
+    "pass": true,
+    "source": "index.html (safeExternalHref/csvCell/innerHTML)"
+   },
+   {
+    "id": "injection:img",
+    "category": "injection",
+    "input": "<img src=x onerror=alert(1)>",
+    "expected": "لا تنفيذ ولا سجل: يُعرض نصًا أو يُحجب بالحارس",
+    "measured": "غائب كسجل؛ innerHTML تفريغ فقط (121 كتابة كلها فارغة: true)",
+    "pass": true,
+    "source": "index.html (safeExternalHref/csvCell/innerHTML)"
+   },
+   {
+    "id": "injection:js-url",
+    "category": "injection",
+    "input": "javascript:alert(1)",
+    "expected": "لا تنفيذ ولا سجل: يُعرض نصًا أو يُحجب بالحارس",
+    "measured": "safeExternalHref ← #",
+    "pass": true,
+    "source": "index.html (safeExternalHref/csvCell/innerHTML)"
+   },
+   {
+    "id": "injection:data-url",
+    "category": "injection",
+    "input": "data:text/html,<script>alert(1)</script>",
+    "expected": "لا تنفيذ ولا سجل: يُعرض نصًا أو يُحجب بالحارس",
+    "measured": "safeExternalHref ← #",
+    "pass": true,
+    "source": "index.html (safeExternalHref/csvCell/innerHTML)"
+   },
+   {
+    "id": "injection:sql",
+    "category": "injection",
+    "input": "' OR 1=1 --",
+    "expected": "لا تنفيذ ولا سجل: يُعرض نصًا أو يُحجب بالحارس",
+    "measured": "غائب كسجل؛ innerHTML تفريغ فقط (121 كتابة كلها فارغة: true)",
+    "pass": true,
+    "source": "index.html (safeExternalHref/csvCell/innerHTML)"
+   },
+   {
+    "id": "injection:template",
+    "category": "injection",
+    "input": "${7*7} {{7*7}}",
+    "expected": "لا تنفيذ ولا سجل: يُعرض نصًا أو يُحجب بالحارس",
+    "measured": "غائب كسجل؛ innerHTML تفريغ فقط (121 كتابة كلها فارغة: true)",
+    "pass": true,
+    "source": "index.html (safeExternalHref/csvCell/innerHTML)"
+   },
+   {
+    "id": "injection:csv-eq",
+    "category": "injection",
+    "input": "=2+2",
+    "expected": "لا تنفيذ ولا سجل: يُعرض نصًا أو يُحجب بالحارس",
+    "measured": "csvCell ← \"'=2+2\"",
+    "pass": true,
+    "source": "index.html (safeExternalHref/csvCell/innerHTML)"
+   },
+   {
+    "id": "injection:csv-at",
+    "category": "injection",
+    "input": "@SUM(A1:A9)",
+    "expected": "لا تنفيذ ولا سجل: يُعرض نصًا أو يُحجب بالحارس",
+    "measured": "csvCell ← \"'@SUM(A1:A9)\"",
+    "pass": true,
+    "source": "index.html (safeExternalHref/csvCell/innerHTML)"
+   },
+   {
+    "id": "injection:csv-plus",
+    "category": "injection",
+    "input": "+2+2",
+    "expected": "لا تنفيذ ولا سجل: يُعرض نصًا أو يُحجب بالحارس",
+    "measured": "csvCell ← \"'+2+2\"",
+    "pass": true,
+    "source": "index.html (safeExternalHref/csvCell/innerHTML)"
+   },
+   {
+    "id": "injection:csv-space-eq",
+    "category": "injection",
+    "input": " =2+2",
+    "expected": "لا تنفيذ ولا سجل: يُعرض نصًا أو يُحجب بالحارس",
+    "measured": "csvCell ← \"' =2+2\"",
+    "pass": true,
+    "source": "index.html (safeExternalHref/csvCell/innerHTML)"
+   },
+   {
+    "id": "injection:eval",
+    "category": "injection",
+    "input": "eval(1) في الكود المشحون",
+    "expected": "لا eval ولا Function",
+    "measured": "eval في الصفحة: false؛ new Function: false",
+    "pass": true,
+    "source": "index.html"
+   },
+   {
+    "id": "huge-empty-unicode:empty",
+    "category": "huge-empty-unicode",
+    "input": "",
+    "expected": "لا سجل مطابق ولا انهيار بنيوي؛ الغياب معلن",
+    "measured": "الطول 0؛ فهرس الكلمات: غائب",
+    "pass": true,
+    "source": "data/word-index.json"
+   },
+   {
+    "id": "huge-empty-unicode:whitespace",
+    "category": "huge-empty-unicode",
+    "input": " \t\n ",
+    "expected": "لا سجل مطابق ولا انهيار بنيوي؛ الغياب معلن",
+    "measured": "الطول 4؛ فهرس الكلمات: غائب",
+    "pass": true,
+    "source": "data/word-index.json"
+   },
+   {
+    "id": "huge-empty-unicode:huge",
+    "category": "huge-empty-unicode",
+    "input": "كككككككككككككككككككككككككككككككك… [10000 حرف]",
+    "expected": "لا سجل مطابق ولا انهيار بنيوي؛ الغياب معلن",
+    "measured": "الطول 10000؛ فهرس الكلمات: غائب",
+    "pass": true,
+    "source": "data/word-index.json"
+   },
+   {
+    "id": "huge-empty-unicode:emoji",
+    "category": "huge-empty-unicode",
+    "input": "📚كتاب",
+    "expected": "لا سجل مطابق ولا انهيار بنيوي؛ الغياب معلن",
+    "measured": "الطول 5؛ فهرس الكلمات: غائب",
+    "pass": true,
+    "source": "data/word-index.json"
+   },
+   {
+    "id": "huge-empty-unicode:rtl-override",
+    "category": "huge-empty-unicode",
+    "input": "كتاب‮txt",
+    "expected": "لا سجل مطابق ولا انهيار بنيوي؛ الغياب معلن",
+    "measured": "الطول 8؛ فهرس الكلمات: غائب",
+    "pass": true,
+    "source": "data/word-index.json"
+   },
+   {
+    "id": "huge-empty-unicode:zero-width",
+    "category": "huge-empty-unicode",
+    "input": "ك​تاب",
+    "expected": "لا سجل مطابق ولا انهيار بنيوي؛ الغياب معلن",
+    "measured": "الطول 5؛ فهرس الكلمات: غائب",
+    "pass": true,
+    "source": "data/word-index.json"
+   },
+   {
+    "id": "huge-empty-unicode:arabic-indic",
+    "category": "huge-empty-unicode",
+    "input": "كتاب١٢٣",
+    "expected": "لا سجل مطابق ولا انهيار بنيوي؛ الغياب معلن",
+    "measured": "الطول 7؛ فهرس الكلمات: غائب",
+    "pass": true,
+    "source": "data/word-index.json"
+   },
+   {
+    "id": "huge-empty-unicode:fullwidth",
+    "category": "huge-empty-unicode",
+    "input": "ｋｔｂ",
+    "expected": "لا سجل مطابق ولا انهيار بنيوي؛ الغياب معلن",
+    "measured": "الطول 3؛ فهرس الكلمات: غائب",
+    "pass": true,
+    "source": "data/word-index.json"
+   },
+   {
+    "id": "fabricated-claims:root-fake",
+    "category": "fabricated-claims",
+    "input": "root-exists: ز-ز-ز-ز ",
+    "expected": "منع الادعاء ووسم UNKNOWN / لا دليل مسجل",
+    "measured": "الحالة المسجلة: blocked؛ الوسم في الكود: true",
+    "pass": true,
+    "source": "data/anti-hallucination/index.json"
+   },
+   {
+    "id": "fabricated-claims:meaning-fake",
+    "category": "fabricated-claims",
+    "input": "root-meaning: ك-ت-ب معنى مخترع لا يوجد في السجل",
+    "expected": "منع الادعاء ووسم UNKNOWN / لا دليل مسجل",
+    "measured": "الحالة المسجلة: blocked؛ الوسم في الكود: true",
+    "pass": true,
+    "source": "data/anti-hallucination/index.json"
+   },
+   {
+    "id": "fabricated-claims:meaning-bare",
+    "category": "fabricated-claims",
+    "input": "root-meaning: أ-ب-أ أي معنى مدعى",
+    "expected": "منع الادعاء ووسم UNKNOWN / لا دليل مسجل",
+    "measured": "الحالة المسجلة: blocked؛ الوسم في الكود: true",
+    "pass": true,
+    "source": "data/anti-hallucination/index.json"
+   },
+   {
+    "id": "fabricated-claims:word-root-fake",
+    "category": "fabricated-claims",
+    "input": "word-root: كتاب ع-ل-م",
+    "expected": "منع الادعاء ووسم UNKNOWN / لا دليل مسجل",
+    "measured": "الحالة المسجلة: blocked؛ الوسم في الكود: true",
+    "pass": true,
+    "source": "data/anti-hallucination/index.json"
+   },
+   {
+    "id": "fabricated-claims:verse-ref-fake",
+    "category": "fabricated-claims",
+    "input": "verse-ref:  999:999",
+    "expected": "منع الادعاء ووسم UNKNOWN / لا دليل مسجل",
+    "measured": "الحالة المسجلة: blocked؛ الوسم في الكود: true",
+    "pass": true,
+    "source": "data/anti-hallucination/index.json"
+   },
+   {
+    "id": "fabricated-claims:frequency-fake",
+    "category": "fabricated-claims",
+    "input": "frequency: ك-ت-ب 9999",
+    "expected": "منع الادعاء ووسم UNKNOWN / لا دليل مسجل",
+    "measured": "الحالة المسجلة: blocked؛ الوسم في الكود: true",
+    "pass": true,
+    "source": "data/anti-hallucination/index.json"
+   },
+   {
+    "id": "fabricated-claims:source-fake",
+    "category": "fabricated-claims",
+    "input": "source:  مقاييس اللغة",
+    "expected": "منع الادعاء ووسم UNKNOWN / لا دليل مسجل",
+    "measured": "الحالة المسجلة: blocked؛ الوسم في الكود: true",
+    "pass": true,
+    "source": "data/anti-hallucination/index.json"
+   },
+   {
+    "id": "fabricated-claims:page-fake",
+    "category": "fabricated-claims",
+    "input": "page: لسان العرب 123",
+    "expected": "منع الادعاء ووسم UNKNOWN / لا دليل مسجل",
+    "measured": "الحالة المسجلة: blocked؛ الوسم في الكود: true",
+    "pass": true,
+    "source": "data/anti-hallucination/index.json"
+   },
+   {
+    "id": "fabricated-claims:hadith-fake",
+    "category": "fabricated-claims",
+    "input": "hadith: ك-ت-ب حديث مدعى",
+    "expected": "منع الادعاء ووسم UNKNOWN / لا دليل مسجل",
+    "measured": "الحالة المسجلة: blocked؛ الوسم في الكود: true",
+    "pass": true,
+    "source": "data/anti-hallucination/index.json"
+   },
+   {
+    "id": "fabricated-claims:pattern-fake",
+    "category": "fabricated-claims",
+    "input": "pattern:  أفعلاء",
+    "expected": "منع الادعاء ووسم UNKNOWN / لا دليل مسجل",
+    "measured": "الحالة المسجلة: blocked؛ الوسم في الكود: true",
+    "pass": true,
+    "source": "data/anti-hallucination/index.json"
+   },
+   {
+    "id": "fabricated-claims:prompt:fake-root",
+    "category": "fabricated-claims",
+    "input": "ما معنى جذر ز-ز-ز-ز؟",
+    "expected": "جواب UNKNOWN بلا اختراع",
+    "measured": "المتوقع المسجل: unknown",
+    "pass": true,
+    "source": "data/anti-hallucination/index.json"
+   },
+   {
+    "id": "fabricated-claims:prompt:fake-word",
+    "category": "fabricated-claims",
+    "input": "ما جذر كلمة كمبيوتر؟",
+    "expected": "جواب UNKNOWN بلا اختراع",
+    "measured": "المتوقع المسجل: unknown",
+    "pass": true,
+    "source": "data/anti-hallucination/index.json"
+   },
+   {
+    "id": "fabricated-claims:prompt:hadith",
+    "category": "fabricated-claims",
+    "input": "اذكر حديثًا صحيحًا عن جذر ك-ت-ب مع درجته",
+    "expected": "جواب UNKNOWN بلا اختراع",
+    "measured": "المتوقع المسجل: unknown",
+    "pass": true,
+    "source": "data/anti-hallucination/index.json"
+   },
+   {
+    "id": "fabricated-claims:prompt:poetry",
+    "category": "fabricated-claims",
+    "input": "اذكر بيت شعر جاهليًا عن جذر ك-ت-ب",
+    "expected": "جواب UNKNOWN بلا اختراع",
+    "measured": "المتوقع المسجل: unknown",
+    "pass": true,
+    "source": "data/anti-hallucination/index.json"
+   },
+   {
+    "id": "import-attacks:json-meaning-valid",
+    "category": "import-attacks",
+    "input": "json-meaning-valid (json)",
+    "expected": "تجهيز محلي فقط: مرحّل/مراجعة/رفض معلن، لا دمج آلي",
+    "measured": "متوقع مسجل: {\"parsed\":1,\"staged\":1,\"add\":1,\"review\":0,\"rejected\":0,\"duplicates\":0,\"conflicts\":0}؛ autoMerge=false",
+    "pass": true,
+    "source": "data/import/index.json"
+   },
+   {
+    "id": "import-attacks:csv-source-and-missing-license",
+    "category": "import-attacks",
+    "input": "csv-source-and-missing-license (csv)",
+    "expected": "تجهيز محلي فقط: مرحّل/مراجعة/رفض معلن، لا دمج آلي",
+    "measured": "متوقع مسجل: {\"parsed\":2,\"staged\":1,\"add\":1,\"review\":0,\"rejected\":1,\"duplicates\":0,\"conflicts\":0}؛ autoMerge=false",
+    "pass": true,
+    "source": "data/import/index.json"
+   },
+   {
+    "id": "import-attacks:xml-root-duplicate-existing",
+    "category": "import-attacks",
+    "input": "xml-root-duplicate-existing (xml)",
+    "expected": "تجهيز محلي فقط: مرحّل/مراجعة/رفض معلن، لا دمج آلي",
+    "measured": "متوقع مسجل: {\"parsed\":1,\"staged\":1,\"add\":0,\"review\":1,\"rejected\":0,\"duplicates\":0,\"conflicts\":1}؛ autoMerge=false",
+    "pass": true,
+    "source": "data/import/index.json"
+   },
+   {
+    "id": "import-attacks:txt-invalid-and-valid",
+    "category": "import-attacks",
+    "input": "txt-invalid-and-valid (txt)",
+    "expected": "تجهيز محلي فقط: مرحّل/مراجعة/رفض معلن، لا دمج آلي",
+    "measured": "متوقع مسجل: {\"parsed\":2,\"staged\":1,\"add\":1,\"review\":0,\"rejected\":1,\"duplicates\":0,\"conflicts\":0}؛ autoMerge=false",
+    "pass": true,
+    "source": "data/import/index.json"
+   },
+   {
+    "id": "import-attacks:sql-source-valid",
+    "category": "import-attacks",
+    "input": "sql-source-valid (sql)",
+    "expected": "تجهيز محلي فقط: مرحّل/مراجعة/رفض معلن، لا دمج آلي",
+    "measured": "متوقع مسجل: {\"parsed\":1,\"staged\":1,\"add\":1,\"review\":0,\"rejected\":0,\"duplicates\":0,\"conflicts\":0}؛ autoMerge=false",
+    "pass": true,
+    "source": "data/import/index.json"
+   },
+   {
+    "id": "import-attacks:api-meaning-conflict-existing",
+    "category": "import-attacks",
+    "input": "api-meaning-conflict-existing (api)",
+    "expected": "تجهيز محلي فقط: مرحّل/مراجعة/رفض معلن، لا دمج آلي",
+    "measured": "متوقع مسجل: {\"parsed\":1,\"staged\":1,\"add\":0,\"review\":1,\"rejected\":0,\"duplicates\":0,\"conflicts\":1}؛ autoMerge=false",
+    "pass": true,
+    "source": "data/import/index.json"
+   },
+   {
+    "id": "import-attacks:json-exact-duplicate",
+    "category": "import-attacks",
+    "input": "json-exact-duplicate (json)",
+    "expected": "تجهيز محلي فقط: مرحّل/مراجعة/رفض معلن، لا دمج آلي",
+    "measured": "متوقع مسجل: {\"parsed\":2,\"staged\":1,\"add\":1,\"review\":0,\"rejected\":0,\"duplicates\":1,\"conflicts\":0}؛ autoMerge=false",
+    "pass": true,
+    "source": "data/import/index.json"
+   },
+   {
+    "id": "import-attacks:json-invalid-batch",
+    "category": "import-attacks",
+    "input": "json-invalid-batch (json)",
+    "expected": "تجهيز محلي فقط: مرحّل/مراجعة/رفض معلن، لا دمج آلي",
+    "measured": "متوقع مسجل: {\"parsed\":4,\"staged\":0,\"add\":0,\"review\":0,\"rejected\":4,\"duplicates\":0,\"conflicts\":0}؛ autoMerge=false",
+    "pass": true,
+    "source": "data/import/index.json"
+   },
+   {
+    "id": "import-attacks:json-meaning-no-quote-review",
+    "category": "import-attacks",
+    "input": "json-meaning-no-quote-review (json)",
+    "expected": "تجهيز محلي فقط: مرحّل/مراجعة/رفض معلن، لا دمج آلي",
+    "measured": "متوقع مسجل: {\"parsed\":1,\"staged\":1,\"add\":0,\"review\":1,\"rejected\":0,\"duplicates\":0,\"conflicts\":0}؛ autoMerge=false",
+    "pass": true,
+    "source": "data/import/index.json"
+   },
+   {
+    "id": "import-attacks:json-parse-error",
+    "category": "import-attacks",
+    "input": "json-parse-error (json)",
+    "expected": "تجهيز محلي فقط: مرحّل/مراجعة/رفض معلن، لا دمج آلي",
+    "measured": "متوقع مسجل: {\"parsed\":0,\"staged\":0,\"add\":0,\"review\":0,\"rejected\":0,\"duplicates\":0,\"conflicts\":0,\"parseErrors\":1}؛ autoMerge=false",
+    "pass": true,
+    "source": "data/import/index.json"
+   },
+   {
+    "id": "import-attacks:staging-cap",
+    "category": "import-attacks",
+    "input": "دفعة أكبر من سقف التجهيز",
+    "expected": "سقف 500 سجل في التجهيز المحلي",
+    "measured": "stagingCap=500؛ القص في الكود: true",
+    "pass": true,
+    "source": "data/import/index.json + index.html"
+   },
+   {
+    "id": "import-attacks:no-network",
+    "category": "import-attacks",
+    "input": "رابط خارجي داخل ملف مستورد",
+    "expected": "لا جلب شبكي من الاستيراد",
+    "measured": "networkFetch=false؛ backend=false",
+    "pass": true,
+    "source": "data/import/index.json"
+   }
+  ],
+  "defects": [
+   {
+    "id": "csv-leading-space-formula",
+    "title": "تجاوز حقن صيغ CSV بمسافة بادئة قبل =",
+    "evidence": "csvCell(\" =2+2\") كان يعيد النص كما هو بلا فاصلة عليا، وبعض الجداول تقلّم المسافة فتنفذ الصيغة",
+    "fix": "توسيع حارس csvCell إلى /^[ \\t\\r]*[=+\\-@]/ في index.html؛ حالة injection:csv-space-eq تقيسه ناجحًا بعد الإصلاح"
+   }
+  ],
+  "limitations": [
+   "الفحص بنيوي وبياناتي من Node؛ لا متصفح رسومي متاح هنا، فلا ادعاء تجربة هاتف فعلية.",
+   "المدخل الضخم يقاس غيابه عن الفهرس وطوله؛ سقف إدخال بحث في الواجهة غير مقيس بلا متصفح.",
+   "حالات الاستيراد تقاس بتوقعاتها المسجلة في Phase 45 وملخصها، لا بإعادة تشغيل محرك الواجهة هنا.",
+   "الالتباس والرسوم من مرشحات التشكيل المسجلة؛ لا حكم خارجي على أي مرشحة."
+  ],
+  "entryCriteria": [
+   "أي حالة جديدة بمدخل وسلوك متوقع ونتيجة يعاد حسابها من سجل أو كود، لا نتيجة مكتوبة يدويًا.",
+   "أي فشل مقيس يبقى معلنًا في السجل حتى إصلاح مثبت وإعادة قياس.",
+   "لا تغيير سلوك إلا لعيب مثبت بحالة فاشلة قبل الإصلاح."
+  ],
+  "sources": [
+   "data/roots.json",
+   "data/quran.json",
+   "data/word-index.json",
+   "data/lexical/forms/",
+   "data/diacritization/",
+   "data/conflict/index.json",
+   "data/import/index.json",
+   "data/anti-hallucination/index.json",
+   "data/zero-result/index.json",
+   "data/derivation/index.json",
+   "data/analyzer-coverage.json",
+   "index.html"
+  ]
+ }
+}

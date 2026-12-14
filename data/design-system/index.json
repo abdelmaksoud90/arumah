@@ -1,0 +1,612 @@
+{
+ "meta": {
+  "phase": 51,
+  "name": "Design System",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-14T11:48:17.396Z",
+  "declaration": "نظام تصميم موحد: رموز لون وخط ومسافة ونصف قطر وظل مستخرجة حرفيًا من CSS القائم، واستُبدلت بها القيم المطابقة تمامًا في مواضعها (528 استبدالًا) فالقيمة المحسوبة كما هي؛ الوضع الداكن له قيمة لكل رمز لون، وسجل المكونات مشتق من أصناف CSS نفسها ولا يُجلب في الرئيسية.",
+  "method": "بناء حتمي من index.html: تحليل كتلتي :root الفاتحة والداكنة وعدّ استعمال كل رمز، وفحص غياب أي متغير غير معرّف وغياب أي قيمة صلبة مستهدفة خارج التعريفات، وجرد أصناف المكونات (بطاقات وأزرار ونماذج وجداول وتنبيهات وتحميل وفراغ وأخطاء) بقواعد تسمية معلنة؛ أي اختلاف يوقف البناء.",
+  "publishState": {
+   "liveVersion": "v80",
+   "localServiceWorker": "v100",
+   "held": true,
+   "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127",
+   "syncEntries": 217,
+   "note": "محلي فقط بلا نشر حتى تحقق المستخدم صباحًا"
+  },
+  "summary": {
+   "tokens": 56,
+   "colorTokens": 21,
+   "darkParity": 21,
+   "tokenUses": 1081,
+   "undefinedVars": 0,
+   "hardcodedHexOutsideTokens": 0,
+   "cssClasses": 386,
+   "componentGroups": 12,
+   "componentClasses": 89,
+   "homepageBytes": 1684379,
+   "newNavButtons": 0,
+   "fetchedOnHomepage": false,
+   "precached": false
+  },
+  "groups": {
+   "color": [
+    "--bg",
+    "--bg-soft",
+    "--surface",
+    "--text",
+    "--text-strong",
+    "--muted",
+    "--line",
+    "--line-strong",
+    "--brown",
+    "--brown-deep",
+    "--brown-soft",
+    "--editorial",
+    "--on-brown",
+    "--success-bg",
+    "--success-line",
+    "--success-text",
+    "--success-text-soft",
+    "--warn-bg",
+    "--warn-line",
+    "--warn-text",
+    "--danger-text"
+   ],
+   "shadow": [
+    "--shadow",
+    "--shadow-sm",
+    "--focus-ring"
+   ],
+   "typography": [
+    "--font-sans",
+    "--text-xs",
+    "--text-sm",
+    "--text-base",
+    "--text-md",
+    "--text-lg",
+    "--text-xl",
+    "--text-2xl",
+    "--text-3xl",
+    "--leading-tight",
+    "--leading-normal",
+    "--leading-relaxed",
+    "--leading-loose",
+    "--weight-normal",
+    "--weight-medium",
+    "--weight-semibold",
+    "--weight-bold",
+    "--weight-extrabold"
+   ],
+   "spacing": [
+    "--space-1",
+    "--space-2",
+    "--space-3",
+    "--space-4",
+    "--space-5",
+    "--space-6",
+    "--space-7",
+    "--space-8",
+    "--container"
+   ],
+   "radius": [
+    "--radius-sm",
+    "--radius-md",
+    "--radius-lg",
+    "--radius-xl",
+    "--radius-pill"
+   ]
+  },
+  "tokens": {
+   "--bg": {
+    "group": "color",
+    "light": "#faf6ef",
+    "dark": "#17110c",
+    "uses": 3
+   },
+   "--bg-soft": {
+    "group": "color",
+    "light": "#f3ecdf",
+    "dark": "#1e1710",
+    "uses": 15
+   },
+   "--surface": {
+    "group": "color",
+    "light": "#fffdf8",
+    "dark": "#241b12",
+    "uses": 62
+   },
+   "--text": {
+    "group": "color",
+    "light": "#332216",
+    "dark": "#ede3d3",
+    "uses": 29
+   },
+   "--text-strong": {
+    "group": "color",
+    "light": "#241509",
+    "dark": "#f7efe1",
+    "uses": 50
+   },
+   "--muted": {
+    "group": "color",
+    "light": "#776452",
+    "dark": "#b3a08a",
+    "uses": 80
+   },
+   "--line": {
+    "group": "color",
+    "light": "#e6dac7",
+    "dark": "#3a2c1e",
+    "uses": 67
+   },
+   "--line-strong": {
+    "group": "color",
+    "light": "#d8c7ab",
+    "dark": "#4a3826",
+    "uses": 45
+   },
+   "--brown": {
+    "group": "color",
+    "light": "#5a3a22",
+    "dark": "#d9b48a",
+    "uses": 68
+   },
+   "--brown-deep": {
+    "group": "color",
+    "light": "#3e2716",
+    "dark": "#ecd3ac",
+    "uses": 55
+   },
+   "--brown-soft": {
+    "group": "color",
+    "light": "#efe6d6",
+    "dark": "#2e2115",
+    "uses": 28
+   },
+   "--editorial": {
+    "group": "color",
+    "light": "#0f5f5c",
+    "dark": "#7fd1c8",
+    "uses": 2
+   },
+   "--on-brown": {
+    "group": "color",
+    "light": "#fff8ee",
+    "dark": "#241708",
+    "uses": 13
+   },
+   "--success-bg": {
+    "group": "color",
+    "light": "#e7f2e2",
+    "dark": "#22331d",
+    "uses": 4
+   },
+   "--success-line": {
+    "group": "color",
+    "light": "#9dbf93",
+    "dark": "#4d6b43",
+    "uses": 4
+   },
+   "--success-text": {
+    "group": "color",
+    "light": "#2f5d27",
+    "dark": "#b9ddb0",
+    "uses": 4
+   },
+   "--success-text-soft": {
+    "group": "color",
+    "light": "#3d6b34",
+    "dark": "#a8cfa0",
+    "uses": 2
+   },
+   "--warn-bg": {
+    "group": "color",
+    "light": "#fdf3dd",
+    "dark": "#332a14",
+    "uses": 2
+   },
+   "--warn-line": {
+    "group": "color",
+    "light": "#e3cf9a",
+    "dark": "#6b5518",
+    "uses": 2
+   },
+   "--warn-text": {
+    "group": "color",
+    "light": "#6b5518",
+    "dark": "#ecd9a0",
+    "uses": 2
+   },
+   "--danger-text": {
+    "group": "color",
+    "light": "#9b2c2c",
+    "dark": "#f6ad55",
+    "uses": 2
+   },
+   "--shadow": {
+    "group": "shadow",
+    "light": "0 18px 40px rgba(62, 39, 22, 0.08), 0 2px 8px rgba(62, 39, 22, 0.05)",
+    "dark": "0 18px 40px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.25)",
+    "uses": 3
+   },
+   "--shadow-sm": {
+    "group": "shadow",
+    "light": "0 1px 2px rgba(62, 39, 22, 0.06), 0 4px 14px rgba(62, 39, 22, 0.05)",
+    "dark": "0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.22)",
+    "uses": 42
+   },
+   "--focus-ring": {
+    "group": "shadow",
+    "light": "0 0 0 4px color-mix(in srgb, var(--brown) 35%, transparent)",
+    "dark": null,
+    "uses": 3
+   },
+   "--font-sans": {
+    "group": "typography",
+    "light": "\"IBM Plex Sans Arabic\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "dark": null,
+    "uses": 1
+   },
+   "--text-xs": {
+    "group": "typography",
+    "light": "12.5px",
+    "dark": null,
+    "uses": 11
+   },
+   "--text-sm": {
+    "group": "typography",
+    "light": "13.5px",
+    "dark": null,
+    "uses": 26
+   },
+   "--text-base": {
+    "group": "typography",
+    "light": "15px",
+    "dark": null,
+    "uses": 22
+   },
+   "--text-md": {
+    "group": "typography",
+    "light": "16px",
+    "dark": null,
+    "uses": 20
+   },
+   "--text-lg": {
+    "group": "typography",
+    "light": "17px",
+    "dark": null,
+    "uses": 9
+   },
+   "--text-xl": {
+    "group": "typography",
+    "light": "20px",
+    "dark": null,
+    "uses": 6
+   },
+   "--text-2xl": {
+    "group": "typography",
+    "light": "24px",
+    "dark": null,
+    "uses": 2
+   },
+   "--text-3xl": {
+    "group": "typography",
+    "light": "30px",
+    "dark": null,
+    "uses": 2
+   },
+   "--leading-tight": {
+    "group": "typography",
+    "light": "1.15",
+    "dark": null,
+    "uses": 2
+   },
+   "--leading-normal": {
+    "group": "typography",
+    "light": "1.7",
+    "dark": null,
+    "uses": 8
+   },
+   "--leading-relaxed": {
+    "group": "typography",
+    "light": "1.8",
+    "dark": null,
+    "uses": 38
+   },
+   "--leading-loose": {
+    "group": "typography",
+    "light": "1.9",
+    "dark": null,
+    "uses": 42
+   },
+   "--weight-normal": {
+    "group": "typography",
+    "light": "400",
+    "dark": null,
+    "uses": 3
+   },
+   "--weight-medium": {
+    "group": "typography",
+    "light": "500",
+    "dark": null,
+    "uses": 4
+   },
+   "--weight-semibold": {
+    "group": "typography",
+    "light": "600",
+    "dark": null,
+    "uses": 31
+   },
+   "--weight-bold": {
+    "group": "typography",
+    "light": "700",
+    "dark": null,
+    "uses": 91
+   },
+   "--weight-extrabold": {
+    "group": "typography",
+    "light": "800",
+    "dark": null,
+    "uses": 4
+   },
+   "--space-1": {
+    "group": "spacing",
+    "light": "4px",
+    "dark": null,
+    "uses": 0
+   },
+   "--space-2": {
+    "group": "spacing",
+    "light": "8px",
+    "dark": null,
+    "uses": 21
+   },
+   "--space-3": {
+    "group": "spacing",
+    "light": "10px",
+    "dark": null,
+    "uses": 33
+   },
+   "--space-4": {
+    "group": "spacing",
+    "light": "12px",
+    "dark": null,
+    "uses": 12
+   },
+   "--space-5": {
+    "group": "spacing",
+    "light": "14px",
+    "dark": null,
+    "uses": 3
+   },
+   "--space-6": {
+    "group": "spacing",
+    "light": "16px",
+    "dark": null,
+    "uses": 0
+   },
+   "--space-7": {
+    "group": "spacing",
+    "light": "20px",
+    "dark": null,
+    "uses": 0
+   },
+   "--space-8": {
+    "group": "spacing",
+    "light": "28px",
+    "dark": null,
+    "uses": 0
+   },
+   "--container": {
+    "group": "spacing",
+    "light": "680px",
+    "dark": null,
+    "uses": 7
+   },
+   "--radius-sm": {
+    "group": "radius",
+    "light": "10px",
+    "dark": null,
+    "uses": 17
+   },
+   "--radius-md": {
+    "group": "radius",
+    "light": "12px",
+    "dark": null,
+    "uses": 31
+   },
+   "--radius-lg": {
+    "group": "radius",
+    "light": "14px",
+    "dark": null,
+    "uses": 15
+   },
+   "--radius-xl": {
+    "group": "radius",
+    "light": "16px",
+    "dark": null,
+    "uses": 4
+   },
+   "--radius-pill": {
+    "group": "radius",
+    "light": "999px",
+    "dark": null,
+    "uses": 29
+   }
+  },
+  "targetedLiterals": {
+   "fontSize": 0,
+   "lineHeight": 0,
+   "fontWeight": 0,
+   "radius": 0,
+   "gap": 0,
+   "container": 0
+  },
+  "components": {
+   "cards": [
+    "compare-card",
+    "corpus-card",
+    "cross-dictionary-card",
+    "derivation-card",
+    "evidence-card",
+    "evolution-card",
+    "profile-card",
+    "result-card",
+    "semantic-card",
+    "sense-card",
+    "source-card",
+    "weight-card",
+    "word-lexical-card"
+   ],
+   "buttons": [
+    "analyzer-fallback-btn",
+    "back-btn",
+    "browse-btn",
+    "corpus-link-btn",
+    "correct-btn",
+    "derivation-gen-btn",
+    "dictionary-root-btn",
+    "download-btn",
+    "evidence-more-btn",
+    "generator-btn",
+    "install-btn",
+    "verses-more-btn",
+    "weight-link-btn"
+   ],
+   "forms": [
+    "analyzer-input",
+    "code-input",
+    "corpus-form",
+    "derivation-form",
+    "generator-form",
+    "mini-form",
+    "quran-word-form",
+    "word-finder-form",
+    "workspace-form"
+   ],
+   "tables": [
+    "corpus-table",
+    "corpus-table-wrap"
+   ],
+   "alerts": [
+    "analyzer-note",
+    "basic-notice",
+    "basic-notice-text",
+    "basic-notice-title",
+    "corpus-note",
+    "cross-note",
+    "derivation-note",
+    "dictionary-note",
+    "documented-notice",
+    "documented-notice-text",
+    "documented-notice-title",
+    "draft-note",
+    "evidence-note",
+    "evolution-note",
+    "examples-note",
+    "foot-note",
+    "footer-note",
+    "generator-warning",
+    "quran-words-note",
+    "results-note",
+    "semantic-note",
+    "source-note",
+    "timeline-note",
+    "verify-note",
+    "weight-note",
+    "word-count-note",
+    "word-empty-note"
+   ],
+   "loading": [
+    "verses-loading"
+   ],
+   "emptyStates": [
+    "analyzer-empty",
+    "is-empty",
+    "senses-empty",
+    "word-empty-note"
+   ],
+   "errors": [
+    "analyzer-error"
+   ],
+   "chips": [
+    "chip",
+    "chips",
+    "corpus-chip",
+    "corpus-chips",
+    "cross-chip",
+    "pattern-chip",
+    "pattern-chips"
+   ],
+   "badges": [
+    "derivation-badge",
+    "evidence-badge",
+    "evolution-badge",
+    "lexicons-badge-wrap",
+    "semantic-badge",
+    "tier-badge",
+    "verify-badge"
+   ],
+   "panels": [
+    "corpus-panel",
+    "corpus-panel-title",
+    "correct-panel",
+    "generator-panel"
+   ],
+   "status": [
+    "analyzer-status"
+   ]
+  },
+  "elementRules": {
+   "button": 16,
+   "input": 16,
+   "select": 13,
+   "textarea": 8,
+   "table": 1,
+   "th": 3,
+   "td": 2
+  },
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "verses": 6236,
+   "quranMismatch": 0,
+   "ktbVerses": 279,
+   "elmVerses": 728,
+   "coveragePct": 98.53,
+   "meanings": 317,
+   "senses": 407,
+   "evidence": 82427,
+   "patterns": 41,
+   "gold": {
+    "correct": 14529,
+    "covered": 14544,
+    "wrong": 12,
+    "wrongTokens": 27,
+    "override": 0
+   }
+  },
+  "sourceHashes": {
+   "roots": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39",
+   "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
+   "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
+   "meanings": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2"
+  },
+  "limitations": [
+   "التحقق البصري الفعلي على هاتف المستخدم؛ لا متصفح رسومي متاح هنا، فالدليل بنيوي: قيمة كل رمز تساوي حرفيًا القيمة التي حلّ محلها.",
+   "قيم غير مستهدفة باقية كما هي (أحجام خط وسيطة ومسافات مركبة) ولم تُقرَّب إلى الرموز حتى لا يتغير الشكل.",
+   "أصناف المكونات مجردة بقواعد تسمية معلنة من CSS؛ لم تُعد تسمية أي صنف قائم."
+  ],
+  "entryCriteria": [
+   "لا تغيير قيمة محسوبة: كل رمز يساوي حرفيًا القيمة المستبدلة.",
+   "كل رمز لون له قيمة فاتحة وداكنة، ولا متغير مستعمل بلا تعريف.",
+   "سجل النظام مشتق من CSS نفسه ولا يُجلب في الرئيسية ولا يُحفظ مسبقًا."
+  ],
+  "sources": [
+   "index.html",
+   "data/roots.json",
+   "data/quran.json"
+  ]
+ }
+}

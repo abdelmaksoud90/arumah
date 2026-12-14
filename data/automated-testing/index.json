@@ -1,0 +1,906 @@
+{
+ "meta": {
+  "phase": 63,
+  "name": "Automated Testing",
+  "builtAt": "2026-12-14T12:06:10.003Z",
+  "declaration": "مشغّل واحد محلي يشغّل كل الأجنحة والمدقق والتغطية الرسمية بترتيب حتمي، ويعيد تشغيل الفاشل مرة لكشف التذبذب، ويكتب تقرير JSON — بلا خادم CI ولا حساب ولا إرسال؛ رحلة E2E بنيوية من الكود لتعذر المتصفح الرسومي في الصندوق.",
+  "publishState": {
+   "liveVersion": "v80",
+   "localServiceWorker": "v124",
+   "held": true,
+   "syncEntries": 217,
+   "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
+  },
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "verses": 6236,
+   "quranMismatch": 0,
+   "ktb": 279,
+   "alm": 728,
+   "coveragePct": 98.53,
+   "goldCorrect": 14529,
+   "goldCovered": 14544,
+   "wrong": 12,
+   "override": 0
+  },
+  "runner": {
+   "file": "scripts/run-all-tests.mjs",
+   "command": "node scripts/run-all-tests.mjs --json <مسار التقرير>",
+   "order": "الأجنحة أبجديًا ثم المدقق ثم التغطية الرسمية أخيرًا",
+   "coverageRule": "التغطية بـ--json إلى مسار التقرير فقط، لا كتابة في data",
+   "flakyRule": "كل جناح فاشل يعاد مرة واحدة؛ نجاحه في الإعادة يوسم متذبذبًا ولا يخفي الفشل الأول",
+   "timeoutMsPerSuite": 600000,
+   "exitCode": "صفر فقط إن خضرّ الكل بلا تذبذب"
+  },
+  "summary": {
+   "suites": 78,
+   "categories": 9,
+   "staticCheckCalls": 2562,
+   "suiteBytes": 820791,
+   "extraRunners": 2
+  },
+  "categories": [
+   {
+    "id": "unit",
+    "label": "وحدة",
+    "method": "منطق محرك أو طبقة واحدة بإعادة حساب مستقلة",
+    "suites": 8,
+    "names": [
+     "test-derivation",
+     "test-diacritization",
+     "test-generator",
+     "test-morphology",
+     "test-nlp",
+     "test-patterns",
+     "test-syntax",
+     "test-weights"
+    ]
+   },
+   {
+    "id": "integration",
+    "label": "تكامل",
+    "method": "طبقات متصلة ببعضها وجرد واجهة وبيانات",
+    "suites": 19,
+    "names": [
+     "test-academic-export",
+     "test-admin-center",
+     "test-analytics",
+     "test-automated-testing",
+     "test-code-cleanup",
+     "test-dashboard",
+     "test-documentation",
+     "test-final-ai",
+     "test-final-code-audit",
+     "test-final-completeness",
+     "test-final-gap-analysis",
+     "test-final-gate",
+     "test-final-rebuild",
+     "test-final-regression",
+     "test-final-root-audit",
+     "test-final-scientific",
+     "test-offline",
+     "test-regression",
+     "test-research-workspace"
+    ]
+   },
+   {
+    "id": "api",
+    "label": "واجهة برمجية",
+    "method": "كتالوج API الثابت ومساراته بلا خادم",
+    "suites": 1,
+    "names": [
+     "test-api"
+    ]
+   },
+   {
+    "id": "database",
+    "label": "قاعدة بيانات",
+    "method": "سلامة البيانات والعلاقات والنسخ والأيتام",
+    "suites": 21,
+    "names": [
+     "test-backup-restore",
+     "test-benchmark-dataset",
+     "test-classical",
+     "test-conflict",
+     "test-corpus",
+     "test-cross-dictionary",
+     "test-data-lineage",
+     "test-data-quality",
+     "test-data-repair",
+     "test-dictionary",
+     "test-evidence",
+     "test-evolution",
+     "test-human-review",
+     "test-knowledge-graph",
+     "test-meanings",
+     "test-missing-data",
+     "test-quoted-meanings",
+     "test-root-completeness",
+     "test-semantic",
+     "test-verification",
+     "test-versioned-data"
+    ]
+   },
+   {
+    "id": "search",
+    "label": "بحث",
+    "method": "أسطح البحث والمحلل والاسترجاع بعدّ دقيق",
+    "suites": 10,
+    "names": [
+     "test-advanced-search",
+     "test-analyzer-coverage",
+     "test-analyzer",
+     "test-compare",
+     "test-query-builder",
+     "test-root-finder",
+     "test-sentence-analyzer",
+     "test-sentence-search",
+     "test-word-finder",
+     "test-zero-result"
+    ]
+   },
+   {
+    "id": "e2e",
+    "label": "رحلة كاملة بنيوية",
+    "method": "بنية الواجهة والعروض من الكود — بلا متصفح رسومي، فلا ادعاء E2E متصفح",
+    "suites": 4,
+    "names": [
+     "test-design-system",
+     "test-system-test",
+     "test-ux-ui",
+     "test-word-page"
+    ]
+   },
+   {
+    "id": "accessibility",
+    "label": "إمكانية وصول",
+    "method": "تباين وتركيز وعنونة وRTL وجوال مقيسة بنيويًا",
+    "suites": 4,
+    "names": [
+     "test-accessibility",
+     "test-final-ux",
+     "test-mobile",
+     "test-rtl"
+    ]
+   },
+   {
+    "id": "performance",
+    "label": "أداء",
+    "method": "ميزانيات حجم وتوقيت Node وتوسع محاكى",
+    "suites": 5,
+    "names": [
+     "test-benchmark",
+     "test-final-benchmark",
+     "test-final-performance",
+     "test-performance",
+     "test-scalability"
+    ]
+   },
+   {
+    "id": "security",
+    "label": "أمن",
+    "method": "حقن وأسرار وحالات عدائية ومنع اختراع",
+    "suites": 6,
+    "names": [
+     "test-adversarial",
+     "test-anti-hallucination",
+     "test-final-security",
+     "test-grounded-assistant",
+     "test-import",
+     "test-security"
+    ]
+   }
+  ],
+  "suites": [
+   {
+    "name": "test-academic-export",
+    "file": "scripts/test-academic-export.mjs",
+    "category": "integration",
+    "bytes": 7644,
+    "sha256": "282dab50062aeabbe021afa2aeab05553d411891ed2eff02a7a43c598861fbbb",
+    "staticCheckCalls": 25,
+    "special": null
+   },
+   {
+    "name": "test-accessibility",
+    "file": "scripts/test-accessibility.mjs",
+    "category": "accessibility",
+    "bytes": 8537,
+    "sha256": "e38f8453b4b01d782578e9757c7a564f1c01341b957ab1e0a22df82394200d05",
+    "staticCheckCalls": 35,
+    "special": null
+   },
+   {
+    "name": "test-admin-center",
+    "file": "scripts/test-admin-center.mjs",
+    "category": "integration",
+    "bytes": 6920,
+    "sha256": "5791485a1d05692df5303f18f88b2545ffd687205afed471ff54ed18c140edba",
+    "staticCheckCalls": 22,
+    "special": null
+   },
+   {
+    "name": "test-advanced-search",
+    "file": "scripts/test-advanced-search.mjs",
+    "category": "search",
+    "bytes": 18660,
+    "sha256": "40aa9d4844a254c659fe44629b905bb5ac0c569ec5ecb2a42cc2aadd69327e1a",
+    "staticCheckCalls": 28,
+    "special": null
+   },
+   {
+    "name": "test-adversarial",
+    "file": "scripts/test-adversarial.mjs",
+    "category": "security",
+    "bytes": 7142,
+    "sha256": "9b6a970757b378825051045cc524802afe73c54f86dab256e43e8cf2dabb5d28",
+    "staticCheckCalls": 28,
+    "special": null
+   },
+   {
+    "name": "test-analytics",
+    "file": "scripts/test-analytics.mjs",
+    "category": "integration",
+    "bytes": 7398,
+    "sha256": "3163d2c5c27a37dd66da870fcd440265445d50440b52a47851d6e1b92ab90060",
+    "staticCheckCalls": 16,
+    "special": null
+   },
+   {
+    "name": "test-analyzer-coverage",
+    "file": "scripts/test-analyzer-coverage.mjs",
+    "category": "search",
+    "bytes": 12995,
+    "sha256": "339be60610b8babd0ecec35ee42c18f892db3ec49fd14e94e7e88e8b7027dcd2",
+    "staticCheckCalls": 0,
+    "special": "يُشغَّل بـ--json إلى مجلد البوابات فقط حتى لا يكتب في data"
+   },
+   {
+    "name": "test-analyzer",
+    "file": "scripts/test-analyzer.mjs",
+    "category": "search",
+    "bytes": 60390,
+    "sha256": "30a5f6fdad46e8e6a779bd805c1fe99fc422d7a85a1d3e126a1d5eb5128b5cb1",
+    "staticCheckCalls": 182,
+    "special": null
+   },
+   {
+    "name": "test-anti-hallucination",
+    "file": "scripts/test-anti-hallucination.mjs",
+    "category": "security",
+    "bytes": 5635,
+    "sha256": "6057eb679143c2b1626923d6751abe84c4f7edbc652497b6b64b89a51183e636",
+    "staticCheckCalls": 23,
+    "special": null
+   },
+   {
+    "name": "test-api",
+    "file": "scripts/test-api.mjs",
+    "category": "api",
+    "bytes": 3770,
+    "sha256": "9f19962a136a4ffeb81f0f517c79eedc65d219e9b8ffb4e2596672d27d896057",
+    "staticCheckCalls": 24,
+    "special": null
+   },
+   {
+    "name": "test-automated-testing",
+    "file": "scripts/test-automated-testing.mjs",
+    "category": "integration",
+    "bytes": 3690,
+    "sha256": "6851585cc45d9dd48093d3d1e2d9eba5fd4c9204270a39ed10e8a2277dc3a8a2",
+    "staticCheckCalls": 15,
+    "special": null
+   },
+   {
+    "name": "test-backup-restore",
+    "file": "scripts/test-backup-restore.mjs",
+    "category": "database",
+    "bytes": 8822,
+    "sha256": "4064fda3d5e1bad2553b5e275f0eee461925f889fee635b8f60222a0ccb4f1f1",
+    "staticCheckCalls": 26,
+    "special": null
+   },
+   {
+    "name": "test-benchmark-dataset",
+    "file": "scripts/test-benchmark-dataset.mjs",
+    "category": "database",
+    "bytes": 5713,
+    "sha256": "7dbdfe87c1224e554c9e0f7a1b91786111129197777de653e99992d3c9ac7db4",
+    "staticCheckCalls": 27,
+    "special": null
+   },
+   {
+    "name": "test-benchmark",
+    "file": "scripts/test-benchmark.mjs",
+    "category": "performance",
+    "bytes": 4535,
+    "sha256": "031520cf3f4bdd455485c5c04dfc1428e683f9e4b2626e24053adf0d0705d166",
+    "staticCheckCalls": 21,
+    "special": null
+   },
+   {
+    "name": "test-classical",
+    "file": "scripts/test-classical.mjs",
+    "category": "database",
+    "bytes": 8423,
+    "sha256": "7b7d2c294c49eb27c034f7bf25a2de79656af1ae5623828615308e44c0809072",
+    "staticCheckCalls": 17,
+    "special": null
+   },
+   {
+    "name": "test-code-cleanup",
+    "file": "scripts/test-code-cleanup.mjs",
+    "category": "integration",
+    "bytes": 6630,
+    "sha256": "02412ce8270003484b6d93f5544f638a972e77d737fbf2e16182a7b4bd710957",
+    "staticCheckCalls": 21,
+    "special": null
+   },
+   {
+    "name": "test-compare",
+    "file": "scripts/test-compare.mjs",
+    "category": "search",
+    "bytes": 19652,
+    "sha256": "df3fb9637a0fab56729bd5d8d185b5ca2f958f51681ebc154b5c621247a44eb8",
+    "staticCheckCalls": 50,
+    "special": null
+   },
+   {
+    "name": "test-conflict",
+    "file": "scripts/test-conflict.mjs",
+    "category": "database",
+    "bytes": 5390,
+    "sha256": "61417df826592e0048b2ff0f567caad671de6702061b94db3dcddbaee65d4cf9",
+    "staticCheckCalls": 28,
+    "special": null
+   },
+   {
+    "name": "test-corpus",
+    "file": "scripts/test-corpus.mjs",
+    "category": "database",
+    "bytes": 13929,
+    "sha256": "5e1f10f799700b47daa21d5dabc508baa1b280e699a9dcfbe8283248eb85f06b",
+    "staticCheckCalls": 24,
+    "special": null
+   },
+   {
+    "name": "test-cross-dictionary",
+    "file": "scripts/test-cross-dictionary.mjs",
+    "category": "database",
+    "bytes": 12783,
+    "sha256": "f9a36450397d5acedc0d48c482bdf87133daee6bd735246f1ea88bc21a6e7963",
+    "staticCheckCalls": 25,
+    "special": null
+   },
+   {
+    "name": "test-dashboard",
+    "file": "scripts/test-dashboard.mjs",
+    "category": "integration",
+    "bytes": 6976,
+    "sha256": "132ad02b59f9781744e6d558bbfb68fc1e1d7ed2ec67804888f52e767f9e6ec3",
+    "staticCheckCalls": 16,
+    "special": null
+   },
+   {
+    "name": "test-data-lineage",
+    "file": "scripts/test-data-lineage.mjs",
+    "category": "database",
+    "bytes": 9868,
+    "sha256": "629788ac9489a60980a87e396732f8a223f3953d09b911f8e3b9e5a451922f89",
+    "staticCheckCalls": 35,
+    "special": null
+   },
+   {
+    "name": "test-data-quality",
+    "file": "scripts/test-data-quality.mjs",
+    "category": "database",
+    "bytes": 7813,
+    "sha256": "d1d6201b5b4e0b3f0af5ac00188e67ce2e478f598649ae93ad7d2858342ab6c9",
+    "staticCheckCalls": 23,
+    "special": null
+   },
+   {
+    "name": "test-data-repair",
+    "file": "scripts/test-data-repair.mjs",
+    "category": "database",
+    "bytes": 7456,
+    "sha256": "346c2c1b09f4d72b931357ff52b9df9392da02c294fcb9c0a78539f342d4da2b",
+    "staticCheckCalls": 26,
+    "special": null
+   },
+   {
+    "name": "test-derivation",
+    "file": "scripts/test-derivation.mjs",
+    "category": "unit",
+    "bytes": 8326,
+    "sha256": "c06d6fb439ca6499e190002e60c2744f45a48e41beead5ce90bc3d2e60bfcf61",
+    "staticCheckCalls": 32,
+    "special": null
+   },
+   {
+    "name": "test-design-system",
+    "file": "scripts/test-design-system.mjs",
+    "category": "e2e",
+    "bytes": 7901,
+    "sha256": "7f4a97125aa34534ecda17cd9bdff089f45427333fa014714f1c49df3e022b2e",
+    "staticCheckCalls": 25,
+    "special": null
+   },
+   {
+    "name": "test-diacritization",
+    "file": "scripts/test-diacritization.mjs",
+    "category": "unit",
+    "bytes": 7814,
+    "sha256": "6b48f56c9e84b736953f12dc79b0ccae44b9b4d6e9b68733319cc154ba085ec9",
+    "staticCheckCalls": 28,
+    "special": null
+   },
+   {
+    "name": "test-dictionary",
+    "file": "scripts/test-dictionary.mjs",
+    "category": "database",
+    "bytes": 7831,
+    "sha256": "17ca994a9376f9ab1d042d279ff3680a02fd786f6b5510b435ec9fd7c0f733bd",
+    "staticCheckCalls": 31,
+    "special": null
+   },
+   {
+    "name": "test-documentation",
+    "file": "scripts/test-documentation.mjs",
+    "category": "integration",
+    "bytes": 5226,
+    "sha256": "19c919d5cae177a6865e1373fc8e5799614ffbab6fb02a8d0d4e86281cfbb896",
+    "staticCheckCalls": 17,
+    "special": null
+   },
+   {
+    "name": "test-evidence",
+    "file": "scripts/test-evidence.mjs",
+    "category": "database",
+    "bytes": 20588,
+    "sha256": "54cd12dbcb3e790bf17e8b78f5347d7680fb9400092b2fbc06a5dcabee259717",
+    "staticCheckCalls": 40,
+    "special": null
+   },
+   {
+    "name": "test-evolution",
+    "file": "scripts/test-evolution.mjs",
+    "category": "database",
+    "bytes": 8063,
+    "sha256": "4236aca088eb69c5c983aee71325df734ffec0b6ac53d5f3e28a2350e65d9363",
+    "staticCheckCalls": 33,
+    "special": null
+   },
+   {
+    "name": "test-final-ai",
+    "file": "scripts/test-final-ai.mjs",
+    "category": "integration",
+    "bytes": 7132,
+    "sha256": "ece7f3620f9925f1ad8160e71c8d1925d19837e07e60b69519c6f423016b0a07",
+    "staticCheckCalls": 27,
+    "special": null
+   },
+   {
+    "name": "test-final-benchmark",
+    "file": "scripts/test-final-benchmark.mjs",
+    "category": "performance",
+    "bytes": 5846,
+    "sha256": "bf07cf96f4629952bbf9d61f8de6435905c7066968d64daf628c52698a2c3cee",
+    "staticCheckCalls": 22,
+    "special": null
+   },
+   {
+    "name": "test-final-code-audit",
+    "file": "scripts/test-final-code-audit.mjs",
+    "category": "integration",
+    "bytes": 5887,
+    "sha256": "8db964d1c2cee8e9b22f60152faad5cd19dcbeb9f9f3789128cd146144b89a88",
+    "staticCheckCalls": 19,
+    "special": null
+   },
+   {
+    "name": "test-final-completeness",
+    "file": "scripts/test-final-completeness.mjs",
+    "category": "integration",
+    "bytes": 5114,
+    "sha256": "95dcecbb476ab65db281b2b9b4ae933abc2cfbb0717210a0b7501782a87ee8fe",
+    "staticCheckCalls": 21,
+    "special": null
+   },
+   {
+    "name": "test-final-gap-analysis",
+    "file": "scripts/test-final-gap-analysis.mjs",
+    "category": "integration",
+    "bytes": 5177,
+    "sha256": "57fe8764973b100529711ed4f4be8de2b718f61ee9b0c3048e983df317e36fa0",
+    "staticCheckCalls": 22,
+    "special": null
+   },
+   {
+    "name": "test-final-gate",
+    "file": "scripts/test-final-gate.mjs",
+    "category": "integration",
+    "bytes": 3835,
+    "sha256": "872c5361751291bb0df1c6a01791b41a0e26f6f5083b7379b2f4130b9332940c",
+    "staticCheckCalls": 17,
+    "special": null
+   },
+   {
+    "name": "test-final-performance",
+    "file": "scripts/test-final-performance.mjs",
+    "category": "performance",
+    "bytes": 8157,
+    "sha256": "3014488e5dd0d86bb1cfc72e9b8e22342b4d3ec837ee7e258203f9bca49293ac",
+    "staticCheckCalls": 23,
+    "special": null
+   },
+   {
+    "name": "test-final-rebuild",
+    "file": "scripts/test-final-rebuild.mjs",
+    "category": "integration",
+    "bytes": 4814,
+    "sha256": "527e5938c69c867f22bb11cfe3e5878428d4b24a5aea3e7d4726673ce63f7141",
+    "staticCheckCalls": 18,
+    "special": null
+   },
+   {
+    "name": "test-final-regression",
+    "file": "scripts/test-final-regression.mjs",
+    "category": "integration",
+    "bytes": 5942,
+    "sha256": "4964be344ab70def6653583d3d7ef284f16366944a7064a0bd996f6973513b8b",
+    "staticCheckCalls": 22,
+    "special": null
+   },
+   {
+    "name": "test-final-root-audit",
+    "file": "scripts/test-final-root-audit.mjs",
+    "category": "integration",
+    "bytes": 5394,
+    "sha256": "bd00274410e1745149f8f2943a91dcab3778fcc9cd4883b883ab9ed4754fcc90",
+    "staticCheckCalls": 20,
+    "special": null
+   },
+   {
+    "name": "test-final-scientific",
+    "file": "scripts/test-final-scientific.mjs",
+    "category": "integration",
+    "bytes": 5284,
+    "sha256": "6ecbe1a0a3e231506ee880ea9050c23de8a2ddd4c2dea8618cab376e651cebfb",
+    "staticCheckCalls": 24,
+    "special": null
+   },
+   {
+    "name": "test-final-security",
+    "file": "scripts/test-final-security.mjs",
+    "category": "security",
+    "bytes": 7150,
+    "sha256": "bf083b3eb3533b84c960847e8bd8e42fe581dc5d44b1cb1f7c32b1f221bc336d",
+    "staticCheckCalls": 18,
+    "special": null
+   },
+   {
+    "name": "test-final-ux",
+    "file": "scripts/test-final-ux.mjs",
+    "category": "accessibility",
+    "bytes": 4712,
+    "sha256": "ea660ef2c6344907a515c2f48a4e33d2e75e52cd196bdf98ebefee541277bf2c",
+    "staticCheckCalls": 26,
+    "special": null
+   },
+   {
+    "name": "test-generator",
+    "file": "scripts/test-generator.mjs",
+    "category": "unit",
+    "bytes": 6959,
+    "sha256": "832822f6793d1f362bfa0e8eaf7be3bf8c2d2d7b462b840b6b77da9fa54f26ae",
+    "staticCheckCalls": 17,
+    "special": null
+   },
+   {
+    "name": "test-grounded-assistant",
+    "file": "scripts/test-grounded-assistant.mjs",
+    "category": "security",
+    "bytes": 4992,
+    "sha256": "7a89f4f11b24d4c803ec669d1aa16f42d47b15900c0e5b13d20e13cb9ea41715",
+    "staticCheckCalls": 21,
+    "special": null
+   },
+   {
+    "name": "test-human-review",
+    "file": "scripts/test-human-review.mjs",
+    "category": "database",
+    "bytes": 6448,
+    "sha256": "be780da050cb8166250fc5c52d9bb26f9d854a61bac17811e8ca97b8841e1b28",
+    "staticCheckCalls": 33,
+    "special": null
+   },
+   {
+    "name": "test-import",
+    "file": "scripts/test-import.mjs",
+    "category": "security",
+    "bytes": 5857,
+    "sha256": "be1af5afb241fa133cf9a6016688bf11584574ce1ebd69269f17ef62eebaf2eb",
+    "staticCheckCalls": 20,
+    "special": null
+   },
+   {
+    "name": "test-knowledge-graph",
+    "file": "scripts/test-knowledge-graph.mjs",
+    "category": "database",
+    "bytes": 11867,
+    "sha256": "e0ab6106057de06a0d9e1c46b50c1bf746f6279f0253c98ea2db01212e0cb571",
+    "staticCheckCalls": 27,
+    "special": null
+   },
+   {
+    "name": "test-meanings",
+    "file": "scripts/test-meanings.mjs",
+    "category": "database",
+    "bytes": 22036,
+    "sha256": "998485d5025e5194dfc939c7f1159bbdcfca51192900f86060629a4f9d530760",
+    "staticCheckCalls": 95,
+    "special": null
+   },
+   {
+    "name": "test-missing-data",
+    "file": "scripts/test-missing-data.mjs",
+    "category": "database",
+    "bytes": 7997,
+    "sha256": "3785709627223d8222c7d7b262cf9a687948782bc1938c794de58b957de5530c",
+    "staticCheckCalls": 42,
+    "special": null
+   },
+   {
+    "name": "test-mobile",
+    "file": "scripts/test-mobile.mjs",
+    "category": "accessibility",
+    "bytes": 7740,
+    "sha256": "53aac8e6dc82af29d9a8664f89a2c00a233ec93658ad84923fc6ccb4ba224bff",
+    "staticCheckCalls": 40,
+    "special": null
+   },
+   {
+    "name": "test-morphology",
+    "file": "scripts/test-morphology.mjs",
+    "category": "unit",
+    "bytes": 9244,
+    "sha256": "1f78f3f6a56fb772c9ab3dcee78afe3873acb036b19b930b1eef6d1a3785c3d1",
+    "staticCheckCalls": 53,
+    "special": null
+   },
+   {
+    "name": "test-nlp",
+    "file": "scripts/test-nlp.mjs",
+    "category": "unit",
+    "bytes": 4353,
+    "sha256": "f301dc3effcd89f6038f0a48d22b9bfe5d65334c510f0ba2c3ed7994b40add19",
+    "staticCheckCalls": 22,
+    "special": null
+   },
+   {
+    "name": "test-offline",
+    "file": "scripts/test-offline.mjs",
+    "category": "integration",
+    "bytes": 5763,
+    "sha256": "90d6c4353585a8e01620bc11887e94198b15513f7a3660f0b36467d4f81cec92",
+    "staticCheckCalls": 22,
+    "special": null
+   },
+   {
+    "name": "test-patterns",
+    "file": "scripts/test-patterns.mjs",
+    "category": "unit",
+    "bytes": 9549,
+    "sha256": "51028f136e390ed0ee57c73624079df14386ba8d8fd2faf8e815ccdd87da09e7",
+    "staticCheckCalls": 44,
+    "special": null
+   },
+   {
+    "name": "test-performance",
+    "file": "scripts/test-performance.mjs",
+    "category": "performance",
+    "bytes": 5340,
+    "sha256": "4d5805cf48ebaa3673a3cb1c1c7a4c5ba3ebfa9782e61ffa35c8042e4e1d01b4",
+    "staticCheckCalls": 20,
+    "special": null
+   },
+   {
+    "name": "test-query-builder",
+    "file": "scripts/test-query-builder.mjs",
+    "category": "search",
+    "bytes": 10474,
+    "sha256": "5137ce5d31499b2d7f69aee263f6d7b01e50e27dc77e16c6ea6eb989217e75fc",
+    "staticCheckCalls": 21,
+    "special": null
+   },
+   {
+    "name": "test-quoted-meanings",
+    "file": "scripts/test-quoted-meanings.mjs",
+    "category": "database",
+    "bytes": 21658,
+    "sha256": "38717c0137be5d03e321d136da210645cb5900121379c2d7c71950180a8ae4b9",
+    "staticCheckCalls": 34,
+    "special": null
+   },
+   {
+    "name": "test-regression",
+    "file": "scripts/test-regression.mjs",
+    "category": "integration",
+    "bytes": 4725,
+    "sha256": "e5880548681f736f31315d2a1f9d4ee8a8b74a0da6524d3834efc07784ca39bf",
+    "staticCheckCalls": 15,
+    "special": null
+   },
+   {
+    "name": "test-research-workspace",
+    "file": "scripts/test-research-workspace.mjs",
+    "category": "integration",
+    "bytes": 10143,
+    "sha256": "f7346ad6b26801f24a8aaf2f4b08c7d3ddbd1bbb337fad4963cca146470d1a81",
+    "staticCheckCalls": 34,
+    "special": null
+   },
+   {
+    "name": "test-root-completeness",
+    "file": "scripts/test-root-completeness.mjs",
+    "category": "database",
+    "bytes": 7168,
+    "sha256": "f7a58d5bc453ac224f9f7be03f1c2bd65b530d3c73b12c894d08e2560aa0ad4b",
+    "staticCheckCalls": 23,
+    "special": null
+   },
+   {
+    "name": "test-root-finder",
+    "file": "scripts/test-root-finder.mjs",
+    "category": "search",
+    "bytes": 8421,
+    "sha256": "193ebf6008c48a88a37577e6487aa160b99eb47cb3c9529bdbf558ba7c137239",
+    "staticCheckCalls": 32,
+    "special": null
+   },
+   {
+    "name": "test-rtl",
+    "file": "scripts/test-rtl.mjs",
+    "category": "accessibility",
+    "bytes": 10870,
+    "sha256": "d12756c2bcc1f8491e42b5c73f0309a69ac8027a68063e42e380ea1dd93571da",
+    "staticCheckCalls": 33,
+    "special": null
+   },
+   {
+    "name": "test-scalability",
+    "file": "scripts/test-scalability.mjs",
+    "category": "performance",
+    "bytes": 4971,
+    "sha256": "478919a7e6dbed0efbfb2492a7faf5f03bd89a0f5f3f88b85dfc3cf3a65dd8c8",
+    "staticCheckCalls": 17,
+    "special": null
+   },
+   {
+    "name": "test-security",
+    "file": "scripts/test-security.mjs",
+    "category": "security",
+    "bytes": 4044,
+    "sha256": "09607a48a5b5fd11ce77080f7692996bfe592d9caad85a8d596e02cbcc6aa238",
+    "staticCheckCalls": 26,
+    "special": null
+   },
+   {
+    "name": "test-semantic",
+    "file": "scripts/test-semantic.mjs",
+    "category": "database",
+    "bytes": 7449,
+    "sha256": "263418feebb476633ef22008db9c960f53ca182e8a536762ad9497f76dfccf62",
+    "staticCheckCalls": 36,
+    "special": null
+   },
+   {
+    "name": "test-sentence-analyzer",
+    "file": "scripts/test-sentence-analyzer.mjs",
+    "category": "search",
+    "bytes": 7634,
+    "sha256": "fe5256f40f8929dfa644f5810be6b17ee55aadf0567e91f61ab19b4feb4df155",
+    "staticCheckCalls": 29,
+    "special": null
+   },
+   {
+    "name": "test-sentence-search",
+    "file": "scripts/test-sentence-search.mjs",
+    "category": "search",
+    "bytes": 14612,
+    "sha256": "b20d762ca8019199d528921012abd018490cf4a66b294dbc1898a19259c01efe",
+    "staticCheckCalls": 36,
+    "special": null
+   },
+   {
+    "name": "test-syntax",
+    "file": "scripts/test-syntax.mjs",
+    "category": "unit",
+    "bytes": 7700,
+    "sha256": "b94c00ef53401c30b153bf8052b91f8c92971577c43438878a6ef57b27a74504",
+    "staticCheckCalls": 20,
+    "special": null
+   },
+   {
+    "name": "test-system-test",
+    "file": "scripts/test-system-test.mjs",
+    "category": "e2e",
+    "bytes": 4469,
+    "sha256": "b5f342a1aca7e011b7af7bc40433b14c7e837c07ec7b622bc7e2389e208a5b3d",
+    "staticCheckCalls": 16,
+    "special": null
+   },
+   {
+    "name": "test-ux-ui",
+    "file": "scripts/test-ux-ui.mjs",
+    "category": "e2e",
+    "bytes": 7926,
+    "sha256": "7658da38504c41d1cc900fb8aaf35884f9b4bb89ddbe9e0f7e0d4c1786634022",
+    "staticCheckCalls": 40,
+    "special": null
+   },
+   {
+    "name": "test-verification",
+    "file": "scripts/test-verification.mjs",
+    "category": "database",
+    "bytes": 7348,
+    "sha256": "e7ba5001dddcd90c54c2c302267fb3127f98d7db6537c2906811f535409a8ff9",
+    "staticCheckCalls": 16,
+    "special": null
+   },
+   {
+    "name": "test-versioned-data",
+    "file": "scripts/test-versioned-data.mjs",
+    "category": "database",
+    "bytes": 10173,
+    "sha256": "0841d899424892eb63cde296a3fbe667d148bce503912e890c4acadd126cc8fa",
+    "staticCheckCalls": 38,
+    "special": null
+   },
+   {
+    "name": "test-weights",
+    "file": "scripts/test-weights.mjs",
+    "category": "unit",
+    "bytes": 26788,
+    "sha256": "ff0185992d052b0e0b6c7edf8cff62f2f133bed78920b67bb48af3475ac8338a",
+    "staticCheckCalls": 49,
+    "special": null
+   },
+   {
+    "name": "test-word-finder",
+    "file": "scripts/test-word-finder.mjs",
+    "category": "search",
+    "bytes": 9723,
+    "sha256": "da86567ed6ff63ffa1d52051b850efba8be41e03fff471336e8abad21c9b7b27",
+    "staticCheckCalls": 23,
+    "special": null
+   },
+   {
+    "name": "test-word-page",
+    "file": "scripts/test-word-page.mjs",
+    "category": "e2e",
+    "bytes": 116598,
+    "sha256": "5302701a9ef9a45e0222b2f2ee6225c4156d9902074fc0806e8ff0ef78db50f6",
+    "staticCheckCalls": 320,
+    "special": null
+   },
+   {
+    "name": "test-zero-result",
+    "file": "scripts/test-zero-result.mjs",
+    "category": "search",
+    "bytes": 8788,
+    "sha256": "fca44b74a12eed043280f1855117b56e33d3192e6747de4b8a94c191d012202b",
+    "staticCheckCalls": 26,
+    "special": null
+   }
+  ],
+  "limits": [
+   "لا خادم CI خارجي — التشغيل محلي بأمر واحد وتقرير JSON",
+   "E2E بنيوي من الكود والبيانات، لا متصفح رسومي في الصندوق",
+   "عدّ check الثابت تقريبي بنيوي؛ العدد الفعلي من مخرجات التشغيل",
+   "كشف التذبذب بإعادة واحدة للفاشل، لا إحصاء طويل الأمد"
+  ]
+ }
+}

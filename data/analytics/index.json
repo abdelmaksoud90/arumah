@@ -1,0 +1,618 @@
+{
+ "meta": {
+  "phase": 49,
+  "name": "ANALYTICS",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-14T02:44:48.253Z",
+  "declaration": "تحليلات بلا تتبع: أشهر الجذور والكلمات واللمّات من تكرارات المصحف المسجلة في بيانات أرومة فقط، ونشاطك أنت (بحثك وصفحاتك وصفر نتائجك) على جهازك فقط إن فعّلته بنفسك — مقفول افتراضيًا، قابل للمسح والتصدير، ولا يُرسل لأي خادم ولا توجد حسابات ولا أرقام زوار.",
+  "method": "أشهر الجذور بترتيب quranCount المسجل تنازليًا والتعادل أبجديًا؛ أشهر الكلمات واللمّات بتكرار سجلات البحث المتقدم المسجل تنازليًا والتعادل أبجديًا؛ نشاط الجهاز أحداث محلية (search/root/word/zero) بسقف 500 وبإلغاء تكرار ثانيتين، وتجميعها واتجاهها اليومي بقواعد معلنة في النواة قابلة لإعادة الحساب.",
+  "publishState": {
+   "liveVersion": "v80",
+   "localServiceWorker": "v98",
+   "held": true,
+   "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127",
+   "syncEntries": 217,
+   "note": "محلي فقط بلا نشر حتى تحقق المستخدم صباحًا"
+  },
+  "summary": {
+   "popularRoots": 20,
+   "popularWords": 20,
+   "popularLemmas": 20,
+   "topRoot": "أ-ل-ه",
+   "topRootCount": 2851,
+   "topWord": "مِنْ",
+   "topWordFrequency": 2763,
+   "topLemma": "الله",
+   "topLemmaFrequency": 2699,
+   "rootsWithQuranCount": 1625,
+   "records": 30194,
+   "verses": 6236,
+   "backend": false,
+   "accounts": false,
+   "tracking": false,
+   "optInDefault": false,
+   "eventCap": 500
+  },
+  "popularRoots": [
+   {
+    "root": "أ-ل-ه",
+    "count": 2851,
+    "verses": 1879,
+    "source": "data/roots.json quranCount + data/quran.json byRoot"
+   },
+   {
+    "root": "ق-و-ل",
+    "count": 1722,
+    "verses": 1383,
+    "source": "data/roots.json quranCount + data/quran.json byRoot"
+   },
+   {
+    "root": "ك-و-ن",
+    "count": 1390,
+    "verses": 1176,
+    "source": "data/roots.json quranCount + data/quran.json byRoot"
+   },
+   {
+    "root": "ر-ب-ب",
+    "count": 980,
+    "verses": 871,
+    "source": "data/roots.json quranCount + data/quran.json byRoot"
+   },
+   {
+    "root": "أ-م-ن",
+    "count": 879,
+    "verses": 723,
+    "source": "data/roots.json quranCount + data/quran.json byRoot"
+   },
+   {
+    "root": "ع-ل-م",
+    "count": 854,
+    "verses": 728,
+    "source": "data/roots.json quranCount + data/quran.json byRoot"
+   },
+   {
+    "root": "ق-و-م",
+    "count": 660,
+    "verses": 597,
+    "source": "data/roots.json quranCount + data/quran.json byRoot"
+   },
+   {
+    "root": "أ-ت-ي",
+    "count": 549,
+    "verses": 486,
+    "source": "data/roots.json quranCount + data/quran.json byRoot"
+   },
+   {
+    "root": "ك-ف-ر",
+    "count": 525,
+    "verses": 465,
+    "source": "data/roots.json quranCount + data/quran.json byRoot"
+   },
+   {
+    "root": "ب-ي-ن",
+    "count": 523,
+    "verses": 454,
+    "source": "data/roots.json quranCount + data/quran.json byRoot"
+   },
+   {
+    "root": "ش-ي-أ",
+    "count": 519,
+    "verses": 449,
+    "source": "data/roots.json quranCount + data/quran.json byRoot"
+   },
+   {
+    "root": "ر-س-ل",
+    "count": 513,
+    "verses": 429,
+    "source": "data/roots.json quranCount + data/quran.json byRoot"
+   },
+   {
+    "root": "أ-ر-ض",
+    "count": 461,
+    "verses": 440,
+    "source": "data/roots.json quranCount + data/quran.json byRoot"
+   },
+   {
+    "root": "ي-و-م",
+    "count": 405,
+    "verses": 377,
+    "source": "data/roots.json quranCount + data/quran.json byRoot"
+   },
+   {
+    "root": "س-م-و",
+    "count": 381,
+    "verses": 352,
+    "source": "data/roots.json quranCount + data/quran.json byRoot"
+   },
+   {
+    "root": "ك-ل-ل",
+    "count": 377,
+    "verses": 355,
+    "source": "data/roots.json quranCount + data/quran.json byRoot"
+   },
+   {
+    "root": "ع-ذ-ب",
+    "count": 373,
+    "verses": 336,
+    "source": "data/roots.json quranCount + data/quran.json byRoot"
+   },
+   {
+    "root": "ع-م-ل",
+    "count": 360,
+    "verses": 313,
+    "source": "data/roots.json quranCount + data/quran.json byRoot"
+   },
+   {
+    "root": "ج-ع-ل",
+    "count": 346,
+    "verses": 311,
+    "source": "data/roots.json quranCount + data/quran.json byRoot"
+   },
+   {
+    "root": "ر-ح-م",
+    "count": 339,
+    "verses": 313,
+    "source": "data/roots.json quranCount + data/quran.json byRoot"
+   }
+  ],
+  "popularWords": [
+   {
+    "word": "مِنْ",
+    "normalized": "من",
+    "root": "م-ن-ن",
+    "frequency": 2763,
+    "firstVerse": "2:4",
+    "verseCount": 2023,
+    "source": "data/advanced-search form frequency"
+   },
+   {
+    "word": "اللَّهِ",
+    "normalized": "الله",
+    "root": "أ-ل-ه",
+    "frequency": 2267,
+    "firstVerse": "1:1",
+    "verseCount": 1664,
+    "source": "data/advanced-search form frequency"
+   },
+   {
+    "word": "إِنَّ",
+    "normalized": "إن",
+    "root": null,
+    "frequency": 1605,
+    "firstVerse": "2:6",
+    "verseCount": 1352,
+    "source": "data/advanced-search form frequency"
+   },
+   {
+    "word": "فِي",
+    "normalized": "في",
+    "root": null,
+    "frequency": 1185,
+    "firstVerse": "2:10",
+    "verseCount": 1005,
+    "source": "data/advanced-search form frequency"
+   },
+   {
+    "word": "مَا",
+    "normalized": "ما",
+    "root": null,
+    "frequency": 1010,
+    "firstVerse": "2:17",
+    "verseCount": 888,
+    "source": "data/advanced-search form frequency"
+   },
+   {
+    "word": "لَا",
+    "normalized": "لا",
+    "root": null,
+    "frequency": 812,
+    "firstVerse": "2:2",
+    "verseCount": 748,
+    "source": "data/advanced-search form frequency"
+   },
+   {
+    "word": "الَّذِينَ",
+    "normalized": "الذين",
+    "root": null,
+    "frequency": 810,
+    "firstVerse": "1:7",
+    "verseCount": 738,
+    "source": "data/advanced-search form frequency"
+   },
+   {
+    "word": "إِلَّا",
+    "normalized": "إلا",
+    "root": "أ-ل-ل",
+    "frequency": 763,
+    "firstVerse": "2:9",
+    "verseCount": 680,
+    "source": "data/advanced-search form frequency"
+   },
+   {
+    "word": "عَلَىٰ",
+    "normalized": "على",
+    "root": "ع-ل-و",
+    "frequency": 686,
+    "firstVerse": "2:5",
+    "verseCount": 607,
+    "source": "data/advanced-search form frequency"
+   },
+   {
+    "word": "وَلَا",
+    "normalized": "ولا",
+    "root": null,
+    "frequency": 658,
+    "firstVerse": "1:7",
+    "verseCount": 520,
+    "source": "data/advanced-search form frequency"
+   },
+   {
+    "word": "وَمَا",
+    "normalized": "وما",
+    "root": null,
+    "frequency": 646,
+    "firstVerse": "2:4",
+    "verseCount": 554,
+    "source": "data/advanced-search form frequency"
+   },
+   {
+    "word": "إِلَىٰ",
+    "normalized": "إلى",
+    "root": null,
+    "frequency": 430,
+    "firstVerse": "2:14",
+    "verseCount": 403,
+    "source": "data/advanced-search form frequency"
+   },
+   {
+    "word": "قَالَ",
+    "normalized": "قال",
+    "root": "ق-و-ل",
+    "frequency": 416,
+    "firstVerse": "2:30",
+    "verseCount": 371,
+    "source": "data/advanced-search form frequency"
+   },
+   {
+    "word": "لَهُمْ",
+    "normalized": "لهم",
+    "root": null,
+    "frequency": 373,
+    "firstVerse": "2:11",
+    "verseCount": 342,
+    "source": "data/advanced-search form frequency"
+   },
+   {
+    "word": "يَا",
+    "normalized": "يا",
+    "root": null,
+    "frequency": 350,
+    "firstVerse": "2:21",
+    "verseCount": 348,
+    "source": "data/advanced-search form frequency"
+   },
+   {
+    "word": "وَمِنَ",
+    "normalized": "ومن",
+    "root": null,
+    "frequency": 342,
+    "firstVerse": "2:8",
+    "verseCount": 325,
+    "source": "data/advanced-search form frequency"
+   },
+   {
+    "word": "ثُمَّ",
+    "normalized": "ثم",
+    "root": null,
+    "frequency": 340,
+    "firstVerse": "2:28",
+    "verseCount": 300,
+    "source": "data/advanced-search form frequency"
+   },
+   {
+    "word": "لَكُمُ",
+    "normalized": "لكم",
+    "root": null,
+    "frequency": 337,
+    "firstVerse": "2:22",
+    "verseCount": 287,
+    "source": "data/advanced-search form frequency"
+   },
+   {
+    "word": "كَانَ",
+    "normalized": "كان",
+    "root": "ك-و-ن",
+    "frequency": 333,
+    "firstVerse": "2:75",
+    "verseCount": 306,
+    "source": "data/advanced-search form frequency"
+   },
+   {
+    "word": "بِهِ",
+    "normalized": "به",
+    "root": null,
+    "frequency": 327,
+    "firstVerse": "2:22",
+    "verseCount": 301,
+    "source": "data/advanced-search form frequency"
+   }
+  ],
+  "popularLemmas": [
+   {
+    "lemma": "الله",
+    "root": "أ-ل-ه",
+    "frequency": 2699,
+    "firstVerse": "1:1",
+    "source": "data/advanced-search lemma frequency"
+   },
+   {
+    "lemma": "قال",
+    "root": "ق-و-ل",
+    "frequency": 1618,
+    "firstVerse": "2:8",
+    "source": "data/advanced-search lemma frequency"
+   },
+   {
+    "lemma": "كان",
+    "root": "ك-و-ن",
+    "frequency": 1358,
+    "firstVerse": "2:10",
+    "source": "data/advanced-search lemma frequency"
+   },
+   {
+    "lemma": "رب",
+    "root": "ر-ب-ب",
+    "frequency": 975,
+    "firstVerse": "1:2",
+    "source": "data/advanced-search lemma frequency"
+   },
+   {
+    "lemma": "آمن",
+    "root": "أ-م-ن",
+    "frequency": 543,
+    "firstVerse": "2:3",
+    "source": "data/advanced-search lemma frequency"
+   },
+   {
+    "lemma": "عَلَّمَ",
+    "root": "ع-ل-م",
+    "frequency": 528,
+    "firstVerse": "2:13",
+    "source": "data/advanced-search lemma frequency"
+   },
+   {
+    "lemma": "أرض",
+    "root": "أ-ر-ض",
+    "frequency": 461,
+    "firstVerse": "2:11",
+    "source": "data/advanced-search lemma frequency"
+   },
+   {
+    "lemma": "يوم",
+    "root": "ي-و-م",
+    "frequency": 405,
+    "firstVerse": "1:4",
+    "source": "data/advanced-search lemma frequency"
+   },
+   {
+    "lemma": "قوم",
+    "root": "ق-و-م",
+    "frequency": 383,
+    "firstVerse": "2:54",
+    "source": "data/advanced-search lemma frequency"
+   },
+   {
+    "lemma": "كل",
+    "root": "ك-ل-ل",
+    "frequency": 360,
+    "firstVerse": "2:20",
+    "source": "data/advanced-search lemma frequency"
+   },
+   {
+    "lemma": "عمل",
+    "root": "ع-م-ل",
+    "frequency": 347,
+    "firstVerse": "2:25",
+    "source": "data/advanced-search lemma frequency"
+   },
+   {
+    "lemma": "جعل",
+    "root": "ج-ع-ل",
+    "frequency": 340,
+    "firstVerse": "2:19",
+    "source": "data/advanced-search lemma frequency"
+   },
+   {
+    "lemma": "كفر",
+    "root": "ك-ف-ر",
+    "frequency": 340,
+    "firstVerse": "2:6",
+    "source": "data/advanced-search lemma frequency"
+   },
+   {
+    "lemma": "رسول",
+    "root": "ر-س-ل",
+    "frequency": 332,
+    "firstVerse": "2:87",
+    "source": "data/advanced-search lemma frequency"
+   },
+   {
+    "lemma": "عذاب",
+    "root": "ع-ذ-ب",
+    "frequency": 322,
+    "firstVerse": "2:7",
+    "source": "data/advanced-search lemma frequency"
+   },
+   {
+    "lemma": "سماء",
+    "root": "س-م-و",
+    "frequency": 310,
+    "firstVerse": "2:19",
+    "source": "data/advanced-search lemma frequency"
+   },
+   {
+    "lemma": "بين",
+    "root": "ب-ي-ن",
+    "frequency": 302,
+    "firstVerse": "2:66",
+    "source": "data/advanced-search lemma frequency"
+   },
+   {
+    "lemma": "نفس",
+    "root": "ن-ف-س",
+    "frequency": 295,
+    "firstVerse": "2:9",
+    "source": "data/advanced-search lemma frequency"
+   },
+   {
+    "lemma": "شىء",
+    "root": "ش-ي-أ",
+    "frequency": 283,
+    "firstVerse": "2:20",
+    "source": "data/advanced-search lemma frequency"
+   },
+   {
+    "lemma": "جاء",
+    "root": "ج-ي-أ",
+    "frequency": 278,
+    "firstVerse": "2:71",
+    "source": "data/advanced-search lemma frequency"
+   }
+  ],
+  "freqBands": {
+   "1": 10720,
+   "zero": 7657,
+   "21-100": 976,
+   "2-5": 6293,
+   "101+": 279,
+   "6-20": 2270,
+   "unrecorded": 1999
+  },
+  "cases": [
+   {
+    "id": "optin-off",
+    "kind": "record",
+    "expected": {
+     "recorded": 0
+    }
+   },
+   {
+    "id": "optin-on",
+    "kind": "record",
+    "expected": {
+     "recorded": 1
+    }
+   },
+   {
+    "id": "dedupe",
+    "kind": "record",
+    "expected": {
+     "recorded": 1
+    }
+   },
+   {
+    "id": "cap",
+    "kind": "record",
+    "expected": {
+     "events": 500
+    }
+   },
+   {
+    "id": "aggregate",
+    "kind": "aggregate",
+    "expected": {
+     "searches": 3,
+     "zero": 1,
+     "roots": 2,
+     "words": 1
+    }
+   },
+   {
+    "id": "top-search",
+    "kind": "top",
+    "expected": {
+     "label": "كتاب",
+     "count": 2
+    }
+   },
+   {
+    "id": "trend-days",
+    "kind": "trend",
+    "expected": {
+     "days": 2
+    }
+   },
+   {
+    "id": "empty",
+    "kind": "aggregate",
+    "expected": {
+     "searches": 0,
+     "zero": 0
+    }
+   }
+  ],
+  "localAnalytics": {
+   "storageKey": "arumah-analytics-v1",
+   "optInDefault": false,
+   "eventTypes": [
+    "search",
+    "root",
+    "word",
+    "zero"
+   ],
+   "eventCap": 500,
+   "dedupeMs": 2000,
+   "clearable": true,
+   "exportable": true,
+   "sentAnywhere": false
+  },
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "verses": 6236,
+   "quranMismatch": 0,
+   "ktbVerses": 279,
+   "elmVerses": 728,
+   "coveragePct": 98.53,
+   "meanings": 317,
+   "senses": 407,
+   "evidence": 82427,
+   "patterns": 41,
+   "gold": {
+    "correct": 14529,
+    "covered": 14544,
+    "wrong": 12,
+    "wrongTokens": 27,
+    "override": 0
+   }
+  },
+  "sourceHashes": {
+   "roots": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39",
+   "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
+   "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
+   "meanings": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2",
+   "lexical": "33d271d75b54210e7a1a7f16c1e9fc28632bd7c7266bb1ce28cc5517386bfb25",
+   "advancedIndex": "78693a75c4289f71b1019c97177df6ea3af18dd6cc6f716d048daf0dc5730f70",
+   "evidence": "ca0f2104f71a84ec8475343ac330f20d414c051d1fc2f64b37ed6e82d5a91001",
+   "patterns": "c87f2e79ee77aa77f8dc413ffe91a5e65e64e4f66a349c4dcc158a07c6251571"
+  },
+  "limitations": [
+   "الشهرة هنا تكرار في مدونة المصحف المسجلة فقط، لا شعبية استخدام ولا بحث عند الناس.",
+   "نشاط الجهاز يبدأ من لحظة تفعيلك فقط؛ ما قبله غير مسجل ولا يُستنتج.",
+   "مسح بيانات المتصفح يمحو النشاط المحلي؛ لا نسخة عند أي خادم.",
+   "اتجاه البحث اليومي من أحداث جهازك وحدها وقد يكون فارغًا بصدق."
+  ],
+  "entryCriteria": [
+   "أي رقم تحليلي من تكرار مسجل أو حدث جهاز بموافقة صريحة.",
+   "لا تتبع ولا بصمة جهاز ولا إرسال؛ التفعيل والمسح والتصدير بيد المستخدم.",
+   "لا أرقام زوار أو اتجاهات عامة بلا مصدر قياس حقيقي موثق."
+  ],
+  "sources": [
+   "data/roots.json",
+   "data/quran.json",
+   "data/advanced-search/index.json",
+   "data/lexical/index.json",
+   "data/analyzer-coverage.json"
+  ]
+ }
+}

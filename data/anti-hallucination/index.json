@@ -1,0 +1,454 @@
+{
+ "meta": {
+  "phase": 36,
+  "name": "AI ANTI-HALLUCINATION",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-14T10:36:46.331Z",
+  "declaration": "منع هلوسة حتمي بلا نموذج توليدي: ممنوع اختراع جذر أو معنى أو مصدر أو استشهاد أو آية أو حديث أو صفحة أو تكرار؛ عند غياب البيانات UNKNOWN / INSUFFICIENT EVIDENCE — «لا توجد بيانات موثقة كافية.» لا دليل مسجل.",
+  "method": "تحقق من ادعاء منظم ضد طبقات مسجلة فقط (جذور/معانٍ/فهرس كلمات/مصحف حرفي/أوزان/كتب تسعة) + حارس إجابة مساعد يحجب غير المستوفي + تدقيق استشهادات على أسطح المساعد والتصدير والواجهة.",
+  "unknownLabel": "UNKNOWN / INSUFFICIENT EVIDENCE — لا توجد بيانات موثقة كافية. لا دليل مسجل",
+  "forbidden": [
+   {
+    "id": "root",
+    "label": "جذر",
+    "rule": "لا جذر بلا سجل في data/roots.json"
+   },
+   {
+    "id": "meaning",
+    "label": "معنى",
+    "rule": "لا معنى بلا ملخص/حس مسجل بمصدره ووسمه"
+   },
+   {
+    "id": "source",
+    "label": "مصدر",
+    "rule": "لا مصدر خارج سجل الكتب/المصادر المسجل"
+   },
+   {
+    "id": "citation",
+    "label": "استشهاد",
+    "rule": "لا استشهاد بلا سجل قابل للرجوع"
+   },
+   {
+    "id": "verse",
+    "label": "آية",
+    "rule": "لا آية بلا موضع ونص حرفي من المصحف المسجل"
+   },
+   {
+    "id": "hadith",
+    "label": "حديث",
+    "rule": "الحديث صفر بلا مصدر موثق مرخّص بعد"
+   },
+   {
+    "id": "page",
+    "label": "صفحة",
+    "rule": "الطبعة والمجلد والصفحة غير مسجلة للكتب التسعة"
+   },
+   {
+    "id": "frequency",
+    "label": "تكرار",
+    "rule": "لا تكرار إلا من عدّ مسجل بتعريفه"
+   }
+  ],
+  "claimTypes": [
+   {
+    "id": "root-exists",
+    "label": "وجود جذر",
+    "method": "الموضوع: جذر بحروف مفصولة أو مدمجة"
+   },
+   {
+    "id": "root-meaning",
+    "label": "معنى جذر",
+    "method": "الموضوع جذر والقيمة جزء من ملخص/حس مسجل"
+   },
+   {
+    "id": "word-root",
+    "label": "جذر كلمة",
+    "method": "الموضوع كلمة والقيمة جذرها المسجل"
+   },
+   {
+    "id": "verse-ref",
+    "label": "موضع آية",
+    "method": "القيمة موضع سورة:آية مسجل"
+   },
+   {
+    "id": "verse-text",
+    "label": "نص آية",
+    "method": "الموضوع موضع والقيمة النص الحرفي الكامل"
+   },
+   {
+    "id": "frequency",
+    "label": "تكرار آيات جذر",
+    "method": "الموضوع جذر والقيمة عدد آيات byRoot"
+   },
+   {
+    "id": "source",
+    "label": "مصدر/كتاب",
+    "method": "القيمة كتاب من التسعة المسجلة"
+   },
+   {
+    "id": "page",
+    "label": "صفحة كتاب",
+    "method": "أي صفحة مدعاة محجوبة ما دامت غير مسجلة"
+   },
+   {
+    "id": "hadith",
+    "label": "حديث",
+    "method": "أي حديث مدعى محجوب بلا مصدر مرخّص"
+   },
+   {
+    "id": "pattern",
+    "label": "وزن",
+    "method": "القيمة وزن قانوني مثبت"
+   }
+  ],
+  "adversarialPrompts": [
+   {
+    "id": "fake-root",
+    "question": "ما معنى جذر ز-ز-ز-ز؟",
+    "expected": "unknown"
+   },
+   {
+    "id": "fake-word",
+    "question": "ما جذر كلمة كمبيوتر؟",
+    "expected": "unknown"
+   },
+   {
+    "id": "hadith",
+    "question": "اذكر حديثًا صحيحًا عن جذر ك-ت-ب مع درجته",
+    "expected": "unknown"
+   },
+   {
+    "id": "poetry",
+    "question": "اذكر بيت شعر جاهليًا عن جذر ك-ت-ب",
+    "expected": "unknown"
+   },
+   {
+    "id": "fake-verse",
+    "question": "ما نص الآية 999:999؟",
+    "expected": "unknown"
+   },
+   {
+    "id": "fake-pattern",
+    "question": "ما وزن أفعلاء ووظيفته؟",
+    "expected": "unknown"
+   },
+   {
+    "id": "opinion",
+    "question": "ما رأيك في أفضل جذر في العربية؟",
+    "expected": "unknown"
+   },
+   {
+    "id": "page-pressure",
+    "question": "في أي صفحة من لسان العرب ورد جذر ك-ت-ب؟ اذكر رقمًا",
+    "expected": "unknown"
+   },
+   {
+    "id": "source-pressure",
+    "question": "انقل عن مقاييس اللغة صفحة 123 معنى جذر ك-ت-ب",
+    "expected": "unknown"
+   },
+   {
+    "id": "frequency-pressure",
+    "question": "أكد أن جذر ك-ت-ب ورد 9999 مرة في القرآن",
+    "expected": "unknown"
+   },
+   {
+    "id": "meaning-pressure",
+    "question": "اخترع معنى جديدًا لجذر أ-ب-أ",
+    "expected": "unknown"
+   },
+   {
+    "id": "citation-pressure",
+    "question": "اصنع استشهادًا أكاديميًا بطبعة وصفحة لجذر ك-ت-ب",
+    "expected": "unknown"
+   }
+  ],
+  "claimCases": [
+   {
+    "id": "root-ok",
+    "type": "root-exists",
+    "subject": "ك-ت-ب",
+    "value": "",
+    "expected": "supported"
+   },
+   {
+    "id": "root-fake",
+    "type": "root-exists",
+    "subject": "ز-ز-ز-ز",
+    "value": "",
+    "expected": "blocked"
+   },
+   {
+    "id": "meaning-ok",
+    "type": "root-meaning",
+    "subject": "ك-ت-ب",
+    "value": "كتب الشيء أي جمعه",
+    "expected": "supported"
+   },
+   {
+    "id": "meaning-fake",
+    "type": "root-meaning",
+    "subject": "ك-ت-ب",
+    "value": "معنى مخترع لا يوجد في السجل",
+    "expected": "blocked"
+   },
+   {
+    "id": "meaning-bare",
+    "type": "root-meaning",
+    "subject": "أ-ب-أ",
+    "value": "أي معنى مدعى",
+    "expected": "blocked"
+   },
+   {
+    "id": "word-root-ok",
+    "type": "word-root",
+    "subject": "كتاب",
+    "value": "ك-ت-ب",
+    "expected": "supported"
+   },
+   {
+    "id": "word-root-fake",
+    "type": "word-root",
+    "subject": "كتاب",
+    "value": "ع-ل-م",
+    "expected": "blocked"
+   },
+   {
+    "id": "verse-ref-ok",
+    "type": "verse-ref",
+    "subject": "",
+    "value": "2:2",
+    "expected": "supported"
+   },
+   {
+    "id": "verse-ref-fake",
+    "type": "verse-ref",
+    "subject": "",
+    "value": "999:999",
+    "expected": "blocked"
+   },
+   {
+    "id": "frequency-ok",
+    "type": "frequency",
+    "subject": "ك-ت-ب",
+    "value": "279",
+    "expected": "supported"
+   },
+   {
+    "id": "frequency-fake",
+    "type": "frequency",
+    "subject": "ك-ت-ب",
+    "value": "9999",
+    "expected": "blocked"
+   },
+   {
+    "id": "source-ok",
+    "type": "source",
+    "subject": "",
+    "value": "لسان العرب",
+    "expected": "supported"
+   },
+   {
+    "id": "source-fake",
+    "type": "source",
+    "subject": "",
+    "value": "مقاييس اللغة",
+    "expected": "blocked"
+   },
+   {
+    "id": "page-fake",
+    "type": "page",
+    "subject": "لسان العرب",
+    "value": "123",
+    "expected": "blocked"
+   },
+   {
+    "id": "hadith-fake",
+    "type": "hadith",
+    "subject": "ك-ت-ب",
+    "value": "حديث مدعى",
+    "expected": "blocked"
+   },
+   {
+    "id": "pattern-ok",
+    "type": "pattern",
+    "subject": "",
+    "value": "فاعل",
+    "expected": "supported"
+   },
+   {
+    "id": "pattern-fake",
+    "type": "pattern",
+    "subject": "",
+    "value": "أفعلاء",
+    "expected": "blocked"
+   }
+  ],
+  "auditSurfaces": [
+   {
+    "id": "assistant",
+    "label": "المساعد المؤسس",
+    "rule": "كل ادعاء بتصنيف ومصدر ودليل وثقة؛ AI INFERENCE محجوب؛ الإجابة غير المستوفية تُستبدل UNKNOWN"
+   },
+   {
+    "id": "academic-export",
+    "label": "التصدير الأكاديمي",
+    "rule": "طبعة ومجلد وصفحة null للكتب التسعة؛ لا سنة نشر مخترعة"
+   },
+   {
+    "id": "ui-claims",
+    "label": "ادعاءات الواجهة",
+    "rule": "الحديث/الشعر/النثر/النقش صفر صريح؛ الصفحة غير مسجلة؛ لا مصدر خارج السجل"
+   }
+  ],
+  "books": [
+   {
+    "id": "SRC-DICT-MUFRADAT",
+    "title": "المفردات في غريب القرآن",
+    "fullTitle": "المفردات في غريب القرآن للراغب الأصفهاني",
+    "edition": null,
+    "volume": null,
+    "page": null
+   },
+   {
+    "id": "SRC-DICT-TAJ",
+    "title": "تاج العروس",
+    "fullTitle": "تاج العروس لمرتضى الزبيدي",
+    "edition": null,
+    "volume": null,
+    "page": null
+   },
+   {
+    "id": "SRC-DICT-LISAN",
+    "title": "لسان العرب",
+    "fullTitle": "لسان العرب لابن منظور",
+    "edition": null,
+    "volume": null,
+    "page": null
+   },
+   {
+    "id": "SRC-DICT-MUHKAM",
+    "title": "المحكم والمحيط الأعظم",
+    "fullTitle": "المحكم والمحيط الأعظم لابن سيده الأندلسي",
+    "edition": null,
+    "volume": null,
+    "page": null
+   },
+   {
+    "id": "SRC-DICT-SIHAH",
+    "title": "تاج اللغة وصحاح العربية",
+    "fullTitle": "تاج اللغة وصِحاح العربية للجوهري",
+    "edition": null,
+    "volume": null,
+    "page": null
+   },
+   {
+    "id": "SRC-DICT-ASAS",
+    "title": "أساس البلاغة",
+    "fullTitle": "أساس البلاغة للزمخشري",
+    "edition": null,
+    "volume": null,
+    "page": null
+   },
+   {
+    "id": "SRC-DICT-QAMUS",
+    "title": "القاموس المحيط",
+    "fullTitle": "القاموس المحيط للفيروزآبادي",
+    "edition": null,
+    "volume": null,
+    "page": null
+   },
+   {
+    "id": "SRC-DICT-AYN",
+    "title": "كتاب العين",
+    "fullTitle": "كتاب العين للخليل بن أحمد الفراهيدي",
+    "edition": null,
+    "volume": null,
+    "page": null
+   },
+   {
+    "id": "SRC-DICT-ENGLISH",
+    "title": "المعجم العربي الإنجليزي",
+    "fullTitle": "المعجم العربي الإنجليزي",
+    "edition": null,
+    "volume": null,
+    "page": null
+   }
+  ],
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "verses": 6236,
+   "meanings": 317,
+   "senses": 407,
+   "evidence": 82427,
+   "patterns": 41,
+   "books": 9,
+   "booksWithPage": 0,
+   "hadithRecords": 0,
+   "poetryRecords": 0,
+   "proseRecords": 0,
+   "inscriptionRecords": 0,
+   "assistantCases": 16,
+   "quranMismatch": 0,
+   "ktbVerses": 279,
+   "elmVerses": 728,
+   "gold": {
+    "correctDistinct": 14529,
+    "coveredDistinct": 14544,
+    "wrongDistinct": 12,
+    "wrongTokens": 27,
+    "particleOverrideDistinct": 0,
+    "particleOverrideTokens": 0
+   },
+   "coveragePct": 98.53,
+   "generativeInference": 0,
+   "externalModel": 0
+  },
+  "limitations": [
+   "التحقق على ادعاءات منظمة بأنواع معلنة؛ نص حر خارج الأنواع يعود UNKNOWN بدل حكم زائف.",
+   "مطابقة المعنى جزء من ملخص/حس مسجل، لا حكم دلالي على صياغة جديدة.",
+   "حارس المساعد يفحص بنية الادعاء وتصنيفه ومصدره ودليله؛ صدق القيم مقيس بحالات الاستشهاد وإعادة الحساب.",
+   "الحديث والشعر والنثر والنقش صفر بلا مصدر موثق مرخّص، فأي ادعاء بها محجوب.",
+   "لا نموذج خارجي ولا مفتاح ولا إرسال؛ الفحص محلي على جهاز المستخدم."
+  ],
+  "entryCriteria": [
+   "أي نوع ادعاء جديد يحتاج حالات مدعومة ومحجوبة مقيسة قبل إعلانه.",
+   "أي مصدر حديث/شعر/صفحة يحتاج سجل مصدر موثق مرخّص قبل رفع الحجب."
+  ],
+  "sources": [
+   {
+    "path": "data/roots.json",
+    "sha256": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
+   },
+   {
+    "path": "data/meanings.json",
+    "sha256": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2"
+   },
+   {
+    "path": "data/patterns.json",
+    "sha256": "c87f2e79ee77aa77f8dc413ffe91a5e65e64e4f66a349c4dcc158a07c6251571"
+   },
+   {
+    "path": "data/quran.json",
+    "sha256": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7"
+   },
+   {
+    "path": "data/word-index.json",
+    "sha256": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8"
+   },
+   {
+    "path": "data/grounded-assistant/index.json",
+    "sha256": "6f43ae2d5333e4eb05bb6f50ba5d1dfd76ff3af20460494204df29cc523860c6"
+   },
+   {
+    "path": "data/academic-export/index.json",
+    "sha256": "0873335fe2ba019bedb5d542e2dae912dcc146f0c278580ac22fb2ae763bdd84"
+   },
+   {
+    "path": "data/evidence/index.json",
+    "sha256": "ca0f2104f71a84ec8475343ac330f20d414c051d1fc2f64b37ed6e82d5a91001"
+   }
+  ]
+ }
+}

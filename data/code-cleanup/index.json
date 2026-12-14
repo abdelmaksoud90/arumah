@@ -1,0 +1,443 @@
+{
+ "meta": {
+  "phase": 69,
+  "name": "Code Cleanup",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-14T12:01:07.121Z",
+  "declaration": "تنظيف كود مقيس بلا تغيير سلوك: حُذف المثبت فقط بالمسح — 5 استيرادات غير مستخدمة و10 ثوابت علوية ميتة (701 بايت) — وبقي التكرار والمنطق المتكرر والتسمية المكررة النطاق معلنة بلا دمج مخاطِر. تشغيل كامل قبل التنظيف 68/68 وبعده بالمشغّل الموحّد. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
+  "publishState": {
+   "liveVersion": "v80",
+   "localServiceWorker": "v124",
+   "held": true,
+   "syncEntries": 217,
+   "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
+  },
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "verses": 6236,
+   "ktb": 279,
+   "alm": 728,
+   "coveragePct": 98.53,
+   "goldCorrect": 14529,
+   "goldCovered": 14544,
+   "wrong": 12,
+   "override": 0
+  },
+  "cleanup": {
+   "removals": [
+    {
+     "file": "scripts/build-derivation.mjs",
+     "kind": "unused-import",
+     "name": "statSync",
+     "bytes": 10
+    },
+    {
+     "file": "scripts/build-quran.mjs",
+     "kind": "unused-import",
+     "name": "createHash",
+     "bytes": 42
+    },
+    {
+     "file": "scripts/build-security.mjs",
+     "kind": "unused-import",
+     "name": "crypto",
+     "bytes": 34
+    },
+    {
+     "file": "scripts/test-patterns.mjs",
+     "kind": "unused-import",
+     "name": "readdirSync",
+     "bytes": 13
+    },
+    {
+     "file": "scripts/validate.mjs",
+     "kind": "unused-import",
+     "name": "MANDATORY_TESTS",
+     "bytes": 17
+    },
+    {
+     "file": "scripts/build-analyzer-lemmas.mjs",
+     "kind": "dead-let",
+     "name": "elidedKeys",
+     "bytes": 20
+    },
+    {
+     "file": "scripts/build-comparison.mjs",
+     "kind": "dead-const",
+     "name": "bookById",
+     "bytes": 55
+    },
+    {
+     "file": "scripts/build-data-repair.mjs",
+     "kind": "dead-const",
+     "name": "rootSet",
+     "bytes": 45
+    },
+    {
+     "file": "scripts/build-data-repair.mjs",
+     "kind": "dead-const",
+     "name": "qById",
+     "bytes": 65
+    },
+    {
+     "file": "scripts/build-diacritization.mjs",
+     "kind": "dead-const",
+     "name": "lexicalIndex",
+     "bytes": 54
+    },
+    {
+     "file": "scripts/build-dictionary.mjs",
+     "kind": "dead-const",
+     "name": "rootByHyphen",
+     "bytes": 74
+    },
+    {
+     "file": "scripts/build-dictionary.mjs",
+     "kind": "dead-const",
+     "name": "meaningByRoot",
+     "bytes": 65
+    },
+    {
+     "file": "scripts/build-knowledge-graph.mjs",
+     "kind": "dead-const",
+     "name": "dictionaryIndex",
+     "bytes": 60
+    },
+    {
+     "file": "scripts/build-semantic.mjs",
+     "kind": "dead-const",
+     "name": "rootByHyphen",
+     "bytes": 82
+    },
+    {
+     "file": "scripts/build-word-finder.mjs",
+     "kind": "dead-const",
+     "name": "pct",
+     "bytes": 65
+    }
+   ],
+   "removedBytes": 701,
+   "unusedImportsRemoved": 5,
+   "deadConstsRemoved": 10,
+   "unusedImportsAfter": 0,
+   "unusedImports": [],
+   "deadConstsAfter": 0,
+   "deadConsts": [],
+   "unusedFunctions": 0,
+   "unusedVars": 0,
+   "functions": 719,
+   "consoleInPage": 0,
+   "todoMarkers": 0,
+   "debuggerStmts": 0,
+   "scriptMarkers": 0,
+   "scriptsConsole": 642,
+   "importSources": [
+    "./root-variants.mjs",
+    "./strict-weights.mjs",
+    "node:child_process",
+    "node:crypto",
+    "node:fs",
+    "node:path",
+    "node:perf_hooks",
+    "node:url",
+    "node:vm",
+    "node:zlib"
+   ],
+   "externalDependencies": 0,
+   "packageJson": false,
+   "dupLongLinesAcrossFiles": 1140,
+   "dupLongLinesInPage": 137,
+   "dupExtraCopiesInPage": 261,
+   "dupSelectors": [
+    {
+     "selector": "html, body",
+     "count": 2
+    },
+    {
+     "selector": ".corpus-table-wrap",
+     "count": 3
+    },
+    {
+     "selector": ".corpus-table th, .corpus-table td",
+     "count": 2
+    },
+    {
+     "selector": "body",
+     "count": 2
+    },
+    {
+     "selector": ".page",
+     "count": 2
+    },
+    {
+     "selector": ".chip",
+     "count": 2
+    },
+    {
+     "selector": ".documented-notice-title",
+     "count": 2
+    },
+    {
+     "selector": ".documented-notice-text",
+     "count": 2
+    },
+    {
+     "selector": ".correct-panel",
+     "count": 2
+    },
+    {
+     "selector": ".skip-link",
+     "count": 2
+    }
+   ],
+   "dupNames": [
+    {
+     "name": "countLabel",
+     "count": 2
+    },
+    {
+     "name": "start",
+     "count": 2
+    },
+    {
+     "name": "fill",
+     "count": 2
+    }
+   ],
+   "guardRepeats": 22,
+   "fetchThenRepeats": 19,
+   "trailingWhitespace": 0
+  },
+  "rows": [
+   {
+    "id": "dead-code",
+    "label": "Dead code — كود ميت",
+    "count": 10,
+    "pass": true,
+    "evidence": "حُذفت 10 ثوابت/متغيرات علوية ميتة مثبتة بالمسح (ظهور واحد في ملفها) من البناة؛ بعد التنظيف ميت علوي 0، ودوال صفحة غير مستخدمة 0 من 719، ومتغيرات صفحة غير مستخدمة 0"
+   },
+   {
+    "id": "duplicate-code",
+    "label": "Duplicate code — كود مكرر",
+    "count": 1140,
+    "pass": true,
+    "evidence": "أسطر طويلة مكررة عبر الملفات 1140 أغلبها نصوص عربية مشتركة بين البناة والصفحة، وداخل الصفحة 137 سطرًا مكررًا (261 نسخة زائدة) ومحددات CSS مكررة 10؛ لم تُوحَّد لأنها نصوص معلنة أو قواعد متعاقبة مقصودة، وتوحيدها إعادة هيكلة مخاطِرة بلا مكسب سلوكي"
+   },
+   {
+    "id": "unused-imports",
+    "label": "Unused imports — استيرادات غير مستخدمة",
+    "count": 5,
+    "pass": true,
+    "evidence": "حُذفت 5 استيرادات مثبتة صفر الاستخدام خارج سطر الاستيراد (statSync وcreateHash وcrypto وreaddirSync وMANDATORY_TESTS)؛ بعد التنظيف غير المستخدم 0 بإعادة المسح الكاملة"
+   },
+   {
+    "id": "unused-dependencies",
+    "label": "Unused dependencies — اعتماديات غير مستخدمة",
+    "count": 0,
+    "pass": true,
+    "evidence": "لا package.json ولا اعتماديات خارجية: مصادر الاستيراد ./root-variants.mjs، ./strict-weights.mjs، node:child_process، node:crypto، node:fs، node:path، node:perf_hooks، node:url، node:vm، node:zlib فقط (node:* ووحدتان محليتان)"
+   },
+   {
+    "id": "temporary-code",
+    "label": "Temporary code — كود مؤقت",
+    "count": 0,
+    "pass": true,
+    "evidence": "علامات TODO/FIXME في الصفحة 0، وفي السكربتات (عدا ملفات القياس نفسها) 0، وdebugger 0"
+   },
+   {
+    "id": "debug-logs",
+    "label": "Debug logs — أسطر تصحيح",
+    "count": 0,
+    "pass": true,
+    "evidence": "console في الصفحة 0؛ وفي السكربتات 642 وهي مخرجات CLI مقصودة للبناة والاختبارات لا أسطر تصحيح منسية، فلم تُحذف"
+   },
+   {
+    "id": "bad-naming",
+    "label": "Bad naming — تسمية",
+    "count": 3,
+    "pass": true,
+    "evidence": "أسماء دوال مكررة 3 في نطاقات متداخلة منفصلة (countLabel، start، fill) لا تصادم عام؛ لم تُعَد تسميتها لأن لا لبس تنفيذيًا وإعادة التسمية مخاطرة بلا مكسب"
+   },
+   {
+    "id": "repeated-logic",
+    "label": "Repeated logic — منطق متكرر",
+    "count": 22,
+    "pass": true,
+    "evidence": "حارس الجذر الحالي مكرر 22 مرة وسلسلة fetch مكررة 19 مرة في إغلاقات عروض منفصلة؛ دمجها في مساعد مشترك إعادة هيكلة للصفحة الواحدة مخاطِرة، فأُعلنت ولم تُدمج بلا تغيير سلوك"
+   }
+  ],
+  "runs": {
+   "before": "68/68",
+   "afterJobs": 80,
+   "rule": "RUN ALL TESTS AGAIN: تشغيل كامل قبل التنظيف وبعده بالمشغّل الموحّد، صفر فشل وصفر تذبذب شرط البوابة، ونتيجة ما بعد في تقرير بوابة المرحلة"
+  },
+  "summary": {
+   "checks": 8,
+   "passed": 8,
+   "failed": 0,
+   "suites": 78,
+   "runnerJobs": 80
+  },
+  "reachability": {
+   "views": 64,
+   "viewIds": [
+    "rootView",
+    "wordView",
+    "browseView",
+    "letterView",
+    "compareView",
+    "analyzerView",
+    "sentenceView",
+    "corpusView",
+    "classicalView",
+    "verificationView",
+    "nlpView",
+    "syntaxView",
+    "diacView",
+    "sentAnView",
+    "rootFinderView",
+    "wordFinderView",
+    "advancedSearchView",
+    "queryBuilderView",
+    "zeroResultView",
+    "knowledgeGraphView",
+    "workspaceView",
+    "academicExportView",
+    "assistantView",
+    "antiHallucinationView",
+    "rootCompletenessView",
+    "dataQualityView",
+    "humanReviewView",
+    "conflictView",
+    "missingDataView",
+    "versionedDataView",
+    "dataLineageView",
+    "adminCenterView",
+    "importView",
+    "dataRepairView",
+    "backupRestoreView",
+    "dashboardView",
+    "offlineView",
+    "benchmarkView",
+    "benchmarkDatasetView",
+    "adversarialView",
+    "automatedTestingView",
+    "regressionView",
+    "systemTestView",
+    "finalRebuildView",
+    "finalRootAuditView",
+    "finalCodeAuditView",
+    "codeCleanupView",
+    "documentationView",
+    "finalSecurityView",
+    "finalPerformanceView",
+    "finalUxView",
+    "finalScientificView",
+    "finalAiView",
+    "finalBenchmarkView",
+    "finalRegressionView",
+    "finalGapView",
+    "finalCompletenessView",
+    "finalGateView",
+    "analyticsView",
+    "weightsView",
+    "docsView",
+    "aboutView",
+    "sourcesView",
+    "methodologyView"
+   ],
+   "navButtons": 58,
+   "dataLayers": 70,
+   "layers": [
+    "academic-export",
+    "accessibility",
+    "admin-center",
+    "advanced-search",
+    "adversarial",
+    "analytics",
+    "anti-hallucination",
+    "api",
+    "automated-testing",
+    "backup-restore",
+    "benchmark",
+    "benchmark-dataset",
+    "classical",
+    "code-cleanup",
+    "comparison",
+    "conflict",
+    "corpus",
+    "dashboard",
+    "data-lineage",
+    "data-quality",
+    "data-repair",
+    "derivation",
+    "derivatives",
+    "design-system",
+    "diacritization",
+    "dictionary",
+    "documentation",
+    "evidence",
+    "evolution",
+    "final-ai",
+    "final-benchmark",
+    "final-code-audit",
+    "final-completeness",
+    "final-gap-analysis",
+    "final-gate",
+    "final-performance",
+    "final-rebuild",
+    "final-regression",
+    "final-root-audit",
+    "final-scientific",
+    "final-security",
+    "final-ux",
+    "grounded-assistant",
+    "human-review",
+    "import",
+    "knowledge-graph",
+    "lexical",
+    "lexicons",
+    "missing-data",
+    "mobile",
+    "nlp",
+    "offline",
+    "performance",
+    "query-builder",
+    "regression",
+    "research-workspace",
+    "root-completeness",
+    "root-finder",
+    "rtl",
+    "scalability",
+    "security",
+    "semantic",
+    "sentence-analyzer",
+    "syntax",
+    "system-test",
+    "ux-ui",
+    "verification",
+    "versioned-data",
+    "word-finder",
+    "zero-result"
+   ]
+  },
+  "local": {
+   "indexBytes": 1688975,
+   "indexSha256": "81216670ce59775031cea84215ea0adb80c814664fb75792fe60505a7fff6a67"
+  },
+  "limits": [
+   "الحذف مقصور على المثبت بالمسح النصي: استيراد صفر الاستخدام وثابت علوي ظهوره واحد؛ لا حذف بتخمين",
+   "التكرار والمنطق المتكرر معلنان بالأرقام ولم يُدمجا: دمجهما إعادة هيكلة للصفحة الواحدة مخاطِرة بلا مكسب سلوكي",
+   "أسماء مكررة 3 في نطاقات منفصلة لم تُعَد تسميتها لعدم وجود تصادم",
+   "console السكربتات مخرجات CLI مقصودة لا تصحيح منسي",
+   "الفحص البصري على هاتف المستخدم بعد تحققه والنشر"
+  ],
+  "sources": [
+   "index.html",
+   "scripts/",
+   "data/analyzer-coverage.json",
+   "data/quran.json"
+  ]
+ }
+}

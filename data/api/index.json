@@ -1,0 +1,1811 @@
+{
+ "meta": {
+  "phase": 58,
+  "name": "API",
+  "builtAt": "2026-12-14T12:02:31.018Z",
+  "apiVersion": "1.0.0",
+  "kind": "static-json-catalog",
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "verses": 6236,
+   "quranMismatch": 0,
+   "ktbVerses": 279,
+   "elmVerses": 728,
+   "coveragePct": 98.53,
+   "meanings": 317,
+   "senses": 407,
+   "evidence": 82427,
+   "patterns": 41,
+   "gold": {
+    "correct": 14529,
+    "covered": 14544,
+    "wrong": 12,
+    "wrongTokens": 27,
+    "override": 0
+   }
+  },
+  "summary": {
+   "layers": 77,
+   "files": 1063,
+   "bytes": 235362327,
+   "resources": 7,
+   "examples": 4,
+   "methods": [
+    "GET",
+    "HEAD"
+   ],
+   "writeApi": false,
+   "server": false,
+   "fetchedOnHomepage": false,
+   "precached": false,
+   "newNavButtons": 0
+  },
+  "authentication": {
+   "status": "none-declared",
+   "evidence": "ملفات ثابتة عامة للقراءة؛ لا حسابات ولا مفاتيح ولا رموز"
+  },
+  "rateLimits": {
+   "status": "none-in-code-declared",
+   "evidence": "لا خادم تطبيق؛ حدود الاستضافة الثابتة خارج الكود وغير مضمونة برقم"
+  },
+  "versioning": {
+   "catalog": "1.0.0",
+   "policy": "إضافة طبقة/حقل = minor؛ حذف أو إعادة تسمية مسار = major معلن في الكتالوج؛ نسخة كل طبقة في schema.version أو unversioned-declared"
+  },
+  "errors": [
+   {
+    "status": 404,
+    "meaning": "مسار غير موجود — رد الاستضافة الثابتة، لا جسم خطأ JSON مضمون"
+   },
+   {
+    "status": 405,
+    "meaning": "أي طريقة غير GET/HEAD غير مدعومة؛ لا كتابة"
+   },
+   {
+    "status": "client",
+    "meaning": "تحقق من response.ok ومن تحليل JSON عند العميل؛ لا إعادة محاولة مضمونة من الخادم"
+   }
+  ],
+  "cors": {
+   "status": "not-guaranteed-declared",
+   "evidence": "لا هيدرات CORS في الكود؛ الاستعمال المضمون same-origin، وعابر الأصل رهن الاستضافة"
+  },
+  "resources": [
+   {
+    "id": "roots",
+    "layers": [
+     "roots"
+    ]
+   },
+   {
+    "id": "words",
+    "layers": [
+     "analyzer-lemmas",
+     "derivatives",
+     "lexical",
+     "word-finder",
+     "word-index"
+    ]
+   },
+   {
+    "id": "meanings",
+    "layers": [
+     "evolution",
+     "meanings",
+     "semantic"
+    ]
+   },
+   {
+    "id": "patterns",
+    "layers": [
+     "patterns",
+     "weights"
+    ]
+   },
+   {
+    "id": "sources",
+    "layers": [
+     "classical",
+     "comparison",
+     "corpus",
+     "dictionary",
+     "evidence",
+     "lexicons",
+     "quran",
+     "verification"
+    ]
+   },
+   {
+    "id": "search",
+    "layers": [
+     "advanced-search",
+     "knowledge-graph",
+     "query-builder",
+     "root-finder",
+     "zero-result"
+    ]
+   },
+   {
+    "id": "morphology",
+    "layers": [
+     "analyzer-coverage",
+     "derivation",
+     "diacritization",
+     "nlp",
+     "sentence-analyzer",
+     "syntax"
+    ]
+   }
+  ],
+  "layers": [
+   {
+    "id": "academic-export",
+    "category": "other",
+    "files": 1,
+    "bytes": 13121,
+    "endpoint": "/data/academic-export/index.json",
+    "filePattern": [
+     "/data/academic-export/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 34,
+     "name": "ACADEMIC EXPORT",
+     "version": 1
+    },
+    "indexSha256": "0873335fe2ba019bedb5d542e2dae912dcc146f0c278580ac22fb2ae763bdd84"
+   },
+   {
+    "id": "accessibility",
+    "category": "other",
+    "files": 1,
+    "bytes": 14355,
+    "endpoint": "/data/accessibility/index.json",
+    "filePattern": [
+     "/data/accessibility/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 54,
+     "name": "Accessibility",
+     "version": 1
+    },
+    "indexSha256": "a91f93453f5674e96ee75925bc95a5f5c875dc0a3eb0c19ce52d26a941f100ec"
+   },
+   {
+    "id": "admin-center",
+    "category": "other",
+    "files": 1,
+    "bytes": 8471,
+    "endpoint": "/data/admin-center/index.json",
+    "filePattern": [
+     "/data/admin-center/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 44,
+     "name": "ADMIN CENTER",
+     "version": 1
+    },
+    "indexSha256": "d5f928fbba56ab5006343126b812ad3ed7d4e9b3b3874311024c76b9f9e75d32"
+   },
+   {
+    "id": "advanced-search",
+    "category": "search",
+    "files": 29,
+    "bytes": 6451409,
+    "endpoint": "/data/advanced-search/index.json",
+    "filePattern": [
+     "/data/advanced-search/{file}.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta",
+      "dictionaries",
+      "fields",
+      "shards"
+     ],
+     "phase": 29,
+     "name": "ADVANCED SEARCH",
+     "version": 1
+    },
+    "indexSha256": "78693a75c4289f71b1019c97177df6ea3af18dd6cc6f716d048daf0dc5730f70"
+   },
+   {
+    "id": "adversarial",
+    "category": "other",
+    "files": 1,
+    "bytes": 51631,
+    "endpoint": "/data/adversarial/index.json",
+    "filePattern": [
+     "/data/adversarial/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 62,
+     "name": "Adversarial Testing",
+     "version": 1
+    },
+    "indexSha256": "1edbf5a45e584636cf2c7bb6fe6d7d34b89cbcfef2b34059426718fff8e7791e"
+   },
+   {
+    "id": "analytics",
+    "category": "other",
+    "files": 1,
+    "bytes": 15484,
+    "endpoint": "/data/analytics/index.json",
+    "filePattern": [
+     "/data/analytics/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 49,
+     "name": "ANALYTICS",
+     "version": 1
+    },
+    "indexSha256": "2ca0e74d7de98805f5139b30b5cbf19b8a6cfcd6f66b7e1a3b63bc4abdcd5b55"
+   },
+   {
+    "id": "analyzer-coverage",
+    "category": "morphology",
+    "files": 1,
+    "bytes": 28038,
+    "endpoint": "/data/analyzer-coverage.json",
+    "filePattern": [
+     "/data/analyzer-coverage.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "summary",
+      "uncovered",
+      "wrong",
+      "particleOverrides",
+      "goldUnk"
+     ],
+     "phase": null,
+     "name": null,
+     "version": "unversioned-declared"
+    },
+    "indexSha256": "b8b9b3f0bdfd2b3ecf422e98fc03169cef6b0e72c71a5f196484c0dcb368e9f6"
+   },
+   {
+    "id": "analyzer-lemmas",
+    "category": "words",
+    "files": 1,
+    "bytes": 192842,
+    "endpoint": "/data/analyzer-lemmas.json",
+    "filePattern": [
+     "/data/analyzer-lemmas.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta",
+      "keys"
+     ],
+     "phase": null,
+     "name": null,
+     "version": "unversioned-declared"
+    },
+    "indexSha256": "a3b2278368fdc8bb612e9235c323a1d30d9413ee754eafda284cacf8db502e93"
+   },
+   {
+    "id": "anti-hallucination",
+    "category": "other",
+    "files": 1,
+    "bytes": 13084,
+    "endpoint": "/data/anti-hallucination/index.json",
+    "filePattern": [
+     "/data/anti-hallucination/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 36,
+     "name": "AI ANTI-HALLUCINATION",
+     "version": 1
+    },
+    "indexSha256": "630327c0557a580bba26bf44e6ef115648a506235d112b041d9b48c75c2b5a88"
+   },
+   {
+    "id": "automated-testing",
+    "category": "other",
+    "files": 1,
+    "bytes": 26745,
+    "endpoint": "/data/automated-testing/index.json",
+    "filePattern": [
+     "/data/automated-testing/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 63,
+     "name": "Automated Testing",
+     "version": "phase-63"
+    },
+    "indexSha256": "561ae352aa3599aecb84c669e23372856ae107bd998227dc00a34052c6d168ce"
+   },
+   {
+    "id": "backup-restore",
+    "category": "other",
+    "files": 1,
+    "bytes": 276422,
+    "endpoint": "/data/backup-restore/index.json",
+    "filePattern": [
+     "/data/backup-restore/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 47,
+     "name": "BACKUP / RESTORE",
+     "version": 1
+    },
+    "indexSha256": "6cc64d49b27d605a44393b8f7f0c5ee764ae9440170e216b1fb73d5f24972ebd"
+   },
+   {
+    "id": "benchmark",
+    "category": "other",
+    "files": 1,
+    "bytes": 11248,
+    "endpoint": "/data/benchmark/index.json",
+    "filePattern": [
+     "/data/benchmark/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 60,
+     "name": "Benchmark",
+     "version": 1
+    },
+    "indexSha256": "7101260196efd5f3b9b9fad4b31c35e9de8fa5569b578d908a74a9ba4b44c0ad"
+   },
+   {
+    "id": "benchmark-dataset",
+    "category": "other",
+    "files": 1,
+    "bytes": 445628,
+    "endpoint": "/data/benchmark-dataset/index.json",
+    "filePattern": [
+     "/data/benchmark-dataset/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 61,
+     "name": "Benchmark Dataset",
+     "version": 1
+    },
+    "indexSha256": "914aa0877a43829efa881c72ce48837c4abbaabead38371a96011967653cf58e"
+   },
+   {
+    "id": "classical",
+    "category": "sources",
+    "files": 1,
+    "bytes": 25627,
+    "endpoint": "/data/classical/index.json",
+    "filePattern": [
+     "/data/classical/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 21,
+     "name": "CLASSICAL TEXTS",
+     "version": 1
+    },
+    "indexSha256": "9b82cd81d46696de123000ea0b8a53cb3c0da8773444133375da0c5a9f79d406"
+   },
+   {
+    "id": "code-cleanup",
+    "category": "other",
+    "files": 1,
+    "bytes": 12293,
+    "endpoint": "/data/code-cleanup/index.json",
+    "filePattern": [
+     "/data/code-cleanup/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 69,
+     "name": "Code Cleanup",
+     "version": 1
+    },
+    "indexSha256": "76e88f4f56ff5c57c3d7a53b570ef2d083a33924e465e7537c3b8b82cc4736a3"
+   },
+   {
+    "id": "comparison",
+    "category": "sources",
+    "files": 29,
+    "bytes": 30469835,
+    "endpoint": "/data/comparison/index.json",
+    "filePattern": [
+     "/data/comparison/{file}.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta",
+      "shards"
+     ],
+     "phase": 18,
+     "name": "CROSS-DICTIONARY COMPARISON",
+     "version": 1
+    },
+    "indexSha256": "a612079d0098e196dcb3a95692665a53d771c5f00577984e29b2d2f9cdc2ef76"
+   },
+   {
+    "id": "conflict",
+    "category": "other",
+    "files": 1,
+    "bytes": 366189,
+    "endpoint": "/data/conflict/index.json",
+    "filePattern": [
+     "/data/conflict/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 40,
+     "name": "CONFLICT ENGINE",
+     "version": 1
+    },
+    "indexSha256": "7396e1afc089591145e8b80a91fb0d64f8aa5115033b62469eb0781af37fd904"
+   },
+   {
+    "id": "corpus",
+    "category": "sources",
+    "files": 29,
+    "bytes": 22237717,
+    "endpoint": "/data/corpus/index.json",
+    "filePattern": [
+     "/data/corpus/{file}.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta",
+      "shards"
+     ],
+     "phase": 20,
+     "name": "CORPUS SYSTEM",
+     "version": 1
+    },
+    "indexSha256": "fdbd539022acabe660bada3a7be8f7c752c11a51ada9d4fed890f61b68a90d8e"
+   },
+   {
+    "id": "dashboard",
+    "category": "other",
+    "files": 1,
+    "bytes": 11404,
+    "endpoint": "/data/dashboard/index.json",
+    "filePattern": [
+     "/data/dashboard/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 48,
+     "name": "DASHBOARD",
+     "version": 1
+    },
+    "indexSha256": "8e7ee409a95dd247bbf6bba4356d84c860900e5cd46fca800c39a38201842658"
+   },
+   {
+    "id": "data-lineage",
+    "category": "other",
+    "files": 1,
+    "bytes": 121961,
+    "endpoint": "/data/data-lineage/index.json",
+    "filePattern": [
+     "/data/data-lineage/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 43,
+     "name": "DATA LINEAGE",
+     "version": 1
+    },
+    "indexSha256": "fb60c517cea735d0494f1b81e32901e7b6c615f094aec401abe0262f46522a18"
+   },
+   {
+    "id": "data-quality",
+    "category": "other",
+    "files": 1,
+    "bytes": 29047,
+    "endpoint": "/data/data-quality/index.json",
+    "filePattern": [
+     "/data/data-quality/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 38,
+     "name": "DATA QUALITY",
+     "version": 1
+    },
+    "indexSha256": "3017ab2fc93424abfe906e2c06d74d864eb8353ca86eeba8d3c6cec40154d732"
+   },
+   {
+    "id": "data-repair",
+    "category": "other",
+    "files": 1,
+    "bytes": 30104,
+    "endpoint": "/data/data-repair/index.json",
+    "filePattern": [
+     "/data/data-repair/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 46,
+     "name": "DATA REPAIR ENGINE",
+     "version": 1
+    },
+    "indexSha256": "844f82e08b6ec43f40c8d8e02f9a9dc0343a13af632b5e3a9f1d8ceb8ccdb82b"
+   },
+   {
+    "id": "derivation",
+    "category": "morphology",
+    "files": 29,
+    "bytes": 10170015,
+    "endpoint": "/data/derivation/index.json",
+    "filePattern": [
+     "/data/derivation/{file}.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta",
+      "shards"
+     ],
+     "phase": 14,
+     "name": "DERIVATION SYSTEM",
+     "version": 1
+    },
+    "indexSha256": "6f317f79f57312d224ae6702a753c5e89c9e42cc548cc61fc810fcea7b29c9b9"
+   },
+   {
+    "id": "derivatives",
+    "category": "words",
+    "files": 29,
+    "bytes": 744088,
+    "endpoint": "/data/derivatives/index.json",
+    "filePattern": [
+     "/data/derivatives/{file}.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta",
+      "roots"
+     ],
+     "phase": null,
+     "name": null,
+     "version": "unversioned-declared"
+    },
+    "indexSha256": "bd6aa7fcff4668fa30c33012fab098d98ee550561777bae59ff813a29c006dee"
+   },
+   {
+    "id": "design-system",
+    "category": "other",
+    "files": 1,
+    "bytes": 13481,
+    "endpoint": "/data/design-system/index.json",
+    "filePattern": [
+     "/data/design-system/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 51,
+     "name": "Design System",
+     "version": 1
+    },
+    "indexSha256": "b6c9177bd1832ea6fd6836e6d647c8e83110bf7b39400e444aecf5371dc19e50"
+   },
+   {
+    "id": "diacritization",
+    "category": "morphology",
+    "files": 29,
+    "bytes": 2973681,
+    "endpoint": "/data/diacritization/index.json",
+    "filePattern": [
+     "/data/diacritization/{file}.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 25,
+     "name": "DIACRITIZATION",
+     "version": 1
+    },
+    "indexSha256": "9b9ac9860420eb7c11460dc50c87c5e28b1e049e1997096dcae0ecdd2719a767"
+   },
+   {
+    "id": "dictionary",
+    "category": "sources",
+    "files": 29,
+    "bytes": 26896505,
+    "endpoint": "/data/dictionary/index.json",
+    "filePattern": [
+     "/data/dictionary/{file}.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta",
+      "shards"
+     ],
+     "phase": 17,
+     "name": "DICTIONARY SYSTEM",
+     "version": 1
+    },
+    "indexSha256": "8119268c43dd8ac77c83be5fb754ab12b3e3b14aec1ee0cecc532cc82960c6e2"
+   },
+   {
+    "id": "documentation",
+    "category": "other",
+    "files": 1,
+    "bytes": 11574,
+    "endpoint": "/data/documentation/index.json",
+    "filePattern": [
+     "/data/documentation/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 70,
+     "name": "Documentation",
+     "version": 1
+    },
+    "indexSha256": "3a2125674cb08aef627ed80415209af5ecb7f4d9f89b34c01f8ad6e4e8bc4acf"
+   },
+   {
+    "id": "evidence",
+    "category": "sources",
+    "files": 29,
+    "bytes": 49918912,
+    "endpoint": "/data/evidence/index.json",
+    "filePattern": [
+     "/data/evidence/{file}.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta",
+      "shards"
+     ],
+     "phase": 19,
+     "name": "EVIDENCE SYSTEM",
+     "version": 1
+    },
+    "indexSha256": "ca0f2104f71a84ec8475343ac330f20d414c051d1fc2f64b37ed6e82d5a91001"
+   },
+   {
+    "id": "evolution",
+    "category": "meanings",
+    "files": 29,
+    "bytes": 17824730,
+    "endpoint": "/data/evolution/index.json",
+    "filePattern": [
+     "/data/evolution/{file}.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta",
+      "shards"
+     ],
+     "phase": 16,
+     "name": "SEMANTIC EVOLUTION",
+     "version": 1
+    },
+    "indexSha256": "b68314f11e8c59f9799f1b9acdabe9f01f7b14cebf8ec0dbad1164024aba7e96"
+   },
+   {
+    "id": "final-ai",
+    "category": "other",
+    "files": 1,
+    "bytes": 26281,
+    "endpoint": "/data/final-ai/index.json",
+    "filePattern": [
+     "/data/final-ai/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 75,
+     "name": "Final AI Check",
+     "version": 1
+    },
+    "indexSha256": "b072dbaf878967c5fe4c7a0faf8a612677b347d4ba675fdbdee18cd8acc8567a"
+   },
+   {
+    "id": "final-benchmark",
+    "category": "other",
+    "files": 1,
+    "bytes": 20502,
+    "endpoint": "/data/final-benchmark/index.json",
+    "filePattern": [
+     "/data/final-benchmark/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 76,
+     "name": "Final Benchmark",
+     "version": 1
+    },
+    "indexSha256": "a93aa0f7284941503b7ea33c2750d7cf697b47462606a11309e4f191979b7aea"
+   },
+   {
+    "id": "final-code-audit",
+    "category": "other",
+    "files": 1,
+    "bytes": 9689,
+    "endpoint": "/data/final-code-audit/index.json",
+    "filePattern": [
+     "/data/final-code-audit/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 68,
+     "name": "Final Code Audit",
+     "version": 1
+    },
+    "indexSha256": "0cff3c3435b0fcc1a353b0e65bca11874cc86ac85893c73d81a4247576f29f40"
+   },
+   {
+    "id": "final-completeness",
+    "category": "other",
+    "files": 1,
+    "bytes": 44338,
+    "endpoint": "/data/final-completeness/index.json",
+    "filePattern": [
+     "/data/final-completeness/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 79,
+     "name": "Final Completeness Check",
+     "version": 1
+    },
+    "indexSha256": "038ca8c6192d8aa0487a905cb70aba2b9f46dc3689cf667cfa0964ac6b983fa9"
+   },
+   {
+    "id": "final-gap-analysis",
+    "category": "other",
+    "files": 1,
+    "bytes": 23041,
+    "endpoint": "/data/final-gap-analysis/index.json",
+    "filePattern": [
+     "/data/final-gap-analysis/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 78,
+     "name": "Final Gap Analysis",
+     "version": 1
+    },
+    "indexSha256": "503b93073ca3dfd084b75f8d97cc86de9698a8e7aff229be1ca7e2269eedd30e"
+   },
+   {
+    "id": "final-gate",
+    "category": "other",
+    "files": 1,
+    "bytes": 15794,
+    "endpoint": "/data/final-gate/index.json",
+    "filePattern": [
+     "/data/final-gate/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 80,
+     "name": "Final Gate",
+     "version": 1
+    },
+    "indexSha256": "c21ee33ee50b9cf45eda8e9566fd5f3d0dc76e94f8dc5264c54bc47e1b235d21"
+   },
+   {
+    "id": "final-performance",
+    "category": "other",
+    "files": 1,
+    "bytes": 14778,
+    "endpoint": "/data/final-performance/index.json",
+    "filePattern": [
+     "/data/final-performance/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 72,
+     "name": "Final Performance Check",
+     "version": 1
+    },
+    "indexSha256": "284a082d930115f9f2a88aba00ae6c0c9e33fbfc8a7587bed988d082e21f80d4"
+   },
+   {
+    "id": "final-rebuild",
+    "category": "other",
+    "files": 1,
+    "bytes": 7542,
+    "endpoint": "/data/final-rebuild/index.json",
+    "filePattern": [
+     "/data/final-rebuild/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 66,
+     "name": "Final Data Rebuild",
+     "version": 1
+    },
+    "indexSha256": "53b7646556ebf630867d951d97890787f6abd0d21eb8b891b7dae370225f8437"
+   },
+   {
+    "id": "final-regression",
+    "category": "other",
+    "files": 1,
+    "bytes": 12492,
+    "endpoint": "/data/final-regression/index.json",
+    "filePattern": [
+     "/data/final-regression/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 77,
+     "name": "Final Full Regression",
+     "version": 1
+    },
+    "indexSha256": "6638ccc08d714404bbb553d3194061e8b605b5100a0c672644b952f342c72754"
+   },
+   {
+    "id": "final-root-audit",
+    "category": "other",
+    "files": 1,
+    "bytes": 8681,
+    "endpoint": "/data/final-root-audit/index.json",
+    "filePattern": [
+     "/data/final-root-audit/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 67,
+     "name": "Final Root Audit",
+     "version": 1
+    },
+    "indexSha256": "3177d7f14fc96cc019c0b6391a83df78f5915858a782399838eef33b2a8c2554"
+   },
+   {
+    "id": "final-scientific",
+    "category": "other",
+    "files": 1,
+    "bytes": 9774,
+    "endpoint": "/data/final-scientific/index.json",
+    "filePattern": [
+     "/data/final-scientific/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 74,
+     "name": "Final Scientific Check",
+     "version": 1
+    },
+    "indexSha256": "b681edee8ae6c5b425741aec070d56b828365acf481256dfac03d8ba61d95990"
+   },
+   {
+    "id": "final-security",
+    "category": "other",
+    "files": 1,
+    "bytes": 9976,
+    "endpoint": "/data/final-security/index.json",
+    "filePattern": [
+     "/data/final-security/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 71,
+     "name": "Final Security Check",
+     "version": 1
+    },
+    "indexSha256": "a3800ab921de3e69e279535d7511ed11bb37fb92bf65010a493a6862e059710c"
+   },
+   {
+    "id": "final-ux",
+    "category": "other",
+    "files": 1,
+    "bytes": 8265,
+    "endpoint": "/data/final-ux/index.json",
+    "filePattern": [
+     "/data/final-ux/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 73,
+     "name": "Final UX Check",
+     "version": 1
+    },
+    "indexSha256": "a7a377bd91acaaf542612490cf30ab83f9ea7548302c49abd97f93331b1c3933"
+   },
+   {
+    "id": "grounded-assistant",
+    "category": "other",
+    "files": 1,
+    "bytes": 7269,
+    "endpoint": "/data/grounded-assistant/index.json",
+    "filePattern": [
+     "/data/grounded-assistant/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 35,
+     "name": "AI GROUNDED ASSISTANT",
+     "version": 1
+    },
+    "indexSha256": "6f43ae2d5333e4eb05bb6f50ba5d1dfd76ff3af20460494204df29cc523860c6"
+   },
+   {
+    "id": "human-review",
+    "category": "other",
+    "files": 1,
+    "bytes": 189992,
+    "endpoint": "/data/human-review/index.json",
+    "filePattern": [
+     "/data/human-review/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 39,
+     "name": "HUMAN REVIEW",
+     "version": 1
+    },
+    "indexSha256": "24e8f9eb441602789ab0859148fd7b8f043e2f17e1ea7e2660e4f65866f2d6b7"
+   },
+   {
+    "id": "import",
+    "category": "other",
+    "files": 1,
+    "bytes": 10348,
+    "endpoint": "/data/import/index.json",
+    "filePattern": [
+     "/data/import/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 45,
+     "name": "IMPORT ENGINE",
+     "version": 1
+    },
+    "indexSha256": "d23004595e853c13e40b1af03b495057f978b313be42c9d8457672d1874ff236"
+   },
+   {
+    "id": "knowledge-graph",
+    "category": "search",
+    "files": 30,
+    "bytes": 7483960,
+    "endpoint": "/data/knowledge-graph/index.json",
+    "filePattern": [
+     "/data/knowledge-graph/{file}.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta",
+      "dictionaries",
+      "roots",
+      "rootPath",
+      "wordLocator",
+      "shards"
+     ],
+     "phase": 32,
+     "name": "KNOWLEDGE GRAPH",
+     "version": 1
+    },
+    "indexSha256": "a9966a5032fbc5826a51b20520f071dccb722cc145143111b295c1a0013c7474"
+   },
+   {
+    "id": "lexical",
+    "category": "words",
+    "files": 622,
+    "bytes": 22172715,
+    "endpoint": "/data/lexical/index.json",
+    "filePattern": [
+     "/data/lexical/{file}.json",
+     "/data/lexical/forms/{file}.json",
+     "/data/lexical/lemmas/{file}.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta",
+      "posTaxonomy",
+      "legacyPosMapping",
+      "fieldCompleteness",
+      "shards"
+     ],
+     "phase": 9,
+     "name": "LEXICAL DATABASE",
+     "version": 1
+    },
+    "indexSha256": "33d271d75b54210e7a1a7f16c1e9fc28632bd7c7266bb1ce28cc5517386bfb25"
+   },
+   {
+    "id": "lexicons",
+    "category": "sources",
+    "files": 29,
+    "bytes": 24673001,
+    "endpoint": "/data/lexicons/index.json",
+    "filePattern": [
+     "/data/lexicons/{file}.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta",
+      "roots"
+     ],
+     "phase": null,
+     "name": null,
+     "version": "unversioned-declared"
+    },
+    "indexSha256": "fec4a89d17ab40211d2df1027123d22d262d4dde487ff4c3bd8a99c84a397abe"
+   },
+   {
+    "id": "meanings",
+    "category": "meanings",
+    "files": 1,
+    "bytes": 371376,
+    "endpoint": "/data/meanings.json",
+    "filePattern": [
+     "/data/meanings.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta",
+      "meanings"
+     ],
+     "phase": null,
+     "name": null,
+     "version": "unversioned-declared"
+    },
+    "indexSha256": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2"
+   },
+   {
+    "id": "missing-data",
+    "category": "other",
+    "files": 1,
+    "bytes": 22291,
+    "endpoint": "/data/missing-data/index.json",
+    "filePattern": [
+     "/data/missing-data/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 41,
+     "name": "MISSING DATA CENTER",
+     "version": 1
+    },
+    "indexSha256": "ce36bbae90ca5c221e0040a74a612af4fc355311e59a83da177a0e448ca664b8"
+   },
+   {
+    "id": "mobile",
+    "category": "other",
+    "files": 1,
+    "bytes": 10928,
+    "endpoint": "/data/mobile/index.json",
+    "filePattern": [
+     "/data/mobile/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 53,
+     "name": "Mobile",
+     "version": 1
+    },
+    "indexSha256": "8d6524de3bd6a2b69aa3939506dc243f2cebf8ac741ff8ce2582d0716a537325"
+   },
+   {
+    "id": "nlp",
+    "category": "morphology",
+    "files": 1,
+    "bytes": 8985,
+    "endpoint": "/data/nlp/index.json",
+    "filePattern": [
+     "/data/nlp/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 23,
+     "name": "NLP ENGINE",
+     "version": 1
+    },
+    "indexSha256": "14bcf7e94519a077b37b4fab4d92bab20511512660c6a1d34b1c508b4323e122"
+   },
+   {
+    "id": "offline",
+    "category": "other",
+    "files": 1,
+    "bytes": 36526,
+    "endpoint": "/data/offline/index.json",
+    "filePattern": [
+     "/data/offline/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 59,
+     "name": "العمل دون اتصال — Offline",
+     "version": "phase-59"
+    },
+    "indexSha256": "7f8c82f3ca79481cf1cbc2a5954bc7569968f2008534b36ae475aa74fe2b118d"
+   },
+   {
+    "id": "patterns",
+    "category": "patterns",
+    "files": 1,
+    "bytes": 1977735,
+    "endpoint": "/data/patterns.json",
+    "filePattern": [
+     "/data/patterns.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta",
+      "patterns",
+      "matrix",
+      "unattestedStrictPatterns",
+      "ambiguities"
+     ],
+     "phase": 12,
+     "name": "PATTERN SYSTEM",
+     "version": 1
+    },
+    "indexSha256": "c87f2e79ee77aa77f8dc413ffe91a5e65e64e4f66a349c4dcc158a07c6251571"
+   },
+   {
+    "id": "performance",
+    "category": "other",
+    "files": 1,
+    "bytes": 15921,
+    "endpoint": "/data/performance/index.json",
+    "filePattern": [
+     "/data/performance/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 55,
+     "name": "Performance",
+     "version": "phase-55"
+    },
+    "indexSha256": "95f66b05d04274672ebe5c9478785f6ce6afdcc139b937756bb13a6aa5202310"
+   },
+   {
+    "id": "query-builder",
+    "category": "search",
+    "files": 1,
+    "bytes": 31480,
+    "endpoint": "/data/query-builder/index.json",
+    "filePattern": [
+     "/data/query-builder/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 30,
+     "name": "QUERY BUILDER",
+     "version": 1
+    },
+    "indexSha256": "8dcb426bf4b4eee966bc186af73684c3fe867f5044f98be5d6c827c50ca8d523"
+   },
+   {
+    "id": "quran",
+    "category": "sources",
+    "files": 1,
+    "bytes": 1744335,
+    "endpoint": "/data/quran.json",
+    "filePattern": [
+     "/data/quran.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "verses",
+      "byRoot"
+     ],
+     "phase": null,
+     "name": null,
+     "version": "unversioned-declared"
+    },
+    "indexSha256": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7"
+   },
+   {
+    "id": "regression",
+    "category": "other",
+    "files": 1,
+    "bytes": 5847,
+    "endpoint": "/data/regression/index.json",
+    "filePattern": [
+     "/data/regression/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 64,
+     "name": "Regression Testing",
+     "version": "phase-64"
+    },
+    "indexSha256": "328fcad0599cbf2c31f147e4f4c1821ef61383f13102dd4c62171eeb413aa4ce"
+   },
+   {
+    "id": "research-workspace",
+    "category": "other",
+    "files": 1,
+    "bytes": 9041,
+    "endpoint": "/data/research-workspace/index.json",
+    "filePattern": [
+     "/data/research-workspace/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 33,
+     "name": "RESEARCH WORKSPACE",
+     "version": 1
+    },
+    "indexSha256": "49fea5998ab4214d45fecd0bf3922ce3037814c0fda752f5440c417de9e989e5"
+   },
+   {
+    "id": "root-completeness",
+    "category": "other",
+    "files": 29,
+    "bytes": 735119,
+    "endpoint": "/data/root-completeness/index.json",
+    "filePattern": [
+     "/data/root-completeness/{file}.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 37,
+     "name": "ROOT COMPLETENESS",
+     "version": 1
+    },
+    "indexSha256": "7b0ae15682ee7d4a9d54a15c64aae2d48fe7d2c580d2a834dc51c25e74e13b0d"
+   },
+   {
+    "id": "root-finder",
+    "category": "search",
+    "files": 1,
+    "bytes": 11590,
+    "endpoint": "/data/root-finder/index.json",
+    "filePattern": [
+     "/data/root-finder/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 27,
+     "name": "ROOT FINDER",
+     "version": 1
+    },
+    "indexSha256": "2916e54f45a39602d14ddeb88d5ad2932b4be15f4d2f3e6f4f373c177b094ce1"
+   },
+   {
+    "id": "roots",
+    "category": "roots",
+    "files": 1,
+    "bytes": 1213705,
+    "endpoint": "/data/roots.json",
+    "filePattern": [
+     "/data/roots.json"
+    ],
+    "schema": {
+     "type": "array",
+     "length": 9281,
+     "itemKeys": [
+      "examples",
+      "forms",
+      "gloss",
+      "letters",
+      "quranCount",
+      "root",
+      "timeline",
+      "senses",
+      "verifiedBy",
+      "tier",
+      "quranWords"
+     ],
+     "phase": null,
+     "name": null,
+     "version": "unversioned-declared"
+    },
+    "indexSha256": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
+   },
+   {
+    "id": "rtl",
+    "category": "other",
+    "files": 1,
+    "bytes": 8890,
+    "endpoint": "/data/rtl/index.json",
+    "filePattern": [
+     "/data/rtl/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 52,
+     "name": "RTL System",
+     "version": 1
+    },
+    "indexSha256": "f4b08085bcf09a99e9c726e8b8c5faa4eed095ef1f1b32893aaacb3d4270279c"
+   },
+   {
+    "id": "scalability",
+    "category": "other",
+    "files": 1,
+    "bytes": 18606,
+    "endpoint": "/data/scalability/index.json",
+    "filePattern": [
+     "/data/scalability/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 56,
+     "name": "Scalability",
+     "version": "phase-56"
+    },
+    "indexSha256": "135e1c6ff8cfd4a4acc941c67a2e7c7ac81709e2d8bc4b736c7c06f4c429f5fc"
+   },
+   {
+    "id": "security",
+    "category": "other",
+    "files": 1,
+    "bytes": 6232,
+    "endpoint": "/data/security/index.json",
+    "filePattern": [
+     "/data/security/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 57,
+     "name": "Security",
+     "version": "phase-57"
+    },
+    "indexSha256": "46ae3076fa071b37ab9bd13eb8b0086fd460bcad2a8b1e7f1bcb11a24a0e86e0"
+   },
+   {
+    "id": "semantic",
+    "category": "meanings",
+    "files": 29,
+    "bytes": 2623532,
+    "endpoint": "/data/semantic/index.json",
+    "filePattern": [
+     "/data/semantic/{file}.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta",
+      "shards"
+     ],
+     "phase": 15,
+     "name": "SEMANTIC SYSTEM",
+     "version": 1
+    },
+    "indexSha256": "69ea1c5d36df0783e3d5404875957df02628a48dbcda1e27b1762f17de19895d"
+   },
+   {
+    "id": "sentence-analyzer",
+    "category": "morphology",
+    "files": 1,
+    "bytes": 15877,
+    "endpoint": "/data/sentence-analyzer/index.json",
+    "filePattern": [
+     "/data/sentence-analyzer/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 26,
+     "name": "SENTENCE ANALYZER",
+     "version": 1
+    },
+    "indexSha256": "5c31de228d87cd5f4ac1b1e68769ce19256cdfe47e4c00b58559c6b2ec3476a7"
+   },
+   {
+    "id": "syntax",
+    "category": "morphology",
+    "files": 1,
+    "bytes": 16870,
+    "endpoint": "/data/syntax/index.json",
+    "filePattern": [
+     "/data/syntax/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 24,
+     "name": "SYNTAX / NAHW",
+     "version": 1
+    },
+    "indexSha256": "481dfc9519bd1bf88cb54559014f88f7c4154a1b10f80d21d36439dca54e2263"
+   },
+   {
+    "id": "system-test",
+    "category": "other",
+    "files": 1,
+    "bytes": 8598,
+    "endpoint": "/data/system-test/index.json",
+    "filePattern": [
+     "/data/system-test/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 65,
+     "name": "Full System Test",
+     "version": "phase-65"
+    },
+    "indexSha256": "8c5e5eeb7c6bed2bafe24d690a944b1e532278d5d99de1f7c4eeb04164f6d37e"
+   },
+   {
+    "id": "ux-ui",
+    "category": "other",
+    "files": 1,
+    "bytes": 20898,
+    "endpoint": "/data/ux-ui/index.json",
+    "filePattern": [
+     "/data/ux-ui/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 50,
+     "name": "UX/UI",
+     "version": 1
+    },
+    "indexSha256": "a6531acd52db79136c82e172ae691941293a7027a1fa70e9f0d9aac3202cbc5f"
+   },
+   {
+    "id": "verification",
+    "category": "sources",
+    "files": 1,
+    "bytes": 10967,
+    "endpoint": "/data/verification/index.json",
+    "filePattern": [
+     "/data/verification/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 22,
+     "name": "QUR'AN / HADITH VERIFICATION",
+     "version": 1
+    },
+    "indexSha256": "f9dc59f0eba5a35de8ccaf3604f0fed653b04dc84d238f2656ed8f46dfaee887"
+   },
+   {
+    "id": "versioned-data",
+    "category": "other",
+    "files": 1,
+    "bytes": 281900,
+    "endpoint": "/data/versioned-data/index.json",
+    "filePattern": [
+     "/data/versioned-data/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 42,
+     "name": "VERSIONED DATA",
+     "version": 1
+    },
+    "indexSha256": "eed77f8e38e16d1ec460e8fc331e4da23191fece1757a0999328514114047d56"
+   },
+   {
+    "id": "weights",
+    "category": "patterns",
+    "files": 1,
+    "bytes": 16609,
+    "endpoint": "/data/weights.json",
+    "filePattern": [
+     "/data/weights.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta",
+      "weights"
+     ],
+     "phase": null,
+     "name": null,
+     "version": "unversioned-declared"
+    },
+    "indexSha256": "b902e34134fb39606365ad68393443398063064071d24c6cef0f55e1eda36a74"
+   },
+   {
+    "id": "word-finder",
+    "category": "words",
+    "files": 1,
+    "bytes": 1620932,
+    "endpoint": "/data/word-finder/index.json",
+    "filePattern": [
+     "/data/word-finder/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta",
+      "dictionaries",
+      "fields",
+      "records"
+     ],
+     "phase": 28,
+     "name": "WORD FINDER",
+     "version": 1
+    },
+    "indexSha256": "9c206215a904a10df39aa30e09e525072cc4110dc6db1d7a7b169d85ae1873d9"
+   },
+   {
+    "id": "word-index",
+    "category": "words",
+    "files": 1,
+    "bytes": 345656,
+    "endpoint": "/data/word-index.json",
+    "filePattern": [
+     "/data/word-index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "ءاباء",
+      "ءاباءكم",
+      "ءاباءنا",
+      "ءاباءهم",
+      "ءاباءي",
+      "ءاباؤكم",
+      "ءاباؤنا",
+      "ءاباؤهم",
+      "ءابائك",
+      "ءابائكم",
+      "ءابائنا",
+      "ءابائهم",
+      "ءابائهن",
+      "ءاتت",
+      "ءاتخذ",
+      "ءاتنا",
+      "ءاتهم",
+      "ءاتوا",
+      "ءاتوني",
+      "ءاتوه",
+      "ءاتي",
+      "ءاتيت",
+      "ءاتيتك",
+      "ءاتيتكم",
+      "ءاتيتم",
+      "ءاتيتموهن",
+      "ءاتيتنا",
+      "ءاتيتني",
+      "ءاتيتهن",
+      "ءاتيك"
+     ],
+     "phase": null,
+     "name": null,
+     "version": "unversioned-declared"
+    },
+    "indexSha256": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8"
+   },
+   {
+    "id": "zero-result",
+    "category": "search",
+    "files": 1,
+    "bytes": 17802,
+    "endpoint": "/data/zero-result/index.json",
+    "filePattern": [
+     "/data/zero-result/index.json"
+    ],
+    "schema": {
+     "type": "object",
+     "keys": [
+      "meta"
+     ],
+     "phase": 31,
+     "name": "ZERO RESULT ENGINE",
+     "version": 1
+    },
+    "indexSha256": "babbbbcc07a704fc2d47c89f1a8a7f2c1281e6672c2ddee842abf53b862b47a1"
+   }
+  ],
+  "examples": [
+   {
+    "id": "js-roots",
+    "language": "javascript",
+    "code": "const roots=await (await fetch('/data/roots.json')).json();\nconst ktb=roots.find(r=>r.root==='كتب');",
+    "endpoint": "/data/roots.json",
+    "expect": "root كتب present among 9281"
+   },
+   {
+    "id": "js-word-index",
+    "language": "javascript",
+    "code": "const idx=await (await fetch('/data/word-index.json')).json();\nidx['كتاب']; // 'ك-ت-ب'",
+    "endpoint": "/data/word-index.json",
+    "expect": "كتاب -> ك-ت-ب"
+   },
+   {
+    "id": "python-patterns",
+    "language": "python",
+    "code": "import json,urllib.request\nbase='https://arumah.vercel.app'\nd=json.load(urllib.request.urlopen(base+'/data/patterns.json'))\nprint(len(d['patterns']))",
+    "endpoint": "/data/patterns.json",
+    "expect": "41 canonical patterns"
+   },
+   {
+    "id": "curl-catalog",
+    "language": "curl",
+    "code": "curl -s https://arumah.vercel.app/data/api/index.json",
+    "endpoint": "/data/api/index.json",
+    "expect": "this catalog (self, generated)"
+   }
+  ],
+  "markers": {
+   "catalogLinkInFooter": true,
+   "catalogNotPrecached": true,
+   "noWriteClaim": true,
+   "swV107": true
+  },
+  "limitations": [
+   "ليست API خادم: لا استعلام بمعلمات ولا تصفح خادمي؛ العميل يجلب الملف/الشريحة ويعالج محليًا",
+   "بعض الطبقات كبيرة (عشرات الميجا): اجلب الفهرس والشريحة اللازمة فقط",
+   "تراخيص الطبقات متفاوتة كما في سجل المصادر؛ الكتالوج لا يمنح ترخيصًا",
+   "الكتالوج محتجَز محليًا مع مراحل 32–57 حتى تحقق المستخدم؛ الحي v80 بلا هذه الطبقة"
+  ],
+  "publishState": {
+   "liveVersion": "v80",
+   "localServiceWorker": "v108",
+   "held": true,
+   "syncEntries": 217,
+   "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
+  }
+ }
+}

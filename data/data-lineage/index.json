@@ -1,0 +1,3913 @@
+{
+ "meta": {
+  "phase": 43,
+  "name": "DATA LINEAGE",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-14T12:02:08.373Z",
+  "declaration": "سلسلة مصدر البيانات: كل طبقة منشورة متتبعة عبر الخام ← المحلَّل ← المطبَّع ← المنظَّم ← المُثرى ← المنشور، بمصدرها المسجل وسكربت بنائها وبصمة محتواها وحالة نشرها؛ والمرحلة غير الموثقة فجوة صريحة معلنة لا تُملأ بالتخمين، والخام نفسه مخزن لا يُنشر ولا يُمس نص المصحف فيه.",
+  "method": "لكل مجلد/ملف في data عدا data-lineage نفسها: بصمة محتوى SHA256 على أسطر مرتبة «المسار\\0البايت\\0بصمة الملف» كما في Phase 42، والمصدر من بيانات الطبقة نفسها إن سُجل، وسكربت البناء من scripts/build-*.mjs إن وجد على القرص، وحالة النشر من مرحلة الإدخال (≤31 حية v80، بعدها محتجزة). إعادة الإنتاج تعيد حساب كل بصمة وعدّ من القرص وتقارن.",
+  "publishState": {
+   "liveVersion": "v80",
+   "localServiceWorker": "v92",
+   "held": true,
+   "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127",
+   "syncEntries": 217,
+   "note": "محلي فقط بلا نشر حتى تحقق المستخدم صباحًا"
+  },
+  "summary": {
+   "chains": 41,
+   "publishedLayers": 40,
+   "rawFiles": 123,
+   "stagesPerChain": 6,
+   "totalStages": 246,
+   "recordedStages": 223,
+   "explicitGapStages": 18,
+   "notApplicableStages": 5,
+   "fullyResolvedLayers": 30,
+   "layersWithGaps": 10,
+   "withBuildScript": 39,
+   "withRecordedSource": 34,
+   "liveLayers": 29,
+   "heldLayers": 11,
+   "recordTypes": 13,
+   "excluded": [
+    "data/data-lineage (نفسها)"
+   ]
+  },
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "verses": 6236,
+   "quranMismatch": 0,
+   "ktbVerses": 279,
+   "elmVerses": 728,
+   "coveragePct": 98.53,
+   "meanings": 317,
+   "senses": 407,
+   "evidence": 82427,
+   "patterns": 41,
+   "gold": {
+    "correct": 14529,
+    "covered": 14544,
+    "wrong": 12,
+    "wrongTokens": 27,
+    "override": 0
+   }
+  },
+  "stages": [
+   {
+    "id": "raw",
+    "label": "المصدر الخام"
+   },
+   {
+    "id": "parsed",
+    "label": "المحلَّل"
+   },
+   {
+    "id": "normalized",
+    "label": "المطبَّع"
+   },
+   {
+    "id": "structured",
+    "label": "المنظَّم"
+   },
+   {
+    "id": "enriched",
+    "label": "المُثرى"
+   },
+   {
+    "id": "published",
+    "label": "المنشور"
+   }
+  ],
+  "chains": [
+   {
+    "id": "academic-export",
+    "label": "التصدير الأكاديمي",
+    "path": "data/academic-export",
+    "kind": "directory",
+    "phase": 34,
+    "buildScript": "scripts/build-academic-export.mjs",
+    "source": [
+     {
+      "path": "data/roots.json",
+      "sha256": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
+     },
+     {
+      "path": "data/quran.json",
+      "sha256": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7"
+     },
+     {
+      "path": "data/dictionary/index.json",
+      "sha256": "8119268c43dd8ac77c83be5fb754ab12b3e3b14aec1ee0cecc532cc82960c6e2"
+     },
+     {
+      "path": "data/advanced-search/index.json",
+      "sha256": "78693a75c4289f71b1019c97177df6ea3af18dd6cc6f716d048daf0dc5730f70"
+     },
+     {
+      "path": "data/research-workspace/index.json",
+      "sha256": "49fea5998ab4214d45fecd0bf3922ce3037814c0fda752f5440c417de9e989e5"
+     },
+     {
+      "path": "data/analyzer-coverage.json",
+      "sha256": "b8b9b3f0bdfd2b3ecf422e98fc03169cef6b0e72c71a5f196484c0dcb368e9f6"
+     }
+    ],
+    "files": 1,
+    "bytes": 13121,
+    "contentHash": "d3048a63533ed40e5c64f1c74bbdbe306534ffd58808224a93e06bf07ec284b3",
+    "publishState": "held-local-no-publish",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-academic-export.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-academic-export.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-academic-export.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 34 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "محتجزة محليًا بلا نشر حتى تحقق المستخدم صباحًا؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/academic-export"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "advanced-search",
+    "label": "البحث المتقدم",
+    "path": "data/advanced-search",
+    "kind": "directory",
+    "phase": 29,
+    "buildScript": "scripts/build-advanced-search.mjs",
+    "source": [
+     {
+      "id": "roots",
+      "file": "data/roots.json",
+      "sha256": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
+     },
+     {
+      "id": "meanings",
+      "file": "data/meanings.json",
+      "sha256": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2"
+     },
+     {
+      "id": "quran",
+      "file": "data/quran.json",
+      "sha256": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7"
+     },
+     {
+      "id": "lexical-index",
+      "file": "data/lexical/index.json",
+      "sha256": "33d271d75b54210e7a1a7f16c1e9fc28632bd7c7266bb1ce28cc5517386bfb25"
+     },
+     {
+      "id": "semantic-index",
+      "file": "data/semantic/index.json",
+      "sha256": "69ea1c5d36df0783e3d5404875957df02628a48dbcda1e27b1762f17de19895d"
+     },
+     {
+      "id": "evolution-index",
+      "file": "data/evolution/index.json",
+      "sha256": "b68314f11e8c59f9799f1b9acdabe9f01f7b14cebf8ec0dbad1164024aba7e96"
+     },
+     {
+      "id": "dictionary-index",
+      "file": "data/dictionary/index.json",
+      "sha256": "8119268c43dd8ac77c83be5fb754ab12b3e3b14aec1ee0cecc532cc82960c6e2"
+     },
+     {
+      "id": "evidence-index",
+      "file": "data/evidence/index.json",
+      "sha256": "ca0f2104f71a84ec8475343ac330f20d414c051d1fc2f64b37ed6e82d5a91001"
+     },
+     {
+      "id": "analyzer-coverage",
+      "file": "data/analyzer-coverage.json",
+      "sha256": "b8b9b3f0bdfd2b3ecf422e98fc03169cef6b0e72c71a5f196484c0dcb368e9f6"
+     }
+    ],
+    "files": 29,
+    "bytes": 6451409,
+    "contentHash": "e3c3d291ce7af6ffb160b58d1bbbe5ab818b7c981b1f32555493db9735f62e31",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-advanced-search.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-advanced-search.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-advanced-search.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 29 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/advanced-search"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "analyzer-coverage.json",
+    "label": "تغطية المحلل",
+    "path": "data/analyzer-coverage.json",
+    "kind": "file",
+    "phase": null,
+    "buildScript": "scripts/test-analyzer-coverage.mjs",
+    "source": null,
+    "files": 1,
+    "bytes": 28038,
+    "contentHash": "12e62e21692646e74af097d6550db01a47b99c95214de3d1649c47aa74991380",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "explicit-gap",
+      "detail": "لا مصدر مسجل في بيانات الطبقة؛ مرجعه سجل المصادر وتقرير مرحلته، ولا يُخترع هنا",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/test-analyzer-coverage.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/test-analyzer-coverage.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/test-analyzer-coverage.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "explicit-gap",
+      "detail": "طبقة قبل مراحل الماستر؛ إثراؤها في تقارير المراحل المبكرة لا في بيان مرحلة",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/analyzer-coverage.json"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 2
+   },
+   {
+    "id": "analyzer-lemmas.json",
+    "label": "لمّات المحلل",
+    "path": "data/analyzer-lemmas.json",
+    "kind": "file",
+    "phase": null,
+    "buildScript": "scripts/build-analyzer-lemmas.mjs",
+    "source": "data/derivatives/*.json (4253 merged lemmas)",
+    "files": 1,
+    "bytes": 192842,
+    "contentHash": "f62bbd31c9459c240bf1b30527b90d889c06907b09e8dc899ef38885655f02b7",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-analyzer-lemmas.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-analyzer-lemmas.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-analyzer-lemmas.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "explicit-gap",
+      "detail": "طبقة قبل مراحل الماستر؛ إثراؤها في تقارير المراحل المبكرة لا في بيان مرحلة",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/analyzer-lemmas.json"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 1
+   },
+   {
+    "id": "anti-hallucination",
+    "label": "منع الهلوسة",
+    "path": "data/anti-hallucination",
+    "kind": "directory",
+    "phase": 36,
+    "buildScript": "scripts/build-anti-hallucination.mjs",
+    "source": [
+     {
+      "path": "data/roots.json",
+      "sha256": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
+     },
+     {
+      "path": "data/meanings.json",
+      "sha256": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2"
+     },
+     {
+      "path": "data/patterns.json",
+      "sha256": "c87f2e79ee77aa77f8dc413ffe91a5e65e64e4f66a349c4dcc158a07c6251571"
+     },
+     {
+      "path": "data/quran.json",
+      "sha256": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7"
+     },
+     {
+      "path": "data/word-index.json",
+      "sha256": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8"
+     },
+     {
+      "path": "data/grounded-assistant/index.json",
+      "sha256": "6f43ae2d5333e4eb05bb6f50ba5d1dfd76ff3af20460494204df29cc523860c6"
+     },
+     {
+      "path": "data/academic-export/index.json",
+      "sha256": "0873335fe2ba019bedb5d542e2dae912dcc146f0c278580ac22fb2ae763bdd84"
+     },
+     {
+      "path": "data/evidence/index.json",
+      "sha256": "ca0f2104f71a84ec8475343ac330f20d414c051d1fc2f64b37ed6e82d5a91001"
+     }
+    ],
+    "files": 1,
+    "bytes": 13084,
+    "contentHash": "94712e9a799695c2b10d80fd56c00a16506ccaf4e180b43cf9ed3b2ce11f24f8",
+    "publishState": "held-local-no-publish",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-anti-hallucination.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-anti-hallucination.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-anti-hallucination.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 36 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "محتجزة محليًا بلا نشر حتى تحقق المستخدم صباحًا؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/anti-hallucination"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "classical",
+    "label": "النصوص الكلاسيكية",
+    "path": "data/classical",
+    "kind": "directory",
+    "phase": 21,
+    "buildScript": "scripts/build-classical.mjs",
+    "source": [
+     "SRC-QURAN-TEXT-SIMPLE",
+     "SRC-QURAN-CORPUS-DD",
+     "SRC-LEXICON-DATASET-HF",
+     "SRC-DICT-MUFRADAT",
+     "SRC-DICT-TAJ",
+     "SRC-DICT-LISAN",
+     "SRC-DICT-MUHKAM",
+     "SRC-DICT-SIHAH",
+     "SRC-DICT-ASAS",
+     "SRC-DICT-QAMUS",
+     "SRC-DICT-AYN",
+     "SRC-DICT-ENGLISH",
+     "SRC-CLAIM-MAQAYIS",
+     "SRC-CLAIM-WASIT",
+     "SRC-CLAIM-MUASIRA"
+    ],
+    "files": 1,
+    "bytes": 25627,
+    "contentHash": "05462212a5007c85f0fa386a7dedbae8a8e2b6f3b68ba0210f19c472f3c230f3",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-classical.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-classical.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-classical.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 21 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/classical"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "comparison",
+    "label": "المقارنة بين المعاجم",
+    "path": "data/comparison",
+    "kind": "directory",
+    "phase": 18,
+    "buildScript": "scripts/build-comparison.mjs",
+    "source": [
+     "SRC-LEXICON-DATASET-HF",
+     "SRC-HAWRAMANI",
+     "SRC-PROJECT-ORIGINAL"
+    ],
+    "files": 29,
+    "bytes": 30469835,
+    "contentHash": "c0ce65527978f34dc4954319b7942c5bb2e96c7c6fd2aa31fa5f6446ddc6fab4",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-comparison.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-comparison.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-comparison.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 18 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/comparison"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "conflict",
+    "label": "التعارضات",
+    "path": "data/conflict",
+    "kind": "directory",
+    "phase": 40,
+    "buildScript": "scripts/build-conflict.mjs",
+    "source": [
+     "data/comparison",
+     "data/human-review"
+    ],
+    "files": 1,
+    "bytes": 366189,
+    "contentHash": "51f4b68b9413e2e5427e4073b0cf7d7aba9f9ec1e542cf2e2ecf96ea36ca3a2f",
+    "publishState": "held-local-no-publish",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-conflict.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-conflict.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-conflict.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 40 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "محتجزة محليًا بلا نشر حتى تحقق المستخدم صباحًا؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/conflict"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "corpus",
+    "label": "المدونات",
+    "path": "data/corpus",
+    "kind": "directory",
+    "phase": 20,
+    "buildScript": "scripts/build-corpus.mjs",
+    "source": null,
+    "files": 29,
+    "bytes": 22237717,
+    "contentHash": "26882d229c425e4a8e6d7611476c9c6224646f6144a7e1e96a1f94cda5d7caca",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "explicit-gap",
+      "detail": "لا مصدر مسجل في بيانات الطبقة؛ مرجعه سجل المصادر وتقرير مرحلته، ولا يُخترع هنا",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-corpus.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-corpus.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-corpus.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 20 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/corpus"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 1
+   },
+   {
+    "id": "data-quality",
+    "label": "جودة البيانات",
+    "path": "data/data-quality",
+    "kind": "directory",
+    "phase": 38,
+    "buildScript": "scripts/build-data-quality.mjs",
+    "source": [
+     {
+      "path": "data/roots.json",
+      "sha256": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
+     },
+     {
+      "path": "data/quran.json",
+      "sha256": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7"
+     },
+     {
+      "path": "data/word-index.json",
+      "sha256": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8"
+     },
+     {
+      "path": "data/meanings.json",
+      "sha256": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2"
+     },
+     {
+      "path": "data/patterns.json",
+      "sha256": "c87f2e79ee77aa77f8dc413ffe91a5e65e64e4f66a349c4dcc158a07c6251571"
+     },
+     {
+      "path": "data/advanced-search/index.json",
+      "sha256": "78693a75c4289f71b1019c97177df6ea3af18dd6cc6f716d048daf0dc5730f70"
+     },
+     {
+      "path": "data/lexical/index.json",
+      "sha256": "33d271d75b54210e7a1a7f16c1e9fc28632bd7c7266bb1ce28cc5517386bfb25"
+     },
+     {
+      "path": "data/dictionary/index.json",
+      "sha256": "8119268c43dd8ac77c83be5fb754ab12b3e3b14aec1ee0cecc532cc82960c6e2"
+     },
+     {
+      "path": "data/evidence/index.json",
+      "sha256": "ca0f2104f71a84ec8475343ac330f20d414c051d1fc2f64b37ed6e82d5a91001"
+     },
+     {
+      "path": "data/semantic/index.json",
+      "sha256": "69ea1c5d36df0783e3d5404875957df02628a48dbcda1e27b1762f17de19895d"
+     },
+     {
+      "path": "data/evolution/index.json",
+      "sha256": "b68314f11e8c59f9799f1b9acdabe9f01f7b14cebf8ec0dbad1164024aba7e96"
+     },
+     {
+      "path": "data/derivation/index.json",
+      "sha256": "6f317f79f57312d224ae6702a753c5e89c9e42cc548cc61fc810fcea7b29c9b9"
+     },
+     {
+      "path": "data/comparison/index.json",
+      "sha256": "a612079d0098e196dcb3a95692665a53d771c5f00577984e29b2d2f9cdc2ef76"
+     },
+     {
+      "path": "data/root-completeness/index.json",
+      "sha256": "7b0ae15682ee7d4a9d54a15c64aae2d48fe7d2c580d2a834dc51c25e74e13b0d"
+     },
+     {
+      "path": "data/derivatives/index.json",
+      "sha256": "bd6aa7fcff4668fa30c33012fab098d98ee550561777bae59ff813a29c006dee"
+     },
+     {
+      "path": "data/lexicons/index.json",
+      "sha256": "fec4a89d17ab40211d2df1027123d22d262d4dde487ff4c3bd8a99c84a397abe"
+     }
+    ],
+    "files": 1,
+    "bytes": 29047,
+    "contentHash": "844314d956077f56ec1b7ab89a66b7e418d34cbb5fd272f25785b42d122d278d",
+    "publishState": "held-local-no-publish",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-data-quality.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-data-quality.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-data-quality.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 38 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "محتجزة محليًا بلا نشر حتى تحقق المستخدم صباحًا؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/data-quality"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "derivation",
+    "label": "الاشتقاق",
+    "path": "data/derivation",
+    "kind": "directory",
+    "phase": 14,
+    "buildScript": "scripts/build-derivation.mjs",
+    "source": [
+     "SRC-QURAN-TEXT-SIMPLE",
+     "SRC-QURAN-CORPUS-DD",
+     "SRC-LEXICON-DATASET-HF",
+     "SRC-PROJECT-ORIGINAL"
+    ],
+    "files": 29,
+    "bytes": 10170015,
+    "contentHash": "b0c6e5027a3faeddb640c29af591b4f974b7f89a642d8ac222e264deffead5bb",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-derivation.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-derivation.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-derivation.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 14 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/derivation"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "derivatives",
+    "label": "المشتقات",
+    "path": "data/derivatives",
+    "kind": "directory",
+    "phase": null,
+    "buildScript": "scripts/build-derivatives.mjs",
+    "source": {
+     "lemmaFrequencies": "https://divinediscourses.org/data/exports/lemma-frequencies.csv",
+     "rootFrequencies": "https://divinediscourses.org/data/exports/root-frequencies.csv"
+    },
+    "files": 29,
+    "bytes": 744088,
+    "contentHash": "a44cda7e226cd2d5674a787ed3058b4c106f44f02f0b1b55e8bce90f4ac9827d",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-derivatives.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-derivatives.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-derivatives.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "explicit-gap",
+      "detail": "طبقة قبل مراحل الماستر؛ إثراؤها في تقارير المراحل المبكرة لا في بيان مرحلة",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/derivatives"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 1
+   },
+   {
+    "id": "diacritization",
+    "label": "التشكيل",
+    "path": "data/diacritization",
+    "kind": "directory",
+    "phase": 25,
+    "buildScript": "scripts/build-diacritization.mjs",
+    "source": [
+     {
+      "id": "quran-corpus",
+      "label": "رسوم مدوّنة المصحف",
+      "file": "data/quran.json",
+      "sha256": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7"
+     },
+     {
+      "id": "lexical",
+      "label": "الصيغة المشكولة في السجل المعجمي",
+      "file": "data/lexical/index.json",
+      "sha256": "33d271d75b54210e7a1a7f16c1e9fc28632bd7c7266bb1ce28cc5517386bfb25"
+     },
+     {
+      "id": "hand-pattern",
+      "label": "أمثلة الأوزان اليدوية المشكولة",
+      "file": "data/patterns.json",
+      "sha256": "c87f2e79ee77aa77f8dc413ffe91a5e65e64e4f66a349c4dcc158a07c6251571"
+     },
+     {
+      "id": "word-index",
+      "label": "فهرس الكلمات — جذر المفتاح",
+      "file": "data/word-index.json",
+      "sha256": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8"
+     }
+    ],
+    "files": 29,
+    "bytes": 2973681,
+    "contentHash": "411bef7ee2a0ec98c554948299f6f05088a08581d4c7f938646ba0f11d5cfff1",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-diacritization.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-diacritization.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-diacritization.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 25 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/diacritization"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "dictionary",
+    "label": "المعاجم",
+    "path": "data/dictionary",
+    "kind": "directory",
+    "phase": 17,
+    "buildScript": "scripts/build-dictionary.mjs",
+    "source": [
+     "SRC-LEXICON-DATASET-HF",
+     "SRC-HAWRAMANI",
+     "SRC-PROJECT-ORIGINAL",
+     "SRC-QURAN-CORPUS-DD"
+    ],
+    "files": 29,
+    "bytes": 26896505,
+    "contentHash": "9ce7811c8a43fdd7467e2b2ea8958ed1a71253a1b2c5df5eef5f70e917d3c4be",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-dictionary.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-dictionary.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-dictionary.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 17 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/dictionary"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "evidence",
+    "label": "الأدلة",
+    "path": "data/evidence",
+    "kind": "directory",
+    "phase": 19,
+    "buildScript": "scripts/build-evidence.mjs",
+    "source": [
+     {
+      "id": "SRC-QURAN-TEXT-SIMPLE",
+      "role": "نص المصحف الحرفي"
+     },
+     {
+      "id": "SRC-QURAN-CORPUS-DD",
+      "role": "نسبة الجذر/الصيغة إلى الآيات"
+     },
+     {
+      "id": "SRC-LEXICON-DATASET-HF",
+      "role": "مجموعة مقتطفات المعاجم الرقمية"
+     },
+     {
+      "id": "SRC-DICT-MUFRADAT",
+      "role": "كتاب معجمي",
+      "short": "المفردات في غريب القرآن",
+      "authorDeath": null
+     },
+     {
+      "id": "SRC-DICT-TAJ",
+      "role": "كتاب معجمي",
+      "short": "تاج العروس",
+      "authorDeath": "1790م"
+     },
+     {
+      "id": "SRC-DICT-LISAN",
+      "role": "كتاب معجمي",
+      "short": "لسان العرب",
+      "authorDeath": "711هـ/1311م"
+     },
+     {
+      "id": "SRC-DICT-MUHKAM",
+      "role": "كتاب معجمي",
+      "short": "المحكم والمحيط الأعظم",
+      "authorDeath": "1066م"
+     },
+     {
+      "id": "SRC-DICT-SIHAH",
+      "role": "كتاب معجمي",
+      "short": "تاج اللغة وصحاح العربية",
+      "authorDeath": null
+     },
+     {
+      "id": "SRC-DICT-ASAS",
+      "role": "كتاب معجمي",
+      "short": "أساس البلاغة",
+      "authorDeath": null
+     },
+     {
+      "id": "SRC-DICT-QAMUS",
+      "role": "كتاب معجمي",
+      "short": "القاموس المحيط",
+      "authorDeath": null
+     },
+     {
+      "id": "SRC-DICT-AYN",
+      "role": "كتاب معجمي",
+      "short": "كتاب العين",
+      "authorDeath": null
+     },
+     {
+      "id": "SRC-DICT-ENGLISH",
+      "role": "كتاب معجمي",
+      "short": "المعجم العربي الإنجليزي",
+      "authorDeath": null
+     }
+    ],
+    "files": 29,
+    "bytes": 49918912,
+    "contentHash": "9b1a57dfaed25ce88b90dd25d0f4e0993c71dbfd529506c4e313b5ab1c0dcd55",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-evidence.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-evidence.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-evidence.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 19 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/evidence"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "evolution",
+    "label": "تطور المعنى",
+    "path": "data/evolution",
+    "kind": "directory",
+    "phase": 16,
+    "buildScript": "scripts/build-evolution.mjs",
+    "source": [
+     "SRC-QURAN-TEXT-SIMPLE",
+     "SRC-QURAN-CORPUS-DD",
+     "SRC-LEXICON-DATASET-HF",
+     "SRC-PROJECT-VERIFIED",
+     "SRC-PROJECT-MEANING-SUMMARIES"
+    ],
+    "files": 29,
+    "bytes": 17824730,
+    "contentHash": "7b030f65cf2dfe2d00ec1e8ee730fc834dc539b65ec492be2fbc9fcd79a25ef8",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-evolution.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-evolution.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-evolution.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 16 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/evolution"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "grounded-assistant",
+    "label": "المساعد المؤسس",
+    "path": "data/grounded-assistant",
+    "kind": "directory",
+    "phase": 35,
+    "buildScript": "scripts/build-grounded-assistant.mjs",
+    "source": [
+     {
+      "path": "data/roots.json",
+      "sha256": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
+     },
+     {
+      "path": "data/meanings.json",
+      "sha256": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2"
+     },
+     {
+      "path": "data/patterns.json",
+      "sha256": "c87f2e79ee77aa77f8dc413ffe91a5e65e64e4f66a349c4dcc158a07c6251571"
+     },
+     {
+      "path": "data/quran.json",
+      "sha256": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7"
+     },
+     {
+      "path": "data/word-index.json",
+      "sha256": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8"
+     },
+     {
+      "path": "data/advanced-search/index.json",
+      "sha256": "78693a75c4289f71b1019c97177df6ea3af18dd6cc6f716d048daf0dc5730f70"
+     },
+     {
+      "path": "data/analyzer-coverage.json",
+      "sha256": "b8b9b3f0bdfd2b3ecf422e98fc03169cef6b0e72c71a5f196484c0dcb368e9f6"
+     }
+    ],
+    "files": 1,
+    "bytes": 7269,
+    "contentHash": "fdf1f9b22eafa0c6813a5352be8234be9604b561f711356a69edc7cef44dddc7",
+    "publishState": "held-local-no-publish",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-grounded-assistant.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-grounded-assistant.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-grounded-assistant.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 35 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "محتجزة محليًا بلا نشر حتى تحقق المستخدم صباحًا؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/grounded-assistant"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "human-review",
+    "label": "المراجعة البشرية",
+    "path": "data/human-review",
+    "kind": "directory",
+    "phase": 39,
+    "buildScript": "scripts/build-human-review.mjs",
+    "source": [
+     "data/semantic",
+     "data/comparison",
+     "data/data-quality",
+     "data/zero-result",
+     "data/roots.json"
+    ],
+    "files": 1,
+    "bytes": 189992,
+    "contentHash": "11a4a398ca0d2f4635223b83e917dee4cd707ff50a23ad7ff96151a81cb2a323",
+    "publishState": "held-local-no-publish",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-human-review.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-human-review.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-human-review.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 39 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "محتجزة محليًا بلا نشر حتى تحقق المستخدم صباحًا؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/human-review"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "knowledge-graph",
+    "label": "الرسم المعرفي",
+    "path": "data/knowledge-graph",
+    "kind": "directory",
+    "phase": 32,
+    "buildScript": "scripts/build-knowledge-graph.mjs",
+    "source": [
+     {
+      "id": "roots",
+      "file": "data/roots.json",
+      "sha256": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
+     },
+     {
+      "id": "meanings",
+      "file": "data/meanings.json",
+      "sha256": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2"
+     },
+     {
+      "id": "quran",
+      "file": "data/quran.json",
+      "sha256": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7"
+     },
+     {
+      "id": "patterns",
+      "file": "data/patterns.json",
+      "sha256": "c87f2e79ee77aa77f8dc413ffe91a5e65e64e4f66a349c4dcc158a07c6251571"
+     },
+     {
+      "id": "advanced-search-index",
+      "file": "data/advanced-search/index.json",
+      "sha256": "78693a75c4289f71b1019c97177df6ea3af18dd6cc6f716d048daf0dc5730f70"
+     },
+     {
+      "id": "semantic-index",
+      "file": "data/semantic/index.json",
+      "sha256": "69ea1c5d36df0783e3d5404875957df02628a48dbcda1e27b1762f17de19895d"
+     },
+     {
+      "id": "evidence-index",
+      "file": "data/evidence/index.json",
+      "sha256": "ca0f2104f71a84ec8475343ac330f20d414c051d1fc2f64b37ed6e82d5a91001"
+     },
+     {
+      "id": "dictionary-index",
+      "file": "data/dictionary/index.json",
+      "sha256": "8119268c43dd8ac77c83be5fb754ab12b3e3b14aec1ee0cecc532cc82960c6e2"
+     },
+     {
+      "id": "lexical-index",
+      "file": "data/lexical/index.json",
+      "sha256": "33d271d75b54210e7a1a7f16c1e9fc28632bd7c7266bb1ce28cc5517386bfb25"
+     },
+     {
+      "id": "analyzer-coverage",
+      "file": "data/analyzer-coverage.json",
+      "sha256": "b8b9b3f0bdfd2b3ecf422e98fc03169cef6b0e72c71a5f196484c0dcb368e9f6"
+     }
+    ],
+    "files": 30,
+    "bytes": 7483960,
+    "contentHash": "16ce7f0e515c436f58287e707f7fc302b5673c4fc78e4e97edaa74d4dc055d27",
+    "publishState": "held-local-no-publish",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-knowledge-graph.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-knowledge-graph.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-knowledge-graph.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 32 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "محتجزة محليًا بلا نشر حتى تحقق المستخدم صباحًا؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/knowledge-graph"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "lexical",
+    "label": "السجل المعجمي",
+    "path": "data/lexical",
+    "kind": "directory",
+    "phase": 9,
+    "buildScript": "scripts/build-lexical.mjs",
+    "source": [
+     "SRC-QURAN-TEXT-SIMPLE",
+     "SRC-QURAN-CORPUS-DD",
+     "SRC-LEXICON-DATASET-HF",
+     "SRC-PROJECT-ORIGINAL"
+    ],
+    "files": 622,
+    "bytes": 22172715,
+    "contentHash": "3b487cb4c2fed29a45b296643523be42edc64b23ad738048914d5f3bc7c58bf2",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-lexical.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-lexical.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-lexical.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 9 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/lexical"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "lexicons",
+    "label": "مقتطفات المعاجم",
+    "path": "data/lexicons",
+    "kind": "directory",
+    "phase": null,
+    "buildScript": "scripts/build-lexicons.mjs",
+    "source": "https://huggingface.co/datasets/MohamedRashad/arabic-roots/resolve/main/data/train-00000-of-00001.parquet",
+    "files": 29,
+    "bytes": 24673001,
+    "contentHash": "a561e300fc7170213f4c1e483c7e450d6b70b77e8b544f77d01a276cb4eb926b",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-lexicons.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-lexicons.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-lexicons.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "explicit-gap",
+      "detail": "طبقة قبل مراحل الماستر؛ إثراؤها في تقارير المراحل المبكرة لا في بيان مرحلة",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/lexicons"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 1
+   },
+   {
+    "id": "meanings.json",
+    "label": "المعاني",
+    "path": "data/meanings.json",
+    "kind": "file",
+    "phase": null,
+    "buildScript": "scripts/build-meanings.mjs",
+    "source": "data/lexicons (first excerpt, order: لسان العرب > تاج العروس > المحكم; 11 roots resolved from fallback entries in order: تاج العروس > المحكم > الصحاح > أساس البلاغة > المعجم العربي; 2026-12-05 Qur'anic-usage review: 94 summaries rewritten to lead with the Qur'anic meaning — 52 quotes switched to the entry covering it, 42 editorial summaries tagged «ملخص تحريري»; 2026-12-06 weak-entries fix: 5 roots reordered to lead with the Qur'anic meaning with summaries from the full entry text (ن-و-ر، م-ل-ك، ك-و-ن، ق-ر-ر، ع-ي-ن), ق-ب-ل quote/summary from the full الصحاح text, 34 of the remaining 39 editorial roots converted to «ملخص بالمعنى» from the full entry text of the covering book (new book order: المفردات > تاج العروس > لسان العرب > المحكم > الصحاح > أساس البلاغة > القاموس المحيط > كتاب العين), 5 roots stay editorial, quotes re-windowed to start at the Qur'anic-meaning passage; 2026-12-06 pre-publish fixes: 400-char summary cap — 8 over-long summaries shortened to the shortest connected passage covering the Qur'anic meaning (أ-ذ-ن، ض-ر-ب، ب-ش-ر، م-ل-ك، ن-و-ر، ب-ي-ن، ع-ر-ف، ش-ط-ن), ش-ط-ن switched to تاج العروس, س-م-و switched to المحكم, ج-ن-ن and م-ر-أ switched to لسان العرب (Taj brackets removed), ع-ي-ن trailing fragment removed, ق-ر-ر kept on الصحاح after checking المفردات (no entry) and تاج العروس (no clean bracket-free passage covering القرار والمستقر))",
+    "files": 1,
+    "bytes": 371376,
+    "contentHash": "3a394b6d84083bdf485f9c2e9bf9e096be62e5e9988d074bde76f579fba8f778",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-meanings.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-meanings.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-meanings.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "explicit-gap",
+      "detail": "طبقة قبل مراحل الماستر؛ إثراؤها في تقارير المراحل المبكرة لا في بيان مرحلة",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/meanings.json"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 1
+   },
+   {
+    "id": "missing-data",
+    "label": "البيانات المفقودة",
+    "path": "data/missing-data",
+    "kind": "directory",
+    "phase": 41,
+    "buildScript": "scripts/build-missing-data.mjs",
+    "source": [
+     "data/root-completeness",
+     "data/data-quality",
+     "data/evidence",
+     "data/classical",
+     "data/lexical",
+     "data/advanced-search",
+     "data/conflict",
+     "data/human-review",
+     "data/zero-result"
+    ],
+    "files": 1,
+    "bytes": 22291,
+    "contentHash": "95a1cf6a6637435c0ea093efaa8f7454a7fb31acd046278b4c927af3c33eefab",
+    "publishState": "held-local-no-publish",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-missing-data.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-missing-data.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-missing-data.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 41 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "محتجزة محليًا بلا نشر حتى تحقق المستخدم صباحًا؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/missing-data"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "nlp",
+    "label": "معالجة اللغة",
+    "path": "data/nlp",
+    "kind": "directory",
+    "phase": 23,
+    "buildScript": "scripts/build-nlp.mjs",
+    "source": [
+     {
+      "file": "data/quran.json",
+      "sha256": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7"
+     },
+     {
+      "file": "data/analyzer-coverage.json",
+      "sha256": "b8b9b3f0bdfd2b3ecf422e98fc03169cef6b0e72c71a5f196484c0dcb368e9f6"
+     },
+     {
+      "file": "data/lexical/index.json",
+      "sha256": "33d271d75b54210e7a1a7f16c1e9fc28632bd7c7266bb1ce28cc5517386bfb25"
+     },
+     {
+      "file": "data/word-index.json",
+      "sha256": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8"
+     }
+    ],
+    "files": 1,
+    "bytes": 8985,
+    "contentHash": "aebbbf8f1c0bd3a3323d9a3d06112851937fed63e3ef0bd19dc21326f8c8ebea",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-nlp.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-nlp.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-nlp.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 23 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/nlp"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "patterns.json",
+    "label": "الأوزان",
+    "path": "data/patterns.json",
+    "kind": "file",
+    "phase": 12,
+    "buildScript": "scripts/build-patterns.mjs",
+    "source": [
+     "SRC-PROJECT-PATTERNS",
+     "SRC-QURAN-CORPUS-DD",
+     "SRC-PROJECT-ORIGINAL",
+     "SRC-QURAN-TEXT-SIMPLE"
+    ],
+    "files": 1,
+    "bytes": 1977735,
+    "contentHash": "a1946171f619a7ec8712a41f7765ed49768397d63aadffcca1eee8375ce3f31f",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-patterns.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-patterns.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-patterns.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 12 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/patterns.json"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "query-builder",
+    "label": "منشئ الاستعلامات",
+    "path": "data/query-builder",
+    "kind": "directory",
+    "phase": 30,
+    "buildScript": "scripts/build-query-builder.mjs",
+    "source": [
+     {
+      "id": "advanced-search-index",
+      "file": "data/advanced-search/index.json",
+      "sha256": "78693a75c4289f71b1019c97177df6ea3af18dd6cc6f716d048daf0dc5730f70"
+     }
+    ],
+    "files": 1,
+    "bytes": 31480,
+    "contentHash": "35d9f336284279bb2d81104d5ea207e41815800e071b3e10c40b40c71695d902",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-query-builder.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-query-builder.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-query-builder.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 30 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/query-builder"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "quran.json",
+    "label": "المصحف وروابط الجذور",
+    "path": "data/quran.json",
+    "kind": "file",
+    "phase": null,
+    "buildScript": "scripts/build-quran.mjs",
+    "source": null,
+    "files": 1,
+    "bytes": 1744335,
+    "contentHash": "7f8a003426954e830d2212d0aef9608b6c9334e30ec78f209159187deb73d26a",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "explicit-gap",
+      "detail": "لا مصدر مسجل في بيانات الطبقة؛ مرجعه سجل المصادر وتقرير مرحلته، ولا يُخترع هنا",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-quran.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-quran.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-quran.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "explicit-gap",
+      "detail": "طبقة قبل مراحل الماستر؛ إثراؤها في تقارير المراحل المبكرة لا في بيان مرحلة",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/quran.json"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 2
+   },
+   {
+    "id": "raw",
+    "label": "الخام على القرص",
+    "path": "data/raw",
+    "kind": "raw-store",
+    "phase": null,
+    "buildScript": null,
+    "source": "ملفات خام محفوظة على القرص؛ لا تُنشر ولا تُرفع",
+    "files": 123,
+    "bytes": 266808912,
+    "contentHash": "e93c8910dc7954864fe8133c2967854613eb0fca5251b8d9343315865825988d",
+    "publishState": "raw-never-published",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مخزن الخام نفسه: 123 ملفًا ببصماتها؛ منه تُبنى الطبقات ولا يُعدَّل نص المصحف فيه",
+      "inputs": [],
+      "outputs": [
+       "data/raw"
+      ]
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "not-applicable",
+      "detail": "لا مرحلة بعد الخام داخل المخزن نفسه؛ التحويل يحدث في سكربتات بناء الطبقات",
+      "inputs": [],
+      "outputs": []
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "not-applicable",
+      "detail": "لا مرحلة بعد الخام داخل المخزن نفسه؛ التحويل يحدث في سكربتات بناء الطبقات",
+      "inputs": [],
+      "outputs": []
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "not-applicable",
+      "detail": "لا مرحلة بعد الخام داخل المخزن نفسه؛ التحويل يحدث في سكربتات بناء الطبقات",
+      "inputs": [],
+      "outputs": []
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "not-applicable",
+      "detail": "لا مرحلة بعد الخام داخل المخزن نفسه؛ التحويل يحدث في سكربتات بناء الطبقات",
+      "inputs": [],
+      "outputs": []
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "not-applicable",
+      "detail": "لا مرحلة بعد الخام داخل المخزن نفسه؛ التحويل يحدث في سكربتات بناء الطبقات",
+      "inputs": [],
+      "outputs": []
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "research-workspace",
+    "label": "مساحة البحث",
+    "path": "data/research-workspace",
+    "kind": "directory",
+    "phase": 33,
+    "buildScript": "scripts/build-research-workspace.mjs",
+    "source": [
+     {
+      "path": "data/roots.json",
+      "sha256": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
+     },
+     {
+      "path": "data/quran.json",
+      "sha256": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7"
+     },
+     {
+      "path": "data/raw/quran-text-simple.json",
+      "sha256": "e430798cdda553f703b54f5601835bbbd8e9a81dce3db42c7e6f09314a4ec3cb"
+     },
+     {
+      "path": "data/advanced-search/index.json",
+      "sha256": "78693a75c4289f71b1019c97177df6ea3af18dd6cc6f716d048daf0dc5730f70"
+     },
+     {
+      "path": "data/knowledge-graph/index.json",
+      "sha256": "a9966a5032fbc5826a51b20520f071dccb722cc145143111b295c1a0013c7474"
+     },
+     {
+      "path": "data/zero-result/index.json",
+      "sha256": "babbbbcc07a704fc2d47c89f1a8a7f2c1281e6672c2ddee842abf53b862b47a1"
+     },
+     {
+      "path": "data/analyzer-coverage.json",
+      "sha256": "b8b9b3f0bdfd2b3ecf422e98fc03169cef6b0e72c71a5f196484c0dcb368e9f6"
+     },
+     {
+      "path": "data/patterns.json",
+      "sha256": "c87f2e79ee77aa77f8dc413ffe91a5e65e64e4f66a349c4dcc158a07c6251571"
+     }
+    ],
+    "files": 1,
+    "bytes": 9041,
+    "contentHash": "346bc194c4036cdd072d87f244293d7f9cfca018d314f169f4ae143a8608132f",
+    "publishState": "held-local-no-publish",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-research-workspace.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-research-workspace.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-research-workspace.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 33 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "محتجزة محليًا بلا نشر حتى تحقق المستخدم صباحًا؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/research-workspace"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "root-completeness",
+    "label": "اكتمال الجذور",
+    "path": "data/root-completeness",
+    "kind": "directory",
+    "phase": 37,
+    "buildScript": "scripts/build-root-completeness.mjs",
+    "source": [
+     {
+      "path": "data/roots.json",
+      "sha256": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
+     },
+     {
+      "path": "data/meanings.json",
+      "sha256": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2"
+     },
+     {
+      "path": "data/patterns.json",
+      "sha256": "c87f2e79ee77aa77f8dc413ffe91a5e65e64e4f66a349c4dcc158a07c6251571"
+     },
+     {
+      "path": "data/quran.json",
+      "sha256": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7"
+     },
+     {
+      "path": "data/dictionary/index.json",
+      "sha256": "8119268c43dd8ac77c83be5fb754ab12b3e3b14aec1ee0cecc532cc82960c6e2"
+     },
+     {
+      "path": "data/evidence/index.json",
+      "sha256": "ca0f2104f71a84ec8475343ac330f20d414c051d1fc2f64b37ed6e82d5a91001"
+     },
+     {
+      "path": "data/evolution/index.json",
+      "sha256": "b68314f11e8c59f9799f1b9acdabe9f01f7b14cebf8ec0dbad1164024aba7e96"
+     },
+     {
+      "path": "data/semantic/index.json",
+      "sha256": "69ea1c5d36df0783e3d5404875957df02628a48dbcda1e27b1762f17de19895d"
+     },
+     {
+      "path": "data/derivatives/index.json",
+      "sha256": "bd6aa7fcff4668fa30c33012fab098d98ee550561777bae59ff813a29c006dee"
+     },
+     {
+      "path": "data/lexicons/index.json",
+      "sha256": "fec4a89d17ab40211d2df1027123d22d262d4dde487ff4c3bd8a99c84a397abe"
+     },
+     {
+      "path": "data/advanced-search/index.json",
+      "sha256": "78693a75c4289f71b1019c97177df6ea3af18dd6cc6f716d048daf0dc5730f70"
+     }
+    ],
+    "files": 29,
+    "bytes": 735119,
+    "contentHash": "1fa68af5edcdd2fad8bc975fd350aa2de9aa03c582ac394863cd4c2a73776a95",
+    "publishState": "held-local-no-publish",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-root-completeness.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-root-completeness.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-root-completeness.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 37 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "محتجزة محليًا بلا نشر حتى تحقق المستخدم صباحًا؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/root-completeness"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "root-finder",
+    "label": "باحث الجذور",
+    "path": "data/root-finder",
+    "kind": "directory",
+    "phase": 27,
+    "buildScript": "scripts/build-root-finder.mjs",
+    "source": [
+     {
+      "id": "quran",
+      "file": "data/quran.json",
+      "sha256": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7"
+     },
+     {
+      "id": "word-index",
+      "file": "data/word-index.json",
+      "sha256": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8"
+     },
+     {
+      "id": "roots",
+      "file": "data/roots.json",
+      "sha256": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
+     },
+     {
+      "id": "analyzer-lemmas",
+      "file": "data/analyzer-lemmas.json",
+      "sha256": "a3b2278368fdc8bb612e9235c323a1d30d9413ee754eafda284cacf8db502e93"
+     },
+     {
+      "id": "meanings",
+      "file": "data/meanings.json",
+      "sha256": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2"
+     },
+     {
+      "id": "lexical-index",
+      "file": "data/lexical/index.json",
+      "sha256": "33d271d75b54210e7a1a7f16c1e9fc28632bd7c7266bb1ce28cc5517386bfb25"
+     },
+     {
+      "id": "analyzer-coverage",
+      "file": "data/analyzer-coverage.json",
+      "sha256": "b8b9b3f0bdfd2b3ecf422e98fc03169cef6b0e72c71a5f196484c0dcb368e9f6"
+     }
+    ],
+    "files": 1,
+    "bytes": 11590,
+    "contentHash": "dc2b70cdb5a90ede569405a98b544fc305bcfdf3f710d49be03d6cba79596b6a",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-root-finder.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-root-finder.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-root-finder.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 27 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/root-finder"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "roots.json",
+    "label": "الجذور",
+    "path": "data/roots.json",
+    "kind": "file",
+    "phase": null,
+    "buildScript": null,
+    "source": null,
+    "files": 1,
+    "bytes": 1213705,
+    "contentHash": "30373fd11163368273f7a14959f4b811e98ff6f3c98540611300a455e51296bb",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "explicit-gap",
+      "detail": "لا مصدر مسجل في بيانات الطبقة؛ مرجعه سجل المصادر وتقرير مرحلته، ولا يُخترع هنا",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "explicit-gap",
+      "detail": "لا سكربت بناء مسجل على القرص لهذه الطبقة القديمة",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "explicit-gap",
+      "detail": "لا سكربت بناء مسجل؛ خطوة التطبيع غير موثقة بسكربت",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "explicit-gap",
+      "detail": "لا سكربت بناء مسجل؛ التنظيم تاريخي غير موثق بسكربت",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "explicit-gap",
+      "detail": "طبقة قبل مراحل الماستر؛ إثراؤها في تقارير المراحل المبكرة لا في بيان مرحلة",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/roots.json"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 5
+   },
+   {
+    "id": "semantic",
+    "label": "الدلالة",
+    "path": "data/semantic",
+    "kind": "directory",
+    "phase": 15,
+    "buildScript": "scripts/build-semantic.mjs",
+    "source": [
+     "SRC-LEXICON-DATASET-HF",
+     "SRC-PROJECT-ORIGINAL",
+     "SRC-QURAN-CORPUS-DD"
+    ],
+    "files": 29,
+    "bytes": 2623532,
+    "contentHash": "f808ff67cbc62da18ff1836f97a6c907d11a4c0cd1ea405f51ddec2b63e893ed",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-semantic.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-semantic.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-semantic.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 15 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/semantic"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "sentence-analyzer",
+    "label": "محلل الجمل",
+    "path": "data/sentence-analyzer",
+    "kind": "directory",
+    "phase": 26,
+    "buildScript": "scripts/build-sentence-analyzer.mjs",
+    "source": [
+     {
+      "id": "quran",
+      "file": "data/quran.json",
+      "sha256": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7"
+     },
+     {
+      "id": "word-index",
+      "file": "data/word-index.json",
+      "sha256": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8"
+     },
+     {
+      "id": "roots",
+      "file": "data/roots.json",
+      "sha256": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
+     },
+     {
+      "id": "analyzer-lemmas",
+      "file": "data/analyzer-lemmas.json",
+      "sha256": "a3b2278368fdc8bb612e9235c323a1d30d9413ee754eafda284cacf8db502e93"
+     },
+     {
+      "id": "meanings",
+      "file": "data/meanings.json",
+      "sha256": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2"
+     },
+     {
+      "id": "diacritization-index",
+      "file": "data/diacritization/index.json",
+      "sha256": "9b9ac9860420eb7c11460dc50c87c5e28b1e049e1997096dcae0ecdd2719a767"
+     },
+     {
+      "id": "lexical-index",
+      "file": "data/lexical/index.json",
+      "sha256": "33d271d75b54210e7a1a7f16c1e9fc28632bd7c7266bb1ce28cc5517386bfb25"
+     },
+     {
+      "id": "analyzer-coverage",
+      "file": "data/analyzer-coverage.json",
+      "sha256": "b8b9b3f0bdfd2b3ecf422e98fc03169cef6b0e72c71a5f196484c0dcb368e9f6"
+     }
+    ],
+    "files": 1,
+    "bytes": 15877,
+    "contentHash": "f3722213876435eb4cc324ad97cf10dfe1b823b011358422220f4aa9fa574537",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-sentence-analyzer.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-sentence-analyzer.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-sentence-analyzer.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 26 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/sentence-analyzer"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "syntax",
+    "label": "النحو",
+    "path": "data/syntax",
+    "kind": "directory",
+    "phase": 24,
+    "buildScript": "scripts/build-syntax.mjs",
+    "source": [
+     {
+      "file": "data/raw/morphology/*.json",
+      "files": 114,
+      "sha256": "d32ab93adec0b5dbfe02a257131e4926a810fc4c38dda64a26771aef1a7bb76a"
+     },
+     {
+      "file": "data/lexical/index.json",
+      "sha256": "33d271d75b54210e7a1a7f16c1e9fc28632bd7c7266bb1ce28cc5517386bfb25"
+     },
+     {
+      "file": "data/nlp/index.json",
+      "sha256": "14bcf7e94519a077b37b4fab4d92bab20511512660c6a1d34b1c508b4323e122"
+     },
+     {
+      "file": "data/quran.json",
+      "sha256": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7"
+     },
+     {
+      "file": "data/analyzer-coverage.json",
+      "sha256": "b8b9b3f0bdfd2b3ecf422e98fc03169cef6b0e72c71a5f196484c0dcb368e9f6"
+     }
+    ],
+    "files": 1,
+    "bytes": 16870,
+    "contentHash": "ecf5b63b0244ec74d597c5c5fa846ad97e46aa4e39df558948244264bcfd6bff",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-syntax.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-syntax.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-syntax.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 24 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/syntax"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "verification",
+    "label": "التحقق",
+    "path": "data/verification",
+    "kind": "directory",
+    "phase": 22,
+    "buildScript": "scripts/build-verification.mjs",
+    "source": [
+     "SRC-QURAN-TEXT-SIMPLE",
+     "SRC-QURAN-CORPUS-DD",
+     "SRC-LEXICON-DATASET-HF"
+    ],
+    "files": 1,
+    "bytes": 10967,
+    "contentHash": "9826bce571c6b747deb1eb7af8efcae6f0771230536b2e0d44ec7c819982d499",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-verification.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-verification.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-verification.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 22 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/verification"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "versioned-data",
+    "label": "البيانات المُصدَّرة",
+    "path": "data/versioned-data",
+    "kind": "directory",
+    "phase": 42,
+    "buildScript": "scripts/build-versioned-data.mjs",
+    "source": [
+     "data/* (عدا raw وversioned-data)",
+     "~/workspace/arumah-gates/phase*-gate.json"
+    ],
+    "files": 1,
+    "bytes": 281900,
+    "contentHash": "e86e1e9d173144dac2888b6d2808ee442c18ad453c2f9ee11ee87cc3b28c090e",
+    "publishState": "held-local-no-publish",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-versioned-data.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-versioned-data.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-versioned-data.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 42 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "محتجزة محليًا بلا نشر حتى تحقق المستخدم صباحًا؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/versioned-data"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "weights.json",
+    "label": "أوزان المشتقات",
+    "path": "data/weights.json",
+    "kind": "file",
+    "phase": null,
+    "buildScript": "scripts/build-weights.mjs",
+    "source": null,
+    "files": 1,
+    "bytes": 16609,
+    "contentHash": "8ec254be2dcd1748c4e122c98a90144bcb5df47df2dc1e39ee4b881a50af37d3",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "explicit-gap",
+      "detail": "لا مصدر مسجل في بيانات الطبقة؛ مرجعه سجل المصادر وتقرير مرحلته، ولا يُخترع هنا",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-weights.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-weights.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-weights.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "explicit-gap",
+      "detail": "طبقة قبل مراحل الماستر؛ إثراؤها في تقارير المراحل المبكرة لا في بيان مرحلة",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/weights.json"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 2
+   },
+   {
+    "id": "word-finder",
+    "label": "باحث الكلمات",
+    "path": "data/word-finder",
+    "kind": "directory",
+    "phase": 28,
+    "buildScript": "scripts/build-word-finder.mjs",
+    "source": [
+     {
+      "id": "lexical-index",
+      "file": "data/lexical/index.json",
+      "sha256": "33d271d75b54210e7a1a7f16c1e9fc28632bd7c7266bb1ce28cc5517386bfb25"
+     },
+     {
+      "id": "patterns",
+      "file": "data/patterns.json",
+      "sha256": "c87f2e79ee77aa77f8dc413ffe91a5e65e64e4f66a349c4dcc158a07c6251571"
+     },
+     {
+      "id": "meanings",
+      "file": "data/meanings.json",
+      "sha256": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2"
+     },
+     {
+      "id": "roots",
+      "file": "data/roots.json",
+      "sha256": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
+     },
+     {
+      "id": "quran",
+      "file": "data/quran.json",
+      "sha256": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7"
+     },
+     {
+      "id": "analyzer-coverage",
+      "file": "data/analyzer-coverage.json",
+      "sha256": "b8b9b3f0bdfd2b3ecf422e98fc03169cef6b0e72c71a5f196484c0dcb368e9f6"
+     }
+    ],
+    "files": 1,
+    "bytes": 1620932,
+    "contentHash": "39e26b028303426cd3760597e3d104f552e730a060364179cfec0c93ac61798d",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-word-finder.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-word-finder.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-word-finder.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 28 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/word-finder"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   },
+   {
+    "id": "word-index.json",
+    "label": "فهرس الكلمات",
+    "path": "data/word-index.json",
+    "kind": "file",
+    "phase": null,
+    "buildScript": "scripts/build-word-index.mjs",
+    "source": null,
+    "files": 1,
+    "bytes": 345656,
+    "contentHash": "5fb19bb3e11a325ae475ee601c72e4edea113e934578aa8539c97de3203f8939",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "explicit-gap",
+      "detail": "لا مصدر مسجل في بيانات الطبقة؛ مرجعه سجل المصادر وتقرير مرحلته، ولا يُخترع هنا",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-word-index.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-word-index.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-word-index.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "explicit-gap",
+      "detail": "طبقة قبل مراحل الماستر؛ إثراؤها في تقارير المراحل المبكرة لا في بيان مرحلة",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/word-index.json"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 2
+   },
+   {
+    "id": "zero-result",
+    "label": "صفر النتائج",
+    "path": "data/zero-result",
+    "kind": "directory",
+    "phase": 31,
+    "buildScript": "scripts/build-zero-result.mjs",
+    "source": [
+     {
+      "id": "advanced-search-index",
+      "file": "data/advanced-search/index.json",
+      "sha256": "78693a75c4289f71b1019c97177df6ea3af18dd6cc6f716d048daf0dc5730f70"
+     },
+     {
+      "id": "query-builder-index",
+      "file": "data/query-builder/index.json",
+      "sha256": "8dcb426bf4b4eee966bc186af73684c3fe867f5044f98be5d6c827c50ca8d523"
+     }
+    ],
+    "files": 1,
+    "bytes": 17802,
+    "contentHash": "cea59855a0e5c7228e5a563a7d48eea4f5fe77523ffc86e679ff94cc4a9a49e8",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-zero-result.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-zero-result.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-zero-result.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "recorded",
+      "detail": "إثراء مرحلة الماستر 31 ببوابتها واختباراتها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/zero-result"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 0
+   }
+  ],
+  "recordTypes": [
+   {
+    "id": "roots",
+    "label": "جذور",
+    "count": 9281,
+    "layers": [
+     "roots.json",
+     "lexical",
+     "advanced-search"
+    ],
+    "provenance": "سجل الجذر في roots.json؛ المعجم والاشتقاق والآيات طبقات مرتبطة بمعرف الجذر"
+   },
+   {
+    "id": "lemmas",
+    "label": "لمّات",
+    "count": 4284,
+    "layers": [
+     "lexical",
+     "derivatives"
+    ],
+    "provenance": "لمّات مشتقات مسجلة + لمّات يدوية موثقة؛ لا لمّة مولّدة"
+   },
+   {
+    "id": "forms",
+    "label": "صيغ",
+    "count": 16629,
+    "layers": [
+     "lexical",
+     "word-index.json"
+    ],
+    "provenance": "صيغ مدوّنة المصحف وفهرس الكلمات؛ المجهول مصنف صراحة"
+   },
+   {
+    "id": "records",
+    "label": "سجلات بحث",
+    "count": 30194,
+    "layers": [
+     "advanced-search",
+     "word-finder",
+     "query-builder"
+    ],
+    "provenance": "جذور+لمّات+صيغ بلا تكرار معرف"
+   },
+   {
+    "id": "verses",
+    "label": "آيات",
+    "count": 6236,
+    "layers": [
+     "quran.json",
+     "evidence",
+     "verification"
+    ],
+    "provenance": "نص حرفي من data/raw/quran-text-simple.json؛ بصمة كل آية في طبقة الأدلة"
+   },
+   {
+    "id": "root-verse-links",
+    "label": "روابط جذر–آية",
+    "count": 44056,
+    "layers": [
+     "quran.json",
+     "evidence"
+    ],
+    "provenance": "نسبة الجذر إلى الآية من المدوّنة المسجلة"
+   },
+   {
+    "id": "dictionary-entries",
+    "label": "مداخل معجمية",
+    "count": 34799,
+    "layers": [
+     "dictionary",
+     "lexicons",
+     "comparison"
+    ],
+    "provenance": "مقتطفات تسعة كتب بموضع وبصمة؛ طبعة/مجلد/صفحة null صريح"
+   },
+   {
+    "id": "evidence",
+    "label": "شواهد",
+    "count": 82427,
+    "layers": [
+     "evidence"
+    ],
+    "provenance": "قرآني حرفي ومعجمي بموضع؛ حديث/شعر/نثر/نقش صفر صريح"
+   },
+   {
+    "id": "senses",
+    "label": "حسس معنى",
+    "count": 407,
+    "layers": [
+     "semantic",
+     "meanings.json"
+    ],
+    "provenance": "موثق بوسم حرفي/بالمعنى/مسودة؛ لا حس مخترع"
+   },
+   {
+    "id": "meanings",
+    "label": "معانٍ موثقة لجذور",
+    "count": 317,
+    "layers": [
+     "meanings.json",
+     "semantic"
+    ],
+    "provenance": "ملخصات من كتب مسماة بترتيب حاكم؛ س-أ-ل نص المستخدم بلا مساس"
+   },
+   {
+    "id": "patterns",
+    "label": "أوزان مثبتة",
+    "count": 41,
+    "layers": [
+     "patterns.json",
+     "derivation"
+    ],
+    "provenance": "أوزان مثبتة في البيانات؛ غير المثبت موسوم بلا بطاقة"
+   },
+   {
+    "id": "lexicon-roots",
+    "label": "جذور بمقتطف معجمي",
+    "count": 9269,
+    "layers": [
+     "lexicons",
+     "dictionary"
+    ],
+    "provenance": "مقتطفات أفضل أربعة موسومة القص حيث قُصت"
+   },
+   {
+    "id": "word-index",
+    "label": "مداخل فهرس كلمات",
+    "count": 13988,
+    "layers": [
+     "word-index.json",
+     "root-finder"
+    ],
+    "provenance": "صيغة ← جذر مسجل واحد؛ كمبيوتر غائب لا مخترع"
+   }
+  ],
+  "limitations": [
+   "النسب على مستوى الطبقة ونوع السجل؛ نسب كل سجل مفرد قبل Phase 43 مسجل جزئيًا داخل طبقاته (موضع وبصمة في الأدلة والمعاجم) لا في بيان واحد.",
+   "الطبقات القديمة قبل بيان المراحل بلا مصدر/سكربت مسجل في بياناتها تظهر فجوات صريحة؛ مرجعها سجل المصادر والتقرير التراكمي.",
+   "التطبيع للمطابقة فقط؛ إثبات عدم مس النص المنشور ببصمات المحتوى ومطابقة المصحف الحرفية، لا بسجل لكل تحويل.",
+   "data/raw بصماته للجرد فقط؛ لا يُنشر ولا يُرفع، ونص المصحف الخام لا يُعدَّل."
+  ],
+  "entryCriteria": [
+   "أي طبقة جديدة تدخل السلسلة بمصدرها وسكربت بنائها وبصمتها قبل إغلاق مرحلتها.",
+   "أي مرحلة غير موثقة تُعلن فجوة صريحة؛ لا مصدر أو سكربت مخترع.",
+   "أي اختلاف بصمة عند إعادة الحساب يوقف البوابة حتى يُفسَّر بتغيير مسجل."
+  ],
+  "sources": [
+   "data/*",
+   "scripts/build-*.mjs",
+   "data/versioned-data/index.json"
+  ]
+ }
+}

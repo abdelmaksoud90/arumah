@@ -1,0 +1,349 @@
+{
+ "meta": {
+  "phase": 34,
+  "name": "ACADEMIC EXPORT",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-14T04:04:53.923Z",
+  "declaration": "تصدير أكاديمي من حقول مسجلة فقط — استشهادات وقائمة مراجع وحواشٍ عربية RTL بـUTF-8؛ الطبعة والمجلد والصفحة وسنة النشر غير المسجلة تبقى صريحة الغياب ولا تُخترع، وPDF بطباعة المتصفح معلنًا.",
+  "method": "نواة تصدير نقية تحوّل عناصر موحدة (جذر/كلمة/كتاب/آية/عنصر أو استشهاد مساحة بحث) إلى تسع صيغ، مع تحقق محللات وذهاب وعودة في الاختبارات.",
+  "formats": [
+   {
+    "id": "plain",
+    "label": "استشهاد عربي نصي",
+    "ext": "txt",
+    "mime": "text/plain;charset=utf-8",
+    "method": "سطر استشهاد لكل عنصر بمصدره وموضعه المسجلين وحواشٍ مرقمة"
+   },
+   {
+    "id": "bibtex",
+    "label": "BibTeX",
+    "ext": "bib",
+    "mime": "application/x-bibtex;charset=utf-8",
+    "method": "@book للكتب المسجلة بمؤلفها و@misc لغيرها؛ حقول فارغة محذوفة لا مخترعة"
+   },
+   {
+    "id": "ris",
+    "label": "RIS",
+    "ext": "ris",
+    "mime": "application/x-research-info-systems;charset=utf-8",
+    "method": "TY/AU/TI/T2/N1/UR/ER لكل عنصر؛ بلا PY أو SP مخترعين"
+   },
+   {
+    "id": "csl-json",
+    "label": "CSL-JSON",
+    "ext": "json",
+    "mime": "application/vnd.citationstyles.csl+json;charset=utf-8",
+    "method": "مصفوفة CSL بمعرف ونوع وعنوان ومؤلف حيث سُجل"
+   },
+   {
+    "id": "txt",
+    "label": "TXT بحث كامل",
+    "ext": "txt",
+    "mime": "text/plain;charset=utf-8",
+    "method": "عنوان وملخص عناصر وقائمة مراجع وحواشٍ، UTF-8 وRTL منطقي"
+   },
+   {
+    "id": "csv",
+    "label": "CSV",
+    "ext": "csv",
+    "mime": "text/csv;charset=utf-8",
+    "method": "صف لكل عنصر بأعمدة صريحة وnull مكتوبة غير مسجل"
+   },
+   {
+    "id": "json",
+    "label": "JSON كامل",
+    "ext": "json",
+    "mime": "application/json;charset=utf-8",
+    "method": "حزمة تصدير بمخطط معلن تصلح للاستيراد والتحقق ذهابًا وعودة"
+   },
+   {
+    "id": "docx",
+    "label": "DOCX",
+    "ext": "docx",
+    "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "method": "OOXML حقيقي مولّد محليًا بفقرات RTL وحواشٍ في متن المستند"
+   },
+   {
+    "id": "pdf",
+    "label": "PDF بطباعة المتصفح",
+    "ext": "pdf",
+    "mime": "application/pdf",
+    "method": "عرض طباعة RTL ثم حفظ PDF من المتصفح — لا مولّد PDF خادمي ولا خط مضمّن مدّعى"
+   }
+  ],
+  "entityTypes": [
+   {
+    "id": "root",
+    "label": "جذر",
+    "source": "data/roots.json وطبقات المعاني والأدلة المسجلة"
+   },
+   {
+    "id": "word",
+    "label": "كلمة/لمّة/صيغة",
+    "source": "السجل المعجمي والبحث المتقدم المسجلان"
+   },
+   {
+    "id": "book",
+    "label": "كتاب معجمي",
+    "source": "سجل معاجم Phase 17 بترتيبه الحاكم"
+   },
+   {
+    "id": "verse",
+    "label": "آية",
+    "source": "نص المصحف الحرفي وموضع سورة:آية"
+   },
+   {
+    "id": "workspace",
+    "label": "عنصر مساحة بحث",
+    "source": "حالة مساحة البحث المحلية كما سجلها الباحث"
+   },
+   {
+    "id": "citation",
+    "label": "استشهاد مساحة بحث",
+    "source": "استشهادات مساحة البحث المحلية كما سجلها الباحث"
+   }
+  ],
+  "books": [
+   {
+    "id": "SRC-DICT-MUFRADAT",
+    "title": "المفردات في غريب القرآن",
+    "fullTitle": "المفردات في غريب القرآن للراغب الأصفهاني",
+    "author": "الراغب الأصفهاني",
+    "authorDeath": null,
+    "governingOrder": 1,
+    "edition": null,
+    "volume": null,
+    "page": null,
+    "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+    "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+   },
+   {
+    "id": "SRC-DICT-TAJ",
+    "title": "تاج العروس",
+    "fullTitle": "تاج العروس لمرتضى الزبيدي",
+    "author": "مرتضى الزبيدي",
+    "authorDeath": "1790م",
+    "governingOrder": 2,
+    "edition": null,
+    "volume": null,
+    "page": null,
+    "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+    "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+   },
+   {
+    "id": "SRC-DICT-LISAN",
+    "title": "لسان العرب",
+    "fullTitle": "لسان العرب لابن منظور",
+    "author": "محمد بن مكرم بن علي بن منظور الأنصاري",
+    "authorDeath": "711هـ/1311م",
+    "governingOrder": 3,
+    "edition": null,
+    "volume": null,
+    "page": null,
+    "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+    "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+   },
+   {
+    "id": "SRC-DICT-MUHKAM",
+    "title": "المحكم والمحيط الأعظم",
+    "fullTitle": "المحكم والمحيط الأعظم لابن سيده الأندلسي",
+    "author": "ابن سيده الأندلسي",
+    "authorDeath": "1066م",
+    "governingOrder": 4,
+    "edition": null,
+    "volume": null,
+    "page": null,
+    "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+    "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+   },
+   {
+    "id": "SRC-DICT-SIHAH",
+    "title": "تاج اللغة وصحاح العربية",
+    "fullTitle": "تاج اللغة وصِحاح العربية للجوهري",
+    "author": "الجوهري",
+    "authorDeath": null,
+    "governingOrder": 5,
+    "edition": null,
+    "volume": null,
+    "page": null,
+    "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+    "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+   },
+   {
+    "id": "SRC-DICT-ASAS",
+    "title": "أساس البلاغة",
+    "fullTitle": "أساس البلاغة للزمخشري",
+    "author": "الزمخشري",
+    "authorDeath": null,
+    "governingOrder": 6,
+    "edition": null,
+    "volume": null,
+    "page": null,
+    "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+    "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+   },
+   {
+    "id": "SRC-DICT-QAMUS",
+    "title": "القاموس المحيط",
+    "fullTitle": "القاموس المحيط للفيروزآبادي",
+    "author": "الفيروزآبادي",
+    "authorDeath": null,
+    "governingOrder": 7,
+    "edition": null,
+    "volume": null,
+    "page": null,
+    "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+    "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+   },
+   {
+    "id": "SRC-DICT-AYN",
+    "title": "كتاب العين",
+    "fullTitle": "كتاب العين للخليل بن أحمد الفراهيدي",
+    "author": "الخليل بن أحمد الفراهيدي",
+    "authorDeath": null,
+    "governingOrder": 8,
+    "edition": null,
+    "volume": null,
+    "page": null,
+    "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+    "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+   },
+   {
+    "id": "SRC-DICT-ENGLISH",
+    "title": "المعجم العربي الإنجليزي",
+    "fullTitle": "المعجم العربي الإنجليزي",
+    "author": null,
+    "authorDeath": null,
+    "governingOrder": 9,
+    "edition": null,
+    "volume": null,
+    "page": null,
+    "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+    "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+   }
+  ],
+  "cases": [
+   {
+    "id": "root-plain",
+    "label": "جذر ك-ت-ب باستشهاد عربي وحواشٍ"
+   },
+   {
+    "id": "book-bibtex",
+    "label": "لسان العرب BibTeX بلا سنة أو طبعة مخترعة"
+   },
+   {
+    "id": "verse-ris",
+    "label": "آية 2:2 RIS بنص حرفي وموضع"
+   },
+   {
+    "id": "word-csl",
+    "label": "كلمة كتاب CSL-JSON"
+   },
+   {
+    "id": "workspace-bibliography",
+    "label": "قائمة مراجع من عناصر مساحة البحث"
+   },
+   {
+    "id": "csv-roundtrip",
+    "label": "CSV ذهاب وعودة بعدد الصفوف والأعمدة"
+   },
+   {
+    "id": "json-roundtrip",
+    "label": "JSON ذهاب وعودة بمطابقة العناصر"
+   },
+   {
+    "id": "docx-zip",
+    "label": "DOCX حزمة OOXML قابلة للفتح والتحقق"
+   },
+   {
+    "id": "pdf-print",
+    "label": "PDF بعرض طباعة RTL معلن"
+   },
+   {
+    "id": "null-fields",
+    "label": "طبعة ومجلد وصفحة null صريحة في كل الصيغ"
+   }
+  ],
+  "inventory": {
+   "roots": 9281,
+   "records": 30194,
+   "lemmas": 4284,
+   "forms": 16629,
+   "verses": 6236,
+   "books": 9,
+   "formats": 9,
+   "entityTypes": 6,
+   "meanings": 317,
+   "senses": 407,
+   "evidence": 82427,
+   "patterns": 41,
+   "workspaceCaps": {
+    "collections": 100,
+    "items": 5000,
+    "notes": 2000,
+    "highlights": 2000,
+    "questions": 1000,
+    "citations": 2000,
+    "history": 500,
+    "titleChars": 120,
+    "descriptionChars": 1000,
+    "bodyChars": 5000,
+    "quoteChars": 2000,
+    "queryChars": 2000,
+    "sourceChars": 1000,
+    "citationChars": 2000,
+    "serializedChars": 4500000,
+    "shareUrlChars": 12000
+   },
+   "quranMismatch": 0,
+   "ktbVerses": 279,
+   "elmVerses": 728,
+   "gold": {
+    "correctDistinct": 14529,
+    "coveredDistinct": 14544,
+    "wrongDistinct": 12,
+    "wrongTokens": 27,
+    "particleOverrideDistinct": 0,
+    "particleOverrideTokens": 0
+   },
+   "coveragePct": 98.53
+  },
+  "limitations": [
+   "الطبعة والمجلد والصفحة غير مثبتة للمعاجم التسعة في سجل المصادر — تظهر «غير مسجل» ولا تُستكمل من الذاكرة.",
+   "سنة وفاة المؤلف حيث ثبتت ليست سنة نشر الطبعة، ولا تُصدَّر حقل سنة نشر.",
+   "PDF يولّده متصفح المستخدم من عرض طباعة RTL؛ لا خط عربي مضمّن من أرومة ولا ادعاء تطابق بصري بين المتصفحات.",
+   "حواشي DOCX فقرات مرقمة في نهاية المستند، لا حواشي Word سفلية أصلية.",
+   "عناصر مساحة البحث تُصدَّر كما سجلها الباحث محليًا؛ أرومة لا تتحقق من مصدر خارجي أدخله."
+  ],
+  "entryCriteria": [
+   "أي طبعة أو مجلد أو صفحة تدخل التصدير فقط بسجل مصدر موثق يثبتها.",
+   "أي صيغة جديدة تحتاج محلل تحقق واختبار ذهاب وعودة قبل إعلان دعمها."
+  ],
+  "sources": [
+   {
+    "path": "data/roots.json",
+    "sha256": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
+   },
+   {
+    "path": "data/quran.json",
+    "sha256": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7"
+   },
+   {
+    "path": "data/dictionary/index.json",
+    "sha256": "8119268c43dd8ac77c83be5fb754ab12b3e3b14aec1ee0cecc532cc82960c6e2"
+   },
+   {
+    "path": "data/advanced-search/index.json",
+    "sha256": "78693a75c4289f71b1019c97177df6ea3af18dd6cc6f716d048daf0dc5730f70"
+   },
+   {
+    "path": "data/research-workspace/index.json",
+    "sha256": "49fea5998ab4214d45fecd0bf3922ce3037814c0fda752f5440c417de9e989e5"
+   },
+   {
+    "path": "data/analyzer-coverage.json",
+    "sha256": "b8b9b3f0bdfd2b3ecf422e98fc03169cef6b0e72c71a5f196484c0dcb368e9f6"
+   }
+  ]
+ }
+}
