@@ -3,7 +3,7 @@
   "phase": 51,
   "name": "Design System",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T19:22:15.450Z",
+  "builtAt": "2026-12-14T20:55:29.433Z",
   "declaration": "نظام تصميم موحد: رموز لون وخط ومسافة ونصف قطر وظل مستخرجة حرفيًا من CSS القائم، واستُبدلت بها القيم المطابقة تمامًا في مواضعها (528 استبدالًا) فالقيمة المحسوبة كما هي؛ الوضع الداكن له قيمة لكل رمز لون، وسجل المكونات مشتق من أصناف CSS نفسها ولا يُجلب في الرئيسية.",
   "method": "بناء حتمي من index.html: تحليل كتلتي :root الفاتحة والداكنة وعدّ استعمال كل رمز، وفحص غياب أي متغير غير معرّف وغياب أي قيمة صلبة مستهدفة خارج التعريفات، وجرد أصناف المكونات (بطاقات وأزرار ونماذج وجداول وتنبيهات وتحميل وفراغ وأخطاء) بقواعد تسمية معلنة؛ أي اختلاف يوقف البناء.",
   "publishState": {
@@ -18,13 +18,13 @@
    "tokens": 56,
    "colorTokens": 21,
    "darkParity": 21,
-   "tokenUses": 1091,
+   "tokenUses": 1086,
    "undefinedVars": 0,
    "hardcodedHexOutsideTokens": 0,
-   "cssClasses": 389,
+   "cssClasses": 386,
    "componentGroups": 12,
-   "componentClasses": 89,
-   "homepageBytes": 1699813,
+   "componentClasses": 88,
+   "homepageBytes": 1699081,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
@@ -132,7 +132,7 @@
     "group": "color",
     "light": "#776452",
     "dark": "#b3a08a",
-    "uses": 81
+    "uses": 80
    },
    "--line": {
     "group": "color",
@@ -150,7 +150,7 @@
     "group": "color",
     "light": "#5a3a22",
     "dark": "#d9b48a",
-    "uses": 68
+    "uses": 67
    },
    "--brown-deep": {
     "group": "color",
@@ -258,7 +258,7 @@
     "group": "typography",
     "light": "13.5px",
     "dark": null,
-    "uses": 26
+    "uses": 25
    },
    "--text-base": {
     "group": "typography",
@@ -312,7 +312,7 @@
     "group": "typography",
     "light": "1.8",
     "dark": null,
-    "uses": 38
+    "uses": 37
    },
    "--leading-loose": {
     "group": "typography",
@@ -342,7 +342,7 @@
     "group": "typography",
     "light": "700",
     "dark": null,
-    "uses": 91
+    "uses": 90
    },
    "--weight-extrabold": {
     "group": "typography",
@@ -505,7 +505,6 @@
     "evidence-note",
     "evolution-note",
     "examples-note",
-    "foot-note",
     "footer-note",
     "generator-warning",
     "quran-words-note",

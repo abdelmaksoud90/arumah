@@ -2,7 +2,7 @@
  "meta": {
   "phase": 63,
   "name": "Automated Testing",
-  "builtAt": "2026-12-14T19:29:04.280Z",
+  "builtAt": "2026-12-14T21:01:41.059Z",
   "declaration": "مشغّل واحد محلي يشغّل كل الأجنحة والمدقق والتغطية الرسمية بترتيب حتمي، ويعيد تشغيل الفاشل مرة لكشف التذبذب، ويكتب تقرير JSON — بلا خادم CI ولا حساب ولا إرسال؛ رحلة E2E بنيوية من الكود لتعذر المتصفح الرسومي في الصندوق.",
   "publishState": {
    "liveVersion": "v80",
@@ -198,7 +198,7 @@
     "file": "scripts/test-academic-export.mjs",
     "category": "integration",
     "bytes": 7646,
-    "sha256": "3be2166ac1161e4f32fa50b93dadf2c7fe92c2e1e8bdbbda1a6950b8cedd722e",
+    "sha256": "09a15be0ed4077dd5b9e607e351c19e97ce5058beec3e69b8595c1920e464898",
     "staticCheckCalls": 25,
     "special": null
    },
@@ -207,7 +207,7 @@
     "file": "scripts/test-accessibility.mjs",
     "category": "accessibility",
     "bytes": 8584,
-    "sha256": "024b4f1d8c7e6e31f34722aa8649e2b9fe0e5717c11d0e19dca1c98faa53d4fb",
+    "sha256": "d94e498de59f52b64e1069258cf5aef7d5fb58158d6d0fcd22dea893b644a898",
     "staticCheckCalls": 35,
     "special": null
    },
@@ -216,7 +216,7 @@
     "file": "scripts/test-admin-center.mjs",
     "category": "integration",
     "bytes": 6969,
-    "sha256": "1d8cc92b1d9e04a93f8d87e8c64bd1cc1bdcbd3f0fe9a0bdb5aac280746b8110",
+    "sha256": "6a9b5f0bc96950a8dfe502ee52a8fb885763061e459f2f8417046826d1d76ddb",
     "staticCheckCalls": 22,
     "special": null
    },
@@ -225,7 +225,7 @@
     "file": "scripts/test-advanced-search.mjs",
     "category": "search",
     "bytes": 18707,
-    "sha256": "9664f7806e87dbc6d853e3a981c294bc5985c71aebdef4df22a5f2827c13c3df",
+    "sha256": "5e24c4b03eefd931ec1a2db867776554eb83194c1762638f2756e509c7d70c77",
     "staticCheckCalls": 28,
     "special": null
    },
@@ -234,7 +234,7 @@
     "file": "scripts/test-adversarial.mjs",
     "category": "security",
     "bytes": 7142,
-    "sha256": "268290afc26cf9ce95495634b4a41f09f7a33dcfc6070be7a762b2ce24b37836",
+    "sha256": "c9574991c0477f58a9901c46996e08cca23706f6faec41af1ee0e5e11191230c",
     "staticCheckCalls": 28,
     "special": null
    },
@@ -243,7 +243,7 @@
     "file": "scripts/test-analytics.mjs",
     "category": "integration",
     "bytes": 7447,
-    "sha256": "ffa43afc3347cd5b9109bba83b1c073cdf8665f910bf4c94b22ae13f4c6d0e83",
+    "sha256": "8dbd334a61d2063e599920bb02977012e526c7f34ec2e3999a16c5a13ae73aea",
     "staticCheckCalls": 16,
     "special": null
    },
@@ -270,7 +270,7 @@
     "file": "scripts/test-anti-hallucination.mjs",
     "category": "security",
     "bytes": 5684,
-    "sha256": "603d8753e2a16353800ea0a628bd60cc0747db0cd9163be05434406f1f545729",
+    "sha256": "021679e69bbe7325839b0a7bd34b58fb2cc02e6d25d65f4df04a83ac0c881059",
     "staticCheckCalls": 23,
     "special": null
    },
@@ -279,7 +279,7 @@
     "file": "scripts/test-api.mjs",
     "category": "api",
     "bytes": 3770,
-    "sha256": "96ab7cd1048f73e1307b1d7dae79340ae450b705cbbec212c7cfe69dd19b84b7",
+    "sha256": "5b910bd81b50a7d9d385f0fc731a3c98b9120487d82d8e526d2c633dd70020a3",
     "staticCheckCalls": 24,
     "special": null
    },
@@ -288,7 +288,7 @@
     "file": "scripts/test-automated-testing.mjs",
     "category": "integration",
     "bytes": 3690,
-    "sha256": "415ebb72d9e0285ca62e396253e1e99e3647f859d85e9e90d65df3e4d283e7db",
+    "sha256": "fea5be4c6f25b35141d980fceda1ddf18e9cc594e44c14d5c167eb67415a0e78",
     "staticCheckCalls": 15,
     "special": null
    },
@@ -297,7 +297,7 @@
     "file": "scripts/test-backup-restore.mjs",
     "category": "database",
     "bytes": 8869,
-    "sha256": "3e8732afe07854aa060eb80ec779949d350293ca7b82dc23805daa23a852832c",
+    "sha256": "bcab8fce98edffffe4b15d3019591cdc76240d55510a159c7bad388595b5748e",
     "staticCheckCalls": 26,
     "special": null
    },
@@ -306,7 +306,7 @@
     "file": "scripts/test-benchmark-dataset.mjs",
     "category": "database",
     "bytes": 5713,
-    "sha256": "24db7ef37ff14b475a45555e894b190b5969ac6fd228044fd146e794876ea432",
+    "sha256": "a249d532fa0d867ba5d546a96c391400a3fbf3cbb16b366aa25f89203c287317",
     "staticCheckCalls": 27,
     "special": null
    },
@@ -315,7 +315,7 @@
     "file": "scripts/test-benchmark.mjs",
     "category": "performance",
     "bytes": 4535,
-    "sha256": "1a743df8e8038f5969d24698a62599858ed519b9da9a9e3f6f7e9248db4dd695",
+    "sha256": "570451b16eee3fafaf7d2c66f8929bc58d85eb9c7ecc61eb7997068bf5e4ee2f",
     "staticCheckCalls": 21,
     "special": null
    },
@@ -324,7 +324,7 @@
     "file": "scripts/test-classical.mjs",
     "category": "database",
     "bytes": 8423,
-    "sha256": "18744dc6535f00e363aefc64ef0fe45190dcf8dc30b5816a49cf8cc7942a8e08",
+    "sha256": "e8c1d32636c74759ce7d7051dc11cb5c134cc559259a3c5be5dd06e9a6d4c6c3",
     "staticCheckCalls": 17,
     "special": null
    },
@@ -333,7 +333,7 @@
     "file": "scripts/test-code-cleanup.mjs",
     "category": "integration",
     "bytes": 6676,
-    "sha256": "991a8468b9699acc65f000cf1ab182ef4270754fdde009c6d9c000d6ea9fe62a",
+    "sha256": "b29d3c294781bc347f4966e49f0fdb8b14cacc5453bcd4f6c0a09bc78310e303",
     "staticCheckCalls": 21,
     "special": null
    },
@@ -351,7 +351,7 @@
     "file": "scripts/test-conflict.mjs",
     "category": "database",
     "bytes": 5437,
-    "sha256": "daa04937291b1d15ba4e7f831682979d7898430f01dc4bd546b54d6ef76f58ae",
+    "sha256": "d7c845d0d3a71e86ce0fb35afa07a8afac4e7d2ec29eab5ec7f6eb27024744cd",
     "staticCheckCalls": 28,
     "special": null
    },
@@ -360,7 +360,7 @@
     "file": "scripts/test-corpus.mjs",
     "category": "database",
     "bytes": 13929,
-    "sha256": "f3ef8cab827e7194986261193f9b980bb61713df1c350ef52812a75918e98cd8",
+    "sha256": "e3b010dd0d592ac74df193b37a50d495fefa4922eee55261d579cf35d50e405a",
     "staticCheckCalls": 24,
     "special": null
    },
@@ -369,7 +369,7 @@
     "file": "scripts/test-cross-dictionary.mjs",
     "category": "database",
     "bytes": 12783,
-    "sha256": "ab0f935e5c2c685818d94295504f3c5edb34303aea2e619415fa7f53d696383f",
+    "sha256": "23e4cc7755f0b4cb5c3d88b1a43b3c1367a54d43b7936593c3daaf4dd1c66ff2",
     "staticCheckCalls": 25,
     "special": null
    },
@@ -378,7 +378,7 @@
     "file": "scripts/test-dashboard.mjs",
     "category": "integration",
     "bytes": 7025,
-    "sha256": "58c7e13b6630b703ada55f88c8552909aab75fae67143cb07bae05bd667c6920",
+    "sha256": "072d4a4fe11f36527d275e8aaaf4dd08a76e0c1a85dcecd8d8d3929dd442e8a4",
     "staticCheckCalls": 16,
     "special": null
    },
@@ -387,7 +387,7 @@
     "file": "scripts/test-data-lineage.mjs",
     "category": "database",
     "bytes": 9919,
-    "sha256": "bee24b9cfcfc8b71baede96ad3622491aa3755c589f60bc4ea846354408701d2",
+    "sha256": "290a90decc09c77d5c681201c779951e722af6e916bd48ad7e179758b5be9f6e",
     "staticCheckCalls": 35,
     "special": null
    },
@@ -396,7 +396,7 @@
     "file": "scripts/test-data-quality.mjs",
     "category": "database",
     "bytes": 7863,
-    "sha256": "a62edd7c8d500ef91a6d9205016d425d68661d9b89774ae206e31a28f97da85f",
+    "sha256": "f82c051701389293b6567f6bf706bc02d6e92c34add3827653d05ab6570f8bae",
     "staticCheckCalls": 23,
     "special": null
    },
@@ -405,7 +405,7 @@
     "file": "scripts/test-data-repair.mjs",
     "category": "database",
     "bytes": 7506,
-    "sha256": "2659bc05719123dc3088ec8dea0382f973dc25f0f3c7f3a2c2c2f609da4c80e2",
+    "sha256": "0397bdf842275f5c9417099040fbb3e29feeb5e132739d45c43c6edf23f1b24a",
     "staticCheckCalls": 26,
     "special": null
    },
@@ -414,7 +414,7 @@
     "file": "scripts/test-derivation.mjs",
     "category": "unit",
     "bytes": 8326,
-    "sha256": "3d3c378428351d4d1fc518c1318f69bd894d5e8420110ad0a35d17a8c6b403aa",
+    "sha256": "2841851b0bb94539fc24546d30b0c46f099f88e7266e01ab27186ec35dabf77c",
     "staticCheckCalls": 32,
     "special": null
    },
@@ -423,7 +423,7 @@
     "file": "scripts/test-design-system.mjs",
     "category": "e2e",
     "bytes": 7950,
-    "sha256": "84ee656be263952ee8a47b6f77b3cfa057b5959c3a08fb151b8f1541c6f28cd1",
+    "sha256": "bddf230fb8aa24544930b7a34ce2202d1d71999c7d96d0e96e47226f22f032e3",
     "staticCheckCalls": 25,
     "special": null
    },
@@ -432,7 +432,7 @@
     "file": "scripts/test-diacritization.mjs",
     "category": "unit",
     "bytes": 7814,
-    "sha256": "a77b8941cda8a5767d583aff1e4e005761cbc18035329624c6ad78d282183d14",
+    "sha256": "439c12f0e8bd791c014015c5abd788d91b5300eab69928c9846e3c07b9317882",
     "staticCheckCalls": 28,
     "special": null
    },
@@ -441,7 +441,7 @@
     "file": "scripts/test-dictionary.mjs",
     "category": "database",
     "bytes": 7834,
-    "sha256": "5b865fe7bdc0d87811cc37fb6c3d46640ae217aea8a1bb53e02e9f7c56e1c493",
+    "sha256": "f51a2046021ac44025092a8eaf44898c0f372bd8bdc78c4c30323521e2d3d49b",
     "staticCheckCalls": 31,
     "special": null
    },
@@ -450,7 +450,7 @@
     "file": "scripts/test-documentation.mjs",
     "category": "integration",
     "bytes": 5272,
-    "sha256": "fb034eb142ad33f428dc02a044921c3a0dbda937084112dfc52472d0ae72ba7f",
+    "sha256": "14829d8a3413a90035b4885f61b0fd55a37963ace6fec49294c2907b5aaaa52f",
     "staticCheckCalls": 17,
     "special": null
    },
@@ -459,7 +459,7 @@
     "file": "scripts/test-evidence.mjs",
     "category": "database",
     "bytes": 20590,
-    "sha256": "172b8c393aff9f3dd3585295961f0059275cf725981baddc0835a0dec484c5b8",
+    "sha256": "02cf3d4b756ffff7f33555288c9c881bf84fe77c4aabfce45a7ae87c6e96a72e",
     "staticCheckCalls": 40,
     "special": null
    },
@@ -468,7 +468,7 @@
     "file": "scripts/test-evolution.mjs",
     "category": "database",
     "bytes": 8063,
-    "sha256": "824225b2c5c26305f8e7538be2e34fbe65e07689331322c54fb2ef7cd739e559",
+    "sha256": "b260717ee4144555d8a4d354ed51dc32d1c9c598a68c7b573f31deb0be4474cd",
     "staticCheckCalls": 33,
     "special": null
    },
@@ -477,7 +477,7 @@
     "file": "scripts/test-final-ai.mjs",
     "category": "integration",
     "bytes": 7179,
-    "sha256": "59e78f424ed2d30be6f9c912cec2a59935a0eb50f9c71f71e30c9c7b0aa21cb9",
+    "sha256": "67124c44eb7829efdb78d2ea4e4c36c78d0b7f8685002c6045843c8753af8cff",
     "staticCheckCalls": 27,
     "special": null
    },
@@ -486,7 +486,7 @@
     "file": "scripts/test-final-benchmark.mjs",
     "category": "performance",
     "bytes": 5892,
-    "sha256": "ab2eddcb0b5c0beb5fa99184014ae116133b1aa66b2be3d240a71b8bec33b223",
+    "sha256": "f32fbb8802a02259fa83503f3b0dc45068b596fec4e380ef91493c7667bff26d",
     "staticCheckCalls": 22,
     "special": null
    },
@@ -495,7 +495,7 @@
     "file": "scripts/test-final-code-audit.mjs",
     "category": "integration",
     "bytes": 5933,
-    "sha256": "01c19bb9c6b63ecd7e2361da22c3bf45b732d8c416200bdd5c8f5d271fbbd20a",
+    "sha256": "6efb50a5a345d1ef6cbffcbfa2244866b9e7b0158529f2bfb75de1b8c9a907b5",
     "staticCheckCalls": 19,
     "special": null
    },
@@ -504,7 +504,7 @@
     "file": "scripts/test-final-completeness.mjs",
     "category": "integration",
     "bytes": 5160,
-    "sha256": "cd042f5110fcf11aca73d61bfc6130ec3433f0d0efd646735a95ebe66df5a340",
+    "sha256": "bb03872134695ede00c6cba93c7e47cda68b326d31e2d35d9f6f6706a73b51f2",
     "staticCheckCalls": 21,
     "special": null
    },
@@ -513,7 +513,7 @@
     "file": "scripts/test-final-gap-analysis.mjs",
     "category": "integration",
     "bytes": 5223,
-    "sha256": "dc6265102d328ce472ca166c1004688da99deea63f125ca2a20e2f4d94256d6b",
+    "sha256": "4a61316e4aa477ba14ed634b8cbd997d8687f128c42ce0acd92dca4c5e32f7f3",
     "staticCheckCalls": 22,
     "special": null
    },
@@ -522,7 +522,7 @@
     "file": "scripts/test-final-gate.mjs",
     "category": "integration",
     "bytes": 3881,
-    "sha256": "c405818bb1ea08f9a0a6f375d6953d481d3e6b390d1e06722ee6cd5c90094bf6",
+    "sha256": "bf424de0c1662617ffd5dcac763a9ed843773709b2b19f15d30f08bb3e0d8381",
     "staticCheckCalls": 17,
     "special": null
    },
@@ -531,7 +531,7 @@
     "file": "scripts/test-final-performance.mjs",
     "category": "performance",
     "bytes": 8203,
-    "sha256": "c844b3e99c33398cb654b306bbff55527b6691390546c2c8fc26f643c71d6e40",
+    "sha256": "1958d3f23c1d8c2a5437c6c97225a3b5accb35e4d78f05cd712c70cf21c4ca18",
     "staticCheckCalls": 23,
     "special": null
    },
@@ -540,7 +540,7 @@
     "file": "scripts/test-final-rebuild.mjs",
     "category": "integration",
     "bytes": 4860,
-    "sha256": "aaffd82d28c54ccc46ca60986c630247ef20fc35f9ca5f98c2bc0cce6117e132",
+    "sha256": "cc72e259c1456d12c4823285ba2593f1125adbbc6401aa51bf3160d055084eb3",
     "staticCheckCalls": 18,
     "special": null
    },
@@ -549,7 +549,7 @@
     "file": "scripts/test-final-regression.mjs",
     "category": "integration",
     "bytes": 5998,
-    "sha256": "3d120c4f386a8dfb22b3b3d08df62e2bd2b644f32fde8d4721d4ae282e67c243",
+    "sha256": "c8b3bc5b7100db047d081a7b198a75afa872462ed8db277a58e0a16b1761e506",
     "staticCheckCalls": 22,
     "special": null
    },
@@ -558,7 +558,7 @@
     "file": "scripts/test-final-root-audit.mjs",
     "category": "integration",
     "bytes": 5441,
-    "sha256": "241e5e808baad72526f12c54b1fed6dc5ecb312ee2b1b8a7b5f6d31b0eb2ee33",
+    "sha256": "6715fb0fc46bbab4aee7c7a73e30d7ca121daff529d985cf97c723d19afa1dd6",
     "staticCheckCalls": 20,
     "special": null
    },
@@ -567,7 +567,7 @@
     "file": "scripts/test-final-scientific.mjs",
     "category": "integration",
     "bytes": 5337,
-    "sha256": "c5a933e04c2f817e4750bcd488e275cb7362afc15a7772b569153dcc4671cfbc",
+    "sha256": "b15d4d5b2e22847d65a3fc5e8a990560475285e8fa5c07c2b58ec1d81cd71196",
     "staticCheckCalls": 24,
     "special": null
    },
@@ -576,7 +576,7 @@
     "file": "scripts/test-final-security.mjs",
     "category": "security",
     "bytes": 7196,
-    "sha256": "5d6b06ac0ef7c166954b3c97ba298dca359efc9330aaa5a8cfe67a3bcc43fddc",
+    "sha256": "38a767fe4e7f3a7bab1178bc1bf60b5e0b85f7ca6400be32db93251e18963e3f",
     "staticCheckCalls": 18,
     "special": null
    },
@@ -585,7 +585,7 @@
     "file": "scripts/test-final-ux.mjs",
     "category": "accessibility",
     "bytes": 4758,
-    "sha256": "830bcfd1d3e3bcb379dd564ea17b740e31a1638ebeb8132ec53ed2c95b3eac5c",
+    "sha256": "bd4dbd9dab5c62e42e5dd15be2eed9d37b59f99f493e2f5f50b515b59a19fdc5",
     "staticCheckCalls": 26,
     "special": null
    },
@@ -603,7 +603,7 @@
     "file": "scripts/test-grounded-assistant.mjs",
     "category": "security",
     "bytes": 5041,
-    "sha256": "eaef326240293c7154d4f748315de28d6f6b2461de09bf6218e1afe3484107f3",
+    "sha256": "85f8613fb9f81f06eb10a4125491bb3c537a4b00f0d2d36e8f2efc6b27b83f8f",
     "staticCheckCalls": 21,
     "special": null
    },
@@ -612,7 +612,7 @@
     "file": "scripts/test-human-review.mjs",
     "category": "database",
     "bytes": 6495,
-    "sha256": "f43243371ff2f31b5d74f881b0794e17d851d6f89caba2d071cb998f47a2e037",
+    "sha256": "e147479692ada9a8e0a02fdbd917692ad3cfbc8faf53ffa8e962e4655f423b92",
     "staticCheckCalls": 33,
     "special": null
    },
@@ -621,7 +621,7 @@
     "file": "scripts/test-import.mjs",
     "category": "security",
     "bytes": 5906,
-    "sha256": "3fb2395868d927fc00031416f0c516b6e6854ee38b8fe2e720bd1bf914e02e09",
+    "sha256": "b8f8f57e0ddb1323ffb6a6f780037db1a37e179677ee0a84dd0d044adc0ac588",
     "staticCheckCalls": 20,
     "special": null
    },
@@ -630,7 +630,7 @@
     "file": "scripts/test-knowledge-graph.mjs",
     "category": "database",
     "bytes": 11914,
-    "sha256": "9867d2cb21c1e5a42dd5d5c5e8d4a8af7405c2b605ece180dd97bdb1a37612b1",
+    "sha256": "7c84827e00886b3d35f5132f275b6ade290b27188160872c510dd14cb29a34f4",
     "staticCheckCalls": 27,
     "special": null
    },
@@ -648,7 +648,7 @@
     "file": "scripts/test-missing-data.mjs",
     "category": "database",
     "bytes": 8045,
-    "sha256": "dcb4c0a31249281bdf56e2672b796804000c49323147ddd2a9b45dd2e92ec166",
+    "sha256": "996c2a29fe202849027ebddf267df8a64d6854f9e6aeab55c8473a6e1e13b637",
     "staticCheckCalls": 42,
     "special": null
    },
@@ -657,7 +657,7 @@
     "file": "scripts/test-mobile.mjs",
     "category": "accessibility",
     "bytes": 7787,
-    "sha256": "4b57cbe50043886a15932235de3731a041ac930da9f657471b412748c9a89ce1",
+    "sha256": "bc949f6cf2a345d9c7ae572ad93156e8cf0f4815a2c5d0ed5e2195911febdb0c",
     "staticCheckCalls": 40,
     "special": null
    },
@@ -675,7 +675,7 @@
     "file": "scripts/test-nlp.mjs",
     "category": "unit",
     "bytes": 4353,
-    "sha256": "f4a4c7a52aea660e6db3b8c079ed7cc1fea27b78a9b3731225884a5af4c9a21f",
+    "sha256": "9b4f4d6d0e6a75dd5a60beb734e33bd4b2a83ec1175c6718654e9a4130365eef",
     "staticCheckCalls": 22,
     "special": null
    },
@@ -684,7 +684,7 @@
     "file": "scripts/test-offline.mjs",
     "category": "integration",
     "bytes": 5763,
-    "sha256": "4f36cc266cef29cfa603ca355cefcce773db0d903bb80419c90152b6f8d5243f",
+    "sha256": "a2c93b12feda5c0ef32da15ccd589c9b0daccaa6bc3d76da2a156703cd7c3585",
     "staticCheckCalls": 22,
     "special": null
    },
@@ -693,7 +693,7 @@
     "file": "scripts/test-patterns.mjs",
     "category": "unit",
     "bytes": 9549,
-    "sha256": "2bd1155d027c26fafec95a6c2896e148b8a85a5f3dc13a3c420b169b3e3a333e",
+    "sha256": "5f5a8057cb1467797ad51769c8a7853672d25c400b61d597ebdcbadcb3a2746d",
     "staticCheckCalls": 44,
     "special": null
    },
@@ -702,7 +702,7 @@
     "file": "scripts/test-performance.mjs",
     "category": "performance",
     "bytes": 5343,
-    "sha256": "829ecc3a336f394d65ca52f5cff9e36d6f30de7db2a1d18442a131fa6a54e2c0",
+    "sha256": "f9a8fb4b62daeaaea9032da5e9cc443b029f148130e859fe9b86f507a776d056",
     "staticCheckCalls": 20,
     "special": null
    },
@@ -711,7 +711,7 @@
     "file": "scripts/test-query-builder.mjs",
     "category": "search",
     "bytes": 10523,
-    "sha256": "0d69ece111d385eb87da339a6bf440b6d08db34187523d3aad18dbf9ca23d963",
+    "sha256": "b218484a5f9f1d33dfa635180a38871953a6f90fdef4f312632a38e7c421c967",
     "staticCheckCalls": 21,
     "special": null
    },
@@ -720,7 +720,7 @@
     "file": "scripts/test-quoted-meanings.mjs",
     "category": "database",
     "bytes": 21677,
-    "sha256": "0192ed4f8e98ca9fd44482743ef2a4c269ebd1fa516ffe8f029ec64b6d375234",
+    "sha256": "30b8bbed3d38e62a079f46b1f9ea5ec6468b2dab27a6946b7df54b28c77bb90b",
     "staticCheckCalls": 34,
     "special": null
    },
@@ -729,7 +729,7 @@
     "file": "scripts/test-regression.mjs",
     "category": "integration",
     "bytes": 4781,
-    "sha256": "3a058f21e8545a6c56d756170486860b19cffe94ffc312d0f0bd941231ab8634",
+    "sha256": "a0fce5d81650ca60f47b8faa9790ebc7a53a4a0805f57c6c9115e78bf59938bb",
     "staticCheckCalls": 15,
     "special": null
    },
@@ -738,7 +738,7 @@
     "file": "scripts/test-research-workspace.mjs",
     "category": "integration",
     "bytes": 10190,
-    "sha256": "96d18f110424f197240fbc569ca78f8f82fb05b80e287acb5c0a032fdb1b3fcf",
+    "sha256": "fc5ebbc0514ab70cc6d80f325d148173209ff739afc67771432d02124fe5e967",
     "staticCheckCalls": 34,
     "special": null
    },
@@ -747,7 +747,7 @@
     "file": "scripts/test-root-completeness.mjs",
     "category": "database",
     "bytes": 7217,
-    "sha256": "4dcf9695bf64af64dd51580c177c387037e9d150e228f42d3ad5c334bf1765f4",
+    "sha256": "2bdd62c32a8e5b7182ab256db5598079bc9fc19956a89fb3a39f1249a3687077",
     "staticCheckCalls": 23,
     "special": null
    },
@@ -756,7 +756,7 @@
     "file": "scripts/test-root-finder.mjs",
     "category": "search",
     "bytes": 8521,
-    "sha256": "d3a87772aa99c25c5590879db38cbf3d688cfa008cf8c3677d44edf5d50d9b71",
+    "sha256": "26adeed842d1149e5575b54fedf457d32505cf06c3a57576f03306f2bf78cb01",
     "staticCheckCalls": 32,
     "special": null
    },
@@ -765,7 +765,7 @@
     "file": "scripts/test-rtl.mjs",
     "category": "accessibility",
     "bytes": 10919,
-    "sha256": "413496e5e52380519f6a85fe278e06ba1a0a606f18494eeb1eccb313f068fd9b",
+    "sha256": "bf273ac5d6b7aa1734a933286212918a04d10a655a11415decf296fe0a57deb7",
     "staticCheckCalls": 33,
     "special": null
    },
@@ -774,7 +774,7 @@
     "file": "scripts/test-scalability.mjs",
     "category": "performance",
     "bytes": 4973,
-    "sha256": "72a69f1ae233786493c0b9154eeb0136856e8a6767c0b89c5e936d75405bcb0e",
+    "sha256": "e7c9031c0fd2c476f1b560022386407a0be0204773c63fa0607c9e474ef8cf6b",
     "staticCheckCalls": 17,
     "special": null
    },
@@ -783,7 +783,7 @@
     "file": "scripts/test-security.mjs",
     "category": "security",
     "bytes": 4044,
-    "sha256": "eee708b2b7f6f519af5cf296196ae53cee15cfc55efec00853dbc6b5bfdf0968",
+    "sha256": "1bd111fa51aadcffe54657761ac1b2be49978cacb287fc1c8f2e9ab3b1b02fc6",
     "staticCheckCalls": 26,
     "special": null
    },
@@ -792,7 +792,7 @@
     "file": "scripts/test-semantic.mjs",
     "category": "database",
     "bytes": 7451,
-    "sha256": "86a9622b1c12483774136d5b68c788565c59324269f5fa61509a0aae177c4d91",
+    "sha256": "21521d036544e666a93a684ac72e6d17dd4ec9d202dd9fe75413b43c211f47c5",
     "staticCheckCalls": 36,
     "special": null
    },
@@ -801,7 +801,7 @@
     "file": "scripts/test-sentence-analyzer.mjs",
     "category": "search",
     "bytes": 7734,
-    "sha256": "6a5f9c347e709b3bcf919e6a019d237e626be9f328a57726d1e88731e9159650",
+    "sha256": "98724f688374e48125030855ae37f46783ef7d9565bc9d6e1d1ca5029f753cdf",
     "staticCheckCalls": 29,
     "special": null
    },
@@ -819,7 +819,7 @@
     "file": "scripts/test-syntax.mjs",
     "category": "unit",
     "bytes": 7700,
-    "sha256": "cc3ef9e923b350f2eab06fb68ab4613b2d6808574af80d99eaf086129d9c2d61",
+    "sha256": "2c289f63819c2296a99cea173092d657ecc158f906ee61d64a2bb574d6bec63e",
     "staticCheckCalls": 20,
     "special": null
    },
@@ -828,7 +828,7 @@
     "file": "scripts/test-system-test.mjs",
     "category": "e2e",
     "bytes": 4515,
-    "sha256": "543e3bcd81c33420987d80e64220b173e2cf0effa65584f852d191f5fe17dcfd",
+    "sha256": "5142776127d4d3a1c1a71164f9fb2e12d7de45c115c2ce67adab59a9f3efbb5c",
     "staticCheckCalls": 16,
     "special": null
    },
@@ -837,7 +837,7 @@
     "file": "scripts/test-ux-ui.mjs",
     "category": "e2e",
     "bytes": 7975,
-    "sha256": "80a41b8f8e8b03d427eec41581800763e5d339c76c35bf7463bc83a4f08caf19",
+    "sha256": "9d4f13e776bed956ffa40f67fe0a2a358acde9efe43f4fece46208f0479b93a7",
     "staticCheckCalls": 40,
     "special": null
    },
@@ -846,7 +846,7 @@
     "file": "scripts/test-verification.mjs",
     "category": "database",
     "bytes": 7348,
-    "sha256": "04491fec74530252c36d2b55e23547f24fab5b014925c0e0e458ad8d1f44a448",
+    "sha256": "13fa470d6ec1c0d550025fabecaee4b556cf7dbbc1f34c77ac117257404ed1ed",
     "staticCheckCalls": 16,
     "special": null
    },
@@ -855,7 +855,7 @@
     "file": "scripts/test-versioned-data.mjs",
     "category": "database",
     "bytes": 10218,
-    "sha256": "05abb07c1f296fa5c172bc20535734a0e0bd7f41cc056c89352deac9a3606539",
+    "sha256": "c37c6a6bba78a1da6fa40d7869909ba42430661942808372d8b4abfec3115872",
     "staticCheckCalls": 38,
     "special": null
    },
@@ -873,7 +873,7 @@
     "file": "scripts/test-word-finder.mjs",
     "category": "search",
     "bytes": 9823,
-    "sha256": "98a48853161a05ef5f013a27735d2e30f814ddb5b9cb3b3dca1b3a6e6ef1b5c1",
+    "sha256": "0d447e16d800cd74d49b97c2a9b29732e8703c35f30a426dd54e5a642b7aba9c",
     "staticCheckCalls": 23,
     "special": null
    },
@@ -891,7 +891,7 @@
     "file": "scripts/test-zero-result.mjs",
     "category": "search",
     "bytes": 8835,
-    "sha256": "13722944334ef9886c722b26e6bc3a15113c0c1d5272d404fde93ab61d431526",
+    "sha256": "c7c8d2e57355bbffb10d8b81488309a06ec88201002ee457be928a3aa2b6f900",
     "staticCheckCalls": 26,
     "special": null
    }
