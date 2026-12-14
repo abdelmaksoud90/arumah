@@ -3,7 +3,7 @@
   "phase": 51,
   "name": "Design System",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T16:19:29.577Z",
+  "builtAt": "2026-12-14T19:22:15.450Z",
   "declaration": "نظام تصميم موحد: رموز لون وخط ومسافة ونصف قطر وظل مستخرجة حرفيًا من CSS القائم، واستُبدلت بها القيم المطابقة تمامًا في مواضعها (528 استبدالًا) فالقيمة المحسوبة كما هي؛ الوضع الداكن له قيمة لكل رمز لون، وسجل المكونات مشتق من أصناف CSS نفسها ولا يُجلب في الرئيسية.",
   "method": "بناء حتمي من index.html: تحليل كتلتي :root الفاتحة والداكنة وعدّ استعمال كل رمز، وفحص غياب أي متغير غير معرّف وغياب أي قيمة صلبة مستهدفة خارج التعريفات، وجرد أصناف المكونات (بطاقات وأزرار ونماذج وجداول وتنبيهات وتحميل وفراغ وأخطاء) بقواعد تسمية معلنة؛ أي اختلاف يوقف البناء.",
   "publishState": {
@@ -18,13 +18,13 @@
    "tokens": 56,
    "colorTokens": 21,
    "darkParity": 21,
-   "tokenUses": 1081,
+   "tokenUses": 1091,
    "undefinedVars": 0,
    "hardcodedHexOutsideTokens": 0,
-   "cssClasses": 386,
+   "cssClasses": 389,
    "componentGroups": 12,
    "componentClasses": 89,
-   "homepageBytes": 1696166,
+   "homepageBytes": 1699813,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
@@ -132,7 +132,7 @@
     "group": "color",
     "light": "#776452",
     "dark": "#b3a08a",
-    "uses": 80
+    "uses": 81
    },
    "--line": {
     "group": "color",
@@ -156,7 +156,7 @@
     "group": "color",
     "light": "#3e2716",
     "dark": "#ecd3ac",
-    "uses": 55
+    "uses": 58
    },
    "--brown-soft": {
     "group": "color",
@@ -174,7 +174,7 @@
     "group": "color",
     "light": "#fff8ee",
     "dark": "#241708",
-    "uses": 13
+    "uses": 14
    },
    "--success-bg": {
     "group": "color",
@@ -270,7 +270,7 @@
     "group": "typography",
     "light": "16px",
     "dark": null,
-    "uses": 20
+    "uses": 21
    },
    "--text-lg": {
     "group": "typography",
@@ -348,7 +348,7 @@
     "group": "typography",
     "light": "800",
     "dark": null,
-    "uses": 4
+    "uses": 7
    },
    "--space-1": {
     "group": "spacing",
@@ -432,7 +432,7 @@
     "group": "radius",
     "light": "999px",
     "dark": null,
-    "uses": 29
+    "uses": 30
    }
   },
   "targetedLiterals": {
@@ -575,8 +575,8 @@
    "ktbVerses": 279,
    "elmVerses": 728,
    "coveragePct": 98.53,
-   "meanings": 517,
-   "senses": 607,
+   "meanings": 9016,
+   "senses": 9106,
    "evidence": 82427,
    "patterns": 41,
    "gold": {
@@ -591,7 +591,7 @@
    "roots": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39",
    "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
    "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
-   "meanings": "c5fd83e4c06582490edad4fa2f44a1c1b88f505a7fb140f7325c6bb58a678adc"
+   "meanings": "6ce67af0d33c95b6d35c0e51ec539cbd0a291844cb10cb8c0416eb038ddf4aa8"
   },
   "limitations": [
    "التحقق البصري الفعلي على هاتف المستخدم؛ لا متصفح رسومي متاح هنا، فالدليل بنيوي: قيمة كل رمز تساوي حرفيًا القيمة التي حلّ محلها.",
