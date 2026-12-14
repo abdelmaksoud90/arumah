@@ -3,7 +3,7 @@
   "phase": 37,
   "name": "ROOT COMPLETENESS",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T01:38:37.413Z",
+  "builtAt": "2026-12-14T14:42:29.569Z",
   "declaration": "درجة اكتمال حقيقية لكل جذر من طبقات مسجلة فقط: عشرة أبعاد ×10، كل بعد بعدّ مسجل وقاعدة معلنة، والنقص فجوة في قائمة أولويات — لا جذر ولا معنى مخترع.",
   "method": "الهوية والمصدر والمعاني والكلمات والأوزان والصرف والشواهد والعلاقات والتاريخ والسياق، من جذور/معاجم/دلالة/مشتقات/أوزان/أدلة/تطور/مصحف مسجلة؛ الدرجة مجموع الأبعاد وشرحها عدّ كل بعد وقاعدته.",
   "coverageStandard": {
@@ -17,8 +17,8 @@
    "quranSourceRoots": 1642,
    "quranByRoot": 1624,
    "quranCountRoots": 1625,
-   "complete4": 317,
-   "meanings": 317,
+   "complete4": 417,
+   "meanings": 417,
    "lexiconRoots": 9269,
    "derivativeRoots": 1619,
    "derivativeLemmas": 4253,
@@ -134,21 +134,21 @@
     "label": "مكتمل نسبيًا",
     "min": 75,
     "max": 100,
-    "roots": 326
+    "roots": 389
    },
    {
     "id": "advanced",
     "label": "متقدم",
     "min": 60,
     "max": 74,
-    "roots": 626
+    "roots": 564
    },
    {
     "id": "medium",
     "label": "متوسط",
     "min": 45,
     "max": 59,
-    "roots": 665
+    "roots": 664
    },
    {
     "id": "basic",
@@ -183,8 +183,8 @@
    {
     "id": "meanings",
     "label": "المعاني",
-    "average": 0.24,
-    "zero": 8964,
+    "average": 0.32,
+    "zero": 8864,
     "full": 10
    },
    {
@@ -218,14 +218,14 @@
    {
     "id": "relations",
     "label": "العلاقات",
-    "average": 0.38,
-    "zero": 8783,
-    "full": 175
+    "average": 0.41,
+    "zero": 8752,
+    "full": 213
    },
    {
     "id": "history",
     "label": "التاريخ",
-    "average": 6.87,
+    "average": 6.88,
     "zero": 12,
     "full": 10
    },
@@ -237,7 +237,7 @@
     "full": 103
    }
   ],
-  "averageScore": 37.24,
+  "averageScore": 37.36,
   "maxScore": 96,
   "minScore": 14,
   "gapCategories": [
@@ -249,12 +249,12 @@
    {
     "id": "no-meaning",
     "label": "بلا معنى/حس مسجل",
-    "roots": 8964
+    "roots": 8864
    },
    {
     "id": "quran-no-meaning",
     "label": "قرآني بلا معنى مسجل",
-    "roots": 1307
+    "roots": 1207
    },
    {
     "id": "no-derivatives",
@@ -269,7 +269,7 @@
    {
     "id": "no-relations",
     "label": "بلا علاقات/حقول مسجلة",
-    "roots": 8783
+    "roots": 8752
    },
    {
     "id": "no-quran-context",
@@ -526,297 +526,6 @@
    {
     "priority": 2,
     "category": "quran-no-meaning",
-    "root": "أ-ب-د",
-    "score": 55,
-    "tier": "medium",
-    "quranCount": 28,
-    "missing": [
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "العلاقات"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "ث-ق-ل",
-    "score": 78,
-    "tier": "complete",
-    "quranCount": 28,
-    "missing": [
-     "المعاني"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "ث-و-ب",
-    "score": 80,
-    "tier": "complete",
-    "quranCount": 28,
-    "missing": [
-     "المعاني"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "ح-و-ط",
-    "score": 70,
-    "tier": "advanced",
-    "quranCount": 28,
-    "missing": [
-     "المعاني",
-     "العلاقات"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "خ-ل-و",
-    "score": 65,
-    "tier": "advanced",
-    "quranCount": 28,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "العلاقات"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "ر-ج-و",
-    "score": 70,
-    "tier": "advanced",
-    "quranCount": 28,
-    "missing": [
-     "المصدر",
-     "المعاني"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "س-ب-ع",
-    "score": 67,
-    "tier": "advanced",
-    "quranCount": 28,
-    "missing": [
-     "المعاني",
-     "العلاقات"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "ش-ق-ق",
-    "score": 70,
-    "tier": "advanced",
-    "quranCount": 28,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "العلاقات"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "ع-د-ل",
-    "score": 67,
-    "tier": "advanced",
-    "quranCount": 28,
-    "missing": [
-     "المعاني",
-     "الكلمات"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "ن-ش-أ",
-    "score": 72,
-    "tier": "advanced",
-    "quranCount": 28,
-    "missing": [
-     "المعاني",
-     "العلاقات"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "ي-ق-ن",
-    "score": 76,
-    "tier": "complete",
-    "quranCount": 28,
-    "missing": [
-     "المعاني"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "ب-و-ب",
-    "score": 60,
-    "tier": "advanced",
-    "quranCount": 27,
-    "missing": [
-     "المعاني",
-     "الكلمات",
-     "العلاقات"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "س-ي-ر",
-    "score": 67,
-    "tier": "advanced",
-    "quranCount": 27,
-    "missing": [
-     "المعاني",
-     "العلاقات"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "ش-ج-ر",
-    "score": 67,
-    "tier": "advanced",
-    "quranCount": 27,
-    "missing": [
-     "المعاني",
-     "العلاقات"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "ع-ج-ب",
-    "score": 71,
-    "tier": "advanced",
-    "quranCount": 27,
-    "missing": [
-     "المعاني",
-     "العلاقات"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "ع-ش-ر",
-    "score": 74,
-    "tier": "advanced",
-    "quranCount": 27,
-    "missing": [
-     "المعاني",
-     "العلاقات"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "غ-ر-ر",
-    "score": 63,
-    "tier": "advanced",
-    "quranCount": 27,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "العلاقات"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "ق-م-ر",
-    "score": 60,
-    "tier": "advanced",
-    "quranCount": 27,
-    "missing": [
-     "المعاني",
-     "الكلمات",
-     "العلاقات"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "م-س-ك",
-    "score": 74,
-    "tier": "advanced",
-    "quranCount": 27,
-    "missing": [
-     "المعاني",
-     "العلاقات"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "م-ن-ن",
-    "score": 71,
-    "tier": "advanced",
-    "quranCount": 27,
-    "missing": [
-     "المصدر",
-     "المعاني"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "و-ز-ر",
-    "score": 70,
-    "tier": "advanced",
-    "quranCount": 27,
-    "missing": [
-     "المعاني",
-     "العلاقات"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "ج-ح-م",
-    "score": 61,
-    "tier": "advanced",
-    "quranCount": 26,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
     "root": "خ-ز-و",
     "score": 69,
     "tier": "advanced",
@@ -830,22 +539,78 @@
    {
     "priority": 2,
     "category": "quran-no-meaning",
-    "root": "ع-ج-ز",
-    "score": 79,
-    "tier": "complete",
-    "quranCount": 26,
+    "root": "م-ن-ي",
+    "score": 69,
+    "tier": "advanced",
+    "quranCount": 21,
     "missing": [
-     "المعاني"
+     "المعاني",
+     "العلاقات"
     ],
     "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
    },
    {
     "priority": 2,
     "category": "quran-no-meaning",
-    "root": "ن-ب-ت",
+    "root": "ن-ش-ر",
+    "score": 73,
+    "tier": "advanced",
+    "quranCount": 21,
+    "missing": [
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "ح-ص-ن",
+    "score": 71,
+    "tier": "advanced",
+    "quranCount": 18,
+    "missing": [
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "خ-ص-م",
+    "score": 73,
+    "tier": "advanced",
+    "quranCount": 18,
+    "missing": [
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "د-ب-ب",
+    "score": 51,
+    "tier": "medium",
+    "quranCount": 18,
+    "missing": [
+     "المصدر",
+     "المعاني",
+     "الكلمات",
+     "الأوزان",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "ر-أ-س",
     "score": 60,
     "tier": "advanced",
-    "quranCount": 26,
+    "quranCount": 18,
     "missing": [
      "المعاني",
      "الكلمات",
@@ -856,58 +621,63 @@
    {
     "priority": 2,
     "category": "quran-no-meaning",
-    "root": "ه-و-ن",
-    "score": 78,
-    "tier": "complete",
-    "quranCount": 26,
-    "missing": [
-     "المعاني"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "و-ض-ع",
-    "score": 76,
-    "tier": "complete",
-    "quranCount": 26,
-    "missing": [
-     "المعاني"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "ب-س-ط",
-    "score": 79,
-    "tier": "complete",
-    "quranCount": 25,
-    "missing": [
-     "المعاني"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "ب-ط-ن",
-    "score": 76,
-    "tier": "complete",
-    "quranCount": 25,
-    "missing": [
-     "المعاني"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "ح-د-د",
-    "score": 67,
+    "root": "ف-ر-ض",
+    "score": 70,
     "tier": "advanced",
-    "quranCount": 25,
+    "quranCount": 18,
+    "missing": [
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "ف-ك-ر",
+    "score": 62,
+    "tier": "advanced",
+    "quranCount": 18,
+    "missing": [
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "ل-د-ن",
+    "score": 60,
+    "tier": "advanced",
+    "quranCount": 18,
+    "missing": [
+     "المعاني",
+     "الكلمات",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "م-ك-ن",
+    "score": 69,
+    "tier": "advanced",
+    "quranCount": 18,
+    "missing": [
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "م-ل-ل",
+    "score": 63,
+    "tier": "advanced",
+    "quranCount": 18,
     "missing": [
      "المصدر",
      "المعاني",
@@ -918,10 +688,153 @@
    {
     "priority": 2,
     "category": "quran-no-meaning",
-    "root": "ح-ض-ر",
-    "score": 80,
-    "tier": "complete",
-    "quranCount": 25,
+    "root": "ن-ف-ر",
+    "score": 70,
+    "tier": "advanced",
+    "quranCount": 18,
+    "missing": [
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "ن-و-ب",
+    "score": 67,
+    "tier": "advanced",
+    "quranCount": 18,
+    "missing": [
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "أ-و-ب",
+    "score": 70,
+    "tier": "advanced",
+    "quranCount": 17,
+    "missing": [
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "ب-و-أ",
+    "score": 70,
+    "tier": "advanced",
+    "quranCount": 17,
+    "missing": [
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "خ-ش-ع",
+    "score": 69,
+    "tier": "advanced",
+    "quranCount": 17,
+    "missing": [
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "خ-ف-ف",
+    "score": 74,
+    "tier": "advanced",
+    "quranCount": 17,
+    "missing": [
+     "المصدر",
+     "المعاني"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "ر-ب-ص",
+    "score": 65,
+    "tier": "advanced",
+    "quranCount": 17,
+    "missing": [
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "ز-ع-م",
+    "score": 67,
+    "tier": "advanced",
+    "quranCount": 17,
+    "missing": [
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "س-و-ر",
+    "score": 71,
+    "tier": "advanced",
+    "quranCount": 17,
+    "missing": [
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "س-و-ق",
+    "score": 72,
+    "tier": "advanced",
+    "quranCount": 17,
+    "missing": [
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "ش-ر-ق",
+    "score": 69,
+    "tier": "advanced",
+    "quranCount": 17,
+    "missing": [
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "ص-ف-و",
+    "score": 74,
+    "tier": "advanced",
+    "quranCount": 17,
     "missing": [
      "المعاني"
     ],
@@ -930,10 +843,48 @@
    {
     "priority": 2,
     "category": "quran-no-meaning",
-    "root": "ح-و-ل",
+    "root": "ع-و-ذ",
+    "score": 69,
+    "tier": "advanced",
+    "quranCount": 17,
+    "missing": [
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "م-د-ن",
+    "score": 65,
+    "tier": "advanced",
+    "quranCount": 17,
+    "missing": [
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "م-ن-ع",
+    "score": 80,
+    "tier": "complete",
+    "quranCount": 17,
+    "missing": [
+     "المعاني"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "ن-ق-م",
     "score": 70,
     "tier": "advanced",
-    "quranCount": 25,
+    "quranCount": 17,
     "missing": [
      "المعاني",
      "العلاقات"
@@ -943,10 +894,10 @@
    {
     "priority": 2,
     "category": "quran-no-meaning",
-    "root": "س-ق-ي",
-    "score": 72,
+    "root": "ج-ه-ر",
+    "score": 70,
     "tier": "advanced",
-    "quranCount": 25,
+    "quranCount": 16,
     "missing": [
      "المعاني",
      "العلاقات"
@@ -956,23 +907,115 @@
    {
     "priority": 2,
     "category": "quran-no-meaning",
-    "root": "ش-ر-ي",
-    "score": 62,
+    "root": "ح-ب-ط",
+    "score": 64,
     "tier": "advanced",
-    "quranCount": 25,
+    "quranCount": 16,
     "missing": [
      "المعاني",
-     "الأوزان"
+     "العلاقات"
     ],
     "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
    },
    {
     "priority": 2,
     "category": "quran-no-meaning",
-    "root": "ف-ل-ك",
+    "root": "خ-ب-ث",
+    "score": 74,
+    "tier": "advanced",
+    "quranCount": 16,
+    "missing": [
+     "المعاني"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "خ-و-ن",
+    "score": 74,
+    "tier": "advanced",
+    "quranCount": 16,
+    "missing": [
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "س-ط-ر",
+    "score": 71,
+    "tier": "advanced",
+    "quranCount": 16,
+    "missing": [
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "ع-ت-د",
+    "score": 65,
+    "tier": "advanced",
+    "quranCount": 16,
+    "missing": [
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "ع-ل-ن",
+    "score": 65,
+    "tier": "advanced",
+    "quranCount": 16,
+    "missing": [
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "غ-د-و",
+    "score": 65,
+    "tier": "advanced",
+    "quranCount": 16,
+    "missing": [
+     "المصدر",
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "غ-ل-ل",
+    "score": 63,
+    "tier": "advanced",
+    "quranCount": 16,
+    "missing": [
+     "المصدر",
+     "المعاني",
+     "العلاقات"
+    ],
+    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
+   },
+   {
+    "priority": 2,
+    "category": "quran-no-meaning",
+    "root": "ف-أ-د",
     "score": 60,
     "tier": "advanced",
-    "quranCount": 25,
+    "quranCount": 16,
     "missing": [
      "المعاني",
      "الكلمات",
@@ -983,37 +1026,10 @@
    {
     "priority": 2,
     "category": "quran-no-meaning",
-    "root": "ق-س-ط",
-    "score": 73,
-    "tier": "advanced",
-    "quranCount": 25,
-    "missing": [
-     "المعاني",
-     "العلاقات"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "ل-س-ن",
-    "score": 60,
-    "tier": "advanced",
-    "quranCount": 25,
-    "missing": [
-     "المعاني",
-     "الكلمات",
-     "العلاقات"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "و-ع-ظ",
+    "root": "ك-ي-ل",
     "score": 70,
     "tier": "advanced",
-    "quranCount": 25,
+    "quranCount": 16,
     "missing": [
      "المعاني",
      "العلاقات"
@@ -1023,26 +1039,14 @@
    {
     "priority": 2,
     "category": "quran-no-meaning",
-    "root": "و-ه-ب",
-    "score": 67,
-    "tier": "advanced",
-    "quranCount": 25,
+    "root": "ل-ب-ب",
+    "score": 56,
+    "tier": "medium",
+    "quranCount": 16,
     "missing": [
+     "المصدر",
      "المعاني",
-     "العلاقات"
-    ],
-    "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
-   },
-   {
-    "priority": 2,
-    "category": "quran-no-meaning",
-    "root": "أ-ذ-ي",
-    "score": 60,
-    "tier": "advanced",
-    "quranCount": 24,
-    "missing": [
-     "المعاني",
-     "الأوزان",
+     "الكلمات",
      "العلاقات"
     ],
     "reason": "جذر قرآني متكرر بلا معنى مسجل — الأولوية بعدّ الورود المسجل"
@@ -1650,71 +1654,71 @@
     "letter": "أ",
     "file": "أ.json",
     "roots": 281,
-    "bytes": 20739,
-    "sha256": "18dbfa9e9085ab82ca48da1b4c9e2a54f9a54f211a9f368ad821f81438768190"
+    "bytes": 20745,
+    "sha256": "1b8f8fa2b5e62e151993efe9176765deb83c3bd93c8e17f33ecd03371684bf58"
    },
    {
     "letter": "ب",
     "file": "ب.json",
     "roots": 473,
-    "bytes": 34985,
-    "sha256": "608aae5a2ed81560ea5e01c0ba2f67e84aa74609ef3b15b632c82dcdcfabfb4c"
+    "bytes": 34987,
+    "sha256": "4f1cfeb044faf39dbef2f93d3f34bc2846a5719500f81f4355523de7b6641dbb"
    },
    {
     "letter": "ت",
     "file": "ت.json",
     "roots": 191,
-    "bytes": 14034,
-    "sha256": "0265a2a0ca8290b28f9ea5b7e8d621d2c7071eb6fcd80b1bdd249957b109e193"
+    "bytes": 14036,
+    "sha256": "c30ee4cd791e1592715a7903dfc38dd63e5c1436e4d1635119332efeadb95cb1"
    },
    {
     "letter": "ث",
     "file": "ث.json",
     "roots": 153,
-    "bytes": 11224,
-    "sha256": "66fdc770a411dfcc7d5bf1023beab3413470bf6d145c239aa464623916a093d2"
+    "bytes": 11230,
+    "sha256": "5e69f50859a1966bd46321c060a47f09d26ab8bd5b07567bc4e8c72141ee18e3"
    },
    {
     "letter": "ج",
     "file": "ج.json",
     "roots": 439,
-    "bytes": 32580,
-    "sha256": "029e3a0bd8979c519a6c20ed8549f68196bfcded433c89e2c9aa8a9b168a7e08"
+    "bytes": 32582,
+    "sha256": "4bc9d733bfee76d8b8049247c6e45e27870be84a419c2122e28732330105aabe"
    },
    {
     "letter": "ح",
     "file": "ح.json",
     "roots": 461,
-    "bytes": 34327,
-    "sha256": "9c9631b8b93a2c7f05fad9ee5a5ac6cbb14d418fd417013b566cfa9156b8c3c6"
+    "bytes": 34335,
+    "sha256": "b5786debf6e4ca0ab1a083c743b274ec2d93a69112d8d31e3b54e9e9658ea288"
    },
    {
     "letter": "خ",
     "file": "خ.json",
     "roots": 399,
-    "bytes": 29731,
-    "sha256": "d4c95c3b99404d5559a4e64a98bc5475411444a6af26b0aa68eec032807ecc4a"
+    "bytes": 29733,
+    "sha256": "d1db438276cf03219820ed6b9c91dcd2a0b9878fe28a368fa7911ea66b3bca7f"
    },
    {
     "letter": "د",
     "file": "د.json",
     "roots": 450,
     "bytes": 33256,
-    "sha256": "0912e4138cdaecb0193554d0ab914d4e0085ba6b506d6c9ab991a4fb830cfbed"
+    "sha256": "1f61e55da48cbda36367e7cc5b99cf8903f17fb91a9071b23b5bb2c4be682754"
    },
    {
     "letter": "ذ",
     "file": "ذ.json",
     "roots": 125,
     "bytes": 9198,
-    "sha256": "6f3d5199aee32fbf088c169d5eb517ccfbf5fda4d03ca8907febb58dd04e482d"
+    "sha256": "a386df5ea3ab7861529fe871131af9a644c89384bbbf614af1c6e02528b2ec75"
    },
    {
     "letter": "ر",
     "file": "ر.json",
     "roots": 373,
-    "bytes": 27250,
-    "sha256": "85be3ca9a716a9840b80f19c8997f9a7a9d8b4a44d425ea1a93356a23527fd14"
+    "bytes": 27252,
+    "sha256": "230b9d66a0dfa2d3a4e5b963fcb080efbe339dc6b19bf14f3c7fbee869e39f54"
    },
    {
     "letter": "ز",
@@ -1727,22 +1731,22 @@
     "letter": "س",
     "file": "س.json",
     "roots": 439,
-    "bytes": 32720,
-    "sha256": "118f0a897f8651db33906dddbaf584cc1324cc0751d1163a9065d3765afa0953"
+    "bytes": 32726,
+    "sha256": "ab07e4a2eb57bf457aff2e835efb19215aa5fd5dc4ddc5632bd77e68f3e2a589"
    },
    {
     "letter": "ش",
     "file": "ش.json",
     "roots": 417,
-    "bytes": 30766,
-    "sha256": "fd97156f06cd4810503a1cf25a80555c38621643b600a19da0c3db0502adc7c7"
+    "bytes": 30769,
+    "sha256": "c1da4296007c5e2959cd4720c2a7b5ab1cd80262a1522add6877b9d336f0d3ea"
    },
    {
     "letter": "ص",
     "file": "ص.json",
     "roots": 264,
     "bytes": 19619,
-    "sha256": "bb711117c439ad8942ec4ef55f1525fac486a9eaff251aef4f309648e62f71a2"
+    "sha256": "05989d607915f673fbff704100c45a05503089d172448e7bed8434ded014f772"
    },
    {
     "letter": "ض",
@@ -1755,8 +1759,8 @@
     "letter": "ط",
     "file": "ط.json",
     "roots": 249,
-    "bytes": 18425,
-    "sha256": "09565499a759e7ff120ff3fea617182bae83a8a1034cd4be8ce2efc15902e248"
+    "bytes": 18427,
+    "sha256": "b9da59511ecad873c5849d1a7be55b395d1b137a948af4ffcc736b0e6a21890d"
    },
    {
     "letter": "ظ",
@@ -1769,89 +1773,89 @@
     "letter": "ع",
     "file": "ع.json",
     "roots": 601,
-    "bytes": 44732,
-    "sha256": "2825b282f7e0963d255739579e040650dd8394f80adbf446773ea24d375b606e"
+    "bytes": 44736,
+    "sha256": "7304cd401841c20bcdda13d0dfaa441a075d9b45524292845ec3d07911eff1a9"
    },
    {
     "letter": "غ",
     "file": "غ.json",
     "roots": 224,
-    "bytes": 16511,
-    "sha256": "969f29e395c7ad5cb5e4973b5b9c2524452c214e65ac8c240873124fb5ccc704"
+    "bytes": 16515,
+    "sha256": "3cae9975a7b4bc29ec8530315a14473e9506b9143384804ab077c90140769d04"
    },
    {
     "letter": "ف",
     "file": "ف.json",
     "roots": 362,
-    "bytes": 26673,
-    "sha256": "425269fa776ebb8f165acc2c89f26c5c839d7604940204720dca49377a60d1b5"
+    "bytes": 26685,
+    "sha256": "d83de59bd39431cd730df72b4c825f4b5c206c0e0b5e8869eb1e197edcdeeaa4"
    },
    {
     "letter": "ق",
     "file": "ق.json",
     "roots": 547,
-    "bytes": 40865,
-    "sha256": "5d95deae6e3ddbdcd8c78aadf7a901645b39753d2cc9580b3fe5e9483c341b9f"
+    "bytes": 40867,
+    "sha256": "d61550dccbd5f00cebbbeeed217c60b90e0b2f6a48ac84606789f084742f5294"
    },
    {
     "letter": "ك",
     "file": "ك.json",
     "roots": 402,
     "bytes": 29717,
-    "sha256": "eb0ab7d7b40eb76761d556f45407ebeb8b017756336170e358d5e9e952020a2c"
+    "sha256": "70f707701c346e7b04074b2be6af9d0c7bb7e1cec4a8114fc7afe6a6beab2317"
    },
    {
     "letter": "ل",
     "file": "ل.json",
     "roots": 296,
-    "bytes": 21550,
-    "sha256": "86c5a3638d34575bd53f3b5d31ade12cb81416e8f25030cbe01e1d19d12ddc19"
+    "bytes": 21552,
+    "sha256": "3cba2f163a46fb7a4c6dd8bbfb1894dc8c2e4bb942f2bd1ca258da77ebc6617c"
    },
    {
     "letter": "م",
     "file": "م.json",
     "roots": 342,
-    "bytes": 24970,
-    "sha256": "f6674f338bc9fe3dfcf7c0403984c160558aae8d6d2de61e9944bf747a278939"
+    "bytes": 24972,
+    "sha256": "06beee409c1205a97d8f7e1b5a5e1ccf07d8c499c8b70c51648f6f61b897de60"
    },
    {
     "letter": "ن",
     "file": "ن.json",
     "roots": 439,
-    "bytes": 32110,
-    "sha256": "442b3fe21f3c05dd3cc6e10f8d6aa8e8cd584ac87ccd0f0ddde6ae204502a353"
+    "bytes": 32116,
+    "sha256": "3a372f0450e495db8d1c6df5071722f47b9cee05c46598279cae00c8ff57f1c1"
    },
    {
     "letter": "ه",
     "file": "ه.json",
     "roots": 381,
-    "bytes": 28028,
-    "sha256": "fb075302108f3b0d90122a848b235ab16514cecae10e4fc7896c7c8290e3172c"
+    "bytes": 28030,
+    "sha256": "1b69854bc3bb183cb0486b7ccaa2a95f64ba89cf8e4db999144506c79357840c"
    },
    {
     "letter": "و",
     "file": "و.json",
     "roots": 364,
-    "bytes": 26487,
-    "sha256": "811d6f7c3e878330d6ead390a5b2ccfaf4464f39ab14ac2c6bda41a9af1d494c"
+    "bytes": 26489,
+    "sha256": "88f02867dff9d2f0f3efb6a4db045e54b801389b3c2556342e01f266fdd708b0"
    },
    {
     "letter": "ي",
     "file": "ي.json",
     "roots": 72,
     "bytes": 5315,
-    "sha256": "4ff351ea7cb93275e4873f1a447285122465a1c20b89eef91c137fe85b8d2ae9"
+    "sha256": "4f167b73c34c3390c97b8077c0cadc470903416f123184db680f0b7d8292c14f"
    }
   ],
   "inventory": {
    "roots": 9281,
    "records": 30194,
    "verses": 6236,
-   "meanings": 317,
-   "senses": 407,
+   "meanings": 417,
+   "senses": 507,
    "evidence": 82427,
    "patterns": 41,
-   "complete4": 317,
+   "complete4": 417,
    "bare": 12,
    "quranMismatch": 0,
    "ktbVerses": 279,
@@ -1888,11 +1892,11 @@
    },
    {
     "path": "data/meanings.json",
-    "sha256": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2"
+    "sha256": "674793b397090e20e82591811cdd98603d1cb21120a13010a1c5b1bcc70abba4"
    },
    {
     "path": "data/patterns.json",
-    "sha256": "c87f2e79ee77aa77f8dc413ffe91a5e65e64e4f66a349c4dcc158a07c6251571"
+    "sha256": "306614f9e38c0b9d25d3aae61bd6934c2fb958d840118cd1dbe30cb01ebbbbb1"
    },
    {
     "path": "data/quran.json",
@@ -1900,31 +1904,31 @@
    },
    {
     "path": "data/dictionary/index.json",
-    "sha256": "8119268c43dd8ac77c83be5fb754ab12b3e3b14aec1ee0cecc532cc82960c6e2"
+    "sha256": "a60eb96e2133b847ffacef7b35d7b42ae8744a1b71f4c8d8bd4c2bfe8c356d8d"
    },
    {
     "path": "data/evidence/index.json",
-    "sha256": "ca0f2104f71a84ec8475343ac330f20d414c051d1fc2f64b37ed6e82d5a91001"
+    "sha256": "2db6444baa80241d828be8847bf184887d2aeecc4bfe051ff0b40bdd35e40b12"
    },
    {
     "path": "data/evolution/index.json",
-    "sha256": "b68314f11e8c59f9799f1b9acdabe9f01f7b14cebf8ec0dbad1164024aba7e96"
+    "sha256": "50599e278bdfabd81e125e1f7f99804f6de14deecf38da222aa7c744983574d8"
    },
    {
     "path": "data/semantic/index.json",
-    "sha256": "69ea1c5d36df0783e3d5404875957df02628a48dbcda1e27b1762f17de19895d"
+    "sha256": "45de0f523ab2283599babaade015e6ddc35e43fe64fc920d78da1a78abaaa553"
    },
    {
     "path": "data/derivatives/index.json",
-    "sha256": "bd6aa7fcff4668fa30c33012fab098d98ee550561777bae59ff813a29c006dee"
+    "sha256": "d2d1e9f2aae4932ac12f938fc57e8020d958ce450d51c05d31da1db050ca606b"
    },
    {
     "path": "data/lexicons/index.json",
-    "sha256": "fec4a89d17ab40211d2df1027123d22d262d4dde487ff4c3bd8a99c84a397abe"
+    "sha256": "497c03edc0361ceb3a6dcf3297ac9c0e1db439cf4ae36e2edc08a8290a57942e"
    },
    {
     "path": "data/advanced-search/index.json",
-    "sha256": "78693a75c4289f71b1019c97177df6ea3af18dd6cc6f716d048daf0dc5730f70"
+    "sha256": "44a774702dc9b22aba4aa2de6609020640f299cb7dd960dd5621d70576c7d3f9"
    }
   ]
  }
