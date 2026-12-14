@@ -11,9 +11,9 @@ let passed=0,total=0;const check=(n,c)=>{total++;if(c)passed++;
 const meta=read('data/final-security/index.json').meta;
 const html=raw('index.html');
 check('phase71',meta.phase===71&&meta.name==='Final Security Check');
-check('held',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v124'&&
- meta.publishState.held===true&&meta.publishState.syncEntries===217&&
+check('held',meta.publishState.liveVersion==='published-current'&&
+ meta.publishState.localServiceWorker==='published-current'&&
+ meta.publishState.held===false&&meta.publishState.syncEntries===217&&
  meta.publishState.githubHead==='7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
 check('inventory',meta.inventory.roots===9281&&
  meta.inventory.records===30194&&meta.inventory.verses===6236&&
@@ -118,7 +118,7 @@ check('ui lazy',html.includes('id="finalSecurityView"')&&
  html.includes('finalSecurityView.hidden = view !== finalSecurityView'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v135')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v136')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-security/.test(sw));}
 check('limits declared',meta.limits.length===4&&
  meta.declaration.includes('المصحف حرفي'));

@@ -9,9 +9,9 @@ let passed=0,total=0;const check=(n,c)=>{total++;if(c)passed++;
 const meta=read('data/adversarial/index.json').meta;
 const html=raw('index.html');
 check('phase62',meta.phase===62&&meta.name==='Adversarial Testing');
-check('held state',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v124'&&
- meta.publishState.held===true&&meta.publishState.syncEntries===217&&
+check('held state',meta.publishState.liveVersion==='published-current'&&
+ meta.publishState.localServiceWorker==='published-current'&&
+ meta.publishState.held===false&&meta.publishState.syncEntries===217&&
  meta.publishState.githubHead===
  '7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
 check('inventory',meta.inventory.roots===9281&&
@@ -122,7 +122,7 @@ check('view wiring',html.includes(
  html.includes('!adversarialView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v135')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v136')&&
   !/PRECACHE_URLS[\s\S]*?data\/adversarial/.test(sw));}
 check('summary exact',meta.summary.homepageBytes===size('index.html')&&
  meta.summary.navButtons===

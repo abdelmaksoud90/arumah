@@ -118,7 +118,7 @@ if(failed.length)throw new Error('system test steps failed: '+
 const localIndexBytes=Buffer.byteLength(html);
 const meta={phase:65,name:'Full System Test',builtAt:new Date().toISOString(),
  declaration:'رحلة كاملة 18 خطوة من فتح المنصة إلى الأداء، كل خطوة مقيسة من الكود والبيانات المحليين بدليلها؛ الاختبار بنيوي من الكود لتعذر المتصفح الرسومي في الصندوق، ولا ادعاء تجربة متصفح أو هاتف — الفحص البصري الفعلي على هاتف المستخدم بعد تحققه والنشر.',
- publishState:{liveVersion:'v80',localServiceWorker:'v124',held:true,
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'},
  local:{indexBytes:localIndexBytes,
   indexSha256:crypto.createHash('sha256').update(html).digest('hex'),

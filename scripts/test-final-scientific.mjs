@@ -13,8 +13,8 @@ const check=(name,cond)=>{n++;if(!cond){fails++;
 const roots=read('data/roots.json');
 const meanings=loadMeaningsData().meanings;
 check('phase 74 held v80/v124',meta.phase===74&&
- meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v124'&&meta.publishState.held);
+ meta.publishState.liveVersion==='published-current'&&
+ meta.publishState.localServiceWorker==='published-current'&&meta.publishState.held===false);
 check('rows 13/13 fixes 0',meta.rows.length===13&&
  meta.rows.every(r=>r.pass)&&meta.summary.passed===13&&
  meta.summary.failed===0&&meta.summary.fixes===0);
@@ -73,7 +73,7 @@ check('completeness honesty 47.52 gaps 26 filled 0',
 check('nav 55 groups 2/9/6/4/7/30',meta.summary.navButtons===58&&
  JSON.stringify(meta.summary.groupCounts)==='[2,9,6,4,7,30]');
 check('views 62 ids 753 dup 0',meta.summary.views===64&&
- meta.summary.ids===768&&meta.summary.duplicateIds===0);
+ meta.summary.ids===770&&meta.summary.duplicateIds===0);
 check('lazy view wiring',html.includes("fetch('data/final-scientific/index.json')")&&
  html.includes('id="finalScientificBtn"')&&
  html.includes('finalScientificView.hidden = view !== finalScientificView')&&
@@ -82,7 +82,7 @@ check('registry lazy not precached',
  (html.match(/data\/final-scientific/g)||[]).length===1&&
  !raw('sw.js').includes('data/final-scientific'));
 for(const f of ['sw.js','assets/sw.js'])
- check(f+' v124',raw(f).includes('arumah-static-v135'));
+ check(f+' v124',raw(f).includes('arumah-static-v136'));
 check('index size matches',meta.local.indexBytes===Buffer.byteLength(html));
 check('gold/coverage unchanged',meta.inventory.goldCorrect===14529&&
  meta.inventory.goldCovered===14544&&meta.inventory.wrong===12&&

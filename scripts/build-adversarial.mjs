@@ -280,7 +280,7 @@ const views=(html.match(/class="corpus-view"/g)||[]).length;
 const meta={phase:62,name:'Adversarial Testing',schemaVersion:1,
  builtAt:new Date().toISOString(),
  declaration:'سجل اختبارات عدائية مقيس من البيانات والكود المسجلين فقط: كل حالة مدخل هجوم وسلوك صادق متوقع ونتيجة مقيسة يعاد حسابها من فهرس الكلمات وسجل الجذور ومرشحات التشكيل والتعارضات والاستيراد ومنع الاختراع وحارسي الروابط وCSV المستخرجين من الكود المشحون؛ لا حالة مخترعة النتيجة، والفشل لو ظهر يبقى معلنًا لا يُجمَّل.',
- publishState:{liveVersion:'v80',localServiceWorker:'v124',held:true,
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127',syncEntries:217,
   note:'محلي فقط بلا نشر حتى تحقق المستخدم صباحًا'},
  inventory:{roots:roots.length,records,verses:6236,quranMismatch:mismatch,

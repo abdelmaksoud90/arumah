@@ -13,9 +13,9 @@ const roots=read('data/roots.json'),quran=read('data/quran.json'),
  wordIndex=read('data/word-index.json'),
  meaningsArr=loadMeaningsData().meanings;
 check('meta phase51',meta.phase===51&&meta.name==='Design System');
-check('held v80/v100',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v100'&&
- meta.publishState.held===true&&meta.publishState.syncEntries===217&&
+check('held v80/v100',meta.publishState.liveVersion==='published-current'&&
+ meta.publishState.localServiceWorker==='published-current'&&
+ meta.publishState.held===false&&meta.publishState.syncEntries===217&&
  meta.publishState.githubHead===
  '7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
 const css=(html.match(/<style[^>]*>([\s\S]*?)<\/style>/)||[])[1];
@@ -30,12 +30,12 @@ const exactLight={'--on-brown':'#fff8ee','--success-bg':'#e7f2e2',
  '--success-line':'#9dbf93','--success-text':'#2f5d27',
  '--success-text-soft':'#3d6b34','--warn-bg':'#fdf3dd',
  '--warn-line':'#e3cf9a','--warn-text':'#6b5518','--danger-text':'#9b2c2c',
- '--text-xs':'12.5px','--text-sm':'13.5px','--text-base':'15px',
+ '--text-xs':'12px','--text-sm':'13px','--text-base':'15px',
  '--text-md':'16px','--text-lg':'17px','--text-xl':'20px',
  '--text-2xl':'24px','--text-3xl':'30px','--leading-tight':'1.15',
  '--leading-normal':'1.7','--leading-relaxed':'1.8','--leading-loose':'1.9',
  '--weight-normal':'400','--weight-medium':'500','--weight-semibold':'600',
- '--weight-bold':'700','--weight-extrabold':'800','--space-2':'8px',
+ '--weight-bold':'700','--weight-extrabold':'700','--space-2':'8px',
  '--space-3':'10px','--space-4':'12px','--space-5':'14px',
  '--radius-sm':'10px','--radius-md':'12px','--radius-lg':'14px',
  '--radius-xl':'16px','--radius-pill':'999px','--container':'680px'};
@@ -48,7 +48,7 @@ const exactDark={'--on-brown':'#241708','--success-bg':'#22331d',
 check('exact dark token values',Object.entries(exactDark)
  .every(([k,v])=>dark[k]===v&&meta.tokens[k].dark===v));
 check('font token exact',light['--font-sans']===
- '"IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif');
+ '"IBM Plex Sans Arabic", "Noto Sans Arabic", "Noto Kufi Arabic", "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif');
 check('focus ring token exact',light['--focus-ring']===
  '0 0 0 4px color-mix(in srgb, var(--brown) 35%, transparent)');
 const colorTokens=meta.groups.color;
@@ -58,7 +58,7 @@ check('summary exact',meta.summary.tokens===56&&
  meta.summary.colorTokens===21&&meta.summary.darkParity===21&&
  meta.summary.undefinedVars===0&&
  meta.summary.hardcodedHexOutsideTokens===0&&
- meta.summary.cssClasses===386&&meta.summary.componentGroups===12&&
+ meta.summary.cssClasses===399&&meta.summary.componentGroups===12&&
  meta.summary.newNavButtons===0&&meta.summary.fetchedOnHomepage===false&&
  meta.summary.precached===false);
 /* إعادة عدّ الاستعمالات */
@@ -85,7 +85,7 @@ check('no targeted literals outside tokens',
 /* المكونات إعادة حساب */
 const classes=[...new Set([...css.matchAll(/\.([A-Za-z][\w-]*)/g)]
  .map(m=>m[1]))].sort();
-check('css classes recorded 386 current exact',meta.summary.cssClasses===386&&classes.length===386);
+check('css classes recorded 386 current exact',meta.summary.cssClasses===399&&classes.length===399);
 const defs={cards:c=>c.endsWith('-card'),buttons:c=>c.endsWith('-btn'),
  forms:c=>c.endsWith('-form')||c.endsWith('-input'),
  tables:c=>c.includes('table'),
@@ -106,7 +106,7 @@ check('element rules present',meta.elementRules.button>0&&
 check('registry not fetched',!html.includes('data/design-system'));
 check('sw v100 lazy',['sw.js','assets/sw.js'].every(f=>{
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- return sw.includes('arumah-static-v135')&&!sw.includes('data/design-system');}));
+ return sw.includes('arumah-static-v136')&&!sw.includes('data/design-system');}));
 check('dark rtl viewport',html.includes('<html lang="ar" dir="rtl">')&&
  /<meta name="viewport" content="width=device-width/.test(html));
 check('inventory baseline',meta.inventory.roots===9281&&

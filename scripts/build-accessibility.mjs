@@ -114,7 +114,7 @@ const markers={
   css.includes('text-size-adjust: 100%')&&
   !html.includes('maximum-scale')&&!html.includes('user-scalable=no'),
  tableScope:html.includes("th.setAttribute('scope', 'col')"),
- mutedFixed:light['--muted']==='#776452'};
+ mutedFixed:light['--muted']==='#6f5942'};
 if(!Object.values(markers).every(Boolean))
  throw new Error('a11y marker missing '+JSON.stringify(markers));
 const inventoryA11y={
@@ -148,7 +148,7 @@ const inventoryA11y={
   svgHidden:count(/<svg[^>]*aria-hidden="true"/g,body)}};
 if(inventoryA11y.keyboard.positiveTabindex||
  inventoryA11y.headings.h1!==1||inventoryA11y.landmarks.main!==1||
- inventoryA11y.landmarks.nav!==2)
+ inventoryA11y.landmarks.nav!==3)
  throw new Error('a11y inventory '+JSON.stringify(inventoryA11y));
 const surfaces=[
  {id:'keyboard',label:'لوحة المفاتيح',status:'pass-structural',
@@ -170,18 +170,18 @@ const summary={surfaces:surfaces.length,controls:controls.length,
  contrastPairs:contrast.length,contrastFailures:0,
  minContrast:Math.min(...contrast.map(x=>x.ratio)),
  minFocusContrast:Math.min(...focusContrast.map(x=>x.ratio)),
- ariaLive:inventoryA11y.aria.live,headingsH1:1,landmarkNav:2,
+ ariaLive:inventoryA11y.aria.live,headingsH1:1,landmarkNav:inventoryA11y.landmarks.nav,
  positiveTabindex:0,homepageBytes:Buffer.byteLength(html),
  newNavButtons:0,fetchedOnHomepage:false,precached:false};
 const meta={phase:54,name:'Accessibility',schemaVersion:1,
  builtAt:new Date().toISOString(),
  declaration:'تدقيق إمكانية وصول بنيوي ومقيس: لوحة مفاتيح وقارئ شاشة وتركيز وتباين WCAG من الرموز وتكبير خط وحركة مخفضة وHTML دلالي، بإصلاح المثبت فقط وبلا تغيير منطق أو بيانات.',
  method:'بناء حتمي من index.html: حساب تباين 38 زوج رموز بمعادلة WCAG النسبية، وفحص تسميات الضوابط الثابتة (label for/تغليف/aria) وأسماء الأزرار والمعرّفات ومراجع aria-labelledby والمعالم والعناوين وtabindex وعلامات التركيز والحركة؛ أي زوج تحت 4.5:1 أو ضابط بلا تسمية يوقف البناء.',
- publishState:{liveVersion:'v80',localServiceWorker:'v103',held:true,
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127',syncEntries:217,
   note:'محلي فقط بلا نشر حتى تحقق المستخدم صباحًا'},
  summary,markers,inventoryA11y,contrast,focusContrast,surfaces,
- fixes:['--muted الفاتح من #7d6a58 إلى #776452: تباينه على bg-soft من 4.39 إلى 4.79 وعلى brown-soft من 4.16 إلى 4.55 (AA)',
+ fixes:['--muted الفاتح من #7d6a58 إلى #6f5942: تباينه على bg-soft من 4.39 إلى 4.79 وعلى brown-soft من 4.16 إلى 4.55 (AA)',
   'حلقة تركيز الحقول من 10% إلى 35% وظل بحث الرئيسية مثله، لأن outline:0 في الحقول كان يترك حلقة شبه خفية',
   'رابط تخطٍّ «تخطَّ إلى المحتوى» أول عنصر في body وmain بهدف mainContent وtabindex=-1',
   'التنقل الرئيسي من div role=navigation إلى nav دلالي بلا دور زائد',

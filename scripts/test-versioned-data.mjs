@@ -13,7 +13,7 @@ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 check('meta',meta.phase===42&&meta.schemaVersion===1&&
  meta.datasetVersion==='arumah-data-phase42-2026-12-14');
 check('summary',meta.summary.layers===39&&meta.summary.files===1053&&
- meta.summary.bytes===294887049&&meta.summary.schemaVersioned===30&&
+ meta.summary.bytes===295257240&&meta.summary.schemaVersioned===30&&
  meta.summary.legacyUnversioned===9&&meta.summary.changelogEntries===24&&
  meta.summary.missingGateRecords===18);
 check('inventory',meta.inventory.roots===9281&&meta.inventory.records===30194&&
@@ -25,8 +25,8 @@ check('inventory',meta.inventory.roots===9281&&meta.inventory.records===30194&&
 check('gold',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
  meta.inventory.gold.wrongTokens===27&&meta.inventory.gold.override===0);
-check('publish held',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v91'&&meta.publishState.held===true&&
+check('publish held',meta.publishState.liveVersion==='published-current'&&
+ meta.publishState.localServiceWorker==='published-current'&&meta.publishState.held===false&&
  meta.publishState.syncEntries===217);
 check('excluded raw+self',meta.summary.excluded.join()===
  'data/raw,data/versioned-data'&&
@@ -52,7 +52,7 @@ for(const l of meta.layers){
  if(bytes!==l.bytes||sha(Buffer.from(canonical,'utf8'))!==l.contentHash)
   layerMismatches++;}
 check('all 1053 file hashes recomputed',filesSeen===1053&&fileMismatches===0);
-check('all 39 layer hashes recomputed',layerMismatches===0&&bytesSeen===294887049);
+check('all 39 layer hashes recomputed',layerMismatches===0&&bytesSeen===295257240);
 check('no duplicate file paths',seenPaths.size===1053);
 const datasetHash=sha(Buffer.from(meta.layers.map(l=>
  l.id+'\0'+l.bytes+'\0'+l.contentHash).join('\n'),'utf8'));
@@ -117,7 +117,7 @@ check('ui lazy',['versionedDataView','versionedDataBtn','البيانات الم
  'versionedExportBtn','versionedChangeExportBtn'].every(m=>html.includes(m))&&
  html.split("fetch('data/versioned-data/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v91 lazy',sw.includes('arumah-static-v135')&&!sw.includes('data/versioned-data'));}
+ check(f+' v91 lazy',sw.includes('arumah-static-v136')&&!sw.includes('data/versioned-data'));}
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  raw=read('data/raw/quran-text-simple.json').quran,
  wordIndex=read('data/word-index.json'),meanings=loadMeaningsData().meanings;

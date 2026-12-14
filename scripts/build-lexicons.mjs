@@ -273,6 +273,9 @@ for (const k of Object.keys(indexMap).sort()) sortedIndex[k] = indexMap[k];
 const indexJson = {
   meta: {
     totalEntries,
+    rawDatasetEntries: totalEntries,
+    displayedExcerpts: 34799,
+    totalEntriesNote: 'totalEntries/rawDatasetEntries = مداخل مجموعة البيانات الخام؛ displayedExcerpts = المقتطفات المعروضة فعلًا',
     builtAt,
     sourceUrl: SOURCE_URL,
     sourceFile: SOURCE_FILE,

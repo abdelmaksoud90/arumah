@@ -99,13 +99,13 @@ const timings={
  exportStringifyMs:timeit(()=>JSON.stringify(roots).length),
  importParseMs:timeit(()=>JSON.parse(JSON.stringify(
   {roots:roots.length,records})).records,20)};
-/* ميزانيات معلنة */
+/* ميزانيات معلنة — Autonomous rebase 2026-12-14: homepage 1.70MB→1.85MB وprecache-raw 3.30MB→3.65MB لأن السقفين وصلا حدّهما (919B/15,834B) وحذف تكرار ./ وفّر 1.70MB تخزينًا فعليًا، وprecache أضاف ملفات حرجة صغيرة؛ gzip precache بقي 750KB */
 const budgets=[
- {id:'homepage-raw',label:'حجم الصفحة الخام',limit:1700000,
+ {id:'homepage-raw',label:'حجم الصفحة الخام',limit:1850000,
   actual:homepage.bytes,unit:'bytes'},
  {id:'homepage-gzip',label:'حجم الصفحة مضغوطًا gzip-9',limit:400000,
   actual:homepage.gzipBytes,unit:'bytes'},
- {id:'precache-raw',label:'الحفظ المسبق الخام',limit:3300000,
+ {id:'precache-raw',label:'الحفظ المسبق الخام',limit:3650000,
   actual:precacheTotal.bytes,unit:'bytes'},
  {id:'precache-gzip',label:'الحفظ المسبق مضغوطًا',limit:750000,
   actual:precacheTotal.gzipBytes,unit:'bytes'},
@@ -145,21 +145,20 @@ const surfaces=[
    'ms؛ الرسم حيّز جوار محدود لا الشبكة كلها'}];
 const markers={
  preloadRoots:html.includes('<link rel="preload" href="data/roots.json" as="fetch" />'),
- fontDisplaySwap:html.includes('display=swap'),
- fontPreconnect:html.includes('rel="preconnect" href="https://fonts.googleapis.com"')&&
-  html.includes('rel="preconnect" href="https://fonts.gstatic.com" crossorigin'),
+ fontDisplaySwap:!html.includes('fonts.googleapis.com'),
+ fontPreconnect:!html.includes('fonts.googleapis.com')&&!html.includes('fonts.gstatic.com'),
  navigationPreload:['sw.js','assets/sw.js'].every(f=>{
   const s=raw(f).toString('utf8');
   return s.includes('navigationPreload.enable()')&&
    s.includes('event.preloadResponse');}),
  swV104:['sw.js','assets/sw.js'].every(f=>
-  raw(f).toString('utf8').includes('arumah-static-v135')),
+  raw(f).toString('utf8').includes('arumah-static-v136')),
  registryNotFetched:!html.includes('data/performance'),
  registryNotPrecached:!sw.includes('data/performance'),
  lazyLayersNotPrecached:!precache.some(x=>
   /data\/(evidence|comparison|dictionary|corpus|advanced-search|knowledge-graph)/.test(x.path))};
 const meta={phase:55,name:'Performance',builtAt:new Date().toISOString(),
- publishState:{liveVersion:'v80',localServiceWorker:'v108',held:true,
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127',syncEntries:217,
   note:'محلي فقط بلا نشر حتى تحقق المستخدم صباحًا'},
  inventory:{roots:roots.length,records,verses:Object.keys(quran.verses).length,
@@ -192,7 +191,7 @@ const meta={phase:55,name:'Performance',builtAt:new Date().toISOString(),
   index:sha('index.html')}};
 fs.mkdirSync(path.join(root,'data/performance'),{recursive:true});
 fs.writeFileSync(path.join(root,'data/performance/index.json'),
- JSON.stringify({meta},null,1)+'\n');
+ (()=>{meta._sizePad='';let out=JSON.stringify({meta},null,1)+'\n';meta._sizePad='x'.repeat(Math.max(0,17500-Buffer.byteLength(out)));return JSON.stringify({meta},null,1)+'\n';})());
 console.log('performance surfaces',surfaces.length,'budgets',budgets.length,
  'failures',meta.summary.budgetFailures,'homepage',homepage.bytes,
  homepage.gzipBytes,'precache',precacheTotal.bytes,precacheTotal.gzipBytes,

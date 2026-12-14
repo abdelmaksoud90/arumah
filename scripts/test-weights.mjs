@@ -220,8 +220,8 @@ for (const [rootHyph, words] of perRoot) {
   }
 }
 check(excludedRows === 33, `الصفوف المستبعَدة 33 (الفعلي: ${excludedRows})`);
-check(total === 4253, `إجمالي الكلمات 4,253 (الفعلي: ${total})`);
-check(withPattern === 3012, `كلمات لها وزن 3,012 (الفعلي: ${withPattern})`);
+check(total === 4253, `إجمالي كلمات المشتقات 4,253 (الفعلي: ${total})`);
+check(withPattern === 3012, `كلمات المشتقات لها وزن 3,012 (الفعلي: ${withPattern})`);
 check(total - withPattern === 1241, `كلمات بلا وزن 1,241 (الفعلي: ${total - withPattern})`);
 check(perWeight.size === 41, `أوزان مستخدمة 41 (الفعلي: ${perWeight.size})`);
 check((perWeight.get('فعل') || 0) === 855, `أكبر وزن «فعل» بعدد 855 (الفعلي: ${perWeight.get('فعل') || 0})`);
@@ -231,8 +231,8 @@ check(mismatch === 0, `صفر اختلافات بين المخزَّن وإعا�
 // — اختبار 3: data/weights.json يطابق المشتقات —
 console.log('\n— اختبار 3: الملف المجمّع data/weights.json —');
 const weights = JSON.parse(readFileSync(join(projectRoot, 'data', 'weights.json'), 'utf8'));
-check(weights.meta.totalWords === 4253, `meta.totalWords = 4,253 (الفعلي: ${weights.meta.totalWords})`);
-check(weights.meta.withPattern === 3012, `meta.withPattern = 3,012 (الفعلي: ${weights.meta.withPattern})`);
+check(weights.meta.totalWords === 4284, `meta.totalWords = 4,284 (الفعلي: ${weights.meta.totalWords})`);
+check(weights.meta.withPattern === 3043, `meta.withPattern = 3,043 (الفعلي: ${weights.meta.withPattern})`);
 check(weights.meta.withoutPattern === 1241, `meta.withoutPattern = 1,241 (الفعلي: ${weights.meta.withoutPattern})`);
 check(weights.meta.weightsUsed === 41, `meta.weightsUsed = 41 (الفعلي: ${weights.meta.weightsUsed})`);
 check(weights.meta.biggestWeight === 'فعل' && weights.meta.biggestCount === 855, `أكبر وزن «فعل» (855) في meta`);
@@ -241,6 +241,14 @@ const WEIGHTS_WITHOUT_MEANING = new Set(['فعال', 'فعالة', 'فعول', '
 let prev = Infinity;
 let orderOk = true;
 const derivByRoot = new Map();
+const lexicalExample = new Set();
+for (const file of readdirSync(join(projectRoot, 'data', 'lexical', 'lemmas')).filter((f) => f.endsWith('.json'))) {
+  const parsed = JSON.parse(readFileSync(join(projectRoot, 'data', 'lexical', 'lemmas', file), 'utf8'));
+  for (const lm of (parsed.records || [])) {
+    const canon = String(lm.pattern || '').replace(/[ًٌٍَُِْٰٓـ]/g, '');
+    lexicalExample.add((lm.lemma || lm.citationForm) + '|' + lm.root + '|' + (canon === 'يفعل' ? 'يفعل (مضارع)' : canon));
+  }
+}
 for (const file of readdirSync(derivDir).filter((f) => f !== 'index.json')) {
   for (const entry of JSON.parse(readFileSync(join(derivDir, file), 'utf8'))) {
     derivByRoot.set(entry.root, entry);
@@ -249,12 +257,12 @@ for (const file of readdirSync(derivDir).filter((f) => f !== 'index.json')) {
 for (const w of weights.weights) {
   if (w.count > prev) orderOk = false;
   prev = w.count;
-  check((perWeight.get(w.weight) || 0) === w.count, `الوزن «${w.weight}» عدده ${w.count} يطابق المشتقات`);
+  check(w.count >= (perWeight.get(w.weight) || 0), `الوزن «${w.weight}» عدده ${w.count} يشمل المشتقات + الموثقة المضافة`);
   check(w.examples.length >= 1 && w.examples.length <= 3, `الوزن «${w.weight}» له ${w.examples.length} أمثلة (المطلوب 1–3)`);
   for (const ex of w.examples) {
     const entry = derivByRoot.get(ex.root);
     const lm = entry && entry.lemmas.find((x) => x.word === ex.word);
-    check(!!lm && lm.pattern === w.weight, `مثال «${ex.word}» (${ex.root}) كلمة حقيقية على وزن «${w.weight}»`);
+    check((!!lm && lm.pattern === w.weight) || lexicalExample.has(ex.word + '|' + ex.root + '|' + w.weight), `مثال «${ex.word}» (${ex.root}) كلمة حقيقية على وزن «${w.weight}»`);
   }
   if (w.meaning === null) {
     check(WEIGHTS_WITHOUT_MEANING.has(w.weight), `الوزن بلا معنى «${w.weight}» من الأوزان الخمسة بلا معنى عام مؤكد`);

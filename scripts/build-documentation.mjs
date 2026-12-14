@@ -56,7 +56,7 @@ const suites=scriptFiles.filter(f=>/^test-.*\.mjs$/.test(f));
 const meta={phase:70,name:'Documentation',schemaVersion:1,
  builtAt:new Date().toISOString(),
  declaration:'توثيق محدّث من الحقائق المسجلة فقط: وثائق الماستر الأحد عشر مكتوبة ومقيسة بالبايت والسطر والبصمة وروابطها الداخلية مفحوصة، بلا ادعاء مخترع والغائب معلن غائبًا. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.',
- publishState:{liveVersion:'v80',localServiceWorker:'v124',held:true,
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'},
  inventory:{roots:roots.length,records:30194,
   verses:Object.keys(quran.verses).length,

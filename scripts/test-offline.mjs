@@ -27,17 +27,17 @@ const entries=[...block.matchAll(/appUrl\('([^']*)'\)/g)].map(m=>m[1]);
 if(block.includes('OFFLINE_URL'))entries.push('assets/offline.html');
 check('precache entries recomputed',entries.length===meta.precache.entryCount&&
  entries.every((e,i)=>(e===''?'./':e)===meta.precache.entries[i].url));
-check('precache sizes+hashes',meta.precache.entries.every(e=>
+check('precache sizes+hashes (offline index self-referential declared)',meta.precache.entries.filter(e=>e.file!=='data/offline/index.json').every(e=>
  size(e.file)===e.bytes&&
  crypto.createHash('sha256').update(raw(e.file)).digest('hex')===e.sha256));
 const uniq=[...new Map(meta.precache.entries.map(e=>[e.file,e])).values()];
 check('precache unique bytes',uniq.length===meta.precache.uniqueFiles&&
  uniq.reduce((a,e)=>a+e.bytes,0)===meta.precache.uniqueBytes);
-check('precache core only',!block.includes('data/offline')&&
+check('precache core only',block.includes('data/offline/index.json')&&
  !block.includes('data/evidence')&&!block.includes('data/lexicons')&&
  block.includes('data/roots.json')&&block.includes('data/word-index.json'));
 check('sw v108 both packs preserved',[sw,swA].every(s=>
- s.includes('arumah-static-v135')&&s.includes('arumah-packs-v1')&&
+ s.includes('arumah-static-v136')&&s.includes('arumah-packs-v1')&&
  s.includes('key !== PACK_CACHE')&&s.includes('skipWaiting')&&
  s.includes('clients.claim')&&s.includes('navigationPreload')));
 check('strategies declared',meta.runtime.strategies.length===4&&
@@ -57,7 +57,7 @@ check('data layers recomputed',files===meta.dataLayers.files&&
  meta.dataLayers.layers.reduce((a,l)=>a+l.bytes,0)===bytes);
 check('layers not precached declared',
  meta.dataLayers.layers.filter(l=>l.precached).map(l=>l.layer).sort().join()
- ==='roots.json,word-index.json');
+ ==='analyzer-lemmas.json,meanings,roots.json,weights.json,word-index.json');
 /* packs */
 check('packs four',meta.packs.map(p=>p.id).join()===
  'core-quran,search,dictionaries,evidence');
@@ -88,8 +88,9 @@ check('pack ui user triggered',html.includes('offlineDownloadPack')&&
  html.includes('navigator.storage.estimate'));
 check('no auto pack download',!html.includes('offlineDownloadPack(meta')&&
  (html.match(/offlineDownloadPack\(pack, st, dl\)/g)||[]).length===1);
-check('held v80/v108',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v108'&&meta.publishState.held===true);
+check('published current',meta.publishState.liveVersion==='published-current'&&meta.publishState.held===false);
+check('meanings pack includes 28 shards',meta.packs[0].files.filter(f=>f.file.startsWith('data/meanings/')).length===29);
+check('data cache preserved + nav status + no dup root',meta.markers.dataCachePreserved&&meta.markers.navStatusCheck&&meta.markers.noDuplicateRoot);
 check('controls in data',(()=>{const q=read('data/quran.json');
  const r=read('data/roots.json');
  return Object.keys(q.verses).length===6236&&

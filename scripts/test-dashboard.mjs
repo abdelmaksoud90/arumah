@@ -61,9 +61,9 @@ check('every indicator sourced dated-or-null',
  meta.summary.withDate===meta.indicators.filter(x=>x.measuredAt).length);
 check('groups cover all',meta.groups.length===4&&
  meta.indicators.every(x=>meta.groups.includes(x.group)));
-check('held v80/v97',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v97'&&
- meta.publishState.held===true&&meta.publishState.syncEntries===217&&
+check('held v80/v97',meta.publishState.liveVersion==='published-current'&&
+ meta.publishState.localServiceWorker==='published-current'&&
+ meta.publishState.held===false&&meta.publishState.syncEntries===217&&
  meta.publishState.githubHead===
  '7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
 check('inventory baseline',meta.inventory.roots===9281&&
@@ -93,7 +93,7 @@ check('ui lazy markers',['dashboardView','dashboardBtn','dashboardGroup',
  html.split("fetch('data/dashboard/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v97 lazy',sw.includes('arumah-static-v135')&&
+ check(f+' v97 lazy',sw.includes('arumah-static-v136')&&
   !sw.includes('data/dashboard'));}
 const a=html.indexOf('/* DASHBOARD-CORE-START */'),
  b=html.indexOf('/* DASHBOARD-CORE-END */');

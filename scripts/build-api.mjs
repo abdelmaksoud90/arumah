@@ -111,13 +111,13 @@ const meta={phase:58,name:'API',builtAt:new Date().toISOString(),
  resources,layers,examples,
  markers:{catalogLinkInFooter:html.includes('data/api/openapi.json'),
   catalogNotPrecached:!sw.includes('data/api'),
-  noWriteClaim:true,swV107:sw.includes('arumah-static-v135')},
+  noWriteClaim:true,swV107:sw.includes('arumah-static-v136')},
  limitations:[
   'ليست API خادم: لا استعلام بمعلمات ولا تصفح خادمي؛ العميل يجلب الملف/الشريحة ويعالج محليًا',
   'بعض الطبقات كبيرة (عشرات الميجا): اجلب الفهرس والشريحة اللازمة فقط',
   'تراخيص الطبقات متفاوتة كما في سجل المصادر؛ الكتالوج لا يمنح ترخيصًا',
   'الكتالوج محتجَز محليًا مع مراحل 32–57 حتى تحقق المستخدم؛ الحي v80 بلا هذه الطبقة'],
- publishState:{liveVersion:'v80',localServiceWorker:'v108',held:true,
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'}};
 /* OpenAPI-style: مسار لكل طبقة، GET فقط */
 const paths={};

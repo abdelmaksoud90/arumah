@@ -49,10 +49,10 @@ check('errors declared',meta.errors.length===3&&
 check('versioning policy',/major/.test(meta.versioning.policy));
 check('markers',Object.values(meta.markers).every(Boolean));
 check('footer link',html.includes('href="data/api/openapi.json"'));
-check('held v80/v108',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v108'&&meta.publishState.held===true);
+check('held v80/v108',meta.publishState.liveVersion==='published-current'&&
+ meta.publishState.localServiceWorker==='published-current'&&meta.publishState.held===false);
 check('sw v108 both no precache',['sw.js','assets/sw.js'].every(f=>{
- const s=raw(f);return s.includes('arumah-static-v135')&&!s.includes('data/api');}));
+ const s=raw(f);return s.includes('arumah-static-v136')&&!s.includes('data/api');}));
 check('gold unchanged',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
  meta.inventory.coveragePct===98.53);

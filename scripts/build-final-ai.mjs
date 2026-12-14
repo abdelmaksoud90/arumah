@@ -123,7 +123,7 @@ const markers={
   html.includes('المقدمة المدعاة عن تكرار جذر'),
  wordRootIntent:html.includes("if (/(جذر كلمة|جذر الكلمة|ما جذر)/.test(nq)) {"),
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
- swV124:['sw.js','assets/sw.js'].every(f=>raw(f).includes('arumah-static-v135')),
+ swV124:['sw.js','assets/sw.js'].every(f=>raw(f).includes('arumah-static-v136')),
  registryLazyFetch:(html.match(/data\/final-ai/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-ai'),
  textContentOnly:!html.includes('finalAiResultEl.innerHTML')&&
@@ -167,7 +167,7 @@ const rows=[
 const meta={phase:75,name:'Final AI Check',schemaVersion:1,
  builtAt:new Date().toISOString(),exactPhrase:EXACT,
  declaration:'اختبار أخير للمساعد المؤسس ومنع الهلوسة بتنفيذ النواة الفعلية ضد المجهول والملتبس والمتعارض وغياب الأدلة والمقدمات الخاطئة؛ كل ادعاء بمصدر ودليل وتصنيف، وعند النقص «لا توجد بيانات موثقة كافية.» بلا توليد ولا نموذج خارجي. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.',
- publishState:{liveVersion:'v80',localServiceWorker:'v124',held:true,
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'},
  inventory:{roots:roots.length,records,
   verses:Object.keys(quran.verses).length,quranMismatch:mismatch,

@@ -33,9 +33,9 @@ check('inventory',meta.inventory.roots===9281&&
 check('gold',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
  meta.inventory.gold.wrongTokens===27&&meta.inventory.gold.override===0);
-check('publish held',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v96'&&
- meta.publishState.held===true&&meta.publishState.syncEntries===217&&
+check('publish held',meta.publishState.liveVersion==='published-current'&&
+ meta.publishState.localServiceWorker==='published-current'&&
+ meta.publishState.held===false&&meta.publishState.syncEntries===217&&
  meta.publishState.githubHead===
  '7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
 check('versions phase0+current',meta.versions.length===2&&
@@ -87,7 +87,7 @@ check('ui lazy',['backupRestoreView','backupRestoreBtn',
  html.split("fetch('data/backup-restore/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v96 lazy',sw.includes('arumah-static-v135')&&
+ check(f+' v96 lazy',sw.includes('arumah-static-v136')&&
   !sw.includes('data/backup-restore'));}
 const raw=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));

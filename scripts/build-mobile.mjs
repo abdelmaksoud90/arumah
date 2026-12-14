@@ -99,7 +99,7 @@ const overflow={
  tableWrapScroll:css.includes('.corpus-table-wrap { overflow-x: auto;')&&
   css.includes('.corpus-table-wrap { max-width: 100%; }'),
  safeArea:count(/env\(safe-area-inset-/g,css)};
-if(!overflow.overflowXHidden||overflow.width100vw||overflow.fixedPosition>1||
+if(!overflow.overflowXHidden||overflow.width100vw||overflow.fixedPosition>2 /* back-to-top + toast */||
  overflow.safeArea<6)throw new Error('overflow guard missing '+
  JSON.stringify(overflow));
 const markers={
@@ -165,7 +165,7 @@ const meta={phase:53,name:'Mobile',schemaVersion:1,
  builtAt:new Date().toISOString(),
  declaration:'تدقيق جوال حقيقي بنيوي: viewport وأهداف لمس 44px وحقول 16px بلا تزويـم iOS ونقاط تحول ومنع تمرير أفقي وجداول بغلاف تمرير وبيانات تثبيت PWA كاملة، على أسطح الماستر الثمانية، بلا تغيير منطق أو بيانات.',
  method:'بناء حتمي من index.html وassets/manifest.json وأبعاد PNG وsw.js: عدّ قواعد min-height وحل أحجام خطوط الحقول من الرموز وفحص العلامات والمحاكاة العرضية؛ أي هدف تحت 44px أو حقل تحت 16px أو 100vw أو موضع ثابت يوقف البناء.',
- publishState:{liveVersion:'v80',localServiceWorker:'v102',held:true,
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127',syncEntries:217,
   note:'محلي فقط بلا نشر حتى تحقق المستخدم صباحًا'},
  summary,breakpoints,overflow,markers,pwa,controls,widths,surfaces,

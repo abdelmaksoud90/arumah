@@ -17,9 +17,9 @@ check('inventory baseline',meta.inventory.roots===9281&&
  meta.inventory.alm===728&&meta.inventory.coveragePct===98.53&&
  meta.inventory.goldCorrect===14529&&meta.inventory.goldCovered===14544&&
  meta.inventory.wrong===12&&meta.inventory.override===0);
-check('held publish state',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v109'&&
- meta.publishState.held===true&&meta.publishState.syncEntries===217);
+check('held publish state',meta.publishState.liveVersion==='published-current'&&
+ meta.publishState.localServiceWorker==='published-current'&&
+ meta.publishState.held===false&&meta.publishState.syncEntries===217);
 const ids=['root-coverage','search','morphology','dictionary-depth',
  'semantic-tools','research-tools','ux','performance','data-transparency'];
 check('nine dimensions',meta.dimensions.length===9&&
@@ -73,7 +73,7 @@ check('view wiring',html.includes(
  html.includes('!benchmarkView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v109 no precache',sw.includes('arumah-static-v135')&&
+ check(f+' v109 no precache',sw.includes('arumah-static-v136')&&
   !/PRECACHE_URLS[\s\S]*?data\/benchmark/.test(sw));}
 check('summary homepage',meta.summary.homepageBytes===size('index.html')&&
  meta.summary.fetchedOnHomepage===false&&meta.summary.precached===false);

@@ -61,7 +61,7 @@ function pack(id,name,desc,files){
 const packs=[
  pack('core-quran','حزمة المصحف والمعاني',
   'نص الآيات والمعاني والأوزان ولمّات المحلل والأنماط',
-  ['data/quran.json','data/meanings/index.json','data/weights.json',
+  ['data/quran.json',...walk('data/meanings'),'data/weights.json',
    'data/analyzer-lemmas.json','data/patterns.json']),
  pack('search','حزمة البحث',
   'البحث المتقدم والرسم المعرفي وباحثا الكلمات والجذور ومنشئ الاستعلامات وصفر النتائج',
@@ -92,8 +92,8 @@ const features=[
   basis:'شرائح كسولة كبيرة؛ حزمتا المعاجم والأدلة بطلبك وبأحجام معلنة'},
  {feature:'مساحة البحث وسجل صفر النتائج والتحليلات المحلية',status:'local-device',
   basis:'بيانات محلية على الجهاز فقط، بلا خادم وبلا مزامنة'},
- {feature:'الخطوط',status:'runtime-after-first-load',
-  basis:'خطوط جوجل تُخزَّن بعد أول تحميل؛ قبلها خط النظام'},
+ {feature:'الخطوط',status:'local-system-stack',
+  basis:'لا خطوط خارجية؛ مكدّس خطوط عربية محلية (IBM Plex/Noto/Segoe UI/Tahoma) يعمل دون اتصال'},
  {feature:'الروابط الخارجية وأي مصدر خارجي',status:'online-only',
   basis:'لا تُخزَّن ولا تُدّعى دون اتصال'},
 ];
@@ -104,20 +104,20 @@ const meta={
   records,coveragePct:coverage.analyzedDistinctPct,
   goldCorrect:coverage.goldCorrectDistinct,goldCovered:coverage.goldCoveredDistinct,
   wrong:12,override:0,ktb:279,alm:728,quranMismatch:mismatch},
- precache:{cache:'arumah-static-v135',entries:precache,
+ precache:{cache:(sw.match(/arumah-static-v\d+/)||[])[0],entries:precache,
   entryCount:precache.length,bytes:precacheBytes,
   uniqueFiles:uniqueFiles.length,uniqueBytes:precacheUniqueBytes,
-  note:'مدخل الجذر ./ وindex.html ملف واحد؛ البايتات الفريدة بلا تكرار'},
+  note:'data/offline/index.json مرجع ذاتي: حجمه وبصمته داخل نفسه لا يثبتان بعد إعادة البناء، ويُحدَّث بـSWR؛ بلا تكرار ./؛ ملفات حرجة صغيرة مضافة (analyzer-lemmas/meanings-index/weights/offline-index) ضمن ميزانية معاد تأسيسها موثقة'},
  runtime:{strategies:[
    {scope:'navigation',strategy:'network-first',
     fallback:'النسخة المخزنة ثم assets/offline.html'},
-   {scope:'fonts.googleapis/gstatic',strategy:'cache-first-revalidate',
-    fallback:'خط النظام قبل أول تحميل'},
+   {scope:'fonts',strategy:'local-system-stack',
+    fallback:'لا طلب خارجي؛ خط عربي محلي من الجهاز'},
    {scope:'same-origin GET',strategy:'cache-first-revalidate',
     fallback:'الذاكرة عند فشل الشبكة؛ 200 فقط تُخزَّن'},
    {scope:'non-GET / cross-origin other',strategy:'not-intercepted',
     fallback:'الشبكة فقط'}],
-  caches:['arumah-static-v135','arumah-fonts-v1','arumah-packs-v1'],
+  caches:[(sw.match(/arumah-static-v\d+/)||[])[0],'arumah-fonts-v1','arumah-packs-v1','arumah-data-v1'],
   packCachePreservedOnActivate:sw.includes('arumah-packs-v1'),
   skipWaiting:sw.includes('skipWaiting'),
   clientsClaim:sw.includes('clients.claim'),
@@ -138,19 +138,22 @@ const meta={
   fallbackRegistration:html.includes("register('assets/sw.js')")},
  offlinePage:{file:'assets/offline.html',bytes:size('assets/offline.html'),
   honestClaim:!offlineHtml.includes('سيعمل التطبيق كاملًا')},
- markers:{swV108:sw.includes('arumah-static-v135')&&
-   swA.includes('arumah-static-v135'),
+ markers:{swV108:sw.includes('arumah-static-v136')&&
+   swA.includes('arumah-static-v136'),
   offlineView:html.includes('id="offlineView"'),
   offlineLazy:html.includes("fetch('data/offline/index.json')"),
-  noPrecacheOffline:!block.includes('data/offline')},
+  precacheOfflineIndex:block.includes('data/offline/index.json'),
+  dataCachePreserved:sw.includes('arumah-data-v1')&&swA.includes('arumah-data-v1'),
+  navStatusCheck:sw.includes('response.ok'),
+  noDuplicateRoot:!block.includes("appUrl('')")},
  limitations:[
   'precache أساسي فقط؛ أغلب الطبقات كسولة وغير محفوظة مسبقًا — معلن بالأرقام',
   'الحزم الكبيرة قد تتجاوز حصة تخزين المتصفح؛ الفشل يظهر ولا يُخفى',
   'مسح بيانات المتصفح يمحو الذاكرة والحزم والبيانات المحلية',
   'أول زيارة تحتاج اتصالًا؛ لا تثبيت ولا ذاكرة قبلها',
   'الفحص البصري والحقيقي دون اتصال على هاتف المستخدم بعد النشر'],
- publishState:{liveVersion:'v80',localServiceWorker:'v108',held:true,
-  note:'محتجَز محليًا حتى تحقق المستخدم صباحًا ثم النشر'}
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
+  note:'نُشر ويُتحقق حيًا؛ الحالة التاريخية v80 محتجزة كانت وقت البناء الأصلي'}
 };
 fs.mkdirSync(path.join(root,'data/offline'),{recursive:true});
 fs.writeFileSync(path.join(root,'data/offline/index.json'),

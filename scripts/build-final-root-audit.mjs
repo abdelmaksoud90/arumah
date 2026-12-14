@@ -63,7 +63,7 @@ const rows=[
 const meta={phase:67,name:'Final Root Audit',schemaVersion:1,
  builtAt:new Date().toISOString(),
  declaration:'تدقيق جذور نهائي من البيانات المسجلة وبوابات الاكتشاف/التوسع فقط: قبل ومكتشف ومضاف ومكرر ومرفوض ومتنازع وموثق ونهائي، كل رقم بعدّه ومصدره. لا جذر ولا معنى يُخترع لملء فجوة: العاري والمتنازع والمحتجَز يبقون معلنين حتى مصدر معتمد مراجع. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.',
- publishState:{liveVersion:'v80',localServiceWorker:'v124',held:true,
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'},
  inventory:{roots:roots.length,records:30194,
   verses:Object.keys(quran.verses).length,

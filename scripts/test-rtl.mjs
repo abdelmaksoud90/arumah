@@ -16,9 +16,9 @@ const roots=read('data/roots.json'),quran=read('data/quran.json'),
  meaningsArr=loadMeaningsData().meanings;
 const count=(re,s=html)=>(s.match(re)||[]).length;
 check('meta phase52',meta.phase===52&&meta.name==='RTL System');
-check('held v80/v101',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v101'&&
- meta.publishState.held===true&&meta.publishState.syncEntries===217&&
+check('held v80/v101',meta.publishState.liveVersion==='published-current'&&
+ meta.publishState.localServiceWorker==='published-current'&&
+ meta.publishState.held===false&&meta.publishState.syncEntries===217&&
  meta.publishState.githubHead===
  '7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
 check('root rtl lang viewport dark',
@@ -94,7 +94,7 @@ check('forms direction structural',
  body.includes('id="advancedSearchVerseRef" type="search" dir="ltr"')&&
  body.includes('id="importInput" class="code-input bidi-auto" dir="auto"')&&
  body.includes('id="backupRestoreInput" class="code-input bidi-auto" dir="auto"'));
-check('navigation structural',controls.nav===2&&controls.navGroups===6&&
+check('navigation structural',controls.nav===3&&controls.navGroups===6&&
  controls.backButtons>=30&&body.includes('<nav class="browse-link-wrap nav-actions" aria-label="أقسام أرومة">'));
 check('chart logical structural',
  html.includes("bar.className = 'rtl-chart-bar'")&&
@@ -174,7 +174,7 @@ check('samples twelve exact',meta.samples.length===12&&
 check('registry not fetched',!html.includes('data/rtl'));
 check('sw v102 lazy',['sw.js','assets/sw.js'].every(f=>{
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- return sw.includes('arumah-static-v135')&&!sw.includes('data/rtl');}));
+ return sw.includes('arumah-static-v136')&&!sw.includes('data/rtl');}));
 check('inventory baseline',meta.inventory.roots===9281&&
  meta.inventory.records===30194&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktbVerses===279&&

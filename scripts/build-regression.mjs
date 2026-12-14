@@ -62,7 +62,7 @@ if(failed.length)throw new Error('regression baselines failed: '+
 const localIndexBytes=Buffer.byteLength(html);
 const meta={phase:64,name:'Regression Testing',builtAt:new Date().toISOString(),
  declaration:'خطوط أساس ذهبية مقيسة من البيانات والكود المحليين مقابل الحي v80: كل ميزة جديدة يجب ألا تكسر القديمة، والانحراف الوحيد المعلن هو طبقات المراحل 32–77 المحتجزة بلا نشر حتى تحقق المستخدم؛ أي كسر في خط أساس فشل صريح لا يُخفى.',
- publishState:{liveVersion:'v80',localServiceWorker:'v124',held:true,
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'},
  live:{version:'v80',homepageBytes:1216060,
   homepageSha256:'ec2c9706f5050926a1731e24c66d98cf5d6c8febe1ea30f8c49ec250c7d3dde4',

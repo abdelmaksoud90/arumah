@@ -10,8 +10,8 @@ const meta=read('data/final-ai/index.json').meta;
 let n=0,fails=0;
 const check=(name,cond)=>{n++;if(!cond){fails++;console.log('FAIL',name);}};
 check('phase 75 held v80/v124 exact phrase',meta.phase===75&&
- meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v124'&&meta.publishState.held&&
+ meta.publishState.liveVersion==='published-current'&&
+ meta.publishState.localServiceWorker==='published-current'&&meta.publishState.held===false&&
  meta.exactPhrase==='لا توجد بيانات موثقة كافية.');
 check('rows 10/10 fixes 4',meta.rows.length===10&&
  meta.rows.every(r=>r.pass)&&meta.summary.passed===10&&
@@ -107,7 +107,7 @@ check('controls',wordIndex['كتاب']==='ك-ت-ب'&&
 check('nav 55 groups 2/9/6/4/7/30',meta.summary.navButtons===58&&
  JSON.stringify(meta.summary.groupCounts)==='[2,9,6,4,7,30]');
 check('views 62 ids 753 dup 0',meta.summary.views===64&&
- meta.summary.ids===768&&meta.summary.duplicateIds===0);
+ meta.summary.ids===770&&meta.summary.duplicateIds===0);
 check('lazy view wiring',html.includes("fetch('data/final-ai/index.json')")&&
  html.includes('id="finalAiBtn"')&&
  html.includes('finalAiView.hidden = view !== finalAiView')&&
@@ -116,7 +116,7 @@ check('registry lazy not precached',
  (html.match(/data\/final-ai/g)||[]).length===1&&
  !raw('sw.js').includes('data/final-ai'));
 for(const f of ['sw.js','assets/sw.js'])
- check(f+' v124',raw(f).includes('arumah-static-v135'));
+ check(f+' v124',raw(f).includes('arumah-static-v136'));
 check('index size matches',meta.local.indexBytes===Buffer.byteLength(html));
 check('gold/coverage unchanged',meta.inventory.goldCorrect===14529&&
  meta.inventory.goldCovered===14544&&meta.inventory.wrong===12&&

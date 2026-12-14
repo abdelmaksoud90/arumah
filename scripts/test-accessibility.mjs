@@ -11,9 +11,9 @@ const count=(re,s=html)=>(s.match(re)||[]).length;
 let passed=0,total=0;
 const check=(n,c)=>{total++;if(c)passed++;else console.log('FAIL',n);};
 check('meta phase54',meta.phase===54&&meta.name==='Accessibility');
-check('held v80/v103',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v103'&&
- meta.publishState.held===true&&meta.publishState.syncEntries===217&&
+check('held v80/v103',meta.publishState.liveVersion==='published-current'&&
+ meta.publishState.localServiceWorker==='published-current'&&
+ meta.publishState.held===false&&meta.publishState.syncEntries===217&&
  meta.publishState.githubHead==='7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
 check('inventory',meta.inventory.roots===9281&&meta.inventory.records===30194&&
  meta.inventory.verses===6236&&meta.inventory.quranMismatch===0&&
@@ -27,7 +27,7 @@ check('skip link first',body.trimStart().startsWith(
  '<a class="skip-link" href="#mainContent">تخطَّ إلى المحتوى</a>'));
 check('main target',body.includes(
  '<main class="page" id="mainContent" tabindex="-1">'));
-check('semantic navs',count(/<nav\b/g,body)===2&&
+check('semantic navs',count(/<nav\b/g,body)===3&&
  body.includes('<nav class="browse-link-wrap nav-actions" aria-label="أقسام أرومة">')&&
  body.includes('<nav class="footer-links" aria-label="روابط التطبيق">')&&
  !body.includes('role="navigation"'));
@@ -59,7 +59,7 @@ check('buttons named exact',buttons.length===meta.summary.buttons&&
 check('tabindex only -1',JSON.stringify(
  [...html.matchAll(/tabindex="(-?\d+)"/g)].map(m=>+m[1]))==='[-1]');
 check('aria counts',count(/aria-live=/g)===meta.summary.ariaLive&&
- count(/aria-label=/g)===118&&count(/aria-expanded=/g)===4&&
+ count(/aria-label=/g)===120&&count(/aria-expanded=/g)===4&&
  count(/setAttribute\('aria-label'/g)>=10);
 check('keyboard handlers',count(/addEventListener\('keydown'/g)>=5&&
  count(/Escape/g)>=5&&count(/\.focus\(\)/g)>=3);
@@ -87,7 +87,7 @@ const lum=h=>{const rgb=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255)
  return 0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2];};
 const ratio=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);
  return Math.round(((x+0.05)/(y+0.05))*100)/100;};
-check('muted fixed',light['--muted']==='#776452');
+check('muted fixed',light['--muted']==='#6f5942');
 check('contrast pairs exact',meta.contrast.length===38&&
  meta.contrast.every(x=>{const t=x.theme==='light'?light:dark;
   return t[x.fg]===x.fgValue&&t[x.bg]===x.bgValue&&
@@ -126,7 +126,7 @@ check('registry not fetched',!html.includes('data/accessibility'));
 const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
 const swA=fs.readFileSync(path.join(root,'assets/sw.js'),'utf8');
 check('sw v103 lazy',[sw,swA].every(s=>
- s.includes('arumah-static-v135')&&!s.includes('data/accessibility')));
+ s.includes('arumah-static-v136')&&!s.includes('data/accessibility')));
 check('homepage bytes',meta.summary.homepageBytes+0===Buffer.byteLength(html) /* Phase 55 preload delta */);
 const quran=read('data/quran.json'),raw=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));

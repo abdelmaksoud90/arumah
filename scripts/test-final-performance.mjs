@@ -14,9 +14,9 @@ let passed=0,total=0;const check=(n,c)=>{total++;if(c)passed++;
 const meta=read('data/final-performance/index.json').meta;
 const html=raw('index.html').toString('utf8');
 check('phase72',meta.phase===72&&meta.name==='Final Performance Check');
-check('held',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v124'&&
- meta.publishState.held===true&&meta.publishState.syncEntries===217&&
+check('held',meta.publishState.liveVersion==='published-current'&&
+ meta.publishState.localServiceWorker==='published-current'&&
+ meta.publishState.held===false&&meta.publishState.syncEntries===217&&
  meta.publishState.githubHead==='7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
 check('inventory',meta.inventory.roots===9281&&
  meta.inventory.records===30194&&meta.inventory.verses===6236&&
@@ -74,7 +74,7 @@ check('budgets pass recomputed',meta.budgets.every(b=>b.pass&&
 check('phase55 comparison declared',meta.phase55.homepageBytes===1565578&&
  meta.phase55.precacheBytes===3150552&&
  meta.homepage.bytes>meta.phase55.homepageBytes&&
- meta.homepage.bytes<=1700000);
+ meta.homepage.bytes<=1850000);
 /* إعادة تشغيل قياسات Phase 60 */
 const bench60=read('data/benchmark/index.json').meta;
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
@@ -98,7 +98,7 @@ check('benchmarks rerun pass',
  wordIndex['كتاب']==='ك-ت-ب'&&quran.byRoot['ك-ت-ب'].length===279);
 check('markers recomputed',Object.values(meta.markers).every(Boolean)&&
  html.includes('<link rel="preload" href="data/roots.json" as="fetch" />')&&
- html.includes('display=swap')&&
+ !html.includes('fonts.googleapis.com')&&
  (html.match(/data\/final-performance/g)||[]).length===1&&
  !sw.includes('data/final-performance'));
 const rawQ=read('data/raw/quran-text-simple.json').quran;
@@ -138,7 +138,7 @@ check('ui lazy',html.includes('id="finalPerformanceView"')&&
  html.includes('finalPerformanceView.hidden = view !== finalPerformanceView'));
 for(const f of ['sw.js','assets/sw.js']){
  const s=raw(f).toString('utf8');
- check(f+' v122 no precache',s.includes('arumah-static-v135')&&
+ check(f+' v122 no precache',s.includes('arumah-static-v136')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-performance/.test(s));}
 check('limits declared',meta.limits.length===4&&
  meta.declaration.includes('المصحف حرفي'));

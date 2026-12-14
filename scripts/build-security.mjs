@@ -114,13 +114,13 @@ const meta={phase:57,name:'Security',builtAt:new Date().toISOString(),
   noEval:sinks.evalCalls===0&&sinks.newFunction===0,
   innerHtmlClearOnly:sinks.innerHTMLNonEmptyWrites===0,
   noSecrets:secretHits===0,
-  swV106:sw.includes('arumah-static-v135')},
+  swV106:sw.includes('arumah-static-v136')},
  limitations:[
   'لا CSP مطبقة: السكربت والستايل مضمّنان؛ CSP صارمة تحتاج هيدر استضافة أو إعادة هيكلة — معلنة لا مخفية',
   'مداخل الملفات بلا سقف حجم: ملف ضخم يجمّد تبويب المستخدم نفسه فقط، لا خادم ولا مستخدم آخر',
   'روابط مصادر المعاجم http لا https كما هي مسجلة في البيانات؛ الحارس يسمح بالبروتوكولين ولا يغيّر المصدر',
   'المسح أنماط معروفة على السطح المنشور فقط؛ data/raw خارج النشر وخارج المسح'],
- publishState:{liveVersion:'v80',localServiceWorker:'v108',held:true,
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'}};
 fs.mkdirSync(path.join(root,'data/security'),{recursive:true});
 fs.writeFileSync(path.join(root,'data/security/index.json'),

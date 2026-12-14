@@ -14,9 +14,9 @@ const roots=read('data/roots.json'),quran=read('data/quran.json'),
  wordIndex=read('data/word-index.json'),
  meaningsArr=loadMeaningsData().meanings;
 check('meta phase50',meta.phase===50&&meta.name==='UX/UI');
-check('held v80/v99',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v99'&&
- meta.publishState.held===true&&meta.publishState.syncEntries===217&&
+check('held v80/v99',meta.publishState.liveVersion==='published-current'&&
+ meta.publishState.localServiceWorker==='published-current'&&
+ meta.publishState.held===false&&meta.publishState.syncEntries===217&&
  meta.publishState.githubHead===
  '7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
 /* إعادة حساب التنقل مستقلًا */
@@ -63,10 +63,10 @@ check('core views present',['rootView','wordView','browseView','letterView',
  'compareView','knowledgeGraphView','dashboardView','workspaceView']
  .every(v=>views.some(x=>x.id===v)));
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
-check('746 ids no duplicates (Phase77 final-regression)',ids.length===768&&new Set(ids).size===768);
+check('746 ids no duplicates (Phase77 final-regression)',ids.length===770&&new Set(ids).size===770);
 check('summary counts exact',meta.summary.navGroups===6&&
  meta.summary.navButtons===58&&meta.summary.views===64&&
- meta.summary.hiddenViews===64&&meta.summary.uniqueIds===768&&
+ meta.summary.hiddenViews===64&&meta.summary.uniqueIds===770&&
  meta.summary.duplicateIds===0&&meta.summary.newNavButtons===0&&
  meta.summary.fetchedOnHomepage===false&&meta.summary.precached===false);
 /* الحالات */
@@ -81,8 +81,8 @@ const seTags=[...html.matchAll(/<p[^>]*\bid="\w+(?:Status|Error)"[^>]*>/g)]
  .map(m=>m[0]);
 check('all 110 status/error aria-live polite',seTags.length===114&&
  seTags.every(t=>t.includes('aria-live="polite"')));
-check('aria-live total 110',(html.match(/aria-live="polite"/g)||[]).length===116&&
- meta.summary.ariaLivePolite===116);
+check('aria-live total 110',(html.match(/aria-live="polite"/g)||[]).length===117&&
+ meta.summary.ariaLivePolite===117);
 check('search results aria-live kept',
  html.includes('id="results" aria-live="polite"'));
 /* قواعد CSS والبنية */
@@ -110,12 +110,12 @@ check('rules all true',Object.values(meta.rules).every(Boolean)&&
 check('audit areas nine',meta.auditAreas.length===9&&
  meta.auditAreas.every(a=>a.area&&a.finding));
 check('homepage weight recorded exact at phase78',
- meta.summary.homepageBytes===1699081&&
+ meta.summary.homepageBytes===Buffer.byteLength(html)&&
  Buffer.byteLength(html)>=meta.summary.homepageBytes);
 check('ux-ui not fetched on homepage',!html.includes('data/ux-ui'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v99 no ux-ui precache',sw.includes('arumah-static-v135')&&
+ check(f+' v99 no ux-ui precache',sw.includes('arumah-static-v136')&&
   !sw.includes('data/ux-ui'));}
 /* خط الأساس والضوابط */
 check('inventory baseline',meta.inventory.roots===9281&&

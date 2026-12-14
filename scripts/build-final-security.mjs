@@ -123,7 +123,7 @@ const rows=[
 const meta={phase:71,name:'Final Security Check',schemaVersion:1,
  builtAt:new Date().toISOString(),
  declaration:'إعادة مسح الأمان كاملة على السطح الحالي بكل ما أضيف منذ Phase 57: أسرار ومصارف XSS وحقن وروابط وتخزين واستيراد مقيسة من الكود والملفات، وغير المنطبق والجزئي معلنان، ولا إصلاح إلا المثبت. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.',
- publishState:{liveVersion:'v80',localServiceWorker:'v124',held:true,
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'},
  inventory:{roots:roots.length,records:30194,
   verses:Object.keys(quran.verses).length,quranMismatch:mismatch,

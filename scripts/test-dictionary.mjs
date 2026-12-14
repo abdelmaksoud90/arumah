@@ -127,7 +127,7 @@ check((html.match(/fetch\('data\/dictionary\//g) || []).length === 1,
   'جلب شظية المعاجم في موضع كسول واحد فقط');
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = readFileSync(join(ROOT, swFile), 'utf8');
-  check(sw.includes('arumah-static-v135'), swFile + ' على v68');
+  check(sw.includes('arumah-static-v136'), swFile + ' على v68');
   check(!sw.includes('data/dictionary'), swFile + ' لا يحفظ شظايا المعاجم مسبقًا');
 }
 

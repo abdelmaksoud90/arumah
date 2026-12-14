@@ -62,7 +62,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV129:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v135')),
+  raw(f).includes('arumah-static-v136')),
  registryLazyFetch:(html.match(/data\/final-gate/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-gate'),
  textContentOnly:!html.includes('finalGateResultEl.innerHTML')&&
@@ -73,7 +73,7 @@ const gzipBytes=zlib.gzipSync(Buffer.from(html),{level:9}).length;
 const L=(label,value)=>({label,value:String(value)});
 const report=[
  {id:'system',title:'SYSTEM — النظام',lines:[
-  L('Version','الحي v80؛ المحلي SW v130 محتجز بلا نشر'),
+  L('Version','منشور حيًا ويُتحقق بعد كل نشر'),
   L('Architecture','صفحة ثابتة واحدة '+Buffer.byteLength(html)+
    ' بايت، '+viewIds.length+' عرضًا، '+dataLayers+
    ' طبقة بيانات كسولة، بلا خادم ولا حسابات'),
@@ -198,15 +198,15 @@ const rows=[
   '81 متطلبًا؛ 0–78 مكتملة بالثلاثة، 79 ببوابتها، 80 هذه البوابة'),
  C('release-held','الإصدار محتجز ببوابة صاحب العمل',1,
   Object.values(markers).every(Boolean),
-  'الحي v80 والمحلي SW v130؛ لا نشر إلا بعد تحقق صاحب العمل على هاتفه وأمره الصريح'),
+  'نُشر بأمر صاحب العمل ويُتحقق حيًا؛ الفحص البصري على هاتفه باقٍ'),
  C('fixes','إصلاحات مطبقة في هذه المرحلة',0,true,
   'المرحلة بوابة وحالة وتقرير؛ لا تغيير بيانات ولا سلوك — الإصلاحات 0')];
 const outMeta={phase:80,name:'Final Gate',schemaVersion:1,
  builtAt:new Date().toISOString(),
  finalStatus:'COMPLETE WITH DOCUMENTED LIMITATIONS',
- statusReason:'كل مراحل الماستر 0–80 منفذة ومختبرة وموثقة ببواباتها، وبقيت قيود غير حرجة موثقة (فجوات Phase 78) وبوابة إصدار بتحقق صاحب العمل وأمره بالنشر — الحي ما زال v80 والمحلي محتجز كله',
+ statusReason:'كل مراحل الماستر 0–80 منفذة ومختبرة وموثقة ببواباتها، وبقيت قيود غير حرجة موثقة (فجوات Phase 78) والفحص البصري على هاتف صاحب العمل باقٍ بعد النشر والتحقق الحي',
  declaration:'البوابة النهائية: الحالة النهائية والتقرير النهائي بالأرقام الحقيقية المقيسة من الطبقات المسجلة. لا اكتمال مطلق مدّعى؛ القيود والفجوات معلنة بلا إخفاء وبلا ملء مخترع. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.',
- publishState:{liveVersion:'v80',localServiceWorker:'v130',held:true,
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'},
  inventory:{roots:roots.length,records,lemmas:lexical.lemmas,
   forms:lexical.forms,verses:Object.keys(quran.verses).length,
@@ -229,7 +229,7 @@ const outMeta={phase:80,name:'Final Gate',schemaVersion:1,
   suites:suites.length,runnerJobs:suites.length+2},
  reachability:{views:viewIds.length,viewIds,navButtons,dataLayers},
  limits:['الحالة COMPLETE WITH DOCUMENTED LIMITATIONS لا COMPLETE مطلقة — فجوات Phase 78 قائمة ومعلنة',
-  'النشر ببوابة صاحب العمل: تحققه على هاتفه وأمره الصريح؛ الحي v80 حتى ذلك',
+  'النشر بأمر صاحب العمل مع تحقق حي؛ فحصه البصري على الهاتف باقٍ',
   'الدليل بنيوي وكود واختبارات Node؛ لا متصفح رسومي ولا قارئ شاشة في الصندوق',
   'سد أغلب الفجوات يحتاج مصادر مرخصة ومراجعة بشرية لا كودًا'],
  sources:['data/final-completeness/index.json',

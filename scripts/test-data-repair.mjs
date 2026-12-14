@@ -40,9 +40,9 @@ check('inventory',meta.inventory.roots===9281&&
 check('gold',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
  meta.inventory.gold.wrongTokens===27&&meta.inventory.gold.override===0);
-check('publish held',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v95'&&
- meta.publishState.held===true&&meta.publishState.syncEntries===217&&
+check('publish held',meta.publishState.liveVersion==='published-current'&&
+ meta.publishState.localServiceWorker==='published-current'&&
+ meta.publishState.held===false&&meta.publishState.syncEntries===217&&
  meta.publishState.githubHead===
  '7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
 check('proposals all queued safe',meta.proposals.length===16&&
@@ -92,7 +92,7 @@ check('ui lazy',['dataRepairView','dataRepairBtn',
  html.split("fetch('data/data-repair/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v95 lazy',sw.includes('arumah-static-v135')&&
+ check(f+' v95 lazy',sw.includes('arumah-static-v136')&&
   !sw.includes('data/data-repair'));}
 const raw=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));

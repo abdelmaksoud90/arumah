@@ -10,8 +10,8 @@ const sw=raw('sw.js').toString('utf8');
 let passed=0,total=0;
 const check=(n,c)=>{total++;if(c)passed++;else console.log('FAIL',n);};
 check('meta phase56',meta.phase===56&&meta.name==='Scalability');
-check('held v80/v108',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v108'&&meta.publishState.held===true&&
+check('held v80/v108',meta.publishState.liveVersion==='published-current'&&
+ meta.publishState.localServiceWorker==='published-current'&&meta.publishState.held===false&&
  meta.publishState.syncEntries===217&&
  meta.publishState.githubHead==='7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
 check('inventory',meta.inventory.roots===9281&&meta.inventory.records===30194&&
@@ -64,7 +64,7 @@ check('budgets pass',meta.budgets.length===6&&
  meta.summary.budgetFailures===0);
 check('markers all true',Object.values(meta.markers).every(Boolean));
 check('sw v108 both',['sw.js','assets/sw.js'].every(f=>
- raw(f).toString('utf8').includes('arumah-static-v135')));
+ raw(f).toString('utf8').includes('arumah-static-v136')));
 check('registry lazy',!html.includes('data/scalability')&&
  !sw.includes('data/scalability'));
 check('summary exact',meta.summary.mechanisms===8&&meta.summary.budgets===6&&

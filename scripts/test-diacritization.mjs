@@ -160,7 +160,7 @@ check('UI markers', ['diacView', 'diacBtn', 'function openDiac', 'function runDi
   .every((m) => html.includes(m)));
 check('SW v77 both, diacritization not precached', ['sw.js', 'assets/sw.js'].every((f) => {
   const sw = fs.readFileSync(path.join(root, f), 'utf8');
-  return sw.includes('arumah-static-v135') && !sw.includes('data/diacritization');
+  return sw.includes('arumah-static-v136') && !sw.includes('data/diacritization');
 }));
 check('homepage does not fetch shards eagerly',
   !html.includes("loadDiacShard('") && html.includes('diacShardCache'));

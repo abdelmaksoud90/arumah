@@ -133,7 +133,7 @@ const views=(html.match(/class="corpus-view"/g)||[]).length;
 const meta={phase:61,name:'Benchmark Dataset',schemaVersion:1,
  builtAt:new Date().toISOString(),
  declaration:'مجموعة اختبار من البيانات المسجلة فقط: كل عنصر مدخل وتوقع مسجل (جذر/لمّة/وزن حيث سُجلت) ومصدر وموضع أول ورود حيث سُجل؛ الفئات قد تتداخل، والتقسيم حتمي ببصمة SHA256 للفئة والمدخل (70/15/15)، والحديثة صفر صريح بلا مدونة مرخصة — لا بيانات خارجية مخترعة.',
- publishState:{liveVersion:'v80',localServiceWorker:'v110',held:true,
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127',syncEntries:217,
   note:'محلي فقط بلا نشر حتى تحقق المستخدم صباحًا'},
  inventory:{roots:roots.length,records,verses:6236,quranMismatch:mismatch,

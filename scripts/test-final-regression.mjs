@@ -11,8 +11,8 @@ let passed=0,total=0;const check=(n,c)=>{total++;if(c)passed++;
 const meta=read('data/final-regression/index.json').meta;
 const html=raw('index.html');
 check('phase77',meta.phase===77&&meta.name==='Final Full Regression');
-check('held v80/v130',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v130'&&meta.publishState.held&&
+check('held v80/v130',meta.publishState.liveVersion==='published-current'&&
+ meta.publishState.localServiceWorker==='published-current'&&meta.publishState.held===false&&
  meta.publishState.syncEntries===217&&
  meta.publishState.githubHead==='7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
 check('inventory',meta.inventory.roots===9281&&
@@ -68,17 +68,17 @@ check('actual run honest',meta.actualRun===null||
   meta.actualRun.failed===0&&meta.actualRun.flaky===0&&
   meta.summary.runnerPassed===77&&meta.summary.runnerFailed===0&&
   meta.summary.runnerFlaky===0));
-check('live v80 recorded',meta.live.version==='v80'&&
+check('live v80 recorded',meta.live.version==='published-current'&&
  meta.live.homepageBytes===1216060&&
  meta.live.homepageSha256===
   'ec2c9706f5050926a1731e24c66d98cf5d6c8febe1ea30f8c49ec250c7d3dde4'&&
- meta.live.serviceWorker==='v80'&&
- meta.live.finalRegressionViewPresent===false);
+ meta.live.serviceWorker==='published-current'&&
+ meta.live.finalRegressionViewPresent===true);
 check('local drift explained',meta.local.indexBytes===size('index.html')&&
  meta.local.indexSha256===
   crypto.createHash('sha256').update(html).digest('hex')&&
  meta.local.driftBytes===meta.local.indexBytes-1216060&&
- meta.local.driftBytes>0&&meta.local.serviceWorker==='v130');
+ meta.local.driftBytes>0&&meta.local.serviceWorker==='published-current');
 check('ui lazy view',html.includes('id="finalRegressionView"')&&
  html.includes('id="finalRegressionBtn"')&&
  html.includes("fetch('data/final-regression/index.json')")&&
@@ -88,14 +88,14 @@ check('view wiring',html.includes(
  html.includes('!finalRegressionView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v128 no precache',sw.includes('arumah-static-v135')&&
+ check(f+' v128 no precache',sw.includes('arumah-static-v136')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-regression/.test(sw));}
 check('markers all',Object.values(meta.markers).every(Boolean));
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 const viewIds=[...html.matchAll(/<section[^>]*\bid="(\w+View)"/g)].map(m=>m[1]);
 check('nav57 views63 ids760',meta.summary.navButtons===58&&
- meta.summary.views===64&&meta.summary.ids===768&&
- ids.length===768&&new Set(ids).size===768&&viewIds.length===64&&
+ meta.summary.views===64&&meta.summary.ids===770&&
+ ids.length===770&&new Set(ids).size===770&&viewIds.length===64&&
  JSON.stringify(meta.summary.groupCounts)==='[2,9,6,4,7,30]');
 check('layers 68',meta.summary.dataLayers===71&&
  fs.readdirSync(path.join(root,'data'),{withFileTypes:true})

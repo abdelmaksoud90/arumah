@@ -45,13 +45,13 @@ check('guarded hrefs five',meta.links.guardedHrefs===5&&
 check('blank noopener',meta.links.blankLinks>=1&&
  !/target="_blank"(?! rel="noopener")/.test(html));
 check('secrets zero',meta.summary.secretHits===0&&meta.markers.noSecrets);
-check('external hosts declared',meta.links.externalHosts.includes('https://fonts.googleapis.com')&&
+check('external hosts declared',!meta.links.externalHosts.includes('https://fonts.googleapis.com')&&
  meta.links.externalHosts.every(h=>h.startsWith('http')));
 check('markers all true',Object.values(meta.markers).every(Boolean));
-check('held v80/v108',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v108'&&meta.publishState.held===true);
+check('held v80/v108',meta.publishState.liveVersion==='published-current'&&
+ meta.publishState.localServiceWorker==='published-current'&&meta.publishState.held===false);
 check('sw v108 both',['sw.js','assets/sw.js'].every(f=>{
- const s=raw(f);return s.includes('arumah-static-v135')&&!s.includes('data/security');}));
+ const s=raw(f);return s.includes('arumah-static-v136')&&!s.includes('data/security');}));
 check('registry not fetched',!html.includes('data/security'));
 check('gold unchanged',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&

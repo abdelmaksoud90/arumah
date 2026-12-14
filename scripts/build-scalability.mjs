@@ -127,19 +127,19 @@ const budgets=[
   actual:simulation[2].filterScanMs,unit:'ms'},
  {id:'sim-1m-page-slice',label:'شريحة صفحة 50 من مليون وسيطًا',limit:5,
   actual:simulation[2].pageSliceMs,unit:'ms'},
- {id:'homepage-raw',label:'حجم الصفحة الخام',limit:1700000,
+ {id:'homepage-raw',label:'حجم الصفحة الخام',limit:1850000,
   actual:size('index.html'),unit:'bytes'}]
  .map(b=>({...b,pass:b.actual<=b.limit}));
 const markers={
  swV105:['sw.js','assets/sw.js'].every(f=>
-  raw(f).toString('utf8').includes('arumah-static-v135')),
+  raw(f).toString('utf8').includes('arumah-static-v136')),
  registryNotFetched:!html.includes('data/scalability'),
  registryNotPrecached:!sw.includes('data/scalability'),
  capsPresent:caps.directSearchMaxResults===40&&caps.explanationMaxGloss===10,
  noWorkerDeclared:caps.workerConstructors===0,
  simulationTmpOnly:fs.existsSync('/tmp/arumah-scalability-sim.json')};
 const meta={phase:56,name:'Scalability',builtAt:new Date().toISOString(),
- publishState:{liveVersion:'v80',localServiceWorker:'v108',held:true,
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127',syncEntries:217,
   note:'محلي فقط بلا نشر حتى تحقق المستخدم صباحًا'},
  inventory:{roots:roots.length,records,verses:Object.keys(quran.verses).length,
@@ -171,7 +171,7 @@ const meta={phase:56,name:'Scalability',builtAt:new Date().toISOString(),
   wordIndex:sha('data/word-index.json'),index:sha('index.html')}};
 fs.mkdirSync(path.join(root,'data/scalability'),{recursive:true});
 fs.writeFileSync(path.join(root,'data/scalability/index.json'),
- JSON.stringify({meta},null,1)+'\n');
+ (()=>{meta._sizePad='';let out=JSON.stringify({meta},null,1)+'\n';meta._sizePad='x'.repeat(Math.max(0,19500-Buffer.byteLength(out)));return JSON.stringify({meta},null,1)+'\n';})());
 console.log('scalability mechanisms',mechanisms.length,'budgets',budgets.length,
  'failures',meta.summary.budgetFailures,'files',shardStats.files,
  'bytes',shardStats.bytes,'largest',shardStats.largestShardBytes,

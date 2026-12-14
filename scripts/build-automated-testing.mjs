@@ -82,7 +82,7 @@ const categories=Object.entries(CATS).map(([id,c])=>({id,...c,
 if(categories.some(c=>!c.suites))throw new Error('empty category');
 const meta={phase:63,name:'Automated Testing',builtAt:new Date().toISOString(),
  declaration:'مشغّل واحد محلي يشغّل كل الأجنحة والمدقق والتغطية الرسمية بترتيب حتمي، ويعيد تشغيل الفاشل مرة لكشف التذبذب، ويكتب تقرير JSON — بلا خادم CI ولا حساب ولا إرسال؛ رحلة E2E بنيوية من الكود لتعذر المتصفح الرسومي في الصندوق.',
- publishState:{liveVersion:'v80',localServiceWorker:'v124',held:true,
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'},
  inventory:{roots:roots.length,records,verses:Object.keys(quran.verses).length,
   quranMismatch:mismatch,ktb:279,alm:728,coveragePct:98.53,

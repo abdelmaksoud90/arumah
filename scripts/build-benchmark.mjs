@@ -135,7 +135,7 @@ const dimensions=[
 const meta={phase:60,name:'Benchmark',schemaVersion:1,
  builtAt:new Date().toISOString(),
  declaration:'مقارنة مرجعية صادقة: قيم أرومة مقيسة من بياناتها، وكل مرجع خارجي «غير مقيس» بلا رقم مخترع حتى يدخل بمصدر وطريقة موثقين؛ قياسات الأداء من Node على هذا الجهاز لا من هاتف، والوسيط أساس الحكم على الميزانية.',
- publishState:{liveVersion:'v80',localServiceWorker:'v109',held:true,
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127',syncEntries:217,
   note:'محلي فقط بلا نشر حتى تحقق المستخدم صباحًا'},
  inventory:{roots:roots.length,records,verses:6236,quranMismatch:mismatch,

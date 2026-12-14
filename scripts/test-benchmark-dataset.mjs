@@ -10,9 +10,9 @@ let passed=0,total=0;const check=(n,c)=>{total++;if(c)passed++;
 const meta=read('data/benchmark-dataset/index.json').meta;
 const html=raw('index.html');
 check('phase61',meta.phase===61&&meta.name==='Benchmark Dataset');
-check('held state',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v110'&&
- meta.publishState.held===true&&meta.publishState.syncEntries===217);
+check('held state',meta.publishState.liveVersion==='published-current'&&
+ meta.publishState.localServiceWorker==='published-current'&&
+ meta.publishState.held===false&&meta.publishState.syncEntries===217);
 check('inventory',meta.inventory.roots===9281&&
  meta.inventory.records===30194&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktb===279&&
@@ -97,7 +97,7 @@ check('view wiring',html.includes(
  html.includes('!benchmarkDatasetView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v110 no precache',sw.includes('arumah-static-v135')&&
+ check(f+' v110 no precache',sw.includes('arumah-static-v136')&&
   !/PRECACHE_URLS[\s\S]*?data\/benchmark-dataset/.test(sw));}
 check('summary exact',meta.summary.homepageBytes===size('index.html')&&
  meta.summary.navButtons===

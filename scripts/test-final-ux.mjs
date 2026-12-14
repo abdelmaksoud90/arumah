@@ -18,8 +18,8 @@ const viewIds=[...html.matchAll(/<section[^>]*\bid="(\w+View)"/g)].map(m=>m[1]);
 const navRegion=html.slice(html.indexOf('nav-actions'));
 const navHtml=navRegion.slice(0,navRegion.indexOf('</nav>'));
 check('phase 73 held v80/v122',meta.phase===73&&
- meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v124'&&meta.publishState.held);
+ meta.publishState.liveVersion==='published-current'&&
+ meta.publishState.localServiceWorker==='published-current'&&meta.publishState.held===false);
 check('rows 10/10 fixes 0',meta.rows.length===10&&
  meta.rows.every(r=>r.pass)&&meta.summary.passed===10&&
  meta.summary.failed===0&&meta.summary.fixes===0);
@@ -33,10 +33,10 @@ check('nav 54 groups 2/9/6/4/7/26',
 check('views 62 hidden 61',viewIds.length===64&&
  count(html,/<section[^>]*\bid="\w+View" hidden/g)===64&&
  viewIds.includes('finalUxView'));
-check('ids 753 no duplicates',ids.length===768&&
- new Set(ids).size===768&&meta.summary.duplicateIds===0);
-check('aria-live 110',count(html,/aria-live="polite"/g)===116&&
- meta.summary.ariaLive===116);
+check('ids 753 no duplicates',ids.length===770&&
+ new Set(ids).size===770&&meta.summary.duplicateIds===0);
+check('aria-live 110',count(html,/aria-live="polite"/g)===117&&
+ meta.summary.ariaLive===117);
 check('status/error 53/53',
  ids.filter(i=>/Status$/.test(i)).length===57&&
  ids.filter(i=>/Error$/.test(i)).length===57);
@@ -70,7 +70,7 @@ check('registry lazy not precached',
  (html.match(/data\/final-ux/g)||[]).length===1&&
  !raw('sw.js').includes('data/final-ux'));
 for(const f of ['sw.js','assets/sw.js'])
- check(f+' v122',raw(f).includes('arumah-static-v135'));
+ check(f+' v122',raw(f).includes('arumah-static-v136'));
 check('index size matches',meta.local.indexBytes===Buffer.byteLength(html));
 check('gold/coverage unchanged',meta.inventory.goldCorrect===14529&&
  meta.inventory.goldCovered===14544&&meta.inventory.wrong===12&&

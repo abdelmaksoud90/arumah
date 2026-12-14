@@ -71,7 +71,7 @@ const markers={
  draftLabel:html.includes('مسودة — لم تُراجَع'),
  unsupportedLabel:html.includes('لا مصدر موثق مرخّص بعد'),
  swV124:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v135')),
+  raw(f).includes('arumah-static-v136')),
  registryLazyFetch:(html.match(/data\/final-scientific/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-scientific'),
  textContentOnly:!html.includes('finalScientificResultEl.innerHTML')&&
@@ -161,7 +161,7 @@ const rows=[
 const meta={phase:74,name:'Final Scientific Check',schemaVersion:1,
  builtAt:new Date().toISOString(),
  declaration:'مراجعة عينات أخيرة للجذور والكلمات والمعاني والصرف والاشتقاقات والمصادر والأدلة والادعاءات التاريخية، مع النسبة والوسم والتعارض بطرفيه وصدق الاكتمال، مقيسة من البيانات والسجلات نفسها، ولا إصلاح إلا المثبت. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.',
- publishState:{liveVersion:'v80',localServiceWorker:'v124',held:true,
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'},
  inventory:{roots:roots.length,records,
   verses:Object.keys(quran.verses).length,quranMismatch:mismatch,

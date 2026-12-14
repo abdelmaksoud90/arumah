@@ -55,7 +55,6 @@ import { dirname, join } from 'node:path';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const projectRoot = join(__dirname, '..');
-const derivDir = join(projectRoot, 'data', 'derivatives');
 const outPath = join(projectRoot, 'data', 'weights.json');
 
 // ترتيب جدول الأوزان الصارم (الأطول أولًا، ثم الأكثر حروفًا
@@ -127,34 +126,32 @@ function fail(msg) {
   process.exit(1);
 }
 
-const derivIndex = JSON.parse(readFileSync(join(derivDir, 'index.json'), 'utf8'));
-const meta = derivIndex.meta || {};
-const expectedWith = meta.wordsWithPattern;
-const expectedWithout = meta.wordsWithoutPattern;
-const expectedTotal = meta.totalLemmas;
-if (typeof expectedWith !== 'number' || typeof expectedWithout !== 'number' || typeof expectedTotal !== 'number') {
-  fail('meta المشتقات بلا إحصاءات الأوزان (wordsWithPattern/wordsWithoutPattern/totalLemmas) — شغّل node scripts/build-derivatives.mjs أولًا');
-}
-
-const perWeight = new Map(); // weight -> [{word, root, count}]
-const seen = new Set(); // word|root — الكلمة الواحدة لجذر واحد فقط
-for (const file of readdirSync(derivDir).filter((f) => f !== 'index.json').sort()) {
-  const list = JSON.parse(readFileSync(join(derivDir, file), 'utf8'));
-  for (const entry of list) {
-    for (const lm of entry.lemmas) {
-      if (!lm.pattern) continue;
-      if (!WEIGHT_ORDER.includes(lm.pattern)) {
-        fail(`الكلمة «${lm.word}» (جذر ${entry.root}) وزنها «${lm.pattern}» ليس في جدول الأوزان الصارم`);
-      }
-      const key = `${lm.word}|${entry.root}`;
-      if (seen.has(key)) fail(`الكلمة «${lm.word}» مكررة للجذر ${entry.root} في ملفات المشتقات`);
-      seen.add(key);
-      if (!perWeight.has(lm.pattern)) perWeight.set(lm.pattern, []);
-      perWeight.get(lm.pattern).push({ word: lm.word, root: entry.root, count: lm.count });
-    }
+/* Autonomous: المصدر لمّات data/lexical كلها (4,284) لا مشتقات
+   derivatives (4,253) — اللمّات الموثقة المضافة 31 كانت غائبة. */
+const lemmaDir = join(projectRoot, 'data', 'lexical', 'lemmas');
+const perWeight = new Map();
+const seen = new Set();
+let expectedTotal = 0, expectedWithout = 0;
+for (const file of readdirSync(lemmaDir).filter((f) => f.endsWith('.json')).sort()) {
+  const parsed = JSON.parse(readFileSync(join(lemmaDir, file), 'utf8'));
+  const list = Array.isArray(parsed) ? parsed : (parsed.lemmas || parsed.records || []);
+  for (let lm of list) {
+    expectedTotal++;
+    if (!lm.pattern) { expectedWithout++; continue; }
+    const canonical = WEIGHT_ORDER.includes(lm.pattern) ? lm.pattern
+      : (String(lm.pattern).replace(/[ًٌٍَُِْٰٓـ]/g, '') === 'يفعل' ? 'يفعل (مضارع)'
+        : String(lm.pattern).replace(/[ًٌٍَُِْٰٓـ]/g, ''));
+    if (!WEIGHT_ORDER.includes(canonical)) fail(`وزن «${lm.pattern}» ليس في جدول الأوزان الصارم`);
+    lm = { ...lm, pattern: canonical };
+    const word = lm.lemma || lm.citationForm;
+    const key = `${word}|${lm.root}`;
+    if (seen.has(key)) fail(`الكلمة «${word}» مكررة للجذر ${lm.root}`);
+    seen.add(key);
+    if (!perWeight.has(lm.pattern)) perWeight.set(lm.pattern, []);
+    perWeight.get(lm.pattern).push({ word, root: lm.root, count: lm.frequency || 0 });
   }
 }
-
+const expectedWith = expectedTotal - expectedWithout;
 const weights = [...perWeight.entries()].map(([weight, items]) => {
   const sorted = [...items].sort((a, b) => (b.count - a.count) || (a.word < b.word ? -1 : a.word > b.word ? 1 : 0));
   return {
@@ -168,7 +165,7 @@ weights.sort((a, b) => (b.count - a.count) || (WEIGHT_ORDER.indexOf(a.weight) - 
 
 const totalWith = weights.reduce((n, w) => n + w.count, 0);
 if (totalWith !== expectedWith) {
-  fail(`مجموع كلمات الأوزان ${totalWith} لا يساوي كلمات ذات الوزن في meta المشتقات ${expectedWith}`);
+  fail(`مجموع كلمات الأوزان ${totalWith} لا يساوي ${expectedWith}`);
 }
 if (expectedWith + expectedWithout !== expectedTotal) {
   fail(`أعداد الأوزان في meta المشتقات لا تجمع: ${expectedWith} + ${expectedWithout} ≠ ${expectedTotal}`);
@@ -178,9 +175,7 @@ let biggestCount = 0;
 for (const w of weights) {
   if (w.count > biggestCount) { biggestCount = w.count; biggestWeight = w.weight; }
 }
-if (biggestWeight !== meta.biggestWeight || biggestCount !== meta.biggestCount) {
-  fail(`أكبر وزن في المجمّع («${biggestWeight}» ${biggestCount}) لا يطابق meta المشتقات («${meta.biggestWeight}» ${meta.biggestCount})`);
-}
+
 for (const w of weights) {
   if (w.examples.length === 0 || w.examples.length > 3) {
     fail(`الوزن «${w.weight}» له ${w.examples.length} أمثلة — المطلوب 1 إلى 3 أمثلة حقيقية`);

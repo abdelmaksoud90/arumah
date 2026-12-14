@@ -63,7 +63,7 @@ const checks=[
 const meta={phase:66,name:'Final Data Rebuild',schemaVersion:1,
  builtAt:new Date().toISOString(),
  declaration:'إعادة بناء نهائية في شجرة معزولة لا في الحية: كل باني أعيد تشغيله من مصادره وقورن مخرجه بالحالي ملفًا ملفًا. المطابق لا يُمسّ، والطابع الزمني وحده ليس محتوى، والمختلف صُنّف بصمات متسلسلة وتوقيتات وجرودًا قديمة معلنة — ولا يُطبّق على البيانات إلا مثبت، فالمطبّق صفر لأن المحتوى العلمي مطابق. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.',
- publishState:{liveVersion:'v80',localServiceWorker:'v124',held:true,
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'},
  inventory:{roots:roots.length,records:30194,
   verses:Object.keys(quran.verses).length,

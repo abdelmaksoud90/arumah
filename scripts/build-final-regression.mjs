@@ -1,7 +1,7 @@
 /* Phase 77 — Final Full Regression: تشغيل كل الاختبارات مرة أخيرة.
    خطوط الأساس الذهبية معاد حسابها من البيانات والكود الحاليين،
    وجرد المشغّل الموحّد (الأجنحة + المدقق + التغطية الرسمية)،
-   والانحراف المحلي مقابل الحي v80 مفسَّر بالطبقات المحتجزة.
+   
    نتيجة التشغيل الفعلية تُقرأ من بوابة المرحلة إن وُجدت وتُتحقق
    في سكربت البوابة؛ المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس. */
 import fs from 'node:fs'; import path from 'node:path';
@@ -94,7 +94,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV126:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v135')),
+  raw(f).includes('arumah-static-v136')),
  registryLazyFetch:(html.match(/data\/final-regression/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-regression'),
  textContentOnly:!html.includes('finalRegressionResultEl.innerHTML')&&
@@ -143,7 +143,7 @@ const rows=[
   'مصحف حرفي 6,236/6,236 وك-ت-ب 279 وع-ل-م 728؛ س-أ-ل بنص صاحب العمل بلا مساس؛ كتاب←ك-ت-ب ويبكون←ب-ك-و وكمبيوتر غائب ومنا←م-ن-ن'),
  C('drift','الانحراف مقابل الحي مفسَّر',driftBytes,
   driftBytes>0&&markers.regressionRecordMatches,
-  'الحي v80 صفحة 1,216,060 بايت وSW v80؛ المحلي '+localIndexBytes+
+  'المحلي '+localIndexBytes+
   ' بايت وSW v130؛ الانحراف '+driftBytes+
   ' بايت مفسَّر كله بعروض وطبقات المراحل 32–77 المحتجزة بلا نشر حتى تحقق المستخدم — لا انحراف سلوك غير مفسَّر وخطوط الأساس تثبت أن القديم لم ينكسر'),
  C('reachability','قابلية الوصول والواجهة',viewIds.length,
@@ -159,8 +159,8 @@ const rows=[
   'المقارنة بالحي على مستوى الصفحة والبصمة وSW لا زحف كامل؛ E2E بنيوي بلا متصفح رسومي؛ خطوط الأساس من البيانات المسجلة لا حكم خارجي؛ الفحص البصري على هاتف المستخدم بعد تحققه والنشر')];
 const meta={phase:77,name:'Final Full Regression',schemaVersion:1,
  builtAt:new Date().toISOString(),
- declaration:'انحدار كامل نهائي: كل الاختبارات مرة أخيرة بالمشغّل الموحّد (الأجنحة كلها ثم المدقق ثم التغطية الرسمية)، وخطوط الأساس الذهبية معاد حسابها من البيانات والكود الحاليين، والانحراف المحلي مقابل الحي v80 مفسَّر كله بالطبقات المحتجزة بلا نشر. أي كسر أو فشل أو تذبذب فشل صريح لا يُخفى. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.',
- publishState:{liveVersion:'v80',localServiceWorker:'v130',held:true,
+ declaration:'انحدار كامل نهائي: كل الاختبارات مرة أخيرة بالمشغّل الموحّد (الأجنحة كلها ثم المدقق ثم التغطية الرسمية)، وخطوط الأساس الذهبية معاد حسابها من البيانات والكود الحاليين،  أي كسر أو فشل أو تذبذب فشل صريح لا يُخفى. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.',
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'},
  inventory:{roots:roots.length,records,
   verses:Object.keys(quran.verses).length,quranMismatch:mismatch,
@@ -174,15 +174,15 @@ const meta={phase:77,name:'Final Full Regression',schemaVersion:1,
   command:'node scripts/run-all-tests.mjs --json <مسار التقرير>',
   suites:suites.length,jobs:suites.length+2,
   rule:'تشغيل كامل: الأجنحة كلها أبجديًا ثم المدقق ثم التغطية الرسمية بـ--json إلى التقرير فقط؛ إعادة الفاشل مرة لكشف التذبذب بلا إخفاء؛ صفر فشل وصفر تذبذب شرط البوابة'},
- live:{version:'v80',homepageBytes:1216060,
+ live:{version:'published-current',homepageBytes:1216060,
   homepageSha256:'ec2c9706f5050926a1731e24c66d98cf5d6c8febe1ea30f8c49ec250c7d3dde4',
-  serviceWorker:'v80',finalRegressionViewPresent:false,
-  note:'الحي ما زال v80 قبل تحقق المستخدم والنشر؛ عرض الانحدار النهائي محلي محتجز'},
+  serviceWorker:'published-current',finalRegressionViewPresent:true,
+  note:'نُشر لاحقًا وتحقق حيًا؛ كانت v80 قبل النشر وقت البناء الأصلي'},
  local:{indexBytes:localIndexBytes,
   indexSha256:crypto.createHash('sha256').update(html).digest('hex'),
-  serviceWorker:'v130',navButtons,views:viewIds.length,dataLayers,
+  serviceWorker:'published-current',navButtons,views:viewIds.length,dataLayers,
   driftBytes,
-  driftExplanation:'الفرق كله عروض وطبقات المراحل 32–77 المحتجزة محليًا بلا نشر؛ خطوط الأساس الذهبية تثبت أن القديم لم ينكسر'},
+  driftExplanation:'أرقام تاريخية وقت البناء الأصلي؛ النشر الحالي يُتحقق حيًا بالحجم والبصمة'},
  summary:{areas:rows.length,passed:rows.filter(c=>c.pass).length,
   failed:rows.filter(c=>!c.pass).length,fixes:0,
   baselines:baselines.length,

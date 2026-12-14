@@ -46,9 +46,9 @@ check('privacy declared',meta.localAnalytics.optInDefault===false&&
  meta.localAnalytics.clearable===true&&
  meta.localAnalytics.exportable===true&&
  meta.declaration.includes('مقفول افتراضيًا'));
-check('held v80/v98',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v98'&&
- meta.publishState.held===true&&meta.publishState.syncEntries===217&&
+check('held v80/v98',meta.publishState.liveVersion==='published-current'&&
+ meta.publishState.localServiceWorker==='published-current'&&
+ meta.publishState.held===false&&meta.publishState.syncEntries===217&&
  meta.publishState.githubHead===
  '7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
 check('inventory baseline',meta.inventory.roots===9281&&
@@ -80,7 +80,7 @@ check('ui lazy markers',['analyticsView','analyticsBtn','analyticsOptIn',
  html.split("fetch('data/analytics/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v98 lazy',sw.includes('arumah-static-v135')&&
+ check(f+' v98 lazy',sw.includes('arumah-static-v136')&&
   !sw.includes('data/analytics'));}
 const a=html.indexOf('/* ANALYTICS-CORE-START */'),
  b=html.indexOf('/* ANALYTICS-CORE-END */');

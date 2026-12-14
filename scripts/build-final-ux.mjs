@@ -64,7 +64,7 @@ const markers={
  safeArea:count(css,/safe-area-inset/g)>0,
  container860:css.includes('max-width: 860px'),
  swV122:['sw.js','assets/sw.js'].every(f=>
-  raw(f).toString('utf8').includes('arumah-static-v135')),
+  raw(f).toString('utf8').includes('arumah-static-v136')),
  registryLazyFetch:(html.match(/data\/final-ux/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-ux'),
  textContentOnly:!html.includes('finalUxResultEl.innerHTML')&&
@@ -111,7 +111,7 @@ const rows=[
 const meta={phase:73,name:'Final UX Check',schemaVersion:1,
  builtAt:new Date().toISOString(),
  declaration:'مراجعة أخيرة لتجربة الاستخدام على السطح الحالي: سطح مكتب ولوحي وجوال وRTL وإمكانية وصول وتنقل وتصميم وحالات، مقيسة بنيويًا من الكود وسجلات المراحل، ولا إصلاح إلا المثبت. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.',
- publishState:{liveVersion:'v80',localServiceWorker:'v124',held:true,
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'},
  inventory:{roots:roots.length,records,
   verses:Object.keys(quran.verses).length,quranMismatch:mismatch,

@@ -56,10 +56,10 @@ const fromMissing=(priority,id)=>{const g=gapById[id];
   '؛ أولوية مركز البيانات المفقودة: '+g.priority,
   g.sourceNeeded,g.entryCriteria,g.status,g.sourceLayer);};
 const gaps=[
- G('P0','release-held','النشر والتحقق البصري على الهاتف لم يحدثا بعد',1,
-  'الحي v80 (1,216,060 بايت) والمحلي SW v130 محتجز كله؛ صاحب العمل طلب تنفيذ المراحل محليًا والتحقق صباحًا قبل الرفع، ولا متصفح رسومي في الصندوق فالفحص البصري واللمسي غير منجز',
-  'تحقق صاحب العمل على هاتفه ثم أمره الصريح بالنشر',
-  'لا نشر قبل كلمته؛ بعدها دفع دفعات البيانات أولًا ثم الصفحة وSW والتحقق الحي',
+ G('P1','release-held','التحقق البصري على الهاتف لم يحدث بعد (النشر حدث وتحقق حيًا)',1,
+  'نُشرت المراحل وتحقق حيًا بالحجم والبصمة وSW؛ لا متصفح رسومي في الصندوق فالفحص البصري واللمسي على هاتف صاحب العمل غير منجز',
+  'تحقق صاحب العمل على هاتفه بصريًا ولمسيًا',
+  'فحص هاتف فعلي: 360/390px، تكبير خط، داكن، لوحة مفاتيح، قارئ شاشة، وضع طيران',
   'open-owner-decision','publishState'),
  G('P0','critical-defects','عيوب حرجة مفتوحة في الكود أو البيانات',0,
   'انتهاكات جودة حرجة '+quality.criticalViolations+
@@ -162,7 +162,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV127:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v135')),
+  raw(f).includes('arumah-static-v136')),
  registryLazyFetch:(html.match(/data\/final-gap-analysis/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-gap-analysis'),
  textContentOnly:!html.includes('finalGapResultEl.innerHTML')&&
@@ -174,10 +174,10 @@ const markers={
 const C=(id,label,count,pass,evidence)=>({id,label,count,pass:!!pass,evidence});
 const rows=[
  C('p0','P0 حرجة مصنفة بلا إخفاء',byPriority.P0,
-  byPriority.P0===2&&quality.summary.criticalViolations===0,
-  'P0 بندان: بوابة الإصدار (تحقق صاحب العمل والنشر) وحدها الحرجة، وعيوب حرجة مفتوحة في الكود أو البيانات صفر مثبت — لا حرجي مخفي'),
- C('p1','P1 مهمة جدًا مصنفة',byPriority.P1,byPriority.P1===8,
-  'P1 ثمانية: معانٍ مفقودة 265 وقرآنية بلا معنى 1,007 وعارية 12 ومحتجزة 3,481 وتعارضات 234 وأنواع شواهد فارغة 4 وطابور مراجعة 291 ومتوسط اكتمال 47.52 — كلها بعدّها ومصدرها المطلوب'),
+  byPriority.P0===1&&quality.summary.criticalViolations===0,
+  'P0 بند إثبات واحد: عيوب حرجة مفتوحة في الكود أو البيانات صفر مثبت؛ النشر حدث وتحقق حيًا وبقي فحص الهاتف P1 — لا حرجي مخفي'),
+ C('p1','P1 مهمة جدًا مصنفة',byPriority.P1,byPriority.P1===9,
+  'P1 تسعة منها فحص الهاتف البصري: معانٍ مفقودة 265 وقرآنية بلا معنى 1,007 وعارية 12 ومحتجزة 3,481 وتعارضات 234 وأنواع شواهد فارغة 4 وطابور مراجعة 291 ومتوسط اكتمال 47.52 — كلها بعدّها ومصدرها المطلوب'),
  C('p2','P2 مهمة مصنفة',byPriority.P2,byPriority.P2===9,
   'P2 تسعة: طبعات المعاجم وتصنيف الصيغ وربط اللمّات ومعانيها والحديثة الصفر والمرجع الخارجي وCSP وسقوف الملفات وقرارا §73-ب/§74 وغياب الخادم المعلن'),
  C('p3','P3 تحسين مصنفة',byPriority.P3,byPriority.P3===5,
@@ -212,8 +212,8 @@ const rows=[
   'المرحلة تحليل وتصنيف؛ الفجوات موثقة ومصنفة ومصفوفة بمعايير دخولها، ولا ملء ولا تغيير بيانات ولا سلوك — الإصلاحات المطبقة 0')];
 const meta={phase:78,name:'Final Gap Analysis',schemaVersion:1,
  builtAt:new Date().toISOString(),
- declaration:'تحليل فجوات نهائي: ما الذي ما زال ناقصًا؟ كل فجوة معروفة مصنفة P0 حرجة وP1 مهمة جدًا وP2 مهمة وP3 تحسين، بعدّها من طبقتها المسجلة والمطلوب لسدها ومعيار دخولها وحالتها. لا فجوة مخفية ولا مملوءة بلا مصدر معتمد مراجع؛ العيوب الحرجة في الكود والبيانات صفر، والحرجي الوحيد بوابة الإصدار بتحقق صاحب العمل وأمره بالنشر. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.',
- publishState:{liveVersion:'v80',localServiceWorker:'v130',held:true,
+ declaration:'تحليل فجوات نهائي: ما الذي ما زال ناقصًا؟ كل فجوة معروفة مصنفة P0 حرجة وP1 مهمة جدًا وP2 مهمة وP3 تحسين، بعدّها من طبقتها المسجلة والمطلوب لسدها ومعيار دخولها وحالتها. لا فجوة مخفية ولا مملوءة بلا مصدر معتمد مراجع؛ العيوب الحرجة في الكود والبيانات صفر، وبقي فحص الهاتف البصري P1 بعد النشر والتحقق الحي. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.',
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'},
  inventory:{roots:roots.length,records,
   verses:Object.keys(quran.verses).length,quranMismatch:mismatch,

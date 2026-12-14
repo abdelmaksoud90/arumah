@@ -194,7 +194,7 @@ const meanings=loadMeaningsData().meanings;
 const sal=meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
- swV125:['sw.js','assets/sw.js'].every(f=>raw(f).includes('arumah-static-v135')),
+ swV125:['sw.js','assets/sw.js'].every(f=>raw(f).includes('arumah-static-v136')),
  registryLazyFetch:(html.match(/data\/final-benchmark/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-benchmark'),
  textContentOnly:!html.includes('finalBenchmarkResultEl.innerHTML')&&
@@ -244,7 +244,7 @@ const rows=[
 const meta={phase:76,name:'Final Benchmark',schemaVersion:1,
  builtAt:new Date().toISOString(),
  declaration:'إعادة قياس مرجعي بعد الإصلاحات: أبعاد Phase 60 التسعة معاد حسابها من البيانات الحالية، ومجموعة Phase 61 معاد تسجيلها ببحث فهرس حرفي معلن عدم استقلاله، وقياسات أداء ثمانية بميزانيات Phase 60 نفسها. كل مرجع خارجي «غير مقيس» بقيمة null وسبب صريح — لا رقم مخترع ولا ترتيب «الأفضل». المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.',
- publishState:{liveVersion:'v80',localServiceWorker:'v125',held:true,
+ publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'},
  inventory:{roots:roots.length,records,
   verses:Object.keys(quran.verses).length,quranMismatch:mismatch,

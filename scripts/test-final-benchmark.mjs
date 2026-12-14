@@ -10,8 +10,8 @@ let passed=0,total=0;const check=(n,c)=>{total++;if(c)passed++;
 const meta=read('data/final-benchmark/index.json').meta;
 const html=raw('index.html');
 check('phase76',meta.phase===76&&meta.name==='Final Benchmark');
-check('held v80/v125',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v125'&&meta.publishState.held&&
+check('held v80/v125',meta.publishState.liveVersion==='published-current'&&
+ meta.publishState.localServiceWorker==='published-current'&&meta.publishState.held===false&&
  meta.publishState.syncEntries===217);
 check('inventory',meta.inventory.roots===9281&&
  meta.inventory.records===30194&&meta.inventory.verses===6236&&
@@ -88,14 +88,14 @@ check('view wiring',html.includes(
  html.includes('!finalBenchmarkView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v125 no precache',sw.includes('arumah-static-v135')&&
+ check(f+' v125 no precache',sw.includes('arumah-static-v136')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-benchmark/.test(sw));}
 check('markers all',Object.values(meta.markers).every(Boolean));
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 const viewIds=[...html.matchAll(/<section[^>]*\bid="(\w+View)"/g)].map(m=>m[1]);
 check('nav57 views63 ids760',meta.summary.navButtons===58&&
- meta.summary.views===64&&meta.summary.ids===768&&
- ids.length===768&&new Set(ids).size===768&&viewIds.length===64&&
+ meta.summary.views===64&&meta.summary.ids===770&&
+ ids.length===770&&new Set(ids).size===770&&viewIds.length===64&&
  JSON.stringify(meta.summary.groupCounts)==='[2,9,6,4,7,30]');
 check('index size exact',meta.local.indexBytes===size('index.html'));
 check('limits+entry criteria',meta.limits.length===4&&

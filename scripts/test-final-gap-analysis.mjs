@@ -9,8 +9,8 @@ let passed=0,total=0;const check=(n,c)=>{total++;if(c)passed++;
 const meta=read('data/final-gap-analysis/index.json').meta;
 const html=raw('index.html');
 check('phase78',meta.phase===78&&meta.name==='Final Gap Analysis');
-check('held v80/v130',meta.publishState.liveVersion==='v80'&&
- meta.publishState.localServiceWorker==='v130'&&meta.publishState.held&&
+check('held v80/v130',meta.publishState.liveVersion==='published-current'&&
+ meta.publishState.localServiceWorker==='published-current'&&meta.publishState.held===false&&
  meta.publishState.syncEntries===217&&
  meta.publishState.githubHead==='7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
 check('inventory',meta.inventory.roots===9281&&
@@ -25,7 +25,7 @@ check('rows 9/9 fixes 0',meta.rows.length===9&&
 const byP={P0:0,P1:0,P2:0,P3:0};
 for(const g of meta.gaps)byP[g.priority]++;
 check('gaps classified 24',meta.gaps.length===24&&
- JSON.stringify(byP)==='{"P0":2,"P1":8,"P2":9,"P3":5}'&&
+ JSON.stringify(byP)==='{"P0":1,"P1":9,"P2":9,"P3":5}'&&
  JSON.stringify(meta.summary.byPriority)===JSON.stringify(byP));
 check('every gap complete',meta.gaps.every(g=>g.id&&g.label&&
  g.evidence&&g.needed&&g.entryCriteria&&g.status&&g.source&&
@@ -39,7 +39,7 @@ check('missing counts recomputed',
   'unknown-forms','forms-no-lemma','lemma-no-meaning',
   'dictionary-truncated','arabized-unconfirmed']
  .every(id=>gap[id].count===mg[id].count));
-check('p0 honest',gap['release-held'].priority==='P0'&&
+check('p0 honest',gap['release-held'].priority==='P1'&&
  gap['critical-defects'].count===0&&meta.summary.criticalDefects===0&&
  read('data/data-quality/index.json').meta.summary.criticalViolations===0);
 check('p1 counts recomputed',gap['conflicts-unresolved'].count===
@@ -70,7 +70,7 @@ check('view wiring',html.includes(
  html.includes('!finalGapView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v128 no precache',sw.includes('arumah-static-v135')&&
+ check(f+' v128 no precache',sw.includes('arumah-static-v136')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-gap-analysis/.test(sw));}
 check('markers all',Object.values(meta.markers).every(Boolean));
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
@@ -79,8 +79,8 @@ const suites=fs.readdirSync(path.join(root,'scripts'))
  .filter(f=>/^test-.*\.mjs$/.test(f));
 check('nav57 views63 ids760 suites77',
  meta.summary.navButtons===58&&meta.summary.views===64&&
- meta.summary.ids===768&&ids.length===768&&
- new Set(ids).size===768&&viewIds.length===64&&
+ meta.summary.ids===770&&ids.length===770&&
+ new Set(ids).size===770&&viewIds.length===64&&
  JSON.stringify(meta.summary.groupCounts)==='[2,9,6,4,7,30]'&&
  suites.length===78&&meta.summary.suites===78&&
  meta.summary.runnerJobs===80);
