@@ -3,13 +3,13 @@
   "phase": 50,
   "name": "UX/UI",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T20:55:29.075Z",
+  "builtAt": "2026-12-14T22:05:59.481Z",
   "declaration": "مراجعة تجربة الاستخدام والواجهة: أزرار التنقل الستة والثلاثون مجمعة في ست مجموعات معنونة بترتيبها القائم بلا حذف ولا تغيير منطق، وقاعدة إخفاء عامة مضمونة، ومنع تمرير أفقي، وتركيز ظاهر للوحة المفاتيح، واحترام تقليل الحركة، وإعلان حالات الحالة والخطأ لقارئات الشاشة — وسجل التدقيق هذا مشتق من بنية الصفحة نفسها ولا يُجلب في الرئيسية.",
   "method": "بناء حتمي من index.html: تحليل منطقة التنقل (عناوين المجموعات والأزرار بترتيب ظهورها وعناوينها)، والعروض الاثنين والأربعين وحالتها الابتدائية المخفية، وجرد عناصر الحالة والخطأ والتحميل والفراغ بمعرّفاتها، وفحص قواعد CSS العامة والوضع الداكن وRTL ومنفذ العرض؛ أي اختلاف عن المعلن يوقف البناء.",
   "publishState": {
-   "liveVersion": "v80",
-   "localServiceWorker": "v99",
-   "held": true,
+   "liveVersion": "published-current",
+   "localServiceWorker": "published-current",
+   "held": false,
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127",
    "syncEntries": 217,
    "note": "محلي فقط بلا نشر حتى تحقق المستخدم صباحًا"
@@ -19,15 +19,15 @@
    "navButtons": 58,
    "views": 64,
    "hiddenViews": 64,
-   "ids": 768,
-   "uniqueIds": 768,
+   "ids": 770,
+   "uniqueIds": 770,
    "duplicateIds": 0,
    "statusElements": 57,
    "errorElements": 57,
    "loadingElements": 11,
    "emptyElements": 3,
-   "ariaLivePolite": 116,
-   "homepageBytes": 1699081,
+   "ariaLivePolite": 117,
+   "homepageBytes": 1727571,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
@@ -830,7 +830,7 @@
    "roots": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39",
    "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
    "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
-   "meanings": "6ce67af0d33c95b6d35c0e51ec539cbd0a291844cb10cb8c0416eb038ddf4aa8"
+   "meanings": "84709082d54edb0af13eb543c6a8ed6ac39750a1cec8d44c76b64245123d183e"
   },
   "limitations": [
    "التحقق البصري الفعلي على هاتف المستخدم؛ لا متصفح رسومي متاح هنا، فالفحص بنيوي من HTML/CSS.",

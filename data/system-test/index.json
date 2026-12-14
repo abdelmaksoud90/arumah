@@ -2,18 +2,18 @@
  "meta": {
   "phase": 65,
   "name": "Full System Test",
-  "builtAt": "2026-12-14T20:55:44.649Z",
+  "builtAt": "2026-12-14T22:05:59.260Z",
   "declaration": "رحلة كاملة 18 خطوة من فتح المنصة إلى الأداء، كل خطوة مقيسة من الكود والبيانات المحليين بدليلها؛ الاختبار بنيوي من الكود لتعذر المتصفح الرسومي في الصندوق، ولا ادعاء تجربة متصفح أو هاتف — الفحص البصري الفعلي على هاتف المستخدم بعد تحققه والنشر.",
   "publishState": {
-   "liveVersion": "v80",
-   "localServiceWorker": "v124",
-   "held": true,
+   "liveVersion": "published-current",
+   "localServiceWorker": "published-current",
+   "held": false,
    "syncEntries": 217,
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
   "local": {
-   "indexBytes": 1699081,
-   "indexSha256": "9e7872048b008101e285da9a91b1e1410ccfcec4011670164862e1bdc1bd8e12",
+   "indexBytes": 1727571,
+   "indexSha256": "76434d026a78975915bb63b8d3daed53c68a23976051479b4fbba15ba771f9bd",
    "serviceWorker": "v124",
    "navButtons": 58,
    "views": 64,
@@ -284,7 +284,7 @@
     "id": "accessibility",
     "label": "إمكانية الوصول",
     "pass": true,
-    "evidence": "ضوابط بلا عنوان 0 وفشل تباين 0 وأدنى تباين 4.55:1"
+    "evidence": "ضوابط بلا عنوان 0 وفشل تباين 0 وأدنى تباين 5.33:1"
    },
    {
     "n": 18,

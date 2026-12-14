@@ -2,7 +2,7 @@
  "meta": {
   "phase": 57,
   "name": "Security",
-  "builtAt": "2026-12-14T20:55:38.961Z",
+  "builtAt": "2026-12-14T22:05:37.575Z",
   "inventory": {
    "roots": 9281,
    "records": 30194,
@@ -44,8 +44,8 @@
    "evalCalls": 0,
    "newFunction": 0,
    "outerHTMLWrites": 0,
-   "textContentUses": 305,
-   "createElementUses": 41,
+   "textContentUses": 308,
+   "createElementUses": 46,
    "objectAssign": 0,
    "postMessage": 0,
    "inlineEventHandlers": 0,
@@ -60,9 +60,8 @@
    "guardedHrefs": 5,
    "externalHosts": [
     "http://schemas.openxmlformats.org",
+    "http://www.w3.org",
     "https://arumah.vercel.app",
-    "https://fonts.googleapis.com",
-    "https://fonts.gstatic.com",
     "https://huggingface.co"
    ]
   },
@@ -99,7 +98,7 @@
    {
     "id": "xss",
     "status": "present-measured",
-    "evidence": "innerHTML كتابات 121 كلها تفريغ، غير الفارغة 0؛ textContent ×305؛ eval 0"
+    "evidence": "innerHTML كتابات 121 كلها تفريغ، غير الفارغة 0؛ textContent ×308؛ eval 0"
    },
    {
     "id": "csrf",
@@ -174,9 +173,9 @@
    "المسح أنماط معروفة على السطح المنشور فقط؛ data/raw خارج النشر وخارج المسح"
   ],
   "publishState": {
-   "liveVersion": "v80",
-   "localServiceWorker": "v108",
-   "held": true,
+   "liveVersion": "published-current",
+   "localServiceWorker": "published-current",
+   "held": false,
    "syncEntries": 217,
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   }
