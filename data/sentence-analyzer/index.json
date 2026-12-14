@@ -3,7 +3,7 @@
   "phase": 26,
   "name": "SENTENCE ANALYZER",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T04:03:45.461Z",
+  "builtAt": "2026-12-14T14:43:19.206Z",
   "declaration": "محلل جمل فوق محركات أرومة القائمة: تقطيع وتطبيع وجذر ولمّة ووزن وقسم كلام وصرف وتشكيل مسجل ومعنى موثق حيث سُجّل، كل حقل بحالته ومصدره وثقته المنهجية، والالتباس معلن بكل مرشحيه. الوظيفة النحوية والعلاقات التبعية غير مدعومة صراحة بصفر سجلات (Phase 24) فلا إعراب سياقي مخترع، وغير المعروف يبقى غير معروف بلا جذر قسري.",
   "method": "القياس على آيات المصحف الستة آلاف ومئتين وست وثلاثين بوصفها جمل اختبار: نص كل آية يدخل نواة المحلل المشحونة نفسها (analyzeText المستخرجة حرفيًا من index.html) بفهرس الكلمات وخريطة الألفاظ وبحث السجل المعجمي نفسه في الواجهة. دقة الجذر مقيسة على التوكنات ذات الجذر التي لصيغتها المطبعة سجل معجمي بجذر مسجل: مطابقة الجذر الأساسي لذلك الجذر. لا ذهب خارجي؛ الذهب المسجل للمحلل من ملف التغطية.",
   "sources": [
@@ -25,22 +25,22 @@
    {
     "id": "analyzer-lemmas",
     "file": "data/analyzer-lemmas.json",
-    "sha256": "a3b2278368fdc8bb612e9235c323a1d30d9413ee754eafda284cacf8db502e93"
+    "sha256": "06aac65e5c9da15e8b27c1255530269ed1dd99139ab3caa495ead1219c1ecd30"
    },
    {
     "id": "meanings",
     "file": "data/meanings.json",
-    "sha256": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2"
+    "sha256": "674793b397090e20e82591811cdd98603d1cb21120a13010a1c5b1bcc70abba4"
    },
    {
     "id": "diacritization-index",
     "file": "data/diacritization/index.json",
-    "sha256": "9b9ac9860420eb7c11460dc50c87c5e28b1e049e1997096dcae0ecdd2719a767"
+    "sha256": "02759574cad17738189a562ea6bf55e895b87c7aa7b8816dbfe7d08cc2ffcab4"
    },
    {
     "id": "lexical-index",
     "file": "data/lexical/index.json",
-    "sha256": "33d271d75b54210e7a1a7f16c1e9fc28632bd7c7266bb1ce28cc5517386bfb25"
+    "sha256": "4807326ce5707cd0f15091e1b2b5adfd940d499610e44ea7e4f909dd7cf650ad"
    },
    {
     "id": "analyzer-coverage",
@@ -66,7 +66,7 @@
    "versesWithUnknown": 729,
    "avgTokensPerSentence": 12.55,
    "avgDistinctRootsPerSentence": 7.87,
-   "meaningRoots": 307,
+   "meaningRoots": 407,
    "diacKeys": 14691
   },
   "accuracy": {
@@ -118,8 +118,8 @@
     "pct": 49.93
    },
    "meaning": {
-    "tokens": 40310,
-    "pct": 51.52
+    "tokens": 42620,
+    "pct": 54.47
    },
    "confidence": {
     "tokens": 77413,
@@ -256,7 +256,7 @@
    {
     "id": "no-meaning",
     "label": "توكن بلا معنى موثق مختصر لجذره",
-    "tokens": 37935,
+    "tokens": 35625,
     "distinct": null
    },
    {
