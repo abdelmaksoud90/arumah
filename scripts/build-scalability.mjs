@@ -24,7 +24,7 @@ const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
  (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30194||
- lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==407||
+ lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==507||
  evidence.records!==82427||patterns.canonicalPatterns!==41||
  coverage.analyzedDistinctPct!==98.53||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
@@ -132,7 +132,7 @@ const budgets=[
  .map(b=>({...b,pass:b.actual<=b.limit}));
 const markers={
  swV105:['sw.js','assets/sw.js'].every(f=>
-  raw(f).toString('utf8').includes('arumah-static-v130')),
+  raw(f).toString('utf8').includes('arumah-static-v131')),
  registryNotFetched:!html.includes('data/scalability'),
  registryNotPrecached:!sw.includes('data/scalability'),
  capsPresent:caps.directSearchMaxResults===40&&caps.explanationMaxGloss===10,

@@ -63,8 +63,8 @@ const baselines=[
  B('wrong','خاطئ',12,coverage.wrongDistinct),
  B('override','تجاوز جسيمات',0,coverage.goldParticleOverrideDistinct),
  B('word-index','مفاتيح فهرس الكلمات',13988,Object.keys(wordIndex).length),
- B('meanings-roots','جذور بملخص معنى موثق',307,meanings.meanings.length),
- B('senses','المعاني المفصلة',407,senses),
+ B('meanings-roots','جذور بملخص معنى موثق',407,meanings.meanings.length),
+ B('senses','المعاني المفصلة',507,senses),
  B('control-ktb','ضابط: كتاب ← ك-ت-ب','ك-ت-ب',wordIndex['كتاب']),
  B('control-bkw','ضابط: يبكون ← ب-ك-و','ب-ك-و',wordIndex['يبكون']),
  B('control-unknown','ضابط: كمبيوتر غائب',true,!wordIndex['كمبيوتر']),
@@ -93,7 +93,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV126:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v130')),
+  raw(f).includes('arumah-static-v131')),
  registryLazyFetch:(html.match(/data\/final-regression/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-regression'),
  textContentOnly:!html.includes('finalRegressionResultEl.innerHTML')&&

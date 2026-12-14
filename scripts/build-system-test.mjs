@@ -64,7 +64,7 @@ const steps=[
    'طبقة الاشتقاق: '+derivation.roots+' جذرًا، منها '+
    derivation.rootsWithLemmas+' بلمّات'),
  S(8,'meanings','عرض المعاني',
-   semantic.senses===407&&Array.isArray(ktb.senses)&&ktb.senses.length>0,
+   semantic.senses===507&&Array.isArray(ktb.senses)&&ktb.senses.length>0,
    semantic.senses+' معنى مفصلًا و'+semantic.cores+
    ' معنى محوريًا، ولجذر كتب '+ktb.senses.length+' معانٍ مسجلة'),
  S(9,'dictionaries','عرض المعاجم',
@@ -77,12 +77,12 @@ const steps=[
    ' ومعجمي '+evidence.byType.dictionary+
    ' وحديث/شعر/نثر/نقش صفر صريح'),
  S(11,'semantic-map','فتح الخريطة الدلالية',
-   html.includes('خريطة دلالية')&&semantic.senses===407,
+   html.includes('خريطة دلالية')&&semantic.senses===507,
    'الخريطة الدلالية في الواجهة على '+semantic.senses+' معنى و'+
    semantic.cores+' محورًا'),
  S(12,'knowledge-graph','فتح رسم المعرفة',
    html.includes('id="knowledgeGraphView"')&&
-   graph.inventory.totalNodes===119673,
+   graph.inventory.totalNodes===119873,
    'عرض رسم المعرفة: '+graph.inventory.totalNodes+' عقدة'),
  S(13,'save-root','حفظ جذر',
    workspace.features.some(f=>f.id==='saved'&&f.status==='supported')&&

@@ -34,7 +34,7 @@ const ktb=(quran.byRoot['ك-ت-ب']||[]).length,
 const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
  ktb!==279||elm!==728||records!==30194||lexical.lemmas!==4284||
- lexical.forms!==16629||semantic.senses!==407||evidence.records!==82427||
+ lexical.forms!==16629||semantic.senses!==507||evidence.records!==82427||
  patterns.canonicalPatterns!==41||coverage.analyzedDistinctPct!==98.53||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544||
  conflict.summary.total!==234||review.summary.total!==291)
@@ -143,7 +143,7 @@ const meta={phase:48,name:'DASHBOARD',schemaVersion:1,
   note:'محلي فقط بلا نشر حتى تحقق المستخدم صباحًا'},
  summary,groups,indicators,cases,
  inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:317,senses:407,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:417,senses:507,
   evidence:82427,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  sourceHashes:{roots:sha('data/roots.json'),quran:sha('data/quran.json'),
@@ -157,7 +157,7 @@ const meta={phase:48,name:'DASHBOARD',schemaVersion:1,
  limitations:['الأرقام لقطة وقت بناء الطبقة المصدر؛ تاريخ كل مؤشر معروض حيث سُجل ولا يُدّعى حداثة لحظية.',
   'طول الشريط نسبة داخل المجموعة فقط ولا يقارن مؤشرات مختلفة الوحدة بين المجموعات.',
   'لا بيانات استخدام أو بحث أو زوار — لا خادم ولا حسابات؛ تلك مرحلة التحليلات بشرط وجودها.',
-  'المعاني الموثقة على 317 جذرًا فقط والاكتمال 37.24/100 — الفجوة معروضة لا مخفية.'],
+  'المعاني الموثقة على 417 جذرًا فقط والاكتمال 37.36/100 — الفجوة معروضة لا مخفية.'],
  entryCriteria:['أي مؤشر جديد بقيمة من طبقة مسجلة ومصدر وتاريخ أو null معلن.',
   'أي رسم من قيم مسجلة بقاعدة حساب معلنة قابلة لإعادة الحساب.',
   'لا مؤشر استخدام بلا مصدر قياس حقيقي موثق.'],

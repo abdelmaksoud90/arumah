@@ -161,7 +161,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV127:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v130')),
+  raw(f).includes('arumah-static-v131')),
  registryLazyFetch:(html.match(/data\/final-gap-analysis/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-gap-analysis'),
  textContentOnly:!html.includes('finalGapResultEl.innerHTML')&&
@@ -176,7 +176,7 @@ const rows=[
   byPriority.P0===2&&quality.summary.criticalViolations===0,
   'P0 بندان: بوابة الإصدار (تحقق صاحب العمل والنشر) وحدها الحرجة، وعيوب حرجة مفتوحة في الكود أو البيانات صفر مثبت — لا حرجي مخفي'),
  C('p1','P1 مهمة جدًا مصنفة',byPriority.P1,byPriority.P1===8,
-  'P1 ثمانية: معانٍ مفقودة 8,964 وقرآنية بلا معنى 1,307 وعارية 12 ومحتجزة 3,481 وتعارضات 234 وأنواع شواهد فارغة 4 وطابور مراجعة 291 ومتوسط اكتمال 37.24 — كلها بعدّها ومصدرها المطلوب'),
+  'P1 ثمانية: معانٍ مفقودة 8,864 وقرآنية بلا معنى 1,407 وعارية 12 ومحتجزة 3,481 وتعارضات 234 وأنواع شواهد فارغة 4 وطابور مراجعة 291 ومتوسط اكتمال 37.36 — كلها بعدّها ومصدرها المطلوب'),
  C('p2','P2 مهمة مصنفة',byPriority.P2,byPriority.P2===9,
   'P2 تسعة: طبعات المعاجم وتصنيف الصيغ وربط اللمّات ومعانيها والحديثة الصفر والمرجع الخارجي وCSP وسقوف الملفات وقرارا §73-ب/§74 وغياب الخادم المعلن'),
  C('p3','P3 تحسين مصنفة',byPriority.P3,byPriority.P3===5,

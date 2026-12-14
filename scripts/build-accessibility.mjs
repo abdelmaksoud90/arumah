@@ -23,7 +23,7 @@ const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
  (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30194||
- lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==407||
+ lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==507||
  evidence.records!==82427||patterns.canonicalPatterns!==41||
  coverage.analyzedDistinctPct!==98.53||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
@@ -187,7 +187,7 @@ const meta={phase:54,name:'Accessibility',schemaVersion:1,
   'عناوين جداول corpusTable صارت th scope=col لقارئات الشاشة',
   'ألوان قسرية forced-colors بمؤشر CanvasText وhtml font-size:100% صريح'],
  inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
-  ktbVerses:279,elmVerses:728,coveragePct:98.53,meanings:317,senses:407,
+  ktbVerses:279,elmVerses:728,coveragePct:98.53,meanings:417,senses:507,
   evidence:82427,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  sourceHashes:{roots:sha('data/roots.json'),quran:sha('data/quran.json'),
