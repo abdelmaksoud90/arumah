@@ -2,7 +2,7 @@
  "meta": {
   "phase": 59,
   "name": "العمل دون اتصال — Offline",
-  "builtAt": "2026-12-14T19:29:17.214Z",
+  "builtAt": "2026-12-14T21:12:54.169Z",
   "declaration": "دون اتصال جزئي صادق: precache صغير مقيس للأساسيات، وطبقات كسولة تُخزَّن بعد أول استعمال أو بحزم اختيارية بطلبك وبأحجام معلنة. لا ادعاء أن التطبيق كامل دون اتصال، ولا مزامنة ولا حساب.",
   "inventory": {
    "roots": 9281,
@@ -18,19 +18,19 @@
    "quranMismatch": 0
   },
   "precache": {
-   "cache": "arumah-static-v134",
+   "cache": "arumah-static-v135",
    "entries": [
     {
      "url": "./",
      "file": "index.html",
-     "bytes": 1699813,
-     "sha256": "e5977a66fd7c4508b6e2f9ba49a3497762add3a19e7ffca987b97a41bbf00003"
+     "bytes": 1699081,
+     "sha256": "9e7872048b008101e285da9a91b1e1410ccfcec4011670164862e1bdc1bd8e12"
     },
     {
      "url": "index.html",
      "file": "index.html",
-     "bytes": 1699813,
-     "sha256": "e5977a66fd7c4508b6e2f9ba49a3497762add3a19e7ffca987b97a41bbf00003"
+     "bytes": 1699081,
+     "sha256": "9e7872048b008101e285da9a91b1e1410ccfcec4011670164862e1bdc1bd8e12"
     },
     {
      "url": "data/roots.json",
@@ -82,9 +82,9 @@
     }
    ],
    "entryCount": 10,
-   "bytes": 4984711,
+   "bytes": 4983247,
    "uniqueFiles": 9,
-   "uniqueBytes": 3284898,
+   "uniqueBytes": 3284166,
    "note": "مدخل الجذر ./ وindex.html ملف واحد؛ البايتات الفريدة بلا تكرار"
   },
   "runtime": {
@@ -111,7 +111,7 @@
     }
    ],
    "caches": [
-    "arumah-static-v134",
+    "arumah-static-v135",
     "arumah-fonts-v1",
     "arumah-packs-v1"
    ],
@@ -197,7 +197,7 @@
     {
      "layer": "benchmark",
      "files": 1,
-     "bytes": 11253,
+     "bytes": 11255,
      "precached": false
     },
     {
@@ -215,7 +215,7 @@
     {
      "layer": "code-cleanup",
      "files": 1,
-     "bytes": 12413,
+     "bytes": 12416,
      "precached": false
     },
     {
@@ -275,7 +275,7 @@
     {
      "layer": "design-system",
      "files": 1,
-     "bytes": 13483,
+     "bytes": 13466,
      "precached": false
     },
     {
@@ -317,13 +317,13 @@
     {
      "layer": "final-benchmark",
      "files": 1,
-     "bytes": 20508,
+     "bytes": 20507,
      "precached": false
     },
     {
      "layer": "final-code-audit",
      "files": 1,
-     "bytes": 9813,
+     "bytes": 9815,
      "precached": false
     },
     {
@@ -347,7 +347,7 @@
     {
      "layer": "final-performance",
      "files": 1,
-     "bytes": 14779,
+     "bytes": 14787,
      "precached": false
     },
     {
@@ -437,7 +437,7 @@
     {
      "layer": "mobile",
      "files": 1,
-     "bytes": 10985,
+     "bytes": 11102,
      "precached": false
     },
     {
@@ -455,7 +455,7 @@
     {
      "layer": "performance",
      "files": 1,
-     "bytes": 15994,
+     "bytes": 16001,
      "precached": false
     },
     {
@@ -509,7 +509,7 @@
     {
      "layer": "scalability",
      "files": 1,
-     "bytes": 18613,
+     "bytes": 18614,
      "precached": false
     },
     {
@@ -586,7 +586,7 @@
     }
    ],
    "files": 1092,
-   "bytes": 296629060,
+   "bytes": 296629182,
    "note": "كل طبقات data عدا raw وoffline؛ لا تُحفظ مسبقًا عدا roots وword-index"
   },
   "packs": [
