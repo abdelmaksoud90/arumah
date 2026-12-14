@@ -224,7 +224,7 @@ check((html.match(/fetch\('data\/comparison\//g) || []).length === 1,
   'جلب شظية المقارنة في موضع كسول واحد فقط');
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = readFileSync(join(ROOT, swFile), 'utf8');
-  check(sw.includes('arumah-static-v134'), swFile + ' على v68');
+  check(sw.includes('arumah-static-v135'), swFile + ' على v68');
   check(!sw.includes('data/comparison'), swFile + ' لا يحفظ شظايا المقارنة مسبقًا');
 }
 

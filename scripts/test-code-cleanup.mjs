@@ -115,7 +115,7 @@ check('ui lazy',html.includes('id="codeCleanupView"')&&
  html.includes('codeCleanupView.hidden = view !== codeCleanupView'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v134')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v135')&&
   !/PRECACHE_URLS[\s\S]*?data\/code-cleanup/.test(sw));}
 check('limits declared',meta.limits.length===5&&
  meta.declaration.includes('المصحف حرفي'));

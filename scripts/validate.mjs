@@ -2113,7 +2113,7 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     if (sw.includes('data/meanings/index.json')) {
       errors.push(`${mWhere}: data/meanings/index.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!sw.includes('arumah-static-v134')) {
+    if (!sw.includes('arumah-static-v135')) {
       errors.push(`${mWhere}: Service Worker ليس v79 — لازم v79 بعد Phase 27`);
     }
   } catch (e) {
@@ -2337,7 +2337,7 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
     if (swjs.includes('data/analyzer-lemmas.json')) {
       errors.push(`${anWhere}: data/analyzer-lemmas.json محفوظ مسبقًا في Service Worker — لازم يُحمَّل عند الحاجة فقط`);
     }
-    if (!swjs.includes('arumah-static-v134')) {
+    if (!swjs.includes('arumah-static-v135')) {
       errors.push(`${anWhere}: Service Worker ليس v79 — لازم v79 بعد Phase 27`);
     }
   } catch (e) {
@@ -2686,7 +2686,7 @@ let derivationStats = { roots: 0, shards: 0, lemmas: 0, forms: 0, links: 0, cros
     if (sw.includes('data/derivation')) {
       errors.push(`${dvWhere}: شظايا الاشتقاق محفوظة مسبقًا في Service Worker — لازم كسولة عند فتح الجذر/الكلمة فقط`);
     }
-    if (!sw.includes('arumah-static-v134')) {
+    if (!sw.includes('arumah-static-v135')) {
       errors.push(`${dvWhere}: Service Worker ليس v79 — لازم v79 بعد Phase 27`);
     }
     derivationStats = {
@@ -2796,7 +2796,7 @@ let semanticStats = { roots: 0, shards: 0, senses: 0, fields: 0, relations: 0, c
     if (sw.includes('data/semantic')) {
       errors.push(`${smWhere}: شظايا الدلالة محفوظة مسبقًا في Service Worker — لازم كسولة عند فتح الجذر/الكلمة فقط`);
     }
-    if (!sw.includes('arumah-static-v134')) {
+    if (!sw.includes('arumah-static-v135')) {
       errors.push(`${smWhere}: Service Worker ليس v79 — لازم v79 بعد Phase 27`);
     }
     semanticStats = {
@@ -2952,7 +2952,7 @@ let evolutionStats = { roots: 0, shards: 0, entries: 0, attested: 0,
       if (sw.includes('data/evolution')) {
         errors.push(`${evWhere}: شظايا التطور محفوظة مسبقًا في ${swFile} — لازم كسولة عند الاقتراب من القسم فقط`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${evWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -3107,7 +3107,7 @@ let dictionaryStats = { roots: 0, shards: 0, entries: 0, definitions: 0, example
       if (sw.includes('data/dictionary')) {
         errors.push(`${dcWhere}: شظايا المعاجم محفوظة مسبقًا في ${swFile} — لازم كسولة عند فتح الجذر/الكلمة فقط`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${dcWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -3267,7 +3267,7 @@ let comparisonStats = { roots: 0, shards: 0, compared: 0, definitionPairs: 0, di
       if (sw.includes('data/comparison')) {
         errors.push(`${cdWhere}: شظايا المقارنة محفوظة مسبقًا في ${swFile} — لازم كسولة عند فتح الجذر فقط`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${cdWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -3420,7 +3420,7 @@ let evidenceStats = { roots: 0, shards: 0, records: 0, quran: 0, dictionary: 0, 
       if (sw.includes('data/evidence')) {
         errors.push(`${evWhere}: شظايا الأدلة محفوظة مسبقًا في ${swFile} — لازم كسولة عند الاقتراب من القسم فقط`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${evWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -3496,7 +3496,7 @@ let corpusStats = { roots: 0, shards: 0, forms: 0, lemmas: 0, dictionary: 0 };
       if (sw.includes('data/corpus')) {
         errors.push(`${coWhere}: شظايا المدونات محفوظة مسبقًا في ${swFile} — لازم كسولة عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${coWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -3565,7 +3565,7 @@ let classicalStats = { categories: 0, present: 0, empty: 0, fullTexts: 0, books:
       if (sw.includes('data/classical')) {
         errors.push(`${clWhere}: سجل النصوص الكلاسيكية محفوظ مسبقًا في ${swFile} — لازم كسول عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${clWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -3633,7 +3633,7 @@ let verificationStats = { verses: 0, links: 0, paths: 0, hadithSlices: 0 };
       if (sw.includes('data/verification')) {
         errors.push(`${vfWhere}: سجل التحقق محفوظ مسبقًا في ${swFile} — لازم كسول عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${vfWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -3688,7 +3688,7 @@ let nlpStats = { stages: 0, supported: 0, unsupported: 0, goldCorrect: 0, goldCo
       if (sw.includes('data/nlp')) {
         errors.push(`${nlpWhere}: سجل معالجة اللغة محفوظ مسبقًا في ${swFile} — لازم كسول عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${nlpWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -3746,7 +3746,7 @@ let syntaxStats = { features: 0, supported: 0, partial: 0, unsupported: 0, token
       if (sw.includes('data/syntax')) {
         errors.push(`${syntaxWhere}: سجل النحو محفوظ مسبقًا في ${swFile} — لازم كسول عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${syntaxWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -3806,7 +3806,7 @@ let diacStats = { keys: 0, candidates: 0, majorityPct: 0, ambiguousPct: 0 };
       if (sw.includes('data/diacritization')) {
         errors.push(`${diacWhere}: سجل التشكيل محفوظ مسبقًا في ${swFile} — لازم كسول عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${diacWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -3863,7 +3863,7 @@ let sentAnStats = { sentences: 0, tokens: 0, rootedMatchPct: 0, unknownPct: 0 };
       if (sw.includes('data/sentence-analyzer')) {
         errors.push(`${saWhere}: سجل محلل الجمل محفوظ مسبقًا في ${swFile} — لازم كسول عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${saWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -3923,7 +3923,7 @@ let rootFinderStats = { tokens: 0, primaryPct: 0, anyPct: 0, unknownPct: 0 };
       if (sw.includes('data/root-finder')) {
         errors.push(`${rfWhere}: سجل باحث الجذور محفوظ مسبقًا في ${swFile} — لازم كسول عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${rfWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -3979,7 +3979,7 @@ let wordFinderStats = { records: 0, queries: 0 };
       if (sw.includes('data/word-finder')) {
         errors.push(`${wfWhere}: سجل باحث الكلمات محفوظ مسبقًا في ${swFile} — لازم كسول عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${wfWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 28`);
       }
     }
@@ -4047,7 +4047,7 @@ let advancedSearchStats = { records: 0, queries: 0 };
       if (sw.includes('data/advanced-search')) {
         errors.push(`${asWhere}: سجل البحث المتقدم محفوظ مسبقًا في ${swFile} — لازم كسول عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${asWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 29`);
       }
     }
@@ -4096,7 +4096,7 @@ let queryBuilderStats = { records: 0, queries: 0 };
       if (sw.includes('data/query-builder')) {
         errors.push(`${qbWhere}: بيانات منشئ الاستعلامات محفوظة مسبقًا في ${swFile} — لازم كسولة`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${qbWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 30`);
       }
     }
@@ -4161,7 +4161,7 @@ let zeroResultStats = { cases: 0, surfaces: 0, suggestions: 0 };
       if (sw.includes('data/zero-result')) {
         errors.push(`${zrWhere}: بيانات صفر النتائج محفوظة مسبقًا في ${swFile} — لازم كسولة`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${zrWhere}: Service Worker في ${swFile} ليس v80 — لازم v80 بعد Phase 31`);
       }
     }
@@ -4235,7 +4235,7 @@ let knowledgeGraphStats = { nodes: 0, edges: 0, cases: 0 };
       if (sw.includes('data/knowledge-graph')) {
         errors.push(`${kgWhere}: بيانات الرسم المعرفي محفوظة مسبقًا في ${swFile} — لازم كسولة`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${kgWhere}: Service Worker في ${swFile} ليس v81 — لازم v81 بعد Phase 32`);
       }
     }
@@ -4288,7 +4288,7 @@ let researchWorkspaceStats = { features: 0, cases: 0 };
       if (sw.includes('data/research-workspace')) {
         errors.push(`${wsWhere}: سجل مساحة البحث محفوظ مسبقًا في ${swFile} — لازم كسول`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${wsWhere}: Service Worker في ${swFile} ليس v82 — لازم v82 بعد Phase 33`);
       }
     }
@@ -4342,7 +4342,7 @@ let academicExportStats = { formats: 0, books: 0, cases: 0 };
       if (sw.includes('data/academic-export')) {
         errors.push(`${exWhere}: سجل التصدير محفوظ مسبقًا في ${swFile} — لازم كسول`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${exWhere}: Service Worker في ${swFile} ليس v84 — لازم v84 بعد Phase 34`);
       }
     }
@@ -4387,7 +4387,7 @@ let assistantStats = { cases: 0, intents: 0, classes: 0 };
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
       if (sw.includes('data/grounded-assistant')) errors.push(`${asWhere}: سجل المساعد محفوظ مسبقًا في ${swFile}`);
-      if (!sw.includes('arumah-static-v134')) errors.push(`${asWhere}: Service Worker في ${swFile} ليس v84`);
+      if (!sw.includes('arumah-static-v135')) errors.push(`${asWhere}: Service Worker في ${swFile} ليس v84`);
     }
     assistantStats = { cases: (meta.cases || []).length,
       intents: (meta.intents || []).length, classes: classIds.length };
@@ -4429,7 +4429,7 @@ let antiHallucinationStats = { prompts: 0, claims: 0, forbidden: 0 };
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
       if (sw.includes('data/anti-hallucination')) errors.push(`${ahWhere}: سجل منع الهلوسة محفوظ مسبقًا في ${swFile}`);
-      if (!sw.includes('arumah-static-v134')) errors.push(`${ahWhere}: Service Worker في ${swFile} ليس v89`);
+      if (!sw.includes('arumah-static-v135')) errors.push(`${ahWhere}: Service Worker في ${swFile} ليس v89`);
     }
     antiHallucinationStats = { prompts: (meta.adversarialPrompts || []).length,
       claims: (meta.claimCases || []).length, forbidden: (meta.forbidden || []).length };
@@ -4493,7 +4493,7 @@ let rootCompletenessStats = { roots: 0, average: 0, queue: 0 };
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
       if (sw.includes('data/root-completeness')) errors.push(`${rcWhere}: سجل اكتمال الجذور محفوظ مسبقًا في ${swFile}`);
-      if (!sw.includes('arumah-static-v134')) errors.push(`${rcWhere}: Service Worker في ${swFile} ليس v89`);
+      if (!sw.includes('arumah-static-v135')) errors.push(`${rcWhere}: Service Worker في ${swFile} ليس v89`);
     }
     rootCompletenessStats = { roots: seen, average: meta.averageScore,
       queue: (meta.gapsQueue || []).length };
@@ -4550,7 +4550,7 @@ let dataQualityStats = { rules: 0, passing: 0, queued: 0, overall: 0 };
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
       if (sw.includes('data/data-quality')) errors.push(`${dqWhere}: سجل جودة البيانات محفوظ مسبقًا في ${swFile}`);
-      if (!sw.includes('arumah-static-v134')) errors.push(`${dqWhere}: Service Worker في ${swFile} ليس v89`);
+      if (!sw.includes('arumah-static-v135')) errors.push(`${dqWhere}: Service Worker في ${swFile} ليس v89`);
     }
     dataQualityStats = { rules: sum.rules, passing: sum.passing,
       queued: sum.queued, overall: meta.overallScore };
@@ -4601,7 +4601,7 @@ let humanReviewStats = { queue: 0, draft: 0, disagreements: 0, bare: 0 };
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
       if (sw.includes('data/human-review')) errors.push(`${hrWhere}: قائمة المراجعة محفوظة مسبقًا في ${swFile}`);
-      if (!sw.includes('arumah-static-v134')) errors.push(`${hrWhere}: Service Worker في ${swFile} ليس v89`);
+      if (!sw.includes('arumah-static-v135')) errors.push(`${hrWhere}: Service Worker في ${swFile} ليس v89`);
     }
     humanReviewStats = { queue: q.length, draft: sum.draftSenses,
       disagreements: sum.disagreements, bare: sum.bareRoots };
@@ -4652,7 +4652,7 @@ let conflictStats = { total: 0, roots: 0 };
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
       if (sw.includes('data/conflict')) errors.push(`${cfWhere}: التعارضات محفوظة مسبقًا في ${swFile}`);
-      if (!sw.includes('arumah-static-v134')) errors.push(`${cfWhere}: Service Worker في ${swFile} ليس v89`);
+      if (!sw.includes('arumah-static-v135')) errors.push(`${cfWhere}: Service Worker في ${swFile} ليس v89`);
     }
     conflictStats = { total: cs.length, roots: sum.rootsAffected };
   } catch (e) {
@@ -4700,7 +4700,7 @@ let missingDataStats = { gaps: 0, high: 0 };
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
       if (sw.includes('data/missing-data')) errors.push(`${mdWhere}: الفجوات محفوظة مسبقًا في ${swFile}`);
-      if (!sw.includes('arumah-static-v134')) errors.push(`${mdWhere}: Service Worker في ${swFile} ليس v90`);
+      if (!sw.includes('arumah-static-v135')) errors.push(`${mdWhere}: Service Worker في ${swFile} ليس v90`);
     }
     missingDataStats = { gaps: gs.length, high: sum.byPriority.high };
   } catch (e) {
@@ -4767,7 +4767,7 @@ let versionedDataStats = { layers: 0, files: 0, changelog: 0 };
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
       if (sw.includes('data/versioned-data')) errors.push(`${vdWhere}: بيان الإصدارات محفوظ مسبقًا في ${swFile}`);
-      if (!sw.includes('arumah-static-v134')) errors.push(`${vdWhere}: Service Worker في ${swFile} ليس v91`);
+      if (!sw.includes('arumah-static-v135')) errors.push(`${vdWhere}: Service Worker في ${swFile} ليس v91`);
     }
     versionedDataStats = { layers: layers.length, files: sum.files,
       changelog: changelog.length };
@@ -4841,7 +4841,7 @@ let dataLineageStats = { chains: 0, recorded: 0, gaps: 0 };
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
       if (sw.includes('data/data-lineage')) errors.push(`${dlWhere}: بيان النسب محفوظ مسبقًا في ${swFile}`);
-      if (!sw.includes('arumah-static-v134')) errors.push(`${dlWhere}: Service Worker في ${swFile} ليس v92`);
+      if (!sw.includes('arumah-static-v135')) errors.push(`${dlWhere}: Service Worker في ${swFile} ليس v92`);
     }
     dataLineageStats = { chains: chains.length,
       recorded: sum.recordedStages, gaps: sum.explicitGapStages };
@@ -4896,7 +4896,7 @@ let adminCenterStats = { sections: 0, recorded: 0, empty: 0 };
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
       if (sw.includes('data/admin-center')) errors.push(`${acWhere}: بيان الإدارة محفوظ مسبقًا في ${swFile}`);
-      if (!sw.includes('arumah-static-v134')) errors.push(`${acWhere}: Service Worker في ${swFile} ليس v93`);
+      if (!sw.includes('arumah-static-v135')) errors.push(`${acWhere}: Service Worker في ${swFile} ليس v93`);
     }
     adminCenterStats = { sections: sections.length,
       recorded: sum.recorded, empty: sum.explicitEmpty };
@@ -4947,7 +4947,7 @@ let importStats = { formats: 0, cases: 0, staged: 0 };
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
       if (sw.includes('data/import')) errors.push(`${imWhere}: بيان الاستيراد محفوظ مسبقًا في ${swFile}`);
-      if (!sw.includes('arumah-static-v134')) errors.push(`${imWhere}: Service Worker في ${swFile} ليس v94`);
+      if (!sw.includes('arumah-static-v135')) errors.push(`${imWhere}: Service Worker في ${swFile} ليس v94`);
     }
     importStats = { formats: formats.length, cases: cases.length,
       staged: sum.expectedStaged };
@@ -5073,7 +5073,7 @@ let dataRepairStats = { scans: 0, checked: 0, proposals: 0, queued: 0 };
       if (sw.includes('data/data-repair')) {
         errors.push(`${drWhere}: بيان الإصلاح محفوظ مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${drWhere}: Service Worker في ${swFile} ليس v95`);
       }
     }
@@ -5160,7 +5160,7 @@ let backupRestoreStats = { files: 0, bytes: 0, versions: 0, userKeys: 0 };
       if (sw.includes('data/backup-restore')) {
         errors.push(`${brWhere}: بيان النسخ محفوظ مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${brWhere}: Service Worker في ${swFile} ليس v96`);
       }
     }
@@ -5233,7 +5233,7 @@ let dashboardStats = { indicators: 0, groups: 0, evidence: 0, reviews: 0 };
       if (sw.includes('data/dashboard')) {
         errors.push(`${dbWhere}: اللوحة محفوظة مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${dbWhere}: Service Worker في ${swFile} ليس v97`);
       }
     }
@@ -5301,7 +5301,7 @@ let analyticsStats = { roots: 0, words: 0, topRoot: '', topWord: '' };
       if (sw.includes('data/analytics')) {
         errors.push(`${anWhere}: التحليلات محفوظة مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${anWhere}: Service Worker في ${swFile} ليس v98`);
       }
     }
@@ -5374,7 +5374,7 @@ let uxUiStats = { groups: 0, buttons: 0, views: 0, ariaLive: 0 };
       if (sw.includes('data/ux-ui')) {
         errors.push(`${uxWhere}: سجل التدقيق محفوظ مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${uxWhere}: Service Worker في ${swFile} ليس v99`);
       }
     }
@@ -5439,7 +5439,7 @@ let designStats = { tokens: 0, uses: 0, classes: 0, components: 0 };
       if (sw.includes('data/design-system')) {
         errors.push(`${dsWhere}: سجل النظام محفوظ مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${dsWhere}: Service Worker في ${swFile} ليس v100`);
       }
     }
@@ -5511,7 +5511,7 @@ let rtlStats = { surfaces: 0, physical: 0, logical: 0, controls: 0 };
       if (sw.includes('data/rtl')) {
         errors.push(`${rtlWhere}: سجل RTL محفوظ مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${rtlWhere}: Service Worker في ${swFile} ليس v102`);
       }
     }
@@ -5580,7 +5580,7 @@ let mobileStats = { surfaces: 0, smallTargets: 0, smallFields: 0, safeArea: 0 };
       if (sw.includes('data/mobile')) {
         errors.push(`${mobileWhere}: سجل الجوال محفوظ مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${mobileWhere}: Service Worker في ${swFile} ليس v102`);
       }
     }
@@ -5649,7 +5649,7 @@ let accessibilityStats = { surfaces: 0, controls: 0, minContrast: 0 };
       if (sw.includes('data/accessibility')) {
         errors.push(`${a11yWhere}: السجل محفوظ مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${a11yWhere}: Service Worker في ${swFile} ليس v103`);
       }
     }
@@ -5711,7 +5711,7 @@ let performanceStats = { surfaces: 0, budgets: 0, homepageGzip: 0 };
       if (sw.includes('data/performance')) {
         errors.push(`${perfWhere}: السجل محفوظ مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v134') ||
+      if (!sw.includes('arumah-static-v135') ||
           !sw.includes('navigationPreload.enable()') ||
           !sw.includes('event.preloadResponse')) {
         errors.push(`${perfWhere}: Service Worker في ${swFile} ليس v108 بتحميل تنقّل مسبق`);
@@ -5768,7 +5768,7 @@ let scalabilityStats = { mechanisms: 0, budgets: 0, largest: 0 };
       if (sw.includes('data/scalability')) {
         errors.push(`${scWhere}: السجل محفوظ مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${scWhere}: Service Worker في ${swFile} ليس v108`);
       }
     }
@@ -5823,7 +5823,7 @@ let securityStats = { areas: 0, fixes: 0, secrets: 0 };
       if (sw.includes('data/security')) {
         errors.push(`${secWhere}: السجل محفوظ مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${secWhere}: Service Worker في ${swFile} ليس v108`);
       }
     }
@@ -5884,7 +5884,7 @@ let apiStats = { layers: 0, files: 0, paths: 0 };
       if (sw.includes('data/api')) {
         errors.push(`${apiWhere}: الكتالوج محفوظ مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${apiWhere}: Service Worker في ${swFile} ليس v108`);
       }
     }
@@ -5934,7 +5934,7 @@ let offlineStats = { precache: 0, packs: 0, layers: 0 };
     }
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
-      if (!sw.includes('arumah-static-v134') ||
+      if (!sw.includes('arumah-static-v135') ||
           !sw.includes('arumah-packs-v1') ||
           !sw.includes('key !== PACK_CACHE')) {
         errors.push(`${offWhere}: Service Worker في ${swFile} ليس v108 بحزم محفوظة`);
@@ -5994,7 +5994,7 @@ let benchmarkStats = { dimensions: 0, benchmarks: 0, failures: 0 };
     }
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${bmWhere}: Service Worker في ${swFile} ليس v109`);
       }
       if (/PRECACHE_URLS[\s\S]*?data\/benchmark/.test(sw)) {
@@ -6048,7 +6048,7 @@ let benchmarkDatasetStats = { items: 0, categories: 0, modern: 0 };
     }
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${bdWhere}: Service Worker في ${swFile} ليس v110`);
       }
       if (/PRECACHE_URLS[\s\S]*?data\/benchmark-dataset/.test(sw)) {
@@ -6097,7 +6097,7 @@ let adversarialStats = { cases: 0, categories: 0, failed: 0 };
     }
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${advWhere}: Service Worker في ${swFile} ليس v122`);
       }
       if (/PRECACHE_URLS[\s\S]*?data\/adversarial/.test(sw)) {
@@ -6144,7 +6144,7 @@ let automatedTestingStats = { suites: 0, categories: 0 };
     }
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${atWhere}: Service Worker في ${swFile} ليس v122`);
       }
       if (/PRECACHE_URLS[\s\S]*?data\/automated-testing/.test(sw)) {
@@ -6190,7 +6190,7 @@ let regressionStats = { baselines: 0, passed: 0, failed: 0 };
     }
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${regWhere}: Service Worker في ${swFile} ليس v122`);
       }
       if (/PRECACHE_URLS[\s\S]*?data\/regression/.test(sw)) {
@@ -6237,7 +6237,7 @@ let systemTestStats = { steps: 0, passed: 0, failed: 0 };
     }
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
-      if (!sw.includes('arumah-static-v134')) {
+      if (!sw.includes('arumah-static-v135')) {
         errors.push(`${stWhere}: Service Worker في ${swFile} ليس v122`);
       }
       if (/PRECACHE_URLS[\s\S]*?data\/system-test/.test(sw)) {

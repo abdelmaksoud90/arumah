@@ -132,7 +132,7 @@ const budgets=[
  .map(b=>({...b,pass:b.actual<=b.limit}));
 const markers={
  swV105:['sw.js','assets/sw.js'].every(f=>
-  raw(f).toString('utf8').includes('arumah-static-v134')),
+  raw(f).toString('utf8').includes('arumah-static-v135')),
  registryNotFetched:!html.includes('data/scalability'),
  registryNotPrecached:!sw.includes('data/scalability'),
  capsPresent:caps.directSearchMaxResults===40&&caps.explanationMaxGloss===10,

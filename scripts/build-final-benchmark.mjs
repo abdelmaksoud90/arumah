@@ -194,7 +194,7 @@ const meanings=loadMeaningsData().meanings;
 const sal=meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
- swV125:['sw.js','assets/sw.js'].every(f=>raw(f).includes('arumah-static-v134')),
+ swV125:['sw.js','assets/sw.js'].every(f=>raw(f).includes('arumah-static-v135')),
  registryLazyFetch:(html.match(/data\/final-benchmark/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-benchmark'),
  textContentOnly:!html.includes('finalBenchmarkResultEl.innerHTML')&&

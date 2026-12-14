@@ -114,7 +114,7 @@ const meta={phase:57,name:'Security',builtAt:new Date().toISOString(),
   noEval:sinks.evalCalls===0&&sinks.newFunction===0,
   innerHtmlClearOnly:sinks.innerHTMLNonEmptyWrites===0,
   noSecrets:secretHits===0,
-  swV106:sw.includes('arumah-static-v134')},
+  swV106:sw.includes('arumah-static-v135')},
  limitations:[
   'لا CSP مطبقة: السكربت والستايل مضمّنان؛ CSP صارمة تحتاج هيدر استضافة أو إعادة هيكلة — معلنة لا مخفية',
   'مداخل الملفات بلا سقف حجم: ملف ضخم يجمّد تبويب المستخدم نفسه فقط، لا خادم ولا مستخدم آخر',

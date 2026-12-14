@@ -117,7 +117,7 @@ check('ui lazy',['versionedDataView','versionedDataBtn','البيانات الم
  'versionedExportBtn','versionedChangeExportBtn'].every(m=>html.includes(m))&&
  html.split("fetch('data/versioned-data/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v91 lazy',sw.includes('arumah-static-v134')&&!sw.includes('data/versioned-data'));}
+ check(f+' v91 lazy',sw.includes('arumah-static-v135')&&!sw.includes('data/versioned-data'));}
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  raw=read('data/raw/quran-text-simple.json').quran,
  wordIndex=read('data/word-index.json'),meanings=loadMeaningsData().meanings;

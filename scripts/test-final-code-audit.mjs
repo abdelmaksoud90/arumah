@@ -100,7 +100,7 @@ check('ui lazy',html.includes('id="finalCodeAuditView"')&&
  html.includes('finalCodeAuditView.hidden = view !== finalCodeAuditView'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v134')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v135')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-code-audit/.test(sw));}
 check('limits declared',meta.limits.length===5&&
  meta.declaration.includes('المصحف حرفي'));

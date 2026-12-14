@@ -110,12 +110,12 @@ check('rules all true',Object.values(meta.rules).every(Boolean)&&
 check('audit areas nine',meta.auditAreas.length===9&&
  meta.auditAreas.every(a=>a.area&&a.finding));
 check('homepage weight recorded exact at phase78',
- meta.summary.homepageBytes===1699813&&
+ meta.summary.homepageBytes===1699081&&
  Buffer.byteLength(html)>=meta.summary.homepageBytes);
 check('ux-ui not fetched on homepage',!html.includes('data/ux-ui'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v99 no ux-ui precache',sw.includes('arumah-static-v134')&&
+ check(f+' v99 no ux-ui precache',sw.includes('arumah-static-v135')&&
   !sw.includes('data/ux-ui'));}
 /* خط الأساس والضوابط */
 check('inventory baseline',meta.inventory.roots===9281&&

@@ -77,7 +77,7 @@ check('ui lazy',['adminCenterView','adminCenterBtn','مركز الإدارة',
  'arumah-admin-audit-v1'].every(m=>html.includes(m))&&
  html.split("fetch('data/admin-center/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v93 lazy',sw.includes('arumah-static-v134')&&!sw.includes('data/admin-center'));}
+ check(f+' v93 lazy',sw.includes('arumah-static-v135')&&!sw.includes('data/admin-center'));}
 const raw=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))if(rawMap.get(r)!==t)mismatch++;

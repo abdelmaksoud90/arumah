@@ -122,7 +122,7 @@ check('view wiring',html.includes(
  html.includes('!adversarialView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v134')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v135')&&
   !/PRECACHE_URLS[\s\S]*?data\/adversarial/.test(sw));}
 check('summary exact',meta.summary.homepageBytes===size('index.html')&&
  meta.summary.navButtons===

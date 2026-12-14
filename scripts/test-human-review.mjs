@@ -18,7 +18,7 @@ for(const[p,h]of Object.entries(meta.sourceHashes))
  check('source hash '+p,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex')===h);
 check('ui lazy',['humanReviewView','humanReviewBtn','المراجعة البشرية',"fetch('data/human-review/index.json')",'function humanReviewDecide','function openHumanReview','arumah-human-review-v1'].every(m=>html.includes(m))&&html.split("fetch('data/human-review/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v89 lazy',sw.includes('arumah-static-v134')&&!sw.includes('data/human-review'));}
+ check(f+' v89 lazy',sw.includes('arumah-static-v135')&&!sw.includes('data/human-review'));}
 /* independent recomputation from sources */
 const shards=d=>fs.readdirSync(path.join(root,'data',d)).filter(f=>f.endsWith('.json')&&f!=='index.json')
  .flatMap(f=>read(path.join('data',d,f)).roots||[]);
