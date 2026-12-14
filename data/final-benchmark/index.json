@@ -3,7 +3,7 @@
   "phase": 76,
   "name": "Final Benchmark",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T16:29:39.831Z",
+  "builtAt": "2026-12-14T19:22:38.558Z",
   "declaration": "إعادة قياس مرجعي بعد الإصلاحات: أبعاد Phase 60 التسعة معاد حسابها من البيانات الحالية، ومجموعة Phase 61 معاد تسجيلها ببحث فهرس حرفي معلن عدم استقلاله، وقياسات أداء ثمانية بميزانيات Phase 60 نفسها. كل مرجع خارجي «غير مقيس» بقيمة null وسبب صريح — لا رقم مخترع ولا ترتيب «الأفضل». المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.",
   "publishState": {
    "liveVersion": "v80",
@@ -33,9 +33,9 @@
      "roots": 9281,
      "records": 30194,
      "quranicRootsLinked": 1624,
-     "complete4": 517,
+     "complete4": 1551,
      "bare": 12,
-     "completenessAverage": 37.48
+     "completenessAverage": 47.52
     },
     "reference": {
      "classes": [
@@ -122,10 +122,10 @@
     "id": "semantic-tools",
     "label": "الأدوات الدلالية",
     "arumah": {
-     "senses": 607,
-     "rootsWithSenses": 517,
-     "fieldAssignments": 307,
-     "meaningsRoots": 517
+     "senses": 9106,
+     "rootsWithSenses": 9016,
+     "fieldAssignments": 3258,
+     "meaningsRoots": 9016
     },
     "reference": {
      "classes": [
@@ -169,7 +169,7 @@
     "arumah": {
      "navButtons": 58,
      "views": 64,
-     "homepageBytes": 1696166,
+     "homepageBytes": 1699813,
      "rtl": true,
      "darkMode": true,
      "mobileFirst": true
@@ -205,7 +205,7 @@
     "id": "data-transparency",
     "label": "شفافية البيانات",
     "arumah": {
-     "qualityScore": 85.6,
+     "qualityScore": 89.48,
      "criticalViolations": 0,
      "lineageChains": 41,
      "lineageGapStages": 18,
@@ -324,12 +324,12 @@
     "label": "تحليل roots.json كاملًا",
     "iterations": 30,
     "resultCount": 9281,
-    "medianMs": 14.09,
-    "p95Ms": 58.65,
-    "minMs": 8.51,
+    "medianMs": 10.36,
+    "p95Ms": 11.66,
+    "minMs": 8.5,
     "budgetMs": 150,
     "regressionThresholdMs": 150,
-    "phase60MedianMs": 10.57,
+    "phase60MedianMs": 8.87,
     "pass": true,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
@@ -338,12 +338,12 @@
     "label": "مسح بحث جذور بجزء نصي",
     "iterations": 100,
     "resultCount": 1,
-    "medianMs": 0.3,
-    "p95Ms": 0.36,
-    "minMs": 0.3,
+    "medianMs": 0.31,
+    "p95Ms": 0.35,
+    "minMs": 0.29,
     "budgetMs": 50,
     "regressionThresholdMs": 50,
-    "phase60MedianMs": 0.3,
+    "phase60MedianMs": 0.32,
     "pass": true,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
@@ -366,12 +366,12 @@
     "label": "ترشيح سجلات باحث الكلمات",
     "iterations": 50,
     "resultCount": 20913,
-    "medianMs": 0.85,
-    "p95Ms": 0.92,
-    "minMs": 0.8,
+    "medianMs": 0.49,
+    "p95Ms": 0.55,
+    "minMs": 0.48,
     "budgetMs": 150,
     "regressionThresholdMs": 150,
-    "phase60MedianMs": 0.5,
+    "phase60MedianMs": 0.48,
     "pass": true,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
@@ -380,12 +380,12 @@
     "label": "تحليل شريحة بحث متقدم",
     "iterations": 30,
     "resultCount": 2,
-    "medianMs": 0.84,
-    "p95Ms": 1.07,
-    "minMs": 0.81,
+    "medianMs": 1.12,
+    "p95Ms": 1.21,
+    "minMs": 1.03,
     "budgetMs": 300,
     "regressionThresholdMs": 300,
-    "phase60MedianMs": 0.84,
+    "phase60MedianMs": 1.08,
     "pass": true,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
@@ -394,12 +394,12 @@
     "label": "تحليل شريحة رسم معرفي",
     "iterations": 30,
     "resultCount": 2,
-    "medianMs": 1.6,
-    "p95Ms": 1.87,
-    "minMs": 1.57,
+    "medianMs": 2.28,
+    "p95Ms": 2.36,
+    "minMs": 2.24,
     "budgetMs": 300,
     "regressionThresholdMs": 300,
-    "phase60MedianMs": 1.64,
+    "phase60MedianMs": 2.3,
     "pass": true,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
@@ -422,12 +422,12 @@
     "label": "تصدير الجذور JSON",
     "iterations": 30,
     "resultCount": 1039321,
-    "medianMs": 9.14,
-    "p95Ms": 12.19,
-    "minMs": 5.66,
+    "medianMs": 5.83,
+    "p95Ms": 8.68,
+    "minMs": 5.72,
     "budgetMs": 300,
     "regressionThresholdMs": 300,
-    "phase60MedianMs": 6.16,
+    "phase60MedianMs": 6.59,
     "pass": true,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    }
@@ -438,7 +438,7 @@
     "label": "أبعاد المقارنة التسعة معاد حسابها",
     "count": 9,
     "pass": true,
-    "evidence": "قيم أرومة في الأبعاد الثابتة السبعة مطابقة لمسجل Phase 60 اختلافات 0 (جذور 9281 وسجلات 30194 وتغطية 98.53% وgold 14529/14544 ومعاجم 9 كتب و34799 مدخلًا وحسوس 607 وأدلة 82427)، وبعدا UX والأداء محدثان بنمو الواجهة والقياس الجديد"
+    "evidence": "قيم أرومة في الأبعاد الثابتة السبعة مطابقة لمسجل Phase 60 اختلافات 0 (جذور 9281 وسجلات 30194 وتغطية 98.53% وgold 14529/14544 ومعاجم 9 كتب و34799 مدخلًا وحسوس 9106 وأدلة 82427)، وبعدا UX والأداء محدثان بنمو الواجهة والقياس الجديد"
    },
    {
     "id": "external-null",
@@ -459,7 +459,7 @@
     "label": "قياسات الأداء الثمانية بميزانياتها",
     "count": 8,
     "pass": true,
-    "evidence": "تحليل roots.json كاملًا وسيط 14.09ms/ميزانية 150ms؛ مسح بحث جذور بجزء نصي وسيط 0.3ms/ميزانية 50ms؛ بحث كلمة في فهرس الكلمات وسيط 0ms/ميزانية 5ms؛ ترشيح سجلات باحث الكلمات وسيط 0.85ms/ميزانية 150ms؛ تحليل شريحة بحث متقدم وسيط 0.84ms/ميزانية 300ms؛ تحليل شريحة رسم معرفي وسيط 1.6ms/ميزانية 300ms؛ جلب آية وروابط جذر وسيط 0ms/ميزانية 5ms؛ تصدير الجذور JSON وسيط 9.14ms/ميزانية 300ms؛ فشل ميزانية 0 وقاعدة التراجع قائمة: تجاوز الوسيط ميزانيته في إعادة قياس على الجهاز نفسه"
+    "evidence": "تحليل roots.json كاملًا وسيط 10.36ms/ميزانية 150ms؛ مسح بحث جذور بجزء نصي وسيط 0.31ms/ميزانية 50ms؛ بحث كلمة في فهرس الكلمات وسيط 0ms/ميزانية 5ms؛ ترشيح سجلات باحث الكلمات وسيط 0.49ms/ميزانية 150ms؛ تحليل شريحة بحث متقدم وسيط 1.12ms/ميزانية 300ms؛ تحليل شريحة رسم معرفي وسيط 2.28ms/ميزانية 300ms؛ جلب آية وروابط جذر وسيط 0ms/ميزانية 5ms؛ تصدير الجذور JSON وسيط 5.83ms/ميزانية 300ms؛ فشل ميزانية 0 وقاعدة التراجع قائمة: تجاوز الوسيط ميزانيته في إعادة قياس على الجهاز نفسه"
    },
    {
     "id": "performance-budgets",
@@ -487,7 +487,7 @@
     "label": "قابلية الوصول والواجهة",
     "count": 64,
     "pass": true,
-    "evidence": "تنقل 58 زرًا بمجموعات 2/9/6/4/7/30 وعروض 64 ومعرّفات 767 بتكرار 0 وطبقات بيانات 70 وأجنحة 78؛ سجل كسول لا يُجلب عند الرئيسية ولا يُحفظ مسبقًا وعرضه بـtextContent فقط"
+    "evidence": "تنقل 58 زرًا بمجموعات 2/9/6/4/7/30 وعروض 64 ومعرّفات 768 بتكرار 0 وطبقات بيانات 71 وأجنحة 78؛ سجل كسول لا يُجلب عند الرئيسية ولا يُحفظ مسبقًا وعرضه بـtextContent فقط"
    },
    {
     "id": "fixes",
@@ -538,7 +538,7 @@
     30
    ],
    "views": 64,
-   "ids": 767,
+   "ids": 768,
    "duplicateIds": 0,
    "suites": 78,
    "runnerJobs": 80
@@ -612,11 +612,11 @@
     "methodologyView"
    ],
    "navButtons": 58,
-   "dataLayers": 70
+   "dataLayers": 71
   },
   "local": {
-   "indexBytes": 1696166,
-   "indexSha256": "25b4610f05d44b494940f75ace53ddac688318a8407850cd466acd6476978248"
+   "indexBytes": 1699813,
+   "indexSha256": "e5977a66fd7c4508b6e2f9ba49a3497762add3a19e7ffca987b97a41bbf00003"
   },
   "limits": [
    "لا مقارنة عددية مع مرجع خارجي حتى يتوفر قياس موثق المصدر والطريقة والرخصة؛ لا ترتيب «الأفضل»",

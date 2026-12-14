@@ -3,7 +3,7 @@
   "phase": 35,
   "name": "AI GROUNDED ASSISTANT",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T16:19:19.017Z",
+  "builtAt": "2026-12-14T19:22:09.935Z",
   "declaration": "مساعد مؤسس على بيانات أرومة باسترجاع قالبي غير توليدي — لا نموذج ذكاء اصطناعي ولا مفتاح ولا خادم؛ كل ادعاء بمصدر ودليل وثقة منهجية وتصنيف، والاستدلال التوليدي صفر، والغياب «لا توجد بيانات موثقة كافية.» لا دليل مسجل صريح.",
   "method": "تحليل سؤال حتمي بقواعد معلنة (قصد ومرجع جذر/كلمة/وزن/آية) ثم قوالب تنقل حقولًا مسجلة فقط؛ لا إعادة صياغة حرة ولا معرفة خارج الطبقات.",
   "classifications": [
@@ -32,7 +32,7 @@
    {
     "id": "root-meaning",
     "label": "معنى جذر",
-    "source": "data/meanings.json وdata/roots.json"
+    "source": "data/meanings/index.json وdata/roots.json"
    },
    {
     "id": "word-root",
@@ -169,8 +169,8 @@
    "lemmas": 4284,
    "forms": 16629,
    "verses": 6236,
-   "meanings": 517,
-   "senses": 607,
+   "meanings": 9016,
+   "senses": 9106,
    "evidence": 82427,
    "patterns": 41,
    "wordIndex": 13988,
@@ -206,8 +206,8 @@
     "sha256": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
    },
    {
-    "path": "data/meanings.json",
-    "sha256": "c5fd83e4c06582490edad4fa2f44a1c1b88f505a7fb140f7325c6bb58a678adc"
+    "path": "data/meanings/index.json",
+    "sha256": "37bd225f19a699766e2631f5deae42c195a50526581fdb269021326209a5b42a"
    },
    {
     "path": "data/patterns.json",
@@ -223,7 +223,7 @@
    },
    {
     "path": "data/advanced-search/index.json",
-    "sha256": "f57ba2e70b6e56b92e426573b80b8e72a0cd770cffb100bd4ecadfdf452dc68a"
+    "sha256": "07e0da450475bc8e1ccd0320a4e650d4757d97f29244a286304b0a7ef0f0867e"
    },
    {
     "path": "data/analyzer-coverage.json",

@@ -3,7 +3,7 @@
   "phase": 67,
   "name": "Final Root Audit",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T16:29:28.194Z",
+  "builtAt": "2026-12-14T19:22:39.836Z",
   "declaration": "تدقيق جذور نهائي من البيانات المسجلة وبوابات الاكتشاف/التوسع فقط: قبل ومكتشف ومضاف ومكرر ومرفوض ومتنازع وموثق ونهائي، كل رقم بعدّه ومصدره. لا جذر ولا معنى يُخترع لملء فجوة: العاري والمتنازع والمحتجَز يبقون معلنين حتى مصدر معتمد مراجع. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "v80",
@@ -42,11 +42,11 @@
    },
    "bare": 12,
    "lexiconRoots": 9269,
-   "complete4": 517,
-   "meanings": 517,
+   "complete4": 1551,
+   "meanings": 9016,
    "quranByRoot": 1624,
    "wordIndexKeys": 13988,
-   "averageCompleteness": 37.48
+   "averageCompleteness": 47.52
   },
   "rows": [
    {
@@ -96,7 +96,7 @@
     "label": "VERIFIED — موثّق",
     "count": 10,
     "pass": true,
-    "evidence": "عشرة جذور موثقة بطبقة verified: ح-ك-م، د-ر-س، ر-ح-م، س-ف-ر، ش-ر-ب، ع-ل-م، ف-ت-ح، ق-ل-م، ك-ت-ب، ن-ص-ر؛ وبقية 9271 بطبقة basic مسجلة، ومعانٍ موثقة الملخص 517 جذرًا و407 حسوس"
+    "evidence": "عشرة جذور موثقة بطبقة verified: ح-ك-م، د-ر-س، ر-ح-م، س-ف-ر، ش-ر-ب، ع-ل-م، ف-ت-ح، ق-ل-م، ك-ت-ب، ن-ص-ر؛ وبقية 9271 بطبقة basic مسجلة، ومعانٍ موثقة الملخص 9016 جذرًا و9106 حسوس"
    },
    {
     "id": "final",
@@ -182,7 +182,7 @@
     "methodologyView"
    ],
    "navButtons": 58,
-   "dataLayers": 70,
+   "dataLayers": 71,
    "layers": [
     "academic-export",
     "accessibility",
@@ -232,6 +232,7 @@
     "knowledge-graph",
     "lexical",
     "lexicons",
+    "meanings",
     "missing-data",
     "mobile",
     "nlp",
@@ -257,8 +258,8 @@
    ]
   },
   "local": {
-   "indexBytes": 1696166,
-   "indexSha256": "25b4610f05d44b494940f75ace53ddac688318a8407850cd466acd6476978248"
+   "indexBytes": 1699813,
+   "indexSha256": "e5977a66fd7c4508b6e2f9ba49a3497762add3a19e7ffca987b97a41bbf00003"
   },
   "limits": [
    "الأرقام التاريخية (قبل/مكتشف/مرفوض) من بوابات Phase 6/7 المسجلة، والحالية معاد حسابها من البيانات؛ لا حكم خارجي جديد",

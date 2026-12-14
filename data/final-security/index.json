@@ -3,7 +3,7 @@
   "phase": 71,
   "name": "Final Security Check",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T16:29:34.700Z",
+  "builtAt": "2026-12-14T19:22:34.117Z",
   "declaration": "إعادة مسح الأمان كاملة على السطح الحالي بكل ما أضيف منذ Phase 57: أسرار ومصارف XSS وحقن وروابط وتخزين واستيراد مقيسة من الكود والملفات، وغير المنطبق والجزئي معلنان، ولا إصلاح إلا المثبت. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "v80",
@@ -31,7 +31,7 @@
     "label": "الأسرار",
     "count": 0,
     "pass": true,
-    "evidence": "مسح 177 ملفًا منشورًا (صفحة وSW وREADME ووثائق وسكربتات) بأنماط مفاتيح معروفة: إصابات 0؛ كان المسح في Phase 57 على 166 ملفًا"
+    "evidence": "مسح 178 ملفًا منشورًا (صفحة وSW وREADME ووثائق وسكربتات) بأنماط مفاتيح معروفة: إصابات 0؛ كان المسح في Phase 57 على 167 ملفًا"
    },
    {
     "id": "xss-sinks",
@@ -78,16 +78,16 @@
    {
     "id": "api-surface",
     "label": "سطح واجهة البيانات",
-    "count": 83,
+    "count": 82,
     "pass": true,
-    "evidence": "fetch ×83 لملفات JSON ثابتة محلية فقط؛ API ثابتة GET/HEAD بلا كتابة ولا مفاتيح ولا مصادقة مدعاة (Phase 58)"
+    "evidence": "fetch ×82 لملفات JSON ثابتة محلية فقط؛ API ثابتة GET/HEAD بلا كتابة ولا مفاتيح ولا مصادقة مدعاة (Phase 58)"
    },
    {
     "id": "new-surfaces",
     "label": "الأسطح الجديدة منذ Phase 57",
     "count": 64,
     "pass": true,
-    "evidence": "عروض 64 وأزرار تنقل 58 وطبقات بيانات 70 وأجنحة اختبار 78 — كلها داخل إعادة المسح، وعرض فحص الأمان نفسه textContent فقط وكسول"
+    "evidence": "عروض 64 وأزرار تنقل 58 وطبقات بيانات 71 وأجنحة اختبار 78 — كلها داخل إعادة المسح، وعرض فحص الأمان نفسه textContent فقط وكسول"
    },
    {
     "id": "not-applicable",
@@ -128,7 +128,7 @@
    "javascriptUrls": 0,
    "iframes": 0,
    "externalScripts": 0,
-   "fetchCalls": 83
+   "fetchCalls": 82
   },
   "links": {
    "blankLinks": 2,
@@ -157,12 +157,12 @@
    "passed": 12,
    "failed": 0,
    "secretHits": 0,
-   "scannedFiles": 177,
+   "scannedFiles": 178,
    "fixes": 0,
    "innerHTMLNonEmptyWrites": 0,
    "suites": 78,
    "runnerJobs": 80,
-   "phase57ScannedFiles": 166,
+   "phase57ScannedFiles": 167,
    "phase57SecretHits": 0
   },
   "reachability": {
@@ -234,7 +234,7 @@
     "methodologyView"
    ],
    "navButtons": 58,
-   "dataLayers": 70,
+   "dataLayers": 71,
    "layers": [
     "academic-export",
     "accessibility",
@@ -284,6 +284,7 @@
     "knowledge-graph",
     "lexical",
     "lexicons",
+    "meanings",
     "missing-data",
     "mobile",
     "nlp",
@@ -309,8 +310,8 @@
    ]
   },
   "local": {
-   "indexBytes": 1696166,
-   "indexSha256": "25b4610f05d44b494940f75ace53ddac688318a8407850cd466acd6476978248"
+   "indexBytes": 1699813,
+   "indexSha256": "e5977a66fd7c4508b6e2f9ba49a3497762add3a19e7ffca987b97a41bbf00003"
   },
   "limits": [
    "لا CSP مطبقة: السكربت والستايل مضمّنان؛ CSP صارمة تحتاج هيدر استضافة أو إعادة هيكلة — معلنة لا مخفية",

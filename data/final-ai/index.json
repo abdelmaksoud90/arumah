@@ -3,7 +3,7 @@
   "phase": 75,
   "name": "Final AI Check",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T16:29:37.458Z",
+  "builtAt": "2026-12-14T19:22:37.224Z",
   "exactPhrase": "لا توجد بيانات موثقة كافية.",
   "declaration": "اختبار أخير للمساعد المؤسس ومنع الهلوسة بتنفيذ النواة الفعلية ضد المجهول والملتبس والمتعارض وغياب الأدلة والمقدمات الخاطئة؛ كل ادعاء بمصدر ودليل وتصنيف، وعند النقص «لا توجد بيانات موثقة كافية.» بلا توليد ولا نموذج خارجي. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.",
   "publishState": {
@@ -244,7 +244,7 @@
      },
      {
       "classification": "VERIFIED FACT",
-      "source": "data/meanings.json",
+      "source": "data/meanings",
       "evidence": "meanings:ب-غ-و",
       "confidence": "high",
       "exact": false
@@ -364,7 +364,7 @@
      {
       "classification": "UNKNOWN",
       "source": "طبقات أرومة المسجلة المفحوصة",
-      "evidence": "data/meanings.json: 507 جذور بملخص",
+      "evidence": "data/meanings: 9006 جذور بملخص",
       "confidence": "unknown",
       "exact": true
      }
@@ -921,7 +921,7 @@
     30
    ],
    "views": 64,
-   "ids": 767,
+   "ids": 768,
    "duplicateIds": 0,
    "suites": 78,
    "runnerJobs": 80
@@ -995,11 +995,11 @@
     "methodologyView"
    ],
    "navButtons": 58,
-   "dataLayers": 70
+   "dataLayers": 71
   },
   "local": {
-   "indexBytes": 1696166,
-   "indexSha256": "25b4610f05d44b494940f75ace53ddac688318a8407850cd466acd6476978248"
+   "indexBytes": 1699813,
+   "indexSha256": "e5977a66fd7c4508b6e2f9ba49a3497762add3a19e7ffca987b97a41bbf00003"
   },
   "limits": [
    "المساعد استرجاع قالبي حتمي لا نموذج لغة؛ صياغة خارج القواعد المعلنة تعود UNKNOWN بدل فهم متخيل",
@@ -1013,7 +1013,7 @@
    "data/conflict/index.json",
    "data/evidence/index.json",
    "data/roots.json",
-   "data/meanings.json",
+   "data/meanings/index.json",
    "data/patterns.json",
    "data/quran.json",
    "data/word-index.json"
