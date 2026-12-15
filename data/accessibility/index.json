@@ -3,7 +3,7 @@
   "phase": 54,
   "name": "Accessibility",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T23:55:52.390Z",
+  "builtAt": "2026-12-15T06:30:05.299Z",
   "declaration": "تدقيق إمكانية وصول بنيوي ومقيس: لوحة مفاتيح وقارئ شاشة وتركيز وتباين WCAG من الرموز وتكبير خط وحركة مخفضة وHTML دلالي، بإصلاح المثبت فقط وبلا تغيير منطق أو بيانات.",
   "method": "بناء حتمي من index.html: حساب تباين 38 زوج رموز بمعادلة WCAG النسبية، وفحص تسميات الضوابط الثابتة (label for/تغليف/aria) وأسماء الأزرار والمعرّفات ومراجع aria-labelledby والمعالم والعناوين وtabindex وعلامات التركيز والحركة؛ أي زوج تحت 4.5:1 أو ضابط بلا تسمية يوقف البناء.",
   "publishState": {
@@ -16,19 +16,19 @@
   },
   "summary": {
    "surfaces": 7,
-   "controls": 136,
+   "controls": 140,
    "unlabeled": 0,
-   "buttons": 237,
+   "buttons": 264,
    "unnamedButtons": 0,
    "contrastPairs": 38,
    "contrastFailures": 0,
    "minContrast": 5.33,
    "minFocusContrast": 8.8,
-   "ariaLive": 117,
+   "ariaLive": 119,
    "headingsH1": 1,
    "landmarkNav": 3,
    "positiveTabindex": 0,
-   "homepageBytes": 1730335,
+   "homepageBytes": 1797666,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
@@ -49,44 +49,44 @@
    "mutedFixed": true
   },
   "inventoryA11y": {
-   "controls": 136,
-   "inputs": 72,
-   "selects": 50,
+   "controls": 140,
+   "inputs": 74,
+   "selects": 52,
    "textareas": 14,
    "unlabeled": 0,
-   "buttons": 237,
+   "buttons": 264,
    "unnamedButtons": 0,
-   "ids": 768,
+   "ids": 800,
    "duplicateIds": 0,
    "missingLabelledByRefs": 0,
    "headings": {
     "h1": 1,
-    "h2": 71,
-    "h3": 63
+    "h2": 74,
+    "h3": 64
    },
    "landmarks": {
     "main": 1,
     "nav": 3,
     "footer": 1,
-    "search": 1,
-    "sections": 65,
+    "search": 2,
+    "sections": 68,
     "articles": 6
    },
    "aria": {
-    "label": 120,
-    "live": 117,
+    "label": 132,
+    "live": 119,
     "expanded": 4,
     "pressed": 6,
-    "labelledby": 66,
-    "hidden": 128,
-    "dynamicLabel": 19
+    "labelledby": 69,
+    "hidden": 132,
+    "dynamicLabel": 22
    },
    "keyboard": {
-    "nativeButtons": 237,
-    "nativeControls": 136,
-    "keydownHandlers": 10,
-    "escapeHandlers": 6,
-    "focusCalls": 5,
+    "nativeButtons": 264,
+    "nativeControls": 140,
+    "keydownHandlers": 12,
+    "escapeHandlers": 7,
+    "focusCalls": 8,
     "tabindexValues": [
      -1
     ],
@@ -100,13 +100,13 @@
    "motion": {
     "reducedBlocks": 2,
     "transitions": 20,
-    "animations": 0
+    "animations": 2
    },
    "media": {
     "images": 0,
     "canvas": 0,
-    "svg": 126,
-    "svgHidden": 125
+    "svg": 129,
+    "svgHidden": 128
    }
   },
   "contrast": [
@@ -532,16 +532,16 @@
    "ألوان قسرية forced-colors بمؤشر CanvasText وhtml font-size:100% صريح"
   ],
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "verses": 6236,
    "quranMismatch": 0,
    "ktbVerses": 279,
    "elmVerses": 728,
    "coveragePct": 98.53,
-   "meanings": 9016,
-   "senses": 9106,
-   "evidence": 82427,
+   "meanings": 9176,
+   "senses": 9266,
+   "evidence": 85181,
    "patterns": 41,
    "gold": {
     "correct": 14529,
@@ -552,10 +552,10 @@
    }
   },
   "sourceHashes": {
-   "roots": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39",
+   "roots": "2bf0c448a1351bd505c1e8686a394d29c0a3feee7df62108655fa9830c88b135",
    "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
    "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
-   "meanings": "84709082d54edb0af13eb543c6a8ed6ac39750a1cec8d44c76b64245123d183e"
+   "meanings": "2ea10ba034436634d2f743b92c3121d0b261831b96b20577c98c52aa62dab80a"
   },
   "limitations": [
    "لا قارئ شاشة ولا متصفح رسومي متاح هنا؛ الدليل بنيوي من HTML/CSS وحساب تباين، والفحص الفعلي على هاتف المستخدم صباحًا.",

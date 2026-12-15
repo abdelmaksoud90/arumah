@@ -3,7 +3,7 @@
   "phase": 34,
   "name": "ACADEMIC EXPORT",
   "schemaVersion": 1,
-  "builtAt": "2026-12-15T00:09:43.043Z",
+  "builtAt": "2026-12-15T06:29:41.721Z",
   "declaration": "تصدير أكاديمي من حقول مسجلة فقط — استشهادات وقائمة مراجع وحواشٍ عربية RTL بـUTF-8؛ الطبعة والمجلد والصفحة وسنة النشر غير المسجلة تبقى صريحة الغياب ولا تُخترع، وPDF بطباعة المتصفح معلنًا.",
   "method": "نواة تصدير نقية تحوّل عناصر موحدة (جذر/كلمة/كتاب/آية/عنصر أو استشهاد مساحة بحث) إلى تسع صيغ، مع تحقق محللات وذهاب وعودة في الاختبارات.",
   "formats": [
@@ -148,7 +148,7 @@
     "title": "المحكم والمحيط الأعظم",
     "fullTitle": "المحكم والمحيط الأعظم لابن سيده الأندلسي",
     "author": "ابن سيده الأندلسي",
-    "authorDeath": "1066م",
+    "authorDeath": "458هـ/1066م",
     "governingOrder": 4,
     "edition": null,
     "volume": null,
@@ -161,7 +161,7 @@
     "title": "تاج اللغة وصحاح العربية",
     "fullTitle": "تاج اللغة وصِحاح العربية للجوهري",
     "author": "الجوهري",
-    "authorDeath": null,
+    "authorDeath": "393هـ/1003م",
     "governingOrder": 5,
     "edition": null,
     "volume": null,
@@ -174,7 +174,7 @@
     "title": "أساس البلاغة",
     "fullTitle": "أساس البلاغة للزمخشري",
     "author": "الزمخشري",
-    "authorDeath": null,
+    "authorDeath": "538هـ/1143م",
     "governingOrder": 6,
     "edition": null,
     "volume": null,
@@ -187,7 +187,7 @@
     "title": "القاموس المحيط",
     "fullTitle": "القاموس المحيط للفيروزآبادي",
     "author": "الفيروزآبادي",
-    "authorDeath": null,
+    "authorDeath": "816 أو 817هـ/1414م",
     "governingOrder": 7,
     "edition": null,
     "volume": null,
@@ -200,7 +200,7 @@
     "title": "كتاب العين",
     "fullTitle": "كتاب العين للخليل بن أحمد الفراهيدي",
     "author": "الخليل بن أحمد الفراهيدي",
-    "authorDeath": null,
+    "authorDeath": "170هـ/786م",
     "governingOrder": 8,
     "edition": null,
     "volume": null,
@@ -212,13 +212,13 @@
     "id": "SRC-DICT-ENGLISH",
     "title": "المعجم العربي الإنجليزي",
     "fullTitle": "المعجم العربي الإنجليزي",
-    "author": null,
-    "authorDeath": null,
+    "author": "Edward William Lane",
+    "authorDeath": "1876م",
     "governingOrder": 9,
     "edition": null,
     "volume": null,
     "page": null,
-    "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
+    "locationStatus": "الطبعة مثبتة بسجل المصادر؛ المجلد والصفحة لكل مقتطف غير مسجلين",
     "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
    }
   ],
@@ -265,17 +265,17 @@
    }
   ],
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "lemmas": 4284,
    "forms": 16629,
    "verses": 6236,
    "books": 9,
    "formats": 9,
    "entityTypes": 6,
-   "meanings": 9016,
-   "senses": 9106,
-   "evidence": 82427,
+   "meanings": 9176,
+   "senses": 9266,
+   "evidence": 85181,
    "patterns": 41,
    "workspaceCaps": {
     "collections": 100,
@@ -322,7 +322,7 @@
   "sources": [
    {
     "path": "data/roots.json",
-    "sha256": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
+    "sha256": "2bf0c448a1351bd505c1e8686a394d29c0a3feee7df62108655fa9830c88b135"
    },
    {
     "path": "data/quran.json",
@@ -330,19 +330,19 @@
    },
    {
     "path": "data/dictionary/index.json",
-    "sha256": "8abab3057247f2031bfda3e32114736c7f957f2298032a62c5cc4916c33ba516"
+    "sha256": "524f17b26f601ded739b9f1afe3d0743958248f30426cbcd7e5db7fed3b6e389"
    },
    {
     "path": "data/advanced-search/index.json",
-    "sha256": "7f12d8dabcf1e3fce291b2db8e535c3bce103c9c2e0fb6403fe673612368dac7"
+    "sha256": "fd7f8b733dfe0bfa4c635f076077c9d8b2634ac065ecb490dbe99ea5da4f924a"
    },
    {
     "path": "data/research-workspace/index.json",
-    "sha256": "70a328467244c395fb552032b59186f94557040286876717b504f12d8b1a4000"
+    "sha256": "8eb1c2b3a21b4f36ae64f53a6529e50ec59ee332448b49152472f466aae5e504"
    },
    {
     "path": "data/analyzer-coverage.json",
-    "sha256": "9e9dbdf9ed0f9b203e84982e51cb8d1fe9742022c9b52ffea0ac5c9a13ba4183"
+    "sha256": "e45348cb2e6fa4f815e559374698f7586c6d29b03e95a58892cb02eb80cc4a08"
    }
   ]
  }
