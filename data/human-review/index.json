@@ -3,7 +3,7 @@
   "phase": 39,
   "name": "HUMAN REVIEW",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T22:22:39.480Z",
+  "builtAt": "2026-12-15T00:03:38.442Z",
   "declaration": "قائمة مراجعة بشرية من عناصر مسجلة فقط: حسوس مسودة وخلافات معجمية بطرفيها وجذور عارية ومشاكل جودة في الانتظار، بحالات ست (جديد/يحتاج مراجعة/موثّق/متنازع/مرفوض/مهمل) وأولوية ومصدر لكل عنصر. القرار بشري محلي على جهاز المستخدم فقط باسم مراجع وملاحظات وتاريخ يدخلها بنفسه، قابل للتصدير والاستيراد JSON، ولا يغيّر أي بيانات منشورة ولا يملأ verifiedBy — لا حساب ولا خادم ولا مراجع مخترع.",
   "method": "العناصر مشتقة آليًا من طبقات مسجلة بعدّ مقيس: مسودة semantic حيث status=draft-unreviewed؛ خلافات comparison بأنواعها الأربعة؛ عارية حيث status=no-entry-recorded؛ مشاكل data-quality في الانتظار. الحالة الابتدائية معلنة لكل نوع، والقرارات المحلية (اعتماد/رفض/تعليم متنازع/إهمال) تُحفظ في localStorage بمفتاح معلن وتُصدَّر/تُستورد JSON بتحقق من المعرف والحالة. سجل صفر النتائج المحلي (Phase 31) يُستورد عناصرَ جديدة بمعرفات مشتقة من محتواه بلا تكرار.",
   "statuses": [
@@ -3009,9 +3009,9 @@
    "data/roots.json"
   ],
   "sourceHashes": {
-   "data/semantic/index.json": "74031480bae8b9d4e8f60f2489657958dd22e8be6caf62a95a74779a7164ea0e",
-   "data/comparison/index.json": "0e95a33ac4fd3bc35605a3ca23749baab1e249df18e9a07353e6ae0ad1139eff",
-   "data/data-quality/index.json": "e188b2b16703ac3f3ea7b3c21823982a6d8b177ac8ae4371671b77cf6c63bbe8",
+   "data/semantic/index.json": "231a2f78b61fa6829e5fdfa17635e6eead45fb4b674902b0d15d7bab0b66dc65",
+   "data/comparison/index.json": "7af5fc10227c6152b8f68f55fa6eb5e6d0cc1bbf14233f6da46c8ed6076059b1",
+   "data/data-quality/index.json": "abea465e1e15fb086d4decacb0a9b6319509f2cc6a25042b43d01282e6446cd3",
    "data/roots.json": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
   }
  }
