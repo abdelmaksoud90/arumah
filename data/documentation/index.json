@@ -3,7 +3,7 @@
   "phase": 70,
   "name": "Documentation",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T23:56:30.064Z",
+  "builtAt": "2026-12-15T06:39:56.549Z",
   "declaration": "توثيق محدّث من الحقائق المسجلة فقط: وثائق الماستر الأحد عشر مكتوبة ومقيسة بالبايت والسطر والبصمة وروابطها الداخلية مفحوصة، بلا ادعاء مخترع والغائب معلن غائبًا. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -13,8 +13,8 @@
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "verses": 6236,
    "ktb": 279,
    "alm": 728,
@@ -245,11 +245,11 @@
    "bytes": 12542,
    "lines": 140,
    "brokenLinks": 0,
-   "suites": 78,
-   "runnerJobs": 80
+   "suites": 79,
+   "runnerJobs": 81
   },
   "reachability": {
-   "views": 64,
+   "views": 65,
    "viewIds": [
     "rootView",
     "wordView",
@@ -260,6 +260,7 @@
     "sentenceView",
     "corpusView",
     "classicalView",
+    "literatureView",
     "verificationView",
     "nlpView",
     "syntaxView",
@@ -316,8 +317,8 @@
     "sourcesView",
     "methodologyView"
    ],
-   "navButtons": 58,
-   "dataLayers": 71,
+   "navButtons": 59,
+   "dataLayers": 74,
    "layers": [
     "academic-export",
     "accessibility",
@@ -361,12 +362,15 @@
     "final-scientific",
     "final-security",
     "final-ux",
+    "grammar",
     "grounded-assistant",
     "human-review",
     "import",
     "knowledge-graph",
+    "lemma-candidates",
     "lexical",
     "lexicons",
+    "literature",
     "meanings",
     "missing-data",
     "mobile",
@@ -393,8 +397,8 @@
    ]
   },
   "local": {
-   "indexBytes": 1730335,
-   "indexSha256": "94f9322c89dfa458f249760c5f151a9355ecfa9202a1230021704eb08e37825a"
+   "indexBytes": 1797666,
+   "indexSha256": "079e5c360d3e807011403185887d80cedaba4e48349f79ef43e74b0caa46c715"
   },
   "limits": [
    "الوثائق من الحقائق المسجلة في بوابات المراحل فقط؛ لا رقم ولا ادعاء جديد",
