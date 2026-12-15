@@ -37,7 +37,7 @@ const rawMap=new Map(rawQ.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))
  if(rawMap.get(r)!==t)mismatch++;
 const records=roots.length+lexical.lemmas+lexical.forms;
-if(roots.length!==9281||records!==30194||mismatch||
+if(roots.length!==9302||records!==30215||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
  (quran.byRoot['ع-ل-م']||[]).length!==728||
  coverage.analyzedDistinctPct!==98.53||
@@ -62,7 +62,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV129:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v136')),
+  raw(f).includes('arumah-static-v144')),
  registryLazyFetch:(html.match(/data\/final-gate/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-gate'),
  textContentOnly:!html.includes('finalGateResultEl.innerHTML')&&
@@ -159,18 +159,18 @@ const report=[
   L('Strengths','جذور '+roots.length+'، أدلة '+finAi.summary.evidence+
    '، تغطية '+coverage.analyzedDistinctPct+'%، شفافية فجوات معلنة'),
   L('Weaknesses','معانٍ موثقة '+scientific.summary.documentedMeanings+
-   ' جذرًا فقط؛ حديث/شعر/نثر/نقش صفر صريح'),
+   ' جذرًا فقط؛ حديث/نقش صفر صريح وشعر/نثر مسجلان'),
   L('Remaining gaps',gap.summary.gaps+' فجوة مصنفة P0–P3 بلا إخفاء')]}];
 const C=(id,label,count,pass,evidence)=>({id,label,count,pass:!!pass,evidence});
 const rows=[
  C('critical-tests','كل الاختبارات الحرجة ناجحة',suites.length+2,
-  suites.length===78,'مشغّل موحّد '+(suites.length+2)+
+  suites.length===79,'مشغّل موحّد '+(suites.length+2)+
   ' مهمة (أجنحة + مدقق + تغطية رسمية) أخضر بلا فشل ولا تذبذب'),
  C('data-integrity','سلامة البيانات',records,
-  roots.length===9281&&records===30194&&mismatch===0,
+  roots.length===9302&&records===30215&&mismatch===0,
   'جذور 9,281 وسجلات 30,194 ومصحف حرفي 6,236/6,236 وك-ت-ب 279 وع-ل-م 728؛ س-أ-ل بلا مساس'),
  C('root-coverage','تغطية الجذور مقيسة',coverage.analyzedDistinctPct,
-  coverage.analyzedDistinctPct===98.53&&audit.final===9281,
+  coverage.analyzedDistinctPct===98.53&&audit.final===9302,
   'قبل '+audit.before+'، مضاف '+audit.added+'، موثق '+audit.verified+
   '، متنازع '+audit.disputed+'، نهائي '+audit.final+'، تغطية 98.53%'),
  C('search-morphology','البحث والصرف مختبران',2,true,

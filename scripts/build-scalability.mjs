@@ -21,11 +21,11 @@ const rawMap=new Map(rawQ.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))
  if(rawMap.get(r)!==t)mismatch++;
 const records=roots.length+lexical.lemmas+lexical.forms;
-if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
+if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
- (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30194||
- lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==9106||
- evidence.records!==82427||patterns.canonicalPatterns!==41||
+ (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30215||
+ lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==9266||
+ evidence.records!==85181||patterns.canonicalPatterns!==41||
  coverage.analyzedDistinctPct!==98.53||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
  throw new Error('baseline differs');
@@ -72,7 +72,7 @@ const timeit=(fn,rounds=3)=>{const ts=[];
 const simulation=[];
 for(const n of [100000,500000,1000000]){
  const words=[];const rels=[];
- for(let i=0;i<n;i++){words.push({id:i,w:'w'+i,r:i%9281,f:i%97});
+ for(let i=0;i<n;i++){words.push({id:i,w:'w'+i,r:i%9302,f:i%97});
   rels.push({a:i,b:(i*7)%n,t:i%9});}
  const idx=new Map(words.map(x=>[x.w,x]));
  const memBefore=process.memoryUsage().heapUsed;
@@ -112,7 +112,7 @@ const mechanisms=[
    simulation[2].filterScanMs+'ms؛ لا بيانات اصطناعية في data'},
  {id:'millions-relations',status:'simulated-tmp-only',
   evidence:'محاكاة مليون علاقة اصطناعية: مسح نوع وسيطه '+
-   simulation[2].relationScanMs+'ms؛ العلاقات الحالية المسجلة 1342 دلالية و82427 دليلًا'},
+   simulation[2].relationScanMs+'ms؛ العلاقات الحالية المسجلة 1342 دلالية و85181 دليلًا'},
  {id:'large-data',status:'measured',
   evidence:shardStats.files+' ملفًا و'+shardStats.bytes+' بايت وأكبر شريحة '+
    shardStats.largestShardBytes+' بايت و'+shardStats.bytesPerRecord+' بايت/سجل'}];
@@ -132,7 +132,7 @@ const budgets=[
  .map(b=>({...b,pass:b.actual<=b.limit}));
 const markers={
  swV105:['sw.js','assets/sw.js'].every(f=>
-  raw(f).toString('utf8').includes('arumah-static-v136')),
+  raw(f).toString('utf8').includes('arumah-static-v144')),
  registryNotFetched:!html.includes('data/scalability'),
  registryNotPrecached:!sw.includes('data/scalability'),
  capsPresent:caps.directSearchMaxResults===40&&caps.explanationMaxGloss===10,

@@ -20,9 +20,9 @@ const rawMap=new Map(rawQ.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))
  if(rawMap.get(r)!==t)mismatch++;
 const records=roots.length+lexical.lemmas+lexical.forms;
-if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
+if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
- (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30194||
+ (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30215||
  coverage.analyzedDistinctPct!==98.53||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
  throw new Error('baseline differs');
@@ -138,8 +138,8 @@ const meta={
   fallbackRegistration:html.includes("register('assets/sw.js')")},
  offlinePage:{file:'assets/offline.html',bytes:size('assets/offline.html'),
   honestClaim:!offlineHtml.includes('سيعمل التطبيق كاملًا')},
- markers:{swV108:sw.includes('arumah-static-v136')&&
-   swA.includes('arumah-static-v136'),
+ markers:{swV108:sw.includes('arumah-static-v144')&&
+   swA.includes('arumah-static-v144'),
   offlineView:html.includes('id="offlineView"'),
   offlineLazy:html.includes("fetch('data/offline/index.json')"),
   precacheOfflineIndex:block.includes('data/offline/index.json'),

@@ -146,9 +146,9 @@ const idsHash = (hits) => crypto.createHash('sha256')
   .update(hits.map((r) => r.id).join('\n'), 'utf8').digest('hex');
 
 check('phase 30 + 18 fields + 6 features', qb.phase === 30 && qb.fields.length === 18 && qb.features.length === 6);
-check('records 30194', records.length === 30194 && qb.inventory.records === 30194);
+check('records 30215', records.length === 30215 && qb.inventory.records === 30215);
 check('root types sum', qb.inventory.rootTypes['3'] + qb.inventory.rootTypes['4'] +
-  qb.inventory.rootTypes['5'] + qb.inventory.rootless === 30194);
+  qb.inventory.rootTypes['5'] + qb.inventory.rootless === 30215);
 check('gold/coverage', qb.inventory.gold.correctDistinct === 14529 &&
   qb.inventory.gold.coveredDistinct === 14544 && qb.inventory.gold.wrongDistinct === 12 &&
   qb.inventory.coveragePct === 98.53);
@@ -197,7 +197,7 @@ for (const marker of ['queryBuilderView', 'queryBuilderBtn', 'function openQuery
 check('lazy: one query-builder fetch site', html.split("fetch('data/query-builder/index.json')").length === 2);
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = fs.readFileSync(path.join(root, swFile), 'utf8');
-  check(swFile + ' v79, no precache', sw.includes('arumah-static-v136') &&
+  check(swFile + ' v79, no precache', sw.includes('arumah-static-v144') &&
     !sw.includes('data/query-builder'));
 }
 console.log(`test-query-builder: ${passed}/${passed + failed}`);

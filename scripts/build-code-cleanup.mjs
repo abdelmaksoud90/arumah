@@ -50,7 +50,11 @@ for(const f of scriptFiles.filter(f=>f.endsWith('.mjs'))){
 const fnDefs=[...js.matchAll(/function\s+([A-Za-z_$][\w$]*)\s*\(/g)]
  .map(m=>m[1]);
 const allText=html+scriptFiles.map(scriptText).join('\n');
+/* IIFE مسماة تنفّذ ذاتيًا فليست كودًا ميتًا (إصلاح ماسح 2026-12-15) */
+const iifeNames=new Set([...js.matchAll(/\(\s*function\s+([A-Za-z_$][\w$]*)\s*\(/g)]
+ .map(m=>m[1]));
 const unusedFunctions=[...new Set(fnDefs)].filter(n=>
+ !iifeNames.has(n)&&
  (allText.match(new RegExp('\\b'+n.replace(/\$/g,'\\$')+'\\b','g'))||[])
   .length<=1);
 const varNames=[...js.matchAll(/\bvar\s+([A-Za-z_$][\w$]*)\s*=/g)]
@@ -193,7 +197,7 @@ const meta={phase:69,name:'Code Cleanup',schemaVersion:1,
  declaration:'تنظيف كود مقيس بلا تغيير سلوك: حُذف المثبت فقط بالمسح — 5 استيرادات غير مستخدمة و10 ثوابت علوية ميتة (701 بايت) — وبقي التكرار والمنطق المتكرر والتسمية المكررة النطاق معلنة بلا دمج مخاطِر. تشغيل كامل قبل التنظيف 68/68 وبعده بالمشغّل الموحّد. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.',
  publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'},
- inventory:{roots:roots.length,records:30194,
+ inventory:{roots:roots.length,records:30215,
   verses:Object.keys(quran.verses).length,
   ktb:quran.byRoot['ك-ت-ب'].length,alm:quran.byRoot['ع-ل-م'].length,
   coveragePct:coverage.analyzedDistinctPct,

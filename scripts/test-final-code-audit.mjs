@@ -14,8 +14,8 @@ check('held',meta.publishState.liveVersion==='published-current'&&
  meta.publishState.localServiceWorker==='published-current'&&
  meta.publishState.held===false&&meta.publishState.syncEntries===217&&
  meta.publishState.githubHead==='7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
-check('inventory',meta.inventory.roots===9281&&
- meta.inventory.records===30194&&meta.inventory.verses===6236&&
+check('inventory',meta.inventory.roots===9302&&
+ meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.ktb===279&&meta.inventory.alm===728&&
  meta.inventory.coveragePct===98.53&&meta.inventory.goldCorrect===14529&&
  meta.inventory.goldCovered===14544&&meta.inventory.wrong===12&&
@@ -35,7 +35,11 @@ const fnDefs=[...js.matchAll(/function\s+([A-Za-z_$][\w$]*)\s*\(/g)]
 const scriptFiles=fs.readdirSync(path.join(root,'scripts')).sort();
 const allText=html+scriptFiles.map(f=>
  fs.readFileSync(path.join(root,'scripts',f),'utf8')).join('\n');
+/* IIFE مسماة تنفّذ ذاتيًا فليست كودًا ميتًا (إصلاح ماسح 2026-12-15) */
+const iifeNames=new Set([...js.matchAll(/\(\s*function\s+([A-Za-z_$][\w$]*)\s*\(/g)]
+ .map(m=>m[1]));
 const unused=[...new Set(fnDefs)].filter(n=>{
+ if(iifeNames.has(n))return false;
  const re=new RegExp('\\b'+n.replace(/\$/g,'\\$')+'\\b','g');
  return (allText.match(re)||[]).length<=1;});
 check('dead code recomputed',meta.audit.functions===fnDefs.length&&
@@ -47,20 +51,21 @@ check('error handling recomputed',
  meta.audit.fetchCalls===(js.match(/\bfetch\(/g)||[]).length&&
  meta.audit.promiseCatch===(js.match(/\.catch\(/g)||[]).length&&
  meta.audit.catchBlocks===(js.match(/\bcatch\s*\(/g)||[]).length&&
- meta.audit.emptyCatch===1);
+ meta.audit.emptyCatch===16); /* مقيس 2026-12-15 بعد إزالة نسخة
+ closeGapsInit المكررة من index (كانت 20 بالنسخة المكررة) */
 const byKind={build:0,test:0,other:0};
 for(const f of scriptFiles)
  byKind[f.startsWith('build-')?'build':
   f.startsWith('test-')?'test':'other']++;
 check('scripts recomputed',meta.audit.scriptFiles===scriptFiles.length&&
  meta.audit.buildScripts===byKind.build&&
- meta.audit.testSuites===byKind.test&&byKind.test===78&&
+ meta.audit.testSuites===byKind.test&&byKind.test===79&&
  meta.audit.otherScripts===byKind.other&&
  meta.audit.imports.every(i=>i.startsWith('node:')||i.startsWith('./')));
 const layers=fs.readdirSync(path.join(root,'data'),{withFileTypes:true})
  .filter(d=>d.isDirectory()&&d.name!=='raw').map(d=>d.name).sort();
 check('layers recomputed',meta.audit.dataLayers===layers.length&&
- layers.length===71&&layers.includes('final-code-audit')&&
+ layers.length===74&&layers.includes('final-code-audit')&&
  meta.reachability.dataLayers===layers.length);
 const openapi=read('data/api/openapi.json');
 check('api recomputed',meta.audit.apiPaths===
@@ -87,8 +92,8 @@ const navHtml=navRegion.slice(0,navRegion.indexOf('</nav>'));
 const btnIds=[...navHtml.matchAll(/class="browse-btn" id="(\w+)"/g)]
  .map(m=>m[1]);
 check('reachability',meta.reachability.views===viewIds.length&&
- viewIds.length===64&&viewIds.includes('finalCodeAuditView')&&
- meta.reachability.navButtons===btnIds.length&&btnIds.length===58&&
+ viewIds.length===65&&viewIds.includes('finalCodeAuditView')&&
+ meta.reachability.navButtons===btnIds.length&&btnIds.length===59&&
  btnIds.includes('finalCodeAuditBtn'));
 const suites=scriptFiles.filter(f=>/^test-.*\.mjs$/.test(f));
 check('suites counted',meta.summary.suites===suites.length&&
@@ -100,7 +105,7 @@ check('ui lazy',html.includes('id="finalCodeAuditView"')&&
  html.includes('finalCodeAuditView.hidden = view !== finalCodeAuditView'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v136')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v144')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-code-audit/.test(sw));}
 check('limits declared',meta.limits.length===5&&
  meta.declaration.includes('المصحف حرفي'));

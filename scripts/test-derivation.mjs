@@ -32,7 +32,7 @@ check(typeof derivationPathsForForm === 'function', 'derivationPathsForForm مع
 check(typeof derivationGeneratedLeaves === 'function', 'derivationGeneratedLeaves معرّفة');
 
 const index = JSON.parse(readFileSync(join(ROOT, 'data/derivation/index.json'), 'utf8'));
-check(index.meta.roots === 9281, 'فهرس الاشتقاق: 9281 جذرًا');
+check(index.meta.roots === 9302, 'فهرس الاشتقاق: 9302 جذرًا');
 check(index.meta.generatedFormsIncluded === false, 'لا صيغ مولّدة داخل بيانات الاشتقاق');
 check(index.shards.length === 28, '28 شظية بحرف الجذر الأول');
 
@@ -41,7 +41,7 @@ for (const file of readdirSync(join(ROOT, 'data/derivation')).filter((f) => f.en
   const shard = JSON.parse(readFileSync(join(ROOT, 'data/derivation', file), 'utf8'));
   for (const rec of shard.roots) recordByRoot.set(rec.root, rec);
 }
-check(recordByRoot.size === 9281, 'كل جذر له سجل شجرة واحد');
+check(recordByRoot.size === 9302, 'كل جذر له سجل شجرة واحد');
 
 // شائع موثّق يدويًا: ك-ت-ب من صيغه اليدوية فقط
 {
@@ -140,7 +140,7 @@ for (const marker of ['derivationSection', 'شجرة الاشتقاق', 'wordDer
   check(html.includes(marker), 'علامة واجهة الاشتقاق: ' + marker);
 }
 const sw = readFileSync(join(ROOT, 'sw.js'), 'utf8');
-check(sw.includes('arumah-static-v136'), 'SW v68');
+check(sw.includes('arumah-static-v144'), 'SW v68');
 check(!sw.includes('data/derivation'), 'شظايا الاشتقاق غير محفوظة مسبقًا — كسولة فقط');
 
 console.log('test-derivation: ' + passed + '/' + (passed + failed));

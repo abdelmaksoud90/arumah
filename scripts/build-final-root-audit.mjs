@@ -39,11 +39,11 @@ const suites=fs.readdirSync(path.join(root,'scripts'))
  .filter(f=>/^test-.*\.mjs$/.test(f)).sort();
 const C=(id,label,count,pass,evidence)=>({id,label,count,pass:!!pass,evidence});
 const rows=[
- C('before','BEFORE — قبل التوسع',9274,completeness.coverageStandard.union===9281,
+ C('before','BEFORE — قبل التوسع',9274,completeness.coverageStandard.union===9302,
   'جذور مسجلة قبل Phase 7: 9,274 (تكرار صفر، سجل مشوَّه واحد و-و-ر-غ-م صُحح إلى و-ر-غ-م)؛ اتحاد المصادر المعتمدة 9,281 = لسان 9,263 + إضافات مراجعة 11 + قرارات صفر 7'),
  C('discovered','DISCOVERED — مكتشف في الطابور',3533,true,
   'طابور اكتشاف Phase 6: 3,533 عنصرًا (مقبول بانتظار الاستيراد 8، ربط صيغة 35، اختلاف نسبة 9، متنازع محتجَز 2، بانتظار مراجعة تحريرية 3,479) من 5 مصادر على القرص بلا كتابة حية'),
- C('added','ADDED — مضاف فعليًا',8,roots.length===9281,
+ C('added','ADDED — مضاف فعليًا',8,roots.length===9302,
   'أُضيف في Phase 7: 7 جذور ناقصة مثبتة بمصدرين (أ-ب-و، أ-د-ي، أ-و-ي، د-م-د-م، ز-ح-ز-ح، ع-س-ع-س، و-س-و-س) + تصحيح و-ر-غ-م؛ فصار المجموع 9,274 ← 9,281، وروابط صيغ خلافية 35 وملاحظات نسبة 9 بلا جذور مكررة'),
  C('duplicates','DUPLICATES — مكرر',dupRoots+dupHyph,
   dupRoots===0&&dupHyph===0,
@@ -54,8 +54,8 @@ const rows=[
   'تعارضات مسجلة '+disputed+' على جذورها بطرفيها (صيغة 35 ونسبة 9 وأضداد 30 واختلاف ظاهري 160)، محسوم صفر بلا حسم صامت؛ والمتنازعان القرآنيان محتجَزان'),
  C('verified','VERIFIED — موثّق',tiers.verified||0,(tiers.verified||0)===10,
   'عشرة جذور موثقة بطبقة verified: '+verifiedRoots.join('، ')+
-  '؛ وبقية '+ (tiers.basic||0) +' بطبقة basic مسجلة، ومعانٍ موثقة الملخص 9016 جذرًا و9106 حسوس'),
- C('final','FINAL — النهائي الحالي',roots.length,roots.length===9281,
+  '؛ وبقية '+ (tiers.basic||0) +' بطبقة basic مسجلة، ومعانٍ موثقة الملخص 9176 جذرًا و9266 حسوس'),
+ C('final','FINAL — النهائي الحالي',roots.length,roots.length===9302,
   roots.length+' جذرًا (ثلاثي '+(byLen[3]||0)+' ورباعي '+(byLen[4]||0)+
   ' وخماسي '+(byLen[5]||0)+')، '+lexical.lemmas+' لمّة و'+lexical.forms+
   ' صيغة و'+evidence.records+' شاهدًا؛ عارٍ بلا مقتطف معجمي '+bare+
@@ -65,7 +65,7 @@ const meta={phase:67,name:'Final Root Audit',schemaVersion:1,
  declaration:'تدقيق جذور نهائي من البيانات المسجلة وبوابات الاكتشاف/التوسع فقط: قبل ومكتشف ومضاف ومكرر ومرفوض ومتنازع وموثق ونهائي، كل رقم بعدّه ومصدره. لا جذر ولا معنى يُخترع لملء فجوة: العاري والمتنازع والمحتجَز يبقون معلنين حتى مصدر معتمد مراجع. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.',
  publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'},
- inventory:{roots:roots.length,records:30194,
+ inventory:{roots:roots.length,records:30215,
   verses:Object.keys(quran.verses).length,
   ktb:quran.byRoot['ك-ت-ب'].length,alm:quran.byRoot['ع-ل-م'].length,
   coveragePct:coverage.analyzedDistinctPct,
@@ -91,7 +91,7 @@ const meta={phase:67,name:'Final Root Audit',schemaVersion:1,
   indexSha256:crypto.createHash('sha256').update(html).digest('hex')},
  limits:['الأرقام التاريخية (قبل/مكتشف/مرفوض) من بوابات Phase 6/7 المسجلة، والحالية معاد حسابها من البيانات؛ لا حكم خارجي جديد',
   'العاري 12 والمتنازع 234 والمحتجَز 3,481 معلنون بلا ملء مخترع حتى مصدر معتمد مراجع',
-  'حديث/شعر/نثر/نقش صفر صريح حتى مصدر موثق مرخص',
+  'حديث/نقش صفر صريح وشعر/نثر مسجلان حتى مصدر موثق مرخص',
   'الفحص البصري على هاتف المستخدم بعد تحققه والنشر'],
  sources:['data/roots.json','data/root-completeness/index.json',
   'data/conflict/index.json','data/quran.json','data/word-index.json',

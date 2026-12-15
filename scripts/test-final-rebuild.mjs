@@ -19,8 +19,8 @@ check('rebuild arithmetic',meta.rebuild.builders===61&&
  meta.rebuild.identical+meta.rebuild.timestampOnly+
   meta.rebuild.classifiedDiff===meta.rebuild.filesCompared&&
  meta.rebuild.applied===0);
-check('inventory',meta.inventory.roots===9281&&
- meta.inventory.records===30194&&meta.inventory.verses===6236&&
+check('inventory',meta.inventory.roots===9302&&
+ meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.ktb===279&&meta.inventory.alm===728&&
  meta.inventory.coveragePct===98.53&&meta.inventory.goldCorrect===14529&&
  meta.inventory.goldCovered===14544&&meta.inventory.wrong===12&&
@@ -37,7 +37,7 @@ const roots=read('data/roots.json'),quran=read('data/quran.json'),
  wordIndex=read('data/word-index.json'),
  coverage=read('data/analyzer-coverage.json').summary;
 const names=new Set(roots.map(r=>r.letters.join('-')));
-check('duplicates recomputed',roots.length===9281&&
+check('duplicates recomputed',roots.length===9302&&
  roots.length-new Set(roots.map(r=>r.root)).size===0&&
  meta.integrity.duplicateRoots===0&&meta.integrity.duplicateHyphenated===0);
 check('orphans recomputed',
@@ -78,7 +78,7 @@ check('ui lazy',html.includes('id="finalRebuildView"')&&
  html.includes('finalRebuildView.hidden = view !== finalRebuildView'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v136')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v144')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-rebuild/.test(sw));}
 check('limits declared',meta.limits.length===4&&
  meta.declaration.includes('المصحف حرفي'));

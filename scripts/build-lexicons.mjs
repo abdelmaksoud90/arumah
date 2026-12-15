@@ -274,7 +274,7 @@ const indexJson = {
   meta: {
     totalEntries,
     rawDatasetEntries: totalEntries,
-    displayedExcerpts: 34799,
+    displayedExcerpts: 34884,
     totalEntriesNote: 'totalEntries/rawDatasetEntries = مداخل مجموعة البيانات الخام؛ displayedExcerpts = المقتطفات المعروضة فعلًا',
     builtAt,
     sourceUrl: SOURCE_URL,
@@ -324,7 +324,12 @@ console.log(`الملف الأصلي: ${SOURCE_FILE}`);
 //   الثمانية (أ-ب-و، أ-د-ي، أ-و-ي، د-م-د-م، ز-ح-ز-ح، ع-س-ع-س،
 //   و-س-و-س، و-ر-غ-م بدل المشوّه و-و-ر-غ-م) — فالمطابَق
 //   9,250 + 11 + 8 = 9,269، وبلا معاجم 13 − 1 (المشوّه) = 12.
-const EXPECTED_MATCHED = 9269;
+//   Root Expansion 2 (2026-12-15): +21 جذرًا مثبتًا في ≥3 كتب
+//   عربية حاكمة من نفس مجموعة البيانات (دود، ربخ، زنخ، طرط،
+//   كعز، كهه، لعط، لكز، لهز، مرز، هبل، فيخ، قنر، كنت، لتب،
+//   بربص، ذعذع، شطع، علهس، فلقح، هدك) — فالمطابَق 9,269+21
+//   = 9,290، وبلا معاجم 12 كما هي.
+const EXPECTED_MATCHED = 9290;
 const EXPECTED_UNMATCHED = 12;
 if (matchedCount !== EXPECTED_MATCHED || unmatched.length !== EXPECTED_UNMATCHED) {
   console.error(`\n✗ تحقق: المطابقة أعطت ${matchedCount} مطابَقًا و${unmatched.length} بلا معاجم بدل ${EXPECTED_MATCHED}/${EXPECTED_UNMATCHED} المتوقعين من النموذج الأولي — راجع قواعد المطابقة (د) قبل أي نشر`);

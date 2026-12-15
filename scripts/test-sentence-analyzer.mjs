@@ -35,7 +35,7 @@ for (const marker of ['sentAnView', 'sentAnBtn', 'function openSentAn', 'functio
 }
 check('SW v77 both, sentence-analyzer not precached', ['sw.js', 'assets/sw.js'].every((f) => {
   const sw = fs.readFileSync(path.join(root, f), 'utf8');
-  return sw.includes('arumah-static-v136') && !sw.includes('data/sentence-analyzer');
+  return sw.includes('arumah-static-v144') && !sw.includes('data/sentence-analyzer');
 }));
 check('samples resolve to verse text', meta.samples.length === 3 &&
   meta.samples.every((s) => quran.verses[s.ref] === s.text && s.tokens.length > 0));

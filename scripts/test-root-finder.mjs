@@ -44,7 +44,7 @@ for (const marker of ['rootFinderView', 'rootFinderBtn', 'function openRootFinde
 }
 check('SW v77 both, root-finder not precached', ['sw.js', 'assets/sw.js'].every((f) => {
   const sw = fs.readFileSync(path.join(root, f), 'utf8');
-  return sw.includes('arumah-static-v136') && !sw.includes('data/root-finder');
+  return sw.includes('arumah-static-v144') && !sw.includes('data/root-finder');
 }));
 check('gold recorded', meta.accuracy.gold.correctDistinct === 14529 &&
   meta.accuracy.gold.coveredDistinct === 14544 &&
@@ -158,7 +158,7 @@ check('control sal summary untouched', !!sal &&
 check('quran verses 6236', Object.keys(quran.verses).length === 6236);
 check('ktb/alm links', (quran.byRoot['ك-ت-ب'] || []).length === 279 &&
   (quran.byRoot['ع-ل-م'] || []).length === 728);
-check('roots 9281', roots.length === 9281 && meta.inventory.roots === 9281);
+check('roots 9302', roots.length === 9302 && meta.inventory.roots === 9302);
 
 console.log(`test-root-finder: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

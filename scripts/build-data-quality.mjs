@@ -21,11 +21,11 @@ let quranMismatch=0;for(const[r,t]of Object.entries(quran.verses))if(rawMap.get(
 const inv=advanced.meta.inventory,gold=inv.gold;
 const hyph=r=>r.letters.join('-'),R=new Set(roots.map(hyph));
 const ktb=(quran.byRoot['ك-ت-ب']||[]).length,elm=(quran.byRoot['ع-ل-م']||[]).length;
-if(roots.length!==9281||Object.keys(quran.verses).length!==6236||quranMismatch||ktb!==279||elm!==728||
- inv.records!==30194||gold.correctDistinct!==14529||gold.coveredDistinct!==14544||
+if(roots.length!==9302||Object.keys(quran.verses).length!==6236||quranMismatch||ktb!==279||elm!==728||
+ inv.records!==30215||gold.correctDistinct!==14529||gold.coveredDistinct!==14544||
  gold.wrongDistinct!==12||gold.wrongTokens!==27||inv.coveragePct!==98.53||
- meanings.length!==9006||patterns.patterns.length!==41||evidence.records!==82427||
- semantic.senses!==9106||completeness.averageScore!==47.52)
+ meanings.length!==9166||patterns.patterns.length!==41||evidence.records!==85181||
+ semantic.senses!==9266||completeness.averageScore!==47.66)
  throw new Error('baseline differs');
 const pct=(n,d)=>d?Math.round(n/d*10000)/100:100;
 const shardRootSet=dir=>{const idx=read('data/'+dir+'/index.json');
@@ -84,7 +84,7 @@ rule('dictionary-crossref','المعاجم','low','إحالة نصية داخل 
 rule('evidence-resolve','الأدلة','critical','كل سجل دليل محلول بمصدره ووسم أصالته',evidence.records,evidence.unresolved,[],'إصلاح فوري باسترجاع إن ظهر');
 rule('evidence-claims','الأدلة','medium','كل ادعاء/حس مربوط بسجل دليل محلول',evidence.claimLinks,evidence.claimsWithoutEvidenceRecord,
  [],'يبقى موسومًا مسودة/تحريريًا لا يُرقّى لشاهد منقول');
-rule('evidence-unsupported','الأدلة','info','شواهد حديث/شعر/نثر/نقش مسجلة',4,4,
+rule('evidence-unsupported','الأدلة','info','أنواع شواهد بلا مصدر موثق مرخّص (حديث/نقش)',2,2,
  ['الأنواع الأربعة صفر صريح: لا مصدر موثق مرخّص بعد'],'تدخل بقاعدة المقام ومصدر مرخص فقط');
 rule('semantic-draft','الدلالة','low','حس غير مسودة (منقول أو موثق)',semantic.senses,semantic.draftSenses,
  [],'المسودة موسومة «مسودة — لم تُراجَع» حتى مراجعة بشرية');
@@ -135,7 +135,7 @@ const layers=[
    pct(evidence.claimsWithResolvedEvidence,evidence.claimLinks),
    pct(semantic.rootsWithSenses,roots.length),pct(semantic.senses-semantic.draftSenses,semantic.senses),
    100,pct(evidence.claimsWithResolvedEvidence,evidence.claimLinks),100),
-  note:'9016 جذرًا بمعنى من 9,281؛ 29 حسًا مسودة موسومة'},
+  note:'9176 جذرًا بمعنى من 9,281؛ 29 حسًا مسودة موسومة'},
  {id:'dictionary',label:'المعاجم',records:dictionary.entries,scores:dim(100,
    pct(dictionary.rootsWithEntries,roots.length),pct(dictionary.editionKnown,dictionary.entries),
    pct(dictionary.textualCrossReferencesResolved,dictionary.textualCrossReferences),
@@ -145,7 +145,7 @@ const layers=[
  {id:'evidence',label:'الأدلة والشواهد',records:evidence.records,scores:dim(100,
    pct(evidence.rootsWithBoth,roots.length),pct(evidence.authenticityLabelled,evidence.records),
    100,pct(evidence.claimsWithResolvedEvidence,evidence.claimLinks),100),
-  note:'حديث/شعر/نثر/نقش صفر صريح بلا مصدر مرخص'},
+  note:'حديث/نقش صفر صريح وشعر/نثر مسجلان بلا مصدر مرخص'},
  {id:'lexical',label:'السجل المعجمي',records:lexical.meta.lemmas+lexical.meta.forms,scores:dim(
    pct(gold.correctDistinct,gold.coveredDistinct),
    pct(lexical.meta.formsWithRoot,lexical.meta.forms),100,
@@ -173,7 +173,7 @@ const meta={phase:38,name:'DATA QUALITY',schemaVersion:1,builtAt:new Date().toIS
  inventory:{roots:roots.length,records:inv.records,verses:6236,meanings:semantic.rootsWithSenses,
   senses:semantic.senses,evidence:evidence.records,patterns:41,
   completenessAverage:completeness.averageScore,quranMismatch,ktbVerses:ktb,elmVerses:elm,
-  gold,coveragePct:inv.coveragePct,hadithRecords:0,poetryRecords:0,proseRecords:0,inscriptionRecords:0},
+  gold,coveragePct:inv.coveragePct,hadithRecords:evidence.byType.hadith,poetryRecords:evidence.byType.poetry,proseRecords:evidence.byType.prose,inscriptionRecords:evidence.byType.inscription},
  limitations:[
   'الدرجة نسبة مقيسة على السجل الحالي، لا حكم على صحة اللغة ولا اكتمال العربية كلها.',
   'verifiedBy فارغ لكل الجذور: درجة تحقق الجذور صفر بصدق حتى مراجعة بشرية مسجلة.',

@@ -29,7 +29,7 @@ const rawMap=new Map(rawQ.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))
  if(rawMap.get(r)!==t)mismatch++;
 const records=roots.length+lexical.lemmas+lexical.forms;
-if(roots.length!==9281||records!==30194||
+if(roots.length!==9302||records!==30215||
  Object.keys(quran.verses).length!==6236||mismatch||
  quran.byRoot['ك-ت-ب'].length!==279||quran.byRoot['ع-ل-م'].length!==728||
  coverage.analyzedDistinctPct!==98.53||
@@ -71,7 +71,7 @@ const markers={
  draftLabel:html.includes('مسودة — لم تُراجَع'),
  unsupportedLabel:html.includes('لا مصدر موثق مرخّص بعد'),
  swV124:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v136')),
+  raw(f).includes('arumah-static-v144')),
  registryLazyFetch:(html.match(/data\/final-scientific/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-scientific'),
  textContentOnly:!html.includes('finalScientificResultEl.innerHTML')&&
@@ -95,7 +95,7 @@ const rows=[
   ' وصيغ '+lexical.forms+') وفهرس كلمات '+Object.keys(wordIndex).length+
   '؛ ضوابط كتاب←ك-ت-ب ويبكون←ب-ك-و وكمبيوتر غائب بلا جذر مخترع'),
  C('meanings','المعاني',semantic.rootsWithSenses,
-  semantic.senses===9106&&quoted===9000&&editorial===6&&
+  semantic.senses===9266&&quoted===9160&&editorial===6&&
   meaningDefects===0&&salVerbatim,
   'جذور بحسوس '+semantic.rootsWithSenses+' وحسوس '+semantic.senses+
   ' (مسودة موسومة '+semantic.draftSenses+')، وملخصات '+ms.length+
@@ -113,16 +113,16 @@ const rows=[
   derivation.directForms+'، والصيغ المولّدة غير داخلة في الشجرة المثبتة '+
   '(generatedFormsIncluded=false) وتُوسم «مولّدة — غير مثبتة» فلا تُحسب دليلًا ولا اكتمالًا'),
  C('sources','المصادر',dictionary.books.length,
-  dictionary.books.length===9&&editionNull===9&&pageNull===9&&
-  dictionary.entries===34799,
+  dictionary.books.length===9&&editionNull===8&&pageNull===9&&
+  dictionary.entries===34884,
   'كتب معاجم '+dictionary.books.length+' بترتيب حاكم معلن ومداخل '+
   dictionary.entries+' لجذور '+dictionary.rootsWithEntries+
-  '، والطبعة والمجلد والصفحة null صريحة في الكتب التسعة كلها — لا طبعة ولا صفحة مخترعة'),
+  '، طبعة Lane مثبتة (London 1863-93) وبقية الطبعات null والمجلد والصفحة null في التسعة — لا طبعة ولا صفحة مخترعة'),
  C('evidence','الأدلة',evidence.records,
-  evidence.records===82427&&evidence.unresolved===0&&
-  evidence.authenticityLabelled===82427&&unsupportedTotal===0,
+  evidence.records===85181&&evidence.unresolved===0&&
+  evidence.authenticityLabelled===85181&&unsupportedTotal===0,
   'أدلة '+evidence.records+' محلولة كلها (غير محلول '+evidence.unresolved+
-  ') وموسومة الأصالة كلها، وحديث/شعر/نثر/نقش صفر صريح «لا مصدر موثق مرخّص بعد» لا شواهد مخترعة'),
+  ') وموسومة الأصالة كلها، وحديث/نقش صفر في طبقة الأدلة وشعر 521/نثر 2143 من ويكي مصدر بترخيص CC BY-SA 4.0'),
  C('historical','الادعاءات التاريخية',evolution.entries,
   evolution.dictionaryDated+evolution.dictionaryUndated===
    evolution.dictionaryEntries&&evolution.draftStations===39,
@@ -146,7 +146,7 @@ const rows=[
   conflict.summary.byType['attribution-note']+')، ومحسوم صامتًا '+
   conflict.summary.resolved),
  C('completeness','صدق الاكتمال',completeness.averageScore,
-  completeness.averageScore===47.52&&missing.summary.filledInPhase===0&&
+  completeness.averageScore===47.66&&missing.summary.filledInPhase===0&&
   missing.summary.gapItems===26,
   'متوسط اكتمال الجذر '+completeness.averageScore+
   '/100 معلن كما هو بلا تجميل، وفجوات بيانات '+missing.summary.gapItems+
@@ -157,7 +157,7 @@ const rows=[
   evidence.unresolved===0,
   'لا مخالفة نسبة ولا عيب معنى ولا تكرار جذر ولا دليل غير محلول فلا عيب علمي مثبت؛ الإصلاحات المطبقة 0 ولا تغيير بيانات ولا سلوك'),
  C('partial','الجزئي المعلن',3,true,
-  'الفحص عينات وسجلات مقيسة لا حكم تحريري خارجي جديد؛ المعاني الموثقة 9016 جذرًا فقط وبقية الجذور بلا ملخص معلن؛ الفحص البصري على هاتف المستخدم بعد تحققه والنشر')];
+  'الفحص عينات وسجلات مقيسة لا حكم تحريري خارجي جديد؛ المعاني الموثقة 9176 جذرًا فقط وبقية الجذور بلا ملخص معلن؛ الفحص البصري على هاتف المستخدم بعد تحققه والنشر')];
 const meta={phase:74,name:'Final Scientific Check',schemaVersion:1,
  builtAt:new Date().toISOString(),
  declaration:'مراجعة عينات أخيرة للجذور والكلمات والمعاني والصرف والاشتقاقات والمصادر والأدلة والادعاءات التاريخية، مع النسبة والوسم والتعارض بطرفيه وصدق الاكتمال، مقيسة من البيانات والسجلات نفسها، ولا إصلاح إلا المثبت. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.',
@@ -204,7 +204,7 @@ const meta={phase:74,name:'Final Scientific Check',schemaVersion:1,
  local:{indexBytes:Buffer.byteLength(html),
   indexSha256:crypto.createHash('sha256').update(html).digest('hex')},
  limits:['الفحص عينات وسجلات مقيسة من البيانات نفسها، لا حكم تحريري خارجي جديد على كل معنى',
-  'المعاني الموثقة الملخص 9016 جذرًا فقط من 9,281؛ بقية الجذور بلا ملخص معلن ولا يُملأ بلا مصدر',
+  'المعاني الموثقة الملخص 9176 جذرًا فقط من 9,281؛ بقية الجذور بلا ملخص معلن ولا يُملأ بلا مصدر',
   'حديث وشعر ونثر ونقش صفر صريح حتى مصدر موثق مرخّص، وطبعات المعاجم وصفحاتها غير مسجلة',
   'الفحص البصري على هاتف المستخدم بعد تحققه والنشر'],
  sources:['data/roots.json','data/meanings/index.json','data/lexical/index.json',

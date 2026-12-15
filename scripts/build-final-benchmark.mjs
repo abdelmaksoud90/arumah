@@ -29,9 +29,9 @@ const rawMap=new Map(rawQ.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))
  if(rawMap.get(r)!==t)mismatch++;
 const records=roots.length+lexical.lemmas+lexical.forms;
-if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
+if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
- (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30194||
+ (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30215||
  coverage.analyzedDistinctPct!==98.53||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544||
  coverage.wrongDistinct!==12||coverage.goldParticleOverrideDistinct!==0)
@@ -178,8 +178,8 @@ const dimensions=[
    criticalViolations:quality.summary.criticalViolations,
    lineageChains:lineage.summary.chains,
    lineageGapStages:lineage.summary.explicitGapStages,
-   hadithRecords:0,poetryRecords:0,proseRecords:0,
-   inscriptionRecords:0},
+   hadithRecords:completeness.inventory.hadithRecords,poetryRecords:completeness.inventory.poetryRecords,proseRecords:completeness.inventory.proseRecords,
+   inscriptionRecords:completeness.inventory.inscriptionRecords},
   reference:{classes:['مجموعات بيانات مفتوحة موثقة المصدر'],...ext}},
 ];
 /* مقارنة أبعاد Phase 60 المسجلة بالمعاد حسابها (عدا ux/performance
@@ -194,7 +194,7 @@ const meanings=loadMeaningsData().meanings;
 const sal=meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
- swV125:['sw.js','assets/sw.js'].every(f=>raw(f).includes('arumah-static-v136')),
+ swV125:['sw.js','assets/sw.js'].every(f=>raw(f).includes('arumah-static-v144')),
  registryLazyFetch:(html.match(/data\/final-benchmark/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-benchmark'),
  textContentOnly:!html.includes('finalBenchmarkResultEl.innerHTML')&&
@@ -233,7 +233,7 @@ const rows=[
    !wordIndex['كمبيوتر']&&wordIndex['منا']==='م-ن-ن'&&markers.salVerbatim,
   'مصحف حرفي 6,236/6,236 وك-ت-ب 279 وع-ل-م 728؛ س-أ-ل بنص صاحب العمل بلا مساس؛ كتاب←ك-ت-ب ويبكون←ب-ك-و وكمبيوتر غائب ومنا←م-ن-ن'),
  C('reachability','قابلية الوصول والواجهة',viewIds.length,
-  navButtons===58&&viewIds.length===64&&
+  navButtons===59&&viewIds.length===65&&
    ids.length===new Set(ids).size&&Object.values(markers).every(Boolean),
   'تنقل '+navButtons+' زرًا بمجموعات '+groupCounts.join('/')+' وعروض '+viewIds.length+' ومعرّفات '+ids.length+' بتكرار '+(ids.length-new Set(ids).size)+' وطبقات بيانات '+dataLayers+' وأجنحة '+suites.length+'؛ سجل كسول لا يُجلب عند الرئيسية ولا يُحفظ مسبقًا وعرضه بـtextContent فقط'),
  C('fixes','إصلاحات مطبقة',0,benchmarks.every(b=>b.pass)&&
@@ -276,7 +276,7 @@ const meta={phase:76,name:'Final Benchmark',schemaVersion:1,
  limits:['لا مقارنة عددية مع مرجع خارجي حتى يتوفر قياس موثق المصدر والطريقة والرخصة؛ لا ترتيب «الأفضل»',
   'قياسات Node على جهاز البناء لا تمثل هاتف المستخدم؛ الفحص البصري والأداء الحقيقي على هاتفه بعد النشر',
   'خط أساس مجموعة القياس بحث فهرس حرفي والجذر المتوقع مسجل من الفهرس نفسه؛ 100% ليست دقة محلل مستقلة، والحديثة صفر صريح بلا مدونة مرخصة',
-  'مقتطفات المعاجم أفضل-4 ومقتطعة وحديث/شعر/نثر/نقش صفر صريح، فعمق المعاجم دون النصوص الكاملة'],
+  'مقتطفات المعاجم أفضل-4 ومقتطعة وحديث/نقش صفر صريح وشعر/نثر مسجلان، فعمق المعاجم دون النصوص الكاملة'],
  entryCriteria:[
   'مرجع خارجي يدخل برقم ومصدر وطريقة قياس وتاريخ ورخصة موثقة.',
   'إعادة قياس الأداء على الجهاز نفسه قبل الحكم على تراجع.',

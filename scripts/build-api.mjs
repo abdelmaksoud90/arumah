@@ -19,9 +19,9 @@ const rawMap=new Map(rawQ.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))
  if(rawMap.get(r)!==t)mismatch++;
 const records=roots.length+lexical.lemmas+lexical.forms;
-if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
+if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
- (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30194||
+ (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30215||
  coverage.analyzedDistinctPct!==98.53||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
  throw new Error('baseline differs');
@@ -72,7 +72,7 @@ const resources=['roots','words','meanings','patterns','sources','search','morph
 const examples=[
  {id:'js-roots',language:'javascript',
   code:"const roots=await (await fetch('/data/roots.json')).json();\nconst ktb=roots.find(r=>r.root==='كتب');",
-  endpoint:'/data/roots.json',expect:'root كتب present among 9281'},
+  endpoint:'/data/roots.json',expect:'root كتب present among 9302'},
  {id:'js-word-index',language:'javascript',
   code:"const idx=await (await fetch('/data/word-index.json')).json();\nidx['كتاب']; // 'ك-ت-ب'",
   endpoint:'/data/word-index.json',expect:"كتاب -> ك-ت-ب"},
@@ -111,7 +111,7 @@ const meta={phase:58,name:'API',builtAt:new Date().toISOString(),
  resources,layers,examples,
  markers:{catalogLinkInFooter:html.includes('data/api/openapi.json'),
   catalogNotPrecached:!sw.includes('data/api'),
-  noWriteClaim:true,swV107:sw.includes('arumah-static-v136')},
+  noWriteClaim:true,swV107:sw.includes('arumah-static-v144')},
  limitations:[
   'ليست API خادم: لا استعلام بمعلمات ولا تصفح خادمي؛ العميل يجلب الملف/الشريحة ويعالج محليًا',
   'بعض الطبقات كبيرة (عشرات الميجا): اجلب الفهرس والشريحة اللازمة فقط',

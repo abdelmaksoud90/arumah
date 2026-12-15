@@ -24,12 +24,12 @@ check('summary',meta.summary.snapshotFiles===meta.snapshot.entries.length&&
  meta.summary.restoreDeletesAbsentKeys===false&&
  meta.summary.previewBeforeWrite===true&&
  meta.summary.rollbackStoredLocally===true);
-check('inventory',meta.inventory.roots===9281&&
- meta.inventory.records===30194&&meta.inventory.verses===6236&&
+check('inventory',meta.inventory.roots===9302&&
+ meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktbVerses===279&&
  meta.inventory.elmVerses===728&&meta.inventory.coveragePct===98.53&&
  meta.inventory.meanings===317&&meta.inventory.senses===407&&
- meta.inventory.evidence===82427&&meta.inventory.patterns===41);
+ meta.inventory.evidence===85181&&meta.inventory.patterns===41);
 check('gold',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
  meta.inventory.gold.wrongTokens===27&&meta.inventory.gold.override===0);
@@ -87,7 +87,7 @@ check('ui lazy',['backupRestoreView','backupRestoreBtn',
  html.split("fetch('data/backup-restore/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v96 lazy',sw.includes('arumah-static-v136')&&
+ check(f+' v96 lazy',sw.includes('arumah-static-v144')&&
   !sw.includes('data/backup-restore'));}
 const raw=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
@@ -98,7 +98,7 @@ check('quran verbatim',mismatch===0&&
  quran.byRoot['ك-ت-ب'].length===279&&quran.byRoot['ع-ل-م'].length===728);
 check('sal untouched',meaningsArr.find(x=>x.root==='س-أ-ل').summary
  .includes('السؤال: طلبُ الشيءِ أو الخبر'));
-check('controls',roots.length===9281&&wordIndex['كتاب']==='ك-ت-ب'&&
+check('controls',roots.length===9302&&wordIndex['كتاب']==='ك-ت-ب'&&
  wordIndex['يبكون']==='ب-ك-و'&&!wordIndex['كمبيوتر']);
 const a=html.indexOf('/* BACKUP-RESTORE-CORE-START */'),
  b=html.indexOf('/* BACKUP-RESTORE-CORE-END */');

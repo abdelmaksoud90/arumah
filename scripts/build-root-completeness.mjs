@@ -18,11 +18,11 @@ const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))if(rawMap.get(r)!==t)mismatch++;
 const inv=advanced.meta.inventory,gold=inv.gold;
 const ktb=(quran.byRoot['ك-ت-ب']||[]).length,elm=(quran.byRoot['ع-ل-م']||[]).length;
-if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||ktb!==279||elm!==728||
- inv.records!==30194||gold.correctDistinct!==14529||gold.coveredDistinct!==14544||
+if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||ktb!==279||elm!==728||
+ inv.records!==30215||gold.correctDistinct!==14529||gold.coveredDistinct!==14544||
  gold.wrongDistinct!==12||gold.wrongTokens!==27||inv.coveragePct!==98.53||
- meanings.length!==9006||patterns.patterns.length!==41||
- Object.keys(lexiconIndex.roots).length!==9269||
+ meanings.length!==9166||patterns.patterns.length!==41||
+ Object.keys(lexiconIndex.roots).length!==9290||
  Object.keys(derivIndex.roots).length!==1619||derivIndex.meta.totalLemmas!==4253)
  throw new Error('baseline differs');
 const hyph=r=>r.letters.join('-');
@@ -48,7 +48,7 @@ const dimensions=[
  ['words','الكلمات','عدد لمّات المشتقات المسجلة للجذر','0=0؛ 1=4؛ 2=6؛ 3-4=8؛ 5+=10'],
  ['patterns','الأوزان','عدد الأوزان القانونية المثبتة للجذر في مصفوفة جذر×وزن','0=0؛ 1=5؛ 2=7؛ 3=8؛ 4=9؛ 5+=10'],
  ['morphology','الصرف','النوع المسجل وأقسام كلام اللمّات المسجلة','4 للنوع/الطول +3 لقسم كلام مسجل +3 لقسمين أو صيغ يدوية'],
- ['evidence','الشواهد','شواهد معجمية وقرآنية مسجلة في نظام الأدلة','5 للمعجمية +5 للقرآنية؛ الحديث/الشعر/النثر/النقش صفر بلا مصدر مرخّص فلا تُحتسب'],
+ ['evidence','الشواهد','شواهد معجمية وقرآنية مسجلة في نظام الأدلة','5 للمعجمية +5 للقرآنية؛ الشعر والنثر شواهد مرتبطة بالجذر؛ الحديث والنقش صفر بلا مصدر مرخّص'],
  ['relations','العلاقات','علاقات وأقرب جذور وحقول دلالية مسجلة','0=0؛ 1=5؛ 2-3=7؛ 4+=10'],
  ['history','التاريخ','مداخل تطور دلالي مثبتة (attested) بمصادرها','0=0؛ 1-2=5؛ 3-5=7؛ 6-10=9؛ 11+=10'],
  ['context','السياق','آيات قرآنية مربوطة بالجذر سياقًا مسجلًا','0=2 إن حضر مقتطف معجمي وإلا 0؛ 1=5؛ 2-9=7؛ 10-99=9؛ 100+=10']
@@ -58,7 +58,7 @@ const tiers=[
  ['medium','متوسط',45,59],['basic','أساسي',30,44],['deficient','ناقص',0,29]
 ].map(([id,label,min,max])=>({id,label,min,max}));
 const countFields=['books','senses','lemmas','patterns','pos','evidenceQuran','evidenceDictionary','relations','attested','verses','quranCount'];
-const records=[];let evidenceTotal=0,sensesTotal=0;
+const records=[];let evidenceTotal=0,sensesTotal=0,poetryTotal=0,proseTotal=0,hadithTotal=0,inscriptionTotal=0;
 for(const r of roots){
  const h=hyph(r),d=dict.get(h),e=evid.get(h),v=evol.get(h),s=sem.get(h);
  if(!d||!e||!v||!s)throw new Error('missing layer record '+h);
@@ -66,7 +66,7 @@ for(const r of roots){
   lem=lemmas.get(h)||0,pat=patCount.get(h)||0,pos=posSets.get(h)||0,
   rel=s.relations.length+s.nearest.length+s.fields.length,
   att=v.counts.byClass.attested||0,verses=(quran.byRoot[h]||[]).length;
- evidenceTotal+=e.counts.total;sensesTotal+=senses;
+ evidenceTotal+=e.counts.total;poetryTotal+=e.counts.poetry||0;proseTotal+=e.counts.prose||0;hadithTotal+=e.counts.hadith||0;inscriptionTotal+=e.counts.inscription||0;sensesTotal+=senses;
  const scores=[
   (r.letters.length>=3&&r.letters.length<=5&&r.tier&&(r.kind||r.tier==='verified'))?10:0,
   Math.round(books/9*10),
@@ -83,11 +83,11 @@ for(const r of roots){
   counts:[books,senses,lem,pat,pos,e.counts.quran,e.counts.dictionary,rel,att,verses,r.quranCount||0],
   quranCount:r.quranCount||0,letter:r.letters[0]});
 }
-if(evidenceTotal!==82427||sensesTotal!==9106)throw new Error('evidence/senses baseline differs '+evidenceTotal+'/'+sensesTotal);
+if(evidenceTotal!==85181||sensesTotal!==9266)throw new Error('evidence/senses baseline differs '+evidenceTotal+'/'+sensesTotal);
 const meaningRoots=records.filter(r=>r.counts[1]>0).length;
 const complete4=records.filter(r=>r.counts[1]>0&&r.counts[0]>0&&r.counts[2]>0&&r.counts[9]>0).length;
 const bare=records.filter(r=>r.counts[0]===0);
-if(meaningRoots!==9016||bare.length!==12)throw new Error('completeness baseline differs '+meaningRoots+'/'+complete4);
+if(meaningRoots!==9176||bare.length!==12)throw new Error('completeness baseline differs '+meaningRoots+'/'+complete4);
 const tierDist=tiers.map(t=>({...t,roots:records.filter(r=>r.tier===t.id).length}));
 const dimAvg=dimensions.map((d,i)=>({id:d.id,label:d.label,
  average:Math.round(records.reduce((n,r)=>n+r.scores[i],0)/records.length*100)/100,
@@ -128,7 +128,7 @@ const meta={phase:37,name:'ROOT COMPLETENESS',schemaVersion:1,builtAt:new Date()
  declaration:'درجة اكتمال حقيقية لكل جذر من طبقات مسجلة فقط: عشرة أبعاد ×10، كل بعد بعدّ مسجل وقاعدة معلنة، والنقص فجوة في قائمة أولويات — لا جذر ولا معنى مخترع.',
  method:'الهوية والمصدر والمعاني والكلمات والأوزان والصرف والشواهد والعلاقات والتاريخ والسياق، من جذور/معاجم/دلالة/مشتقات/أوزان/أدلة/تطور/مصحف مسجلة؛ الدرجة مجموع الأبعاد وشرحها عدّ كل بعد وقاعدته.',
  coverageStandard:{denominator:'اتحاد المصادر المرجعية المعتمدة المسماة (معيار التغطية §§1،4) — لا مقام «كل جذور العربية» المطلق',
-  lisan345:9263,reviewedAdditions:11,zeroDecisionRoots:7,union:9281,present:records.length,listCoveragePct:100,
+  lisan345:9263,reviewedAdditions:11,zeroDecisionRoots:7,expansion2Attested:21,union:9302,present:records.length,listCoveragePct:100,
   quranSourceRoots:1642,quranByRoot:Object.keys(quran.byRoot).length,
   quranCountRoots:roots.filter(r=>typeof r.quranCount==='number').length,
   complete4,meanings:meaningRoots,lexiconRoots:Object.keys(lexiconIndex.roots).length,
@@ -140,7 +140,7 @@ const meta={phase:37,name:'ROOT COMPLETENESS',schemaVersion:1,builtAt:new Date()
  inventory:{roots:records.length,records:inv.records,verses:6236,meanings:meaningRoots,
   senses:sensesTotal,evidence:evidenceTotal,patterns:41,complete4,bare:bare.length,
   quranMismatch:mismatch,ktbVerses:ktb,elmVerses:elm,gold,coveragePct:inv.coveragePct,
-  hadithRecords:0,poetryRecords:0,proseRecords:0,inscriptionRecords:0},
+  hadithRecords:hadithTotal,poetryRecords:poetryTotal,proseRecords:proseTotal,inscriptionRecords:inscriptionTotal},
  limitations:[
   'الدرجة تقيس اكتمال السجل الحالي مقابل أبعاد معلنة، لا أهمية الجذر اللغوية ولا وجوده في العربية كلها.',
   'بعد المصدر مقامه الكتب التسعة؛ أقصى حاضر مقيس 5 كتب فأقصى درجته 6 — فجوة معلنة لا تُخفى.',

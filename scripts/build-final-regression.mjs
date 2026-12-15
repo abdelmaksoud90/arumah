@@ -25,9 +25,9 @@ const rawMap=new Map(rawQ.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))
  if(rawMap.get(r)!==t)mismatch++;
 const records=roots.length+lexical.lemmas+lexical.forms;
-if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
+if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
- (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30194||
+ (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30215||
  coverage.analyzedDistinctPct!==98.53||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544||
  coverage.wrongDistinct!==12||coverage.goldParticleOverrideDistinct!==0)
@@ -49,8 +49,8 @@ const dataLayers=fs.readdirSync(path.join(root,'data'),{withFileTypes:true})
 const B=(id,label,expected,actual)=>({id,label,expected,actual,
  pass:expected===actual});
 const baselines=[
- B('roots','الجذور',9281,roots.length),
- B('records','السجلات (جذور+لمّات+صيغ)',30194,records),
+ B('roots','الجذور',9302,roots.length),
+ B('records','السجلات (جذور+لمّات+صيغ)',30215,records),
  B('lemmas','اللمّات',4284,lexical.lemmas),
  B('forms','الصيغ',16629,lexical.forms),
  B('verses','آيات المصحف',6236,Object.keys(quran.verses).length),
@@ -64,17 +64,17 @@ const baselines=[
  B('wrong','خاطئ',12,coverage.wrongDistinct),
  B('override','تجاوز جسيمات',0,coverage.goldParticleOverrideDistinct),
  B('word-index','مفاتيح فهرس الكلمات',13988,Object.keys(wordIndex).length),
- B('meanings-roots','جذور بملخص معنى موثق',9006,meanings.meanings.length),
- B('senses','المعاني المفصلة',9106,senses),
+ B('meanings-roots','جذور بملخص معنى موثق',9166,meanings.meanings.length),
+ B('senses','المعاني المفصلة',9266,senses),
  B('control-ktb','ضابط: كتاب ← ك-ت-ب','ك-ت-ب',wordIndex['كتاب']),
  B('control-bkw','ضابط: يبكون ← ب-ك-و','ب-ك-و',wordIndex['يبكون']),
  B('control-unknown','ضابط: كمبيوتر غائب',true,!wordIndex['كمبيوتر']),
  B('control-mnn','ضابط: منا ← م-ن-ن','م-ن-ن',wordIndex['منا']),
  B('control-sal','ضابط: س-أ-ل بنص المستخدم',true,
    meaningsRawText().includes('السؤال: طلبُ الشيءِ أو الخبر')),
- B('suites','أجنحة الاختبار',78,suites.length),
- B('nav-buttons','أزرار التنقل',58,navButtons),
- B('views','العروض',64,viewIds.length)];
+ B('suites','أجنحة الاختبار',79,suites.length),
+ B('nav-buttons','أزرار التنقل',59,navButtons),
+ B('views','العروض',65,viewIds.length)];
 const failedBaselines=baselines.filter(b=>!b.pass);
 if(failedBaselines.length)throw new Error('final regression baselines failed: '+
  failedBaselines.map(b=>b.id+' expected '+b.expected+
@@ -94,7 +94,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV126:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v136')),
+  raw(f).includes('arumah-static-v144')),
  registryLazyFetch:(html.match(/data\/final-regression/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-regression'),
  textContentOnly:!html.includes('finalRegressionResultEl.innerHTML')&&
@@ -113,7 +113,7 @@ const rows=[
   ' ومصحف '+Object.keys(quran.verses).length+' حرفي '+
   (Object.keys(quran.verses).length-mismatch)+'/6236 وك-ت-ب 279 وع-ل-م 728'),
  C('runner-inventory','جرد المشغّل الموحّد الكامل',suites.length+2,
-  suites.length===78&&markers.runnerPresent&&
+  suites.length===79&&markers.runnerPresent&&
    markers.automatedRecordMatches,
   'أجنحة اختبار '+suites.length+' أبجديًا ثم المدقق ثم التغطية الرسمية بـ--json إلى مسار التقرير فقط = '+(suites.length+2)+
   ' مهمة؛ الفاشل يعاد مرة واحدة لكشف التذبذب ولا يُخفى فشله الأول، والخروج بصفر فقط إن خضرّ الكل بلا تذبذب'),
@@ -147,7 +147,7 @@ const rows=[
   ' بايت وSW v130؛ الانحراف '+driftBytes+
   ' بايت مفسَّر كله بعروض وطبقات المراحل 32–77 المحتجزة بلا نشر حتى تحقق المستخدم — لا انحراف سلوك غير مفسَّر وخطوط الأساس تثبت أن القديم لم ينكسر'),
  C('reachability','قابلية الوصول والواجهة',viewIds.length,
-  navButtons===58&&viewIds.length===64&&
+  navButtons===59&&viewIds.length===65&&
    ids.length===new Set(ids).size&&Object.values(markers).every(Boolean),
   'تنقل '+navButtons+' زرًا بمجموعات '+groupCounts.join('/')+
   ' وعروض '+viewIds.length+' ومعرّفات '+ids.length+' بتكرار '+

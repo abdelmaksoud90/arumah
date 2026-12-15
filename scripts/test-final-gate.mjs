@@ -15,8 +15,8 @@ check('held v80/v130',meta.publishState.liveVersion==='published-current'&&
  meta.publishState.localServiceWorker==='published-current'&&meta.publishState.held===false&&
  meta.publishState.syncEntries===217&&
  meta.publishState.githubHead==='7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
-check('inventory',meta.inventory.roots===9281&&
- meta.inventory.records===30194&&meta.inventory.lemmas===4284&&
+check('inventory',meta.inventory.roots===9302&&
+ meta.inventory.records===30215&&meta.inventory.lemmas===4284&&
  meta.inventory.forms===16629&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktb===279&&
  meta.inventory.alm===728&&meta.inventory.coveragePct===98.53&&
@@ -59,10 +59,10 @@ check('nav/views/ids recomputed',
 const suites=fs.readdirSync(path.join(root,'scripts'))
  .filter(f=>/^test-.*\.mjs$/.test(f));
 check('suites/runner',meta.summary.suites===suites.length&&
- meta.summary.runnerJobs===suites.length+2&&suites.length===78);
+ meta.summary.runnerJobs===suites.length+2&&suites.length===79);
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v130 no precache',sw.includes('arumah-static-v136')&&
+ check(f+' v130 no precache',sw.includes('arumah-static-v144')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-gate/.test(sw));}
 check('index bytes',meta.inventory.indexBytes===Buffer.byteLength(html));
 check('limits declared',meta.limits.length===4);

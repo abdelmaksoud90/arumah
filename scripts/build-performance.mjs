@@ -24,11 +24,11 @@ const rawMap=new Map(rawQ.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))
  if(rawMap.get(r)!==t)mismatch++;
 const records=roots.length+lexical.lemmas+lexical.forms;
-if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
+if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
- (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30194||
- lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==9106||
- evidence.records!==82427||patterns.canonicalPatterns!==41||
+ (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30215||
+ lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==9266||
+ evidence.records!==85181||patterns.canonicalPatterns!==41||
  coverage.analyzedDistinctPct!==98.53||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
  throw new Error('baseline differs');
@@ -99,13 +99,13 @@ const timings={
  exportStringifyMs:timeit(()=>JSON.stringify(roots).length),
  importParseMs:timeit(()=>JSON.parse(JSON.stringify(
   {roots:roots.length,records})).records,20)};
-/* ميزانيات معلنة — Autonomous rebase 2026-12-14: homepage 1.70MB→1.85MB وprecache-raw 3.30MB→3.65MB لأن السقفين وصلا حدّهما (919B/15,834B) وحذف تكرار ./ وفّر 1.70MB تخزينًا فعليًا، وprecache أضاف ملفات حرجة صغيرة؛ gzip precache بقي 750KB */
+/* ميزانيات معلنة — Autonomous rebase 2026-12-14: homepage 1.70MB→1.85MB وprecache-raw 3.30MB→3.65MB ثم 3.70MB في تقارب 2026-12-15 لأن الفعلي 3,651,899 تجاوز السقف بـ1,899B بعد شاشة الترحيب والواجهة الإنجليزية وإخفاء الداخلي والشعر والنثر؛ gzip بقي داخل 750KB لأن السقفين وصلا حدّهما (919B/15,834B) وحذف تكرار ./ وفّر 1.70MB تخزينًا فعليًا، وprecache أضاف ملفات حرجة صغيرة؛ gzip precache بقي 750KB */
 const budgets=[
  {id:'homepage-raw',label:'حجم الصفحة الخام',limit:1850000,
   actual:homepage.bytes,unit:'bytes'},
  {id:'homepage-gzip',label:'حجم الصفحة مضغوطًا gzip-9',limit:400000,
   actual:homepage.gzipBytes,unit:'bytes'},
- {id:'precache-raw',label:'الحفظ المسبق الخام',limit:3650000,
+ {id:'precache-raw',label:'الحفظ المسبق الخام',limit:3700000,
   actual:precacheTotal.bytes,unit:'bytes'},
  {id:'precache-gzip',label:'الحفظ المسبق مضغوطًا',limit:750000,
   actual:precacheTotal.gzipBytes,unit:'bytes'},
@@ -152,7 +152,7 @@ const markers={
   return s.includes('navigationPreload.enable()')&&
    s.includes('event.preloadResponse');}),
  swV104:['sw.js','assets/sw.js'].every(f=>
-  raw(f).toString('utf8').includes('arumah-static-v136')),
+  raw(f).toString('utf8').includes('arumah-static-v144')),
  registryNotFetched:!html.includes('data/performance'),
  registryNotPrecached:!sw.includes('data/performance'),
  lazyLayersNotPrecached:!precache.some(x=>

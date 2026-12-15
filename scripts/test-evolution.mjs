@@ -26,18 +26,18 @@ check(typeof evolutionEntryView === 'function', 'evolutionEntryView معرّفة
 check(typeof evolutionSummary === 'function', 'evolutionSummary معرّفة');
 
 const index = JSON.parse(readFileSync(join(ROOT, 'data/evolution/index.json'), 'utf8'));
-check(index.meta.roots === 9281, 'فهرس التطور: 9281 جذرًا');
+check(index.meta.roots === 9302, 'فهرس التطور: 9302 جذرًا');
 check(index.shards.length === 28, '28 شظية بحرف الجذر الأول');
-check(index.meta.entries === 45600, '45600 سجلًا تاريخيًا');
-check(index.meta.byClass.attested === 45485 &&
+check(index.meta.entries === 45845, '45845 سجلًا تاريخيًا');
+check(index.meta.byClass.attested === 45730 &&
   index.meta.byClass.reconstruction === 41 &&
   index.meta.byClass.hypothesis === 74,
-  'الأصناف: مثبت 45485، إعادة بناء 41، فرضية 74');
+  'الأصناف: مثبت 45730، إعادة بناء 41، فرضية 74');
 check(index.meta.draftStations === 39 && index.meta.reconstructionStations === 1,
   'محطات: 39 مسودة و1 إعادة بناء');
-check(index.meta.rootsWithoutEntries === 12, '12 جذرًا بلا سجل');
-check(index.meta.dictionaryDated === 23110 && index.meta.dictionaryUndated === 11689,
-  'سجلات المعاجم: 23110 مؤرخة بوفاة مؤلف و11689 غير مؤرخة');
+check(index.meta.rootsWithoutEntries === 11, '11 جذرًا بلا سجل');
+check(index.meta.dictionaryDated === 23147 && index.meta.dictionaryUndated === 11737,
+  'سجلات المعاجم: 23147 مؤرخة بوفاة مؤلف و11737 غير مؤرخة');
 
 const recordByRoot = new Map();
 let books = {};
@@ -47,7 +47,7 @@ for (const file of readdirSync(join(ROOT, 'data/evolution'))
   books = shard.meta.books;
   for (const rec of shard.roots) recordByRoot.set(rec.root, rec);
 }
-check(recordByRoot.size === 9281, 'كل جذر له سجل تطور واحد');
+check(recordByRoot.size === 9302, 'كل جذر له سجل تطور واحد');
 check(books['SRC-DICT-LISAN'].death === '711هـ/1311م', 'لسان العرب: وفاة مثبتة في سجل المصادر');
 check(books['SRC-DICT-AYN'].death === null, 'كتاب العين: لا وفاة مثبتة في سجل المصادر فلا تأريخ');
 
@@ -102,12 +102,12 @@ check(books['SRC-DICT-AYN'].death === null, 'كتاب العين: لا وفاة 
     'غ-ش-ي: ورود مسجل بلا ربط آية وبلا موضع مخترع');
 }
 
-// أ-ح-و عارٍ: حالة فارغة صريحة
+// ت-ي-و عارٍ: حالة فارغة صريحة (أ-ح-و صار له معنى موثق)
 {
-  const sum = evolutionSummary(recordByRoot.get('أ-ح-و'), books);
+  const sum = evolutionSummary(recordByRoot.get('ت-ي-و'), books);
   check(sum.empty && sum.assessment.status === 'no-documented-evidence' &&
     sum.assessment.text.includes('لا توجد بيانات تاريخية موثقة بعد'),
-    'أ-ح-و: لا بيانات تاريخية موثقة بعد — بلا خط زمني مخترع');
+    'ت-ي-و: لا بيانات تاريخية موثقة بعد — بلا خط زمني مخترع');
 }
 
 // ب-ط-و: سجلات غير مؤرخة فقط
@@ -136,7 +136,7 @@ check(!html.includes('وعليه اعتمدنا في محطة'), 'نسبة ال�
 check(!html.includes('العصر العباسي'), 'لا «العصر العباسي» في الواجهة');
 const sw = readFileSync(join(ROOT, 'sw.js'), 'utf8');
 const swAssets = readFileSync(join(ROOT, 'assets/sw.js'), 'utf8');
-check(sw.includes('arumah-static-v136') && swAssets.includes('arumah-static-v136'),
+check(sw.includes('arumah-static-v144') && swAssets.includes('arumah-static-v144'),
   'SW v68 في المسارين (Phase 19)');
 check(!sw.includes('data/evolution') && !swAssets.includes('data/evolution'),
   'شظايا التطور غير محفوظة مسبقًا');

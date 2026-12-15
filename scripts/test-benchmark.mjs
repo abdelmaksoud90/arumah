@@ -11,8 +11,8 @@ const html=raw('index.html');
 check('phase60',meta.phase===60&&meta.name==='Benchmark');
 check('honest declaration',meta.declaration.includes('لا رقم مخترع')&&
  meta.summary.externalMeasured===0);
-check('inventory baseline',meta.inventory.roots===9281&&
- meta.inventory.records===30194&&meta.inventory.verses===6236&&
+check('inventory baseline',meta.inventory.roots===9302&&
+ meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktb===279&&
  meta.inventory.alm===728&&meta.inventory.coveragePct===98.53&&
  meta.inventory.goldCorrect===14529&&meta.inventory.goldCovered===14544&&
@@ -49,7 +49,7 @@ check('semantic recomputed',dim('semantic-tools').senses===sem.senses&&
 check('transparency recomputed',
  dim('data-transparency').qualityScore===qual.summary.overallScore&&
  dim('data-transparency').hadithRecords===0&&
- dim('data-transparency').poetryRecords===0);
+ dim('data-transparency').poetryRecords===521&&dim('data-transparency').proseRecords===2143);
 check('ux recomputed',dim('ux').navButtons===
  (html.match(/class="browse-btn"/g)||[]).length&&
  dim('ux').homepageBytes===size('index.html'));
@@ -73,7 +73,7 @@ check('view wiring',html.includes(
  html.includes('!benchmarkView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v109 no precache',sw.includes('arumah-static-v136')&&
+ check(f+' v109 no precache',sw.includes('arumah-static-v144')&&
   !/PRECACHE_URLS[\s\S]*?data\/benchmark/.test(sw));}
 check('summary homepage',meta.summary.homepageBytes===size('index.html')&&
  meta.summary.fetchedOnHomepage===false&&meta.summary.precached===false);

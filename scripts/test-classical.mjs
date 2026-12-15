@@ -28,15 +28,15 @@ const byId = {};
 for (const c of cats) byId[c.id] = c;
 
 // 1. Registry shape + totals.
-check('سجل الفئات: 9 فئات — حاضرتان و7 فارغة صريحة',
+check('سجل الفئات: 9 فئات — 4 حاضرة و5 فارغة صريحة',
   meta.phase === 21 && cats.length === 9 &&
-  cats.filter((c) => c.status.startsWith('present')).length === 2 &&
-  cats.filter((c) => c.status.startsWith('unsupported')).length === 7);
+  cats.filter((c) => c.status.startsWith('present')).length === 4 &&
+  cats.filter((c) => c.status.startsWith('unsupported')).length === 5);
 check('المجاميع مطابقة لخط الأساس المقيس',
-  meta.totals.fullTexts === 1 && meta.totals.dictionaryBooks === 9 &&
-  meta.totals.dictionaryEntries === 34799 &&
-  meta.totals.dictionaryRootsWithEntries === 9269 &&
-  meta.totals.truncatedExcerpts === 21726 &&
+  meta.totals.fullTexts === 5 && meta.totals.dictionaryBooks === 9 &&
+  meta.totals.dictionaryEntries === 34884 &&
+  meta.totals.dictionaryRootsWithEntries === 9290 &&
+  meta.totals.truncatedExcerpts === 21761 &&
   meta.totals.quranVerses === 6236);
 
 // 2. Qur'an category = own corpus, numbers from Phase 20 registry.
@@ -68,13 +68,14 @@ for (const b of d.books) {
 check('الكتب التسعة مطابقة لفهرس Phase 17 (مداخل/جذور/ترخيص، طبعة null)',
   bookDiffs === 0 &&
   d.books.reduce((s, b) => s + b.entries, 0) === dictionary.entries);
-check('مؤلف المعجم الإنجليزي فجوة صريحة لا اسم مخترع',
-  d.books.find((b) => b.id === 'SRC-DICT-ENGLISH').author.includes('غير معروف'));
+check('مؤلف المعجم الإنجليزي مثبت: Edward William Lane',
+  d.books.find((b) => b.id === 'SRC-DICT-ENGLISH').author ===
+    'Edward William Lane');
 
 // 4. Empty categories explicit with reason + entry rule, zero counts.
-const emptyIds = ['CLASSICAL-TAFSIR', 'CLASSICAL-HADITH', 'CLASSICAL-POETRY',
-  'CLASSICAL-PROSE', 'CLASSICAL-HISTORICAL', 'CLASSICAL-MODERN', 'CLASSICAL-INSCRIPTION'];
-check('الفئات السبع فارغة صريحة: صفر نصوص/وثائق/توكنات وسبب وقاعدة دخول',
+const emptyIds = ['CLASSICAL-TAFSIR', 'CLASSICAL-HADITH',
+  'CLASSICAL-HISTORICAL', 'CLASSICAL-MODERN', 'CLASSICAL-INSCRIPTION'];
+check('الفئات الخمس فارغة صريحة: صفر نصوص/وثائق/توكنات وسبب وقاعدة دخول',
   emptyIds.every((id) => {
     const c = byId[id];
     return c && c.status === 'unsupported-no-licensed-documented-source' &&
@@ -83,17 +84,20 @@ check('الفئات السبع فارغة صريحة: صفر نصوص/وثائق
       c.reason.includes('لا مصدر موثق مرخّص بعد') &&
       c.entryRule.includes('قاعدة مقام التغطية');
   }));
-check('أدلة الحديث/الشعر/النثر/النقوش صفر كما في Phase 19',
+check('أدلة الشعر/النثر حاضرة والحديث/النقوش صفر كما في طبقة الأدلة',
   byId['CLASSICAL-HADITH'].evidenceRecords === evidence.byType.hadith &&
   byId['CLASSICAL-POETRY'].evidenceRecords === evidence.byType.poetry &&
   byId['CLASSICAL-PROSE'].evidenceRecords === evidence.byType.prose &&
   byId['CLASSICAL-INSCRIPTION'].evidenceRecords === evidence.byType.inscription &&
-  evidence.byType.hadith === 0 && evidence.byType.poetry === 0 &&
-  evidence.byType.prose === 0 && evidence.byType.inscription === 0);
+  evidence.byType.hadith === 0 && evidence.byType.poetry === 521 &&
+  evidence.byType.prose === 2143 && evidence.byType.inscription === 0 &&
+  byId['CLASSICAL-POETRY'].documents === 211 &&
+  byId['CLASSICAL-PROSE'].documents === 216);
 check('المفردات لا يُعاد تسميته تفسيرًا وشرائح الحديث/الشعر ليست توثيقًا مستقلًا',
   byId['CLASSICAL-TAFSIR'].note.includes('ليس نص تفسير كاملًا') &&
   byId['CLASSICAL-HADITH'].note.includes('ليست توثيقًا مستقلًا') &&
-  byId['CLASSICAL-POETRY'].note.includes('ليست ديوانًا'));
+  byId['CLASSICAL-POETRY'].note.includes('ثلاث معلقات') &&
+  byId['CLASSICAL-PROSE'].note.includes('باب عرض الكتاب'));
 
 // 5. Attribution + license on 100% of present records; unresolved 0.
 let present = 0, attributed = 0;
@@ -151,7 +155,7 @@ check('بيانات النصوص الكلاسيكية كسولة: جلب واح�
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = readFileSync(join(ROOT, swFile), 'utf8');
   check('SW v71 وبلا حفظ مسبق للنصوص الكلاسيكية: ' + swFile,
-    sw.includes('arumah-static-v136') && !sw.includes('data/classical'));
+    sw.includes('arumah-static-v144') && !sw.includes('data/classical'));
 }
 
 console.log(`\ntest-classical: ${passed} passed, ${failed} failed`);

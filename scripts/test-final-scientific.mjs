@@ -21,17 +21,17 @@ check('rows 13/13 fixes 0',meta.rows.length===13&&
 check('master areas present',
  ['roots','words','meanings','morphology','derivations','sources',
   'evidence','historical'].every(id=>meta.rows.some(r=>r.id===id&&r.pass)));
-check('roots 9281 dup 0 verified 10 bare 12',roots.length===9281&&
- new Set(roots.map(r=>r.root)).size===9281&&
+check('roots 9302 dup 0 verified 10 bare 12',roots.length===9302&&
+ new Set(roots.map(r=>r.root)).size===9302&&
  roots.filter(r=>r.tier==='verified').length===10&&
  meta.summary.bare===12);
 const wi=read('data/word-index.json');
-check('words records 30194 controls',meta.summary.records===30194&&
+check('words records 30215 controls',meta.summary.records===30215&&
  meta.summary.lemmas===4284&&meta.summary.forms===16629&&
  wi['كتاب']==='ك-ت-ب'&&wi['يبكون']==='ب-ك-و'&&!wi['كمبيوتر']);
-check('meanings 9016/9106 quoted 9000 editorial 6',
- meta.summary.documentedMeanings===9016&&meta.summary.senses===9106&&
- meanings.filter(m=>m.summaryType==='quoted').length===9000&&
+check('meanings 9176/9266 quoted 9160 editorial 6',
+ meta.summary.documentedMeanings===9176&&meta.summary.senses===9266&&
+ meanings.filter(m=>m.summaryType==='quoted').length===9160&&
  meanings.filter(m=>m.summaryType==='editorial').length===6&&
  meanings.every(m=>m.book&&m.quote&&(m.summary||'').length<=400));
 check('sal verbatim',meanings.find(m=>m.root==='س-أ-ل').summary
@@ -44,18 +44,20 @@ check('derivations generated excluded labelled',
  der.generatedFormsIncluded===false&&
  html.includes('مولّدة — غير مثبتة'));
 const dic=read('data/dictionary/index.json').meta;
-check('sources 9 books edition/page null entries 34799',
- dic.books.length===9&&dic.books.every(b=>b.edition===null&&b.page===null)&&
- dic.entries===34799);
+check('sources 9 books edition null 8 Lane filled page null entries 34884',
+ dic.books.length===9&&
+ dic.books.filter(b=>b.edition===null).length===8&&
+ dic.books.filter(b=>b.edition!==null).length===1&&
+ dic.books.every(b=>b.page===null)&&dic.entries===34884);
 const ev=read('data/evidence/index.json').meta;
-check('evidence 82427 unresolved 0 unsupported 0',ev.records===82427&&
- ev.unresolved===0&&ev.authenticityLabelled===82427&&
+check('evidence 85181 unresolved 0 unsupported 0',ev.records===85181&&
+ ev.unresolved===0&&ev.authenticityLabelled===85181&&
  Object.values(ev.unsupportedTypes).every(v=>v.count===0)&&
  html.includes('لا مصدر موثق مرخّص بعد'));
 const evo=read('data/evolution/index.json').meta;
 check('historical dated+undated=entries draft 39',
  evo.dictionaryDated+evo.dictionaryUndated===evo.dictionaryEntries&&
- evo.draftStations===39&&meta.summary.evolutionEntries===45600);
+ evo.draftStations===39&&meta.summary.evolutionEntries===45845);
 let named=0,draft=0,viol=0;
 for(const r of roots)for(const k of['senses','timeline'])
  for(const x of r[k]||[]){
@@ -67,13 +69,13 @@ check('attribution violations 0 draft labelled',viol===0&&
 const conf=read('data/conflict/index.json').meta;
 check('conflicts 234 resolved 0',conf.summary.total===234&&
  conf.summary.resolved===0&&conf.summary.missing===0);
-check('completeness honesty 47.52 gaps 26 filled 0',
- meta.summary.completenessAverage===47.52&&meta.summary.gaps===26&&
+check('completeness honesty 47.66 gaps 26 filled 0',
+ meta.summary.completenessAverage===47.66&&meta.summary.gaps===26&&
  meta.summary.filledGaps===0);
-check('nav 55 groups 2/9/6/4/7/30',meta.summary.navButtons===58&&
- JSON.stringify(meta.summary.groupCounts)==='[2,9,6,4,7,30]');
-check('views 62 ids 753 dup 0',meta.summary.views===64&&
- meta.summary.ids===770&&meta.summary.duplicateIds===0);
+check('nav 59 groups 2/10/6/4/7/30',meta.summary.navButtons===59&&
+ JSON.stringify(meta.summary.groupCounts)==='[2,10,6,4,7,30]');
+check('views 65 ids 802 dup 0',meta.summary.views===65&&
+ meta.summary.ids===802&&meta.summary.duplicateIds===0);
 check('lazy view wiring',html.includes("fetch('data/final-scientific/index.json')")&&
  html.includes('id="finalScientificBtn"')&&
  html.includes('finalScientificView.hidden = view !== finalScientificView')&&
@@ -82,7 +84,7 @@ check('registry lazy not precached',
  (html.match(/data\/final-scientific/g)||[]).length===1&&
  !raw('sw.js').includes('data/final-scientific'));
 for(const f of ['sw.js','assets/sw.js'])
- check(f+' v124',raw(f).includes('arumah-static-v136'));
+ check(f+' v124',raw(f).includes('arumah-static-v144'));
 check('index size matches',meta.local.indexBytes===Buffer.byteLength(html));
 check('gold/coverage unchanged',meta.inventory.goldCorrect===14529&&
  meta.inventory.goldCovered===14544&&meta.inventory.wrong===12&&

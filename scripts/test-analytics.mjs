@@ -51,12 +51,12 @@ check('held v80/v98',meta.publishState.liveVersion==='published-current'&&
  meta.publishState.held===false&&meta.publishState.syncEntries===217&&
  meta.publishState.githubHead===
  '7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
-check('inventory baseline',meta.inventory.roots===9281&&
- meta.inventory.records===30194&&meta.inventory.verses===6236&&
+check('inventory baseline',meta.inventory.roots===9302&&
+ meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktbVerses===279&&
  meta.inventory.elmVerses===728&&meta.inventory.coveragePct===98.53&&
- meta.inventory.meanings===9016&&meta.inventory.senses===9106&&
- meta.inventory.evidence===82427&&meta.inventory.patterns===41);
+ meta.inventory.meanings===9176&&meta.inventory.senses===9266&&
+ meta.inventory.evidence===85181&&meta.inventory.patterns===41);
 check('gold unchanged',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
  meta.inventory.gold.wrongTokens===27&&meta.inventory.gold.override===0);
@@ -69,7 +69,7 @@ check('quran verbatim 6236/279/728',mismatch===0&&
 check('sal untouched',meaningsArr.find(x=>x.root==='س-أ-ل').summary
  .includes('السؤال: طلبُ الشيءِ أو الخبر'));
 check('controls',wordIndex['كتاب']==='ك-ت-ب'&&
- wordIndex['يبكون']==='ب-ك-و'&&!wordIndex['كمبيوتر']&&roots.length===9281);
+ wordIndex['يبكون']==='ب-ك-و'&&!wordIndex['كمبيوتر']&&roots.length===9302);
 check('ui lazy markers',['analyticsView','analyticsBtn','analyticsOptIn',
  'التحليلات — بلا تتبع','function analyticsRecordEvent',
  'function analyticsAggregate','function openAnalytics',
@@ -80,7 +80,7 @@ check('ui lazy markers',['analyticsView','analyticsBtn','analyticsOptIn',
  html.split("fetch('data/analytics/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v98 lazy',sw.includes('arumah-static-v136')&&
+ check(f+' v98 lazy',sw.includes('arumah-static-v144')&&
   !sw.includes('data/analytics'));}
 const a=html.indexOf('/* ANALYTICS-CORE-START */'),
  b=html.indexOf('/* ANALYTICS-CORE-END */');

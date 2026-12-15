@@ -7,7 +7,7 @@ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 let passed=0,failed=0;const check=(n,ok)=>{if(ok)passed++;else{failed++;console.error('✗ '+n)}};
 const meta=read('data/human-review/index.json').meta,inv=meta.inventory,sum=meta.summary,q=meta.queue;
 check('meta',meta.phase===39&&meta.statuses.length===6&&q.length===291&&sum.total===291);
-check('inventory',inv.roots===9281&&inv.records===30194&&inv.verses===6236&&inv.quranMismatch===0&&inv.ktbVerses===279&&inv.elmVerses===728&&inv.coveragePct===98.53&&inv.qualityScore===89.48);
+check('inventory',inv.roots===9302&&inv.records===30215&&inv.verses===6236&&inv.quranMismatch===0&&inv.ktbVerses===279&&inv.elmVerses===728&&inv.coveragePct===98.53&&inv.qualityScore===89.52);
 check('gold',inv.gold.correct===14529&&inv.gold.covered===14544&&inv.gold.wrong===12&&inv.gold.wrongTokens===27&&inv.gold.override===0);
 check('summary',sum.draftSenses===29&&sum.disagreements===234&&sum.bareRoots===12&&sum.qualityGaps===16&&sum.verifiedByFilled===0&&sum.reviewersRecorded===0);
 check('byType',sum.byType['draft-sense']===29&&sum.byType.disagreement===234&&sum.byType['bare-root']===12&&sum.byType['quality-gap']===16);
@@ -18,7 +18,7 @@ for(const[p,h]of Object.entries(meta.sourceHashes))
  check('source hash '+p,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex')===h);
 check('ui lazy',['humanReviewView','humanReviewBtn','المراجعة البشرية',"fetch('data/human-review/index.json')",'function humanReviewDecide','function openHumanReview','arumah-human-review-v1'].every(m=>html.includes(m))&&html.split("fetch('data/human-review/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v89 lazy',sw.includes('arumah-static-v136')&&!sw.includes('data/human-review'));}
+ check(f+' v89 lazy',sw.includes('arumah-static-v144')&&!sw.includes('data/human-review'));}
 /* independent recomputation from sources */
 const shards=d=>fs.readdirSync(path.join(root,'data',d)).filter(f=>f.endsWith('.json')&&f!=='index.json')
  .flatMap(f=>read(path.join('data',d,f)).roots||[]);

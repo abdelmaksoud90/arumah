@@ -40,8 +40,8 @@ check('csv formula blocked',csvCell('=2+2')==="'=2+2"&&csvCell('@SUM(A1)')==="'@
 check('csv arabic untouched',csvCell('كتاب')==='كتاب');
 check('csv quoting kept',csvCell('a,"b"')==='"a,""b"""');
 check('csv null empty',csvCell(null)==='');
-check('guarded hrefs five',meta.links.guardedHrefs===5&&
- (html.match(/safeExternalHref\(/g)||[]).length===6);
+check('guarded hrefs nine',meta.links.guardedHrefs===9&&
+ (html.match(/safeExternalHref\(/g)||[]).length===10);
 check('blank noopener',meta.links.blankLinks>=1&&
  !/target="_blank"(?! rel="noopener")/.test(html));
 check('secrets zero',meta.summary.secretHits===0&&meta.markers.noSecrets);
@@ -51,7 +51,7 @@ check('markers all true',Object.values(meta.markers).every(Boolean));
 check('held v80/v108',meta.publishState.liveVersion==='published-current'&&
  meta.publishState.localServiceWorker==='published-current'&&meta.publishState.held===false);
 check('sw v108 both',['sw.js','assets/sw.js'].every(f=>{
- const s=raw(f);return s.includes('arumah-static-v136')&&!s.includes('data/security');}));
+ const s=raw(f);return s.includes('arumah-static-v144')&&!s.includes('data/security');}));
 check('registry not fetched',!html.includes('data/security'));
 check('gold unchanged',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&

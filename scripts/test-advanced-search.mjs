@@ -139,15 +139,15 @@ for (const marker of ['advancedSearchView', 'advancedSearchBtn', 'function openA
 }
 check('SW v79 both, advanced-search not precached', ['sw.js', 'assets/sw.js'].every((f) => {
   const sw = fs.readFileSync(path.join(root, f), 'utf8');
-  return sw.includes('arumah-static-v136') && !sw.includes('data/advanced-search');
+  return sw.includes('arumah-static-v144') && !sw.includes('data/advanced-search');
 }));
 check('gold recorded', meta.inventory.gold.correctDistinct === 14529 &&
   meta.inventory.gold.coveredDistinct === 14544 &&
   meta.inventory.gold.wrongDistinct === 12 && meta.inventory.gold.wrongTokens === 27 &&
   meta.inventory.gold.particleOverrideDistinct === 0 && meta.inventory.coveragePct === 98.53);
-check('inventory records', meta.inventory.records === 30194 &&
-  meta.inventory.roots === 9281 && meta.inventory.lemmas === 4284 &&
-  meta.inventory.forms === 16629 && source.length === 30194);
+check('inventory records', meta.inventory.records === 30215 &&
+  meta.inventory.roots === 9302 && meta.inventory.lemmas === 4284 &&
+  meta.inventory.forms === 16629 && source.length === 30215);
 
 /* فك الشرائح ومطابقة كل سجل وخصائص جذر بمصدره */
 const d = data.dictionaries;
@@ -186,7 +186,7 @@ for (let i = 0; i < source.length; i++) {
       JSON.stringify(a.sources) !== JSON.stringify(b.sources) ||
       a.attestation !== b.attestation || a.lexicalClass !== b.lexicalClass) recordDiffs++;
 }
-check('decoded records match source whole-set', recordDiffs === 0 && decoded.length === 30194);
+check('decoded records match source whole-set', recordDiffs === 0 && decoded.length === 30215);
 check('no invented records (ids unique + resolved)',
   new Set(decoded.map((r) => r.id)).size === decoded.length &&
   decoded.every((r) => source.some((s) => s.id === r.id)));
@@ -200,7 +200,7 @@ for (const hyphen of Object.keys(rootAttrs)) {
       JSON.stringify(a.sources) !== JSON.stringify(b[4])) attrDiffs++;
 }
 check('root attrs match source whole-set', attrDiffs === 0 &&
-  Object.keys(decodedAttrs).length === 9281);
+  Object.keys(decodedAttrs).length === 9302);
 
 /* مجموعة الاستعلامات: إعادة حساب مستقلة بالترتيب */
 function freqBand(f) {
@@ -343,7 +343,7 @@ check('quran byte-identical 6236', identical === 6236 &&
   Object.keys(quran.verses).length === 6236);
 check('ktb/alm links', (quran.byRoot['ك-ت-ب'] || []).length === 279 &&
   (quran.byRoot['ع-ل-م'] || []).length === 728);
-check('roots 9281', roots.length === 9281 && meta.inventory.roots === 9281);
+check('roots 9302', roots.length === 9302 && meta.inventory.roots === 9302);
 check('firstVerse all resolve',
   decoded.filter((r) => r.firstVerse).every((r) => r.firstVerse in quran.verses));
 check('every record sourced', decoded.every((r) => r.sources.length > 0));

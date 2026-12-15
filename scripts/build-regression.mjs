@@ -31,8 +31,8 @@ const layers=fs.readdirSync(path.join(root,'data'),{withFileTypes:true})
 const B=(id,label,expected,actual)=>({id,label,expected,actual,
  pass:expected===actual});
 const baselines=[
- B('roots','الجذور',9281,roots.length),
- B('records','السجلات (جذور+لمّات+صيغ)',30194,records),
+ B('roots','الجذور',9302,roots.length),
+ B('records','السجلات (جذور+لمّات+صيغ)',30215,records),
  B('lemmas','اللمّات',4284,lexical.lemmas),
  B('forms','الصيغ',16629,lexical.forms),
  B('verses','آيات المصحف',6236,Object.keys(quran.verses).length),
@@ -46,16 +46,16 @@ const baselines=[
  B('wrong','خاطئ',12,coverage.wrongDistinct),
  B('override','تجاوز جسيمات',0,coverage.goldParticleOverrideDistinct),
  B('word-index','مفاتيح فهرس الكلمات',13988,Object.keys(wordIndex).length),
- B('meanings-roots','جذور بملخص معنى موثق',9006,meaningsRoots),
- B('senses','المعاني المفصلة',9106,senses),
+ B('meanings-roots','جذور بملخص معنى موثق',9166,meaningsRoots),
+ B('senses','المعاني المفصلة',9266,senses),
  B('control-ktb','ضابط: كتاب ← ك-ت-ب','ك-ت-ب',wordIndex['كتاب']),
  B('control-bkw','ضابط: يبكون ← ب-ك-و','ب-ك-و',wordIndex['يبكون']),
  B('control-unknown','ضابط: كمبيوتر غائب',true,!wordIndex['كمبيوتر']),
  B('control-sal','ضابط: س-أ-ل بنص المستخدم',true,
    meaningsRawText().includes('السؤال: طلبُ الشيءِ أو الخبر')),
- B('suites','أجنحة الاختبار',78,suites.length),
- B('nav-buttons','أزرار التنقل',58,navButtons),
- B('views','العروض',64,views)];
+ B('suites','أجنحة الاختبار',79,suites.length),
+ B('nav-buttons','أزرار التنقل',59,navButtons),
+ B('views','العروض',65,views)];
 const failed=baselines.filter(b=>!b.pass);
 if(failed.length)throw new Error('regression baselines failed: '+
  failed.map(b=>b.id+' expected '+b.expected+' actual '+b.actual).join('; '));

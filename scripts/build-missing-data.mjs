@@ -20,11 +20,11 @@ const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))if(rawMap.get(r)!==t)mismatch++;
 const inv=adv.inventory,gold=inv.gold;
 const ktb=(quran.byRoot['ك-ت-ب']||[]).length,elm=(quran.byRoot['ع-ل-م']||[]).length;
-if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||ktb!==279||elm!==728||
- inv.records!==30194||gold.correctDistinct!==14529||gold.coveredDistinct!==14544||
+if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||ktb!==279||elm!==728||
+ inv.records!==30215||gold.correctDistinct!==14529||gold.coveredDistinct!==14544||
  gold.wrongDistinct!==12||gold.wrongTokens!==27||inv.coveragePct!==98.53||
- cf.summary.total!==234||hr.summary.total!==291||dq.summary.overallScore!==89.48||
- rc.averageScore!==47.52)throw new Error('baseline differs');
+ cf.summary.total!==234||hr.summary.total!==291||dq.summary.overallScore!==89.52||
+ rc.averageScore!==47.66)throw new Error('baseline differs');
 const issue=id=>dq.issues.find(i=>i.id===id);
 const gapCat=id=>rc.gapCategories.find(g=>g.id===id).roots;
 const TYPES=[
@@ -44,7 +44,7 @@ const add=(id,type,label,count,denominator,priority,sourceNeeded,entryCriteria,s
   sourceNeeded,entryCriteria,sourceLayer,samples:samples||[],
   status:'open-no-approved-source-yet',filledInPhase:0});
 add('bare-roots','missing-roots','جذور عارية بلا مقتطف معجمي مسجل',
- zero.inventory.bareRoots,9281,'high',SRC,
+ zero.inventory.bareRoots,9302,'high',SRC,
  'مقتطف حرفي من كتاب حاكم أو حالة موثقة معلنة؛ لا صفحة فارغة صامتة','data/zero-result',zero.inventory.bareRootList);
 add('quran-roots-unlinked','missing-roots','جذور مصدر قرآنية بلا رابط جذر–آية (صيغ خلافية/نسبة موثقة)',
  rc.coverageStandard.quranSourceRoots-rc.coverageStandard.quranByRoot,
@@ -64,7 +64,7 @@ add('arabized-unconfirmed','missing-words','مرشحو معرّب بلا تأك�
  'مصدر تأثيل موثق لكل مرشح',
  'التصنيف null حتى التأكيد؛ لا معرّب مؤكد بلا مصدر','data/lexical');
 add('roots-no-meaning','missing-meanings','جذور بلا معنى/حس مسجل',
- gapCat('no-meaning'),9281,'high',SRC,
+ gapCat('no-meaning'),9302,'high',SRC,
  'ملخص منقول/تحريري موسوم من كتاب حاكم؛ المسودة موسومة لا موثقة','data/root-completeness');
 add('quran-no-meaning','missing-meanings','جذور قرآنية بلا معنى مسجل',
  gapCat('quran-no-meaning'),1624,'high',SRC,
@@ -76,16 +76,16 @@ add('records-no-meaning','missing-meanings','سجلات بحث متقدم بلا
  inv.records-inv.withMeaning,inv.records,'medium',SRC,
  'المعنى حيث سُجل فقط؛ الغياب معلن لا ممتلئ تخمينًا','data/advanced-search');
 add('dictionary-edition','missing-sources','مداخل معجمية بلا طبعة/مجلد/صفحة',
- issue('dictionary-edition').violations,34799,'medium',
+ issue('dictionary-edition').violations,34884,'medium',
  'بيانات طبعة موثقة لكل كتاب من التسعة',
  'null صريح حتى التوثيق؛ لا طبعة أو صفحة مخترعة','data/data-quality');
 add('dictionary-truncated','missing-sources','مقتطفات معجمية مقتطعة (أفضل 4)',
- issue('dictionary-truncated').violations,34799,'low',
+ issue('dictionary-truncated').violations,34884,'low',
  'نص مدخل كامل مرخّص من مصدره',
  'الاقتطاع موسوم؛ المقتطف لا يُقدَّم نصًا كاملًا','data/data-quality');
 add('classical-empty','missing-sources','فئات نصوص كلاسيكية فارغة صريحة',
  cl.totals.emptyCategories,cl.totals.categories,'high',
- 'مصدر موثق مرخّص لكل فئة (تفسير/حديث/شعر/نثر/تاريخي/حديث/نقوش)',
+ 'مصدر موثق مرخّص لكل فئة فارغة (تفسير/حديث/تاريخي/حديث/نقوش)',
  'قاعدة مقام التغطية: هوية وطبعة وترخيص مسجلة قبل الاستيراد','data/classical',
  cl.categories.filter(c=>c.status.startsWith('unsupported')).map(c=>c.label));
 add('claimed-references','missing-sources','مراجع مدّعاة بلا سجلات على القرص',
@@ -93,7 +93,7 @@ add('claimed-references','missing-sources','مراجع مدّعاة بلا سج�
  'نسخة موثقة مرخّصة من المرجع نفسه',
  'لا نسبة سجلية لمرجع بلا سجلات؛ الادعاء معروض بلا تأكيد','data/classical',
  cl.claimedReferences.map(c=>c.label));
-add('unsupported-evidence','missing-evidence','أنواع شواهد صفر صريح (حديث/شعر/نثر/نقش)',
+add('unsupported-evidence','missing-evidence','أنواع شواهد صفر صريح (حديث/نقش)',
  Object.keys(ev.unsupportedTypes).length,6,'high',
  'مصدر موثق مرخّص لكل نوع بمجموعته وطبعتها',
  'لا شاهد مخترع ولا حكم توثيق بلا مصدر مسمى','data/evidence',
@@ -103,11 +103,11 @@ add('claims-no-evidence','missing-evidence','حسس/ادعاءات بلا سجل
  'دليل حرفي محلول من مصدر مسجل',
  'تبقى موسومة مسودة/تحريرية؛ لا ترقية لشاهد منقول','data/evidence');
 add('roots-no-evidence','missing-evidence','جذور بلا شاهد قرآني ولا معجمي',
- ev.rootsWithNeither,9281,'high',SRC,
+ ev.rootsWithNeither,9302,'high',SRC,
  'مقتطف معجمي أو شاهد موثق؛ الحالة الفارغة صريحة حتى الملء الموثق','data/evidence',
  zero.inventory.bareRootList);
 add('roots-no-quran-context','missing-evidence','جذور بلا سياق قرآني مربوط',
- gapCat('no-quran-context'),9281,'low',
+ gapCat('no-quran-context'),9302,'low',
  'ربط آية من مدوّنة موثقة حيث الورود حقيقي',
  'لا سياق مخترع لجذر غير وارد؛ الغياب حقيقة مسجلة','data/root-completeness');
 add('records-no-pattern','missing-morphology','سجلات بلا وزن مسجل',
@@ -131,7 +131,7 @@ add('conflicts-high','conflicts','تعارضات عالية الشدة (صيغة
  'مصدر حسم مراجع يعرض الطرفين',
  'خلاف النسبة يمس هوية الجذر؛ يُحسم بمصدر لا بترجيح صامت','data/conflict');
 add('verified-by-empty','unverified','جذور بحقل verifiedBy فارغ',
- issue('roots-verified-by').violations,9281,'medium',
+ issue('roots-verified-by').violations,9302,'medium',
  'مراجع بشري مسمى بقرار وتاريخ',
  'لا مراجع مخترع؛ القرار المحلي لا يملأ الحقل بلا مرحلة تحرير','data/data-quality');
 add('review-queue','unverified','عناصر قائمة المراجعة البشرية المفتوحة',
@@ -139,7 +139,7 @@ add('review-queue','unverified','عناصر قائمة المراجعة البش
  'قرار مراجع بشري مسمى لكل عنصر',
  'الحالات الست معلنة؛ لا اعتماد آلي','data/human-review');
 add('draft-senses','unverified','حسس مسودة لم تُراجَع',
- hr.summary.draftSenses,9106,'high',SRC,
+ hr.summary.draftSenses,9266,'high',SRC,
  'اقتباس حرفي من كتاب حاكم أو إبقاء وسم المسودة',
  'المسودة لا تُعرض موثقة أبدًا','data/human-review');
 add('gold-wrong','unverified','صيغ ذهبية بجذر أساسي خاطئ',
@@ -161,10 +161,10 @@ const meta={phase:41,name:'MISSING DATA CENTER',schemaVersion:1,
   reasons:zero.reasons.map(r=>({id:r.id,label:r.label})),
   declaredCases:zero.inventory.declaredCases,
   note:'الاستيراد محلي على الجهاز: يُقرأ سجل صفر النتائج أو ملف JSON مصدَّر منه ويُصنف بالسبب والمفقود للعرض فقط؛ لا إرسال ولا ملء آلي.'},
- inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9016,senses:9106,
-  evidence:82427,patterns:41,conflicts:234,reviewQueue:291,
-  qualityScore:89.48,completenessAverage:47.52,
+ inventory:{roots:9302,records:30215,verses:6236,quranMismatch:mismatch,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9176,senses:9266,
+  evidence:85181,patterns:41,conflicts:234,reviewQueue:291,
+  qualityScore:89.52,completenessAverage:47.66,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  limitations:['العدّات من الطبقات المسجلة الحالية؛ غياب من سجل أرومة لا يعني غيابًا من العربية.',
   'الفجوات متداخلة بين الأنواع فلا تُجمع في رقم واحد.',

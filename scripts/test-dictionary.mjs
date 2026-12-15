@@ -30,12 +30,17 @@ check(books.length === 9, '9 كتب في meta');
 check(books.map((b) => b.short).join('|') ===
   'المفردات في غريب القرآن|تاج العروس|لسان العرب|المحكم والمحيط الأعظم|تاج اللغة وصحاح العربية|أساس البلاغة|القاموس المحيط|كتاب العين|المعجم العربي الإنجليزي',
   'الترتيب الحاكم في meta');
-check(books.every((b) => b.edition === null && b.volume === null && b.page === null),
-  'طبعة/مجلد/صفحة null لكل كتاب');
-check(books.filter((b) => b.authorDeath).length === 3, 'وفاة مؤلف مثبتة لثلاثة كتب فقط');
-check(idx.meta.entries === 34799 && idx.meta.rootsWithEntries === 9269 &&
-  idx.meta.rootsWithoutEntries === 12, 'مجاميع meta: 34799 مدخلًا، 9269 جذرًا، 12 فارغًا');
-check(idx.meta.lemmaEntries === 60 && idx.meta.senses === 9106, '60 مدخل لمّة و9106 حسس');
+check(books.every((b) => b.volume === null && b.page === null) &&
+  books.filter((b) => b.edition === null).length === 8 &&
+  books.find((b) => b.id === 'SRC-DICT-ENGLISH').edition
+    .includes('London 1863-93'),
+  'طبعة Lane مثبتة London 1863-93 وباقي الطبعات والمجلد/الصفحة null');
+check(books.filter((b) => b.authorDeath).length === 8 &&
+  books.find((b) => b.id === 'SRC-DICT-MUFRADAT').authorDeath === null,
+  'وفاة مؤلف مثبتة لثمانية كتب والمفردات null صريح');
+check(idx.meta.entries === 34884 && idx.meta.rootsWithEntries === 9290 &&
+  idx.meta.rootsWithoutEntries === 12, 'مجاميع meta: 34884 مدخلًا، 9290 جذرًا، 12 فارغًا');
+check(idx.meta.lemmaEntries === 60 && idx.meta.senses === 9266, '60 مدخل لمّة و9266 حسس');
 check(idx.meta.fieldCompleteness.edition === 0 &&
   idx.meta.fieldCompleteness.volume === 0 &&
   idx.meta.fieldCompleteness.page === 0, 'اكتمال الطبعة/المجلد/الصفحة صفر صريح');
@@ -92,11 +97,11 @@ for (const shardMeta of idx.shards) {
     }
   }
 }
-check(seen === 9281, 'كل الجذور 9281 لها سجل معجمي');
+check(seen === 9302, 'كل الجذور 9302 لها سجل معجمي');
 check(entries === idx.meta.entries, 'عدد المداخل يطابق meta');
 check(definitions === idx.meta.definitionsExtracted, 'عدد التعريفات يطابق meta');
 check(examples === idx.meta.examples, 'عدد الشواهد يطابق meta');
-check(lemmas === 60 && senses === 9106 && emptyRoots === 12, 'لمّات/حسس/فارغة بالمقيس');
+check(lemmas === 60 && senses === 9266 && emptyRoots === 12, 'لمّات/حسس/فارغة بالمقيس');
 check(substringFailures === 0, 'برهان الشرائح الحرفية: صفر فشل');
 check(hashFailures === 0, 'بصمات المقتطفات: صفر فشل');
 check(attributionFailures === 0, 'نسبة المصدر: صفر غير محلول');
@@ -127,7 +132,7 @@ check((html.match(/fetch\('data\/dictionary\//g) || []).length === 1,
   'جلب شظية المعاجم في موضع كسول واحد فقط');
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = readFileSync(join(ROOT, swFile), 'utf8');
-  check(sw.includes('arumah-static-v136'), swFile + ' على v68');
+  check(sw.includes('arumah-static-v144'), swFile + ' على v68');
   check(!sw.includes('data/dictionary'), swFile + ' لا يحفظ شظايا المعاجم مسبقًا');
 }
 

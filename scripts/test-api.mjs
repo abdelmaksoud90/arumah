@@ -39,7 +39,7 @@ check('openapi no auth claim',oa['x-arumah'].authentication==='none-declared'&&
  oa['x-arumah'].writeApi===false&&!oa.components);
 /* أمثلة منفذة على الملفات */
 const roots=read('data/roots.json');
-check('example js-roots',roots.length===9281&&roots.some(r=>r.root==='كتب'));
+check('example js-roots',roots.length===9302&&roots.some(r=>r.root==='كتب'));
 check('example word-index',read('data/word-index.json')['كتاب']==='ك-ت-ب');
 check('example patterns',read('data/patterns.json').patterns.length===41);
 check('examples catalogued',meta.examples.length===4&&
@@ -52,7 +52,7 @@ check('footer link',html.includes('href="data/api/openapi.json"'));
 check('held v80/v108',meta.publishState.liveVersion==='published-current'&&
  meta.publishState.localServiceWorker==='published-current'&&meta.publishState.held===false);
 check('sw v108 both no precache',['sw.js','assets/sw.js'].every(f=>{
- const s=raw(f);return s.includes('arumah-static-v136')&&!s.includes('data/api');}));
+ const s=raw(f);return s.includes('arumah-static-v144')&&!s.includes('data/api');}));
 check('gold unchanged',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
  meta.inventory.coveragePct===98.53);

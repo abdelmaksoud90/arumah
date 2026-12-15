@@ -13,8 +13,8 @@ check('phase76',meta.phase===76&&meta.name==='Final Benchmark');
 check('held v80/v125',meta.publishState.liveVersion==='published-current'&&
  meta.publishState.localServiceWorker==='published-current'&&meta.publishState.held===false&&
  meta.publishState.syncEntries===217);
-check('inventory',meta.inventory.roots===9281&&
- meta.inventory.records===30194&&meta.inventory.verses===6236&&
+check('inventory',meta.inventory.roots===9302&&
+ meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktb===279&&
  meta.inventory.alm===728&&meta.inventory.coveragePct===98.53&&
  meta.inventory.goldCorrect===14529&&meta.inventory.goldCovered===14544&&
@@ -88,15 +88,15 @@ check('view wiring',html.includes(
  html.includes('!finalBenchmarkView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v125 no precache',sw.includes('arumah-static-v136')&&
+ check(f+' v125 no precache',sw.includes('arumah-static-v144')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-benchmark/.test(sw));}
 check('markers all',Object.values(meta.markers).every(Boolean));
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 const viewIds=[...html.matchAll(/<section[^>]*\bid="(\w+View)"/g)].map(m=>m[1]);
-check('nav57 views63 ids760',meta.summary.navButtons===58&&
- meta.summary.views===64&&meta.summary.ids===770&&
- ids.length===770&&new Set(ids).size===770&&viewIds.length===64&&
- JSON.stringify(meta.summary.groupCounts)==='[2,9,6,4,7,30]');
+check('nav59 views65 ids802',meta.summary.navButtons===59&&
+ meta.summary.views===65&&meta.summary.ids===802&&
+ ids.length===802&&new Set(ids).size===802&&viewIds.length===65&&
+ JSON.stringify(meta.summary.groupCounts)==='[2,10,6,4,7,30]');
 check('index size exact',meta.local.indexBytes===size('index.html'));
 check('limits+entry criteria',meta.limits.length===4&&
  meta.entryCriteria.length===3);

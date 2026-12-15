@@ -13,11 +13,11 @@ const roots=read('data/roots.json'),quran=read('data/quran.json'),
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))if(rawMap.get(r)!==t)mismatch++;
 const ktb=(quran.byRoot['ك-ت-ب']||[]).length,elm=(quran.byRoot['ع-ل-م']||[]).length;
-if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
- ktb!==279||elm!==728||missing.inventory.records!==30194||
+if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
+ ktb!==279||elm!==728||missing.inventory.records!==30215||
  missing.inventory.gold.correct!==14529||missing.inventory.gold.covered!==14544||
  missing.inventory.gold.wrong!==12||missing.inventory.gold.wrongTokens!==27||
- missing.inventory.coveragePct!==98.53||meanings.length!==9006)
+ missing.inventory.coveragePct!==98.53||meanings.length!==9166)
  throw new Error('baseline differs');
 const formats=[
  {id:'json',label:'JSON',support:'مصفوفة سجلات أو {records:[...]}',
@@ -51,7 +51,7 @@ const aliases={root:['root','الجذر','جذر'],type:['type','النوع','ن
    المتوقع يُتحقق منه بتشغيل نواة الواجهة نفسها في الاختبار. */
 const cases=[
  {id:'json-meaning-valid',format:'json',
-  input:JSON.stringify([{type:'meaning',root:'أ-ح-و',
+  input:JSON.stringify([{type:'meaning',root:'أ-ظ-ظ',
    summary:'معنى مرحّل تجريبي للقياس فقط',
    source:'مصدر تجريبي معلن',license:'CC BY-SA 4.0',
    quote:'نقل تجريبي معلن',quoteType:'بالمعنى'}]),
@@ -59,7 +59,7 @@ const cases=[
  {id:'csv-source-and-missing-license',format:'csv',
   input:'type,name,source,license,root,summary\n'+
    'source,معجم تجريبي,ناشر تجريبي,CC0,,\n'+
-   'meaning,,, ,أ-ح-و,معنى بلا ترخيص',
+   'meaning,,, ,أ-ظ-ظ,معنى بلا ترخيص',
   expected:{parsed:2,staged:1,add:1,review:0,rejected:1,duplicates:0,conflicts:0}},
  {id:'xml-root-duplicate-existing',format:'xml',
   input:'<records><record><type>root</type><root>ك-ت-ب</root>'+
@@ -67,7 +67,7 @@ const cases=[
    '<license>CC0</license></record></records>',
   expected:{parsed:1,staged:1,add:0,review:1,rejected:0,duplicates:0,conflicts:1}},
  {id:'txt-invalid-and-valid',format:'txt',
-  input:'type=meaning;root=أ-ح-و;summary=معنى تجريبي;source=مصدر تجريبي;license=CC0;quote=نقل;quoteType=حرفي\n'+
+  input:'type=meaning;root=أ-ظ-ظ;summary=معنى تجريبي;source=مصدر تجريبي;license=CC0;quote=نقل;quoteType=حرفي\n'+
    'سطر بلا حقول',
   expected:{parsed:2,staged:1,add:1,review:0,rejected:1,duplicates:0,conflicts:0}},
  {id:'sql-source-valid',format:'sql',
@@ -90,11 +90,11 @@ const cases=[
    {type:'root',root:'ك',gloss:'قصير',source:'x',license:'CC0'},
    {type:'meaning',root:'ز-ز-ز',summary:'جذر غير موجود',
     source:'x',license:'CC0',quote:'q',quoteType:'بالمعنى'},
-   {type:'meaning',root:'أ-ح-و',summary:'نوع نقل فاسد',
+   {type:'meaning',root:'أ-ظ-ظ',summary:'نوع نقل فاسد',
     source:'x',license:'CC0',quote:'q',quoteType:'مخترع'}]),
   expected:{parsed:4,staged:0,add:0,review:0,rejected:4,duplicates:0,conflicts:0}},
  {id:'json-meaning-no-quote-review',format:'json',
-  input:JSON.stringify([{type:'meaning',root:'أ-ح-و',
+  input:JSON.stringify([{type:'meaning',root:'أ-ظ-ظ',
    summary:'معنى بلا نقل حرفي',source:'مصدر تجريبي',license:'CC0'}]),
   expected:{parsed:1,staged:1,add:0,review:1,rejected:0,duplicates:0,conflicts:0}},
  {id:'json-parse-error',format:'json',input:'{ليس json',
@@ -119,9 +119,9 @@ const meta={phase:45,name:'IMPORT ENGINE',schemaVersion:1,
   githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127',syncEntries:217,
   note:'محلي فقط بلا نشر حتى تحقق المستخدم صباحًا'},
  summary,formats,schemas,aliases,cases,
- inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9016,senses:9106,
-  evidence:82427,patterns:41,
+ inventory:{roots:9302,records:30215,verses:6236,quranMismatch:mismatch,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9176,senses:9266,
+  evidence:85181,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  limitations:['التجهيز محلي في متصفح الجهاز بسقف 500 سجل؛ مسح بيانات المتصفح يمحوه، والتصدير هو الحفظ.',
   'API حمولة ملصقة فقط: لا جلب من رابط ولا مفتاح ولا خادم.',

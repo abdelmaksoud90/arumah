@@ -28,9 +28,9 @@ const ktb = (quran.byRoot['ك-ت-ب'] || []).length;
 const elm = (quran.byRoot['ع-ل-م'] || []).length;
 const inv = advanced.meta.inventory;
 const gold = inv.gold;
-if (roots.length !== 9281 || Object.keys(quran.verses).length !== 6236 ||
+if (roots.length !== 9302 || Object.keys(quran.verses).length !== 6236 ||
     quranMismatch !== 0 || ktb !== 279 || elm !== 728 ||
-    inv.records !== 30194 || gold.correctDistinct !== 14529 ||
+    inv.records !== 30215 || gold.correctDistinct !== 14529 ||
     gold.coveredDistinct !== 14544 || gold.wrongDistinct !== 12 ||
     gold.wrongTokens !== 27 || inv.coveragePct !== 98.53) {
   throw new Error('baseline differs');

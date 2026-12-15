@@ -24,11 +24,11 @@ check('formats exact',meta.formats.map(f=>f.id).join()===
  'json,csv,xml,txt,sql,api'&&meta.formats.every(f=>f.network===false));
 check('schemas source+license required',meta.schemas.every(s=>
  s.required.includes('source')&&s.required.includes('license')));
-check('inventory',meta.inventory.roots===9281&&meta.inventory.records===30194&&
+check('inventory',meta.inventory.roots===9302&&meta.inventory.records===30215&&
  meta.inventory.verses===6236&&meta.inventory.quranMismatch===0&&
  meta.inventory.ktbVerses===279&&meta.inventory.elmVerses===728&&
- meta.inventory.coveragePct===98.53&&meta.inventory.meanings===9016&&
- meta.inventory.senses===9106&&meta.inventory.evidence===82427&&
+ meta.inventory.coveragePct===98.53&&meta.inventory.meanings===9176&&
+ meta.inventory.senses===9266&&meta.inventory.evidence===85181&&
  meta.inventory.patterns===41);
 check('gold',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
@@ -45,7 +45,7 @@ check('ui lazy',['importView','importBtn','الاستيراد — تجهيز م�
  'arumah-import-staging-v1'].every(m=>html.includes(m))&&
  html.split("fetch('data/import/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v94 lazy',sw.includes('arumah-static-v136')&&!sw.includes('data/import'));}
+ check(f+' v94 lazy',sw.includes('arumah-static-v144')&&!sw.includes('data/import'));}
 const raw=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))if(rawMap.get(r)!==t)mismatch++;
@@ -53,7 +53,7 @@ check('quran verbatim',mismatch===0&&Object.keys(quran.verses).length===6236&&
  quran.byRoot['ك-ت-ب'].length===279&&quran.byRoot['ع-ل-م'].length===728);
 check('sal untouched',meaningsArr.find(x=>x.root==='س-أ-ل').summary
  .includes('السؤال: طلبُ الشيءِ أو الخبر'));
-check('controls',roots.length===9281&&wordIndex['كتاب']==='ك-ت-ب'&&
+check('controls',roots.length===9302&&wordIndex['كتاب']==='ك-ت-ب'&&
  wordIndex['يبكون']==='ب-ك-و'&&!wordIndex['كمبيوتر']);
 const a=html.indexOf('/* IMPORT-CORE-START */'),
  b=html.indexOf('/* IMPORT-CORE-END */');

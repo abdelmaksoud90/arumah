@@ -31,7 +31,7 @@ for (const [ref, text] of Object.entries(quran.verses)) {
 const byRoot = quran.byRoot || {};
 const ktb = (byRoot['ك-ت-ب'] || []).length;
 const elm = (byRoot['ع-ل-م'] || []).length;
-if (roots.length !== 9281 || Object.keys(quran.verses).length !== 6236 ||
+if (roots.length !== 9302 || Object.keys(quran.verses).length !== 6236 ||
     quranMismatch !== 0 || ktb !== 279 || elm !== 728) {
   throw new Error('baseline differs: roots/quran mismatch');
 }
@@ -39,8 +39,8 @@ const inv = advanced.meta.inventory;
 const graphInv = graph.meta.inventory;
 const summary = coverage.summary || {};
 const gold = inv.gold;
-if (inv.records !== 30194 || graphInv.totalNodes !== 137071 ||
-    graphInv.totalEdges !== 604326 || gold.correctDistinct !== 14529 ||
+if (inv.records !== 30215 || graphInv.totalNodes !== 140166 ||
+    graphInv.totalEdges !== 615488 || gold.correctDistinct !== 14529 ||
     gold.coveredDistinct !== 14544 || gold.wrongDistinct !== 12 ||
     gold.wrongTokens !== 27 || inv.coveragePct !== 98.53) {
   throw new Error('baseline differs: records/graph/gold/coverage mismatch');

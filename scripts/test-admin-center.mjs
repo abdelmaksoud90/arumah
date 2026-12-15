@@ -21,7 +21,7 @@ const quality=read('data/data-quality/index.json').meta,
 check('meta',meta.phase===44&&meta.schemaVersion===1&&meta.name==='ADMIN CENTER');
 check('summary',meta.summary.sections===16&&meta.summary.recorded===13&&
  meta.summary.explicitEmpty===2&&meta.summary.localOnly===1&&
- meta.summary.roots===9281&&meta.summary.records===30194&&
+ meta.summary.roots===9302&&meta.summary.records===30215&&
  meta.summary.users===0&&meta.summary.imports===0&&
  meta.summary.backend===false&&meta.summary.accounts===false&&
  meta.summary.auth===false);
@@ -36,11 +36,11 @@ check('counts recomputed',meta.summary.reviewTotal===review.summary.total&&
  meta.summary.versionFiles===versioned.summary.files&&
  meta.summary.lineageChains===lineage.summary.chains&&
  meta.summary.lineageGaps===lineage.summary.explicitGapStages);
-check('inventory',meta.inventory.roots===9281&&meta.inventory.records===30194&&
+check('inventory',meta.inventory.roots===9302&&meta.inventory.records===30215&&
  meta.inventory.verses===6236&&meta.inventory.quranMismatch===0&&
  meta.inventory.ktbVerses===279&&meta.inventory.elmVerses===728&&
- meta.inventory.coveragePct===98.53&&meta.inventory.meanings===9016&&
- meta.inventory.senses===9106&&meta.inventory.evidence===82427&&
+ meta.inventory.coveragePct===98.53&&meta.inventory.meanings===9176&&
+ meta.inventory.senses===9266&&meta.inventory.evidence===85181&&
  meta.inventory.patterns===41);
 check('gold',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
@@ -57,10 +57,10 @@ check('sections exact',meta.sections.map(s=>s.id).join()===ids.join()&&
  ['recorded','explicit-empty','local-only'].includes(s.status)));
 const sec=id=>meta.sections.find(s=>s.id===id);
 check('section counts',sec('roots').count===roots.length&&
- sec('words').count===30194&&sec('dictionaries').count===9&&
+ sec('words').count===30215&&sec('dictionaries').count===9&&
  sec('reviews').count===291&&sec('conflicts').count===234&&
- sec('missing').count===26&&sec('versions').count===39&&
- sec('lineage').count===41&&sec('backups').count===123&&
+ sec('missing').count===26&&sec('versions').count===43&&
+ sec('lineage').count===45&&sec('backups').count===123&&
  sec('health').count===0);
 check('explicit empty honest',sec('imports').count===0&&
  sec('imports').status==='explicit-empty'&&sec('users').count===0&&
@@ -77,7 +77,7 @@ check('ui lazy',['adminCenterView','adminCenterBtn','مركز الإدارة',
  'arumah-admin-audit-v1'].every(m=>html.includes(m))&&
  html.split("fetch('data/admin-center/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v93 lazy',sw.includes('arumah-static-v136')&&!sw.includes('data/admin-center'));}
+ check(f+' v93 lazy',sw.includes('arumah-static-v144')&&!sw.includes('data/admin-center'));}
 const raw=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))if(rawMap.get(r)!==t)mismatch++;
@@ -85,7 +85,7 @@ check('quran verbatim',mismatch===0&&Object.keys(quran.verses).length===6236&&
  quran.byRoot['ك-ت-ب'].length===279&&quran.byRoot['ع-ل-م'].length===728);
 check('sal untouched',meanings.find(x=>x.root==='س-أ-ل').summary
  .includes('السؤال: طلبُ الشيءِ أو الخبر'));
-check('controls',roots.length===9281&&wordIndex['كتاب']==='ك-ت-ب'&&
+check('controls',roots.length===9302&&wordIndex['كتاب']==='ك-ت-ب'&&
  wordIndex['يبكون']==='ب-ك-و'&&!wordIndex['كمبيوتر']);
 const a=html.indexOf('/* ADMIN-CENTER-CORE-START */'),
  b=html.indexOf('/* ADMIN-CENTER-CORE-END */');

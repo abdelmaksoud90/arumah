@@ -58,7 +58,7 @@ check('summary exact',meta.summary.tokens===56&&
  meta.summary.colorTokens===21&&meta.summary.darkParity===21&&
  meta.summary.undefinedVars===0&&
  meta.summary.hardcodedHexOutsideTokens===0&&
- meta.summary.cssClasses===399&&meta.summary.componentGroups===12&&
+ meta.summary.cssClasses===427&&meta.summary.componentGroups===12&&
  meta.summary.newNavButtons===0&&meta.summary.fetchedOnHomepage===false&&
  meta.summary.precached===false);
 /* إعادة عدّ الاستعمالات */
@@ -85,7 +85,7 @@ check('no targeted literals outside tokens',
 /* المكونات إعادة حساب */
 const classes=[...new Set([...css.matchAll(/\.([A-Za-z][\w-]*)/g)]
  .map(m=>m[1]))].sort();
-check('css classes recorded 386 current exact',meta.summary.cssClasses===399&&classes.length===399);
+check('css classes recorded 427 current exact',meta.summary.cssClasses===427&&classes.length===427);
 const defs={cards:c=>c.endsWith('-card'),buttons:c=>c.endsWith('-btn'),
  forms:c=>c.endsWith('-form')||c.endsWith('-input'),
  tables:c=>c.includes('table'),
@@ -106,15 +106,15 @@ check('element rules present',meta.elementRules.button>0&&
 check('registry not fetched',!html.includes('data/design-system'));
 check('sw v100 lazy',['sw.js','assets/sw.js'].every(f=>{
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- return sw.includes('arumah-static-v136')&&!sw.includes('data/design-system');}));
+ return sw.includes('arumah-static-v144')&&!sw.includes('data/design-system');}));
 check('dark rtl viewport',html.includes('<html lang="ar" dir="rtl">')&&
  /<meta name="viewport" content="width=device-width/.test(html));
-check('inventory baseline',meta.inventory.roots===9281&&
- meta.inventory.records===30194&&meta.inventory.verses===6236&&
+check('inventory baseline',meta.inventory.roots===9302&&
+ meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktbVerses===279&&
  meta.inventory.elmVerses===728&&meta.inventory.coveragePct===98.53&&
- meta.inventory.meanings===9016&&meta.inventory.senses===9106&&
- meta.inventory.evidence===82427&&meta.inventory.patterns===41);
+ meta.inventory.meanings===9176&&meta.inventory.senses===9266&&
+ meta.inventory.evidence===85181&&meta.inventory.patterns===41);
 check('gold unchanged',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
  meta.inventory.gold.wrongTokens===27&&meta.inventory.gold.override===0);
@@ -128,7 +128,7 @@ check('quran verbatim 6236/279/728',mismatch===0&&
 check('sal untouched',meaningsArr.find(x=>x.root==='س-أ-ل')
  .summary.includes('السؤال: طلبُ الشيءِ أو الخبر'));
 check('controls',wordIndex['كتاب']==='ك-ت-ب'&&
- wordIndex['يبكون']==='ب-ك-و'&&!wordIndex['كمبيوتر']&&roots.length===9281);
+ wordIndex['يبكون']==='ب-ك-و'&&!wordIndex['كمبيوتر']&&roots.length===9302);
 console.log(lines.join('\n'));
 console.log(passed+'/'+total);
 process.exit(passed===total?0:1);

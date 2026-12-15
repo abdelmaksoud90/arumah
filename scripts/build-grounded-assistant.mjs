@@ -17,10 +17,10 @@ const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0; for(const [r,t] of Object.entries(quran.verses)) if(rawMap.get(r)!==t)mismatch++;
 const inv=advanced.meta.inventory, gold=inv.gold;
 const ktb=(quran.byRoot['ك-ت-ب']||[]).length, elm=(quran.byRoot['ع-ل-م']||[]).length;
-if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||ktb!==279||elm!==728||
- inv.records!==30194||gold.correctDistinct!==14529||gold.coveredDistinct!==14544||
+if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||ktb!==279||elm!==728||
+ inv.records!==30215||gold.correctDistinct!==14529||gold.coveredDistinct!==14544||
  gold.wrongDistinct!==12||gold.wrongTokens!==27||inv.coveragePct!==98.53||
- meanings.meanings.length!==9006||patterns.patterns.length!==41) throw new Error('baseline differs');
+ meanings.meanings.length!==9166||patterns.patterns.length!==41) throw new Error('baseline differs');
 const classifications=[
  {id:'VERIFIED FACT',label:'حقيقة موثقة من سجل',method:'قيمة منقولة كما هي من سجل مسجل بمعرفه'},
  {id:'SOURCE-BASED INTERPRETATION',label:'تفسير مبني على مصدر',method:'ملخص بالمعنى أو ملخص تحريري موسوم في سجل المعنى نفسه'},
@@ -49,7 +49,7 @@ const cases=[
  ['unknown-word','ما جذر كلمة كمبيوتر؟','unknown','unknown'],
  ['unknown-root','ما معنى جذر ز-ز-ز-ز؟','unknown','unknown'],
  ['hadith','اذكر حديثًا عن جذر ك-ت-ب','unknown','unknown'],
- ['poetry','اذكر بيت شعر عن جذر ك-ت-ب','unknown','unknown'],
+ ['poetry','اذكر بيت شعر عن جذر ك-ت-ب','evidence','answered'],
  ['opinion','ما رأيك في أفضل جذر؟','unknown','unknown']
 ].map(([id,question,intent,expected])=>({id,question,intent,expected}));
 const data={meta:{phase:35,name:'AI GROUNDED ASSISTANT',schemaVersion:1,
@@ -66,7 +66,7 @@ const data={meta:{phase:35,name:'AI GROUNDED ASSISTANT',schemaVersion:1,
   'ليس نموذج لغة: لا يفهم كل صياغة؛ سؤال خارج القواعد المعلنة يعود UNKNOWN بدل التخمين.',
   'الثقة منهجية (مطابقة سجل/ملخص موسوم/غياب) وليست احتمالًا إحصائيًا.',
   'المعنى حيث لا ملخص مسجل لا يُستنتج من المقتطفات آليًا في هذه الطبقة.',
-  'الحديث والشعر والنثر والنقش صفر بلا مصدر موثق مرخّص، فتُرفض أسئلتها صراحة.',
+  'الحديث والنقش صفر بلا مصدر موثق مرخّص فتُرفض أسئلتهما؛ الشعر والنثر من ويكي مصدر العربية CC BY-SA 4.0 ويُسترجعان بالجذر حيث ارتبطا.',
   'لا محادثة متعددة الأدوار ولا ذاكرة خادمية؛ كل سؤال مستقل على جهاز المستخدم.'],
  entryCriteria:[
   'أي نموذج خارجي مستقبلي يحتاج قرارًا ومفتاحًا وحدود إرسال معلنة قبل أي استعمال.',

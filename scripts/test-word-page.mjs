@@ -1094,7 +1094,7 @@ check(wordCanonicalize('لولوا', countMap).firstOrig === 'لَوَلَّوْ
 check(typeof analyzerShaddaGeminate === 'function', '§38: analyzerShaddaGeminate موجودة');
 check(html.includes('function analyzerFinishWord(orig, norm, bareWord, bareDoubled, recorded, display, via,') && html.includes('lemmaMap, combo, rootIndex) {'),
   '§38: analyzerFinishWord بيستقبل rootIndex (معامل 13)');
-check(!html.match(/function analyzerWawStem[\s\S]*?analyzerShaddaGeminate[\s\S]*?\n\}/) && !html.match(/function analyzerYehStem[\s\S]*?analyzerShaddaGeminate[\s\S]*?\n\}/),
+check(!extractFunction(html, 'analyzerWawStem').includes('analyzerShaddaGeminate') && !extractFunction(html, 'analyzerYehStem').includes('analyzerShaddaGeminate'),
   '§38: analyzerWawStem/analyzerYehStem ما فيهمش القاعدة');
 // §40 — قاعدة (ج3): «ال» + C1C2ّ + مفتاح «اليم» + سطر الزر —
 // الحيّ ×13 ← ح-ي-ي، اليمّ ×8 ← ي-م-م (6 صيغ / 21 توكنًا،
@@ -1131,7 +1131,7 @@ check(wpCore.includes("'اليم': 1"),
 check(typeof analyzerAlGeminate === 'function', '§40: analyzerAlGeminate موجودة');
 check(html.includes('})(query.trim()));') && html.includes("'صفحة الكلمة: ' + wpLit"),
   '§40: زر «صفحة الكلمة» يبعت query.trim() الخام لـopenWordPage، ونص الزر بالرسم الحرفي');
-check(!html.match(/function analyzerWawStem[\s\S]*?analyzerAlGeminate[\s\S]*?\n\}/) && !html.match(/function analyzerYehStem[\s\S]*?analyzerAlGeminate[\s\S]*?\n\}/),
+check(!extractFunction(html, 'analyzerWawStem').includes('analyzerAlGeminate') && !extractFunction(html, 'analyzerYehStem').includes('analyzerAlGeminate'),
   '§40: analyzerWawStem/analyzerYehStem ما فيهمش القاعدة');
 // §42 — تقسيم المفاتيح الـ12 الظاهرة (بوابة §41): كل مجموعة
 // بعدّها وآياتها وحدها بدل المدموج — 34 صيغة / 236 توكنًا،

@@ -70,7 +70,7 @@ for (const marker of ['wordFinderView', 'wordFinderBtn', 'function openWordFinde
 }
 check('SW v77 both, word-finder not precached', ['sw.js', 'assets/sw.js'].every((f) => {
   const sw = fs.readFileSync(path.join(root, f), 'utf8');
-  return sw.includes('arumah-static-v136') && !sw.includes('data/word-finder');
+  return sw.includes('arumah-static-v144') && !sw.includes('data/word-finder');
 }));
 check('gold recorded', meta.inventory.gold.correctDistinct === 14529 &&
   meta.inventory.gold.coveredDistinct === 14544 &&
@@ -177,7 +177,7 @@ check('quran byte-identical 6236', identical === 6236 &&
   Object.keys(quran.verses).length === 6236);
 check('ktb/alm links', (quran.byRoot['ك-ت-ب'] || []).length === 279 &&
   (quran.byRoot['ع-ل-م'] || []).length === 728);
-check('roots 9281', roots.length === 9281 && meta.inventory.roots === 9281);
+check('roots 9302', roots.length === 9302 && meta.inventory.roots === 9302);
 check('firstVerse all resolve',
   decoded.filter((r) => r.firstVerse).every((r) => r.firstVerse in quran.verses));
 

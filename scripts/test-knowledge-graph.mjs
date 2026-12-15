@@ -44,7 +44,7 @@ for (const sh of evidenceIndex.shards) {
     for (const e of r.evidence) {
       evTotal++;
       evSource += new Set(e.provenance || []).size;
-      if (e.type === 'quran') evQuran++; else evDict++;
+      if (e.type === 'quran') evQuran++; else if (e.type === 'dictionary') evDict++;
     }
   }
 }
@@ -84,8 +84,8 @@ check('edges recomputed evidence/semantic', inv.edgeCounts['root-evidence'] === 
   inv.relationsWithoutRootTarget === relations.filter((x) => !x.targetRoot).length &&
   inv.totalEdges === Object.values(inv.edgeCounts).reduce((a, b) => a + b, 0));
 check('unsupported evidence zero explicit',
-  inv.evidenceByType.hadith === 0 && inv.evidenceByType.poetry === 0 &&
-  inv.evidenceByType.prose === 0 && inv.evidenceByType.inscription === 0);
+  inv.evidenceByType.hadith === 0 && inv.evidenceByType.poetry === 521 &&
+  inv.evidenceByType.prose === 2143 && inv.evidenceByType.inscription === 0);
 check('gold/coverage unchanged', inv.gold.correctDistinct === 14529 &&
   inv.gold.coveredDistinct === 14544 && inv.gold.wrongDistinct === 12 &&
   inv.gold.wrongTokens === 27 && inv.coveragePct === 98.53);
@@ -123,8 +123,8 @@ for (const sh of graph.shards) {
     if (n.evidence.byBook.reduce((a, b) => a + b, 0) !== n.evidence.dictionary) dangling++;
   }
 }
-check('all roots in shards once', shardRoots.length === 9281 &&
-  new Set(shardRoots).size === 9281);
+check('all roots in shards once', shardRoots.length === 9302 &&
+  new Set(shardRoots).size === 9302);
 let lemmaLinkDangling = 0;
 for (const sh of graph.shards) {
   const data = read('data/knowledge-graph/' + sh.file);
@@ -247,7 +247,7 @@ check('lazy: one graph index fetch site',
   html.split("fetch('data/knowledge-graph/index.json')").length === 2);
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = fs.readFileSync(path.join(root, swFile), 'utf8');
-  check(swFile + ' v81, no precache', sw.includes('arumah-static-v136') &&
+  check(swFile + ' v81, no precache', sw.includes('arumah-static-v144') &&
     !sw.includes('data/knowledge-graph'));
 }
 console.log(`test-knowledge-graph: ${passed}/${passed + failed}`);

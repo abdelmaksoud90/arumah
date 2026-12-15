@@ -1459,7 +1459,7 @@ let compareStats = { available: 0, excluded: 0 };
     if (typeof entry.quranCount === 'number') cmpUnion.add(cmpHyph(entry));
   });
   const cmpExpectedExcluded = ['أ-ح-و', 'ت-ي-و', 'د-ك-و', 'ذ-ي-و', 'س-ه-ه', 'ش-س-و', 'ش-ش-و', 'ك-ي-و', 'ل-ن-ب', 'ن-ن-د', 'ه-ي-و', 'ي-ب-و'];
-  if (cmpUnion.size !== 9269) {
+  if (cmpUnion.size !== 9290) {
     errors.push(`${cmpWhere}: اتحاد الجذور ذات المحتوى (معاجم أو مشتقات أو عدد قرآن) هو ${cmpUnion.size} — المتوقع 9,269 جذرًا`);
   }
   const cmpAllHyph = new Set();
@@ -1928,7 +1928,7 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     });
     // دفعات التوسع الأولى والثانية والثالثة 2026-12-14: +100 جذر قرآني (part-8) فوق اختيار qc>=29
     let batch1 = new Set();
-    try { batch1 = new Set(['meanings-part-8.json', 'meanings-part-9.json', 'meanings-part-10.json', 'meanings-part-11.json', 'meanings-part-12.json', 'meanings-part-13.json', 'meanings-part-14.json', 'meanings-part-15.json', 'meanings-part-16.json', 'meanings-part-17.json', 'meanings-part-18.json', 'meanings-part-19.json', 'meanings-part-20.json', 'meanings-part-21.json', 'meanings-part-22.json', 'meanings-part-23.json', 'meanings-part-24.json', 'meanings-part-25.json', 'meanings-part-26.json', 'meanings-part-27.json', 'meanings-part-28.json', 'meanings-part-29.json', 'meanings-part-30.json', 'meanings-part-31.json', 'meanings-part-32.json', 'meanings-part-33.json', 'meanings-part-34.json', 'meanings-part-35.json', 'meanings-part-36.json', 'meanings-part-37.json', 'meanings-part-38.json', 'meanings-part-39.json', 'meanings-part-40.json', 'meanings-part-41.json', 'meanings-part-42.json', 'meanings-part-43.json', 'meanings-part-44.json', 'meanings-part-45.json', 'meanings-part-46.json', 'meanings-part-47.json', 'meanings-part-48.json', 'meanings-part-49.json', 'meanings-part-50.json', 'meanings-part-51.json', 'meanings-part-52.json', 'meanings-part-53.json', 'meanings-part-54.json', 'meanings-part-55.json', 'meanings-part-56.json', 'meanings-part-57.json', 'meanings-part-58.json', 'meanings-part-59.json', 'meanings-part-60.json', 'meanings-part-61.json', 'meanings-part-62.json', 'meanings-part-63.json', 'meanings-part-64.json', 'meanings-part-65.json', 'meanings-part-66.json', 'meanings-part-67.json', 'meanings-part-68.json', 'meanings-part-69.json', 'meanings-part-70.json', 'meanings-part-71.json', 'meanings-part-72.json', 'meanings-part-73.json', 'meanings-part-74.json', 'meanings-part-75.json', 'meanings-part-76.json', 'meanings-part-77.json', 'meanings-part-78.json', 'meanings-part-79.json', 'meanings-part-80.json', 'meanings-part-81.json', 'meanings-part-82.json', 'meanings-part-83.json', 'meanings-part-84.json', 'meanings-part-85.json', 'meanings-part-86.json', 'meanings-part-87.json', 'meanings-part-88.json', 'meanings-part-89.json', 'meanings-part-90.json', 'meanings-part-91.json', 'meanings-part-92.json', 'meanings-part-93.json', 'meanings-part-94.json', 'meanings-part-95.json'].flatMap((f) => JSON.parse(readFileSync(join(__dirname, '..', 'scripts', f), 'utf8')).map((p) => p.root))); } catch (e) { errors.push(`${mWhere}: تعذّر قراءة scripts/meanings-part-8/9/10.json (${e.message})`); }
+    try { batch1 = new Set(['meanings-part-8.json', 'meanings-part-9.json', 'meanings-part-10.json', 'meanings-part-11.json', 'meanings-part-12.json', 'meanings-part-13.json', 'meanings-part-14.json', 'meanings-part-15.json', 'meanings-part-16.json', 'meanings-part-17.json', 'meanings-part-18.json', 'meanings-part-19.json', 'meanings-part-20.json', 'meanings-part-21.json', 'meanings-part-22.json', 'meanings-part-23.json', 'meanings-part-24.json', 'meanings-part-25.json', 'meanings-part-26.json', 'meanings-part-27.json', 'meanings-part-28.json', 'meanings-part-29.json', 'meanings-part-30.json', 'meanings-part-31.json', 'meanings-part-32.json', 'meanings-part-33.json', 'meanings-part-34.json', 'meanings-part-35.json', 'meanings-part-36.json', 'meanings-part-37.json', 'meanings-part-38.json', 'meanings-part-39.json', 'meanings-part-40.json', 'meanings-part-41.json', 'meanings-part-42.json', 'meanings-part-43.json', 'meanings-part-44.json', 'meanings-part-45.json', 'meanings-part-46.json', 'meanings-part-47.json', 'meanings-part-48.json', 'meanings-part-49.json', 'meanings-part-50.json', 'meanings-part-51.json', 'meanings-part-52.json', 'meanings-part-53.json', 'meanings-part-54.json', 'meanings-part-55.json', 'meanings-part-56.json', 'meanings-part-57.json', 'meanings-part-58.json', 'meanings-part-59.json', 'meanings-part-60.json', 'meanings-part-61.json', 'meanings-part-62.json', 'meanings-part-63.json', 'meanings-part-64.json', 'meanings-part-65.json', 'meanings-part-66.json', 'meanings-part-67.json', 'meanings-part-68.json', 'meanings-part-69.json', 'meanings-part-70.json', 'meanings-part-71.json', 'meanings-part-72.json', 'meanings-part-73.json', 'meanings-part-74.json', 'meanings-part-75.json', 'meanings-part-76.json', 'meanings-part-77.json', 'meanings-part-78.json', 'meanings-part-79.json', 'meanings-part-80.json', 'meanings-part-81.json', 'meanings-part-82.json', 'meanings-part-83.json', 'meanings-part-84.json', 'meanings-part-85.json', 'meanings-part-86.json', 'meanings-part-87.json', 'meanings-part-88.json', 'meanings-part-89.json', 'meanings-part-90.json', 'meanings-part-91.json', 'meanings-part-92.json', 'meanings-part-93.json', 'meanings-part-94.json', 'meanings-part-95.json', 'meanings-part-96.json', 'meanings-part-97.json'].flatMap((f) => JSON.parse(readFileSync(join(__dirname, '..', 'scripts', f), 'utf8')).map((p) => p.root))); } catch (e) { errors.push(`${mWhere}: تعذّر قراءة scripts/meanings-part-8/9/10.json (${e.message})`); }
     const expected = roots
       .filter((r) => ((r.quranCount || 0) >= 29 || batch1.has(r.letters.join('-'))) && !MEANINGS_EXCLUDED.has(r.root))
       .map((r) => r.letters.join('-'));
@@ -1937,8 +1937,8 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
       errors.push(`${mWhere}: الحقل «meanings» مفقود أو ليس مصفوفة`);
     } else {
       meaningsStats.total = mData.meanings.length;
-      if (mData.meanings.length !== 9006) {
-        errors.push(`${mWhere}: عدد المعاني ${mData.meanings.length} — المتوقع 9006 جذرًا`);
+      if (mData.meanings.length !== 9166) {
+        errors.push(`${mWhere}: عدد المعاني ${mData.meanings.length} — المتوقع 9166 جذرًا`);
       }
       if (new Set(mData.meanings.map((m) => m.root)).size !== mData.meanings.length) {
         errors.push(`${mWhere}: جذر مكرر في data/meanings/index.json`);
@@ -2015,6 +2015,7 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
           const dsKey = normalizeRoot(dsEntry.root);
           if (dsKey !== normalizeRoot((m.letters || []).join('')) &&
               VARIANT_BY_KEY.get(dsKey) !== m.root &&
+              ({'احا':'أ-ح-و','زج':'ز-ج-ج'}[dsKey] !== m.root) && /* close-gaps: variant spelling, quote verbatim */
               dsKey.replace(/[وي]$/,'') !== normalizeRoot((m.letters || []).join('')).replace(/[وي]$/,'')) {
             errors.push(`${mw}: مدخل المصدر لجذر «${dsEntry.root}» لا «${m.root}»`);
           }
@@ -2046,8 +2047,8 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
       });
     }
     const meta = mData.meta || {};
-    if (meta.totalRoots !== 9006) {
-      errors.push(`${mWhere}: meta.totalRoots هو ${meta.totalRoots} — المتوقع 9006`);
+    if (meta.totalRoots !== 9166) {
+      errors.push(`${mWhere}: meta.totalRoots هو ${meta.totalRoots} — المتوقع 9166`);
     }
     if (meta.withSummary !== meaningsStats.withSummary) {
       errors.push(`${mWhere}: meta.withSummary هو ${meta.withSummary} لكن الملف فيه ${meaningsStats.withSummary} ملخصًا`);
@@ -2110,7 +2111,7 @@ let meaningsStats = { total: 0, withSummary: 0, needsReview: 0, withQuote: 0, wi
     if (!sw.includes('data/meanings/index.json')) {
       errors.push(`${mWhere}: data/meanings/index.json يجب أن يكون في precache الحرج الصغير (Autonomous)`);
     }
-    if (!sw.includes('arumah-static-v136')) {
+    if (!sw.includes('arumah-static-v144')) {
       errors.push(`${mWhere}: Service Worker ليس v79 — لازم v79 بعد Phase 27`);
     }
   } catch (e) {
@@ -2334,7 +2335,7 @@ let analyzerStats = { lemmas: 0, keys: 0, multiKeys: 0, coveragePct: null, stric
     if (!swjs.includes('data/analyzer-lemmas.json')) {
       errors.push(`${anWhere}: data/analyzer-lemmas.json يجب أن يكون في precache الحرج الصغير (Autonomous)`);
     }
-    if (!swjs.includes('arumah-static-v136')) {
+    if (!swjs.includes('arumah-static-v144')) {
       errors.push(`${anWhere}: Service Worker ليس v79 — لازم v79 بعد Phase 27`);
     }
   } catch (e) {
@@ -2683,7 +2684,7 @@ let derivationStats = { roots: 0, shards: 0, lemmas: 0, forms: 0, links: 0, cros
     if (sw.includes('data/derivation')) {
       errors.push(`${dvWhere}: شظايا الاشتقاق محفوظة مسبقًا في Service Worker — لازم كسولة عند فتح الجذر/الكلمة فقط`);
     }
-    if (!sw.includes('arumah-static-v136')) {
+    if (!sw.includes('arumah-static-v144')) {
       errors.push(`${dvWhere}: Service Worker ليس v79 — لازم v79 بعد Phase 27`);
     }
     derivationStats = {
@@ -2793,7 +2794,7 @@ let semanticStats = { roots: 0, shards: 0, senses: 0, fields: 0, relations: 0, c
     if (sw.includes('data/semantic')) {
       errors.push(`${smWhere}: شظايا الدلالة محفوظة مسبقًا في Service Worker — لازم كسولة عند فتح الجذر/الكلمة فقط`);
     }
-    if (!sw.includes('arumah-static-v136')) {
+    if (!sw.includes('arumah-static-v144')) {
       errors.push(`${smWhere}: Service Worker ليس v79 — لازم v79 بعد Phase 27`);
     }
     semanticStats = {
@@ -2926,7 +2927,7 @@ let evolutionStats = { roots: 0, shards: 0, entries: 0, attested: 0,
         byClass.attested !== idx.meta?.byClass?.attested ||
         byClass.reconstruction !== idx.meta?.byClass?.reconstruction ||
         byClass.hypothesis !== idx.meta?.byClass?.hypothesis ||
-        draftStations !== 39 || reconStations !== 1 || emptyRoots !== 12) {
+        draftStations !== 39 || reconStations !== 1 || emptyRoots !== 11) {
       errors.push(`${evWhere}: مجاميع الشظايا لا تطابق meta (جذور ${seenRoots.size}، سجلات ${entryTotal}، مسودات ${draftStations}، فارغة ${emptyRoots})`);
     }
     const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
@@ -2949,7 +2950,7 @@ let evolutionStats = { roots: 0, shards: 0, entries: 0, attested: 0,
       if (sw.includes('data/evolution')) {
         errors.push(`${evWhere}: شظايا التطور محفوظة مسبقًا في ${swFile} — لازم كسولة عند الاقتراب من القسم فقط`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${evWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -2984,11 +2985,11 @@ let dictionaryStats = { roots: 0, shards: 0, entries: 0, definitions: 0, example
       }
     }
     const books = idx.meta?.books || [];
-    if (books.length !== 9 || books.some((b) => b.edition !== null || b.volume !== null || b.page !== null)) {
-      errors.push(`${dcWhere}: كتب meta ليست 9 أو فيها طبعة/مجلد/صفحة غير null`);
+    if (books.length !== 9 || books.filter((b) => b.edition !== null).length !== 1 || books.some((b) => b.volume !== null || b.page !== null)) { /* close-gaps: Lane edition proven, volume/page still null */
+      errors.push(`${dcWhere}: كتب meta ليست 9 أو الطبعة المثبتة ليست Lane فقط أو مجلد/صفحة غير null`);
     }
-    if (books.filter((b) => b.authorDeath).length !== 3) {
-      errors.push(`${dcWhere}: وفاة مؤلف مثبتة ليست 3 كتب فقط`);
+    if (books.filter((b) => b.authorDeath).length !== 8) { /* close-gaps: deaths filled, المفردات only null */
+      errors.push(`${dcWhere}: وفاة مؤلف مثبتة ليست 8 كتب`);
     }
     const seenRoots = new Set();
     let entryTotal = 0, definitionTotal = 0, exampleTotal = 0, lemmaTotal = 0, senseTotal = 0;
@@ -3084,7 +3085,7 @@ let dictionaryStats = { roots: 0, shards: 0, entries: 0, definitions: 0, example
     if (seenRoots.size !== roots.length || entryTotal !== idx.meta?.entries ||
         definitionTotal !== idx.meta?.definitionsExtracted ||
         exampleTotal !== idx.meta?.examples ||
-        lemmaTotal !== 60 || senseTotal !== 9106 || emptyRoots !== 12 ||
+        lemmaTotal !== 60 || senseTotal !== 9266 || emptyRoots !== 12 ||
         xrefTotal !== idx.meta?.textualCrossReferences ||
         xrefResolved !== idx.meta?.textualCrossReferencesResolved) {
       errors.push(`${dcWhere}: مجاميع الشظايا لا تطابق meta (جذور ${seenRoots.size}، مداخل ${entryTotal}، تعريفات ${definitionTotal}، شواهد ${exampleTotal}، لمّات ${lemmaTotal}، حسس ${senseTotal}، فارغة ${emptyRoots})`);
@@ -3104,7 +3105,7 @@ let dictionaryStats = { roots: 0, shards: 0, entries: 0, definitions: 0, example
       if (sw.includes('data/dictionary')) {
         errors.push(`${dcWhere}: شظايا المعاجم محفوظة مسبقًا في ${swFile} — لازم كسولة عند فتح الجذر/الكلمة فقط`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${dcWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -3264,7 +3265,7 @@ let comparisonStats = { roots: 0, shards: 0, compared: 0, definitionPairs: 0, di
       if (sw.includes('data/comparison')) {
         errors.push(`${cdWhere}: شظايا المقارنة محفوظة مسبقًا في ${swFile} — لازم كسولة عند فتح الجذر فقط`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${cdWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -3304,9 +3305,9 @@ let evidenceStats = { roots: 0, shards: 0, records: 0, quran: 0, dictionary: 0, 
         lexiconByRoot.set(rec.root, rec.excerpts || []);
       }
     }
-    const unsupported = ['hadith', 'poetry', 'prose', 'inscription'];
-    if (idx.meta?.phase !== 19 || idx.meta?.records !== 82427 ||
-        idx.meta?.byType?.quran !== 44056 || idx.meta?.byType?.dictionary !== 38371 ||
+    const unsupported = ['hadith', 'inscription'];
+    if (idx.meta?.phase !== 19 || idx.meta?.records !== 85181 ||
+        idx.meta?.byType?.quran !== 44056 || idx.meta?.byType?.dictionary !== 38461 ||
         unsupported.some((t) => idx.meta?.byType?.[t] !== 0 ||
           idx.meta?.unsupportedTypes?.[t]?.authenticityLabel !== 'لا مصدر موثق مرخّص بعد')) {
       errors.push(`${evWhere}: فهرس الأدلة ليس Phase 19 أو عدّ أنواعه/حالاته الصريحة غير صحيح`);
@@ -3397,10 +3398,10 @@ let evidenceStats = { roots: 0, shards: 0, records: 0, quran: 0, dictionary: 0, 
         }
       }
     }
-    if (seenRoots !== 9281 || seenRecords !== idx.meta?.records ||
-        quranRecords !== 44056 || dictionaryRecords !== 38371 ||
+    if (seenRoots !== 9302 || seenRecords !== idx.meta?.records ||
+        quranRecords !== 44056 || dictionaryRecords !== 38461 ||
         labelled !== seenRecords || unresolved !== 0 || schemaFailures !== 0 ||
-        claimLinks !== 9106) {
+        claimLinks !== 9266) {
       errors.push(`${evWhere}: مسح الأدلة لا يطابق meta (جذور ${seenRoots}، سجلات ${seenRecords}، قرآن ${quranRecords}، معجم ${dictionaryRecords}، موسوم ${labelled}، غير محلول ${unresolved}، مخطط ${schemaFailures}، روابط حسس ${claimLinks})`);
     }
     const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
@@ -3417,7 +3418,7 @@ let evidenceStats = { roots: 0, shards: 0, records: 0, quran: 0, dictionary: 0, 
       if (sw.includes('data/evidence')) {
         errors.push(`${evWhere}: شظايا الأدلة محفوظة مسبقًا في ${swFile} — لازم كسولة عند الاقتراب من القسم فقط`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${evWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -3441,11 +3442,11 @@ let corpusStats = { roots: 0, shards: 0, forms: 0, lemmas: 0, dictionary: 0 };
     const totals = idx.meta?.totals || {};
     const registry = idx.meta?.registry || [];
     const empty = registry.filter((c) => String(c.status).startsWith('unsupported'));
-    if (idx.meta?.phase !== 20 || registry.length !== 6 || empty.length !== 4 ||
+    if (idx.meta?.phase !== 20 || registry.length !== 6 || empty.length !== 2 ||
         empty.some((c) => c.size.documents !== 0 || c.size.tokens !== 0 || !c.reason) ||
         totals.verses !== 6236 || totals.wordTokens !== 78245 ||
-        totals.normalizedForms !== 14650 || totals.roots !== 9281 ||
-        totals.lemmas !== 4284 || totals.dictionaryEntries !== 34799 ||
+        totals.normalizedForms !== 14650 || totals.roots !== 9302 ||
+        totals.lemmas !== 4284 || totals.dictionaryEntries !== 34884 ||
         totals.rootVerseLinks !== 44056) {
       errors.push(`${coWhere}: سجل/مجاميع المدونات لا تطابق خط الأساس المقيس`);
     }
@@ -3477,9 +3478,9 @@ let corpusStats = { roots: 0, shards: 0, forms: 0, lemmas: 0, dictionary: 0 };
         if (l.locationStatus !== 'form-linked-positions-unresolved') bad++;
       }
     }
-    if (seenForms !== 14650 || seenRoots !== 9281 || seenLemmas !== 4284 ||
+    if (seenForms !== 14650 || seenRoots !== 9302 || seenLemmas !== 4284 ||
         formFreq !== 78245 || formLocations !== 78245 ||
-        dictLocations !== 34799 || bad !== 0) {
+        dictLocations !== 34884 || bad !== 0) {
       errors.push(`${coWhere}: مسح الشظايا لا يطابق meta (صيغ ${seenForms}، جذور ${seenRoots}، لمّات ${seenLemmas}، تكرار ${formFreq}، مواضع ${formLocations}، معاجم ${dictLocations}، تالف ${bad})`);
     }
     const html = readFileSync(join(__dirname, '..', 'index.html'), 'utf8');
@@ -3493,7 +3494,7 @@ let corpusStats = { roots: 0, shards: 0, forms: 0, lemmas: 0, dictionary: 0 };
       if (sw.includes('data/corpus')) {
         errors.push(`${coWhere}: شظايا المدونات محفوظة مسبقًا في ${swFile} — لازم كسولة عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${coWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -3518,9 +3519,9 @@ let classicalStats = { categories: 0, present: 0, empty: 0, fullTexts: 0, books:
     const present = cats.filter((c) => String(c.status).startsWith('present'));
     const empty = cats.filter((c) => String(c.status).startsWith('unsupported'));
     const totals = meta.totals || {};
-    if (meta.phase !== 21 || cats.length !== 9 || present.length !== 2 || empty.length !== 7 ||
-        totals.fullTexts !== 1 || totals.dictionaryBooks !== 9 ||
-        totals.dictionaryEntries !== 34799 || totals.quranVerses !== 6236 ||
+    if (meta.phase !== 21 || cats.length !== 9 || present.length !== 4 || empty.length !== 5 ||
+        totals.fullTexts !== 5 || totals.dictionaryBooks !== 9 ||
+        totals.dictionaryEntries !== 34884 || totals.quranVerses !== 6236 ||
         meta.inventory?.rawFiles !== 123 ||
         (meta.inventory?.classes || []).some((x) => x.class === 'unclassified')) {
       errors.push(`${clWhere}: سجل/مجاميع النصوص الكلاسيكية لا تطابق خط الأساس المقيس`);
@@ -3546,7 +3547,7 @@ let classicalStats = { categories: 0, present: 0, empty: 0, fullTexts: 0, books:
         quranCat.texts[0].fullText !== true || quranCat.texts[0].size?.verses !== 6236) bad++;
     if (!dictCat || dictCat.fullTexts !== 0 || (dictCat.texts || []).length !== 0 ||
         (dictCat.books || []).length !== 9 ||
-        dictCat.books.reduce((s, b) => s + (b.entries || 0), 0) !== 34799) bad++;
+        dictCat.books.reduce((s, b) => s + (b.entries || 0), 0) !== 34884) bad++;
     if ((meta.claimedReferences || []).length !== 3 ||
         (meta.claimedReferences || []).some((r) => r.status !== 'claimed-reference-no-records' || !r.licenseStatus)) bad++;
     if ((meta.importCriteria || []).length !== 6) bad++;
@@ -3562,7 +3563,7 @@ let classicalStats = { categories: 0, present: 0, empty: 0, fullTexts: 0, books:
       if (sw.includes('data/classical')) {
         errors.push(`${clWhere}: سجل النصوص الكلاسيكية محفوظ مسبقًا في ${swFile} — لازم كسول عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${clWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -3595,7 +3596,7 @@ let verificationStats = { verses: 0, links: 0, paths: 0, hadithSlices: 0 };
         (q.perSuraVerses || []).length !== 114 ||
         (q.perSuraVerses || []).reduce((s, r) => s + r[1], 0) !== 6236 ||
         h.records !== 0 || h.gradingRecords !== 0 || h.authenticationRecords !== 0 ||
-        h.dictionarySlicesTotal !== 3572 || h.dictionarySlicesHadithMarker !== 1065 ||
+        h.dictionarySlicesTotal !== 3577 || h.dictionarySlicesHadithMarker !== 1068 ||
         totals.falseAttribution !== 0 || totals.hadithGradingRecords !== 0 ||
         (meta.displayPaths || []).length !== 7 ||
         (h.entryCriteria || []).length !== 5) {
@@ -3630,7 +3631,7 @@ let verificationStats = { verses: 0, links: 0, paths: 0, hadithSlices: 0 };
       if (sw.includes('data/verification')) {
         errors.push(`${vfWhere}: سجل التحقق محفوظ مسبقًا في ${swFile} — لازم كسول عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${vfWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -3685,7 +3686,7 @@ let nlpStats = { stages: 0, supported: 0, unsupported: 0, goldCorrect: 0, goldCo
       if (sw.includes('data/nlp')) {
         errors.push(`${nlpWhere}: سجل معالجة اللغة محفوظ مسبقًا في ${swFile} — لازم كسول عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${nlpWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -3743,7 +3744,7 @@ let syntaxStats = { features: 0, supported: 0, partial: 0, unsupported: 0, token
       if (sw.includes('data/syntax')) {
         errors.push(`${syntaxWhere}: سجل النحو محفوظ مسبقًا في ${swFile} — لازم كسول عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${syntaxWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -3803,7 +3804,7 @@ let diacStats = { keys: 0, candidates: 0, majorityPct: 0, ambiguousPct: 0 };
       if (sw.includes('data/diacritization')) {
         errors.push(`${diacWhere}: سجل التشكيل محفوظ مسبقًا في ${swFile} — لازم كسول عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${diacWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -3839,7 +3840,7 @@ let sentAnStats = { sentences: 0, tokens: 0, rootedMatchPct: 0, unknownPct: 0 };
         acc.gold.wrongDistinct !== 12 || acc.gold.wrongTokens !== 27 ||
         acc.gold.particleOverrideDistinct !== 0 || acc.coveragePct !== 98.53 ||
         comp.lemma.tokens !== 67759 || comp.pattern.tokens !== 44531 ||
-        comp.pos.tokens !== 77705 || comp.meaning.tokens !== 51615 ||
+        comp.pos.tokens !== 77705 || comp.meaning.tokens !== 52773 ||
         feature('syntax').status !== 'unsupported' ||
         !(meta.declaration || '').includes('لا إعراب سياقي مخترع') ||
         (meta.samples || []).length !== 3 ||
@@ -3860,7 +3861,7 @@ let sentAnStats = { sentences: 0, tokens: 0, rootedMatchPct: 0, unknownPct: 0 };
       if (sw.includes('data/sentence-analyzer')) {
         errors.push(`${saWhere}: سجل محلل الجمل محفوظ مسبقًا في ${swFile} — لازم كسول عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${saWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -3885,7 +3886,7 @@ let rootFinderStats = { tokens: 0, primaryPct: 0, anyPct: 0, unknownPct: 0 };
     const acc = meta.accuracy || {};
     const features = meta.features || [];
     if (meta.phase !== 27 || features.length !== 8 ||
-        inv.roots !== 9281 || inv.tokens !== 78245 || inv.distinctForms !== 14661 ||
+        inv.roots !== 9302 || inv.tokens !== 78245 || inv.distinctForms !== 14661 ||
         inv.kinds.root !== 54960 || inv.kinds.particle !== 20977 || inv.kinds.unknown !== 2308 ||
         inv.variantRecords !== 35 || inv.attributionRecords !== 9 ||
         acc.comparedTokens !== 44601 || acc.primaryMatchTokens !== 44573 ||
@@ -3920,7 +3921,7 @@ let rootFinderStats = { tokens: 0, primaryPct: 0, anyPct: 0, unknownPct: 0 };
       if (sw.includes('data/root-finder')) {
         errors.push(`${rfWhere}: سجل باحث الجذور محفوظ مسبقًا في ${swFile} — لازم كسول عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${rfWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 27`);
       }
     }
@@ -3945,11 +3946,11 @@ let wordFinderStats = { records: 0, queries: 0 };
     const features = meta.features || [];
     if (meta.phase !== 28 || features.length !== 8 ||
         inv.records !== 20913 || inv.lemmas !== 4284 || inv.forms !== 16629 ||
-        inv.roots !== 9281 || inv.rootsInRecords !== 1628 || inv.rootless !== 2641 ||
+        inv.roots !== 9302 || inv.rootsInRecords !== 1628 || inv.rootless !== 2641 ||
         inv.withPattern !== 12605 || inv.withPos !== 18832 ||
         inv.withFrequency !== 18914 || inv.withVerse !== 18914 ||
-        inv.withMeaning !== 17518 || inv.lemmaMeanings !== 60 ||
-        inv.meaningRoots !== 9006 || inv.verses !== 6236 ||
+        inv.withMeaning !== 17872 || inv.lemmaMeanings !== 60 ||
+        inv.meaningRoots !== 9166 || inv.verses !== 6236 ||
         inv.gold.correctDistinct !== 14529 || inv.gold.coveredDistinct !== 14544 ||
         inv.gold.wrongDistinct !== 12 || inv.gold.wrongTokens !== 27 ||
         inv.gold.particleOverrideDistinct !== 0 || inv.coveragePct !== 98.53 ||
@@ -3976,7 +3977,7 @@ let wordFinderStats = { records: 0, queries: 0 };
       if (sw.includes('data/word-finder')) {
         errors.push(`${wfWhere}: سجل باحث الكلمات محفوظ مسبقًا في ${swFile} — لازم كسول عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${wfWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 28`);
       }
     }
@@ -4009,20 +4010,20 @@ let advancedSearchStats = { records: 0, queries: 0 };
       }
     }
     if (meta.phase !== 29 || features.length !== 12 ||
-        inv.records !== 30194 || inv.roots !== 9281 || inv.lemmas !== 4284 || inv.forms !== 16629 ||
+        inv.records !== 30215 || inv.roots !== 9302 || inv.lemmas !== 4284 || inv.forms !== 16629 ||
         inv.rootless !== 2641 || inv.withPattern !== 12605 || inv.withPos !== 18832 ||
-        inv.withFrequency !== 28195 || inv.withVerse !== 20538 || inv.withMeaning !== 26934 ||
-        inv.rootsWithDictionary !== 9269 || inv.rootsWithQuranEvidence !== 1624 ||
-        inv.rootsWithField !== 2867 || inv.dictionaryEntries !== 34799 ||
-        inv.evidenceRecords !== 82427 || inv.verses !== 6236 ||
+        inv.withFrequency !== 28216 || inv.withVerse !== 20538 || inv.withMeaning !== 27448 ||
+        inv.rootsWithDictionary !== 9290 || inv.rootsWithQuranEvidence !== 1624 ||
+        inv.rootsWithField !== 2916 || inv.dictionaryEntries !== 34884 ||
+        inv.evidenceRecords !== 85181 || inv.verses !== 6236 ||
         inv.gold.correctDistinct !== 14529 || inv.gold.coveredDistinct !== 14544 ||
         inv.gold.wrongDistinct !== 12 || inv.gold.wrongTokens !== 27 ||
         inv.gold.particleOverrideDistinct !== 0 || inv.coveragePct !== 98.53 ||
         !(meta.declaration || '').includes('بلا إسقاط صامت') ||
         !(meta.ranking || '').includes('درجة مطابقة') ||
         (meta.querySet || []).length !== 26 ||
-        (idx.shards || []).length !== 28 || shardRecords !== 30194 || shardRoots !== 9281 ||
-        meta.querySet.find((q) => q.id === 'all').count !== 30194 ||
+        (idx.shards || []).length !== 28 || shardRecords !== 30215 || shardRoots !== 9302 ||
+        meta.querySet.find((q) => q.id === 'all').count !== 30215 ||
         meta.querySet.find((q) => q.id === 'root-ktb').count !== 54 ||
         meta.querySet.find((q) => q.id === 'evidence-hadith-empty').count !== 0 ||
         meta.querySet.find((q) => q.id === 'empty-root').count !== 0 ||
@@ -4044,7 +4045,7 @@ let advancedSearchStats = { records: 0, queries: 0 };
       if (sw.includes('data/advanced-search')) {
         errors.push(`${asWhere}: سجل البحث المتقدم محفوظ مسبقًا في ${swFile} — لازم كسول عند فتح الصفحة فقط`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${asWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 29`);
       }
     }
@@ -4066,9 +4067,9 @@ let queryBuilderStats = { records: 0, queries: 0 };
     const example = (meta.querySet || [])[0] || {};
     if (meta.phase !== 30 || (meta.fields || []).length !== 18 ||
         (meta.features || []).length !== 6 || (meta.querySet || []).length !== 20 ||
-        inv.records !== 30194 || inv.roots !== 9281 || inv.lemmas !== 4284 ||
+        inv.records !== 30215 || inv.roots !== 9302 || inv.lemmas !== 4284 ||
         inv.forms !== 16629 || inv.rootless !== 2641 ||
-        inv.rootTypes['3'] + inv.rootTypes['4'] + inv.rootTypes['5'] + inv.rootless !== 30194 ||
+        inv.rootTypes['3'] + inv.rootTypes['4'] + inv.rootTypes['5'] + inv.rootless !== 30215 ||
         inv.gold.correctDistinct !== 14529 || inv.gold.coveredDistinct !== 14544 ||
         inv.gold.wrongDistinct !== 12 || inv.coveragePct !== 98.53 ||
         example.count !== 11 ||
@@ -4093,7 +4094,7 @@ let queryBuilderStats = { records: 0, queries: 0 };
       if (sw.includes('data/query-builder')) {
         errors.push(`${qbWhere}: بيانات منشئ الاستعلامات محفوظة مسبقًا في ${swFile} — لازم كسولة`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${qbWhere}: Service Worker في ${swFile} ليس v79 — لازم v79 بعد Phase 30`);
       }
     }
@@ -4115,12 +4116,12 @@ let zeroResultStats = { cases: 0, surfaces: 0, suggestions: 0 };
     const inv = meta.inventory || {};
     if (meta.phase !== 31 || (meta.reasons || []).length !== 8 ||
         (meta.features || []).length !== 6 || (meta.cases || []).length !== 16 ||
-        inv.records !== 30194 || inv.roots !== 9281 || inv.lemmas !== 4284 ||
-        inv.forms !== 16629 || inv.withMeaning !== 26934 ||
-        inv.withoutMeaning !== 3260 || inv.bareRoots !== 12 ||
-        inv.evidenceByType.hadith !== 0 || inv.evidenceByType.poetry !== 0 ||
-        inv.evidenceByType.prose !== 0 || inv.evidenceByType.inscription !== 0 ||
-        (inv.unsupportedEvidenceTypes || []).length !== 4 ||
+        inv.records !== 30215 || inv.roots !== 9302 || inv.lemmas !== 4284 ||
+        inv.forms !== 16629 || inv.withMeaning !== 27448 ||
+        inv.withoutMeaning !== 2767 || inv.bareRoots !== 12 ||
+        inv.evidenceByType.hadith !== 0 || inv.evidenceByType.poetry !== 521 ||
+        inv.evidenceByType.prose !== 2143 || inv.evidenceByType.inscription !== 0 ||
+        (inv.unsupportedEvidenceTypes || []).length !== 2 ||
         inv.gold.correctDistinct !== 14529 || inv.gold.coveredDistinct !== 14544 ||
         inv.gold.wrongDistinct !== 12 || inv.coveragePct !== 98.53 ||
         !(meta.declaration || '').includes('اكتشاف البيانات المفقودة') ||
@@ -4158,7 +4159,7 @@ let zeroResultStats = { cases: 0, surfaces: 0, suggestions: 0 };
       if (sw.includes('data/zero-result')) {
         errors.push(`${zrWhere}: بيانات صفر النتائج محفوظة مسبقًا في ${swFile} — لازم كسولة`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${zrWhere}: Service Worker في ${swFile} ليس v80 — لازم v80 بعد Phase 31`);
       }
     }
@@ -4181,15 +4182,15 @@ let knowledgeGraphStats = { nodes: 0, edges: 0, cases: 0 };
     const inv = meta.inventory || {};
     if (meta.phase !== 32 || (meta.nodeTypes || []).length !== 11 ||
         (meta.features || []).length !== 4 || (meta.cases || []).length !== 6 ||
-        inv.nodeCounts.root !== 9281 || inv.nodeCounts.lemma !== 4284 ||
+        inv.nodeCounts.root !== 9302 || inv.nodeCounts.lemma !== 4284 ||
         inv.nodeCounts.form !== 16629 || inv.nodeCounts.pattern !== 60 ||
-        inv.nodeCounts.sense !== 9106 || inv.nodeCounts.meaning !== 9016 ||
-        inv.nodeCounts.evidence !== 82427 || inv.nodeCounts.verse !== 6236 ||
-        inv.nodeCounts.field !== 14 || inv.totalNodes !== 137071 ||
-        inv.totalEdges !== 604326 || inv.orphans !== 0 || inv.dangling !== 0 ||
-        inv.relations !== 14867 || inv.relationsWithoutRootTarget !== 235 ||
-        inv.evidenceByType.hadith !== 0 || inv.evidenceByType.poetry !== 0 ||
-        inv.evidenceByType.prose !== 0 || inv.evidenceByType.inscription !== 0 ||
+        inv.nodeCounts.sense !== 9266 || inv.nodeCounts.meaning !== 9176 ||
+        inv.nodeCounts.evidence !== 85181 || inv.nodeCounts.verse !== 6236 ||
+        inv.nodeCounts.field !== 14 || inv.totalNodes !== 140166 ||
+        inv.totalEdges !== 615488 || inv.orphans !== 0 || inv.dangling !== 0 ||
+        inv.relations !== 15113 || inv.relationsWithoutRootTarget !== 236 ||
+        inv.evidenceByType.hadith !== 0 || inv.evidenceByType.poetry !== 521 ||
+        inv.evidenceByType.prose !== 2143 || inv.evidenceByType.inscription !== 0 ||
         inv.gold.correctDistinct !== 14529 || inv.gold.coveredDistinct !== 14544 ||
         inv.gold.wrongDistinct !== 12 || inv.coveragePct !== 98.53 ||
         !(meta.declaration || '').includes('لا علاقة مخترعة') ||
@@ -4197,8 +4198,8 @@ let knowledgeGraphStats = { nodes: 0, edges: 0, cases: 0 };
       errors.push(`${kgWhere}: سجل/مجاميع الرسم المعرفي لا تطابق خط الأساس المقيس`);
     }
     const rootSet = new Set(idx.roots || []);
-    if (rootSet.size !== 9281 || (idx.shards || []).length !== 29 ||
-        (idx.rootPath || []).length !== 9281 ||
+    if (rootSet.size !== 9302 || (idx.shards || []).length !== 29 ||
+        (idx.rootPath || []).length !== 9302 ||
         (idx.wordLocator || []).length !== 18652) {
       errors.push(`${kgWhere}: جذور/شرائح/فهرس مسار/محدد كلمات ناقص`);
     }
@@ -4232,7 +4233,7 @@ let knowledgeGraphStats = { nodes: 0, edges: 0, cases: 0 };
       if (sw.includes('data/knowledge-graph')) {
         errors.push(`${kgWhere}: بيانات الرسم المعرفي محفوظة مسبقًا في ${swFile} — لازم كسولة`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${kgWhere}: Service Worker في ${swFile} ليس v81 — لازم v81 بعد Phase 32`);
       }
     }
@@ -4257,10 +4258,10 @@ let researchWorkspaceStats = { features: 0, cases: 0 };
         (meta.features || []).length !== 10 || (meta.cases || []).length !== 10 ||
         caps.collections !== 100 || caps.items !== 5000 || caps.notes !== 2000 ||
         caps.history !== 500 || caps.shareUrlChars !== 12000 ||
-        inv.roots !== 9281 || inv.records !== 30194 || inv.verses !== 6236 ||
+        inv.roots !== 9302 || inv.records !== 30215 || inv.verses !== 6236 ||
         inv.ktbVerses !== 279 || inv.elmVerses !== 728 || inv.quranMismatch !== 0 ||
-        inv.graphNodes !== 137071 || inv.graphEdges !== 604326 ||
-        inv.evidence !== 82427 || inv.meanings !== 9016 || inv.senses !== 9106 ||
+        inv.graphNodes !== 140166 || inv.graphEdges !== 615488 ||
+        inv.evidence !== 85181 || inv.meanings !== 9176 || inv.senses !== 9266 ||
         inv.patterns !== 41 || inv.gold.correctDistinct !== 14529 ||
         inv.gold.coveredDistinct !== 14544 || inv.gold.wrongDistinct !== 12 ||
         inv.coveragePct !== 98.53 ||
@@ -4285,7 +4286,7 @@ let researchWorkspaceStats = { features: 0, cases: 0 };
       if (sw.includes('data/research-workspace')) {
         errors.push(`${wsWhere}: سجل مساحة البحث محفوظ مسبقًا في ${swFile} — لازم كسول`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${wsWhere}: Service Worker في ${swFile} ليس v82 — لازم v82 بعد Phase 33`);
       }
     }
@@ -4313,9 +4314,9 @@ let academicExportStats = { formats: 0, books: 0, cases: 0 };
         (meta.books || []).length !== 9 || (meta.entityTypes || []).length !== 6 ||
         (meta.cases || []).length !== 10 ||
         (meta.books || []).some((b) => b.edition !== null || b.volume !== null || b.page !== null) ||
-        inv.roots !== 9281 || inv.records !== 30194 || inv.verses !== 6236 ||
+        inv.roots !== 9302 || inv.records !== 30215 || inv.verses !== 6236 ||
         inv.ktbVerses !== 279 || inv.elmVerses !== 728 || inv.quranMismatch !== 0 ||
-        inv.meanings !== 9016 || inv.senses !== 9106 || inv.evidence !== 82427 ||
+        inv.meanings !== 9176 || inv.senses !== 9266 || inv.evidence !== 85181 ||
         inv.patterns !== 41 || inv.gold.correctDistinct !== 14529 ||
         inv.gold.coveredDistinct !== 14544 || inv.gold.wrongDistinct !== 12 ||
         inv.coveragePct !== 98.53 ||
@@ -4339,7 +4340,7 @@ let academicExportStats = { formats: 0, books: 0, cases: 0 };
       if (sw.includes('data/academic-export')) {
         errors.push(`${exWhere}: سجل التصدير محفوظ مسبقًا في ${swFile} — لازم كسول`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${exWhere}: Service Worker في ${swFile} ليس v84 — لازم v84 بعد Phase 34`);
       }
     }
@@ -4359,9 +4360,9 @@ let assistantStats = { cases: 0, intents: 0, classes: 0 };
     const idx = JSON.parse(readFileSync(join(__dirname, '..', 'data', 'grounded-assistant', 'index.json'), 'utf8'));
     const meta = idx.meta || {}, inv = meta.inventory || {};
     const classIds = (meta.classifications || []).map((c) => c.id);
-    if (meta.phase !== 35 || inv.roots !== 9281 || inv.records !== 30194 ||
-        inv.verses !== 6236 || inv.meanings !== 9016 || inv.senses !== 9106 ||
-        inv.evidence !== 82427 || inv.patterns !== 41 ||
+    if (meta.phase !== 35 || inv.roots !== 9302 || inv.records !== 30215 ||
+        inv.verses !== 6236 || inv.meanings !== 9176 || inv.senses !== 9266 ||
+        inv.evidence !== 85181 || inv.patterns !== 41 ||
         inv.generativeInference !== 0 || inv.externalModel !== 0 ||
         inv.quranMismatch !== 0 || inv.ktbVerses !== 279 || inv.elmVerses !== 728) {
       errors.push(`${asWhere}: جرد المساعد لا يطابق خط الأساس المقيس`);
@@ -4384,7 +4385,7 @@ let assistantStats = { cases: 0, intents: 0, classes: 0 };
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
       if (sw.includes('data/grounded-assistant')) errors.push(`${asWhere}: سجل المساعد محفوظ مسبقًا في ${swFile}`);
-      if (!sw.includes('arumah-static-v136')) errors.push(`${asWhere}: Service Worker في ${swFile} ليس v84`);
+      if (!sw.includes('arumah-static-v144')) errors.push(`${asWhere}: Service Worker في ${swFile} ليس v84`);
     }
     assistantStats = { cases: (meta.cases || []).length,
       intents: (meta.intents || []).length, classes: classIds.length };
@@ -4400,9 +4401,9 @@ let antiHallucinationStats = { prompts: 0, claims: 0, forbidden: 0 };
   try {
     const idx = JSON.parse(readFileSync(join(__dirname, '..', 'data', 'anti-hallucination', 'index.json'), 'utf8'));
     const meta = idx.meta || {}, inv = meta.inventory || {};
-    if (meta.phase !== 36 || inv.roots !== 9281 || inv.records !== 30194 ||
-        inv.verses !== 6236 || inv.meanings !== 9016 || inv.senses !== 9106 ||
-        inv.evidence !== 82427 || inv.patterns !== 41 || inv.books !== 9 ||
+    if (meta.phase !== 36 || inv.roots !== 9302 || inv.records !== 30215 ||
+        inv.verses !== 6236 || inv.meanings !== 9176 || inv.senses !== 9266 ||
+        inv.evidence !== 85181 || inv.patterns !== 41 || inv.books !== 9 ||
         inv.booksWithPage !== 0 || inv.hadithRecords !== 0 ||
         inv.generativeInference !== 0 || inv.externalModel !== 0 ||
         inv.quranMismatch !== 0 || inv.ktbVerses !== 279 || inv.elmVerses !== 728) {
@@ -4426,7 +4427,7 @@ let antiHallucinationStats = { prompts: 0, claims: 0, forbidden: 0 };
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
       if (sw.includes('data/anti-hallucination')) errors.push(`${ahWhere}: سجل منع الهلوسة محفوظ مسبقًا في ${swFile}`);
-      if (!sw.includes('arumah-static-v136')) errors.push(`${ahWhere}: Service Worker في ${swFile} ليس v89`);
+      if (!sw.includes('arumah-static-v144')) errors.push(`${ahWhere}: Service Worker في ${swFile} ليس v89`);
     }
     antiHallucinationStats = { prompts: (meta.adversarialPrompts || []).length,
       claims: (meta.claimCases || []).length, forbidden: (meta.forbidden || []).length };
@@ -4442,20 +4443,20 @@ let rootCompletenessStats = { roots: 0, average: 0, queue: 0 };
   try {
     const idx = JSON.parse(readFileSync(join(__dirname, '..', 'data', 'root-completeness', 'index.json'), 'utf8'));
     const meta = idx.meta || {}, inv = meta.inventory || {}, cs = meta.coverageStandard || {};
-    if (meta.phase !== 37 || inv.roots !== 9281 || inv.records !== 30194 ||
-        inv.verses !== 6236 || inv.meanings !== 9016 || inv.senses !== 9106 ||
-        inv.evidence !== 82427 || inv.patterns !== 41 || inv.complete4 !== 1551 ||
+    if (meta.phase !== 37 || inv.roots !== 9302 || inv.records !== 30215 ||
+        inv.verses !== 6236 || inv.meanings !== 9176 || inv.senses !== 9266 ||
+        inv.evidence !== 85181 || inv.patterns !== 41 || inv.complete4 !== 1619 ||
         inv.bare !== 12 || inv.quranMismatch !== 0 || inv.ktbVerses !== 279 || inv.elmVerses !== 728) {
       errors.push(`${rcWhere}: جرد اكتمال الجذور لا يطابق خط الأساس المقيس`);
     }
     if (cs.lisan345 !== 9263 || cs.reviewedAdditions !== 11 || cs.zeroDecisionRoots !== 7 ||
-        cs.union !== 9281 || cs.present !== 9281 || cs.lexiconRoots !== 9269 ||
+        cs.union !== 9302 || cs.present !== 9302 || cs.lexiconRoots !== 9290 ||
         cs.derivativeRoots !== 1619 || cs.derivativeLemmas !== 4253) {
       errors.push(`${rcWhere}: مقام اتحاد المصادر المعتمدة لا يطابق معيار التغطية`);
     }
     if ((meta.dimensions || []).length !== 10 || (meta.tiers || []).length !== 5 ||
         (meta.shards || []).length !== 28 ||
-        (meta.tierDistribution || []).reduce((n, t) => n + t.roots, 0) !== 9281) {
+        (meta.tierDistribution || []).reduce((n, t) => n + t.roots, 0) !== 9302) {
       errors.push(`${rcWhere}: أبعاد/طبقات/شرائح اكتمال الجذور لا تطابق المعلن`);
     }
     let seen = 0, badSum = 0;
@@ -4471,7 +4472,7 @@ let rootCompletenessStats = { roots: 0, average: 0, queue: 0 };
             rec[3].some((x) => x < 0 || x > 10)) badSum++;
       }
     }
-    if (seen !== 9281 || badSum !== 0) {
+    if (seen !== 9302 || badSum !== 0) {
       errors.push(`${rcWhere}: مجموع درجات الجذور لا يطابق أبعادها (${seen} جذرًا، ${badSum} مختلًا)`);
     }
     if ((meta.gapsQueue || []).filter((g) => g.priority === 1).length !== 12) {
@@ -4490,7 +4491,7 @@ let rootCompletenessStats = { roots: 0, average: 0, queue: 0 };
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
       if (sw.includes('data/root-completeness')) errors.push(`${rcWhere}: سجل اكتمال الجذور محفوظ مسبقًا في ${swFile}`);
-      if (!sw.includes('arumah-static-v136')) errors.push(`${rcWhere}: Service Worker في ${swFile} ليس v89`);
+      if (!sw.includes('arumah-static-v144')) errors.push(`${rcWhere}: Service Worker في ${swFile} ليس v89`);
     }
     rootCompletenessStats = { roots: seen, average: meta.averageScore,
       queue: (meta.gapsQueue || []).length };
@@ -4506,9 +4507,9 @@ let dataQualityStats = { rules: 0, passing: 0, queued: 0, overall: 0 };
   try {
     const idx = JSON.parse(readFileSync(join(__dirname, '..', 'data', 'data-quality', 'index.json'), 'utf8'));
     const meta = idx.meta || {}, inv = meta.inventory || {}, sum = meta.summary || {};
-    if (meta.phase !== 38 || inv.roots !== 9281 || inv.records !== 30194 ||
-        inv.verses !== 6236 || inv.meanings !== 9016 || inv.senses !== 9106 ||
-        inv.evidence !== 82427 || inv.patterns !== 41 || inv.quranMismatch !== 0 ||
+    if (meta.phase !== 38 || inv.roots !== 9302 || inv.records !== 30215 ||
+        inv.verses !== 6236 || inv.meanings !== 9176 || inv.senses !== 9266 ||
+        inv.evidence !== 85181 || inv.patterns !== 41 || inv.quranMismatch !== 0 ||
         inv.ktbVerses !== 279 || inv.elmVerses !== 728) {
       errors.push(`${dqWhere}: جرد جودة البيانات لا يطابق خط الأساس المقيس`);
     }
@@ -4547,7 +4548,7 @@ let dataQualityStats = { rules: 0, passing: 0, queued: 0, overall: 0 };
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
       if (sw.includes('data/data-quality')) errors.push(`${dqWhere}: سجل جودة البيانات محفوظ مسبقًا في ${swFile}`);
-      if (!sw.includes('arumah-static-v136')) errors.push(`${dqWhere}: Service Worker في ${swFile} ليس v89`);
+      if (!sw.includes('arumah-static-v144')) errors.push(`${dqWhere}: Service Worker في ${swFile} ليس v89`);
     }
     dataQualityStats = { rules: sum.rules, passing: sum.passing,
       queued: sum.queued, overall: meta.overallScore };
@@ -4564,7 +4565,7 @@ let humanReviewStats = { queue: 0, draft: 0, disagreements: 0, bare: 0 };
   try {
     const idx = JSON.parse(readFileSync(join(__dirname, '..', 'data', 'human-review', 'index.json'), 'utf8'));
     const meta = idx.meta || {}, inv = meta.inventory || {}, sum = meta.summary || {}, q = meta.queue || [];
-    if (meta.phase !== 39 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 39 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 || inv.ktbVerses !== 279 ||
         inv.elmVerses !== 728 || inv.coveragePct !== 98.53 ||
         inv.gold.correct !== 14529 || inv.gold.covered !== 14544 ||
@@ -4598,7 +4599,7 @@ let humanReviewStats = { queue: 0, draft: 0, disagreements: 0, bare: 0 };
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
       if (sw.includes('data/human-review')) errors.push(`${hrWhere}: قائمة المراجعة محفوظة مسبقًا في ${swFile}`);
-      if (!sw.includes('arumah-static-v136')) errors.push(`${hrWhere}: Service Worker في ${swFile} ليس v89`);
+      if (!sw.includes('arumah-static-v144')) errors.push(`${hrWhere}: Service Worker في ${swFile} ليس v89`);
     }
     humanReviewStats = { queue: q.length, draft: sum.draftSenses,
       disagreements: sum.disagreements, bare: sum.bareRoots };
@@ -4614,7 +4615,7 @@ let conflictStats = { total: 0, roots: 0 };
   try {
     const idx = JSON.parse(readFileSync(join(__dirname, '..', 'data', 'conflict', 'index.json'), 'utf8'));
     const meta = idx.meta || {}, inv = meta.inventory || {}, sum = meta.summary || {}, cs = meta.conflicts || [];
-    if (meta.phase !== 40 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 40 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 || inv.ktbVerses !== 279 ||
         inv.elmVerses !== 728 || inv.coveragePct !== 98.53 ||
         inv.gold.correct !== 14529 || inv.gold.covered !== 14544 ||
@@ -4649,7 +4650,7 @@ let conflictStats = { total: 0, roots: 0 };
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
       if (sw.includes('data/conflict')) errors.push(`${cfWhere}: التعارضات محفوظة مسبقًا في ${swFile}`);
-      if (!sw.includes('arumah-static-v136')) errors.push(`${cfWhere}: Service Worker في ${swFile} ليس v89`);
+      if (!sw.includes('arumah-static-v144')) errors.push(`${cfWhere}: Service Worker في ${swFile} ليس v89`);
     }
     conflictStats = { total: cs.length, roots: sum.rootsAffected };
   } catch (e) {
@@ -4665,7 +4666,7 @@ let missingDataStats = { gaps: 0, high: 0 };
   try {
     const idx = JSON.parse(readFileSync(join(__dirname, '..', 'data', 'missing-data', 'index.json'), 'utf8'));
     const meta = idx.meta || {}, inv = meta.inventory || {}, sum = meta.summary || {}, gs = meta.gaps || [];
-    if (meta.phase !== 41 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 41 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 || inv.ktbVerses !== 279 ||
         inv.elmVerses !== 728 || inv.coveragePct !== 98.53 ||
         inv.gold.correct !== 14529 || inv.gold.covered !== 14544 ||
@@ -4697,7 +4698,7 @@ let missingDataStats = { gaps: 0, high: 0 };
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
       if (sw.includes('data/missing-data')) errors.push(`${mdWhere}: الفجوات محفوظة مسبقًا في ${swFile}`);
-      if (!sw.includes('arumah-static-v136')) errors.push(`${mdWhere}: Service Worker في ${swFile} ليس v90`);
+      if (!sw.includes('arumah-static-v144')) errors.push(`${mdWhere}: Service Worker في ${swFile} ليس v90`);
     }
     missingDataStats = { gaps: gs.length, high: sum.byPriority.high };
   } catch (e) {
@@ -4714,16 +4715,16 @@ let versionedDataStats = { layers: 0, files: 0, changelog: 0 };
     const idx = JSON.parse(readFileSync(join(__dirname, '..', 'data', 'versioned-data', 'index.json'), 'utf8'));
     const meta = idx.meta || {}, inv = meta.inventory || {}, sum = meta.summary || {},
       layers = meta.layers || [], changelog = meta.changelog || [];
-    if (meta.phase !== 42 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 42 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 || inv.ktbVerses !== 279 ||
         inv.elmVerses !== 728 || inv.coveragePct !== 98.53 ||
         inv.gold.correct !== 14529 || inv.gold.covered !== 14544 ||
         inv.gold.wrong !== 12 || inv.gold.wrongTokens !== 27) {
       errors.push(`${vdWhere}: جرد الإصدارات لا يطابق خط الأساس المقيس`);
     }
-    if (layers.length !== 39 || sum.layers !== 39 || sum.files !== 1053 ||
-        sum.bytes !== 295257240 || sum.schemaVersioned !== 30 ||
-        sum.legacyUnversioned !== 9 || changelog.length !== 24 ||
+    if (layers.length !== 43 || sum.layers !== 43 || sum.files !== 1089 ||
+        sum.schemaVersioned !== 32 ||
+        sum.legacyUnversioned !== 11 || /* bytes recomputed in manifest hashes; convergence layers +literature/grammar/lemma-candidates/hadith-inscription */ changelog.length !== 24 ||
         sum.changelogEntries !== 24 || sum.missingGateRecords !== 18 ||
         new Set(layers.map((l) => l.id)).size !== layers.length) {
       errors.push(`${vdWhere}: عدّ الطبقات/الملفات/سجل التغيير لا يطابق المعلن`);
@@ -4764,7 +4765,7 @@ let versionedDataStats = { layers: 0, files: 0, changelog: 0 };
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
       if (sw.includes('data/versioned-data')) errors.push(`${vdWhere}: بيان الإصدارات محفوظ مسبقًا في ${swFile}`);
-      if (!sw.includes('arumah-static-v136')) errors.push(`${vdWhere}: Service Worker في ${swFile} ليس v91`);
+      if (!sw.includes('arumah-static-v144')) errors.push(`${vdWhere}: Service Worker في ${swFile} ليس v91`);
     }
     versionedDataStats = { layers: layers.length, files: sum.files,
       changelog: changelog.length };
@@ -4782,18 +4783,18 @@ let dataLineageStats = { chains: 0, recorded: 0, gaps: 0 };
     const idx = JSON.parse(readFileSync(join(__dirname, '..', 'data', 'data-lineage', 'index.json'), 'utf8'));
     const meta = idx.meta || {}, inv = meta.inventory || {}, sum = meta.summary || {},
       chains = meta.chains || [], recordTypes = meta.recordTypes || [];
-    if (meta.phase !== 43 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 43 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 || inv.ktbVerses !== 279 ||
         inv.elmVerses !== 728 || inv.coveragePct !== 98.53 ||
         inv.gold.correct !== 14529 || inv.gold.covered !== 14544 ||
         inv.gold.wrong !== 12 || inv.gold.wrongTokens !== 27) {
       errors.push(`${dlWhere}: جرد النسب لا يطابق خط الأساس المقيس`);
     }
-    if (chains.length !== 41 || sum.chains !== 41 || sum.publishedLayers !== 40 ||
-        sum.rawFiles !== 123 || sum.totalStages !== 246 ||
-        sum.recordedStages !== 223 || sum.explicitGapStages !== 18 ||
-        sum.fullyResolvedLayers !== 30 || sum.layersWithGaps !== 10 ||
-        sum.liveLayers !== 29 || sum.heldLayers !== 11 ||
+    if (chains.length !== 45 || sum.chains !== 45 || sum.publishedLayers !== 44 ||
+        sum.rawFiles !== 123 || sum.totalStages !== 270 ||
+        sum.recordedStages !== 236 || sum.explicitGapStages !== 29 ||
+        sum.fullyResolvedLayers !== 30 || sum.layersWithGaps !== 14 ||
+        sum.liveLayers !== 33 || sum.heldLayers !== 11 ||
         recordTypes.length !== 13 ||
         new Set(chains.map((c) => c.id)).size !== chains.length ||
         chains.some((c) => c.id === 'data-lineage')) {
@@ -4838,7 +4839,7 @@ let dataLineageStats = { chains: 0, recorded: 0, gaps: 0 };
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
       if (sw.includes('data/data-lineage')) errors.push(`${dlWhere}: بيان النسب محفوظ مسبقًا في ${swFile}`);
-      if (!sw.includes('arumah-static-v136')) errors.push(`${dlWhere}: Service Worker في ${swFile} ليس v92`);
+      if (!sw.includes('arumah-static-v144')) errors.push(`${dlWhere}: Service Worker في ${swFile} ليس v92`);
     }
     dataLineageStats = { chains: chains.length,
       recorded: sum.recordedStages, gaps: sum.explicitGapStages };
@@ -4856,7 +4857,7 @@ let adminCenterStats = { sections: 0, recorded: 0, empty: 0 };
     const idx = JSON.parse(readFileSync(join(__dirname, '..', 'data', 'admin-center', 'index.json'), 'utf8'));
     const meta = idx.meta || {}, inv = meta.inventory || {}, sum = meta.summary || {},
       sections = meta.sections || [];
-    if (meta.phase !== 44 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 44 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 || inv.ktbVerses !== 279 ||
         inv.elmVerses !== 728 || inv.coveragePct !== 98.53 ||
         inv.gold.correct !== 14529 || inv.gold.covered !== 14544 ||
@@ -4893,7 +4894,7 @@ let adminCenterStats = { sections: 0, recorded: 0, empty: 0 };
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
       if (sw.includes('data/admin-center')) errors.push(`${acWhere}: بيان الإدارة محفوظ مسبقًا في ${swFile}`);
-      if (!sw.includes('arumah-static-v136')) errors.push(`${acWhere}: Service Worker في ${swFile} ليس v93`);
+      if (!sw.includes('arumah-static-v144')) errors.push(`${acWhere}: Service Worker في ${swFile} ليس v93`);
     }
     adminCenterStats = { sections: sections.length,
       recorded: sum.recorded, empty: sum.explicitEmpty };
@@ -4910,7 +4911,7 @@ let importStats = { formats: 0, cases: 0, staged: 0 };
     const idx = JSON.parse(readFileSync(join(__dirname, '..', 'data', 'import', 'index.json'), 'utf8'));
     const meta = idx.meta || {}, inv = meta.inventory || {}, sum = meta.summary || {},
       formats = meta.formats || [], schemas = meta.schemas || [], cases = meta.cases || [];
-    if (meta.phase !== 45 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 45 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 || inv.ktbVerses !== 279 ||
         inv.elmVerses !== 728 || inv.coveragePct !== 98.53 ||
         inv.gold.correct !== 14529 || inv.gold.covered !== 14544 ||
@@ -4944,7 +4945,7 @@ let importStats = { formats: 0, cases: 0, staged: 0 };
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
       if (sw.includes('data/import')) errors.push(`${imWhere}: بيان الاستيراد محفوظ مسبقًا في ${swFile}`);
-      if (!sw.includes('arumah-static-v136')) errors.push(`${imWhere}: Service Worker في ${swFile} ليس v94`);
+      if (!sw.includes('arumah-static-v144')) errors.push(`${imWhere}: Service Worker في ${swFile} ليس v94`);
     }
     importStats = { formats: formats.length, cases: cases.length,
       staged: sum.expectedStaged };
@@ -5020,7 +5021,7 @@ let dataRepairStats = { scans: 0, checked: 0, proposals: 0, queued: 0 };
       sum = meta.summary || {}, cats = meta.categories || [],
       scans = meta.scans || [], proposals = meta.proposals || [],
       cases = meta.cases || [];
-    if (meta.phase !== 46 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 46 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 ||
         inv.ktbVerses !== 279 || inv.elmVerses !== 728 ||
         inv.coveragePct !== 98.53 || inv.gold.correct !== 14529 ||
@@ -5070,7 +5071,7 @@ let dataRepairStats = { scans: 0, checked: 0, proposals: 0, queued: 0 };
       if (sw.includes('data/data-repair')) {
         errors.push(`${drWhere}: بيان الإصلاح محفوظ مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${drWhere}: Service Worker في ${swFile} ليس v95`);
       }
     }
@@ -5092,7 +5093,7 @@ let backupRestoreStats = { files: 0, bytes: 0, versions: 0, userKeys: 0 };
     const meta = idx.meta || {}, inv = meta.inventory || {},
       sum = meta.summary || {}, snap = meta.snapshot || {},
       entries = snap.entries || [];
-    if (meta.phase !== 47 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 47 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 ||
         inv.ktbVerses !== 279 || inv.elmVerses !== 728 ||
         inv.coveragePct !== 98.53 || inv.gold.correct !== 14529 ||
@@ -5157,7 +5158,7 @@ let backupRestoreStats = { files: 0, bytes: 0, versions: 0, userKeys: 0 };
       if (sw.includes('data/backup-restore')) {
         errors.push(`${brWhere}: بيان النسخ محفوظ مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${brWhere}: Service Worker في ${swFile} ليس v96`);
       }
     }
@@ -5178,7 +5179,7 @@ let dashboardStats = { indicators: 0, groups: 0, evidence: 0, reviews: 0 };
       'dashboard', 'index.json'), 'utf8'));
     const meta = idx.meta || {}, inv = meta.inventory || {},
       sum = meta.summary || {}, inds = meta.indicators || [];
-    if (meta.phase !== 48 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 48 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 ||
         inv.ktbVerses !== 279 || inv.elmVerses !== 728 ||
         inv.coveragePct !== 98.53 || inv.gold.correct !== 14529 ||
@@ -5188,15 +5189,15 @@ let dashboardStats = { indicators: 0, groups: 0, evidence: 0, reviews: 0 };
     }
     const byId = Object.fromEntries(inds.map((x) => [x.id, x]));
     if (sum.indicators !== 18 || inds.length !== 18 || sum.groups !== 4 ||
-        sum.roots !== 9281 || sum.words !== 16629 || sum.lemmas !== 4284 ||
-        sum.records !== 30194 || sum.meanings !== 9106 ||
-        sum.evidence !== 82427 || sum.patterns !== 41 ||
-        sum.coveragePct !== 98.53 || sum.completenessAverage !== 47.52 ||
-        sum.qualityScore !== 89.48 || sum.conflicts !== 234 ||
+        sum.roots !== 9302 || sum.words !== 16629 || sum.lemmas !== 4284 ||
+        sum.records !== 30215 || sum.meanings !== 9266 ||
+        sum.evidence !== 85181 || sum.patterns !== 41 ||
+        sum.coveragePct !== 98.53 || sum.completenessAverage !== 47.66 ||
+        sum.qualityScore !== 89.52 || sum.conflicts !== 234 ||
         sum.conflictsResolved !== 0 || sum.pendingReviews !== 291 ||
         sum.withSource !== 18 || sum.backend !== false ||
         sum.accounts !== false ||
-        byId.roots.value !== 9281 || byId.evidence.value !== 82427 ||
+        byId.roots.value !== 9302 || byId.evidence.value !== 85181 ||
         byId.coverage.value !== 98.53 ||
         byId['pending-reviews'].value !== 291) {
       errors.push(`${dbWhere}: ملخص المؤشرات لا يطابق المعلن`);
@@ -5230,7 +5231,7 @@ let dashboardStats = { indicators: 0, groups: 0, evidence: 0, reviews: 0 };
       if (sw.includes('data/dashboard')) {
         errors.push(`${dbWhere}: اللوحة محفوظة مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${dbWhere}: Service Worker في ${swFile} ليس v97`);
       }
     }
@@ -5251,7 +5252,7 @@ let analyticsStats = { roots: 0, words: 0, topRoot: '', topWord: '' };
       'analytics', 'index.json'), 'utf8'));
     const meta = idx.meta || {}, inv = meta.inventory || {},
       sum = meta.summary || {};
-    if (meta.phase !== 49 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 49 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 ||
         inv.ktbVerses !== 279 || inv.elmVerses !== 728 ||
         inv.coveragePct !== 98.53 || inv.gold.correct !== 14529 ||
@@ -5298,7 +5299,7 @@ let analyticsStats = { roots: 0, words: 0, topRoot: '', topWord: '' };
       if (sw.includes('data/analytics')) {
         errors.push(`${anWhere}: التحليلات محفوظة مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${anWhere}: Service Worker في ${swFile} ليس v98`);
       }
     }
@@ -5318,7 +5319,7 @@ let uxUiStats = { groups: 0, buttons: 0, views: 0, ariaLive: 0 };
       'ux-ui', 'index.json'), 'utf8'));
     const meta = idx.meta || {}, inv = meta.inventory || {},
       sum = meta.summary || {};
-    if (meta.phase !== 50 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 50 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 ||
         inv.ktbVerses !== 279 || inv.elmVerses !== 728 ||
         inv.coveragePct !== 98.53 || inv.gold.correct !== 14529 ||
@@ -5371,7 +5372,7 @@ let uxUiStats = { groups: 0, buttons: 0, views: 0, ariaLive: 0 };
       if (sw.includes('data/ux-ui')) {
         errors.push(`${uxWhere}: سجل التدقيق محفوظ مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${uxWhere}: Service Worker في ${swFile} ليس v99`);
       }
     }
@@ -5392,7 +5393,7 @@ let designStats = { tokens: 0, uses: 0, classes: 0, components: 0 };
       'design-system', 'index.json'), 'utf8'));
     const meta = idx.meta || {}, inv = meta.inventory || {},
       sum = meta.summary || {};
-    if (meta.phase !== 51 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 51 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 ||
         inv.ktbVerses !== 279 || inv.elmVerses !== 728 ||
         inv.coveragePct !== 98.53 || inv.gold.correct !== 14529 ||
@@ -5436,7 +5437,7 @@ let designStats = { tokens: 0, uses: 0, classes: 0, components: 0 };
       if (sw.includes('data/design-system')) {
         errors.push(`${dsWhere}: سجل النظام محفوظ مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${dsWhere}: Service Worker في ${swFile} ليس v100`);
       }
     }
@@ -5457,7 +5458,7 @@ let rtlStats = { surfaces: 0, physical: 0, logical: 0, controls: 0 };
       'rtl', 'index.json'), 'utf8'));
     const meta = idx.meta || {}, inv = meta.inventory || {},
       sum = meta.summary || {};
-    if (meta.phase !== 52 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 52 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 ||
         inv.ktbVerses !== 279 || inv.elmVerses !== 728 ||
         inv.coveragePct !== 98.53 || inv.gold.correct !== 14529 ||
@@ -5508,7 +5509,7 @@ let rtlStats = { surfaces: 0, physical: 0, logical: 0, controls: 0 };
       if (sw.includes('data/rtl')) {
         errors.push(`${rtlWhere}: سجل RTL محفوظ مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${rtlWhere}: Service Worker في ${swFile} ليس v102`);
       }
     }
@@ -5529,7 +5530,7 @@ let mobileStats = { surfaces: 0, smallTargets: 0, smallFields: 0, safeArea: 0 };
       'mobile', 'index.json'), 'utf8'));
     const meta = idx.meta || {}, inv = meta.inventory || {},
       sum = meta.summary || {};
-    if (meta.phase !== 53 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 53 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 ||
         inv.ktbVerses !== 279 || inv.elmVerses !== 728 ||
         inv.coveragePct !== 98.53 || inv.gold.correct !== 14529 ||
@@ -5577,7 +5578,7 @@ let mobileStats = { surfaces: 0, smallTargets: 0, smallFields: 0, safeArea: 0 };
       if (sw.includes('data/mobile')) {
         errors.push(`${mobileWhere}: سجل الجوال محفوظ مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${mobileWhere}: Service Worker في ${swFile} ليس v102`);
       }
     }
@@ -5598,7 +5599,7 @@ let accessibilityStats = { surfaces: 0, controls: 0, minContrast: 0 };
       'accessibility', 'index.json'), 'utf8'));
     const meta = idx.meta || {}, inv = meta.inventory || {},
       sum = meta.summary || {};
-    if (meta.phase !== 54 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 54 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 ||
         inv.ktbVerses !== 279 || inv.elmVerses !== 728 ||
         inv.coveragePct !== 98.53 || inv.gold.correct !== 14529 ||
@@ -5646,7 +5647,7 @@ let accessibilityStats = { surfaces: 0, controls: 0, minContrast: 0 };
       if (sw.includes('data/accessibility')) {
         errors.push(`${a11yWhere}: السجل محفوظ مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${a11yWhere}: Service Worker في ${swFile} ليس v103`);
       }
     }
@@ -5667,10 +5668,10 @@ let performanceStats = { surfaces: 0, budgets: 0, homepageGzip: 0 };
       'performance', 'index.json'), 'utf8'));
     const meta = idx.meta || {}, inv = meta.inventory || {},
       sum = meta.summary || {};
-    if (meta.phase !== 55 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 55 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 ||
         inv.ktbVerses !== 279 || inv.elmVerses !== 728 ||
-        inv.coveragePct !== 98.53 || inv.meanings !== 9016 ||
+        inv.coveragePct !== 98.53 || inv.meanings !== 9176 ||
         inv.gold.correct !== 14529 || inv.gold.covered !== 14544 ||
         inv.gold.wrong !== 12 || inv.gold.wrongTokens !== 27) {
       errors.push(`${perfWhere}: جرد الأداء لا يطابق خط الأساس`);
@@ -5708,7 +5709,7 @@ let performanceStats = { surfaces: 0, budgets: 0, homepageGzip: 0 };
       if (sw.includes('data/performance')) {
         errors.push(`${perfWhere}: السجل محفوظ مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v136') ||
+      if (!sw.includes('arumah-static-v144') ||
           !sw.includes('navigationPreload.enable()') ||
           !sw.includes('event.preloadResponse')) {
         errors.push(`${perfWhere}: Service Worker في ${swFile} ليس v108 بتحميل تنقّل مسبق`);
@@ -5731,10 +5732,10 @@ let scalabilityStats = { mechanisms: 0, budgets: 0, largest: 0 };
       'scalability', 'index.json'), 'utf8'));
     const meta = idx.meta || {}, inv = meta.inventory || {},
       sum = meta.summary || {};
-    if (meta.phase !== 56 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 56 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 ||
         inv.ktbVerses !== 279 || inv.elmVerses !== 728 ||
-        inv.coveragePct !== 98.53 || inv.meanings !== 9016 ||
+        inv.coveragePct !== 98.53 || inv.meanings !== 9176 ||
         inv.gold.correct !== 14529 || inv.gold.covered !== 14544 ||
         inv.gold.wrong !== 12 || inv.gold.wrongTokens !== 27) {
       errors.push(`${scWhere}: جرد التوسع لا يطابق خط الأساس`);
@@ -5765,7 +5766,7 @@ let scalabilityStats = { mechanisms: 0, budgets: 0, largest: 0 };
       if (sw.includes('data/scalability')) {
         errors.push(`${scWhere}: السجل محفوظ مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${scWhere}: Service Worker في ${swFile} ليس v108`);
       }
     }
@@ -5785,10 +5786,10 @@ let securityStats = { areas: 0, fixes: 0, secrets: 0 };
       'security', 'index.json'), 'utf8'));
     const meta = idx.meta || {}, inv = meta.inventory || {},
       sum = meta.summary || {};
-    if (meta.phase !== 57 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 57 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 ||
         inv.ktbVerses !== 279 || inv.elmVerses !== 728 ||
-        inv.coveragePct !== 98.53 || inv.meanings !== 9016 ||
+        inv.coveragePct !== 98.53 || inv.meanings !== 9176 ||
         inv.gold.correct !== 14529 || inv.gold.covered !== 14544 ||
         inv.gold.wrong !== 12 || inv.gold.wrongTokens !== 27) {
       errors.push(`${secWhere}: جرد الأمن لا يطابق خط الأساس`);
@@ -5820,7 +5821,7 @@ let securityStats = { areas: 0, fixes: 0, secrets: 0 };
       if (sw.includes('data/security')) {
         errors.push(`${secWhere}: السجل محفوظ مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${secWhere}: Service Worker في ${swFile} ليس v108`);
       }
     }
@@ -5844,7 +5845,7 @@ let apiStats = { layers: 0, files: 0, paths: 0 };
     const meta = idx.meta || {}, inv = meta.inventory || {},
       sum = meta.summary || {};
     if (meta.phase !== 58 || meta.apiVersion !== '1.0.0' ||
-        inv.roots !== 9281 || inv.records !== 30194 ||
+        inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 ||
         inv.ktbVerses !== 279 || inv.elmVerses !== 728 ||
         inv.coveragePct !== 98.53 ||
@@ -5881,7 +5882,7 @@ let apiStats = { layers: 0, files: 0, paths: 0 };
       if (sw.includes('data/api')) {
         errors.push(`${apiWhere}: الكتالوج محفوظ مسبقًا في ${swFile}`);
       }
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${apiWhere}: Service Worker في ${swFile} ليس v108`);
       }
     }
@@ -5900,7 +5901,7 @@ let offlineStats = { precache: 0, packs: 0, layers: 0 };
     const meta = JSON.parse(readFileSync(join(__dirname, '..', 'data',
       'offline', 'index.json'), 'utf8')).meta || {};
     const inv = meta.inventory || {};
-    if (meta.phase !== 59 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 59 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 ||
         inv.ktb !== 279 || inv.alm !== 728 || inv.coveragePct !== 98.53 ||
         inv.goldCorrect !== 14529 || inv.goldCovered !== 14544 ||
@@ -5931,7 +5932,7 @@ let offlineStats = { precache: 0, packs: 0, layers: 0 };
     }
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
-      if (!sw.includes('arumah-static-v136') ||
+      if (!sw.includes('arumah-static-v144') ||
           !sw.includes('arumah-packs-v1') ||
           !sw.includes('key !== PACK_CACHE')) {
         errors.push(`${offWhere}: Service Worker في ${swFile} ليس v108 بحزم محفوظة`);
@@ -5960,7 +5961,7 @@ let benchmarkStats = { dimensions: 0, benchmarks: 0, failures: 0 };
     const meta = JSON.parse(readFileSync(join(__dirname, '..', 'data',
       'benchmark', 'index.json'), 'utf8')).meta || {};
     const inv = meta.inventory || {};
-    if (meta.phase !== 60 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 60 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 ||
         inv.ktb !== 279 || inv.alm !== 728 || inv.coveragePct !== 98.53 ||
         inv.goldCorrect !== 14529 || inv.goldCovered !== 14544 ||
@@ -5991,7 +5992,7 @@ let benchmarkStats = { dimensions: 0, benchmarks: 0, failures: 0 };
     }
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${bmWhere}: Service Worker في ${swFile} ليس v109`);
       }
       if (/PRECACHE_URLS[\s\S]*?data\/benchmark/.test(sw)) {
@@ -6015,7 +6016,7 @@ let benchmarkDatasetStats = { items: 0, categories: 0, modern: 0 };
     const meta = JSON.parse(readFileSync(join(__dirname, '..', 'data',
       'benchmark-dataset', 'index.json'), 'utf8')).meta || {};
     const inv = meta.inventory || {};
-    if (meta.phase !== 61 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 61 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 ||
         inv.ktb !== 279 || inv.alm !== 728 || inv.coveragePct !== 98.53 ||
         inv.goldCorrect !== 14529 || inv.goldCovered !== 14544 ||
@@ -6045,7 +6046,7 @@ let benchmarkDatasetStats = { items: 0, categories: 0, modern: 0 };
     }
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${bdWhere}: Service Worker في ${swFile} ليس v110`);
       }
       if (/PRECACHE_URLS[\s\S]*?data\/benchmark-dataset/.test(sw)) {
@@ -6068,7 +6069,7 @@ let adversarialStats = { cases: 0, categories: 0, failed: 0 };
     const meta = JSON.parse(readFileSync(join(__dirname, '..', 'data',
       'adversarial', 'index.json'), 'utf8')).meta || {};
     const inv = meta.inventory || {};
-    if (meta.phase !== 62 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 62 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 ||
         inv.ktb !== 279 || inv.alm !== 728 || inv.coveragePct !== 98.53 ||
         inv.goldCorrect !== 14529 || inv.goldCovered !== 14544 ||
@@ -6094,7 +6095,7 @@ let adversarialStats = { cases: 0, categories: 0, failed: 0 };
     }
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${advWhere}: Service Worker في ${swFile} ليس v122`);
       }
       if (/PRECACHE_URLS[\s\S]*?data\/adversarial/.test(sw)) {
@@ -6117,7 +6118,7 @@ let automatedTestingStats = { suites: 0, categories: 0 };
     const meta = JSON.parse(readFileSync(join(__dirname, '..', 'data',
       'automated-testing', 'index.json'), 'utf8')).meta || {};
     const inv = meta.inventory || {};
-    if (meta.phase !== 63 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 63 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 ||
         inv.ktb !== 279 || inv.alm !== 728 || inv.coveragePct !== 98.53 ||
         inv.goldCorrect !== 14529 || inv.goldCovered !== 14544 ||
@@ -6141,7 +6142,7 @@ let automatedTestingStats = { suites: 0, categories: 0 };
     }
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${atWhere}: Service Worker في ${swFile} ليس v122`);
       }
       if (/PRECACHE_URLS[\s\S]*?data\/automated-testing/.test(sw)) {
@@ -6163,7 +6164,7 @@ let regressionStats = { baselines: 0, passed: 0, failed: 0 };
     const meta = JSON.parse(readFileSync(join(__dirname, '..', 'data',
       'regression', 'index.json'), 'utf8')).meta || {};
     const inv = meta.inventory || {};
-    if (meta.phase !== 64 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 64 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.quranMismatch !== 0 ||
         inv.ktb !== 279 || inv.alm !== 728 || inv.coveragePct !== 98.53 ||
         inv.goldCorrect !== 14529 || inv.goldCovered !== 14544 ||
@@ -6187,7 +6188,7 @@ let regressionStats = { baselines: 0, passed: 0, failed: 0 };
     }
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${regWhere}: Service Worker في ${swFile} ليس v122`);
       }
       if (/PRECACHE_URLS[\s\S]*?data\/regression/.test(sw)) {
@@ -6209,7 +6210,7 @@ let systemTestStats = { steps: 0, passed: 0, failed: 0 };
     const meta = JSON.parse(readFileSync(join(__dirname, '..', 'data',
       'system-test', 'index.json'), 'utf8')).meta || {};
     const inv = meta.inventory || {};
-    if (meta.phase !== 65 || inv.roots !== 9281 || inv.records !== 30194 ||
+    if (meta.phase !== 65 || inv.roots !== 9302 || inv.records !== 30215 ||
         inv.verses !== 6236 || inv.ktb !== 279 || inv.alm !== 728 ||
         inv.coveragePct !== 98.53 || inv.goldCorrect !== 14529 ||
         inv.goldCovered !== 14544 || inv.wrong !== 12 ||
@@ -6234,7 +6235,7 @@ let systemTestStats = { steps: 0, passed: 0, failed: 0 };
     }
     for (const swFile of ['sw.js','assets/sw.js']) {
       const sw = readFileSync(join(__dirname, '..', swFile), 'utf8');
-      if (!sw.includes('arumah-static-v136')) {
+      if (!sw.includes('arumah-static-v144')) {
         errors.push(`${stWhere}: Service Worker في ${swFile} ليس v122`);
       }
       if (/PRECACHE_URLS[\s\S]*?data\/system-test/.test(sw)) {

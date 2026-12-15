@@ -220,10 +220,10 @@ for (const f of lexFiles) {
     if (!meaningsRoots.has(e.root) && !verifiedRoots.has(e.root)) displayed++;
   }
 }
-eq(totalRoots, 9269, 'عدد الجذور ذات المعاجم');
-eq(passing, 4265, 'عدد الجذور التي يجتاز أول مقتبس عربي فيها القاعدة');
-eq(displayed, 127, 'عدد الجذور التي يُعرض لها معنى مقتبس (أساسي بلا معنى محرَّر)');
-eq(cut, 177, 'عدد المعاني المقطوعة بـ«…»');
+eq(totalRoots, 9290, 'عدد الجذور ذات المعاجم');
+eq(passing, 4267, 'عدد الجذور التي يجتاز أول مقتبس عربي فيها القاعدة');
+eq(displayed, 68, 'عدد الجذور التي يُعرض لها معنى مقتبس (أساسي بلا معنى محرَّر)');
+eq(cut, 178, 'عدد المعاني المقطوعة بـ«…»');
 eq(substringFails, 0, 'كل معنى معروض جزء حرفي من مقتبسه (0 فشل)');
 eq(englishBookSelected, 0, 'لا معنى مُختار من المعجم الإنجليزي');
 
@@ -302,7 +302,7 @@ for (const [marker, label] of [
   check(html.includes(marker), 'ربط الواجهة: ' + label + ' مفقود (' + marker + ')');
 }
 for (const f of ['sw.js', 'assets/sw.js']) {
-  check(readFileSync(join(ROOT, f), 'utf8').includes('arumah-static-v136'), f + ' على v68 (Phase 19)');
+  check(readFileSync(join(ROOT, f), 'utf8').includes('arumah-static-v144'), f + ' على v68 (Phase 19)');
 }
 
 console.log(`test-quoted-meanings: ${checks} checks, ${failures} failures`);

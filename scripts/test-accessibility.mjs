@@ -15,7 +15,7 @@ check('held v80/v103',meta.publishState.liveVersion==='published-current'&&
  meta.publishState.localServiceWorker==='published-current'&&
  meta.publishState.held===false&&meta.publishState.syncEntries===217&&
  meta.publishState.githubHead==='7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
-check('inventory',meta.inventory.roots===9281&&meta.inventory.records===30194&&
+check('inventory',meta.inventory.roots===9302&&meta.inventory.records===30215&&
  meta.inventory.verses===6236&&meta.inventory.quranMismatch===0&&
  meta.inventory.ktbVerses===279&&meta.inventory.elmVerses===728&&
  meta.inventory.coveragePct===98.53&&meta.inventory.gold.correct===14529&&
@@ -32,7 +32,7 @@ check('semantic navs',count(/<nav\b/g,body)===3&&
  body.includes('<nav class="footer-links" aria-label="روابط التطبيق">')&&
  !body.includes('role="navigation"'));
 check('landmarks',count(/<main\b/g,body)===1&&count(/<footer\b/g,body)===1&&
- count(/role="search"/g,body)===1);
+ count(/role="search"/g,body)===2);
 check('headings',count(/<h1\b/g,body)===1&&count(/<h2\b/g,body)>=40&&
  count(/<h3\b/g,body)>=40);
 const ids=[...body.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
@@ -59,7 +59,7 @@ check('buttons named exact',buttons.length===meta.summary.buttons&&
 check('tabindex only -1',JSON.stringify(
  [...html.matchAll(/tabindex="(-?\d+)"/g)].map(m=>+m[1]))==='[-1]');
 check('aria counts',count(/aria-live=/g)===meta.summary.ariaLive&&
- count(/aria-label=/g)===120&&count(/aria-expanded=/g)===4&&
+ count(/aria-label=/g)===132&&count(/aria-expanded=/g)===4&&
  count(/setAttribute\('aria-label'/g)>=10);
 check('keyboard handlers',count(/addEventListener\('keydown'/g)>=5&&
  count(/Escape/g)>=5&&count(/\.focus\(\)/g)>=3);
@@ -126,7 +126,7 @@ check('registry not fetched',!html.includes('data/accessibility'));
 const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
 const swA=fs.readFileSync(path.join(root,'assets/sw.js'),'utf8');
 check('sw v103 lazy',[sw,swA].every(s=>
- s.includes('arumah-static-v136')&&!s.includes('data/accessibility')));
+ s.includes('arumah-static-v144')&&!s.includes('data/accessibility')));
 check('homepage bytes',meta.summary.homepageBytes+0===Buffer.byteLength(html) /* Phase 55 preload delta */);
 const quran=read('data/quran.json'),raw=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));

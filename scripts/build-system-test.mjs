@@ -39,7 +39,7 @@ const S=(n,id,label,pass,evidence)=>({n,id,label,pass:!!pass,evidence});
 const steps=[
  S(1,'open','فتح المنصة',
    html.includes('class="hero"')&&html.includes('id="searchInput"')&&
-   roots.length===9281,
+   roots.length===9302,
    'قسم hero وحقل بحث في الصفحة، و'+roots.length+' جذرًا في data/roots.json'),
  S(2,'search-root','البحث عن جذر',
    wordIndex['كتاب']==='ك-ت-ب'&&Object.keys(wordIndex).length===13988,
@@ -60,29 +60,29 @@ const steps=[
    patterns.canonicalPatterns+' وزنًا معتمدًا و'+patterns.matrixEntries+
    ' رابط جذر×وزن وعرض الأوزان'),
  S(7,'derivation','عرض الاشتقاق',
-   derivation.roots===9281&&derivation.rootsWithLemmas>0,
+   derivation.roots===9302&&derivation.rootsWithLemmas>0,
    'طبقة الاشتقاق: '+derivation.roots+' جذرًا، منها '+
    derivation.rootsWithLemmas+' بلمّات'),
  S(8,'meanings','عرض المعاني',
-   semantic.senses===9106&&Array.isArray(ktb.senses)&&ktb.senses.length>0,
+   semantic.senses===9266&&Array.isArray(ktb.senses)&&ktb.senses.length>0,
    semantic.senses+' معنى مفصلًا و'+semantic.cores+
    ' معنى محوريًا، ولجذر كتب '+ktb.senses.length+' معانٍ مسجلة'),
  S(9,'dictionaries','عرض المعاجم',
-   dictionary.books.length===9&&dictionary.entries===34799,
+   dictionary.books.length===9&&dictionary.entries===34884,
    dictionary.books.length+' كتب و'+dictionary.entries+' مدخلًا معجميًا'),
  S(10,'evidence','عرض الشواهد',
-   evidence.records===82427&&evidence.byType.quran===44056&&
+   evidence.records===85181&&evidence.byType.quran===44056&&
    evidence.byType.hadith===0,
    evidence.records+' شاهدًا: قرآني '+evidence.byType.quran+
    ' ومعجمي '+evidence.byType.dictionary+
-   ' وحديث/شعر/نثر/نقش صفر صريح'),
+   ' وحديث/نقش صفر صريح وشعر/نثر مسجلان'),
  S(11,'semantic-map','فتح الخريطة الدلالية',
-   html.includes('خريطة دلالية')&&semantic.senses===9106,
+   html.includes('خريطة دلالية')&&semantic.senses===9266,
    'الخريطة الدلالية في الواجهة على '+semantic.senses+' معنى و'+
    semantic.cores+' محورًا'),
  S(12,'knowledge-graph','فتح رسم المعرفة',
    html.includes('id="knowledgeGraphView"')&&
-   graph.inventory.totalNodes===137071,
+   graph.inventory.totalNodes===140166,
    'عرض رسم المعرفة: '+graph.inventory.totalNodes+' عقدة'),
  S(13,'save-root','حفظ جذر',
    workspace.features.some(f=>f.id==='saved'&&f.status==='supported')&&

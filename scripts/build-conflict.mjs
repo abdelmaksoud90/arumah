@@ -14,8 +14,8 @@ const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))if(rawMap.get(r)!==t)mismatch++;
 const inv=advanced.meta.inventory,gold=inv.gold;
 const ktb=(quran.byRoot['ك-ت-ب']||[]).length,elm=(quran.byRoot['ع-ل-م']||[]).length;
-if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||ktb!==279||elm!==728||
- inv.records!==30194||gold.correctDistinct!==14529||gold.coveredDistinct!==14544||
+if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||ktb!==279||elm!==728||
+ inv.records!==30215||gold.correctDistinct!==14529||gold.coveredDistinct!==14544||
  gold.wrongDistinct!==12||gold.wrongTokens!==27||inv.coveragePct!==98.53||
  comparison.disagreements!==234||review.summary.total!==291)
  throw new Error('baseline differs');
@@ -70,7 +70,7 @@ const meta={phase:40,name:'CONFLICT ENGINE',schemaVersion:1,builtAt:new Date().t
  reviewStatusLabels:{disputed:'متنازع — بلا حسم'},
  conflicts,summary:{total:conflicts.length,rootsAffected,byType:by('type'),
   bySeverity:by('severity'),resolved:0,unresolved:conflicts.length,missing:0},
- inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
+ inventory:{roots:9302,records:30215,verses:6236,quranMismatch:mismatch,
   ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,reviewQueue:291,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  limitations:['الاختلاف الظاهري قياس كلمات محتوى بطريقة معلنة، لا حكم تعارض علمي — يحتاج مراجعة بشرية.',

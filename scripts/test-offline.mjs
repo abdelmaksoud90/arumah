@@ -15,8 +15,8 @@ check('phase59',meta.phase===59&&meta.name.includes('Offline'));
 check('honest declaration',meta.declaration.includes('لا ادعاء')&&
  meta.sync.status==='none-declared'&&
  meta.conflict.status==='none-server-side-declared');
-check('inventory baseline',meta.inventory.roots===9281&&
- meta.inventory.verses===6236&&meta.inventory.records===30194&&
+check('inventory baseline',meta.inventory.roots===9302&&
+ meta.inventory.verses===6236&&meta.inventory.records===30215&&
  meta.inventory.coveragePct===98.53&&meta.inventory.goldCorrect===14529&&
  meta.inventory.goldCovered===14544&&meta.inventory.wrong===12&&
  meta.inventory.override===0&&meta.inventory.ktb===279&&
@@ -37,7 +37,7 @@ check('precache core only',block.includes('data/offline/index.json')&&
  !block.includes('data/evidence')&&!block.includes('data/lexicons')&&
  block.includes('data/roots.json')&&block.includes('data/word-index.json'));
 check('sw v108 both packs preserved',[sw,swA].every(s=>
- s.includes('arumah-static-v136')&&s.includes('arumah-packs-v1')&&
+ s.includes('arumah-static-v144')&&s.includes('arumah-packs-v1')&&
  s.includes('key !== PACK_CACHE')&&s.includes('skipWaiting')&&
  s.includes('clients.claim')&&s.includes('navigationPreload')));
 check('strategies declared',meta.runtime.strategies.length===4&&
@@ -95,6 +95,6 @@ check('controls in data',(()=>{const q=read('data/quran.json');
  const r=read('data/roots.json');
  return Object.keys(q.verses).length===6236&&
   q.byRoot['ك-ت-ب'].length===279&&q.byRoot['ع-ل-م'].length===728&&
-  r.length===9281;})());
+  r.length===9302;})());
 console.log(`test-offline: ${passed}/${total}`);
 if(passed!==total)process.exit(1);

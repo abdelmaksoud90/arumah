@@ -14,8 +14,8 @@ const roots=read('data/roots.json'),quran=read('data/quran.json'),
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))if(rawMap.get(r)!==t)mismatch++;
 const ktb=(quran.byRoot['ك-ت-ب']||[]).length,elm=(quran.byRoot['ع-ل-م']||[]).length;
-if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
- ktb!==279||elm!==728||missing.inventory.records!==30194||
+if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
+ ktb!==279||elm!==728||missing.inventory.records!==30215||
  missing.inventory.gold.correct!==14529||missing.inventory.gold.covered!==14544||
  missing.inventory.gold.wrong!==12||missing.inventory.gold.wrongTokens!==27||
  missing.inventory.coveragePct!==98.53)throw new Error('baseline differs');
@@ -35,7 +35,7 @@ const LABELS={
  'research-workspace':'مساحة البحث','root-completeness':'اكتمال الجذور',
  'root-finder':'باحث الجذور','roots.json':'الجذور',semantic:'الدلالة',
  'sentence-analyzer':'محلل الجمل',syntax:'النحو',verification:'التحقق',
- 'weights.json':'أوزان المشتقات','word-finder':'باحث الكلمات',
+ 'weights.json':'أوزان المشتقات','word-finder':'باحث الكلمات',literature:'الشعر والنثر',grammar:'النحو والصرف','lemma-candidates':'مرشحات اللمّات','hadith-inscription.json':'الحديث والنقوش',
  'word-index.json':'فهرس الكلمات','zero-result':'صفر النتائج'};
 const DATASET_VERSION='arumah-data-phase42-2026-12-14';
 function walk(abs,rel,out){for(const e of fs.readdirSync(abs,{withFileTypes:true})
@@ -65,6 +65,7 @@ function countsFor(name,meta){
  if(name==='lexicons')counts.roots=Object.keys(read('data/lexicons/index.json').roots||{}).length;
  if(name==='derivatives')counts.roots=Object.keys(read('data/derivatives/index.json').roots||{}).length;
  if(name==='patterns.json')counts.patterns=read('data/patterns.json').patterns.length;
+ if(name==='hadith-inscription.json'){const h=read('data/hadith-inscription.json');counts.hadith=h.hadith.length;counts.inscriptions=h.inscriptions.length;}
  return counts;}
 const dataDir=path.join(root,'data');
 const layers=[];
@@ -148,9 +149,9 @@ const meta={phase:42,name:'VERSIONED DATA',schemaVersion:1,
   changelogEntries:changelog.length,
   missingGateRecords:missingGateRecords.length,
   excluded:['data/raw','data/versioned-data']},
- inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9016,senses:9106,
-  evidence:82427,patterns:41,
+ inventory:{roots:9302,records:30215,verses:6236,quranMismatch:mismatch,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9176,senses:9266,
+  evidence:85181,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  layers,changelog,missingGateRecords,
  currentChange:{id:'phase-42',phase:42,name:'VERSIONED DATA',

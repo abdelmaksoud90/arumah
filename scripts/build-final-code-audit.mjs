@@ -27,7 +27,13 @@ const dupNames=Object.entries(nameCounts).filter(([,c])=>c>1)
 const scriptFiles=fs.readdirSync(path.join(root,'scripts')).sort();
 const allText=html+scriptFiles.map(f=>
  fs.readFileSync(path.join(root,'scripts',f),'utf8')).join('\n');
+/* IIFE مسماة مثل (function closeGapsInit(){...})() تنفّذ ذاتيًا
+   فاسمها يظهر مرة واحدة وليست كودًا ميتًا (إصلاح ماسح 2026-12-15
+   بعد إزالة النسخة المكررة التي كانت تخفي هذا) */
+const iifeNames=new Set([...js.matchAll(/\(\s*function\s+([A-Za-z_$][\w$]*)\s*\(/g)]
+ .map(m=>m[1]));
 const unused=[...new Set(fnDefs)].filter(n=>{
+ if(iifeNames.has(n))return false;
  const re=new RegExp('\\b'+n.replace(/\$/g,'\\$')+'\\b','g');
  return (allText.match(re)||[]).length<=1;});
 function fnSpans(){const out=[];
@@ -114,7 +120,7 @@ const rows=[
   ' بايت)، بلا خادم ولا حسابات ولا eval؛ عنق الزجاجة المعلن منذ '+
   'Phase 56 هو الملف الواحد نفسه'),
  C('components','Components — المكونات',audit.views,
-  audit.views===64&&audit.navButtons===58,
+  audit.views===65&&audit.navButtons===59,
   audit.views+' عرضًا و'+audit.navButtons+' زر تنقل و'+audit.ids+
   ' معرّفًا، كل عرض كسول التحميل من طبقة JSON خاصة به وعرضه '+
   'بـtextContent؛ '+audit.addEventListener+' مستمع حدث'),
@@ -125,7 +131,7 @@ const rows=[
   ' كتلة catch و'+audit.throwStmts+' رمية خطأ معلنة؛ لا خدمة '+
   'خارجية ولا مفاتيح في الكود (Phase 57: أسرار صفر)'),
  C('database','Database layer — طبقة البيانات',audit.dataLayers,
-  audit.dataLayers===71,
+  audit.dataLayers===74,
   audit.dataLayers+' طبقة JSON ثابتة و'+audit.dataFiles+' ملفًا و'+
   audit.dataBytes+' بايت (عدا raw)؛ لا قاعدة بيانات ولا كتابة '+
   'خادمية، وبيانات المستخدم محلية على جهازه فقط'),
@@ -146,7 +152,7 @@ const rows=[
   audit.arrowFns+')؛ الأنواع ضمنية ومحروسة بالمدقق والأجنحة، '+
   'معلنة لا مُدّعاة كنظام أنواع'),
  C('tests','Tests — الاختبارات',audit.testSuites,
-  audit.testSuites===78,
+  audit.testSuites===79,
   audit.testSuites+' جناح اختبار ('+audit.testLines+
   ' سطرًا) بمشغّل موحّد واحد مع المدقق والتغطية الرسمية؛ '+
   'تعقيد مقيس: '+audit.functions+' دالة وسيطها '+
@@ -159,7 +165,7 @@ const meta={phase:68,name:'Final Code Audit',schemaVersion:1,
  declaration:'تدقيق كود نهائي مقيس من القرص ببنود الماستر الثمانية: معمارية ومكونات وخدمات وطبقة بيانات وواجهة بيانات وأدوات وأنواع واختبارات، مع كود ميت وتكرار وتعقيد ومعالجة أخطاء بالأرقام. لا عيب مثبت فالمطبق صفر، والتنظيف مرحلة 69. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.',
  publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'},
- inventory:{roots:roots.length,records:30194,
+ inventory:{roots:roots.length,records:30215,
   verses:Object.keys(quran.verses).length,
   ktb:quran.byRoot['ك-ت-ب'].length,alm:quran.byRoot['ع-ل-م'].length,
   coveragePct:coverage.analyzedDistinctPct,

@@ -107,7 +107,7 @@ check('الحديث فارغ صريح: صفر سجلات وصفر أحكام و�
   meta.hadith.records === 0 && meta.hadith.gradingRecords === 0 &&
   meta.hadith.authenticationRecords === 0 && evidence.byType.hadith === 0);
 check('شرائح «وفي الحديث» معدودة مستقلًا وموسومة مقتطفات لا توثيقًا',
-  slices === 3572 && hadithSlices === 1065 &&
+  slices === 3577 && hadithSlices === 1068 &&
   meta.hadith.dictionarySlicesTotal === slices &&
   meta.hadith.dictionarySlicesHadithMarker === hadithSlices &&
   meta.hadith.sliceLabel.includes('ليست توثيقًا مستقلًا') &&
@@ -134,7 +134,7 @@ check('بيانات التحقق كسولة: جلب واحد عند فتح ال�
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = readFileSync(join(ROOT, swFile), 'utf8');
   check('SW v71 وبلا حفظ مسبق للتحقق: ' + swFile,
-    sw.includes('arumah-static-v136') && !sw.includes('data/verification'));
+    sw.includes('arumah-static-v144') && !sw.includes('data/verification'));
 }
 
 console.log(`\ntest-verification: ${passed} passed, ${failed} failed`);

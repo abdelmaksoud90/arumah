@@ -9,9 +9,9 @@
 //    over Phase 17 entries, hash-linked to data/lexicons excerpts.
 //    Excerpts are best-4 Arabic books per root + English and may be
 //    truncated; absence here is never claimed as absence from a book.
-//  - Hadith / Poetry / Prose / Inscription: explicit empty corpora.
-//    No licensed documented source is on disk or approved in the
-//    source registry, so nothing is fetched or invented.
+//  - Poetry / Prose: pinned Arabic Wikisource literature layer
+//    (CC BY-SA 4.0 transcription; classical works public domain).
+//  - Hadith / Inscription: explicit empty corpora.
 // Lemma concordance is form-linked: Phase 9 records allocated token
 // counts per form→lemma link, but not exact token positions, so this
 // layer never claims a form location is a resolved lemma occurrence.
@@ -26,7 +26,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = join(ROOT, 'data');
 const OUT = join(DATA, 'corpus');
 const LETTERS = ['أ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','ي'];
-const EMPTY_CORPORA = ['hadith', 'poetry', 'prose', 'inscription'];
+const EMPTY_CORPORA = ['hadith', 'inscription'];
 const EMPTY_LABELS = {
   hadith: 'مدونة الحديث', poetry: 'مدونة الشعر',
   prose: 'مدونة النثر', inscription: 'مدونة النقوش',
@@ -69,10 +69,11 @@ const rawQuran = readJson(join(DATA, 'raw', 'quran-text-simple.json'));
 const wordIndex = readJson(join(DATA, 'word-index.json'));
 const dictIndex = readJson(join(DATA, 'dictionary', 'index.json'));
 const patternsData = readJson(join(DATA, 'patterns.json'));
+const literature = readJson(join(DATA, 'literature', 'index.json'));
 const BOOKS = dictIndex.meta.books;
 const bookById = new Map(BOOKS.map((b) => [b.id, b]));
 
-if (roots.length !== 9281) fail('roots count is not 9281');
+if (roots.length !== 9302) fail('roots count is not 9302');
 if (!rawQuran.quran || rawQuran.quran.length !== 6236) fail('raw verse count is not 6236');
 const rawByRef = new Map(rawQuran.quran.map((v) => [v.chapter + ':' + v.verse, v.text]));
 const verseRefs = Object.keys(quran.verses || {});
@@ -270,7 +271,7 @@ for (const [root, rec] of dictByRoot) {
   }
   dictLocationsByRoot.set(root, locations);
 }
-if (dictEntries !== 34799) fail('dictionary entries differ: ' + dictEntries);
+if (dictEntries !== 34884) fail('dictionary entries differ: ' + dictEntries);
 
 const datedDictEntries = [...bookStats.values()]
   .filter((b) => b.authorDeath).reduce((a, b) => a + b.entries, 0);
@@ -285,6 +286,7 @@ const METHODS = {
   collocation: 'verse-cooccurrence-v1: مصاحبة مقيسة = عدد الآيات التي تحوي الصيغتين/الجذرين المميزين معًا في الآية نفسها، بلا نافذة أضيق وبلا ترتيب، وأعلى 12 فقط محفوظة؛ قياس تزامن في آية لا ادعاء مصاحبة لغوية أو دلالية beyond الطريقة',
   distribution: 'corpus-distribution-v1: توزيع الصيغة/الجذر على السور بعدّ التوكنات والآيات؛ توزيع المعاجم على الكتب وفترة وفاة المؤلف حيث أثبتها سجل المصادر فقط؛ فترة آيات المصحف (مكي/مدني) غير مدعومة لعدم وجود مصدر مسجل لها على القرص',
   patternFrequency: 'pattern-frequency-v1: من data/patterns.json (Phase 12): لمّات وصيغ وتكرارات توكنات مسجلة لكل وزن قانوني مثبت',
+  literature: 'literature-corpus-v1: أبيات ومقاطع من مراجعات محددة في ويكي مصدر العربية، قابلة للبحث في data/literature/index.json، وروابط جذورها متحقق منها بفهرس الكلمات؛ بداية موثقة لا مكتبة شاملة',
   emptyCorpora: 'empty-corpus-v1: مدونات بلا مصدر موثق مرخّص معتمد تظهر صراحة بحجم صفر وسبب وقاعدة دخول، ولا تُخفى ولا تُملأ بمصدر غير معتمد',
 };
 const LIMITATIONS = [
@@ -294,7 +296,7 @@ const LIMITATIONS = [
   'الصيغة المطبّعة قد تجمع رسومًا متماثلة مختلفة المعنى أو الجذر (مثل من/منّ)؛ الجذر المعروض نسبة فهرس الكلمات لمفتاح الصيغة المطبّعة لا حكم على كل موضع، والرسوم السطحية معروضة بعدّها.',
   'المصاحبة تزامن مميز داخل الآية الواحدة بأعلى 12 فقط؛ ليست نافذة سياقية ضيقة ولا حكمًا دلاليًا.',
   'فترة الآيات (مكي/مدني) غير مدعومة: لا مصدر مسجل لها على القرص؛ فترة المعاجم وفاة المؤلف فقط لثلاثة كتب مثبتة في سجل المصادر وباقيها غير مؤرخ صراحة.',
-  'الحديث والشعر والنثر والنقوش مدونات فارغة صريحة: لا مصدر موثق مرخّص بعد، والدخول فقط بقاعدة مقام التغطية بعد إثبات الهوية والترخيص والمصدر.',
+  'الشعر والنثر بداية موثقة من ويكي مصدر العربية CC BY-SA 4.0 (211 بيتًا و216 مقطعًا عند البناء) لا مكتبة شاملة؛ الحديث والنقوش مدونتان فارغتان صراحة حتى يدخل مصدر موثق مرخّص.',
 ];
 
 const registry = [
@@ -331,6 +333,33 @@ const registry = [
     periodStatus: 'author-death-where-registry-proven',
     periodNote: 'التأريخ بوفاة المؤلف فقط للمحكم ولسان العرب وتاج العروس؛ باقي الكتب غير مؤرخة في سجل المصادر',
   },
+  ...['poetry', 'prose'].map((type) => {
+    const works = literature.works.filter((w) => w.type === type);
+    const records = literature.records.filter((r) => r.type === type);
+    return {
+      id: 'CORPUS-' + type.toUpperCase(),
+      label: EMPTY_LABELS[type],
+      status: 'active-licensed-source',
+      sourceIds: ['SRC-AR-WIKISOURCE-CC-BY-SA'],
+      licenseStatus: 'الأعمال الكلاسيكية الأصلية ملك عام؛ نص تفريغ ويكي مصدر العربية CC BY-SA 4.0 مع النسبة والمشاركة بالمثل',
+      size: {
+        works: works.length,
+        documents: records.length,
+        records: records.length,
+        verses: type === 'poetry' ? records.length : 0,
+        passages: type === 'prose' ? records.length : 0,
+        tokens: records.reduce((a, r) => a + r.analysis.tokens, 0),
+        forms: new Set(records.flatMap((r) => r.rootLinks.flatMap((l) =>
+          l.matches.map((m) => m.matchedForm)))).size,
+        rootRecordLinks: records.reduce((a, r) => a + r.rootLinks.length, 0),
+        rootsLinked: new Set(records.flatMap((r) => r.rootLinks.map((l) => l.root))).size,
+      },
+      works,
+      periodStatus: 'classical-works-as-attributed-in-source',
+      periodNote: 'النسبة كما في ترويسات ويكي مصدر؛ لا ادعاء طبعة مطبوعة أو تحقيق نقدي أو صفحة.',
+      search: 'بحث نصي وجذري في قسم «الشعر والنثر» وروابط الجذور في صفحة الجذر.',
+    };
+  }),
   ...EMPTY_CORPORA.map((type) => ({
     id: 'CORPUS-' + type.toUpperCase(), label: EMPTY_LABELS[type],
     status: 'unsupported-no-licensed-documented-source',
@@ -514,6 +543,7 @@ const index = {
         .reduce((a, r) => a + Math.min(12,
           (rootColloc.get(r.letters.join('-')) || new Map()).size), 0),
       corpusShardBytes: corpusBytes,
+      literature: literature.meta.totals,
     },
     suraDistribution: suraStats,
     dictionaryBooks: [...bookStats.values()]

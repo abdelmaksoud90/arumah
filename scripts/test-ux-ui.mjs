@@ -33,11 +33,11 @@ check('nav groups recomputed exact',
  JSON.stringify(groups)===JSON.stringify(meta.navGroups));
 check('six group titles exact',JSON.stringify(groups.map(g=>g.title))===
  JSON.stringify(['البحث والاستكشاف','النصوص والتحليل','البحث المتخصص',
- 'البحث العلمي','الجودة والبيانات','الإدارة والأدوات']));
-check('group sizes 2/9/6/4/7/30',
- JSON.stringify(groups.map(g=>g.buttons.length))==='[2,9,6,4,7,30]');
+ 'البحث العلمي','أدوات متقدمة — للباحث والمطوّر','الجودة والبيانات','الإدارة والأدوات']));
+check('group sizes 2/10/6/4/0/7/30',
+ JSON.stringify(groups.map(g=>g.buttons.length))==='[2,10,6,4,0,7,30]');
 const flat=groups.flatMap(g=>g.buttons.map(b=>b.id));
-check('55 nav buttons once each',flat.length===58&&new Set(flat).size===58);
+check('59 nav buttons once each',flat.length===59&&new Set(flat).size===59);
 check('every nav button labelled',
  groups.every(g=>g.buttons.every(b=>b.label.length>0)));
 check('every nav button has handler reference',flat.every(id=>
@@ -47,6 +47,7 @@ check('every nav button has handler reference',flat.every(id=>
  (html.split(id).length-1)>=4));
 check('nav container aria',html.includes(
  '<nav class="browse-link-wrap nav-actions" aria-label="أقسام أرومة">'));
+check('internal hidden from clients',html.includes('.nav-dev,.owner-only{display:none!important}')&&html.includes('footer-link owner-only')&&html.includes("q.get('owner')==='1'")&&html.includes('arumah-owner'));
 check('install button separate hidden',
  /<button type="button" class="install-btn" id="installBtn" hidden>/.test(html)&&
  !flat.includes('installBtn'));
@@ -57,16 +58,16 @@ for(const m of html.matchAll(/<section[^>]*\bid="(\w+View)"[^>]*>/g))
   labelledBy:(m[0].match(/aria-labelledby="([^"]+)"/)||[])[1]||null});
 check('views recomputed exact',
  JSON.stringify(views)===JSON.stringify(meta.views));
-check('61 views all hidden initially',views.length===64&&
+check('65 views all hidden initially',views.length===65&&
  views.every(v=>v.hiddenInitially));
 check('core views present',['rootView','wordView','browseView','letterView',
  'compareView','knowledgeGraphView','dashboardView','workspaceView']
  .every(v=>views.some(x=>x.id===v)));
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
-check('746 ids no duplicates (Phase77 final-regression)',ids.length===770&&new Set(ids).size===770);
-check('summary counts exact',meta.summary.navGroups===6&&
- meta.summary.navButtons===58&&meta.summary.views===64&&
- meta.summary.hiddenViews===64&&meta.summary.uniqueIds===770&&
+check('802 ids no duplicates',ids.length===802&&new Set(ids).size===802);
+check('summary counts exact',meta.summary.navGroups===7&&
+ meta.summary.navButtons===59&&meta.summary.views===65&&
+ meta.summary.hiddenViews===65&&meta.summary.uniqueIds===802&&
  meta.summary.duplicateIds===0&&meta.summary.newNavButtons===0&&
  meta.summary.fetchedOnHomepage===false&&meta.summary.precached===false);
 /* الحالات */
@@ -75,14 +76,14 @@ check('states inventory recomputed',
  JSON.stringify({status:byS('Status'),error:byS('Error'),
   loading:byS('Loading'),empty:byS('Empty')})===
  JSON.stringify(meta.states));
-check('status/error counts 54/54',meta.states.status.length===57&&
- meta.states.error.length===57);
+check('status/error counts 58/58',meta.states.status.length===58&&
+ meta.states.error.length===58);
 const seTags=[...html.matchAll(/<p[^>]*\bid="\w+(?:Status|Error)"[^>]*>/g)]
  .map(m=>m[0]);
-check('all 110 status/error aria-live polite',seTags.length===114&&
+check('all 116 status/error aria-live polite',seTags.length===116&&
  seTags.every(t=>t.includes('aria-live="polite"')));
-check('aria-live total 110',(html.match(/aria-live="polite"/g)||[]).length===117&&
- meta.summary.ariaLivePolite===117);
+check('aria-live total 119',(html.match(/aria-live="polite"/g)||[]).length===119&&
+ meta.summary.ariaLivePolite===119);
 check('search results aria-live kept',
  html.includes('id="results" aria-live="polite"'));
 /* قواعد CSS والبنية */
@@ -102,7 +103,7 @@ check('nav group title css',/\.nav-group-title\s*\{[^}]*flex:\s*1 1 100%/
  .test(html));
 check('dark mode vars present',
  /@media \(prefers-color-scheme: dark\)/.test(html)&&
- html.includes('--bg: #17110c')&&html.includes('--bg: #faf6ef'));
+ html.includes('--bg: #131110')&&html.includes('--bg: #faf6ef'));
 check('rtl and lang',html.includes('<html lang="ar" dir="rtl">'));
 check('viewport meta',/<meta name="viewport" content="width=device-width, initial-scale=1/.test(html));
 check('rules all true',Object.values(meta.rules).every(Boolean)&&
@@ -115,15 +116,15 @@ check('homepage weight recorded exact at phase78',
 check('ux-ui not fetched on homepage',!html.includes('data/ux-ui'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v99 no ux-ui precache',sw.includes('arumah-static-v136')&&
+ check(f+' v99 no ux-ui precache',sw.includes('arumah-static-v144')&&
   !sw.includes('data/ux-ui'));}
 /* خط الأساس والضوابط */
-check('inventory baseline',meta.inventory.roots===9281&&
- meta.inventory.records===30194&&meta.inventory.verses===6236&&
+check('inventory baseline',meta.inventory.roots===9302&&
+ meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktbVerses===279&&
  meta.inventory.elmVerses===728&&meta.inventory.coveragePct===98.53&&
- meta.inventory.meanings===9016&&meta.inventory.senses===9106&&
- meta.inventory.evidence===82427&&meta.inventory.patterns===41);
+ meta.inventory.meanings===9176&&meta.inventory.senses===9266&&
+ meta.inventory.evidence===85181&&meta.inventory.patterns===41);
 check('gold unchanged',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
  meta.inventory.gold.wrongTokens===27&&meta.inventory.gold.override===0);
@@ -137,7 +138,7 @@ check('sal untouched',meaningsArr.find(x=>x.root==='س-أ-ل')
  .summary.includes('السؤال: طلبُ الشيءِ أو الخبر'));
 check('controls',wordIndex['كتاب']==='ك-ت-ب'&&
  wordIndex['يبكون']==='ب-ك-و'&&!wordIndex['كمبيوتر']&&
- roots.length===9281);
+ roots.length===9302);
 console.log(lines.join('\n'));
 console.log(passed+'/'+total);
 if(passed!==total)process.exit(1);

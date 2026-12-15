@@ -14,11 +14,11 @@ check('held v80/v108',meta.publishState.liveVersion==='published-current'&&
  meta.publishState.localServiceWorker==='published-current'&&meta.publishState.held===false&&
  meta.publishState.syncEntries===217&&
  meta.publishState.githubHead==='7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
-check('inventory',meta.inventory.roots===9281&&meta.inventory.records===30194&&
+check('inventory',meta.inventory.roots===9302&&meta.inventory.records===30215&&
  meta.inventory.verses===6236&&meta.inventory.quranMismatch===0&&
  meta.inventory.ktbVerses===279&&meta.inventory.elmVerses===728&&
- meta.inventory.coveragePct===98.53&&meta.inventory.meanings===9016&&
- meta.inventory.senses===9106&&meta.inventory.evidence===82427&&
+ meta.inventory.coveragePct===98.53&&meta.inventory.meanings===9176&&
+ meta.inventory.senses===9266&&meta.inventory.evidence===85181&&
  meta.inventory.patterns===41&&meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
  meta.inventory.gold.wrongTokens===27&&meta.inventory.gold.override===0);
@@ -53,7 +53,7 @@ check('simulation lookup sublinear-ish',meta.simulation[2].lookup10kMs<50&&
  meta.simulation[2].pageSliceMs<=5);
 check('projection linear',meta.projection.length===4&&
  meta.projection.every(p=>p.projectedBytes===bytes*p.multiple&&
-  p.records===30194*p.multiple));
+  p.records===30215*p.multiple));
 check('mechanisms eight honest',meta.mechanisms.map(x=>x.id).join(',')===
  'indexes,pagination,virtualization,caching,background-processing,millions-words,millions-relations,large-data'&&
  meta.mechanisms.find(x=>x.id==='virtualization').status==='partial-declared'&&
@@ -64,7 +64,7 @@ check('budgets pass',meta.budgets.length===6&&
  meta.summary.budgetFailures===0);
 check('markers all true',Object.values(meta.markers).every(Boolean));
 check('sw v108 both',['sw.js','assets/sw.js'].every(f=>
- raw(f).toString('utf8').includes('arumah-static-v136')));
+ raw(f).toString('utf8').includes('arumah-static-v144')));
 check('registry lazy',!html.includes('data/scalability')&&
  !sw.includes('data/scalability'));
 check('summary exact',meta.summary.mechanisms===8&&meta.summary.budgets===6&&

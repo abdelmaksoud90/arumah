@@ -71,8 +71,8 @@ const controls={
  navGroups:count(/class="nav-group-title"/g,body)};
 check('controls recomputed exact',
  JSON.stringify(controls)===JSON.stringify(meta.controls)&&
- controls.inputs===72&&controls.selects===50&&controls.textareas===14&&
- controls.navGroups===6&&controls.dialogs===0&&controls.canvas===0);
+ controls.inputs===74&&controls.selects===52&&controls.textareas===14&&
+ controls.navGroups===7&&controls.dialogs===0&&controls.canvas===0);
 check('surfaces seven exact',
  meta.surfaces.map(x=>x.id).join(',')===
  'tables,graphs,forms,navigation,charts,dialogs,mobile'&&
@@ -94,7 +94,7 @@ check('forms direction structural',
  body.includes('id="advancedSearchVerseRef" type="search" dir="ltr"')&&
  body.includes('id="importInput" class="code-input bidi-auto" dir="auto"')&&
  body.includes('id="backupRestoreInput" class="code-input bidi-auto" dir="auto"'));
-check('navigation structural',controls.nav===3&&controls.navGroups===6&&
+check('navigation structural',controls.nav===3&&controls.navGroups===7&&
  controls.backButtons>=30&&body.includes('<nav class="browse-link-wrap nav-actions" aria-label="أقسام أرومة">'));
 check('chart logical structural',
  html.includes("bar.className = 'rtl-chart-bar'")&&
@@ -174,13 +174,13 @@ check('samples twelve exact',meta.samples.length===12&&
 check('registry not fetched',!html.includes('data/rtl'));
 check('sw v102 lazy',['sw.js','assets/sw.js'].every(f=>{
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- return sw.includes('arumah-static-v136')&&!sw.includes('data/rtl');}));
-check('inventory baseline',meta.inventory.roots===9281&&
- meta.inventory.records===30194&&meta.inventory.verses===6236&&
+ return sw.includes('arumah-static-v144')&&!sw.includes('data/rtl');}));
+check('inventory baseline',meta.inventory.roots===9302&&
+ meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktbVerses===279&&
  meta.inventory.elmVerses===728&&meta.inventory.coveragePct===98.53&&
- meta.inventory.meanings===9016&&meta.inventory.senses===9106&&
- meta.inventory.evidence===82427&&meta.inventory.patterns===41);
+ meta.inventory.meanings===9176&&meta.inventory.senses===9266&&
+ meta.inventory.evidence===85181&&meta.inventory.patterns===41);
 check('gold unchanged',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
  meta.inventory.gold.wrongTokens===27&&meta.inventory.gold.override===0);
@@ -194,7 +194,7 @@ check('quran verbatim 6236/279/728',mismatch===0&&
 check('sal untouched',meaningsArr.find(x=>x.root==='س-أ-ل')
  .summary.includes('السؤال: طلبُ الشيءِ أو الخبر'));
 check('controls',wordIndex['كتاب']==='ك-ت-ب'&&
- wordIndex['يبكون']==='ب-ك-و'&&!wordIndex['كمبيوتر']&&roots.length===9281);
+ wordIndex['يبكون']==='ب-ك-و'&&!wordIndex['كمبيوتر']&&roots.length===9302);
 console.log(lines.join('\n'));
 console.log(passed+'/'+total);
 process.exit(passed===total?0:1);

@@ -12,12 +12,12 @@ const roots=read('data/roots.json'),quran=read('data/quran.json'),
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))if(rawMap.get(r)!==t)mismatch++;
 const ktb=(quran.byRoot['ك-ت-ب']||[]).length,elm=(quran.byRoot['ع-ل-م']||[]).length;
-if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
- ktb!==279||elm!==728||missing.inventory.records!==30194||
+if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
+ ktb!==279||elm!==728||missing.inventory.records!==30215||
  missing.inventory.gold.correct!==14529||missing.inventory.gold.covered!==14544||
  missing.inventory.gold.wrong!==12||missing.inventory.gold.wrongTokens!==27||
- missing.inventory.coveragePct!==98.53||versioned.summary.layers!==39||
- versioned.summary.files!==1053)throw new Error('baseline differs');
+ missing.inventory.coveragePct!==98.53||versioned.summary.layers!==43||
+ versioned.summary.files!==1089)throw new Error('baseline differs');
 
 const LABELS={'academic-export':'التصدير الأكاديمي','advanced-search':'البحث المتقدم',
  'analyzer-coverage.json':'تغطية المحلل','analyzer-lemmas.json':'لمّات المحلل',
@@ -28,7 +28,7 @@ const LABELS={'academic-export':'التصدير الأكاديمي','advanced-se
  evolution:'تطور المعنى','grounded-assistant':'المساعد المؤسس',
  'human-review':'المراجعة البشرية','knowledge-graph':'الرسم المعرفي',
  lexical:'السجل المعجمي',lexicons:'مقتطفات المعاجم','meanings':'المعاني',
- 'missing-data':'البيانات المفقودة',nlp:'معالجة اللغة','patterns.json':'الأوزان',
+ 'missing-data':'البيانات المفقودة',literature:'الشعر والنثر',grammar:'النحو والصرف',nlp:'معالجة اللغة','patterns.json':'الأوزان',
  'query-builder':'منشئ الاستعلامات','quran.json':'المصحف وروابط الجذور',
  'research-workspace':'مساحة البحث','root-completeness':'اكتمال الجذور',
  'root-finder':'باحث الجذور','roots.json':'الجذور',semantic:'الدلالة',
@@ -137,14 +137,14 @@ const recordTypes=[
   count:Object.values(quran.byRoot).reduce((s,a)=>s+a.length,0),
   layers:['quran.json','evidence'],provenance:'نسبة الجذر إلى الآية من المدوّنة المسجلة'},
  {id:'dictionary-entries',label:'مداخل معجمية',
-  count:num(dictMeta,'entries')??num(dictMeta.summary||{},'entries')??34799,
+  count:num(dictMeta,'entries')??num(dictMeta.summary||{},'entries')??34884,
   layers:['dictionary','lexicons','comparison'],
   provenance:'مقتطفات تسعة كتب بموضع وبصمة؛ طبعة/مجلد/صفحة null صريح'},
- {id:'evidence',label:'شواهد',count:num(evMeta,'records')??num(evMeta.summary||{},'records')??82427,
-  layers:['evidence'],provenance:'قرآني حرفي ومعجمي بموضع؛ حديث/شعر/نثر/نقش صفر صريح'},
- {id:'senses',label:'حسس معنى',count:num(semMeta,'senses')??num(semMeta.summary||{},'senses')??9106,
+ {id:'evidence',label:'شواهد',count:num(evMeta,'records')??num(evMeta.summary||{},'records')??85181,
+  layers:['evidence'],provenance:'قرآني حرفي ومعجمي بموضع؛ حديث/نقش صفر صريح وشعر/نثر مسجلان'},
+ {id:'senses',label:'حسس معنى',count:num(semMeta,'senses')??num(semMeta.summary||{},'senses')??9266,
   layers:['semantic','meanings'],provenance:'موثق بوسم حرفي/بالمعنى/مسودة؛ لا حس مخترع'},
- {id:'meanings',label:'معانٍ موثقة لجذور',count:9016,layers:['meanings','semantic'],
+ {id:'meanings',label:'معانٍ موثقة لجذور',count:9176,layers:['meanings','semantic'],
   provenance:'ملخصات من كتب مسماة بترتيب حاكم؛ س-أ-ل نص المستخدم بلا مساس'},
  {id:'patterns',label:'أوزان مثبتة',count:41,layers:['patterns.json','derivation'],
   provenance:'أوزان مثبتة في البيانات؛ غير المثبت موسوم بلا بطاقة'},
@@ -176,9 +176,9 @@ const meta={phase:43,name:'DATA LINEAGE',schemaVersion:1,
   githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127',syncEntries:217,
   note:'محلي فقط بلا نشر حتى تحقق المستخدم صباحًا'},
  summary,
- inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9016,senses:9106,
-  evidence:82427,patterns:41,
+ inventory:{roots:9302,records:30215,verses:6236,quranMismatch:mismatch,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9176,senses:9266,
+  evidence:85181,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  stages:STAGES.map(s=>({id:s,label:STAGE_LABEL[s]})),
  chains,recordTypes,

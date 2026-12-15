@@ -21,7 +21,7 @@ const rawMap=new Map(rawQ.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))
  if(rawMap.get(r)!==t)mismatch++;
 const records=roots.length+lexical.lemmas+lexical.forms;
-if(roots.length!==9281||records!==30194||mismatch||
+if(roots.length!==9302||records!==30215||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
  (quran.byRoot['ع-ل-م']||[]).length!==728||
  coverage.analyzedDistinctPct!==98.53||
@@ -87,7 +87,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV128:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v136')),
+  raw(f).includes('arumah-static-v144')),
  registryLazyFetch:(html.match(/data\/final-completeness/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-completeness'),
  textContentOnly:!html.includes('finalCompletenessResultEl.innerHTML')&&
@@ -126,7 +126,7 @@ const rows=[
    wordIndex['منا']==='م-ن-ن'&&markers.salVerbatim,
   'مصحف حرفي 6,236/6,236 وك-ت-ب 279 وع-ل-م 728؛ س-أ-ل بنص صاحب العمل بلا مساس؛ كتاب←ك-ت-ب ويبكون←ب-ك-و وكمبيوتر غائب ومنا←م-ن-ن'),
  C('reachability','قابلية الوصول والواجهة',viewIds.length,
-  navButtons===58&&viewIds.length===64&&
+  navButtons===59&&viewIds.length===65&&
    ids.length===new Set(ids).size&&Object.values(markers).every(Boolean),
   'تنقل '+navButtons+' زرًا بمجموعات '+groupCounts.join('/')+
   ' وعروض '+viewIds.length+' ومعرّفات '+ids.length+' بتكرار '+

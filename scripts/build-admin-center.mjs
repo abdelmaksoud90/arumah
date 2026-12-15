@@ -19,15 +19,15 @@ const roots=read('data/roots.json'),quran=read('data/quran.json'),
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))if(rawMap.get(r)!==t)mismatch++;
 const ktb=(quran.byRoot['ك-ت-ب']||[]).length,elm=(quran.byRoot['ع-ل-م']||[]).length;
-if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
- ktb!==279||elm!==728||missing.inventory.records!==30194||
+if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
+ ktb!==279||elm!==728||missing.inventory.records!==30215||
  missing.inventory.gold.correct!==14529||missing.inventory.gold.covered!==14544||
  missing.inventory.gold.wrong!==12||missing.inventory.gold.wrongTokens!==27||
  missing.inventory.coveragePct!==98.53)throw new Error('baseline differs');
 const num=(o,...ks)=>{for(const k of ks)if(typeof o?.[k]==='number')return o[k];return null;};
 const sections=[
  {id:'roots',label:'الجذور',status:'recorded',count:roots.length,
-  detail:'جذور مسجلة؛ معانٍ موثقة 9016، عارية 12، مكتملة الطبقات الأربع 9016',
+  detail:'جذور مسجلة؛ معانٍ موثقة 9176، عارية 12، مكتملة الطبقات الأربع 9176',
   source:'data/roots.json + data/meanings/index.json'},
  {id:'words',label:'الكلمات',status:'recorded',
   count:missing.inventory.records,
@@ -40,7 +40,7 @@ const sections=[
    ' طبقة منشورة؛ الباقي فجوة نسب صريحة في Phase 43',
   source:'data/data-lineage/index.json'},
  {id:'dictionaries',label:'المعاجم',status:'recorded',count:9,
-  detail:'تسعة كتب مقتطفات؛ مداخل '+(num(dictMeta,'entries')??34799)+
+  detail:'تسعة كتب مقتطفات؛ مداخل '+(num(dictMeta,'entries')??34884)+
    '؛ طبعة/مجلد/صفحة null صريح',
   source:'data/dictionary + data/lexicons'},
  {id:'imports',label:'الاستيرادات',status:'explicit-empty',count:0,
@@ -113,9 +113,9 @@ const meta={phase:44,name:'ADMIN CENTER',schemaVersion:1,
   githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127',syncEntries:217,
   note:'محلي فقط بلا نشر حتى تحقق المستخدم صباحًا'},
  summary,sections,
- inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9016,senses:9106,
-  evidence:82427,patterns:41,
+ inventory:{roots:9302,records:30215,verses:6236,quranMismatch:mismatch,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9176,senses:9266,
+  evidence:85181,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  localSettings:{storageKey:'arumah-admin-settings-v1',
   fields:['density','showExplicitEmpty','auditCap'],

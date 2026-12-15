@@ -26,7 +26,7 @@ const rawMap=new Map(rawQ.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))
  if(rawMap.get(r)!==t)mismatch++;
 const records=roots.length+lexical.lemmas+lexical.forms;
-if(roots.length!==9281||records!==30194||mismatch||
+if(roots.length!==9302||records!==30215||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
  (quran.byRoot['ع-ل-م']||[]).length!==728||
  coverage.analyzedDistinctPct!==98.53||
@@ -162,7 +162,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV127:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v136')),
+  raw(f).includes('arumah-static-v144')),
  registryLazyFetch:(html.match(/data\/final-gap-analysis/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-gap-analysis'),
  textContentOnly:!html.includes('finalGapResultEl.innerHTML')&&
@@ -177,7 +177,7 @@ const rows=[
   byPriority.P0===1&&quality.summary.criticalViolations===0,
   'P0 بند إثبات واحد: عيوب حرجة مفتوحة في الكود أو البيانات صفر مثبت؛ النشر حدث وتحقق حيًا وبقي فحص الهاتف P1 — لا حرجي مخفي'),
  C('p1','P1 مهمة جدًا مصنفة',byPriority.P1,byPriority.P1===9,
-  'P1 تسعة منها فحص الهاتف البصري: معانٍ مفقودة 265 وقرآنية بلا معنى 1,007 وعارية 12 ومحتجزة 3,481 وتعارضات 234 وأنواع شواهد فارغة 4 وطابور مراجعة 291 ومتوسط اكتمال 47.52 — كلها بعدّها ومصدرها المطلوب'),
+  'P1 تسعة منها فحص الهاتف البصري: معانٍ مفقودة 265 وقرآنية بلا معنى 1,007 وعارية 12 ومحتجزة 3,481 وتعارضات 234 وأنواع شواهد فارغة 4 وطابور مراجعة 291 ومتوسط اكتمال 47.66 — كلها بعدّها ومصدرها المطلوب'),
  C('p2','P2 مهمة مصنفة',byPriority.P2,byPriority.P2===9,
   'P2 تسعة: طبعات المعاجم وتصنيف الصيغ وربط اللمّات ومعانيها والحديثة الصفر والمرجع الخارجي وCSP وسقوف الملفات وقرارا §73-ب/§74 وغياب الخادم المعلن'),
  C('p3','P3 تحسين مصنفة',byPriority.P3,byPriority.P3===5,
@@ -202,7 +202,7 @@ const rows=[
    wordIndex['منا']==='م-ن-ن'&&markers.salVerbatim,
   'مصحف حرفي 6,236/6,236 وك-ت-ب 279 وع-ل-م 728؛ س-أ-ل بنص صاحب العمل بلا مساس؛ كتاب←ك-ت-ب ويبكون←ب-ك-و وكمبيوتر غائب ومنا←م-ن-ن'),
  C('reachability','قابلية الوصول والواجهة',viewIds.length,
-  navButtons===58&&viewIds.length===64&&
+  navButtons===59&&viewIds.length===65&&
    ids.length===new Set(ids).size&&Object.values(markers).every(Boolean),
   'تنقل '+navButtons+' زرًا بمجموعات '+groupCounts.join('/')+
   ' وعروض '+viewIds.length+' ومعرّفات '+ids.length+' بتكرار '+

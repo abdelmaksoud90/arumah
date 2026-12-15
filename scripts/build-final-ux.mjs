@@ -18,7 +18,7 @@ const rawMap=new Map(rawQ.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))
  if(rawMap.get(r)!==t)mismatch++;
 const records=roots.length+lexical.lemmas+lexical.forms;
-if(roots.length!==9281||records!==30194||
+if(roots.length!==9302||records!==30215||
  Object.keys(quran.verses).length!==6236||mismatch||
  quran.byRoot['ك-ت-ب'].length!==279||quran.byRoot['ع-ل-م'].length!==728||
  coverage.analyzedDistinctPct!==98.53||
@@ -59,12 +59,12 @@ const markers={
  langArRtl:html.includes('<html lang="ar" dir="rtl">'),
  skipLink:html.includes('تخطَّ إلى المحتوى'),
  focusVisible:count(css,/:focus-visible/g)>0,
- darkTokens:html.includes('--bg: #17110c')&&html.includes('--bg: #faf6ef'),
+ darkTokens:html.includes('--bg: #131110')&&html.includes('--bg: #faf6ef'),
  overflowGuard:/overflow-x:\s*(?:hidden|clip)/.test(css),
  safeArea:count(css,/safe-area-inset/g)>0,
  container860:css.includes('max-width: 860px'),
  swV122:['sw.js','assets/sw.js'].every(f=>
-  raw(f).toString('utf8').includes('arumah-static-v136')),
+  raw(f).toString('utf8').includes('arumah-static-v144')),
  registryLazyFetch:(html.match(/data\/final-ux/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-ux'),
  textContentOnly:!html.includes('finalUxResultEl.innerHTML')&&
@@ -77,7 +77,7 @@ const contrastFailures=a11y.summary.contrastFailures;
 const C=(id,label,count,pass,evidence)=>({id,label,count,pass:!!pass,evidence});
 const rows=[
  C('desktop','سطح المكتب',breakpoints.length,
-  markers.container860&&markers.overflowGuard&&navButtons===58,
+  markers.container860&&markers.overflowGuard&&navButtons===59,
   'حاوية عرض أقصى 860px للعروض و760px للنصوص، وشبكات auto-fit بحد أدنى آمن min(…,100%)، وحارس overflow-x قائم، وتنقل '+navButtons+' زرًا في '+groupCounts.length+' مجموعات ('+groupCounts.join('/')+') — بنيوي من CSS بلا متصفح رسومي'),
  C('tablet','اللوحي',breakpoints.length,
   breakpoints.length===9&&breakpoints.every(b=>b===640),
@@ -93,7 +93,7 @@ const rows=[
   markers.focusVisible,
   'تباين فاشل '+contrastFailures+' من '+a11y.summary.contrastPairs+' زوجًا (أدنى '+a11y.summary.minContrast+':1)، وأزرار '+buttons.length+' بلا اسم '+unnamedButtons.length+'، وaria-live ‏'+ariaLive+'، ورابط تخطٍّ وحلقات focus-visible وforced-colors ‏'+forcedColors+' وحركة مخفضة '+reducedMotion+' — لا قارئ شاشة هنا فالدليل بنيوي'),
  C('nav-views','التنقل والعروض',viewIds.length,
-  navButtons===58&&viewIds.length===64&&hiddenViews===64&&
+  navButtons===59&&viewIds.length===65&&hiddenViews===65&&
   ids.length===new Set(ids).size&&viewIds.includes('finalUxView'),
   'أزرار تنقل '+navButtons+' وعروض '+viewIds.length+' مخفية ابتداءً '+hiddenViews+' ومعرّفات '+ids.length+' بتكرار '+(ids.length-new Set(ids).size)+' — كل عرض بزر وكل زر بعرض، وعرض هذا الفحص نفسه كسول وtextContent فقط'),
  C('design-dark','التصميم والوضع الداكن',design.summary.tokens,

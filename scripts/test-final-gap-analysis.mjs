@@ -13,8 +13,8 @@ check('held v80/v130',meta.publishState.liveVersion==='published-current'&&
  meta.publishState.localServiceWorker==='published-current'&&meta.publishState.held===false&&
  meta.publishState.syncEntries===217&&
  meta.publishState.githubHead==='7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
-check('inventory',meta.inventory.roots===9281&&
- meta.inventory.records===30194&&meta.inventory.verses===6236&&
+check('inventory',meta.inventory.roots===9302&&
+ meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktb===279&&
  meta.inventory.alm===728&&meta.inventory.coveragePct===98.53&&
  meta.inventory.goldCorrect===14529&&meta.inventory.goldCovered===14544&&
@@ -70,23 +70,23 @@ check('view wiring',html.includes(
  html.includes('!finalGapView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v128 no precache',sw.includes('arumah-static-v136')&&
+ check(f+' v128 no precache',sw.includes('arumah-static-v144')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-gap-analysis/.test(sw));}
 check('markers all',Object.values(meta.markers).every(Boolean));
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 const viewIds=[...html.matchAll(/<section[^>]*\bid="(\w+View)"/g)].map(m=>m[1]);
 const suites=fs.readdirSync(path.join(root,'scripts'))
  .filter(f=>/^test-.*\.mjs$/.test(f));
-check('nav57 views63 ids760 suites77',
- meta.summary.navButtons===58&&meta.summary.views===64&&
- meta.summary.ids===770&&ids.length===770&&
- new Set(ids).size===770&&viewIds.length===64&&
- JSON.stringify(meta.summary.groupCounts)==='[2,9,6,4,7,30]'&&
- suites.length===78&&meta.summary.suites===78&&
- meta.summary.runnerJobs===80);
-check('layers 68',meta.summary.dataLayers===71&&
+check('nav59 views65 ids802 suites79',
+ meta.summary.navButtons===59&&meta.summary.views===65&&
+ meta.summary.ids===802&&ids.length===802&&
+ new Set(ids).size===802&&viewIds.length===65&&
+ JSON.stringify(meta.summary.groupCounts)==='[2,10,6,4,7,30]'&&
+ suites.length===79&&meta.summary.suites===79&&
+ meta.summary.runnerJobs===81);
+check('layers 74',meta.summary.dataLayers===74&&
  fs.readdirSync(path.join(root,'data'),{withFileTypes:true})
-  .filter(d=>d.isDirectory()&&d.name!=='raw').length===71);
+  .filter(d=>d.isDirectory()&&d.name!=='raw').length===74);
 check('limits declared',meta.limits.length===4);
 check('sources exist',meta.sources.every(s=>
  fs.existsSync(path.join(root,s))));

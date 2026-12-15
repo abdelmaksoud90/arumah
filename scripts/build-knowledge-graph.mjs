@@ -121,9 +121,11 @@ let evidenceTotal = 0;
 let evidenceVerseEdges = 0;
 let evidenceBookEdges = 0;
 let evidenceSourceEdges = 0;
+let evidencePoetryEdges = 0;
+let evidenceProseEdges = 0;
 for (const sh of evidenceIndex.shards) {
   for (const r of read('data/evidence/' + sh.file).roots) {
-    const agg = { quran: 0, dictionary: 0, entry: 0, example: 0,
+    const agg = { quran: 0, dictionary: 0, poetry: 0, prose: 0, entry: 0, example: 0,
       byBook: BOOKS.map(() => 0) };
     for (const e of r.evidence) {
       evidenceTotal++;
@@ -141,6 +143,10 @@ for (const sh of evidenceIndex.shards) {
         if (!bookId) throw new Error('dictionary evidence without book: ' + e.id);
         agg.byBook[bookIndex.get(bookId)]++;
         evidenceBookEdges++;
+      } else if (e.type === 'poetry') {
+        agg.poetry++; evidencePoetryEdges++;
+      } else if (e.type === 'prose') {
+        agg.prose++; evidenceProseEdges++;
       } else {
         throw new Error('unexpected evidence type: ' + e.type);
       }
@@ -454,7 +460,7 @@ const meta = {
     relationsWithoutRootTarget: relationsAll.filter((x) => !x.targetRoot).length,
     evidence: evidenceTotal,
     evidenceByType: { quran: evidenceVerseEdges, dictionary: evidenceBookEdges,
-      hadith: 0, poetry: 0, prose: 0, inscription: 0 },
+      hadith: 0, poetry: evidencePoetryEdges, prose: evidenceProseEdges, inscription: 0 },
     verses: Object.keys(quran.verses).length,
     verseLinks: edgeCounts['root-verse'],
     fields: FIELDS.length, fieldAssignments: edgeCounts['root-field'],
@@ -477,8 +483,8 @@ const meta = {
       method: 'بحث بالعرض أولًا على علاقات مسجلة وحقول تحريرية مشتركة وأوزان قانونية مشتركة بمرشحات' },
     { id: 'filters', label: 'مرشحات الحواف', status: 'supported',
       method: 'إظهار/إخفاء اللمّات والصيغ والأوزان والحسس والمعنى والكتب والشواهد والآيات والحقول والعلاقات والمصادر' },
-    { id: 'unsupported-evidence', label: 'شواهد حديث/شعر/نثر/نقش', status: 'unsupported',
-      method: 'صفر صريح: لا مصدر موثق مرخّص بعد، ولا عقدة شاهد مخترعة' }
+    { id: 'unsupported-evidence', label: 'شواهد حديث/نقش', status: 'unsupported',
+      method: 'صفر صريح للحديث والنقش: لا مصدر موثق مرخّص بعد؛ الشعر والنثر مجمعان لكل جذر من طبقة الأدلة' }
   ],
   limitations: [
     'الشواهد ممثلة في شرائح الرسم بتجميعها لكل جذر ونوع وكتاب؛ سجلاتها المفردة بمواضعها وبصماتها في طبقة الأدلة Phase 19، ولا تُنسخ نصوصها هنا.',
@@ -486,7 +492,7 @@ const meta = {
     'الوزن المشترك في المسار اشتراك قالب صرفي مسجل، لا صلة دلالية.',
     'العلاقات الدلالية بلا هدف جذر مسجل معروضة في الجوار بهدفها النصي ولا تصير حافة جذر-جذر.',
     'أول ورود حافة أول موضع مسجل فقط، لا كل مواضع الصيغة؛ روابط الجذر بالآيات كاملة من byRoot.',
-    'الحديث والشعر والنثر والنقوش صفر صريح بلا مصدر موثق مرخّص بعد.',
+    'الحديث والنقوش صفر صريح بلا مصدر موثق مرخّص بعد؛ الشعر والنثر من ويكي مصدر العربية CC BY-SA 4.0 ومجمعان لكل جذر.',
     'لا فحص بصري: Chromium بلا رأس لا يعمل في الصندوق، والدليل بنيوي/كود/اختبار والفحص على هاتف المستخدم بعد النشر.'
   ],
   cases

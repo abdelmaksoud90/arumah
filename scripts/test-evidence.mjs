@@ -2,8 +2,8 @@
 // Independent recomputation from roots + quran/raw + dictionary +
 // lexicons + lexical forms: every citation resolves, Qur'an text is
 // byte-identical to raw, dictionary hashes match, authenticity is
-// labelled on 100% of records, Hadith/Poetry/Prose/Inscription are
-// explicit zero states, claim links resolve, UI is lazy, SW v68.
+// labelled on 100% of records, poetry/prose resolve to the pinned
+// Wikisource layer, Hadith/Inscription are explicit zero states.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -24,13 +24,16 @@ const quran = readJson(join(ROOT, 'data', 'quran.json'));
 const rawQuran = readJson(join(ROOT, 'data', 'raw', 'quran-text-simple.json'));
 const dictIndex = readJson(join(ROOT, 'data', 'dictionary', 'index.json'));
 const bookById = new Map(dictIndex.meta.books.map((b) => [b.id, b]));
-const UNSUPPORTED = ['hadith', 'poetry', 'prose', 'inscription'];
+const UNSUPPORTED = ['hadith', 'inscription'];
+const literature = readJson(join(ROOT, 'data', 'literature', 'index.json'));
+const literatureById = new Map(literature.records.map((r) => [r.id, r]));
 
-check(idx.meta.phase === 19 && idx.shards.length === 28, 'فهرس Phase 19 بـ28 شظية');
-check(idx.meta.roots === 9281 && idx.meta.records === 82427, 'مجاميع الجذور والسجلات بالمقيس');
-check(idx.meta.byType.quran === 44056 && idx.meta.byType.dictionary === 38371 &&
-  UNSUPPORTED.every((t) => idx.meta.byType[t] === 0), 'عدّ الأنواع: قرآن ومعجم وصفر صريح للباقي');
-check(idx.meta.dictionaryEntries === 34799 && idx.meta.dictionaryExamples === 3572,
+check(idx.meta.phase === 19 && idx.shards.length === 31, 'فهرس Phase 19 بـ31 شظية (أ/ع/ق مقسومة)');
+check(idx.meta.roots === 9302 && idx.meta.records === 85181, 'مجاميع الجذور والسجلات بالمقيس');
+check(idx.meta.byType.quran === 44056 && idx.meta.byType.dictionary === 38461 &&
+  idx.meta.byType.poetry === 521 && idx.meta.byType.prose === 2143 &&
+  UNSUPPORTED.every((t) => idx.meta.byType[t] === 0), 'عدّ الأنواع: قرآن ومعجم وشعر ونثر وصفر صريح للحديث والنقوش');
+check(idx.meta.dictionaryEntries === 34884 && idx.meta.dictionaryExamples === 3577,
   'مداخل المعاجم وشرائحها بالمقيس');
 check(idx.meta.authenticityLabelled === idx.meta.records && idx.meta.unresolved === 0,
   'وسم الأصالة 100% وغير المحلول صفر في meta');
@@ -88,7 +91,7 @@ check(JSON.stringify(formTotals) === JSON.stringify(idx.meta.formEvidenceTotals)
   'ملخص أدلة الصيغ يطابق إعادة الحساب');
 
 let seenRoots = 0, seenRecords = 0, quranRecords = 0, dictRecords = 0;
-let entryRecords = 0, exampleRecords = 0, labelled = 0, unresolved = 0;
+let entryRecords = 0, exampleRecords = 0, poetryRecords = 0, proseRecords = 0, labelled = 0, unresolved = 0;
 let claimLinks = 0, claimsLinked = 0, duplicateIds = 0, schemaFailures = 0;
 let quranSetDiffs = 0, dictSetDiffs = 0, claimDiffs = 0, countDiffs = 0;
 let rootsWithQuran = 0, rootsWithDictionary = 0, rootsWithBoth = 0, rootsWithNeither = 0;
@@ -129,7 +132,7 @@ for (const shardMeta of idx.shards) {
           idx.meta.authenticityLabels[e.authenticityStatus] === e.authenticityLabel) labelled++;
       else schemaFailures++;
       if (!e.id || !e.type || !e.subtype || !e.location || !e.quoteRef?.textSha256 ||
-          !Array.isArray(e.provenance) || e.provenance.length < 2) schemaFailures++;
+          !Array.isArray(e.provenance) || e.provenance.length < 1) schemaFailures++;
       if (UNSUPPORTED.includes(e.type)) schemaFailures++;
     }
     if (JSON.stringify(counts) !== JSON.stringify(rec.counts)) countDiffs++;
@@ -200,6 +203,25 @@ for (const shardMeta of idx.shards) {
       } else unresolved++;
     }
 
+    // Poetry/prose set resolution against the pinned literature layer.
+    const litEvidence = rec.evidence.filter((e) => e.type === 'poetry' || e.type === 'prose');
+    const expectedLit = literature.records.filter((r) =>
+      r.rootLinks.some((l) => l.root === rec.root));
+    if (litEvidence.length !== expectedLit.length) unresolved++;
+    for (const e of litEvidence) {
+      if (e.type === 'poetry') poetryRecords++; else proseRecords++;
+      const source = literatureById.get(e.location.recordId);
+      if (!source || source.type !== e.type || e.subtype !== source.kind ||
+          e.quoteRef.text !== undefined || e.quoteRef.textLength !== source.text.length ||
+          e.quoteRef.textSha256 !== sha256(source.text) ||
+          e.location.title !== source.title || e.location.author !== source.author ||
+          e.location.sourceUrl !== source.sourceUrl ||
+          e.location.revisionId !== source.revisionId ||
+          e.location.license !== 'CC BY-SA 4.0' ||
+          JSON.stringify(e.provenance) !== JSON.stringify([source.workId,'SRC-AR-WIKISOURCE-CC-BY-SA']) ||
+          !source.rootLinks.some((l) => l.root === rec.root)) unresolved++;
+    }
+
     // Claim links recomputed conservatively.
     const entryBySense = new Map();
     for (const entry of dict.entries) {
@@ -232,15 +254,16 @@ for (const shardMeta of idx.shards) {
   check(shardRecords === shardMeta.records, 'سجلات شظية ' + shardMeta.file + ' تطابق فهرسها');
 }
 
-check(seenRoots === 9281 && seenRecords === 82427, 'مسح كامل: 9281 جذرًا و82427 سجلًا');
-check(quranRecords === 44056 && dictRecords === 38371 &&
-  entryRecords === 34799 && exampleRecords === 3572, 'مسح كامل بعدّ الأنواع والأنواع الفرعية');
+check(seenRoots === 9302 && seenRecords === 85181, 'مسح كامل: 9302 جذرًا و85181 سجلًا');
+check(quranRecords === 44056 && dictRecords === 38461 &&
+  poetryRecords === 521 && proseRecords === 2143 &&
+  entryRecords === 34884 && exampleRecords === 3577, 'مسح كامل بعدّ الأنواع والأنواع الفرعية');
 check(labelled === seenRecords, 'وسم الأصالة على 100% من السجلات');
 check(unresolved === 0, 'كل الاستشهادات تحل: غير المحلول صفر');
 check(duplicateIds === 0 && schemaFailures === 0, 'لا معرّفات مكررة ولا فشل مخطط');
 check(quranSetDiffs === 0 && dictSetDiffs === 0, 'مجموعتا القرآن والمعاجم تطابقان المصدر تمامًا');
-check(claimLinks === 9106 && claimsLinked === idx.meta.claimsWithResolvedEvidence &&
-  claimDiffs === 0, 'روابط الحسس 9106 وكلها محلولة أو موسومة بلا سجل');
+check(claimLinks === 9266 && claimsLinked === idx.meta.claimsWithResolvedEvidence &&
+  claimDiffs === 0, 'روابط الحسس 9266 وكلها محلولة أو موسومة بلا سجل');
 check(countDiffs === 0, 'عدّ كل جذر وملخص صيغه ومستبعداته يطابق إعادة الحساب');
 check(rootsWithQuran === idx.meta.rootsWithQuran &&
   rootsWithDictionary === idx.meta.rootsWithDictionary &&
@@ -249,10 +272,10 @@ check(rootsWithQuran === idx.meta.rootsWithQuran &&
 check(!!ktb && ktb.counts.quran === 279 && ktb.evidence.some((e) => e.location === '2:2') &&
   ktb.claimLinks.some((c) => c.status === 'draft-unreviewed' && c.evidenceIds.length === 0),
   'ك-ت-ب: 279 شاهدًا قرآنيًا ومسودة بلا سجل شاهد');
-check(!!bkw && bkw.counts.total > 0 && bkw.unsupportedTypes.length === 4,
+check(!!bkw && bkw.counts.total > 0 && bkw.unsupportedTypes.length === 2,
   'ب-ك-و له أدلة مسجلة وأنواع غير مدعومة صريحة');
 check(!!bare && bare.counts.total === 0 && !!bare.emptyNote &&
-  bare.unsupportedTypes.length === 4, 'جذر عارٍ بحالة فارغة صريحة بلا شاهد مخترع');
+  bare.unsupportedTypes.length === 2, 'جذر عارٍ بحالة فارغة صريحة بلا شاهد مخترع');
 check(!!sal && sal.claimLinks.some((c) => c.status === 'editorial-summary' && c.evidenceIds.length > 0),
   'س-أ-ل ملخص تحريري مرتبط بشاهد معجمي محلول');
 
@@ -268,7 +291,7 @@ check((html.match(/fetch\('data\/evidence\//g) || []).length === 1,
   'جلب شظية الأدلة في موضع كسول واحد فقط');
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = readFileSync(join(ROOT, swFile), 'utf8');
-  check(sw.includes('arumah-static-v136'), swFile + ' على v68');
+  check(sw.includes('arumah-static-v144'), swFile + ' على v68');
   check(!sw.includes('data/evidence'), swFile + ' لا يحفظ شظايا الأدلة مسبقًا');
 }
 

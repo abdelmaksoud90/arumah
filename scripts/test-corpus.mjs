@@ -37,14 +37,17 @@ const html = readFileSync(join(ROOT, 'index.html'), 'utf8');
 
 // 1. Registry + totals + empty corpora.
 const reg = index.meta.registry;
-check('سجل المدونات: مصحف ومعاجم + 4 فارغة صريحة',
-  reg.length === 6 && reg.filter((c) => c.status.startsWith('unsupported')).length === 4 &&
+check('سجل المدونات: مصحف ومعاجم وشعر ونثر + حديث ونقوش فارغتان صراحة',
+  reg.length === 6 && reg.filter((c) => c.status.startsWith('unsupported')).length === 2 &&
+  reg.find((c) => c.id === 'CORPUS-POETRY')?.size.documents === 211 &&
+  reg.find((c) => c.id === 'CORPUS-PROSE')?.size.documents === 216 &&
+  index.meta.totals.literature.rootRecordLinks === 2664 &&
   reg.filter((c) => c.status.startsWith('unsupported'))
     .every((c) => c.size.documents === 0 && c.size.tokens === 0 && c.reason.includes('لا مصدر موثق مرخّص بعد')));
 check('مجاميع المدونات مطابقة لخط الأساس',
   index.meta.totals.verses === 6236 && index.meta.totals.wordTokens === 78245 &&
-  index.meta.totals.normalizedForms === 14650 && index.meta.totals.roots === 9281 &&
-  index.meta.totals.lemmas === 4284 && index.meta.totals.dictionaryEntries === 34799);
+  index.meta.totals.normalizedForms === 14650 && index.meta.totals.roots === 9302 &&
+  index.meta.totals.lemmas === 4284 && index.meta.totals.dictionaryEntries === 34884);
 
 // 2. Raw identity + independent tokenization.
 const rawByRef = new Map(raw.quran.map((v) => [v.chapter + ':' + v.verse, v.text]));
@@ -98,7 +101,7 @@ for (const meta of index.shards) {
 check('28 شظية ببصمات وأحجام صحيحة',
   index.shards.length === 28 && shardHashBad === 0 &&
   Object.keys(shardForms).length === 14650 &&
-  Object.keys(shardRoots).length === 9281 &&
+  Object.keys(shardRoots).length === 9302 &&
   Object.keys(shardLemmas).length === 4284);
 
 const formColloc = new Map();
@@ -211,7 +214,7 @@ for (const meta of dictIndex.shards) {
     if (JSON.stringify(shardRoots[rec.root].dictionary.locations) !== JSON.stringify(expected)) dictDiffs++;
   }
 }
-check('مواضع مداخل المعاجم 34,799 مطابقة لطبقة Phase 17', dictDiffs === 0 && dictCount === 34799);
+check('مواضع مداخل المعاجم 34,799 مطابقة لطبقة Phase 17', dictDiffs === 0 && dictCount === 34884);
 
 // Frequency tables.
 const expectedTopForms = [...forms.entries()]
@@ -228,8 +231,8 @@ check('جدول تكرار الأوزان 41 مطابق لبيانات Phase 12'
       r.lemmaTokenFrequency === p.frequency.lemmaTokenFrequency;
   }));
 check('توزيع الكتب مجموع مداخله 34,799 وفترة وفاة المؤلف معلنة',
-  index.meta.dictionaryBooks.reduce((a, b) => a + b.entries, 0) === 34799 &&
-  index.meta.dictionaryBooks.filter((b) => b.authorDeath).length === 3);
+  index.meta.dictionaryBooks.reduce((a, b) => a + b.entries, 0) === 34884 &&
+  index.meta.dictionaryBooks.filter((b) => b.authorDeath).length === 8);
 
 // Samples + ambiguity honesty.
 check('عينة الكتاب: مواضع وتكرار ومصاحبة موجودة',
@@ -252,7 +255,7 @@ check('بيانات المدونات لا تُجلب عند تحميل الرئ�
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = readFileSync(join(ROOT, swFile), 'utf8');
   check('SW v69 وبلا حفظ مسبق للمدونات: ' + swFile,
-    sw.includes('arumah-static-v136') && !sw.includes('data/corpus'));
+    sw.includes('arumah-static-v144') && !sw.includes('data/corpus'));
 }
 
 console.log(`\ntest-corpus: ${passed} passed, ${failed} failed`);

@@ -8,7 +8,7 @@ const check=(n,c)=>{if(c)passed++;else{failed++;console.error('FAIL',n);}};
 const meta=read('data/conflict/index.json').meta,cs=meta.conflicts,sum=meta.summary,inv=meta.inventory;
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 check('meta',meta.phase===40&&cs.length===234&&sum.total===234&&sum.rootsAffected===226);
-check('inventory',inv.roots===9281&&inv.records===30194&&inv.verses===6236&&inv.quranMismatch===0&&inv.ktbVerses===279&&inv.elmVerses===728&&inv.coveragePct===98.53&&inv.reviewQueue===291);
+check('inventory',inv.roots===9302&&inv.records===30215&&inv.verses===6236&&inv.quranMismatch===0&&inv.ktbVerses===279&&inv.elmVerses===728&&inv.coveragePct===98.53&&inv.reviewQueue===291);
 check('gold',inv.gold.correct===14529&&inv.gold.covered===14544&&inv.gold.wrong===12&&inv.gold.wrongTokens===27&&inv.gold.override===0);
 check('byType',sum.byType['variant-dispute']===35&&sum.byType['attribution-note']===9&&sum.byType.addad===30&&sum.byType['apparent-definition-difference']===160);
 check('bySeverity',sum.bySeverity.high===44&&sum.bySeverity.medium===190);
@@ -19,7 +19,7 @@ for(const[p,h]of Object.entries(meta.sourceHashes))
  check('source hash '+p,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex')===h);
 check('ui lazy',['conflictView','conflictBtn','نظام التعارضات','تعارضات هذا الجذر',"fetch('data/conflict/index.json')",'function conflictFilter','function openConflict','function loadRootConflicts'].every(m=>html.includes(m))&&html.split("fetch('data/conflict/index.json')").length===3);
 for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v89 lazy',sw.includes('arumah-static-v136')&&!sw.includes('data/conflict'));}
+ check(f+' v89 lazy',sw.includes('arumah-static-v144')&&!sw.includes('data/conflict'));}
 /* independent recomputation */
 const shards=fs.readdirSync(path.join(root,'data/comparison')).filter(f=>f.endsWith('.json')&&f!=='index.json')
  .flatMap(f=>read(path.join('data/comparison',f)).roots||[]);

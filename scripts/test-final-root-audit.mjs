@@ -18,11 +18,11 @@ check('audit arithmetic',meta.audit.before===9274&&
  meta.audit.discoveredQueue===3533&&meta.audit.added===8&&
  meta.audit.duplicates===0&&meta.audit.rejected===9241&&
  meta.audit.heldNotImported===3481&&meta.audit.disputed===234&&
- meta.audit.verified===10&&meta.audit.basic===9271&&
- meta.audit.final===9281&&
- meta.audit.before+7===meta.audit.final);
-check('inventory',meta.inventory.roots===9281&&
- meta.inventory.records===30194&&meta.inventory.verses===6236&&
+ meta.audit.verified===10&&meta.audit.basic===9292&&
+ meta.audit.final===9302&&
+ meta.audit.before+7+21===meta.audit.final);
+check('inventory',meta.inventory.roots===9302&&
+ meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.ktb===279&&meta.inventory.alm===728&&
  meta.inventory.coveragePct===98.53&&meta.inventory.goldCorrect===14529&&
  meta.inventory.goldCovered===14544&&meta.inventory.wrong===12&&
@@ -41,20 +41,20 @@ const roots=read('data/roots.json'),quran=read('data/quran.json'),
  completeness=read('data/root-completeness/index.json').meta,
  conflict=read('data/conflict/index.json').meta;
 const names=new Set(roots.map(r=>r.letters.join('-')));
-check('roots recomputed',roots.length===9281&&
+check('roots recomputed',roots.length===9302&&
  roots.length-new Set(roots.map(r=>r.root)).size===0&&
  roots.length-names.size===0&&
  roots.filter(r=>r.tier==='verified').length===10&&
- roots.filter(r=>r.tier==='basic').length===9271);
+ roots.filter(r=>r.tier==='basic').length===9292);
 const byLen={};roots.forEach(r=>{byLen[r.letters.length]=
  (byLen[r.letters.length]||0)+1;});
-check('byLength recomputed',byLen[3]===6543&&byLen[4]===2555&&
- byLen[5]===183&&meta.audit.byLength[3]===6543);
+check('byLength recomputed',byLen[3]===6560&&byLen[4]===2559&&
+ byLen[5]===183&&meta.audit.byLength[3]===6560);
 check('completeness recomputed',
- completeness.coverageStandard.union===9281&&
+ completeness.coverageStandard.union===9302&&
  completeness.coverageStandard.bare===12&&
- completeness.coverageStandard.lexiconRoots===9269&&
- completeness.coverageStandard.complete4===1551&&
+ completeness.coverageStandard.lexiconRoots===9290&&
+ completeness.coverageStandard.complete4===1619&&
  meta.audit.bare===12);
 check('disputed recomputed',conflict.conflicts.length===234&&
  meta.audit.disputed===234);
@@ -92,7 +92,7 @@ check('ui lazy',html.includes('id="finalRootAuditView"')&&
  html.includes('finalRootAuditView.hidden = view !== finalRootAuditView'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v136')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v144')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-root-audit/.test(sw));}
 check('limits declared',meta.limits.length===4&&
  meta.declaration.includes('المصحف حرفي'));

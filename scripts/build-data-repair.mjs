@@ -23,13 +23,13 @@ let mismatch=0;for(const[r,t]of Object.entries(quran.verses))
  if(rawMap.get(r)!==t)mismatch++;
 const ktb=(quran.byRoot['ك-ت-ب']||[]).length,
  elm=(quran.byRoot['ع-ل-م']||[]).length;
-if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
- ktb!==279||elm!==728||missing.inventory.records!==30194||
+if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
+ ktb!==279||elm!==728||missing.inventory.records!==30215||
  missing.inventory.gold.correct!==14529||
  missing.inventory.gold.covered!==14544||
  missing.inventory.gold.wrong!==12||
  missing.inventory.gold.wrongTokens!==27||
- missing.inventory.coveragePct!==98.53||meanings.length!==9006||
+ missing.inventory.coveragePct!==98.53||meanings.length!==9166||
  quality.summary.queued!==16||quality.summary.criticalViolations!==0)
  throw new Error('baseline differs');
 const hyph=r=>String(r||'').split('').join('-');
@@ -204,9 +204,9 @@ const meta={phase:46,name:'DATA REPAIR ENGINE',schemaVersion:1,
   quran:sha('data/quran.json'),wordIndex:sha('data/word-index.json'),
   meanings:meaningsSha(),patterns:sha('data/patterns.json'),
   quality:sha('data/data-quality/index.json')},
- inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9016,senses:9106,
-  evidence:82427,patterns:41,qualityIssues:16,
+ inventory:{roots:9302,records:30215,verses:6236,quranMismatch:mismatch,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9176,senses:9266,
+  evidence:85181,patterns:41,qualityIssues:16,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  limitations:['لا إصلاح منشور في هذه المرحلة: المشاكل الست عشرة كلها تحتاج مصدرًا أو مراجعة أو بوابة قياس.',
   'التطبيق الآمن المثبت مقصور على المكرر الحرفي داخل تجهيز تجريبي مع رجوع، لا على البيانات المنشورة.',

@@ -16,6 +16,7 @@ const readJson = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 const corpus = readJson('data/corpus/index.json').meta;
 const dictionary = readJson('data/dictionary/index.json').meta;
 const evidence = readJson('data/evidence/index.json').meta;
+const literature = readJson('data/literature/index.json');
 
 const corpusById = {};
 for (const c of corpus.registry) corpusById[c.id] = c;
@@ -60,6 +61,38 @@ function emptyCategory(id, label, extra) {
     reason: EMPTY_REASON,
     entryRule: ENTRY_RULE,
   }, extra || {});
+}
+
+
+function literatureCategory(id, label, type) {
+  const works = literature.works.filter((w) => w.type === type);
+  const records = literature.records.filter((r) => r.type === type);
+  return {
+    id, label,
+    status: 'present-licensed-source',
+    statusLabel: 'نصوص منقولة من مراجعات محددة في ويكي مصدر العربية — CC BY-SA 4.0',
+    fullTexts: works.filter((w) => !w.completeness.includes('باب واحد')).length,
+    documents: records.length,
+    tokens: records.reduce((a, r) => a + r.analysis.tokens, 0),
+    evidenceRecords: evidence.byType[type],
+    texts: works.map((w) => ({
+      title: w.title, author: w.author, kind: type,
+      fullText: !w.completeness.includes('باب واحد'),
+      completeness: w.completeness,
+      records: w.records, recordKind: w.recordKind, tokens: w.tokens,
+      rootRecordLinks: w.rootRecordLinks, rootsLinked: w.rootsLinked,
+      sourceIds: [w.sourceId], sourceUrl: w.sourceUrl,
+      revisionId: w.revisionId, revisionTimestamp: w.revisionTimestamp,
+      licenseStatus: 'العمل الكلاسيكي الأصلي ملك عام؛ تفريغ ويكي مصدر CC BY-SA 4.0',
+      attribution: 'ويكي مصدر العربية ومساهموها، مع رابط المراجعة المحددة',
+      readingSearch: 'القراءة والبحث في قسم «الشعر والنثر»، وروابط الجذور في صفحة الجذر',
+    })),
+    sourceIds: ['SRC-AR-WIKISOURCE-CC-BY-SA'],
+    licenseStatus: 'الأعمال الأصلية ملك عام؛ نص التفريغ CC BY-SA 4.0 مع النسبة والمشاركة بالمثل',
+    note: type === 'poetry'
+      ? 'ثلاث معلقات كاملة كما في صفحات المصدر؛ شرائح «قال الشاعر» داخل المعاجم تبقى منفصلة ولا تُحسب هنا.'
+      : 'الأدب الصغير كما في صفحة المصدر وباب عرض الكتاب من كليلة ودمنة فقط؛ لا ادعاء أن كليلة ودمنة كله مستورد.',
+  };
 }
 
 const quranCorpus = corpusById['CORPUS-QURAN'];
@@ -122,13 +155,8 @@ const categories = [
     evidenceRecords: evidence.byType.hadith,
     note: 'شرائح «وفي الحديث» داخل مقتطفات المعاجم ليست توثيقًا مستقلًا لحديث؛ لا سلسلة ولا تخريج ولا حكم.',
   }),
-  emptyCategory('CLASSICAL-POETRY', 'الشعر والدواوين', {
-    evidenceRecords: evidence.byType.poetry,
-    note: 'شرائح «قال الشاعر» داخل مقتطفات المعاجم ليست ديوانًا ولا توثيقًا مستقلًا لبيت.',
-  }),
-  emptyCategory('CLASSICAL-PROSE', 'النثر الكلاسيكي', {
-    evidenceRecords: evidence.byType.prose,
-  }),
+  literatureCategory('CLASSICAL-POETRY', 'الشعر والدواوين', 'poetry'),
+  literatureCategory('CLASSICAL-PROSE', 'النثر الكلاسيكي', 'prose'),
   emptyCategory('CLASSICAL-HISTORICAL', 'النصوص التاريخية'),
   emptyCategory('CLASSICAL-MODERN', 'النصوص الحديثة', {
     note: 'الأعمال المؤسسية والحديثة المدّعاة في الواجهة (المعجم الوسيط، معجم اللغة العربية المعاصرة) بلا سجلات مستوردة مثبتة وترخيصها Unknown في سجل المصادر؛ لا استيراد بلا إذن/رخصة مثبتة.',
@@ -179,12 +207,13 @@ const meta = {
     evidenceByType: evidence.byType,
   },
   limitations: [
-    'لا نص كلاسيكي كامل على القرص عدا المصحف بمدونته الخاصة؛ التفسير والحديث والشعر والنثر الكلاسيكي والتاريخي والحديث والنقوش فارغة صريحة حتى يدخل مصدر موثق مرخّص بقاعدة مقام التغطية.',
+    'الشعر والنثر بداية موثقة من ويكي مصدر العربية لا مكتبة شاملة؛ التفسير والحديث والتاريخي والحديث والنقوش فارغة صريحة حتى يدخل مصدر موثق مرخّص بقاعدة مقام التغطية.',
     'مقتطفات المعاجم أفضل 4 كتب عربية لكل جذر + الإنجليزي، مقصوصة حيث وُسمت، والطبعة والمجلد والصفحة غير مسجلة؛ ليست نصوص الكتب الكاملة وغياب كتاب هنا لا يعني غيابه من الكتاب نفسه.',
     'ترخيص النسخة الرقمية للمصحف ومدوّنة النسبة Unknown في سجل المصادر؛ Legacy-active بلا توسيع ولا ادعاء قانونية. مجموعة مقتطفات المعاجم الرقمية GPL-3.0 وطبعات الكتب نفسها Unknown.',
     'المصادر المدّعاة في الواجهة (مقاييس اللغة، المعجم الوسيط، معجم اللغة العربية المعاصرة) بلا سجلات مستوردة؛ ظاهرة في السجل بوصفها ادعاءً بلا نص حتى تثبت طبعتها ورخصتها.',
   ],
   sources: ['SRC-QURAN-TEXT-SIMPLE', 'SRC-QURAN-CORPUS-DD', 'SRC-LEXICON-DATASET-HF',
+    'SRC-AR-WIKISOURCE-CC-BY-SA',
     ...books.map((b) => b.id), 'SRC-CLAIM-MAQAYIS', 'SRC-CLAIM-WASIT', 'SRC-CLAIM-MUASIRA'],
 };
 

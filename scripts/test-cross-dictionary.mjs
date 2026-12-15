@@ -57,7 +57,7 @@ const bookIds = idx.meta.books.map((b) => b.id);
 
 check(idx.meta.phase === 18 && idx.shards.length === 28, 'فهرس Phase 18 بـ28 شظية');
 check(bookIds.length === 9 && bookIds[8] === 'SRC-DICT-ENGLISH', '9 كتب والإنجليزي أخيرًا');
-check(idx.meta.roots === 9281 && idx.meta.rootsCompared === 8987 &&
+check(idx.meta.roots === 9302 && idx.meta.rootsCompared === 9008 &&
   idx.meta.rootsSingleEntry === 282 && idx.meta.rootsNoEntry === 12, 'مجاميع الحالات بالمقيس');
 check(idx.meta.variantDisputes === 35 && idx.meta.attributionNotes === 9 &&
   idx.meta.addad === 30, 'خلافات موثقة 35+9+30');
@@ -189,7 +189,7 @@ for (const shardMeta of idx.shards) {
     }
   }
 }
-check(seen === 9281 && compared === idx.meta.rootsCompared &&
+check(seen === 9302 && compared === idx.meta.rootsCompared &&
   single === idx.meta.rootsSingleEntry && noEntry === idx.meta.rootsNoEntry, 'حالات الجذور تطابق meta');
 check(defPairs === idx.meta.definitionPairs && defShared === idx.meta.definitionPairsShared &&
   defZero === idx.meta.definitionPairsZeroShared, 'أزواج التعريفات تطابق meta');
@@ -224,7 +224,7 @@ check((html.match(/fetch\('data\/comparison\//g) || []).length === 1,
   'جلب شظية المقارنة في موضع كسول واحد فقط');
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = readFileSync(join(ROOT, swFile), 'utf8');
-  check(sw.includes('arumah-static-v136'), swFile + ' على v68');
+  check(sw.includes('arumah-static-v144'), swFile + ' على v68');
   check(!sw.includes('data/comparison'), swFile + ' لا يحفظ شظايا المقارنة مسبقًا');
 }
 

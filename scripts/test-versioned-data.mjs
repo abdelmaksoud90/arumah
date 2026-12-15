@@ -12,15 +12,15 @@ const meta=read('data/versioned-data/index.json').meta;
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 check('meta',meta.phase===42&&meta.schemaVersion===1&&
  meta.datasetVersion==='arumah-data-phase42-2026-12-14');
-check('summary',meta.summary.layers===39&&meta.summary.files===1053&&
- meta.summary.bytes===295257240&&meta.summary.schemaVersioned===30&&
- meta.summary.legacyUnversioned===9&&meta.summary.changelogEntries===24&&
+check('summary',meta.summary.layers===43&&meta.summary.files===1089&&
+ meta.summary.bytes===307357313&&meta.summary.schemaVersioned===32&&
+ meta.summary.legacyUnversioned===11&&meta.summary.changelogEntries===24&&
  meta.summary.missingGateRecords===18);
-check('inventory',meta.inventory.roots===9281&&meta.inventory.records===30194&&
+check('inventory',meta.inventory.roots===9302&&meta.inventory.records===30215&&
  meta.inventory.verses===6236&&meta.inventory.quranMismatch===0&&
  meta.inventory.ktbVerses===279&&meta.inventory.elmVerses===728&&
- meta.inventory.coveragePct===98.53&&meta.inventory.meanings===9016&&
- meta.inventory.senses===9106&&meta.inventory.evidence===82427&&
+ meta.inventory.coveragePct===98.53&&meta.inventory.meanings===9176&&
+ meta.inventory.senses===9266&&meta.inventory.evidence===85181&&
  meta.inventory.patterns===41);
 check('gold',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
@@ -31,7 +31,7 @@ check('publish held',meta.publishState.liveVersion==='published-current'&&
 check('excluded raw+self',meta.summary.excluded.join()===
  'data/raw,data/versioned-data'&&
  !meta.layers.some(l=>l.id==='raw'||l.id==='versioned-data'));
-check('unique layers',new Set(meta.layers.map(l=>l.id)).size===39);
+check('unique layers',new Set(meta.layers.map(l=>l.id)).size===43);
 check('every layer complete',meta.layers.every(l=>l.label&&l.path&&l.version&&
  l.contentHash.length===64&&l.files===l.fileHashes.length&&l.bytes>0&&
  l.counts&&Object.keys(l.counts).length>0&&l.source&&
@@ -51,9 +51,9 @@ for(const l of meta.layers){
  const canonical=l.fileHashes.map(f=>f.path+'\0'+f.bytes+'\0'+f.sha256).join('\n');
  if(bytes!==l.bytes||sha(Buffer.from(canonical,'utf8'))!==l.contentHash)
   layerMismatches++;}
-check('all 1053 file hashes recomputed',filesSeen===1053&&fileMismatches===0);
-check('all 39 layer hashes recomputed',layerMismatches===0&&bytesSeen===295257240);
-check('no duplicate file paths',seenPaths.size===1053);
+check('all 1089 file hashes recomputed',filesSeen===1089&&fileMismatches===0);
+check('all 43 layer hashes recomputed',layerMismatches===0&&bytesSeen===307357313);
+check('no duplicate file paths',seenPaths.size===1089);
 const datasetHash=sha(Buffer.from(meta.layers.map(l=>
  l.id+'\0'+l.bytes+'\0'+l.contentHash).join('\n'),'utf8'));
 check('dataset hash recomputed',datasetHash===meta.datasetHash);
@@ -67,14 +67,14 @@ for(const name of fs.readdirSync(path.join(root,'data')).sort()){
  const abs=path.join(root,'data',name);
  if(fs.statSync(abs).isDirectory())walk(abs,'data/'+name,disk);
  else disk.push('data/'+name);}
-check('manifest covers disk exactly',disk.length===1053&&
+check('manifest covers disk exactly',disk.length===1089&&
  disk.every(p=>seenPaths.has(p)));
 const layer=id=>meta.layers.find(l=>l.id===id);
-check('core counts',layer('roots.json').counts.roots===9281&&
+check('core counts',layer('roots.json').counts.roots===9302&&
  layer('quran.json').counts.verses===6236&&
  layer('quran.json').counts.rootVerseLinks===44056&&
  layer('word-index.json').counts.entries===13988&&
- layer('meanings').counts.meanings===9006&&
+ layer('meanings').counts.meanings===9166&&
  layer('patterns.json').counts.patterns===41);
 check('legacy explicit',layer('roots.json').schemaVersion===null&&
  layer('roots.json').versionStatus===
@@ -117,7 +117,7 @@ check('ui lazy',['versionedDataView','versionedDataBtn','البيانات الم
  'versionedExportBtn','versionedChangeExportBtn'].every(m=>html.includes(m))&&
  html.split("fetch('data/versioned-data/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v91 lazy',sw.includes('arumah-static-v136')&&!sw.includes('data/versioned-data'));}
+ check(f+' v91 lazy',sw.includes('arumah-static-v144')&&!sw.includes('data/versioned-data'));}
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  raw=read('data/raw/quran-text-simple.json').quran,
  wordIndex=read('data/word-index.json'),meanings=loadMeaningsData().meanings;
@@ -127,7 +127,7 @@ check('quran verbatim',mismatch===0&&Object.keys(quran.verses).length===6236&&
  quran.byRoot['ك-ت-ب'].length===279&&quran.byRoot['ع-ل-م'].length===728);
 check('sal untouched',meanings.find(x=>x.root==='س-أ-ل').summary
  .includes('السؤال: طلبُ الشيءِ أو الخبر'));
-check('controls',roots.length===9281&&wordIndex['كتاب']==='ك-ت-ب'&&
+check('controls',roots.length===9302&&wordIndex['كتاب']==='ك-ت-ب'&&
  wordIndex['يبكون']==='ب-ك-و'&&!wordIndex['كمبيوتر']);
 const a=html.indexOf('/* VERSIONED-DATA-CORE-START */'),
  b=html.indexOf('/* VERSIONED-DATA-CORE-END */');
@@ -136,10 +136,10 @@ const ctx={console};vm.createContext(ctx);
 vm.runInContext(html.slice(a,b)+
  '\nthis.versionedLayerFilter=versionedLayerFilter;'+
  'this.versionedChangeValidate=versionedChangeValidate;',ctx);
-check('filter all',ctx.versionedLayerFilter(meta.layers,'','').items.length===39);
-check('filter schema',ctx.versionedLayerFilter(meta.layers,'','schema-versioned').items.length===30);
+check('filter all',ctx.versionedLayerFilter(meta.layers,'','').items.length===43);
+check('filter schema',ctx.versionedLayerFilter(meta.layers,'','schema-versioned').items.length===32);
 check('filter legacy',ctx.versionedLayerFilter(meta.layers,'',
- 'legacy-recorded-before-version-manifest').items.length===9);
+ 'legacy-recorded-before-version-manifest').items.length===11);
 check('filter evidence',ctx.versionedLayerFilter(meta.layers,'evidence','').items.length===1);
 check('filter arabic',ctx.versionedLayerFilter(meta.layers,'الأدلة','').items.length===1);
 check('filter empty honest',ctx.versionedLayerFilter(meta.layers,'كمبيوتر','').items.length===0);

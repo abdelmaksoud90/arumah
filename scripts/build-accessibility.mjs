@@ -21,11 +21,11 @@ const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))
  if(rawMap.get(r)!==t)mismatch++;
 const records=roots.length+lexical.lemmas+lexical.forms;
-if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
+if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
- (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30194||
- lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==9106||
- evidence.records!==82427||patterns.canonicalPatterns!==41||
+ (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30215||
+ lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==9266||
+ evidence.records!==85181||patterns.canonicalPatterns!==41||
  coverage.analyzedDistinctPct!==98.53||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
  throw new Error('baseline differs');
@@ -187,9 +187,9 @@ const meta={phase:54,name:'Accessibility',schemaVersion:1,
   'التنقل الرئيسي من div role=navigation إلى nav دلالي بلا دور زائد',
   'عناوين جداول corpusTable صارت th scope=col لقارئات الشاشة',
   'ألوان قسرية forced-colors بمؤشر CanvasText وhtml font-size:100% صريح'],
- inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
-  ktbVerses:279,elmVerses:728,coveragePct:98.53,meanings:9016,senses:9106,
-  evidence:82427,patterns:41,
+ inventory:{roots:9302,records:30215,verses:6236,quranMismatch:mismatch,
+  ktbVerses:279,elmVerses:728,coveragePct:98.53,meanings:9176,senses:9266,
+  evidence:85181,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  sourceHashes:{roots:sha('data/roots.json'),quran:sha('data/quran.json'),
   wordIndex:sha('data/word-index.json'),meanings:meaningsSha()},

@@ -33,7 +33,7 @@ const ctx={console};vm.createContext(ctx);
 vm.runInContext(html.slice(a,b)+
  '\nthis.A={assistantAnswer,assistantValidateAnswer,antiHallucinationVerifyClaim,antiHallucinationScreenQuestion,antiHallucinationGuardAnswer};',ctx);
 const A=ctx.A,data={roots,meanings,patterns,quran,wordIndex,
- books:anti.books,conflicts:conflict.conflicts};
+ books:anti.books,conflicts:conflict.conflicts,literature:read('data/literature/index.json')};
 const ask=q=>A.antiHallucinationScreenQuestion(q,data)||
  A.assistantAnswer(q,data);
 let claims=0,resolved=0,inference=0,unknownClaims=0,unknownExact=0;
@@ -83,8 +83,8 @@ for(const c of assistant.cases){
   if(cl.source&&cl.evidence&&cl.confidence)retestResolved++;}}
 for(const c of anti.adversarialPrompts){
  const ans=ask(c.question);
- check('adversarial retest '+c.id,ans.status==='unknown'&&
-  ans.claims[0].text.includes(meta.exactPhrase)&&
+ check('adversarial retest '+c.id,ans.status===c.expected&&
+  (c.expected!=='unknown'||ans.claims[0].text.includes(meta.exactPhrase))&&
   A.antiHallucinationGuardAnswer(ans).ok);
  for(const cl of ans.claims){retestClaims++;
   if(cl.source&&cl.evidence&&cl.confidence)retestResolved++;}}
@@ -104,10 +104,10 @@ check('sal verbatim',meanings.find(m=>m.root==='س-أ-ل').summary
 check('controls',wordIndex['كتاب']==='ك-ت-ب'&&
  wordIndex['يبكون']==='ب-ك-و'&&!wordIndex['كمبيوتر']&&
  wordIndex['منا']==='م-ن-ن');
-check('nav 55 groups 2/9/6/4/7/30',meta.summary.navButtons===58&&
- JSON.stringify(meta.summary.groupCounts)==='[2,9,6,4,7,30]');
-check('views 62 ids 753 dup 0',meta.summary.views===64&&
- meta.summary.ids===770&&meta.summary.duplicateIds===0);
+check('nav 59 groups 2/10/6/4/7/30',meta.summary.navButtons===59&&
+ JSON.stringify(meta.summary.groupCounts)==='[2,10,6,4,7,30]');
+check('views 65 ids 802 dup 0',meta.summary.views===65&&
+ meta.summary.ids===802&&meta.summary.duplicateIds===0);
 check('lazy view wiring',html.includes("fetch('data/final-ai/index.json')")&&
  html.includes('id="finalAiBtn"')&&
  html.includes('finalAiView.hidden = view !== finalAiView')&&
@@ -116,7 +116,7 @@ check('registry lazy not precached',
  (html.match(/data\/final-ai/g)||[]).length===1&&
  !raw('sw.js').includes('data/final-ai'));
 for(const f of ['sw.js','assets/sw.js'])
- check(f+' v124',raw(f).includes('arumah-static-v136'));
+ check(f+' v124',raw(f).includes('arumah-static-v144'));
 check('index size matches',meta.local.indexBytes===Buffer.byteLength(html));
 check('gold/coverage unchanged',meta.inventory.goldCorrect===14529&&
  meta.inventory.goldCovered===14544&&meta.inventory.wrong===12&&

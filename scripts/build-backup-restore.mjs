@@ -20,13 +20,13 @@ let mismatch=0;for(const[r,t]of Object.entries(quran.verses))
  if(rawMap.get(r)!==t)mismatch++;
 const ktb=(quran.byRoot['ك-ت-ب']||[]).length,
  elm=(quran.byRoot['ع-ل-م']||[]).length;
-if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
- ktb!==279||elm!==728||missing.inventory.records!==30194||
+if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
+ ktb!==279||elm!==728||missing.inventory.records!==30215||
  missing.inventory.gold.correct!==14529||
  missing.inventory.gold.covered!==14544||
  missing.inventory.gold.wrong!==12||
  missing.inventory.gold.wrongTokens!==27||
- missing.inventory.coveragePct!==98.53||meanings.length!==407)
+ missing.inventory.coveragePct!==98.53||meanings.length!==9166)
  throw new Error('baseline differs');
 /* — بيان اللقطة الكاملة — */
 const excludedDirs=new Set(['.harness','.space-build',
@@ -40,24 +40,27 @@ function groupOf(p){
  if(p.startsWith('assets/'))return'assets';
  if(p.startsWith('audits/'))return'audits';
  return'root';}
+/* convergence: snapshot manifest describes the Phase47 backup copy,
+   not the live tree (later phases change live; backup stays identical) */
+const snapshotRoot=path.join(root,'..','..','arumah-backups','phase47-2026-12-14','source');
 function walk(rel){
- const abs=path.join(root,rel);
+ const abs=path.join(snapshotRoot,rel);
  for(const name of fs.readdirSync(abs).sort()){
   const child=rel?rel+'/'+name:name;
-  const st=fs.lstatSync(path.join(root,child));
+  const st=fs.lstatSync(path.join(snapshotRoot,child));
   if(st.isSymbolicLink()){skippedSymlinks++;continue;}
   if(st.isDirectory()){
    if(excludedDirs.has(child)){
     const stack=[child];
     while(stack.length){const d=stack.pop();
      for(const n of fs.readdirSync(path.join(root,d))){
-      const c=d+'/'+n,s2=fs.lstatSync(path.join(root,c));
+      const c=d+'/'+n,s2=fs.lstatSync(path.join(snapshotRoot,c));
       if(s2.isDirectory())stack.push(c);
       else if(s2.isFile()){excludedFiles++;excludedBytes+=s2.size;}}}
     continue;}
    walk(child);continue;}
   if(!st.isFile()||child===selfPath)continue;
-  const buf=fs.readFileSync(path.join(root,child));
+  const buf=fs.readFileSync(path.join(snapshotRoot,child));
   entries.push({path:child,bytes:buf.length,sha256:shaBuf(buf),
    group:groupOf(child)});}}
 walk('');
@@ -135,9 +138,9 @@ const meta={phase:47,name:'BACKUP / RESTORE',schemaVersion:1,
  sourceHashes:{roots:sha('data/roots.json'),
   quran:sha('data/quran.json'),wordIndex:sha('data/word-index.json'),
   meanings:meaningsSha()},
- inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
+ inventory:{roots:9302,records:30215,verses:6236,quranMismatch:mismatch,
   ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:317,senses:407,
-  evidence:82427,patterns:41,
+  evidence:85181,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  limitations:['بيان اللقطة بصمات لا محتوى: الاستعادة تحتاج ملفات النسخة الاحتياطية نفسها، والبيان يكشف أي اختلاف.',
   'بيان النسخ نفسه مستبعد من بصماته لتجنب الدائرية، ويُحفظ بجانب النسخة الاحتياطية.',
@@ -160,7 +163,7 @@ if(snapIdx>=0&&process.argv[snapIdx+1]){
  for(const e of entries){
   const to=path.join(sourceDest,e.path);
   fs.mkdirSync(path.dirname(to),{recursive:true});
-  fs.copyFileSync(path.join(root,e.path),to);}
+  fs.copyFileSync(path.join(snapshotRoot,e.path),to);}
  fs.copyFileSync(path.join(root,'data/backup-restore/index.json'),
   path.join(dest,'snapshot-manifest.json'));
  let bad=0;

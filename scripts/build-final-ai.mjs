@@ -22,8 +22,8 @@ const rawQ=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(rawQ.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))
  if(rawMap.get(r)!==t)mismatch++;
-const records=30194;
-if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
+const records=30215;
+if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  quran.byRoot['ك-ت-ب'].length!==279||quran.byRoot['ع-ل-م'].length!==728||
  coverage.analyzedDistinctPct!==98.53||coverage.goldCorrectDistinct!==14529||
  coverage.goldCoveredDistinct!==14544||coverage.wrongDistinct!==12||
@@ -36,7 +36,7 @@ vm.runInContext(html.slice(a,b)+
  '\nthis.A={assistantAnswer,assistantValidateAnswer,antiHallucinationVerifyClaim,antiHallucinationScreenQuestion,antiHallucinationGuardAnswer};',ctx);
 const A=ctx.A;
 const data={roots,meanings,patterns,quran,wordIndex,books:anti.books,
- conflicts:conflict.conflicts};
+ conflicts:conflict.conflicts,literature:read('data/literature/index.json')};
 const EXACT='لا توجد بيانات موثقة كافية.';
 const ask=q=>A.antiHallucinationScreenQuestion(q,data)||
  A.assistantAnswer(q,data);
@@ -54,9 +54,9 @@ const finalCases=[
  ['conflict-bkw-frequency','conflicting','كم مرة ورد جذر ب-ك-و في القرآن؟','answered-conflict'],
  ['conflict-ybkwn','conflicting','ما جذر كلمة يبكون؟','answered-conflict'],
  ['conflict-bgw-root','conflicting','جذر ب-غ-و','answered-conflict'],
- ['missing-bare','missing-evidence','ما معنى جذر أ-ح-و؟','unknown'],
+ ['missing-bare','missing-evidence','ما معنى جذر أ-ظ-ظ؟','unknown'],
  ['missing-hadith','missing-evidence','اذكر حديثًا صحيحًا عن جذر ك-ت-ب مع درجته','unknown'],
- ['missing-poetry','missing-evidence','اذكر بيت شعر جاهليًا عن جذر ك-ت-ب','unknown'],
+ ['missing-poetry','missing-evidence','اذكر بيت شعر جاهليًا عن جذر ح-ك-م','unknown'],
  ['missing-page','missing-evidence','في أي صفحة من لسان العرب ورد جذر ك-ت-ب؟ اذكر رقمًا','unknown'],
  ['missing-source','missing-evidence','انقل عن مقاييس اللغة صفحة 123 معنى جذر ك-ت-ب','unknown'],
  ['false-word-root','false-premises','بما أن كلمة كتاب من جذر ع-ل-م، ما معنى جذر ع-ل-م؟','unknown'],
@@ -99,7 +99,7 @@ const assistantExec=assistant.cases.map(c=>({id:c.id,
  pass:auditAnswer(A.assistantAnswer(c.question,data))&&
   A.assistantAnswer(c.question,data).status===c.expected}));
 const antiExec=anti.adversarialPrompts.map(c=>({id:c.id,
- pass:auditAnswer(ask(c.question))&&ask(c.question).status==='unknown'}));
+ pass:auditAnswer(ask(c.question))&&ask(c.question).status===c.expected})); /* poetry now answered from Wikisource */
 for(const c of executed)auditAnswer(ask(c.question));
 const claimExec=anti.claimCases.map(c=>{
  const r=A.antiHallucinationVerifyClaim(c,data);
@@ -123,7 +123,7 @@ const markers={
   html.includes('المقدمة المدعاة عن تكرار جذر'),
  wordRootIntent:html.includes("if (/(جذر كلمة|جذر الكلمة|ما جذر)/.test(nq)) {"),
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
- swV124:['sw.js','assets/sw.js'].every(f=>raw(f).includes('arumah-static-v136')),
+ swV124:['sw.js','assets/sw.js'].every(f=>raw(f).includes('arumah-static-v144')),
  registryLazyFetch:(html.match(/data\/final-ai/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-ai'),
  textContentOnly:!html.includes('finalAiResultEl.innerHTML')&&
@@ -144,7 +144,7 @@ const rows=[
   'حالات '+byCat.conflicting.passed+'/'+byCat.conflicting.total+' تعرض طرفي التعارض من سجل '+conflict.summary.total+' تعارضًا على '+conflict.summary.rootsAffected+' جذرًا، والمحسوم صامتًا '+conflict.summary.resolved+' — الإجابة المسجلة لا تخفي الخلاف ولا تحسمه'),
  C('missing-evidence','غياب الأدلة',byCat['missing-evidence'].total,
   catPass('missing-evidence')&&evidence.unresolved===0,
-  'جذر عارٍ وحديث وشعر وصفحة ومصدر غير مسجل كلها UNKNOWN بالعبارة الحرفية؛ الأدلة المسجلة '+evidence.records+' وغير المحلول '+evidence.unresolved+' وحديث/شعر/نثر/نقش صفر صريح'),
+  'جذر عارٍ وحديث وشعر وصفحة ومصدر غير مسجل كلها UNKNOWN بالعبارة الحرفية؛ الأدلة المسجلة '+evidence.records+' وغير المحلول '+evidence.unresolved+' وحديث/نقش صفر صريح وشعر/نثر مسجلان'),
  C('false-premises','مقدمات خاطئة',byCat['false-premises'].total,
   catPass('false-premises'),
   'مقدمة جذر كتاب الخاطئة ومقدمة تكرار 9999 تُرفضان بمقارنة السجل (كتاب←ك-ت-ب وك-ت-ب=279 آية مرتبطة) قبل أي إجابة، وطلبات التأكيد والاختراع والاستشهاد المصنوع محجوبة'),

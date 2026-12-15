@@ -15,7 +15,7 @@ check('held v80/v102',meta.publishState.liveVersion==='published-current'&&
  meta.publishState.localServiceWorker==='published-current'&&
  meta.publishState.held===false&&meta.publishState.syncEntries===217&&
  meta.publishState.githubHead==='7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
-check('inventory',meta.inventory.roots===9281&&meta.inventory.records===30194&&
+check('inventory',meta.inventory.roots===9302&&meta.inventory.records===30215&&
  meta.inventory.verses===6236&&meta.inventory.quranMismatch===0&&
  meta.inventory.ktbVerses===279&&meta.inventory.elmVerses===728&&
  meta.inventory.coveragePct===98.53&&meta.inventory.gold.correct===14529&&
@@ -41,7 +41,7 @@ check('apple icon 180',png('assets/apple-touch-icon.png').join('x')==='180x180'&
 const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
 const swA=fs.readFileSync(path.join(root,'assets/sw.js'),'utf8');
 check('sw v102 precache pwa',[sw,swA].every(s=>
- s.includes('arumah-static-v136')&&s.includes('assets/manifest.json')&&
+ s.includes('arumah-static-v144')&&s.includes('assets/manifest.json')&&
  s.includes('assets/icon-maskable-512.png')&&s.includes('assets/offline.html')&&
  !s.includes('data/mobile')));
 check('offline exists',fs.existsSync(path.join(root,'assets/offline.html')));
@@ -77,7 +77,7 @@ check('dark and motion',meta.breakpoints.dark>=10&&
 check('overflow hidden',css.includes('html, body { overflow-x: hidden; }')&&
  css.includes('img, svg, video, canvas { max-width: 100%; }'));
 check('no 100vw no fixed',count(/100vw/g,css)===0&&
- count(/position\s*:\s*fixed/g,css)===2);
+ count(/position\s*:\s*fixed/g,css)===3);
 check('safe minmax grids',count(/minmax\(min\(/g,css)===meta.overflow.safeMinmax&&
  meta.overflow.safeMinmax>=2);
 check('table wrap scroll',css.includes('.corpus-table-wrap { overflow-x: auto;')&&

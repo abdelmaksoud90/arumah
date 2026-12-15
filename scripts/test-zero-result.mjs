@@ -66,17 +66,18 @@ const raw = read('data/raw/quran-text-simple.json').quran;
 check('phase31 reasons8 features6 cases16',
   meta.phase === 31 && meta.reasons.length === 8 &&
   meta.features.length === 6 && meta.cases.length === 16);
-check('records 30194 roots 9281', records.length === 30194 &&
-  meta.inventory.records === 30194 && meta.inventory.roots === 9281);
+check('records 30215 roots 9302', records.length === 30215 &&
+  meta.inventory.records === 30215 && meta.inventory.roots === 9302);
 check('meaning gap recomputed',
   count((r) => r.meaning) === meta.inventory.withMeaning &&
   count((r) => !r.meaning) === meta.inventory.withoutMeaning);
 const bare = Object.keys(rootAttrs).filter((k) => rootAttrs[k][0].length === 0).sort();
 check('bare roots 12 recomputed', bare.length === 12 &&
   JSON.stringify(bare) === JSON.stringify(meta.inventory.bareRootList));
-check('unsupported evidence 4 zero',
-  ['hadith', 'poetry', 'prose', 'inscription'].every((e) => evCount(e) === 0) &&
-  meta.inventory.unsupportedEvidenceTypes.length === 4);
+check('unsupported evidence 2 zero',
+  ['hadith', 'inscription'].every((e) => evCount(e) === 0) &&
+  evCount('poetry') > 0 && evCount('prose') > 0 &&
+  meta.inventory.unsupportedEvidenceTypes.length === 2);
 check('gold/coverage', meta.inventory.gold.correctDistinct === 14529 &&
   meta.inventory.gold.coveredDistinct === 14544 &&
   meta.inventory.gold.wrongDistinct === 12 && meta.inventory.coveragePct === 98.53);
@@ -92,7 +93,7 @@ const zeroChecks = [
   () => count((r) => norm(r.display).includes(norm('كمبيوتر'))),
   () => count((r) => r.lexicalClass === 'particle' && r.meaning),
   () => evCount('hadith'),
-  () => evCount('poetry'),
+  () => evCount('inscription'),
   () => count((r) => r.root === 'ب-ك-و' && r.pattern === 'فاعل'),
   () => count((r) => r.type === 'root' && r.lexicalClass === 'particle'),
   () => count((r) => r.meaning && norm(r.meaning).includes(norm('كمبيوتر'))),
@@ -117,7 +118,7 @@ check('filter parts recomputed',
   meta.cases[5].parts[0].count === count((r) => r.lexicalClass === 'particle') &&
   meta.cases[8].parts[0].count === count((r) => r.root === 'ب-ك-و') &&
   meta.cases[8].parts[1].count === count((r) => r.pattern === 'فاعل') &&
-  meta.cases[9].parts[0].count === 9281);
+  meta.cases[9].parts[0].count === 9302);
 // suggestion precision: every suggestion is a real record, distance exact
 let sugTotal = 0, sugOk = 0;
 const seeds = { 1: 'زززز', 3: 'ززز', 15: 'المواقف' };
@@ -165,7 +166,7 @@ check('lazy: one zero-result fetch site',
   html.split("fetch('data/zero-result/index.json')").length === 2);
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = fs.readFileSync(path.join(root, swFile), 'utf8');
-  check(swFile + ' v80, no precache', sw.includes('arumah-static-v136') &&
+  check(swFile + ' v80, no precache', sw.includes('arumah-static-v144') &&
     !sw.includes('data/zero-result'));
 }
 console.log(`test-zero-result: ${passed}/${passed + failed}`);

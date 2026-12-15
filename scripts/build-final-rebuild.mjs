@@ -46,10 +46,10 @@ const checks=[
    'gold '+coverage.goldCorrectDistinct+'/'+coverage.goldCoveredDistinct+
    ' وخاطئ '+coverage.wrongDistinct+' وتجاوز '+
    coverage.goldParticleOverrideDistinct+' وتغطية 98.53% بلا تراجع'),
- C('integrity','فحص السلامة',roots.length===9281&&
-   lexical.lemmas===4284&&lexical.forms===16629&&evidence.records===82427,
+ C('integrity','فحص السلامة',roots.length===9302&&
+   lexical.lemmas===4284&&lexical.forms===16629&&evidence.records===85181,
    roots.length+' جذرًا و'+lexical.lemmas+' لمّة و'+lexical.forms+
-   ' صيغة و'+evidence.records+' شاهدًا (حديث/شعر/نثر/نقش صفر صريح)'),
+   ' صيغة و'+evidence.records+' شاهدًا (حديث/نقش صفر صريح وشعر/نثر مسجلان)'),
  C('duplicates','فحص التكرار',dupRoots===0&&dupHyph===0,
    'جذور مكررة '+dupRoots+' وأسماء بشرطة مكررة '+dupHyph),
  C('orphans','فحص اليتيم',byRootOrphans===0&&wiOrphans===0,
@@ -65,7 +65,7 @@ const meta={phase:66,name:'Final Data Rebuild',schemaVersion:1,
  declaration:'إعادة بناء نهائية في شجرة معزولة لا في الحية: كل باني أعيد تشغيله من مصادره وقورن مخرجه بالحالي ملفًا ملفًا. المطابق لا يُمسّ، والطابع الزمني وحده ليس محتوى، والمختلف صُنّف بصمات متسلسلة وتوقيتات وجرودًا قديمة معلنة — ولا يُطبّق على البيانات إلا مثبت، فالمطبّق صفر لأن المحتوى العلمي مطابق. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.',
  publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'},
- inventory:{roots:roots.length,records:30194,
+ inventory:{roots:roots.length,records:30215,
   verses:Object.keys(quran.verses).length,
   ktb:quran.byRoot['ك-ت-ب'].length,alm:quran.byRoot['ع-ل-م'].length,
   coveragePct:coverage.analyzedDistinctPct,
@@ -90,7 +90,7 @@ const meta={phase:66,name:'Final Data Rebuild',schemaVersion:1,
   indexSha256:crypto.createHash('sha256').update(html).digest('hex')},
  limits:['إعادة البناء في شجرة معزولة على هذا الجهاز؛ لا نشر ولا تطبيق على البيانات الحية في هذه المرحلة',
   'المختلف الـ37 جرود وبصمات وتوقيتات لا محتوى علمي؛ تحديث الجرود القديمة (تصميم/أمن/نسخة احتياطية) يغيّر بصمات متسلسلة كثيرة فأُعلن ولم يُطبّق',
-  'حديث/شعر/نثر/نقش صفر صريح حتى مصدر موثق مرخص',
+  'حديث/نقش صفر صريح وشعر/نثر مسجلان حتى مصدر موثق مرخص',
   'الفحص البصري على هاتف المستخدم بعد تحققه والنشر'],
  sources:['data/roots.json','data/quran.json','data/word-index.json',
   'data/analyzer-coverage.json','scripts/build-*.mjs']};

@@ -99,7 +99,7 @@ const hyph = (letters) => letters.join('-');
 // Expansion batches 1-3 (2026-12-14): +100+100+100 Qur'anic roots
 // (part-8, part-9, part-10), skipped insufficient declared in the gate files —
 // selection is the original qc>=29 set plus exactly the part-8/9/10 roots.
-const BATCH1 = new Set(['meanings-part-8.json', 'meanings-part-9.json', 'meanings-part-10.json', 'meanings-part-11.json', 'meanings-part-12.json', 'meanings-part-13.json', 'meanings-part-14.json', 'meanings-part-15.json', 'meanings-part-16.json', 'meanings-part-17.json', 'meanings-part-18.json', 'meanings-part-19.json', 'meanings-part-20.json', 'meanings-part-21.json', 'meanings-part-22.json', 'meanings-part-23.json', 'meanings-part-24.json', 'meanings-part-25.json', 'meanings-part-26.json', 'meanings-part-27.json', 'meanings-part-28.json', 'meanings-part-29.json', 'meanings-part-30.json', 'meanings-part-31.json', 'meanings-part-32.json', 'meanings-part-33.json', 'meanings-part-34.json', 'meanings-part-35.json', 'meanings-part-36.json', 'meanings-part-37.json', 'meanings-part-38.json', 'meanings-part-39.json', 'meanings-part-40.json', 'meanings-part-41.json', 'meanings-part-42.json', 'meanings-part-43.json', 'meanings-part-44.json', 'meanings-part-45.json', 'meanings-part-46.json', 'meanings-part-47.json', 'meanings-part-48.json', 'meanings-part-49.json', 'meanings-part-50.json', 'meanings-part-51.json', 'meanings-part-52.json', 'meanings-part-53.json', 'meanings-part-54.json', 'meanings-part-55.json', 'meanings-part-56.json', 'meanings-part-57.json', 'meanings-part-58.json', 'meanings-part-59.json', 'meanings-part-60.json', 'meanings-part-61.json', 'meanings-part-62.json', 'meanings-part-63.json', 'meanings-part-64.json', 'meanings-part-65.json', 'meanings-part-66.json', 'meanings-part-67.json', 'meanings-part-68.json', 'meanings-part-69.json', 'meanings-part-70.json', 'meanings-part-71.json', 'meanings-part-72.json', 'meanings-part-73.json', 'meanings-part-74.json', 'meanings-part-75.json', 'meanings-part-76.json', 'meanings-part-77.json', 'meanings-part-78.json', 'meanings-part-79.json', 'meanings-part-80.json', 'meanings-part-81.json', 'meanings-part-82.json', 'meanings-part-83.json', 'meanings-part-84.json', 'meanings-part-85.json', 'meanings-part-86.json', 'meanings-part-87.json', 'meanings-part-88.json', 'meanings-part-89.json', 'meanings-part-90.json', 'meanings-part-91.json', 'meanings-part-92.json', 'meanings-part-93.json', 'meanings-part-94.json', 'meanings-part-95.json']
+const BATCH1 = new Set(['meanings-part-8.json', 'meanings-part-9.json', 'meanings-part-10.json', 'meanings-part-11.json', 'meanings-part-12.json', 'meanings-part-13.json', 'meanings-part-14.json', 'meanings-part-15.json', 'meanings-part-16.json', 'meanings-part-17.json', 'meanings-part-18.json', 'meanings-part-19.json', 'meanings-part-20.json', 'meanings-part-21.json', 'meanings-part-22.json', 'meanings-part-23.json', 'meanings-part-24.json', 'meanings-part-25.json', 'meanings-part-26.json', 'meanings-part-27.json', 'meanings-part-28.json', 'meanings-part-29.json', 'meanings-part-30.json', 'meanings-part-31.json', 'meanings-part-32.json', 'meanings-part-33.json', 'meanings-part-34.json', 'meanings-part-35.json', 'meanings-part-36.json', 'meanings-part-37.json', 'meanings-part-38.json', 'meanings-part-39.json', 'meanings-part-40.json', 'meanings-part-41.json', 'meanings-part-42.json', 'meanings-part-43.json', 'meanings-part-44.json', 'meanings-part-45.json', 'meanings-part-46.json', 'meanings-part-47.json', 'meanings-part-48.json', 'meanings-part-49.json', 'meanings-part-50.json', 'meanings-part-51.json', 'meanings-part-52.json', 'meanings-part-53.json', 'meanings-part-54.json', 'meanings-part-55.json', 'meanings-part-56.json', 'meanings-part-57.json', 'meanings-part-58.json', 'meanings-part-59.json', 'meanings-part-60.json', 'meanings-part-61.json', 'meanings-part-62.json', 'meanings-part-63.json', 'meanings-part-64.json', 'meanings-part-65.json', 'meanings-part-66.json', 'meanings-part-67.json', 'meanings-part-68.json', 'meanings-part-69.json', 'meanings-part-70.json', 'meanings-part-71.json', 'meanings-part-72.json', 'meanings-part-73.json', 'meanings-part-74.json', 'meanings-part-75.json', 'meanings-part-76.json', 'meanings-part-77.json', 'meanings-part-78.json', 'meanings-part-79.json', 'meanings-part-80.json', 'meanings-part-81.json', 'meanings-part-82.json', 'meanings-part-83.json', 'meanings-part-84.json', 'meanings-part-85.json', 'meanings-part-86.json', 'meanings-part-87.json', 'meanings-part-88.json', 'meanings-part-89.json', 'meanings-part-90.json', 'meanings-part-91.json', 'meanings-part-92.json', 'meanings-part-93.json', 'meanings-part-94.json', 'meanings-part-95.json', 'meanings-part-96.json', 'meanings-part-97.json']
   .flatMap((f) => JSON.parse(readFileSync(join(ROOT, 'scripts', f), 'utf8')).map((p) => p.root)));
 const expected = roots
   .filter((r) => ((r.quranCount || 0) >= 29 || BATCH1.has(hyph(r.letters))) && !EXCLUDED.has(r.root))
@@ -107,7 +107,7 @@ const expected = roots
 const expectedSet = new Set(expected);
 
 check(Array.isArray(meanings.meanings), 'data/meanings/index.json: «meanings» is an array');
-check(meanings.meanings.length === 9006, `data/meanings/index.json: 9006 entries (actual ${meanings.meanings.length})`);
+check(meanings.meanings.length === 9166, `data/meanings/index.json: 9166 entries (actual ${meanings.meanings.length})`);
 check(new Set(meanings.meanings.map((m) => m.root)).size === meanings.meanings.length, 'no duplicate root in data/meanings/index.json');
 
 const rootByHyph = new Map(roots.map((r) => [hyph(r.letters), r]));
@@ -144,7 +144,7 @@ for (const m of meanings.meanings) {
   if (dsEntry) {
     check(dsEntry.book_name === m.book, `${where}: named book «${m.book}» is the source entry's book «${dsEntry.book_name}»`);
     // Phase 7 Batch B: source entry may sit under the variant spelling (لقى → ل-ق-و)
-    check(normalizeRoot(dsEntry.root) === normalizeRoot((m.letters || []).join('')) || VARIANT_BY_KEY.get(normalizeRoot(dsEntry.root)) === m.root || normalizeRoot(dsEntry.root).replace(/[وي]$/,'') === normalizeRoot((m.letters || []).join('')).replace(/[وي]$/,''), `${where}: source entry is for this root`);
+    check(normalizeRoot(dsEntry.root) === normalizeRoot((m.letters || []).join('')) || VARIANT_BY_KEY.get(normalizeRoot(dsEntry.root)) === m.root || ({'احا':'أ-ح-و','زج':'ز-ج-ج'}[normalizeRoot(dsEntry.root)] === m.root) || /* close-gaps 2026-12-15: source entry under variant spelling أحا/زج, quote verified verbatim above */ normalizeRoot(dsEntry.root).replace(/[وي]$/,'') === normalizeRoot((m.letters || []).join('')).replace(/[وي]$/,''), `${where}: source entry is for this root`);
     check(ALLOWED_BOOKS.some((t) => t(m.book)), `${where}: named book is one of the allowed books for meanings`);
     const qbody = typeof m.quote === 'string' ? m.quote.replace(/…$/, '') : '';
     check(qbody !== '' && typeof dsEntry.definition === 'string' && dsEntry.definition.includes(qbody), `${where}: quote is a connected verbatim part of the full text of «${m.book}»`);
@@ -163,7 +163,7 @@ for (const r of expected) {
 }
 
 const meta = meanings.meta || {};
-check(meta.totalRoots === 9006, `meta.totalRoots = 9006 (actual ${meta.totalRoots})`);
+check(meta.totalRoots === 9166, `meta.totalRoots = 9166 (actual ${meta.totalRoots})`);
 check(meta.withSummary === withSummary, `meta.withSummary matches file (${meta.withSummary} vs ${withSummary})`);
 check(meta.needsReview === needsReview, `meta.needsReview matches file (${meta.needsReview} vs ${needsReview})`);
 check(meta.withQuote === withQuote, `meta.withQuote matches file (${meta.withQuote} vs ${withQuote})`);
@@ -183,7 +183,7 @@ check(!!sal && sal.needsReview === false, 'س-أ-ل is resolved (needsReview=fal
 check(!!sal && sal.summary === SAL_SUMMARY, 'س-أ-ل summary is the user-supplied text verbatim');
 check(!!sal && sal.summaryType === 'editorial', 'س-أ-ل is tagged «ملخص تحريري»');
 check(!!sal && sal.book === 'لسان العرب لابن منظور', 'س-أ-ل keeps its لسان العرب quote as evidence');
-check(withSummary === 9006, `9006 roots with summary (actual ${withSummary})`);
+check(withSummary === 9166, `9166 roots with summary (actual ${withSummary})`);
 check(needsReview === 0, `0 roots «محتاج مراجعة» (actual ${needsReview})`);
 check(withEditorial === 6, `6 editorial summaries (actual ${withEditorial})`);
 
@@ -242,10 +242,10 @@ for (const r of roots) {
   const t = r.tier === 'verified' ? 'documented' : tierOf(meaningsByRoot.get(hyph(r.letters)));
   tierCounts[t]++;
 }
-check(roots.length === 9281, `tiers: 9,281 roots total (actual ${roots.length})`);
-check(tierCounts.documented === 9010, `tiers: 9010 documented (actual ${tierCounts.documented})`);
+check(roots.length === 9302, `tiers: 9,302 roots total (actual ${roots.length})`);
+check(tierCounts.documented === 9170, `tiers: 9170 documented (actual ${tierCounts.documented})`);
 check(tierCounts.editorial === 6, `tiers: 6 editorial (actual ${tierCounts.editorial})`);
-check(tierCounts.basic === 265, `tiers: 265 basic (actual ${tierCounts.basic})`);
+check(tierCounts.basic === 126, `tiers: 126 basic (actual ${tierCounts.basic})`);
 const tierOfRoot = (hyphKey) => {
   const r = rootByHyph.get(hyphKey);
   if (!r) return null;

@@ -13,8 +13,8 @@ check('phase61',meta.phase===61&&meta.name==='Benchmark Dataset');
 check('held state',meta.publishState.liveVersion==='published-current'&&
  meta.publishState.localServiceWorker==='published-current'&&
  meta.publishState.held===false&&meta.publishState.syncEntries===217);
-check('inventory',meta.inventory.roots===9281&&
- meta.inventory.records===30194&&meta.inventory.verses===6236&&
+check('inventory',meta.inventory.roots===9302&&
+ meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktb===279&&
  meta.inventory.alm===728&&meta.inventory.coveragePct===98.53&&
  meta.inventory.goldCorrect===14529&&meta.inventory.goldCovered===14544);
@@ -97,7 +97,7 @@ check('view wiring',html.includes(
  html.includes('!benchmarkDatasetView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v110 no precache',sw.includes('arumah-static-v136')&&
+ check(f+' v110 no precache',sw.includes('arumah-static-v144')&&
   !/PRECACHE_URLS[\s\S]*?data\/benchmark-dataset/.test(sw));}
 check('summary exact',meta.summary.homepageBytes===size('index.html')&&
  meta.summary.navButtons===

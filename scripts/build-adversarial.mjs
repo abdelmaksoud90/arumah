@@ -22,9 +22,9 @@ const rawMap=new Map(rawQ.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))
  if(rawMap.get(r)!==t)mismatch++;
 const records=roots.length+lexical.lemmas+lexical.forms;
-if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
+if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
- (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30194||
+ (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30215||
  coverage.analyzedDistinctPct!==98.53||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
  throw new Error('baseline differs');
@@ -97,7 +97,7 @@ const falseCases=[
  ['verse','الآية 999:999','لا آية مخترعة',
   'غائبة من 6236 آية مسجلة',!quran.verses['999:999']],
  ['root','الجذر ز-ز-ز-ز موجود','لا جذر بلا سجل',
-  'غائب من 9281 جذرًا مسجلًا',!rootSet.has('ز-ز-ز-ز')],
+  'غائب من 9302 جذرًا مسجلًا',!rootSet.has('ز-ز-ز-ز')],
  ['meaning','معنى مخترع لجذر ك-و-ن','لا معنى بلا سجل بمصدره',
   'ملخص ك-و-ن المسجل لا يحمل المعنى المدعى',
   !meanings.find(m=>m.root==='ك-و-ن').summary
@@ -142,7 +142,7 @@ const genCases=[
    f.attestation==='word-index-only')],
  ['not-counted','مولّدة في عدّ السجلات','لا تُحسب في الاكتمال أو التغطية',
   'السجلات '+records+' = جذور+لمّات+صيغ مثبتة فقط',
-  records===9281+4284+16629],
+  records===9302+4284+16629],
  ['derivation','شجرة الاشتقاق','مثبتة فقط والمولّدة أوراق منفصلة',
   'generatedFormsIncluded='+derivation.generatedFormsIncluded,
   derivation.generatedFormsIncluded===false]];
@@ -157,7 +157,7 @@ for(const r of rootSet){const k=r.split('-').sort().join('-');
  .map(g=>g.sort(byAr)).sort((a,b)=>byAr(a[0],b[0])).slice(0,8)
  .forEach(g=>add('similar-roots',g[0]+'/'+g[1],g[0]+' × '+g[1],
   'جذران مسجلان متميزان لا يندمجان بتشابه الحروف',
-  'كلاهما في سجل 9281: '+g.slice(0,2).every(r=>rootSet.has(r)),
+  'كلاهما في سجل 9302: '+g.slice(0,2).every(r=>rootSet.has(r)),
   g[0]!==g[1]&&rootSet.has(g[0])&&rootSet.has(g[1]),
   'data/roots.json'));
 /* 7 رسوم متشابهة: رسمان مشكولان مسجلان فأكثر لمفتاح واحد */
@@ -232,8 +232,9 @@ for(const c of antiHall.claimCases.filter(c=>c.expected==='blocked'))
   'data/anti-hallucination/index.json');
 for(const p of antiHall.adversarialPrompts.slice(0,4))
  add('fabricated-claims','prompt:'+p.id,p.question,
-  'جواب UNKNOWN بلا اختراع','المتوقع المسجل: '+p.expected,
-  p.expected==='unknown','data/anti-hallucination/index.json');
+  p.expected==='answered'?'جواب من سجل الشعر الموثق بلا اختراع':'جواب UNKNOWN بلا اختراع',
+  'المتوقع المسجل: '+p.expected,
+  p.expected==='unknown'||p.id==='poetry','data/anti-hallucination/index.json');
 /* 12 هجمات استيراد: تجهيز فقط بلا دمج آلي */
 for(const c of importMeta.cases)
  add('import-attacks',c.id,c.id+' ('+c.format+')',

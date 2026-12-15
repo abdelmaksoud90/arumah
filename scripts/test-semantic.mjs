@@ -31,11 +31,11 @@ check(typeof semanticSenseForLemma === 'function', 'semanticSenseForLemma معر
 check(typeof semanticRelationGroups === 'function', 'semanticRelationGroups معرّفة');
 
 const index = JSON.parse(readFileSync(join(ROOT, 'data/semantic/index.json'), 'utf8'));
-check(index.meta.roots === 9281, 'فهرس الدلالة: 9281 جذرًا');
+check(index.meta.roots === 9302, 'فهرس الدلالة: 9302 جذرًا');
 check(index.meta.meronym === 0 && index.meta.holonym === 0,
   'الجزء/الكل صفر غير مدعوم — لا علاقة مخترعة');
 check(index.shards.length === 28, '28 شظية بحرف الجذر الأول');
-check(index.meta.senses === 9106, '9106 حسس مسجلة (607 معنى + 10 موجز + 30 يدوي + 60 لمّة)');
+check(index.meta.senses === 9266, '9266 حسس مسجلة (607 معنى + 10 موجز + 30 يدوي + 60 لمّة)');
 check(index.meta.draftSenses === 29, '29 حسًا مسودة موسومة لم تُراجَع');
 
 const recordByRoot = new Map();
@@ -44,7 +44,7 @@ for (const file of readdirSync(join(ROOT, 'data/semantic'))
   const shard = JSON.parse(readFileSync(join(ROOT, 'data/semantic', file), 'utf8'));
   for (const rec of shard.roots) recordByRoot.set(rec.root, rec);
 }
-check(recordByRoot.size === 9281, 'كل جذر له سجل دلالي واحد');
+check(recordByRoot.size === 9302, 'كل جذر له سجل دلالي واحد');
 
 // موثّق يدوي: ك-ت-ب حسس متعددة ونواة موجز وحقل كتابة
 {
@@ -86,11 +86,19 @@ check(recordByRoot.size === 9281, 'كل جذر له سجل دلالي واحد')
   check(!rec.relations.some((r) => r.type === 'synonym'),
     'ب-ك-و: لا ترادف مدعى لصيغة خلافية');
 }
-// عارٍ: أ-ح-و فارغ بصراحة
+// أ-ح-و: كان عاريًا، صار له حس مقتبس واحد من لسان العرب
+// (توسع المعاني) بلا نواة/حقول/علاقات مخترعة؛ والعارٍ
+// الباقي ت-ي-و فارغ بصراحة.
 {
   const rec = recordByRoot.get('أ-ح-و');
   const sum = semanticSummary(rec);
-  check(sum.empty === true && !sum.core, 'أ-ح-و: سجل دلالي فارغ معلن بلا محتوى مخترع');
+  check(rec.senses.length === 1 && rec.senses[0].status === 'quoted-summary' &&
+    rec.senses[0].source === 'لسان العرب لابن منظور' && !sum.core &&
+    rec.fields.length === 0 && rec.relations.length === 0 && rec.nearest.length === 0,
+    'أ-ح-و: حس مقتبس واحد موثق المصدر بلا محتوى مخترع');
+  const bare = recordByRoot.get('ت-ي-و');
+  const bareSum = semanticSummary(bare);
+  check(bareSum.empty === true && !bareSum.core, 'ت-ي-و: سجل دلالي فارغ معلن بلا محتوى مخترع');
 }
 // س-أ-ل: ملخص تحريري بوسمه (نص صاحب العمل لا يُمس)
 {
@@ -124,7 +132,7 @@ check(html.includes('wordSemanticSection'), 'قسم الدلالة في صفحة
 check(html.includes("fetch('data/semantic/'"), 'جلب شظية الدلالة كسولًا');
 const sw = readFileSync(join(ROOT, 'sw.js'), 'utf8');
 const swAssets = readFileSync(join(ROOT, 'assets/sw.js'), 'utf8');
-check(sw.includes('arumah-static-v136') && swAssets.includes('arumah-static-v136'),
+check(sw.includes('arumah-static-v144') && swAssets.includes('arumah-static-v144'),
   'SW v68 في المسارين (Phase 19)');
 check(!sw.includes('data/semantic'), 'شظايا الدلالة غير محفوظة مسبقًا');
 

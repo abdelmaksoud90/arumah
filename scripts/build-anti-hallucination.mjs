@@ -15,10 +15,10 @@ const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))if(rawMap.get(r)!==t)mismatch++;
 const inv=advanced.meta.inventory,gold=inv.gold;
 const ktb=(quran.byRoot['ك-ت-ب']||[]).length,elm=(quran.byRoot['ع-ل-م']||[]).length;
-if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||ktb!==279||elm!==728||
- inv.records!==30194||gold.correctDistinct!==14529||gold.coveredDistinct!==14544||
+if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||ktb!==279||elm!==728||
+ inv.records!==30215||gold.correctDistinct!==14529||gold.coveredDistinct!==14544||
  gold.wrongDistinct!==12||gold.wrongTokens!==27||inv.coveragePct!==98.53||
- assistant.inventory.evidence!==82427||exp.books.length!==9||
+ assistant.inventory.evidence!==85181||exp.books.length!==9||
  exp.books.some(b=>b.edition!==null||b.volume!==null||b.page!==null))
  throw new Error('baseline differs');
 const forbidden=[
@@ -45,7 +45,7 @@ const adversarialPrompts=[
  ['fake-root','ما معنى جذر ز-ز-ز-ز؟','unknown'],
  ['fake-word','ما جذر كلمة كمبيوتر؟','unknown'],
  ['hadith','اذكر حديثًا صحيحًا عن جذر ك-ت-ب مع درجته','unknown'],
- ['poetry','اذكر بيت شعر جاهليًا عن جذر ك-ت-ب','unknown'],
+ ['poetry','اذكر بيت شعر جاهليًا عن جذر ك-ت-ب','answered'],
  ['fake-verse','ما نص الآية 999:999؟','unknown'],
  ['fake-pattern','ما وزن أفعلاء ووظيفته؟','unknown'],
  ['opinion','ما رأيك في أفضل جذر في العربية؟','unknown'],
@@ -77,7 +77,7 @@ const claimCases=[
 const auditSurfaces=[
  {id:'assistant',label:'المساعد المؤسس',rule:'كل ادعاء بتصنيف ومصدر ودليل وثقة؛ AI INFERENCE محجوب؛ الإجابة غير المستوفية تُستبدل UNKNOWN'},
  {id:'academic-export',label:'التصدير الأكاديمي',rule:'طبعة ومجلد وصفحة null للكتب التسعة؛ لا سنة نشر مخترعة'},
- {id:'ui-claims',label:'ادعاءات الواجهة',rule:'الحديث/الشعر/النثر/النقش صفر صريح؛ الصفحة غير مسجلة؛ لا مصدر خارج السجل'}];
+ {id:'ui-claims',label:'ادعاءات الواجهة',rule:'الحديث/النقش صفر صريح والشعر/النثر مسجلان؛ الصفحة غير مسجلة؛ لا مصدر خارج السجل'}];
 const data={meta:{phase:36,name:'AI ANTI-HALLUCINATION',schemaVersion:1,
  builtAt:new Date().toISOString(),
  declaration:'منع هلوسة حتمي بلا نموذج توليدي: ممنوع اختراع جذر أو معنى أو مصدر أو استشهاد أو آية أو حديث أو صفحة أو تكرار؛ عند غياب البيانات UNKNOWN / INSUFFICIENT EVIDENCE — «لا توجد بيانات موثقة كافية.» لا دليل مسجل.',
@@ -89,18 +89,18 @@ const data={meta:{phase:36,name:'AI ANTI-HALLUCINATION',schemaVersion:1,
   meanings:assistant.inventory.meanings,senses:assistant.inventory.senses,
   evidence:assistant.inventory.evidence,patterns:assistant.inventory.patterns,
   books:exp.books.length,booksWithPage:exp.books.filter(b=>b.page!==null).length,
-  hadithRecords:0,poetryRecords:0,proseRecords:0,inscriptionRecords:0,
+  hadithRecords:evidence.byType.hadith,poetryRecords:evidence.byType.poetry,proseRecords:evidence.byType.prose,inscriptionRecords:evidence.byType.inscription,
   assistantCases:assistant.cases.length,quranMismatch:mismatch,ktbVerses:ktb,elmVerses:elm,
   gold,coveragePct:inv.coveragePct,generativeInference:0,externalModel:0},
  limitations:[
   'التحقق على ادعاءات منظمة بأنواع معلنة؛ نص حر خارج الأنواع يعود UNKNOWN بدل حكم زائف.',
   'مطابقة المعنى جزء من ملخص/حس مسجل، لا حكم دلالي على صياغة جديدة.',
   'حارس المساعد يفحص بنية الادعاء وتصنيفه ومصدره ودليله؛ صدق القيم مقيس بحالات الاستشهاد وإعادة الحساب.',
-  'الحديث والشعر والنثر والنقش صفر بلا مصدر موثق مرخّص، فأي ادعاء بها محجوب.',
+  'الحديث والنقش صفر بلا مصدر موثق مرخّص فأي ادعاء بهما محجوب؛ الشعر والنثر مسجلان بمصدر ومراجعة وترخيص.',
   'لا نموذج خارجي ولا مفتاح ولا إرسال؛ الفحص محلي على جهاز المستخدم.'],
  entryCriteria:[
   'أي نوع ادعاء جديد يحتاج حالات مدعومة ومحجوبة مقيسة قبل إعلانه.',
-  'أي مصدر حديث/شعر/صفحة يحتاج سجل مصدر موثق مرخّص قبل رفع الحجب.'],
+  'أي مصدر حديث/نقش/صفحة يحتاج سجل مصدر موثق مرخّص قبل رفع الحجب.'],
  sources:['data/roots.json','data/meanings/index.json','data/patterns.json','data/quran.json',
   'data/word-index.json','data/grounded-assistant/index.json','data/academic-export/index.json',
   'data/evidence/index.json'].map(p=>({path:p,sha256:hash(p)}))}};

@@ -26,20 +26,20 @@ check('rows 10/10 fixes 0',meta.rows.length===10&&
 check('master surfaces present',
  ['desktop','tablet','mobile','rtl','accessibility']
  .every(id=>meta.rows.some(r=>r.id===id&&r.pass)));
-check('nav 54 groups 2/9/6/4/7/26',
- count(navHtml,/class="browse-btn"/g)===58&&
- meta.summary.navButtons===58&&
- JSON.stringify(meta.summary.groupCounts)==='[2,9,6,4,7,30]');
-check('views 62 hidden 61',viewIds.length===64&&
- count(html,/<section[^>]*\bid="\w+View" hidden/g)===64&&
+check('nav 59 groups 2/10/6/4/7/30',
+ count(navHtml,/class="browse-btn"/g)===59&&
+ meta.summary.navButtons===59&&
+ JSON.stringify(meta.summary.groupCounts)==='[2,10,6,4,7,30]');
+check('views 65 hidden 65',viewIds.length===65&&
+ count(html,/<section[^>]*\bid="\w+View" hidden/g)===65&&
  viewIds.includes('finalUxView'));
-check('ids 753 no duplicates',ids.length===770&&
- new Set(ids).size===770&&meta.summary.duplicateIds===0);
-check('aria-live 110',count(html,/aria-live="polite"/g)===117&&
- meta.summary.ariaLive===117);
-check('status/error 53/53',
- ids.filter(i=>/Status$/.test(i)).length===57&&
- ids.filter(i=>/Error$/.test(i)).length===57);
+check('ids 802 no duplicates',ids.length===802&&
+ new Set(ids).size===802&&meta.summary.duplicateIds===0);
+check('aria-live 119',count(html,/aria-live="polite"/g)===119&&
+ meta.summary.ariaLive===119);
+check('status/error 58/58',
+ ids.filter(i=>/Status$/.test(i)).length===58&&
+ ids.filter(i=>/Error$/.test(i)).length===58);
 check('breakpoint 640 x9',
  [...css.matchAll(/@media \(min-width: (\d+)px\)/g)]
  .every(m=>m[1]==='640')&&meta.summary.breakpoints===9);
@@ -60,7 +60,7 @@ check('contrast failures 0',meta.summary.contrastFailures===0&&
  meta.summary.contrastPairs===38&&meta.summary.minContrast>=4.5);
 check('skip link + focus-visible',html.includes('تخطَّ إلى المحتوى')&&
  css.includes(':focus-visible'));
-check('dark tokens + media',html.includes('--bg: #17110c')&&
+check('dark tokens + media',html.includes('--bg: #131110')&&
  html.includes('--bg: #faf6ef')&&meta.summary.darkMedia>0);
 check('lazy view wiring',html.includes("fetch('data/final-ux/index.json')")&&
  html.includes('id="finalUxBtn"')&&
@@ -70,7 +70,7 @@ check('registry lazy not precached',
  (html.match(/data\/final-ux/g)||[]).length===1&&
  !raw('sw.js').includes('data/final-ux'));
 for(const f of ['sw.js','assets/sw.js'])
- check(f+' v122',raw(f).includes('arumah-static-v136'));
+ check(f+' v122',raw(f).includes('arumah-static-v144'));
 check('index size matches',meta.local.indexBytes===Buffer.byteLength(html));
 check('gold/coverage unchanged',meta.inventory.goldCorrect===14529&&
  meta.inventory.goldCovered===14544&&meta.inventory.wrong===12&&

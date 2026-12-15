@@ -33,9 +33,9 @@ let mismatch=0;for(const[r,t]of Object.entries(quran.verses))
 const ktb=(quran.byRoot['ك-ت-ب']||[]).length,
  elm=(quran.byRoot['ع-ل-م']||[]).length;
 const records=roots.length+lexical.lemmas+lexical.forms;
-if(roots.length!==9281||Object.keys(quran.verses).length!==6236||mismatch||
- ktb!==279||elm!==728||records!==30194||lexical.lemmas!==4284||
- lexical.forms!==16629||semantic.senses!==9106||evidence.records!==82427||
+if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
+ ktb!==279||elm!==728||records!==30215||lexical.lemmas!==4284||
+ lexical.forms!==16629||semantic.senses!==9266||evidence.records!==85181||
  patterns.canonicalPatterns!==41||coverage.analyzedDistinctPct!==98.53||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544||
  conflict.summary.total!==234||review.summary.total!==291)
@@ -75,7 +75,7 @@ const indicators=[
   'data/dictionary/index.json',dictionary.builtAt),
  ind('evidence','الأدلة والشواهد','المصادر والأدلة',evidence.records,'شاهد',
   'قرآني '+evidence.byType.quran+' ومعجمي '+evidence.byType.dictionary+
-  '؛ حديث/شعر/نثر/نقش صفر صريح بلا مصدر موثق مرخّص',
+  '؛ حديث/نقش صفر صريح وشعر/نثر مسجلان بلا مصدر موثق مرخّص',
   'data/evidence/index.json',evidence.builtAt),
  ind('patterns','الأوزان','المصادر والأدلة',patterns.canonicalPatterns,'وزن',
   'أوزان قانونية مثبتة من '+patterns.strictPatterns+
@@ -143,9 +143,9 @@ const meta={phase:48,name:'DASHBOARD',schemaVersion:1,
   githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127',syncEntries:217,
   note:'محلي فقط بلا نشر حتى تحقق المستخدم صباحًا'},
  summary,groups,indicators,cases,
- inventory:{roots:9281,records:30194,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9016,senses:9106,
-  evidence:82427,patterns:41,
+ inventory:{roots:9302,records:30215,verses:6236,quranMismatch:mismatch,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9176,senses:9266,
+  evidence:85181,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  sourceHashes:{roots:sha('data/roots.json'),quran:sha('data/quran.json'),
   wordIndex:sha('data/word-index.json'),meanings:meaningsSha(),
@@ -158,7 +158,7 @@ const meta={phase:48,name:'DASHBOARD',schemaVersion:1,
  limitations:['الأرقام لقطة وقت بناء الطبقة المصدر؛ تاريخ كل مؤشر معروض حيث سُجل ولا يُدّعى حداثة لحظية.',
   'طول الشريط نسبة داخل المجموعة فقط ولا يقارن مؤشرات مختلفة الوحدة بين المجموعات.',
   'لا بيانات استخدام أو بحث أو زوار — لا خادم ولا حسابات؛ تلك مرحلة التحليلات بشرط وجودها.',
-  'المعاني الموثقة على 9016 جذرًا فقط والاكتمال 47.52/100 — الفجوة معروضة لا مخفية.'],
+  'المعاني الموثقة على 9176 جذرًا فقط والاكتمال 47.66/100 — الفجوة معروضة لا مخفية.'],
  entryCriteria:['أي مؤشر جديد بقيمة من طبقة مسجلة ومصدر وتاريخ أو null معلن.',
   'أي رسم من قيم مسجلة بقاعدة حساب معلنة قابلة لإعادة الحساب.',
   'لا مؤشر استخدام بلا مصدر قياس حقيقي موثق.'],
