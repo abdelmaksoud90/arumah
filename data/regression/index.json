@@ -2,7 +2,7 @@
  "meta": {
   "phase": 64,
   "name": "Regression Testing",
-  "builtAt": "2026-12-14T23:57:06.119Z",
+  "builtAt": "2026-12-15T06:30:16.519Z",
   "declaration": "خطوط أساس ذهبية مقيسة من البيانات والكود المحليين مقابل الحي v80: كل ميزة جديدة يجب ألا تكسر القديمة، والانحراف الوحيد المعلن هو طبقات المراحل 32–77 المحتجزة بلا نشر حتى تحقق المستخدم؛ أي كسر في خط أساس فشل صريح لا يُخفى.",
   "publishState": {
    "liveVersion": "published-current",
@@ -21,18 +21,18 @@
    "note": "قيس الحي مباشرة: الصفحة وبصمتها وSW وعرض الانحدار غائب حيًا كما هو متوقع قبل النشر"
   },
   "local": {
-   "indexBytes": 1730335,
-   "indexSha256": "94f9322c89dfa458f249760c5f151a9355ecfa9202a1230021704eb08e37825a",
+   "indexBytes": 1797666,
+   "indexSha256": "079e5c360d3e807011403185887d80cedaba4e48349f79ef43e74b0caa46c715",
    "serviceWorker": "v124",
-   "navButtons": 58,
-   "views": 64,
-   "dataLayers": 71,
-   "driftBytes": 514275,
+   "navButtons": 59,
+   "views": 65,
+   "dataLayers": 74,
+   "driftBytes": 581606,
    "driftExplanation": "الفرق كله عروض وطبقات المراحل 32–77 المحتجزة محليًا بلا نشر؛ خطوط الأساس الذهبية أدناه تثبت أن القديم لم ينكسر"
   },
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "verses": 6236,
    "quranMismatch": 0,
    "ktb": 279,
@@ -47,15 +47,15 @@
    {
     "id": "roots",
     "label": "الجذور",
-    "expected": 9281,
-    "actual": 9281,
+    "expected": 9302,
+    "actual": 9302,
     "pass": true
    },
    {
     "id": "records",
     "label": "السجلات (جذور+لمّات+صيغ)",
-    "expected": 30194,
-    "actual": 30194,
+    "expected": 30215,
+    "actual": 30215,
     "pass": true
    },
    {
@@ -145,15 +145,15 @@
    {
     "id": "meanings-roots",
     "label": "جذور بملخص معنى موثق",
-    "expected": 9006,
-    "actual": 9006,
+    "expected": 9166,
+    "actual": 9166,
     "pass": true
    },
    {
     "id": "senses",
     "label": "المعاني المفصلة",
-    "expected": 9106,
-    "actual": 9106,
+    "expected": 9266,
+    "actual": 9266,
     "pass": true
    },
    {
@@ -187,22 +187,22 @@
    {
     "id": "suites",
     "label": "أجنحة الاختبار",
-    "expected": 78,
-    "actual": 78,
+    "expected": 79,
+    "actual": 79,
     "pass": true
    },
    {
     "id": "nav-buttons",
     "label": "أزرار التنقل",
-    "expected": 58,
-    "actual": 58,
+    "expected": 59,
+    "actual": 59,
     "pass": true
    },
    {
     "id": "views",
     "label": "العروض",
-    "expected": 64,
-    "actual": 64,
+    "expected": 65,
+    "actual": 65,
     "pass": true
    }
   ],
@@ -210,8 +210,8 @@
    "baselines": 23,
    "passed": 23,
    "failed": 0,
-   "suites": 78,
-   "runnerJobs": 80
+   "suites": 79,
+   "runnerJobs": 81
   },
   "runner": {
    "file": "scripts/run-all-tests.mjs",

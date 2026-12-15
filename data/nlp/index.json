@@ -3,7 +3,7 @@
   "phase": 23,
   "name": "NLP ENGINE",
   "schemaVersion": 1,
-  "builtAt": "2026-12-15T00:09:55.829Z",
+  "builtAt": "2026-12-15T06:28:37.246Z",
   "declaration": "خط معالجة قواعدي/بياناتي بالكامل فوق محركات أرومة القائمة (المحلل والصرف والسجل المعجمي) — لا نموذج خارجي ولا ذكاء اصطناعي، وكل رقم مقيس على مدونة المصحف أو الذهب المسجل، وما لا يُقاس لا يُدّعى.",
   "stages": [
    {
@@ -144,7 +144,7 @@
     "id": "wsd",
     "label": "فض التباس المعنى (Word Sense Disambiguation)",
     "status": "unsupported",
-    "method": "المعاني المسجلة 9106 حسس على 9016 جذرًا بلا مدونة سياق موسومة؛ لا اختيار معنى سياقي مدّعى.",
+    "method": "المعاني المسجلة 9266 حسس على 9176 جذرًا بلا مدونة سياق موسومة؛ لا اختيار معنى سياقي مدّعى.",
     "measured": {
      "records": 0
     }
@@ -196,11 +196,11 @@
    },
    {
     "file": "data/analyzer-coverage.json",
-    "sha256": "9e9dbdf9ed0f9b203e84982e51cb8d1fe9742022c9b52ffea0ac5c9a13ba4183"
+    "sha256": "e45348cb2e6fa4f815e559374698f7586c6d29b03e95a58892cb02eb80cc4a08"
    },
    {
     "file": "data/lexical/index.json",
-    "sha256": "b6f5f12f9d5a82add971b64da3bd9d0ce04ef04227abc82965fde726bffde6e1"
+    "sha256": "6a0e5c05e7c219e7468454315b49dbd40755ff28ac54188e21e1fd99d2e78d69"
    },
    {
     "file": "data/word-index.json",
