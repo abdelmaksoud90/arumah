@@ -3,7 +3,7 @@
   "phase": 76,
   "name": "Final Benchmark",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T22:17:19.933Z",
+  "builtAt": "2026-12-14T23:56:36.618Z",
   "declaration": "إعادة قياس مرجعي بعد الإصلاحات: أبعاد Phase 60 التسعة معاد حسابها من البيانات الحالية، ومجموعة Phase 61 معاد تسجيلها ببحث فهرس حرفي معلن عدم استقلاله، وقياسات أداء ثمانية بميزانيات Phase 60 نفسها. كل مرجع خارجي «غير مقيس» بقيمة null وسبب صريح — لا رقم مخترع ولا ترتيب «الأفضل». المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -169,7 +169,7 @@
     "arumah": {
      "navButtons": 58,
      "views": 64,
-     "homepageBytes": 1727571,
+     "homepageBytes": 1730335,
      "rtl": true,
      "darkMode": true,
      "mobileFirst": true
@@ -324,12 +324,12 @@
     "label": "تحليل roots.json كاملًا",
     "iterations": 30,
     "resultCount": 9281,
-    "medianMs": 10.29,
-    "p95Ms": 14.86,
-    "minMs": 8.43,
+    "medianMs": 10.48,
+    "p95Ms": 12.07,
+    "minMs": 8.61,
     "budgetMs": 150,
     "regressionThresholdMs": 150,
-    "phase60MedianMs": 10.21,
+    "phase60MedianMs": 9.54,
     "pass": true,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
@@ -338,12 +338,12 @@
     "label": "مسح بحث جذور بجزء نصي",
     "iterations": 100,
     "resultCount": 1,
-    "medianMs": 0.31,
-    "p95Ms": 0.33,
+    "medianMs": 0.3,
+    "p95Ms": 0.38,
     "minMs": 0.29,
     "budgetMs": 50,
     "regressionThresholdMs": 50,
-    "phase60MedianMs": 0.31,
+    "phase60MedianMs": 0.3,
     "pass": true,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
@@ -366,12 +366,12 @@
     "label": "ترشيح سجلات باحث الكلمات",
     "iterations": 50,
     "resultCount": 20913,
-    "medianMs": 0.49,
-    "p95Ms": 0.56,
-    "minMs": 0.46,
+    "medianMs": 0.51,
+    "p95Ms": 0.72,
+    "minMs": 0.48,
     "budgetMs": 150,
     "regressionThresholdMs": 150,
-    "phase60MedianMs": 0.49,
+    "phase60MedianMs": 0.48,
     "pass": true,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
@@ -380,12 +380,12 @@
     "label": "تحليل شريحة بحث متقدم",
     "iterations": 30,
     "resultCount": 2,
-    "medianMs": 1.08,
-    "p95Ms": 1.22,
-    "minMs": 1.05,
+    "medianMs": 1.13,
+    "p95Ms": 1.36,
+    "minMs": 1.06,
     "budgetMs": 300,
     "regressionThresholdMs": 300,
-    "phase60MedianMs": 1.08,
+    "phase60MedianMs": 1.07,
     "pass": true,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
@@ -394,12 +394,12 @@
     "label": "تحليل شريحة رسم معرفي",
     "iterations": 30,
     "resultCount": 2,
-    "medianMs": 2.39,
-    "p95Ms": 3.21,
-    "minMs": 2.3,
+    "medianMs": 2.31,
+    "p95Ms": 2.96,
+    "minMs": 2.24,
     "budgetMs": 300,
     "regressionThresholdMs": 300,
-    "phase60MedianMs": 2.35,
+    "phase60MedianMs": 2.32,
     "pass": true,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
@@ -422,12 +422,12 @@
     "label": "تصدير الجذور JSON",
     "iterations": 30,
     "resultCount": 1039321,
-    "medianMs": 6,
-    "p95Ms": 7.79,
-    "minMs": 5.89,
+    "medianMs": 5.96,
+    "p95Ms": 8.61,
+    "minMs": 5.78,
     "budgetMs": 300,
     "regressionThresholdMs": 300,
-    "phase60MedianMs": 6.43,
+    "phase60MedianMs": 5.75,
     "pass": true,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    }
@@ -459,7 +459,7 @@
     "label": "قياسات الأداء الثمانية بميزانياتها",
     "count": 8,
     "pass": true,
-    "evidence": "تحليل roots.json كاملًا وسيط 10.29ms/ميزانية 150ms؛ مسح بحث جذور بجزء نصي وسيط 0.31ms/ميزانية 50ms؛ بحث كلمة في فهرس الكلمات وسيط 0ms/ميزانية 5ms؛ ترشيح سجلات باحث الكلمات وسيط 0.49ms/ميزانية 150ms؛ تحليل شريحة بحث متقدم وسيط 1.08ms/ميزانية 300ms؛ تحليل شريحة رسم معرفي وسيط 2.39ms/ميزانية 300ms؛ جلب آية وروابط جذر وسيط 0ms/ميزانية 5ms؛ تصدير الجذور JSON وسيط 6ms/ميزانية 300ms؛ فشل ميزانية 0 وقاعدة التراجع قائمة: تجاوز الوسيط ميزانيته في إعادة قياس على الجهاز نفسه"
+    "evidence": "تحليل roots.json كاملًا وسيط 10.48ms/ميزانية 150ms؛ مسح بحث جذور بجزء نصي وسيط 0.3ms/ميزانية 50ms؛ بحث كلمة في فهرس الكلمات وسيط 0ms/ميزانية 5ms؛ ترشيح سجلات باحث الكلمات وسيط 0.51ms/ميزانية 150ms؛ تحليل شريحة بحث متقدم وسيط 1.13ms/ميزانية 300ms؛ تحليل شريحة رسم معرفي وسيط 2.31ms/ميزانية 300ms؛ جلب آية وروابط جذر وسيط 0ms/ميزانية 5ms؛ تصدير الجذور JSON وسيط 5.96ms/ميزانية 300ms؛ فشل ميزانية 0 وقاعدة التراجع قائمة: تجاوز الوسيط ميزانيته في إعادة قياس على الجهاز نفسه"
    },
    {
     "id": "performance-budgets",
@@ -615,8 +615,8 @@
    "dataLayers": 71
   },
   "local": {
-   "indexBytes": 1727571,
-   "indexSha256": "76434d026a78975915bb63b8d3daed53c68a23976051479b4fbba15ba771f9bd"
+   "indexBytes": 1730335,
+   "indexSha256": "94f9322c89dfa458f249760c5f151a9355ecfa9202a1230021704eb08e37825a"
   },
   "limits": [
    "لا مقارنة عددية مع مرجع خارجي حتى يتوفر قياس موثق المصدر والطريقة والرخصة؛ لا ترتيب «الأفضل»",

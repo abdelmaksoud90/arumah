@@ -3,7 +3,7 @@
   "phase": 68,
   "name": "Final Code Audit",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T22:07:41.845Z",
+  "builtAt": "2026-12-14T23:56:41.154Z",
   "declaration": "تدقيق كود نهائي مقيس من القرص ببنود الماستر الثمانية: معمارية ومكونات وخدمات وطبقة بيانات وواجهة بيانات وأدوات وأنواع واختبارات، مع كود ميت وتكرار وتعقيد ومعالجة أخطاء بالأرقام. لا عيب مثبت فالمطبق صفر، والتنظيف مرحلة 69. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -25,12 +25,12 @@
    "override": 0
   },
   "audit": {
-   "htmlBytes": 1727571,
-   "htmlLines": 23223,
+   "htmlBytes": 1730335,
+   "htmlLines": 23248,
    "scriptBlocks": 8,
-   "scriptBytes": 1413934,
+   "scriptBytes": 1413848,
    "styleBlocks": 2,
-   "styleBytes": 104781,
+   "styleBytes": 106923,
    "functions": 736,
    "uniqueFunctions": 732,
    "duplicateNames": [
@@ -79,9 +79,9 @@
    "buildScripts": 76,
    "testSuites": 78,
    "otherScripts": 117,
-   "buildLines": 18409,
+   "buildLines": 18408,
    "testLines": 13384,
-   "otherLines": 287224,
+   "otherLines": 287221,
    "imports": [
     "./lib-meanings.mjs",
     "./root-variants.mjs",
@@ -97,10 +97,10 @@
    ],
    "scriptsConsole": 643,
    "scriptsTodo": 13,
-   "dupLongLines": 15371,
+   "dupLongLines": 15370,
    "dataLayers": 71,
    "dataFiles": 1086,
-   "dataBytes": 291566986,
+   "dataBytes": 291507314,
    "apiPaths": 80,
    "views": 64,
    "navButtons": 58,
@@ -111,9 +111,9 @@
    {
     "id": "architecture",
     "label": "Architecture — المعمارية",
-    "count": 1727571,
+    "count": 1730335,
     "pass": true,
-    "evidence": "صفحة واحدة ثابتة 1727571 بايت و23223 سطرًا: 8 كتل سكربت (1413934 بايت) و2 كتل ستايل (104781 بايت)، بلا خادم ولا حسابات ولا eval؛ عنق الزجاجة المعلن منذ Phase 56 هو الملف الواحد نفسه"
+    "evidence": "صفحة واحدة ثابتة 1730335 بايت و23248 سطرًا: 8 كتل سكربت (1413848 بايت) و2 كتل ستايل (106923 بايت)، بلا خادم ولا حسابات ولا eval؛ عنق الزجاجة المعلن منذ Phase 56 هو الملف الواحد نفسه"
    },
    {
     "id": "components",
@@ -134,7 +134,7 @@
     "label": "Database layer — طبقة البيانات",
     "count": 71,
     "pass": true,
-    "evidence": "71 طبقة JSON ثابتة و1086 ملفًا و291566986 بايت (عدا raw)؛ لا قاعدة بيانات ولا كتابة خادمية، وبيانات المستخدم محلية على جهازه فقط"
+    "evidence": "71 طبقة JSON ثابتة و1086 ملفًا و291507314 بايت (عدا raw)؛ لا قاعدة بيانات ولا كتابة خادمية، وبيانات المستخدم محلية على جهازه فقط"
    },
    {
     "id": "api",
@@ -148,7 +148,7 @@
     "label": "Utilities — الأدوات والبناة",
     "count": 76,
     "pass": true,
-    "evidence": "76 بانٍ و117 أداة أخرى (18409 و287224 سطرًا)، استيراداتها ./lib-meanings.mjs، ./root-variants.mjs، ./strict-weights.mjs، node:child_process، node:crypto، node:fs، node:path، node:perf_hooks، node:url، node:vm، node:zlib فقط؛ كود ميت مقيس: دوال غير مستخدمة 0 وconsole في الصفحة 0 وTODO/FIXME 0"
+    "evidence": "76 بانٍ و117 أداة أخرى (18408 و287221 سطرًا)، استيراداتها ./lib-meanings.mjs، ./root-variants.mjs، ./strict-weights.mjs، node:child_process، node:crypto، node:fs، node:path، node:perf_hooks، node:url، node:vm، node:zlib فقط؛ كود ميت مقيس: دوال غير مستخدمة 0 وconsole في الصفحة 0 وTODO/FIXME 0"
    },
    {
     "id": "types",
@@ -317,13 +317,13 @@
    ]
   },
   "local": {
-   "indexBytes": 1727571,
-   "indexSha256": "76434d026a78975915bb63b8d3daed53c68a23976051479b4fbba15ba771f9bd"
+   "indexBytes": 1730335,
+   "indexSha256": "94f9322c89dfa458f249760c5f151a9355ecfa9202a1230021704eb08e37825a"
   },
   "limits": [
    "قياس الدوال نصي بلا محلل AST: أطوال الدوال بمطابقة أقواس و1 مدى شاذ مستبعد معلن (أقواس داخل نصوص/تعبيرات)",
    "أسماء مكررة 4 في نطاقات متداخلة منفصلة (countLabel، start، walk، fill) لا تصادم عام",
-   "أسطر طويلة مكررة عبر الملفات 15371 أغلبها نصوص عربية مشتركة بين البناة والصفحة؛ توحيدها تنظيف Phase 69",
+   "أسطر طويلة مكررة عبر الملفات 15370 أغلبها نصوص عربية مشتركة بين البناة والصفحة؛ توحيدها تنظيف Phase 69",
    "catch فارغ واحد حارس حصّة localStorage معلن؛ لا إصلاح مثبت فالمطبق صفر",
    "الفحص البصري على هاتف المستخدم بعد تحققه والنشر"
   ],

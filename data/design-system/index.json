@@ -3,7 +3,7 @@
   "phase": 51,
   "name": "Design System",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T22:04:49.074Z",
+  "builtAt": "2026-12-14T23:56:24.438Z",
   "declaration": "نظام تصميم موحد: رموز لون وخط ومسافة ونصف قطر وظل مستخرجة حرفيًا من CSS القائم، واستُبدلت بها القيم المطابقة تمامًا في مواضعها (528 استبدالًا) فالقيمة المحسوبة كما هي؛ الوضع الداكن له قيمة لكل رمز لون، وسجل المكونات مشتق من أصناف CSS نفسها ولا يُجلب في الرئيسية.",
   "method": "بناء حتمي من index.html: تحليل كتلتي :root الفاتحة والداكنة وعدّ استعمال كل رمز، وفحص غياب أي متغير غير معرّف وغياب أي قيمة صلبة مستهدفة خارج التعريفات، وجرد أصناف المكونات (بطاقات وأزرار ونماذج وجداول وتنبيهات وتحميل وفراغ وأخطاء) بقواعد تسمية معلنة؛ أي اختلاف يوقف البناء.",
   "publishState": {
@@ -18,13 +18,13 @@
    "tokens": 56,
    "colorTokens": 21,
    "darkParity": 21,
-   "tokenUses": 1140,
+   "tokenUses": 1175,
    "undefinedVars": 0,
    "hardcodedHexOutsideTokens": 0,
-   "cssClasses": 399,
+   "cssClasses": 403,
    "componentGroups": 12,
    "componentClasses": 90,
-   "homepageBytes": 1727571,
+   "homepageBytes": 1730335,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
@@ -101,20 +101,20 @@
    "--bg": {
     "group": "color",
     "light": "#faf6ef",
-    "dark": "#17110c",
+    "dark": "#131110",
     "uses": 4
    },
    "--bg-soft": {
     "group": "color",
     "light": "#f3ecdf",
-    "dark": "#1e1710",
-    "uses": 18
+    "dark": "#1b1713",
+    "uses": 19
    },
    "--surface": {
     "group": "color",
     "light": "#fffdf8",
-    "dark": "#241b12",
-    "uses": 69
+    "dark": "#211b16",
+    "uses": 70
    },
    "--text": {
     "group": "color",
@@ -126,24 +126,24 @@
     "group": "color",
     "light": "#241509",
     "dark": "#f7efe1",
-    "uses": 50
+    "uses": 52
    },
    "--muted": {
     "group": "color",
     "light": "#6f5942",
-    "dark": "#b3a08a",
-    "uses": 83
+    "dark": "#c0b09a",
+    "uses": 84
    },
    "--line": {
     "group": "color",
     "light": "#e6dac7",
-    "dark": "#3a2c1e",
-    "uses": 68
+    "dark": "#38302a",
+    "uses": 69
    },
    "--line-strong": {
     "group": "color",
     "light": "#c9b18c",
-    "dark": "#4a3826",
+    "dark": "#4a4038",
     "uses": 46
    },
    "--brown": {
@@ -161,7 +161,7 @@
    "--brown-soft": {
     "group": "color",
     "light": "#efe6d6",
-    "dark": "#2e2115",
+    "dark": "#26201a",
     "uses": 28
    },
    "--editorial": {
@@ -264,13 +264,13 @@
     "group": "typography",
     "light": "15px",
     "dark": null,
-    "uses": 23
+    "uses": 27
    },
    "--text-md": {
     "group": "typography",
     "light": "16px",
     "dark": null,
-    "uses": 22
+    "uses": 23
    },
    "--text-lg": {
     "group": "typography",
@@ -318,7 +318,7 @@
     "group": "typography",
     "light": "1.9",
     "dark": null,
-    "uses": 42
+    "uses": 43
    },
    "--weight-normal": {
     "group": "typography",
@@ -342,7 +342,7 @@
     "group": "typography",
     "light": "700",
     "dark": null,
-    "uses": 91
+    "uses": 92
    },
    "--weight-extrabold": {
     "group": "typography",
@@ -360,19 +360,19 @@
     "group": "spacing",
     "light": "8px",
     "dark": null,
-    "uses": 25
+    "uses": 32
    },
    "--space-3": {
     "group": "spacing",
     "light": "10px",
     "dark": null,
-    "uses": 33
+    "uses": 36
    },
    "--space-4": {
     "group": "spacing",
     "light": "12px",
     "dark": null,
-    "uses": 13
+    "uses": 16
    },
    "--space-5": {
     "group": "spacing",
@@ -384,13 +384,13 @@
     "group": "spacing",
     "light": "16px",
     "dark": null,
-    "uses": 0
+    "uses": 2
    },
    "--space-7": {
     "group": "spacing",
     "light": "20px",
     "dark": null,
-    "uses": 0
+    "uses": 1
    },
    "--space-8": {
     "group": "spacing",
@@ -402,7 +402,7 @@
     "group": "spacing",
     "light": "680px",
     "dark": null,
-    "uses": 8
+    "uses": 10
    },
    "--radius-sm": {
     "group": "radius",
@@ -414,7 +414,7 @@
     "group": "radius",
     "light": "12px",
     "dark": null,
-    "uses": 35
+    "uses": 36
    },
    "--radius-lg": {
     "group": "radius",
@@ -426,13 +426,13 @@
     "group": "radius",
     "light": "16px",
     "dark": null,
-    "uses": 4
+    "uses": 6
    },
    "--radius-pill": {
     "group": "radius",
     "light": "999px",
     "dark": null,
-    "uses": 31
+    "uses": 32
    }
   },
   "targetedLiterals": {

@@ -3,7 +3,7 @@
   "phase": 54,
   "name": "Accessibility",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T22:04:29.076Z",
+  "builtAt": "2026-12-14T23:55:52.390Z",
   "declaration": "تدقيق إمكانية وصول بنيوي ومقيس: لوحة مفاتيح وقارئ شاشة وتركيز وتباين WCAG من الرموز وتكبير خط وحركة مخفضة وHTML دلالي، بإصلاح المثبت فقط وبلا تغيير منطق أو بيانات.",
   "method": "بناء حتمي من index.html: حساب تباين 38 زوج رموز بمعادلة WCAG النسبية، وفحص تسميات الضوابط الثابتة (label for/تغليف/aria) وأسماء الأزرار والمعرّفات ومراجع aria-labelledby والمعالم والعناوين وtabindex وعلامات التركيز والحركة؛ أي زوج تحت 4.5:1 أو ضابط بلا تسمية يوقف البناء.",
   "publishState": {
@@ -23,12 +23,12 @@
    "contrastPairs": 38,
    "contrastFailures": 0,
    "minContrast": 5.33,
-   "minFocusContrast": 8.74,
+   "minFocusContrast": 8.8,
    "ariaLive": 117,
    "headingsH1": 1,
    "landmarkNav": 3,
    "positiveTabindex": 0,
-   "homepageBytes": 1727571,
+   "homepageBytes": 1730335,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
@@ -61,7 +61,7 @@
    "missingLabelledByRefs": 0,
    "headings": {
     "h1": 1,
-    "h2": 70,
+    "h2": 71,
     "h3": 63
    },
    "landmarks": {
@@ -99,7 +99,7 @@
    },
    "motion": {
     "reducedBlocks": 2,
-    "transitions": 19,
+    "transitions": 20,
     "animations": 0
    },
    "media": {
@@ -286,8 +286,8 @@
     "fg": "--text",
     "bg": "--bg",
     "fgValue": "#ede3d3",
-    "bgValue": "#17110c",
-    "ratio": 14.73,
+    "bgValue": "#131110",
+    "ratio": 14.82,
     "aaText": true
    },
    {
@@ -295,8 +295,8 @@
     "fg": "--text",
     "bg": "--surface",
     "fgValue": "#ede3d3",
-    "bgValue": "#241b12",
-    "ratio": 13.32,
+    "bgValue": "#211b16",
+    "ratio": 13.41,
     "aaText": true
    },
    {
@@ -304,44 +304,44 @@
     "fg": "--text-strong",
     "bg": "--bg",
     "fgValue": "#f7efe1",
-    "bgValue": "#17110c",
-    "ratio": 16.39,
+    "bgValue": "#131110",
+    "ratio": 16.49,
     "aaText": true
    },
    {
     "theme": "dark",
     "fg": "--muted",
     "bg": "--bg",
-    "fgValue": "#b3a08a",
-    "bgValue": "#17110c",
-    "ratio": 7.41,
+    "fgValue": "#c0b09a",
+    "bgValue": "#131110",
+    "ratio": 8.89,
     "aaText": true
    },
    {
     "theme": "dark",
     "fg": "--muted",
     "bg": "--surface",
-    "fgValue": "#b3a08a",
-    "bgValue": "#241b12",
-    "ratio": 6.7,
+    "fgValue": "#c0b09a",
+    "bgValue": "#211b16",
+    "ratio": 8.04,
     "aaText": true
    },
    {
     "theme": "dark",
     "fg": "--muted",
     "bg": "--bg-soft",
-    "fgValue": "#b3a08a",
-    "bgValue": "#1e1710",
-    "ratio": 7.01,
+    "fgValue": "#c0b09a",
+    "bgValue": "#1b1713",
+    "ratio": 8.42,
     "aaText": true
    },
    {
     "theme": "dark",
     "fg": "--muted",
     "bg": "--brown-soft",
-    "fgValue": "#b3a08a",
-    "bgValue": "#2e2115",
-    "ratio": 6.18,
+    "fgValue": "#c0b09a",
+    "bgValue": "#26201a",
+    "ratio": 7.61,
     "aaText": true
    },
    {
@@ -349,8 +349,8 @@
     "fg": "--brown",
     "bg": "--bg",
     "fgValue": "#d9b48a",
-    "bgValue": "#17110c",
-    "ratio": 9.67,
+    "bgValue": "#131110",
+    "ratio": 9.72,
     "aaText": true
    },
    {
@@ -358,8 +358,8 @@
     "fg": "--brown",
     "bg": "--surface",
     "fgValue": "#d9b48a",
-    "bgValue": "#241b12",
-    "ratio": 8.74,
+    "bgValue": "#211b16",
+    "ratio": 8.8,
     "aaText": true
    },
    {
@@ -367,8 +367,8 @@
     "fg": "--brown-deep",
     "bg": "--bg",
     "fgValue": "#ecd3ac",
-    "bgValue": "#17110c",
-    "ratio": 12.91,
+    "bgValue": "#131110",
+    "ratio": 12.98,
     "aaText": true
    },
    {
@@ -394,8 +394,8 @@
     "fg": "--editorial",
     "bg": "--bg",
     "fgValue": "#7fd1c8",
-    "bgValue": "#17110c",
-    "ratio": 10.57,
+    "bgValue": "#131110",
+    "ratio": 10.63,
     "aaText": true
    },
    {
@@ -403,8 +403,8 @@
     "fg": "--editorial",
     "bg": "--surface",
     "fgValue": "#7fd1c8",
-    "bgValue": "#241b12",
-    "ratio": 9.56,
+    "bgValue": "#211b16",
+    "ratio": 9.62,
     "aaText": true
    },
    {
@@ -439,8 +439,8 @@
     "fg": "--danger-text",
     "bg": "--surface",
     "fgValue": "#f6ad55",
-    "bgValue": "#241b12",
-    "ratio": 8.89,
+    "bgValue": "#211b16",
+    "ratio": 8.94,
     "aaText": true
    },
    {
@@ -448,8 +448,8 @@
     "fg": "--danger-text",
     "bg": "--bg",
     "fgValue": "#f6ad55",
-    "bgValue": "#17110c",
-    "ratio": 9.83,
+    "bgValue": "#131110",
+    "ratio": 9.89,
     "aaText": true
    }
   ],
@@ -470,13 +470,13 @@
     "theme": "dark",
     "fg": "--brown",
     "bg": "--bg",
-    "ratio": 9.67
+    "ratio": 9.72
    },
    {
     "theme": "dark",
     "fg": "--brown",
     "bg": "--surface",
-    "ratio": 8.74
+    "ratio": 8.8
    }
   ],
   "surfaces": [
