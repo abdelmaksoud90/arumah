@@ -2485,6 +2485,7 @@
           /* v137 — تنقّل مدمج: مجموعات قابلة للطي وشبكة عمودين، لا حبوب عملاقة */
       .nav-actions{display:block;width:100%;max-width:var(--container);margin:18px auto 0;text-align:start}
       .nav-visible-label{font-size:var(--text-base);font-weight:var(--weight-bold);color:var(--text-strong);text-align:start;margin:26px auto 4px;max-width:var(--container)}
+      .nav-dev,.owner-only{display:none!important}body.owner-mode .nav-dev{display:block!important}body.owner-mode .owner-only{display:inline-flex!important}
       .nav-group{border:1px solid var(--line);border-radius:var(--radius-xl);background:var(--surface);margin:10px 0;overflow:hidden}
       .nav-summary{cursor:pointer;list-style:none;padding:var(--space-4) var(--space-6);min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
       .nav-summary::-webkit-details-marker{display:none}
@@ -2511,21 +2512,33 @@
       .welcome-title{margin:0;font-size:clamp(56px,16vw,84px);line-height:1.08;font-weight:var(--weight-bold);color:var(--text-strong)}
       .welcome-tagline{margin:10px 0 0;font-size:clamp(17px,4.6vw,20px);color:var(--brown);font-weight:var(--weight-bold)}
       .welcome-intro{margin:14px auto 0;max-width:44ch;color:var(--muted);line-height:var(--leading-loose);font-size:var(--text-base)}
-      .welcome-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+      .welcome-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-2);margin:20px 0 0;padding:0;list-style:none}
       .welcome-stats li{min-height:44px;display:flex;align-items:center;padding:6px 14px;border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--bg-soft);color:var(--text);font-size:var(--text-sm);font-weight:var(--weight-bold)}
-      .welcome-search{display:flex;gap:8px;margin:22px 0 0}
-      .welcome-search input{flex:1;min-width:0;min-height:52px;padding:0 16px;border:1px solid var(--border-ui);border-radius:var(--radius-pill);background:var(--bg);color:var(--text);font:inherit;font-size:16px}
+      .welcome-search{display:flex;gap:var(--space-2);margin:22px 0 0}
+      .welcome-search input{flex:1;min-width:0;min-height:52px;padding:0 16px;border:1px solid var(--border-ui);border-radius:var(--radius-pill);background:var(--bg);color:var(--text);font:inherit;font-size:var(--text-md)}
       .welcome-search button,.welcome-start{min-height:52px;padding:0 26px;border:0;border-radius:var(--radius-pill);background:var(--brown-deep);color:var(--on-brown);font:inherit;font-weight:var(--weight-bold);cursor:pointer}
-      .welcome-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}
+      .welcome-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2);margin:14px 0 0}
       .welcome-shortcuts button{min-height:48px;padding:8px 10px;border:1px solid var(--border-ui);border-radius:var(--radius-lg);background:var(--surface);color:var(--text);font:inherit;font-weight:var(--weight-bold);cursor:pointer}
       .welcome-shortcuts button:hover,.welcome-search button:hover,.welcome-start:hover{border-color:var(--brown);filter:brightness(1.06)}
-      .welcome-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:22px 0 0}
+      .welcome-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--space-3);margin:22px 0 0}
       .welcome-skip{min-height:48px;padding:0 18px;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:var(--weight-bold);cursor:pointer;border-radius:var(--radius-pill)}
       .welcome-skip:hover{color:var(--brown-deep);text-decoration:underline}
+
+      .owner-lock{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}
+      .owner-lock:hover{color:var(--text-strong)}
+      .owner-panel{max-width:960px;margin:24px auto;padding:20px;border:1px solid var(--border-ui);border-radius:var(--radius-lg,16px);background:var(--surface,var(--brown-soft));text-align:start}
+      .owner-panel h2{margin:0 0 4px}
+      .owner-panel .op-sub{color:var(--muted);margin:0 0 16px}
+      .op-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--space-3);margin:0 0 18px}
+      .op-card{border:1px solid var(--line);border-radius:var(--radius-md);padding:12px;text-align:center}
+      .op-card b{display:block;font-size:1.35rem;color:var(--text-strong)}
+      .op-card span{color:var(--muted);font-size:var(--text-sm)}
+      .op-links{display:flex;flex-wrap:wrap;gap:var(--space-2)}
+      .op-links button,.op-links a{min-height:44px;padding:8px 16px;border:1px solid var(--border-ui);border-radius:var(--radius-pill);background:transparent;color:var(--text-strong);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
       .owner-credit{margin:24px 0 0;padding-top:18px;border-top:1px solid var(--line);text-align:center;line-height:var(--leading-loose)}
       .owner-credit .owner-role{margin:0;color:var(--muted);font-size:var(--text-sm)}
       .owner-credit .owner-name{margin:2px 0 0;color:var(--text-strong);font-size:var(--text-md);font-weight:var(--weight-bold)}
-      .owner-credit .owner-phone{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin-top:8px;padding:4px 20px;border:1px solid var(--border-ui);border-radius:var(--radius-pill);color:var(--brown-deep);background:var(--brown-soft);font-weight:var(--weight-bold);text-decoration:none;direction:ltr}
+      .owner-credit .owner-phone{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:44px;margin-top:8px;padding:4px 20px;border:1px solid var(--border-ui);border-radius:var(--radius-pill);color:var(--brown-deep);background:var(--brown-soft);font-weight:var(--weight-bold);text-decoration:none;direction:ltr}
       .owner-credit .owner-phone:hover{text-decoration:underline}
       .app-footer .owner-credit{margin-top:20px}
       @media(max-width:400px){.welcome-card{padding:30px 18px 24px}.welcome-shortcuts{grid-template-columns:1fr 1fr}}
@@ -2542,9 +2555,9 @@
         <p class="welcome-tagline">قاموس جذور الكلمات العربية</p>
         <p class="welcome-intro" id="welcomeIntro">أهلًا بك في «أرومة» — ابحث عن جذر أو كلمة لتصل إلى معناه الموثّق من كبرى المعاجم العربية، ومشتقاته وآياته، في مكان واحد هادئ يعمل حتى دون اتصال.</p>
         <ul class="welcome-stats" aria-label="أرقام المنصة">
-          <li><span id="welcomeRootsCount">٩٬٢٨١</span>&nbsp;جذرًا</li>
+          <li><span id="welcomeRootsCount">٩٬٣٠٢</span>&nbsp;جذرًا</li>
           <li><span id="welcomeMeaningsCount">٩٬٠٠٦</span>&nbsp;مدخل معنى موثّق</li>
-          <li>٩٨٫٥٣٪ تغطية المحلّل</li>
+          <li class="owner-only">٩٨٫٥٣٪ تغطية المحلّل</li>
         </ul>
         <form class="welcome-search" id="welcomeSearchForm" role="search" aria-label="بحث سريع من شاشة الترحيب">
           <input id="welcomeSearchInput" type="search" inputmode="search" autocomplete="off" placeholder="ابحث عن جذر أو كلمة... مثال: مكتبة" aria-label="ابحث عن جذر أو كلمة" />
@@ -2601,6 +2614,7 @@
           <button type="button" class="task-card" data-task-target="knowledgeGraphBtn"><strong>الرسم المعرفي</strong><span>علاقات الجذر</span></button>
           <button type="button" class="task-card" data-task-target="advancedSearchBtn"><strong>بحث متقدم</strong><span>بمرشحات دقيقة</span></button>
           <button type="button" class="task-card" data-task-target="workspaceBtn"><strong>مساحة البحث</strong><span>حفظ وملاحظات</span></button>
+          <button type="button" class="task-card" data-task-target="literatureBtn"><strong>الشعر والنثر</strong><span>٢١١ بيتًا و٢١٦ مقطعًا</span></button>
         </div>
         <p class="nav-visible-label" aria-hidden="true">القائمة — كل الأدوات</p>
         <nav class="browse-link-wrap nav-actions" aria-label="أقسام أرومة">
@@ -2631,6 +2645,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
             النصوص الكلاسيكية
           </button>
+          <button type="button" class="browse-btn" id="literatureBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path><path d="M8 7h8M8 11h6"></path></svg>
+            الشعر والنثر
+          </button>
           <button type="button" class="browse-btn" id="verificationBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
             التحقق
@@ -2641,7 +2659,7 @@
           </button>
           <button type="button" class="browse-btn" id="syntaxBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v5M12 9L6 14M12 9l6 5M6 14v6M18 14v6"></path><circle cx="12" cy="4" r="1.6"></circle><circle cx="6" cy="14" r="1.6"></circle><circle cx="18" cy="14" r="1.6"></circle></svg>
-            النحو والإعراب
+            النحو والصرف والإعراب
           </button>
           <button type="button" class="browse-btn" id="diacBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20c4-1 5-4 5-8V5"></path><path d="M14 20c4-1 5-4 5-8V5"></path><circle cx="5" cy="5" r="1.4"></circle><circle cx="14" cy="5" r="1.4"></circle></svg>
@@ -3218,7 +3236,7 @@
         <div class="analyzer-actions">
           <button type="button" class="download-btn" id="analyzerRunBtn">حلّل</button>
         </div>
-        <p class="analyzer-note" id="analyzerNote">تغطية التحليل: 98.53% من صيغ القرآن المختلفة — الجذر أو الحرف</p>
+        <p class="analyzer-note owner-only" id="analyzerNote">تغطية التحليل: 98.53% من صيغ القرآن المختلفة — الجذر أو الحرف</p>
         <p class="analyzer-status" id="analyzerStatus" hidden aria-live="polite">جارٍ تحميل فهرس الكلمات…</p>
         <p class="analyzer-error" id="analyzerError" hidden aria-live="polite"></p>
         <div id="analyzerResults" hidden>
@@ -3309,13 +3327,41 @@
           </button>
         </div>
         <h2 class="view-title" id="classicalTitle">النصوص الكلاسيكية</h2>
-        <p class="view-sub">سجل فئات النصوص الكلاسيكية بما على القرص فعلًا: المصحف بمدونته الخاصة، ومقتطفات المعاجم التسعة بوصفها مقتطفات لا نصوصًا كاملة، وباقي الفئات فارغة صريحة حتى يدخل مصدر موثق مرخّص…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>سجل فئات النصوص الكلاسيكية بما على القرص فعلًا: المصحف بمدونته الخاصة، ومقتطفات المعاجم التسعة بوصفها مقتطفات لا نصوصًا كاملة، وباقي الفئات فارغة صريحة حتى يدخل مصدر موثق مرخّص — لا يُنسب أي نص بدون تحقق</p></details>
+        <p class="view-sub">سجل فئات النصوص الكلاسيكية بما على القرص فعلًا: المصحف بمدونته الخاصة، ومقتطفات المعاجم التسعة بوصفها مقتطفات لا نصوصًا كاملة، والشعر والنثر من مراجعات محددة في ويكي مصدر العربية، وباقي الفئات فارغة صريحة حتى يدخل مصدر موثق مرخّص…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>سجل فئات النصوص الكلاسيكية بما على القرص فعلًا: المصحف بمدونته الخاصة، ومقتطفات المعاجم التسعة بوصفها مقتطفات لا نصوصًا كاملة، والشعر والنثر من مراجعات محددة في ويكي مصدر العربية، وباقي الفئات فارغة صريحة حتى يدخل مصدر موثق مرخّص — لا يُنسب أي نص بدون تحقق</p></details>
         <p class="analyzer-status" id="classicalStatus" hidden aria-live="polite">جارٍ تحميل سجل النصوص الكلاسيكية…</p>
         <p class="analyzer-error" id="classicalError" hidden aria-live="polite"></p>
         <div id="classicalRegistry"></div>
         <div id="classicalBooks"></div>
         <div id="classicalClaimed"></div>
         <div id="classicalCriteria"></div>
+      </section>
+      <section class="corpus-view" id="literatureView" hidden aria-labelledby="literatureTitle">
+        <div class="view-head">
+          <button type="button" class="back-btn" data-go-home>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            رجوع إلى الرئيسية
+          </button>
+        </div>
+        <h2 class="view-title" id="literatureTitle">الشعر والنثر</h2>
+        <p class="view-sub">٢١١ بيتًا من ثلاث معلقات و٢١٦ مقطعًا نثريًا من «الأدب الصغير» وباب «عرض الكتاب» من «كليلة ودمنة» — من مراجعات محددة في ويكي مصدر العربية؛ الأعمال الكلاسيكية الأصلية ملك عام، ونص التفريغ CC BY-SA 4.0 مع النسبة والمشاركة بالمثل.</p>
+        <details class="method-note"><summary>المنهجية والحدود</summary><p>كل بيت أو مقطع مربوط بعمل ومؤلف كما في صفحة المصدر وبرقم مراجعة ورابطها وبصمة نص. ربط الجذر محافظ: مرشح المحلل الأساسي بثقة منهجية ٧٨ فأعلى ثم تحقق مستقل في فهرس الكلمات؛ غياب رابط لا يعني أن الكلمة بلا جذر. هذه بداية موثقة لا مكتبة شاملة، ولا ادعاء طبعة مطبوعة أو صفحة أو تحقيق نقدي. الحديث والنقوش ما زالا فارغين صراحة.</p></details>
+        <div class="corpus-search">
+          <input id="literatureInput" type="search" placeholder="ابحث في النص أو المؤلف أو العمل أو الجذر — مثال: منزل أو ذ-ك-ر" aria-label="بحث الشعر والنثر">
+          <select id="literatureType" aria-label="نوع النص">
+            <option value="all">الكل</option>
+            <option value="poetry">الشعر</option>
+            <option value="prose">النثر</option>
+          </select>
+          <select id="literatureWork" aria-label="العمل"><option value="all">كل الأعمال</option></select>
+          <button type="button" class="download-btn" id="literatureRunBtn">ابحث</button>
+        </div>
+        <p class="analyzer-status" id="literatureStatus" hidden aria-live="polite">جارٍ تحميل الشعر والنثر…</p>
+        <p class="analyzer-error" id="literatureError" hidden aria-live="polite"></p>
+        <div id="literatureSummary"></div>
+        <div id="literatureResults"></div>
+        <div class="more-wrap" id="literatureMoreWrap" hidden>
+          <button type="button" class="browse-btn" id="literatureMoreBtn">أظهر المزيد</button>
+        </div>
       </section>
       <section class="corpus-view" id="verificationView" hidden aria-labelledby="verificationTitle">
         <div class="view-head">
@@ -3359,7 +3405,7 @@
             رجوع إلى الرئيسية
           </button>
         </div>
-        <h2 class="view-title" id="syntaxTitle">النحو والإعراب</h2>
+        <h2 class="view-title" id="syntaxTitle">النحو والصرف والإعراب</h2>
         <p class="view-sub">طبقة نحوية مقيسة فوق قسم الكلام المسجل ومحرك الصرف القائم، مرتبطة بالجذر واللمّة والصرف…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>طبقة نحوية مقيسة فوق قسم الكلام المسجل ومحرك الصرف القائم، مرتبطة بالجذر واللمّة والصرف — أصناف حروف وضمائر مسجلة، وعلامات حالة وصيغة قاعدية جزئية، وتتابع أقسام كلام مشاهد. الوظيفة النحوية والعلاقات التبعية وشجرة الجملة غير مدعومة صراحة بلا مصدر موثق مرخّص، فلا إعراب سياقي مخترع</p></details>
         <p class="analyzer-status" id="syntaxStatus" hidden aria-live="polite">جارٍ تحميل سجل النحو…</p>
         <p class="analyzer-error" id="syntaxError" hidden aria-live="polite"></p>
@@ -3368,6 +3414,7 @@
         <div id="syntaxDistribution"></div>
         <div id="syntaxSamples"></div>
         <div id="syntaxAmbiguity"></div>
+        <div id="grammarLayer"></div>
       </section>
       <section class="corpus-view" id="diacView" hidden aria-labelledby="diacTitle">
         <div class="view-head">
@@ -3396,7 +3443,7 @@
           </button>
         </div>
         <h2 class="view-title" id="sentAnTitle">محلل الجمل</h2>
-        <p class="view-sub">الصق جملة فيُحلَّل كل توكن فيها بمحركات أرومة القائمة: الجذر واللمّة والوزن وقسم الكلام والصرف والتشكيل المسجل والمعنى الموثق حيث سُجّل، كل حقل بحالته ومصدره وثقته المنهجية…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>الصق جملة فيُحلَّل كل توكن فيها بمحركات أرومة القائمة: الجذر واللمّة والوزن وقسم الكلام والصرف والتشكيل المسجل والمعنى الموثق حيث سُجّل، كل حقل بحالته ومصدره وثقته المنهجية، والالتباس معلن بكل مرشحيه. الوظيفة النحوية والعلاقات التبعية غير مدعومة صراحة بصفر سجلات، فلا إعراب سياقي مخترع، وغير المعروف يبقى غير معروف بلا جذر قسري</p></details>
+        <p class="view-sub">الصق جملة فيُحلَّل كل توكن فيها بمحركات أرومة القائمة: الجذر واللمّة والوزن وقسم الكلام والصرف والتشكيل المسجل والمعنى الموثق حيث سُجّل، كل حقل بحالته ومصدره وثقته المنهجية، مع تلميحات نحوية قاعدية لا تدعي إعرابًا نهائيًا…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>الصق جملة فيُحلَّل كل توكن فيها بمحركات أرومة القائمة: الجذر واللمّة والوزن وقسم الكلام والصرف والتشكيل المسجل والمعنى الموثق حيث سُجّل، كل حقل بحالته ومصدره وثقته المنهجية، مع تلميحات نحوية قاعدية لا تدعي إعرابًا نهائيًا، والالتباس معلن بكل مرشحيه. الوظيفة النحوية والعلاقات التبعية غير مدعومة صراحة بصفر سجلات، فلا إعراب سياقي مخترع، وغير المعروف يبقى غير معروف بلا جذر قسري</p></details>
         <textarea class="analyzer-input" id="sentAnInput" rows="3" placeholder="الصق جملة عربية — مثال: كتب الطالب الدرس في المكتبة" aria-label="الجملة المراد تحليلها"></textarea>
         <div class="analyzer-actions">
           <button type="button" class="download-btn" id="sentAnRunBtn">حلّل الجملة</button>
@@ -4489,13 +4536,54 @@
           <p>للمزيد عن توثيق المعاني ومصادر البيانات: <button type="button" class="footer-link" id="methodologyDocsLink">التوثيق</button> · <button type="button" class="footer-link" id="methodologySourcesLink">المصادر</button></p>
         </div>
       </section>
+
+      <section class="owner-panel" id="ownerPanel" hidden aria-labelledby="ownerPanelTitle">
+        <h2 id="ownerPanelTitle">لوحة التحكم</h2>
+        <p class="op-sub">للمالك فقط — أرقام حقيقية من بيانات البرنامج، والنسخة <span id="opVersion">—</span></p>
+        <div class="op-grid">
+          <div class="op-card"><b>٩٬٣٠٢</b><span>جذر</span></div>
+          <div class="op-card"><b id="opMeanings">٩٬١٦٦</b><span>مدخل معنى موثّق</span></div>
+          <div class="op-card"><b>٩٬١٧٦</b><span>جذر موثّق المعنى</span></div>
+          <div class="op-card"><b>١٢٦</b><span>باقٍ بلا معنى موثّق</span></div>
+          <div class="op-card"><b>٩٨٫٥٣٪</b><span>تغطية المحلّل</span></div>
+          <div class="op-card"><b>١٤٬٥٢٩/١٤٬٥٤٤</b><span>الذهب</span></div>
+          <div class="op-card"><b>٨٩٫٤٨</b><span>جودة البيانات /١٠٠</span></div>
+          <div class="op-card"><b>٤٧٫٥٢</b><span>الاكتمال /١٠٠</span></div>
+          <div class="op-card"><b id="opPoetry">٢١١</b><span>بيت شعر موثّق</span></div>
+          <div class="op-card"><b id="opProse">٢١٦</b><span>مقطع نثر موثّق</span></div>
+          <div class="op-card"><b>٢٩١</b><span>في قائمة المراجعة</span></div>
+          <div class="op-card"><b>٢٣٤</b><span>تعارض معاجم معروض</span></div>
+        </div>
+        <div class="op-links" role="group" aria-label="أدوات المالك">
+          <button type="button" data-op-target="dashboardBtn">لوحة المؤشرات</button>
+          <button type="button" data-op-target="dataQualityBtn">جودة البيانات</button>
+          <button type="button" data-op-target="rootCompletenessBtn">اكتمال الجذور</button>
+          <button type="button" data-op-target="missingDataBtn">البيانات المفقودة</button>
+          <button type="button" data-op-target="humanReviewBtn">المراجعة البشرية</button>
+          <button type="button" data-op-target="conflictBtn">التعارضات</button>
+          <button type="button" data-op-target="adminCenterBtn">مركز الإدارة</button>
+          <button type="button" data-op-target="backupRestoreBtn">النسخ الاحتياطي</button>
+          <button type="button" data-op-target="importBtn">الاستيراد</button>
+          <button type="button" data-op-target="dataRepairBtn">إصلاح البيانات</button>
+          <button type="button" data-op-target="analyticsBtn">التحليلات</button>
+          <button type="button" data-op-target="offlineBtn">دون اتصال</button>
+          <a href="data/api/openapi.json" target="_blank" rel="noopener">واجهة البيانات API</a>
+          <button type="button" id="opHideBtn">إخفاء الأدوات الداخلية</button>
+        </div>
+        <div class="owner-credit">
+          <p class="owner-name">مهندس أحمد عبد المقصود</p>
+          <p class="owner-role">Eng. Ahmed AbdelMaksoud — Developer and Designer · صانع البرنامج كاملًا</p>
+          <a class="owner-phone" href="tel:+201202224118">٠١٢٠٢٢٢٤١١٨</a>
+        </div>
+      </section>
       <footer class="app-footer">
         <nav class="footer-links" aria-label="روابط التطبيق">
           <button type="button" class="footer-link" id="aboutLink">عن المشروع</button>
           <button type="button" class="footer-link" id="sourcesLink">المصادر</button>
           <button type="button" class="footer-link" id="methodologyLink">المنهجية</button>
-          <a class="footer-link" href="data/api/openapi.json" target="_blank" rel="noopener">واجهة البيانات API</a>
-          <button type="button" class="footer-link" id="welcomeLink">شاشة الترحيب</button>
+          <a class="footer-link owner-only" href="data/api/openapi.json" target="_blank" rel="noopener">واجهة البيانات API</a>
+          <button type="button" class="owner-lock" id="ownerLockBtn" aria-label="لوحة التحكم" title="لوحة التحكم"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></button>
+        <button type="button" class="footer-link" id="welcomeLink">شاشة الترحيب</button>
         </nav>
         <div class="owner-credit">
           <p class="owner-role">Designed &amp; Developed by</p>
@@ -4580,6 +4668,18 @@
         var classicalBooksEl = document.getElementById('classicalBooks');
         var classicalClaimedEl = document.getElementById('classicalClaimed');
         var classicalCriteriaEl = document.getElementById('classicalCriteria');
+        var literatureView = document.getElementById('literatureView');
+        var literatureBtn = document.getElementById('literatureBtn');
+        var literatureInput = document.getElementById('literatureInput');
+        var literatureType = document.getElementById('literatureType');
+        var literatureWork = document.getElementById('literatureWork');
+        var literatureRunBtn = document.getElementById('literatureRunBtn');
+        var literatureStatus = document.getElementById('literatureStatus');
+        var literatureError = document.getElementById('literatureError');
+        var literatureSummaryEl = document.getElementById('literatureSummary');
+        var literatureResultsEl = document.getElementById('literatureResults');
+        var literatureMoreWrap = document.getElementById('literatureMoreWrap');
+        var literatureMoreBtn = document.getElementById('literatureMoreBtn');
         var verificationView = document.getElementById('verificationView');
         var verificationBtn = document.getElementById('verificationBtn');
         var verificationStatus = document.getElementById('verificationStatus');
@@ -4606,6 +4706,7 @@
         var syntaxDistributionEl = document.getElementById('syntaxDistribution');
         var syntaxSamplesEl = document.getElementById('syntaxSamples');
         var syntaxAmbiguityEl = document.getElementById('syntaxAmbiguity');
+        var grammarLayerEl = document.getElementById('grammarLayer');
         var diacView = document.getElementById('diacView');
         var diacBtn = document.getElementById('diacBtn');
         var diacInput = document.getElementById('diacInput');
@@ -5711,6 +5812,7 @@
           sentenceView.hidden = view !== sentenceView;
           corpusView.hidden = view !== corpusView;
           classicalView.hidden = view !== classicalView;
+          literatureView.hidden = view !== literatureView;
           verificationView.hidden = view !== verificationView;
           nlpView.hidden = view !== nlpView;
           syntaxView.hidden = view !== syntaxView;
@@ -7604,11 +7706,17 @@
            وسببها — لا تُخفى ولا تُخترع. */
         var evidenceShardCache = {};
         var evidenceObserver = null;
-        function loadEvidenceShard(letter) {
-          if (!letter) return Promise.resolve(null);
-          if (!evidenceShardCache[letter]) {
-            evidenceShardCache[letter] =
-              fetch('data/evidence/' + encodeURIComponent(letter) + '.json')
+        function loadEvidenceShard(letters) {
+          var first = Array.isArray(letters) ? letters[0] : letters;
+          if (!first) return Promise.resolve(null);
+          var key = first;
+          if (['أ', 'ع', 'ق'].indexOf(first) >= 0 && Array.isArray(letters)) {
+            var order = 'أبتثجحخدذرزسشصضطظعغفقكلمنهوي';
+            key = first + ((order.indexOf(letters[1]) % 2 === 0) ? '1' : '2');
+          }
+          if (!evidenceShardCache[key]) {
+            evidenceShardCache[key] =
+              fetch('data/evidence/' + encodeURIComponent(key) + '.json')
                 .then(function (r) { if (!r.ok) throw new Error('evidence shard'); return r.json(); })
                 .then(function (j) {
                   var map = {};
@@ -7617,13 +7725,14 @@
                 })
                 .catch(function () { return null; });
           }
-          return evidenceShardCache[letter];
+          return evidenceShardCache[key];
         }
         function evidenceSourceLabel(meta, sourceId) {
           var names = {
             'SRC-QURAN-TEXT-SIMPLE': 'نص المصحف',
             'SRC-QURAN-CORPUS-DD': 'مدوّنة التحليل القرآنية',
-            'SRC-LEXICON-DATASET-HF': 'مجموعة مقتطفات المعاجم'
+            'SRC-LEXICON-DATASET-HF': 'مجموعة مقتطفات المعاجم',
+            'SRC-AR-WIKISOURCE-CC-BY-SA': 'ويكي مصدر العربية'
           };
           if (names[sourceId]) return names[sourceId];
           var books = (meta && meta.books) || [];
@@ -7672,7 +7781,10 @@
             'شواهد مسجلة لهذا الجذر: ' + (counts.total || 0) +
             ' — قرآنية ' + (counts.quran || 0) +
             '، معجمية ' + (counts.dictionary || 0) +
-            '، حديثية 0، شعرية 0، نثرية 0، نقشية 0.'));
+            '، شعرية ' + (counts.poetry || 0) +
+            '، نثرية ' + (counts.prose || 0) +
+            '، حديثية ' + (counts.hadith || 0) +
+            '، نقشية ' + (counts.inscription || 0) + '.'));
           if (record.emptyNote) card.appendChild(el('p', 'evidence-note', record.emptyNote));
           var quranEvidence = (record.evidence || []).filter(function (e) { return e.type === 'quran'; });
           var dictEntries = (record.evidence || []).filter(function (e) {
@@ -7757,6 +7869,73 @@
             var exBtn = evidenceMoreButton(exList, dictExamples, exItem, 'عرض كل الشرائح');
             if (exBtn) dGroup.appendChild(exBtn);
           }
+          var litPlaceholders = [];
+          ['poetry', 'prose'].forEach(function (type) {
+            var items = (record.evidence || []).filter(function (e) { return e.type === type; });
+            var group = evidenceGroup(card, type === 'poetry' ? 'شواهد شعرية' : 'شواهد نثرية', items.length);
+            if (!items.length) {
+              group.appendChild(el('p', 'evidence-note',
+                type === 'poetry'
+                  ? 'لا شاهد شعري مرتبط بهذا الجذر في مدونة الشعر الحالية؛ غياب الرابط لا يعني غياب الجذر من الشعر العربي.'
+                  : 'لا شاهد نثري مرتبط بهذا الجذر في مدونة النثر الحالية؛ غياب الرابط لا يعني غياب الجذر من النثر العربي.'));
+              return;
+            }
+            group.appendChild(el('p', 'evidence-note', items[0].authenticityLabel + '.'));
+            var list = el('ul', 'evidence-list');
+            function litItem(e) {
+              var li = el('li', 'evidence-item');
+              var quoteSpan = el('span', 'evidence-quote', e.quoteRef.text || 'جارٍ تحميل النص الكامل من طبقة الشعر والنثر…');
+              if (!e.quoteRef.text && e.location && e.location.recordId) {
+                quoteSpan.setAttribute('data-literature-record', e.location.recordId);
+                litPlaceholders.push(quoteSpan);
+              }
+              li.appendChild(quoteSpan);
+              var loc = e.location || {};
+              var forms = (loc.matchedForms || []).map(function (m) { return m.form; }).join('، ');
+              li.appendChild(el('p', 'evidence-meta',
+                (loc.author || '') + ' — «' + (loc.title || '') + '»' +
+                (loc.sequence ? ' · ' + (type === 'poetry' ? 'بيت ' : 'مقطع ') + loc.sequence : '') +
+                (loc.section ? ' · قسم الصفحة: ' + loc.section : '') +
+                (forms ? ' · الصيغ المرتبطة: ' + forms : '') +
+                ' · مراجعة ويكي مصدر ' + (loc.revisionId || '') +
+                ' · الترخيص ' + (loc.license || '') +
+                ' · بصمة النص: ' + String(e.quoteRef.textSha256 || '').slice(0, 12) + '…'));
+              if (loc.sourceUrl) {
+                var src = el('p', 'evidence-meta');
+                src.appendChild(document.createTextNode('المصدر: '));
+                var a = el('a', null, 'ويكي مصدر العربية — المراجعة المحددة');
+                a.href = safeExternalHref(loc.sourceUrl); a.target = '_blank'; a.rel = 'noopener';
+                src.appendChild(a);
+                if (loc.licenseUrl) {
+                  src.appendChild(document.createTextNode(' · '));
+                  var la = el('a', null, loc.license || 'الترخيص');
+                  la.href = safeExternalHref(loc.licenseUrl); la.target = '_blank'; la.rel = 'noopener';
+                  src.appendChild(la);
+                }
+                li.appendChild(src);
+              }
+              return li;
+            }
+            items.slice(0, 20).forEach(function (e) { list.appendChild(litItem(e)); });
+            group.appendChild(list);
+            var more = evidenceMoreButton(list, items, litItem,
+              type === 'poetry' ? 'عرض كل الشواهد الشعرية' : 'عرض كل الشواهد النثرية');
+            if (more) group.appendChild(more);
+          });
+          if (litPlaceholders.length && typeof loadLiterature === 'function') {
+            loadLiterature().then(function (data) {
+              var byId = {};
+              data.records.forEach(function (rec) { byId[rec.id] = rec; });
+              litPlaceholders.forEach(function (node) {
+                var rec = byId[node.getAttribute('data-literature-record')];
+                node.textContent = rec ? rec.text : 'تعذّر حل النص من طبقة الشعر والنثر.';
+              });
+            }).catch(function () {
+              litPlaceholders.forEach(function (node) {
+                node.textContent = 'تعذّر تحميل النص الكامل الآن؛ المرجع والمصدر أدناه.';
+              });
+            });
+          }
           appendUnsupportedEvidence(card, meta, record.unsupportedTypes);
           var formSummary = record.formEvidenceSummary || {};
           if (formSummary.forms) {
@@ -7805,7 +7984,7 @@
             if (!currentRootEntry || currentRootEntry.data !== d) return;
             loading.hidden = false;
             card.innerHTML = '';
-            loadEvidenceShard((d.letters || [])[0]).then(function (shard) {
+            loadEvidenceShard(d.letters || []).then(function (shard) {
               if (!currentRootEntry || currentRootEntry.data !== d) return;
               loading.hidden = true;
               var record = shard && shard.map[hyphenated];
@@ -7864,11 +8043,10 @@
           appendUnsupportedEvidence(card, {
             unsupportedTypes: {
               hadith: { label: 'شواهد حديثية', reason: 'لا مصدر موثق مرخّص بعد على القرص ولا مصدر معتمد لهذا النوع في سجل المصادر؛ يدخل فقط بقاعدة مقام التغطية في مرحلته بعد إثبات الهوية والترخيص والمصدر.' },
-              poetry: { label: 'شواهد شعرية', reason: 'لا مصدر موثق مرخّص بعد على القرص ولا مصدر معتمد لهذا النوع في سجل المصادر؛ يدخل فقط بقاعدة مقام التغطية في مرحلته بعد إثبات الهوية والترخيص والمصدر.' },
-              prose: { label: 'شواهد نثرية', reason: 'لا مصدر موثق مرخّص بعد على القرص ولا مصدر معتمد لهذا النوع في سجل المصادر؛ يدخل فقط بقاعدة مقام التغطية في مرحلته بعد إثبات الهوية والترخيص والمصدر.' },
               inscription: { label: 'شواهد نقشية', reason: 'لا مصدر موثق مرخّص بعد على القرص ولا مصدر معتمد لهذا النوع في سجل المصادر؛ يدخل فقط بقاعدة مقام التغطية في مرحلته بعد إثبات الهوية والترخيص والمصدر.' }
             }
-          }, ['hadith', 'poetry', 'prose', 'inscription']);
+          }, ['hadith', 'inscription']);
+          card.appendChild(el('p', 'evidence-note', 'شواهد الشعر والنثر مرتبطة بالجذر وتظهر في قسم «الأدلة والشواهد» بصفحة الجذر، وفي صفحة «الشعر والنثر».'));
           section.hidden = false;
         }
         /* EVIDENCE-END */
@@ -8751,7 +8929,7 @@
           showHome(true);
         }
         function anyViewOpen() {
-          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !classicalView.hidden || !verificationView.hidden || !nlpView.hidden || !syntaxView.hidden || !diacView.hidden || !sentAnView.hidden || !rootFinderView.hidden || !wordFinderView.hidden || !advancedSearchView.hidden || !queryBuilderView.hidden || !zeroResultView.hidden || !knowledgeGraphView.hidden || !workspaceView.hidden || !academicExportView.hidden || !assistantView.hidden || !antiHallucinationView.hidden || !rootCompletenessView.hidden || !dataQualityView.hidden || !humanReviewView.hidden || !conflictView.hidden || !missingDataView.hidden || !versionedDataView.hidden || !dataLineageView.hidden || !adminCenterView.hidden || !importView.hidden || !dataRepairView.hidden || !backupRestoreView.hidden || !dashboardView.hidden || !analyticsView.hidden || !offlineView.hidden || !benchmarkView.hidden || !benchmarkDatasetView.hidden || !adversarialView.hidden || !automatedTestingView.hidden || !regressionView.hidden || !systemTestView.hidden || !finalRebuildView.hidden || !finalRootAuditView.hidden || !finalCodeAuditView.hidden || !codeCleanupView.hidden || !documentationView.hidden || !finalSecurityView.hidden || !finalPerformanceView.hidden || !finalUxView.hidden || !finalScientificView.hidden || !finalAiView.hidden || !finalBenchmarkView.hidden || !finalRegressionView.hidden || !finalGapView.hidden || !finalCompletenessView.hidden || !finalGateView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
+          return !rootView.hidden || !wordView.hidden || !browseView.hidden || !letterView.hidden || !compareView.hidden || !analyzerView.hidden || !sentenceView.hidden || !corpusView.hidden || !classicalView.hidden || !literatureView.hidden || !verificationView.hidden || !nlpView.hidden || !syntaxView.hidden || !diacView.hidden || !sentAnView.hidden || !rootFinderView.hidden || !wordFinderView.hidden || !advancedSearchView.hidden || !queryBuilderView.hidden || !zeroResultView.hidden || !knowledgeGraphView.hidden || !workspaceView.hidden || !academicExportView.hidden || !assistantView.hidden || !antiHallucinationView.hidden || !rootCompletenessView.hidden || !dataQualityView.hidden || !humanReviewView.hidden || !conflictView.hidden || !missingDataView.hidden || !versionedDataView.hidden || !dataLineageView.hidden || !adminCenterView.hidden || !importView.hidden || !dataRepairView.hidden || !backupRestoreView.hidden || !dashboardView.hidden || !analyticsView.hidden || !offlineView.hidden || !benchmarkView.hidden || !benchmarkDatasetView.hidden || !adversarialView.hidden || !automatedTestingView.hidden || !regressionView.hidden || !systemTestView.hidden || !finalRebuildView.hidden || !finalRootAuditView.hidden || !finalCodeAuditView.hidden || !codeCleanupView.hidden || !documentationView.hidden || !finalSecurityView.hidden || !finalPerformanceView.hidden || !finalUxView.hidden || !finalScientificView.hidden || !finalAiView.hidden || !finalBenchmarkView.hidden || !finalRegressionView.hidden || !finalGapView.hidden || !finalCompletenessView.hidden || !finalGateView.hidden || !weightsView.hidden || !docsView.hidden || !aboutView.hidden || !sourcesView.hidden || !methodologyView.hidden;
         }
         /* صفحتا عن المشروع والمصادر */
         function openAbout() {
@@ -13418,9 +13596,11 @@
             rootsWithEntries: 'جذر له مداخل', books: 'كتاب',
             excerptChars: 'حرف مقتطف', excerptWhitespaceTokens: 'توكن مقتطف بمسافات',
             truncatedExcerpts: 'مقتطف مقصوص', datedAuthorDeathEntries: 'مدخل مؤرخ بوفاة المؤلف',
-            undatedEntries: 'مدخل غير مؤرخ', documents: 'وثيقة', tokens: 'توكن', forms: 'صيغة'
+            undatedEntries: 'مدخل غير مؤرخ', documents: 'وثيقة', tokens: 'توكن', forms: 'صيغة',
+            works: 'عمل', records: 'سجل', passages: 'مقطع نثري', rootRecordLinks: 'رابط جذر/سجل', rootsLinked: 'جذر مرتبط'
           };
           return Object.keys(size).map(function (k) {
+            if (k === 'verses' && size.passages != null) return corpusNum(size[k]) + ' بيت';
             return corpusNum(size[k]) + ' ' + (labels[k] || k);
           }).join('؛ ');
         }
@@ -13438,6 +13618,9 @@
             card.appendChild(el('p', 'corpus-note', 'الترخيص: ' + c.licenseStatus));
             if (c.periodNote) card.appendChild(el('p', 'corpus-note', c.periodNote));
             if (c.reason) card.appendChild(el('p', 'corpus-note', c.reason));
+            (c.works || []).forEach(function (w) {
+              card.appendChild(el('p', 'corpus-note', '«' + w.title + '» — ' + w.author + ' · ' + corpusNum(w.records) + ' ' + (w.recordKind || 'سجل') + ' · مراجعة ' + corpusNum(w.revisionId)));
+            });
             grid.appendChild(card);
           });
           corpusRegistryEl.appendChild(grid);
@@ -13580,7 +13763,10 @@
               if (t.attribution) card.appendChild(el('p', 'corpus-note', 'النسبة: ' + t.attribution));
               if (t.readingSearch) card.appendChild(el('p', 'corpus-note', t.readingSearch));
               if (t.periodNote) card.appendChild(el('p', 'corpus-note', t.periodNote));
+              if (t.author) card.appendChild(el('p', 'corpus-note', 'المؤلف: ' + t.author + (t.revisionId ? ' · مراجعة ويكي مصدر ' + corpusNum(t.revisionId) : '')));
+              if (t.license) card.appendChild(el('p', 'corpus-note', 'ترخيص التفريغ: ' + t.license));
             });
+            if (c.documents) card.appendChild(el('p', 'corpus-line', corpusNum(c.documents) + ' وثيقة · ' + corpusNum(c.tokens || 0) + ' توكن · شواهد مرتبطة بالجذور ' + corpusNum(c.evidenceRecords || 0)));
             if (c.size) card.appendChild(el('p', 'corpus-line', corpusSizeLine(c.size)));
             if (c.attribution) card.appendChild(el('p', 'corpus-note', 'النسبة: ' + c.attribution));
             if (c.readingSearch) card.appendChild(el('p', 'corpus-note', c.readingSearch));
@@ -13623,6 +13809,238 @@
           });
           classicalCriteriaEl.appendChild(details);
         }
+
+        /* ——— الشعر والنثر + النحو والصرف ——— */
+        var literaturePromise = null;
+        var literatureData = null;
+        var literatureFiltered = [];
+        var literatureShown = 0;
+        function loadLiterature() {
+          if (literatureData) return Promise.resolve(literatureData);
+          if (literaturePromise) return literaturePromise;
+          literaturePromise = fetch('data/literature/index.json').then(function (res) {
+            if (!res.ok) throw new Error('literature ' + res.status);
+            return res.json();
+          }).then(function (data) { literatureData = data; return data; })
+            .catch(function (err) { literaturePromise = null; throw err; });
+          return literaturePromise;
+        }
+        function literatureNormalize(text) {
+          return String(text || '').replace(/[ً-ٰٟـ]/g, '').replace(/[ۖ-ۭ]/g, '')
+            .replace(/[أإآٱ]/g, 'ا').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+            .replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim();
+        }
+        function literatureSourceLine(record) {
+          var line = el('p', 'evidence-meta');
+          line.appendChild(document.createTextNode(
+            record.author + ' — «' + record.title + '» · ' +
+            (record.type === 'poetry' ? 'بيت ' : 'مقطع ') + corpusNum(record.sequence) +
+            (record.section ? ' · قسم الصفحة: ' + record.section : '') +
+            ' · مراجعة ويكي مصدر ' + corpusNum(record.revisionId) + ' · '));
+          var a = el('a', null, 'المصدر');
+          a.href = safeExternalHref(record.sourceUrl); a.target = '_blank'; a.rel = 'noopener';
+          line.appendChild(a);
+          line.appendChild(document.createTextNode(' · '));
+          var la = el('a', null, record.license);
+          la.href = safeExternalHref(record.licenseUrl); la.target = '_blank'; la.rel = 'noopener';
+          line.appendChild(la);
+          line.appendChild(document.createTextNode(' · بصمة النص: ' + String(record.textSha256 || '').slice(0, 12) + '…'));
+          return line;
+        }
+        function literatureCard(record) {
+          var card = el('article', 'corpus-card');
+          card.appendChild(el('h3', 'corpus-card-title',
+            (record.type === 'poetry' ? 'شعر — ' : 'نثر — ') + record.title));
+          if (record.hemistichs && record.hemistichs.length === 2) {
+            card.appendChild(el('p', 'evidence-line', record.hemistichs[0]));
+            card.appendChild(el('p', 'evidence-line', record.hemistichs[1]));
+          } else {
+            card.appendChild(el('p', 'evidence-line', record.text));
+          }
+          card.appendChild(literatureSourceLine(record));
+          if (record.rootLinks && record.rootLinks.length) {
+            var rootsLine = el('p', 'evidence-meta', 'جذور مرتبطة بتحقق مستقل: ');
+            record.rootLinks.forEach(function (link, idx) {
+              if (idx) rootsLine.appendChild(document.createTextNode('، '));
+              var btn = el('button', 'dictionary-root-btn', link.root);
+              btn.type = 'button';
+              btn.title = 'الصيغ: ' + link.matches.map(function (m) { return m.form; }).join('، ');
+              btn.addEventListener('click', function () {
+                var entry = hyphenatedToEntry && hyphenatedToEntry[link.root];
+                if (entry) openRoot(entry);
+              });
+              rootsLine.appendChild(btn);
+            });
+            card.appendChild(rootsLine);
+          } else {
+            card.appendChild(el('p', 'evidence-note', 'لا رابط جذر محافظ لهذا السجل؛ غياب الرابط لا يعني أن كلماته بلا جذور.'));
+          }
+          return card;
+        }
+        function renderLiteratureMore() {
+          var end = Math.min(literatureFiltered.length, literatureShown + 20);
+          for (var i = literatureShown; i < end; i++) {
+            literatureResultsEl.appendChild(literatureCard(literatureFiltered[i]));
+          }
+          literatureShown = end;
+          literatureMoreWrap.hidden = literatureShown >= literatureFiltered.length;
+          if (!literatureMoreWrap.hidden) {
+            literatureMoreBtn.textContent = 'أظهر المزيد (' +
+              corpusNum(literatureFiltered.length - literatureShown) + ' متبقٍ)';
+          }
+        }
+        function runLiteratureSearch() {
+          if (!literatureData) return;
+          var q = literatureNormalize(literatureInput.value);
+          var qRoot = String(literatureInput.value || '').trim();
+          var type = literatureType.value;
+          var work = literatureWork.value;
+          literatureFiltered = literatureData.records.filter(function (r) {
+            if (type !== 'all' && r.type !== type) return false;
+            if (work !== 'all' && r.workId !== work) return false;
+            if (!q) return true;
+            if (r.rootLinks.some(function (l) { return l.root === qRoot; })) return true;
+            return literatureNormalize(r.text + ' ' + r.author + ' ' + r.title + ' ' +
+              (r.section || '')).indexOf(q) >= 0;
+          });
+          literatureResultsEl.innerHTML = '';
+          literatureShown = 0;
+          literatureSummaryEl.innerHTML = '';
+          var panel = el('div', 'corpus-panel');
+          var t = literatureData.meta.totals;
+          panel.appendChild(el('h3', 'corpus-panel-title', 'مدونة الشعر والنثر الحالية'));
+          panel.appendChild(el('p', 'corpus-line',
+            corpusNum(t.verses) + ' بيتًا و' + corpusNum(t.passages) + ' مقطعًا نثريًا في ' +
+            corpusNum(t.works) + ' أعمال · روابط جذر/سجل متحقق منها ' + corpusNum(t.rootRecordLinks) +
+            ' على ' + corpusNum(t.rootsLinked) + ' جذرًا · نتائج البحث الحالي ' +
+            corpusNum(literatureFiltered.length) + '.'));
+          panel.appendChild(el('p', 'corpus-note', literatureData.meta.declaration));
+          literatureData.meta.limitations.forEach(function (x) {
+            panel.appendChild(el('p', 'corpus-note', x));
+          });
+          literatureSummaryEl.appendChild(panel);
+          if (!literatureFiltered.length) {
+            literatureResultsEl.appendChild(el('p', 'evidence-note',
+              'لا نتائج مطابقة في مدونة الشعر والنثر الحالية؛ جرّب كلمة أو جذرًا آخر.'));
+          }
+          renderLiteratureMore();
+        }
+        function openLiterature() {
+          showOnly(literatureView);
+          window.scrollTo(0, 0);
+          literatureError.hidden = true;
+          if (literatureData) { literatureInput.focus({ preventScroll: true }); return; }
+          literatureStatus.hidden = false;
+          loadLiterature().then(function (data) {
+            literatureStatus.hidden = true;
+            if (literatureWork.options.length === 1) {
+              data.works.forEach(function (w) {
+                var opt = document.createElement('option');
+                opt.value = w.id;
+                opt.textContent = w.title + ' — ' + w.author;
+                literatureWork.appendChild(opt);
+              });
+            }
+            runLiteratureSearch();
+            literatureInput.focus({ preventScroll: true });
+          }).catch(function () {
+            literatureStatus.hidden = true;
+            literatureError.hidden = false;
+            literatureError.textContent = 'تعذّر تحميل الشعر والنثر — تحقق من الاتصال ثم أعد فتح الصفحة.';
+          });
+        }
+        var grammarPromise = null;
+        var grammarData = null;
+        function loadGrammar() {
+          if (grammarData) return Promise.resolve(grammarData);
+          if (grammarPromise) return grammarPromise;
+          grammarPromise = fetch('data/grammar/index.json').then(function (res) {
+            if (!res.ok) throw new Error('grammar ' + res.status);
+            return res.json();
+          }).then(function (data) { grammarData = data; return data; })
+            .catch(function (err) { grammarPromise = null; throw err; });
+          return grammarPromise;
+        }
+        function renderGrammar(data) {
+          if (!grammarLayerEl) return;
+          grammarLayerEl.innerHTML = '';
+          var t = data.meta.totals;
+          var panel = el('div', 'corpus-panel');
+          panel.appendChild(el('h3', 'corpus-panel-title', 'طبقة النحو والصرف والإعراب'));
+          panel.appendChild(el('p', 'corpus-note', data.meta.declaration));
+          panel.appendChild(corpusTable(['البند', 'المقيس'], [
+            ['أنماط إعراب بأمثلة قرآنية حرفية', corpusNum(t.irabPatterns)],
+            ['جداول التصريف التعليمية', corpusNum(t.conjugationTables) + ' جداول · ' + corpusNum(t.conjugationCells) + ' خلية'],
+            ['عمليات إعلال/إبدال/إدغام مربوطة بصيغ مثبتة', corpusNum(t.phonologyProcesses)],
+            ['كاشفات تلميح نحوي للجملة', corpusNum(t.sentenceHintDetectors)],
+            ['أوزان مثبتة في البيانات', corpusNum(t.attestedPatternCount)],
+            ['ذهب المحلل بلا تراجع', corpusNum(t.goldCorrectDistinct) + ' / ' + corpusNum(t.goldCoveredDistinct)],
+            ['تغطية المحلل', corpusNum(t.analyzerCoveragePct) + '%']
+          ]));
+          grammarLayerEl.appendChild(panel);
+          var irab = el('div', 'corpus-panel');
+          irab.appendChild(el('h3', 'corpus-panel-title', 'أنماط الإعراب — قاعدة ومثال قرآني حرفي'));
+          data.irabPatterns.forEach(function (p) {
+            irab.appendChild(el('h4', 'corpus-card-title', p.title));
+            irab.appendChild(el('p', 'corpus-line', p.rule));
+            irab.appendChild(el('p', 'evidence-line', p.example.text + ' (' + p.example.ref + ')'));
+            irab.appendChild(el('p', 'corpus-note', p.example.analysis));
+          });
+          grammarLayerEl.appendChild(irab);
+          var conj = el('div', 'corpus-panel');
+          conj.appendChild(el('h3', 'corpus-panel-title', 'جداول التصريف — مولدة بقاعدة للتعليم، ليست شواهد'));
+          data.paradigms.forEach(function (p) {
+            conj.appendChild(el('h4', 'corpus-card-title',
+              p.class + ' — ' + p.root + ' · ' + p.lemma + ' / ' + p.presentLemma));
+            conj.appendChild(el('p', 'corpus-note', p.note + ' ' + p.warning));
+            conj.appendChild(corpusTable(['الضمير', 'الماضي', 'المضارع'],
+              data.pronouns.map(function (pronoun, i) {
+                return [pronoun, p.past[i], p.present[i]];
+              })));
+            conj.appendChild(el('p', 'corpus-line', 'الأمر: ' + p.imperative.join('، ')));
+            conj.appendChild(el('p', 'corpus-note', 'صيغ مثبتة في البيانات: ' +
+              p.attested.map(function (a) { return a.form + ' (' + a.firstVerse + ')'; }).join('، ')));
+          });
+          grammarLayerEl.appendChild(conj);
+          var proc = el('div', 'corpus-panel');
+          proc.appendChild(el('h3', 'corpus-panel-title', 'الإعلال والإبدال والإدغام — مربوطة بصيغ مثبتة'));
+          proc.appendChild(corpusTable(['العملية', 'الصيغة', 'الجذر', 'الشرح', 'أول آية مثبتة'],
+            data.processes.map(function (x) {
+              return [x.type, x.form, x.root, x.explanation, x.attested.firstVerse];
+            })));
+          grammarLayerEl.appendChild(proc);
+          var hints = el('div', 'corpus-panel');
+          hints.appendChild(el('h3', 'corpus-panel-title', 'تلميحات محلل الجمل القاعدية'));
+          hints.appendChild(corpusTable(['الأداة/النمط', 'المشغلات', 'التلميح'],
+            data.sentenceHints.map(function (h) { return [h.title, h.triggers, h.hint]; })));
+          data.meta.limitations.forEach(function (x) {
+            hints.appendChild(el('p', 'corpus-note', x));
+          });
+          grammarLayerEl.appendChild(hints);
+        }
+        function grammarHintsForText(text) {
+          var norm = ' ' + literatureNormalize(text) + ' ';
+          var defs = [
+            ['إنّ وأخواتها', ['ان', 'كان', 'لكن', 'ليت', 'لعل'], 'تنصب الاسم وترفع الخبر؛ تحديد الاسم والخبر يحتاج سياقًا.'],
+            ['كان وأخواتها', ['كان', 'اصبح', 'امسي', 'ظل', 'بات', 'صار', 'ليس'], 'ترفع الاسم وتنصب الخبر؛ تحديد الطرفين يحتاج سياقًا.'],
+            ['لم/لما الجازمتان', ['لم', 'لما'], 'تجزم المضارع؛ لم تنفي الماضي معنى، ولما تفيد النفي مع توقع الحدوث بحسب السياق.'],
+            ['لن الناصبة', ['لن'], 'تنصب المضارع وتنفي المستقبل.'],
+            ['أن/كي/حتى ولام التعليل', ['كي', 'حتي'], 'قد تنصب المضارع بحسب التركيب؛ أن ولام التعليل ملتبستان ويحتاجان سياقًا.'],
+            ['أدوات الشرط', ['ان', 'اذا', 'لو', 'من', 'ما', 'مهما', 'متي', 'اين'], 'قد تربط شرطًا بجواب وتجزم فعلين؛ الأداة المشتركة تحتاج سياقًا.'],
+            ['حروف الجر', ['في', 'من', 'الي', 'علي', 'عن', 'عند', 'لدي', 'بين'], 'تجر الاسم بعدها أو الضمير المتصل بها.'],
+            ['النداء', ['يا', 'ايا', 'هيا'], 'ينصب المنادى المضاف وشبه المضاف والنكرة غير المقصودة، ويبنى العلم والنكرة المقصودة على ما يرفع به.'],
+            ['الاستثناء', ['الا', 'غير', 'سوي', 'عدا', 'خلا', 'حاشا'], 'حكم المستثنى يتغير بتمام الكلام ونفيه ونوع الأداة.'],
+            ['لا النافية للجنس', ['لا'], 'تعمل عمل إنّ إذا كان اسمها وخبرها نكرتين ولم يفصل بينهما فاصل؛ لا المشتركة تحتاج سياقًا.'],
+            ['أدوات الاستفهام', ['هل', 'من', 'ما', 'متي', 'اين', 'كيف', 'كم', 'اي'], 'تطلب تصورًا أو تصديقًا؛ محلها الإعرابي بحسب موقعها.']
+          ];
+          var out = [];
+          defs.forEach(function (d) {
+            var found = d[1].filter(function (w) { return norm.indexOf(' ' + w + ' ') >= 0; });
+            if (found.length) out.push({ title: d[0], trigger: found.join('، '), hint: d[2] });
+          });
+          return out;
+        }
+
         /* ——— التحقق من المصحف والحديث (Phase 22) ——— */
         /* طبقة كسولة: لا تُجلب إلا عند فتح الصفحة. المسح كامل
            المجموعة: كل آية منشورة مطابقة حرفيًا للخام، وكل
@@ -13813,7 +14231,7 @@
             nlpError.textContent = 'تعذّر تحميل فهرس الكلمات — تحقق من الاتصال ثم أعد المحاولة.';
           });
         }
-        /* ——— النحو والإعراب (Phase 24) ——— */
+        /* ——— النحو والصرف والإعراب (Phase 24) ——— */
         /* أصناف مسجلة وعلامات قاعدية جزئية وتتابع مشاهد؛
            الوظيفة والتبعية والشجرة غير مدعومة صراحة. */
         var syntaxIndexPromise = null;
@@ -13834,6 +14252,9 @@
           showOnly(syntaxView);
           window.scrollTo(0, 0);
           syntaxError.hidden = true;
+          loadGrammar().then(renderGrammar).catch(function () {
+            if (grammarLayerEl) grammarLayerEl.textContent = 'تعذّر تحميل طبقة النحو والصرف الآن.';
+          });
           if (syntaxIndexData) return;
           syntaxStatus.hidden = false;
           loadSyntaxIndex().then(function (data) {
@@ -14187,7 +14608,15 @@
               '، حروف ' + corpusNum(particles) + '، مجهولة التحليل ' + corpusNum(unknown) +
               '، ملتبسة ' + corpusNum(ambiguous) + '. الجذور الحاضرة: ' +
               (Object.keys(rootSet).join('، ') || 'لا جذر') +
-              '. الوظيفة النحوية والتبعية غير مدعومة صراحة لكل توكن.'));
+              '. تلميحات الأدوات قاعدية أدناه، والوظيفة النحوية الحاسمة والتبعية غير مدعومة صراحة لكل توكن.'));
+            var grammarHints = grammarHintsForText(text);
+            panel.appendChild(el('h4', 'corpus-card-title', 'تلميحات نحوية قاعدية — ليست إعرابًا نهائيًا'));
+            if (grammarHints.length) {
+              panel.appendChild(corpusTable(['النمط', 'الأداة في جملتك', 'التلميح'],
+                grammarHints.map(function (h) { return [h.title, h.trigger, h.hint]; })));
+            } else {
+              panel.appendChild(el('p', 'corpus-note', 'لم تُرصد أداة نحوية صريحة من الكاشفات الحالية؛ هذا لا يعني أن الجملة بلا تركيب نحوي.'));
+            }
             panel.appendChild(corpusTable(
               ['التوكن كما كتبته', 'الجذر / النوع', 'اللمّة', 'الوزن', 'قسم الكلام', 'التشكيل المسجل', 'الثقة'],
               analyses.map(function (a, i) {
@@ -14225,7 +14654,7 @@
                 'معنى موثق: ' + (meaning && meaning.summary
                   ? meaning.summary + (meaning.book ? ' (' + meaning.book + ')' : '')
                   : 'لا معنى موثق مختصر مسجل لهذا الجذر'),
-                'نحو: الوظيفة والتبعية غير مدعومة صراحة — لا إعراب مخترع',
+                'نحو: تلميحات الأدوات أعلاه قاعدية، والوظيفة الحاسمة والتبعية غير مدعومة صراحة — لا إعراب مخترع',
                 'مصدر/أدلة: ' + (c.evidence || []).map(function (e) {
                     return e.field + ': ' + e.source + ' (' + e.method + ')';
                   }).join('؛ ') + '؛ الثقة: ' + c.confidence.basis,
@@ -17159,6 +17588,7 @@
             workspaceShowError('اختر ملف JSON أولًا.');
             return;
           }
+          if (file.size > 25 * 1024 * 1024) { workspaceShowError('الملف أكبر من حد الاستيراد الآمن (٢٥MB).'); return; }
           file.text().then(function (text) {
             var incoming = workspaceValidate(JSON.parse(text));
             if (workspaceImportMode.value === 'replace') {
@@ -17727,9 +18157,9 @@
           var q = String(question || '').trim();
           var nq = assistantNorm(q);
           if (!nq) return assistantUnknown('السؤال فارغ.', 'لا مرجع قابل للفحص');
-          if (/(حديث|شعر|بيت|نثر|نقش)/.test(nq)) {
+          if (/(حديث|نقش)/.test(nq)) {
             return assistantUnknown('هذا النوع من الشواهد صفر في أرومة بلا مصدر موثق مرخّص بعد.',
-              'سجل الأدلة: حديث/شعر/نثر/نقش = 0');
+              'سجل الأدلة: حديث/نقش = 0');
           }
           if (/(رايك|رأيك|افضل|أفضل|تفضل)/.test(nq)) {
             return assistantUnknown('لا رأي أو تفضيل في السجلات، ولا توليد هنا.',
@@ -17807,11 +18237,27 @@
           }
           if (!root) {
             if (hyphen) return assistantUnknown('الجذر ' + hyphen[0] + ' غير مسجل في قائمة الجذور.',
-              'data/roots.json: 9281 جذرًا');
+              'data/roots.json: 9302 جذرًا');
             return assistantUnknown('لم أتعرف على مرجع مسجل (جذر/كلمة/وزن/آية) بقواعد المساعد المعلنة.',
               'قواعد قصد حتمية — لا تخمين');
           }
           var hyph = (root.letters || []).join('-');
+          if (/(شعر|بيت|نثر|مقطع)/.test(nq)) {
+            var litType = /(نثر|مقطع)/.test(nq) ? 'prose' : 'poetry';
+            var litRecords = ((ctx.literature && ctx.literature.records) || []).filter(function (rec) {
+              return rec.type === litType && rec.rootLinks.some(function (l) { return l.root === hyph; });
+            });
+            if (!litRecords.length) return assistantUnknown(
+              'لا ' + (litType === 'poetry' ? 'بيت شعري' : 'مقطع نثري') +
+              ' مرتبط بجذر ' + hyph + ' في مدونة الشعر والنثر الحالية.',
+              'data/literature/index.json — rootLinks:' + hyph);
+            var lit = litRecords[0];
+            return assistantWithConflicts({ status: 'answered', intent: 'evidence', claims: [
+              assistantClaim((litType === 'poetry' ? 'بيت مرتبط بجذر ' : 'مقطع مرتبط بجذر ') +
+                hyph + ': ' + lit.text, 'VERIFIED FACT',
+                'ويكي مصدر العربية — ' + lit.author + '، «' + lit.title + '»',
+                lit.id + ' · مراجعة ' + lit.revisionId + ' · ' + lit.license, 'high')] }, hyph, ctx);
+          }
           if (/(كم|تكرار|مرة|آية|ورد)/.test(nq) && /(كم|تكرار|مرة)/.test(nq)) {
             var refs = (quran.byRoot && quran.byRoot[hyph]) || [];
             return assistantWithConflicts({ status: 'answered', intent: 'frequency', claims: [
@@ -17910,7 +18356,7 @@
             'data/academic-export/index.json', 'booksWithPage = 0');
           if (type === 'root-exists') return root ?
             antiHallucinationResult(true, 'الجذر ' + hyph + ' مسجل.', 'data/roots.json', 'root:' + root.root) :
-            antiHallucinationResult(false, 'الجذر المدعى غير مسجل في قائمة الجذور.', 'data/roots.json', 'roots = 9281');
+            antiHallucinationResult(false, 'الجذر المدعى غير مسجل في قائمة الجذور.', 'data/roots.json', 'roots = 9302');
           if (type === 'root-meaning') {
             if (!root) return antiHallucinationResult(false, 'لا جذر مسجل بهذا الموضوع.', 'data/roots.json', subject);
             var nv = assistantNorm(value);
@@ -18550,6 +18996,7 @@
         function importHumanReviewFile(ev) {
           var file = ev.target.files && ev.target.files[0];
           if (!file) return;
+          if (file.size > 25 * 1024 * 1024) { humanReviewShowError('الملف أكبر من حد الاستيراد الآمن (٢٥MB).'); return; }
           loadHumanReviewMeta().then(function () {
             return file.text();
           }).then(function (txt) {
@@ -18581,12 +19028,13 @@
             fetch('data/patterns.json').then(function (r) { return r.json(); }),
             fetch('data/quran.json').then(function (r) { return r.json(); }),
             fetch('data/word-index.json').then(function (r) { return r.json(); }),
-            fetch('data/conflict/index.json').then(function (r) { return r.json(); })
+            fetch('data/conflict/index.json').then(function (r) { return r.json(); }),
+            loadLiterature()
           ]).then(function (a) {
             assistantCtx = { roots: (ROOTS || []).map(function (e) { return e.data; }),
               meanings: a[0].meanings, patterns: a[1].patterns,
               quran: a[2], wordIndex: a[3],
-              conflicts: a[4].meta.conflicts };
+              conflicts: a[4].meta.conflicts, literature: a[5] };
             return assistantCtx;
           });
         }
@@ -19492,6 +19940,7 @@
           if (!sentenceView.hidden) return sentenceView;
           if (!corpusView.hidden) return corpusView;
           if (!classicalView.hidden) return classicalView;
+          if (!literatureView.hidden) return literatureView;
           if (!browseView.hidden) return browseView;
           if (!letterView.hidden) return letterView;
           if (!compareView.hidden) return compareView;
@@ -19892,6 +20341,12 @@
         sentenceBtn.addEventListener('click', openSentence);
         corpusBtn.addEventListener('click', openCorpus);
         classicalBtn.addEventListener('click', openClassical);
+        literatureBtn.addEventListener('click', openLiterature);
+        literatureRunBtn.addEventListener('click', runLiteratureSearch);
+        literatureMoreBtn.addEventListener('click', renderLiteratureMore);
+        literatureInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') runLiteratureSearch(); });
+        literatureType.addEventListener('change', runLiteratureSearch);
+        literatureWork.addEventListener('change', runLiteratureSearch);
         verificationBtn.addEventListener('click', openVerification);
         nlpBtn.addEventListener('click', openNlp);
         syntaxBtn.addEventListener('click', openSyntax);
@@ -20130,6 +20585,7 @@
         document.getElementById('missingDataImportFile').addEventListener('change', function (ev) {
           var file = ev.target.files && ev.target.files[0];
           if (!file) return;
+          if (file.size > 25 * 1024 * 1024) { missingDataError.textContent = 'الملف أكبر من حد الاستيراد الآمن (٢٥MB).'; missingDataError.hidden = false; ev.target.value = ''; return; }
           loadMissingDataMeta().then(function () { return file.text(); })
             .then(function (txt) {
               var parsed = JSON.parse(txt);
@@ -20787,6 +21243,7 @@
             importInput.value = importMeta.cases[0].input; runImport(); }); });
         document.getElementById('importFile').addEventListener('change', function (e) {
           var f = e.target.files && e.target.files[0]; if (!f) return;
+          if (f.size > 25 * 1024 * 1024) { importError.textContent = 'الملف أكبر من حد الاستيراد الآمن (٢٥MB).'; importError.hidden = false; e.target.value = ''; return; }
           var ext = (f.name.split('.').pop() || '').toLowerCase();
           if (['json','csv','xml','txt','sql'].indexOf(ext) >= 0) importFormat.value = ext;
           f.text().then(function (t) { importInput.value = t; runImport(); }); });
@@ -21197,6 +21654,7 @@
         backupRestoreFile.addEventListener('change', function () {
           var file = backupRestoreFile.files && backupRestoreFile.files[0];
           if (!file) return;
+          if (file.size > 25 * 1024 * 1024) { backupRestoreActionStatus.textContent = 'الملف أكبر من حد الاستيراد الآمن (٢٥MB) — لا قراءة.'; backupRestoreFile.value = ''; return; }
           file.text().then(function (text) {
             backupRestoreInput.value = text;
             backupRestoreActionStatus.textContent =
@@ -22493,7 +22951,7 @@
             '، وجذور ' + meta.summary.roots + ' بتكرار ' +
             meta.summary.duplicateRoots + '، ومعانٍ موثقة ' +
             meta.summary.documentedMeanings + ' وحسوس ' + meta.summary.senses +
-            '، وأدلة ' + meta.summary.evidence + ' وحديث/شعر/نثر/نقش ' +
+            '، وأدلة ' + meta.summary.evidence + ' وحديث/نقش صفر وشعر/نثر مسجلان ' +
             meta.summary.unsupportedEvidence + '، وتعارضات ' +
             meta.summary.conflicts + ' محسوم منها ' + meta.summary.resolvedConflicts +
             '، وإصلاحات مطبقة ' + meta.summary.fixes + '.'));
@@ -23382,5 +23840,258 @@
         if (!seen()) open();
       })();
     </script>
-  </body>
+<script>
+      /* إخفاء الأدوات الداخلية عن العملاء — فتح المالك: ?owner=1 أو ٧ نقرات على العنوان */
+      (function(){try{var q=new URLSearchParams(location.search);
+        if(q.get('owner')==='1')localStorage.setItem('arumah-owner','1');
+        if(q.get('owner')==='0')localStorage.removeItem('arumah-owner');
+        if(localStorage.getItem('arumah-owner')==='1')document.body.classList.add('owner-mode');
+        var t=document.getElementById('app-title'),n=0,timer=null;
+        if(t)t.addEventListener('click',function(){n++;clearTimeout(timer);
+          timer=setTimeout(function(){n=0;},2500);
+          if(n>=7){n=0;var on=document.body.classList.toggle('owner-mode');
+            if(on)localStorage.setItem('arumah-owner','1');else localStorage.removeItem('arumah-owner');}});
+      }catch(e){}})();
+    </script>
+
+<script>
+      /* لوحة تحكم المالك — قفل صغير في الفوتر */
+      (function(){try{
+        var panel=document.getElementById('ownerPanel'),lock=document.getElementById('ownerLockBtn');
+        function eastern(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];}).replace(/\B(?=(\d{3})+(?!\d))/g,'٬');}
+        function openPanel(){document.body.classList.add('owner-mode');localStorage.setItem('arumah-owner','1');
+          panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'start'});
+          fetch('sw.js').then(function(r){return r.text();}).then(function(t){var m=t.match(/arumah-static-(v\d+)/);if(m)document.getElementById('opVersion').textContent=m[1];}).catch(function(){});
+          fetch('data/meanings/index.json').then(function(r){return r.json();}).then(function(d){if(d&&d.meta&&d.meta.totalRoots)document.getElementById('opMeanings').textContent=eastern(d.meta.totalRoots);}).catch(function(){});
+          fetch('data/literature/index.json').then(function(r){return r.json();}).then(function(d){if(d&&d.meta&&d.meta.totals){document.getElementById('opPoetry').textContent=eastern(d.meta.totals.verses);document.getElementById('opProse').textContent=eastern(d.meta.totals.passages);}}).catch(function(){});}
+        if(lock)lock.addEventListener('click',function(){if(panel.hidden)openPanel();else panel.hidden=true;});
+        panel.querySelectorAll('[data-op-target]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.getAttribute('data-op-target'));if(t)t.click();});});
+        document.getElementById('opHideBtn').addEventListener('click',function(){document.body.classList.remove('owner-mode');localStorage.removeItem('arumah-owner');panel.hidden=true;});
+        if(localStorage.getItem('arumah-owner')==='1'&&new URLSearchParams(location.search).get('panel')==='1')openPanel();
+      }catch(e){}})();
+    </script>
+<script>
+/* Arumah AR/EN UI toggle — chrome translation only; Arabic linguistic content stays Arabic */
+(function(){
+var D={
+"أرومة":"Arumah","قاموس جذور الكلمات العربية":"Dictionary of Arabic Word Roots",
+"تخطَّ إلى المحتوى":"Skip to content","بحث":"Search","ابحث":"Search",
+"ابحث عن جذر أو كلمة... مثال: مكتبة":"Search a root or word... e.g. مكتبة",
+"ابحث عن جذر أو كلمة":"Search a root or word","بحث عن جذر":"Root search",
+"أهلًا بك في «أرومة» — ابحث عن جذر أو كلمة لتصل إلى معناه الموثّق من كبرى المعاجم العربية، ومشتقاته وآياته، في مكان واحد هادئ يعمل حتى دون اتصال.":"Welcome to Arumah — search a root or word to reach its documented meaning from the great Arabic dictionaries, its derivatives and verses, in one calm place that works offline.",
+"جذرًا":"roots","مدخل معنى موثّق":"documented meaning entries","أرقام المنصة":"Platform numbers",
+"بحث سريع من شاشة الترحيب":"Quick search from welcome screen","اختصارات البدء":"Start shortcuts",
+"تصفّح الجذور":"Browse roots","حلّل كلمة":"Analyze a word","قارن جذرين":"Compare two roots",
+"بحث متقدم":"Advanced search","ابدأ الاستكشاف":"Start exploring","تخطّي":"Skip",
+"مهندس أحمد عبد المقصود":"Eng. Ahmed AbdelMaksoud",
+"Eng. Ahmed AbdelMaksoud — Developer and Designer · صانع البرنامج كاملًا":"Eng. Ahmed AbdelMaksoud — Developer and Designer · Maker of the whole program",
+"اتصال بمهندس أحمد عبد المقصود":"Call Eng. Ahmed AbdelMaksoud",
+"جرّب جذرًا":"Try a root","ابحث عن جذر أو كلمة لتصل إلى معناه الموثّق من المعاجم ومشتقاته وآياته — أو ابدأ من مهمة:":"Search a root or word for its documented dictionary meaning, derivatives and verses — or start from a task:",
+"بالحرف الأول":"by first letter","جذرها ووزنها":"its root and pattern","معنى ومشتقات":"meaning and derivatives",
+"الرسم المعرفي":"Knowledge graph","علاقات الجذر":"root relations","بمرشحات دقيقة":"with precise filters",
+"مساحة البحث":"Research workspace","حفظ وملاحظات":"save and notes","الشعر والنثر":"Poetry and prose",
+"القائمة — كل الأدوات":"Menu — all tools","أقسام أرومة":"Arumah sections",
+"البحث والاستكشاف":"Search and explore","تصفح الحروف":"Browse letters",
+"النصوص والتحليل":"Texts and analysis","حلّل نص":"Analyze text","البحث بالجملة":"Sentence search",
+"المدونات":"Corpora","النصوص الكلاسيكية":"Classical texts","معالجة اللغة":"Language processing",
+"التحقق":"Verification","التشكيل":"Diacritization","النحو والإعراب":"Grammar and parsing",
+"محلل الجمل":"Sentence analyzer","البحث المتخصص":"Specialized search","باحث الجذور":"Root finder",
+"باحث الكلمات":"Word finder","البحث المتقدم":"Advanced search","منشئ الاستعلامات":"Query builder",
+"صفر النتائج":"Zero results","البحث العلمي":"Research","التصدير الأكاديمي":"Academic export",
+"المساعد المؤسس":"Grounded assistant","منع الهلوسة":"Anti-hallucination",
+"الجودة والبيانات":"Quality and data","اكتمال الجذور":"Root completeness","جودة البيانات":"Data quality",
+"المراجعة البشرية":"Human review","التعارضات":"Conflicts","البيانات المفقودة":"Missing data",
+"إصدارات البيانات":"Data versions","سلسلة مصدر البيانات":"Data lineage",
+"الإدارة والأدوات":"Admin and tools","مركز الإدارة":"Admin center","الاستيراد":"Import",
+"إصلاح البيانات":"Data repair","النسخ الاحتياطي":"Backup","لوحة المؤشرات":"Dashboard",
+"التحليلات":"Analytics","دون اتصال":"Offline","المقارنة المرجعية":"Benchmark",
+"بيانات القياس":"Benchmark data","اختبارات عدائية":"Adversarial tests","اختبارات آلية":"Automated tests",
+"اختبار الانحدار":"Regression test","اختبار النظام الكامل":"Full system test",
+"إعادة البناء النهائية":"Final rebuild","تدقيق الجذور النهائي":"Final root audit",
+"تدقيق الكود النهائي":"Final code audit","تنظيف الكود":"Code cleanup","التوثيق الكامل":"Full documentation",
+"فحص الأمان النهائي":"Final security check","فحص الأداء النهائي":"Final performance check",
+"فحص تجربة الاستخدام النهائي":"Final UX check","الفحص العلمي النهائي":"Final scientific check",
+"فحص الذكاء الاصطناعي النهائي":"Final AI check","القياس المرجعي النهائي":"Final benchmark",
+"الانحدار الكامل النهائي":"Final full regression","تحليل الفجوات النهائي":"Final gap analysis",
+"الاكتمال النهائي":"Final completeness","البوابة النهائية":"Final gate","الأوزان":"Patterns",
+"التوثيق":"Documentation","عن المشروع":"About","المصادر":"Sources","المنهجية":"Methodology",
+"أدوات متقدمة — للباحث والمطوّر":"Advanced tools — for researcher and developer",
+"لوحة التحكم":"Control panel","إغلاق":"Close","رجوع":"Back","رجوع إلى البحث":"Back to search",
+"رجوع إلى الحروف":"Back to letters","رجوع إلى الرئيسية":"Back to home","الرئيسية":"Home",
+"الآيات":"Verses","الأدلة":"Evidence","الأدلة والشواهد":"Evidence and citations","الأعداد":"Counts",
+"الدلالة":"Semantics","المشتقات":"Derivatives","المعاجم":"Dictionaries","المعاني":"Meanings",
+"المعاني الموثّقة":"Documented meanings","السجل المعجمي":"Lexical record","ملف الجذر":"Root profile",
+"شجرة الاشتقاق":"Derivation tree","شجرة عائلة الجذر":"Root family tree","مسار الاشتقاق":"Derivation path",
+"مصادر هذا الجذر":"Sources of this root","أمثلة توضيحية":"Illustrative examples",
+"مسودة — لم تُراجَع":"Draft — not yet reviewed","مسودة — لم تُراجَع تحريريًا":"Draft — not yet editorially reviewed",
+"اقترح تصحيح":"Suggest a correction","أظهر المزيد":"Show more","المزيد":"More","عرض الباقي":"Show the rest",
+"شوف كل الآيات":"See all verses","افحص الكلمة":"Check the word","حلّل":"Analyze","حلّل الجملة":"Analyze sentence",
+"ابحث عن الجذر":"Search the root","ابحث عن الكلمات":"Search words","ابحث بحثًا متقدمًا":"Advanced search",
+"نفّذ الاستعلام":"Run query","صفّر الاستعلام":"Reset query","ولّد":"Generate","عالج":"Process",
+"اسأل من البيانات المسجلة":"Ask from recorded data","أجب من السجلات":"Answer from records",
+"ثبّت التطبيق":"Install app","شاشة الترحيب":"Welcome screen","صانع البرنامج":"Program maker",
+"↑ الأعلى":"↑ Top","العمل دون اتصال":"Offline work","تحميل كل البيانات":"Download all data",
+"المدوّنة القرآنية":"Qur'anic corpus","الكشاف وبحث السياق":"Concordance and context search",
+"النظام الدلالي":"Semantic system","تطوّر المعنى والشواهد المؤرخة":"Meaning evolution and dated evidence",
+"مولّد الصيغ الصرفية":"Morphological form generator","النحو والصرف والإعراب":"Grammar, morphology and parsing",
+"معالجة اللغة الطبيعية":"Natural language processing","التحقق من المصحف والحديث":"Qur'an and hadith verification",
+"مساحة البحث العلمي":"Research workspace","المساعد المؤسس على البيانات":"Data-grounded assistant",
+"منع الهلوسة والتحقق من الادعاءات":"Anti-hallucination and claim verification",
+"صفر النتائج واكتشاف البيانات المفقودة":"Zero results and missing-data discovery",
+"المجموعات والمجلدات":"Collections and folders","الدفتر العابر للكتب":"Cross-book notebook",
+"حفظ جذر أو كلمة أو آية أو بحث أو مصدر":"Save a root, word, verse, search or source",
+"إخفاء الأدوات الداخلية":"Hide internal tools","أرومة — مجاني وبدون إعلانات":"Arumah — free, no ads",
+"أرومة — قاموس جذور الكلمات العربية · مجاني وبدون إعلانات · البيانات برخصة CC BY-SA ٤.٠":"Arumah — Dictionary of Arabic Word Roots · free, no ads · data under CC BY-SA 4.0",
+"واجهة البيانات API":"Data API","ترخيص البيانات":"Data license","مجاني ومفتوح":"Free and open",
+"ما هو «أرومة»؟":"What is Arumah?","لماذا صُنع؟":"Why was it made?","من أين تأتي المعاني؟":"Where do meanings come from?",
+"من أين تأتي المشتقات؟":"Where do derivatives come from?","المنهجية والحدود":"Methodology and limits",
+"المعاني بالعربية فقط — لا ترجمة إنجليزية موثّقة بعد":"Meanings are in Arabic only — no documented English translation yet"
+};
+var btn=document.createElement('button');
+btn.type='button';btn.id='langToggleBtn';btn.className='lang-toggle';
+btn.setAttribute('aria-label','Switch language / تبديل اللغة');
+btn.style.cssText='position:fixed;top:12px;inset-inline-end:12px;z-index:9999;min-width:64px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid currentColor;background:rgba(20,14,8,.85);color:#f3e2c2;font-size:var(--text-md);cursor:pointer';
+document.body.appendChild(btn);
+var lang='ar';try{lang=localStorage.getItem('arumah-lang')||'ar';}catch(e){}
+var orig=new WeakMap();
+function digits(s){return s.replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c);}).replace(/٬/g,',').replace(/٫/g,'.').replace(/٪/g,'%');}
+function translateNode(n){
+  if(n.nodeType===3){
+    var t=n.nodeValue,trim=t.trim();if(!trim)return;
+    if(!orig.has(n))orig.set(n,t);
+    var o=orig.get(n),ot=o.trim();
+    if(lang==='en'){ if(D[ot])n.nodeValue=o.replace(ot,D[ot]); else n.nodeValue=digits(o); }
+    else n.nodeValue=o;
+  }else if(n.nodeType===1 && n!==btn && !/^(SCRIPT|STYLE)$/.test(n.tagName)){
+    ['placeholder','aria-label','title'].forEach(function(a){
+      var v=n.getAttribute&&n.getAttribute(a);if(!v)return;
+      var k='data-i18n-'+a;
+      if(!n.hasAttribute(k))n.setAttribute(k,v);
+      var ov=n.getAttribute(k);
+      n.setAttribute(a,lang==='en'?(D[ov]||digits(ov)):ov);
+    });
+    for(var i=0;i<n.childNodes.length;i++)translateNode(n.childNodes[i]);
+  }
+}
+function apply(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='en'?'ltr':'rtl';
+  btn.textContent=lang==='en'?'العربية':'English';
+  translateNode(document.body);
+  document.title=lang==='en'?'Arumah — Dictionary of Arabic Word Roots':'أرومة — قاموس جذور الكلمات العربية';
+}
+btn.addEventListener('click',function(){lang=lang==='en'?'ar':'en';try{localStorage.setItem('arumah-lang',lang);}catch(e){}apply();});
+var obs=new MutationObserver(function(ms){if(lang!=='en')return;obs.disconnect();ms.forEach(function(m){m.addedNodes.forEach(function(n){translateNode(n);});});obs.observe(document.body,{childList:true,subtree:true});});
+apply();obs.observe(document.body,{childList:true,subtree:true});
+window.__arumahI18n={dict:D,getLang:function(){return lang;}};
+})();
+
+</script>
+  
+<script>
+(function closeGapsInit(){
+'use strict';
+function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
+/* Audio: Web Speech API, device voices, no external service */
+var audioBtn=el('button','close-gaps-audio','استمع');
+audioBtn.type='button';audioBtn.setAttribute('aria-label','استمع للنص المحدد أو عنوان الصفحة');
+audioBtn.style.cssText='position:fixed;inset-inline-start:14px;bottom:76px;z-index:60;min-height:44px;padding:10px 18px;border-radius:999px;cursor:pointer';
+audioBtn.addEventListener('click',function(){
+  if(!('speechSynthesis' in window)){audioBtn.textContent='الصوت غير متاح على هذا الجهاز';return;}
+  var sel=String(window.getSelection&&window.getSelection()||'').trim();
+  var title=(document.getElementById('rootTitle')||{}).textContent||document.title;
+  var text=sel||title;
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(text);u.lang='ar';
+  var v=speechSynthesis.getVoices().filter(function(x){return /^ar/i.test(x.lang);})[0];
+  if(v)u.voice=v;
+  speechSynthesis.speak(u);
+});
+document.body.appendChild(audioBtn);
+/* Hadith + inscription section */
+var main=document.querySelector('main')||document.body;
+var sec=el('section','view close-gaps-view');sec.id='hadithInscriptionView';sec.hidden=true;
+sec.appendChild(el('h2','view-title','الحديث والنقوش'));
+sec.appendChild(el('p','view-sub','بداية موثقة صغيرة بمصادر مرخصة: حديثان من صحيح البخاري عبر ويكي مصدر العربية (CC BY-SA 4.0، الأصل ملك عام) ونقش النمارة بقراءة دوسو ١٩٠٥. لا درجات صحة مخترعة، والمواضع المتنازع عليها معلنة.'));
+var box=el('div','close-gaps-box');sec.appendChild(box);
+var footer=document.querySelector('.app-footer');
+if(footer&&footer.parentNode)footer.parentNode.insertBefore(sec,footer);else main.appendChild(sec);
+var loaded=false;
+function loadHI(){
+  if(loaded)return;loaded=true;
+  fetch('data/hadith-inscription.json').then(function(r){return r.json();}).then(function(d){
+    box.appendChild(el('h3',null,'الحديث'));
+    (d.hadith||[]).forEach(function(h){
+      var c=el('article','card');
+      c.appendChild(el('h4',null,h.collection+' — '+h.kitab+' — رقم المصدر '+h.sourceNumber));
+      c.appendChild(el('p',null,h.text));
+      c.appendChild(el('p','evidence-note',h.attribution+' الطبعة والمجلد والصفحة: غير مسجلة.'));
+      box.appendChild(c);
+    });
+    box.appendChild(el('h3',null,'النقوش'));
+    (d.inscriptions||[]).forEach(function(h){
+      var c=el('article','card');
+      c.appendChild(el('h4',null,h.name+' — '+h.date));
+      c.appendChild(el('p',null,h.text));
+      c.appendChild(el('p','evidence-note',h.readingAttribution));
+      c.appendChild(el('p','evidence-note','مواضع متنازع عليها: '+h.disputeNote));
+      c.appendChild(el('p','evidence-note',h.attribution));
+      box.appendChild(c);
+    });
+    box.appendChild(el('p','evidence-note',d.meta.bulkInscription));
+  }).catch(function(){box.appendChild(el('p',null,'تعذر تحميل الحديث والنقوش.'));});
+}
+var litBtn=document.getElementById('literatureBtn');
+if(litBtn&&litBtn.parentNode){
+  var b=el('button',litBtn.className,'الحديث والنقوش');b.type='button';b.id='hadithInscriptionBtn';
+  litBtn.parentNode.insertBefore(b,litBtn.nextSibling);
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.view').forEach(function(v){v.hidden=true;});
+    sec.hidden=false;loadHI();sec.scrollIntoView({behavior:'smooth'});
+  });
+}
+/* Lemma candidates on root page */
+var rootTitle=document.getElementById('rootTitle');
+var candBox=null,lastRoot='';
+function showCandidates(){
+  if(!rootTitle)return;
+  var m=(rootTitle.textContent||'').match(/[؀-ۿ](?:-[؀-ۿ])+/);
+  if(!m||m[0]===lastRoot)return;lastRoot=m[0];
+  var root=m[0];
+  fetch('data/lemma-candidates/'+encodeURIComponent(root[0])+'.json').then(function(r){return r.json();}).then(function(d){
+    var forms=(d.roots||{})[root];if(!forms||!forms.length)return;
+    if(candBox)candBox.remove();
+    candBox=el('section','card close-gaps-candidates');
+    candBox.appendChild(el('h3',null,'صيغ مثبتة في المعجم — بانتظار مراجعة اللمّة'));
+    candBox.appendChild(el('p','evidence-note','مداخل من تاج العروس، لا تُحسب لمّات موثقة ولا أدلة قبل المراجعة البشرية.'));
+    candBox.appendChild(el('p',null,forms.map(function(f){return f.form;}).join('، ')));
+    var host=document.getElementById('rootDerivatives')||rootTitle;
+    host.parentNode.insertBefore(candBox,host.nextSibling);
+  }).catch(function(){});
+}
+if(rootTitle&&window.MutationObserver)new MutationObserver(showCandidates).observe(rootTitle,{childList:true,characterData:true,subtree:true});
+/* Owner: conflict workflow + phone checklist */
+var panel=document.getElementById('ownerPanel');
+if(panel){
+  var wf=el('section','card');
+  wf.appendChild(el('h3',null,'سير عمل حسم التعارضات (٢٣٤)'));
+  wf.appendChild(el('p','evidence-note','كل تعارض معروض بطرفيه في صفحة الجذر وقسم التعارضات. سجل قرارك وملاحظتك محليا هنا؛ لا حسم مزيف ولا ترجيح بلا مصدر.'));
+  var ta=el('textarea');ta.rows=4;ta.style.width='100%';ta.setAttribute('aria-label','ملاحظات حسم التعارضات');
+  try{ta.value=localStorage.getItem('arumah-conflict-notes')||'';}catch(e){}
+  ta.addEventListener('change',function(){try{localStorage.setItem('arumah-conflict-notes',ta.value);}catch(e){}});
+  wf.appendChild(ta);
+  wf.appendChild(el('h3',null,'قائمة فحص المالك على الهاتف'));
+  var items=['افتح الموقع على الهاتف وتحقق من الشكل واللمس','فعّل وضع الطيران بعد أول تحميل وجرّب البحث والجذور','جرّب زر استمع بصوت عربي على الجهاز','جرّب شاشة الترحيب وتبديل AR/EN','افتح لوحة التحكم من القفل في الفوتر'];
+  items.forEach(function(t,i){
+    var lab=el('label');lab.style.display='block';lab.style.minHeight='44px';
+    var cb=document.createElement('input');cb.type='checkbox';
+    try{cb.checked=localStorage.getItem('arumah-phone-check-'+i)==='1';}catch(e){}
+    cb.addEventListener('change',function(){try{localStorage.setItem('arumah-phone-check-'+i,cb.checked?'1':'0');}catch(e){}});
+    lab.appendChild(cb);lab.appendChild(document.createTextNode(' '+t));wf.appendChild(lab);
+  });
+  panel.appendChild(wf);
+}
+})();
+</script>
+</body>
 </html>
