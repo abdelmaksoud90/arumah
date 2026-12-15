@@ -3,7 +3,7 @@
   "phase": 50,
   "name": "UX/UI",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T23:58:15.865Z",
+  "builtAt": "2026-12-15T06:30:03.613Z",
   "declaration": "مراجعة تجربة الاستخدام والواجهة: أزرار التنقل الستة والثلاثون مجمعة في ست مجموعات معنونة بترتيبها القائم بلا حذف ولا تغيير منطق، وقاعدة إخفاء عامة مضمونة، ومنع تمرير أفقي، وتركيز ظاهر للوحة المفاتيح، واحترام تقليل الحركة، وإعلان حالات الحالة والخطأ لقارئات الشاشة — وسجل التدقيق هذا مشتق من بنية الصفحة نفسها ولا يُجلب في الرئيسية.",
   "method": "بناء حتمي من index.html: تحليل منطقة التنقل (عناوين المجموعات والأزرار بترتيب ظهورها وعناوينها)، والعروض الاثنين والأربعين وحالتها الابتدائية المخفية، وجرد عناصر الحالة والخطأ والتحميل والفراغ بمعرّفاتها، وفحص قواعد CSS العامة والوضع الداكن وRTL ومنفذ العرض؛ أي اختلاف عن المعلن يوقف البناء.",
   "publishState": {
@@ -16,18 +16,18 @@
   },
   "summary": {
    "navGroups": 7,
-   "navButtons": 58,
-   "views": 64,
-   "hiddenViews": 64,
-   "ids": 770,
-   "uniqueIds": 770,
+   "navButtons": 59,
+   "views": 65,
+   "hiddenViews": 65,
+   "ids": 802,
+   "uniqueIds": 802,
    "duplicateIds": 0,
-   "statusElements": 57,
-   "errorElements": 57,
+   "statusElements": 58,
+   "errorElements": 58,
    "loadingElements": 11,
    "emptyElements": 3,
-   "ariaLivePolite": 117,
-   "homepageBytes": 1730335,
+   "ariaLivePolite": 119,
+   "homepageBytes": 1797666,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
@@ -66,6 +66,10 @@
       "label": "النصوص الكلاسيكية"
      },
      {
+      "id": "literatureBtn",
+      "label": "الشعر والنثر"
+     },
+     {
       "id": "verificationBtn",
       "label": "التحقق"
      },
@@ -75,7 +79,7 @@
      },
      {
       "id": "syntaxBtn",
-      "label": "النحو والإعراب"
+      "label": "النحو والصرف والإعراب"
      },
      {
       "id": "diacBtn",
@@ -345,6 +349,11 @@
     "id": "classicalView",
     "hiddenInitially": true,
     "labelledBy": "classicalTitle"
+   },
+   {
+    "id": "literatureView",
+    "hiddenInitially": true,
+    "labelledBy": "literatureTitle"
    },
    {
     "id": "verificationView",
@@ -665,6 +674,7 @@
     "humanReviewStatus",
     "importStatus",
     "knowledgeGraphStatus",
+    "literatureStatus",
     "missingDataStatus",
     "nlpStatus",
     "offlineStatus",
@@ -722,6 +732,7 @@
     "humanReviewError",
     "importError",
     "knowledgeGraphError",
+    "literatureError",
     "missingDataError",
     "nlpError",
     "offlineError",
@@ -811,16 +822,16 @@
    }
   ],
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "verses": 6236,
    "quranMismatch": 0,
    "ktbVerses": 279,
    "elmVerses": 728,
    "coveragePct": 98.53,
-   "meanings": 9016,
-   "senses": 9106,
-   "evidence": 82427,
+   "meanings": 9176,
+   "senses": 9266,
+   "evidence": 85181,
    "patterns": 41,
    "gold": {
     "correct": 14529,
@@ -831,10 +842,10 @@
    }
   },
   "sourceHashes": {
-   "roots": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39",
+   "roots": "2bf0c448a1351bd505c1e8686a394d29c0a3feee7df62108655fa9830c88b135",
    "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
    "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
-   "meanings": "84709082d54edb0af13eb543c6a8ed6ac39750a1cec8d44c76b64245123d183e"
+   "meanings": "2ea10ba034436634d2f743b92c3121d0b261831b96b20577c98c52aa62dab80a"
   },
   "limitations": [
    "التحقق البصري الفعلي على هاتف المستخدم؛ لا متصفح رسومي متاح هنا، فالفحص بنيوي من HTML/CSS.",

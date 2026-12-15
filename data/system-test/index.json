@@ -2,7 +2,7 @@
  "meta": {
   "phase": 65,
   "name": "Full System Test",
-  "builtAt": "2026-12-14T23:58:15.627Z",
+  "builtAt": "2026-12-15T06:30:16.769Z",
   "declaration": "رحلة كاملة 18 خطوة من فتح المنصة إلى الأداء، كل خطوة مقيسة من الكود والبيانات المحليين بدليلها؛ الاختبار بنيوي من الكود لتعذر المتصفح الرسومي في الصندوق، ولا ادعاء تجربة متصفح أو هاتف — الفحص البصري الفعلي على هاتف المستخدم بعد تحققه والنشر.",
   "publishState": {
    "liveVersion": "published-current",
@@ -12,15 +12,15 @@
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
   "local": {
-   "indexBytes": 1730335,
-   "indexSha256": "94f9322c89dfa458f249760c5f151a9355ecfa9202a1230021704eb08e37825a",
+   "indexBytes": 1797666,
+   "indexSha256": "079e5c360d3e807011403185887d80cedaba4e48349f79ef43e74b0caa46c715",
    "serviceWorker": "v124",
-   "navButtons": 58,
-   "views": 64,
-   "dataLayers": 71
+   "navButtons": 59,
+   "views": 65,
+   "dataLayers": 74
   },
   "reachability": {
-   "views": 64,
+   "views": 65,
    "viewIds": [
     "rootView",
     "wordView",
@@ -31,6 +31,7 @@
     "sentenceView",
     "corpusView",
     "classicalView",
+    "literatureView",
     "verificationView",
     "nlpView",
     "syntaxView",
@@ -87,7 +88,7 @@
     "sourcesView",
     "methodologyView"
    ],
-   "navButtons": 58,
+   "navButtons": 59,
    "navButtonIds": [
     "browseBtn",
     "compareBtn",
@@ -95,6 +96,7 @@
     "sentenceBtn",
     "corpusBtn",
     "classicalBtn",
+    "literatureBtn",
     "verificationBtn",
     "nlpBtn",
     "syntaxBtn",
@@ -148,15 +150,15 @@
     "weightsBtn",
     "docsBtn"
    ],
-   "dataLayers": 71,
-   "layersWithIndex": 71,
+   "dataLayers": 74,
+   "layersWithIndex": 74,
    "layersWithoutIndex": [],
-   "suites": 78,
-   "runnerJobs": 80
+   "suites": 79,
+   "runnerJobs": 81
   },
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "verses": 6236,
    "ktb": 279,
    "alm": 728,
@@ -172,7 +174,7 @@
     "id": "open",
     "label": "فتح المنصة",
     "pass": true,
-    "evidence": "قسم hero وحقل بحث في الصفحة، و9281 جذرًا في data/roots.json"
+    "evidence": "قسم hero وحقل بحث في الصفحة، و9302 جذرًا في data/roots.json"
    },
    {
     "n": 2,
@@ -214,42 +216,42 @@
     "id": "derivation",
     "label": "عرض الاشتقاق",
     "pass": true,
-    "evidence": "طبقة الاشتقاق: 9281 جذرًا، منها 1619 بلمّات"
+    "evidence": "طبقة الاشتقاق: 9302 جذرًا، منها 1619 بلمّات"
    },
    {
     "n": 8,
     "id": "meanings",
     "label": "عرض المعاني",
     "pass": true,
-    "evidence": "9106 معنى مفصلًا و40 معنى محوريًا، ولجذر كتب 3 معانٍ مسجلة"
+    "evidence": "9266 معنى مفصلًا و40 معنى محوريًا، ولجذر كتب 3 معانٍ مسجلة"
    },
    {
     "n": 9,
     "id": "dictionaries",
     "label": "عرض المعاجم",
     "pass": true,
-    "evidence": "9 كتب و34799 مدخلًا معجميًا"
+    "evidence": "9 كتب و34884 مدخلًا معجميًا"
    },
    {
     "n": 10,
     "id": "evidence",
     "label": "عرض الشواهد",
     "pass": true,
-    "evidence": "82427 شاهدًا: قرآني 44056 ومعجمي 38371 وحديث/شعر/نثر/نقش صفر صريح"
+    "evidence": "85181 شاهدًا: قرآني 44056 ومعجمي 38461 وحديث/نقش صفر صريح وشعر/نثر مسجلان"
    },
    {
     "n": 11,
     "id": "semantic-map",
     "label": "فتح الخريطة الدلالية",
     "pass": true,
-    "evidence": "الخريطة الدلالية في الواجهة على 9106 معنى و40 محورًا"
+    "evidence": "الخريطة الدلالية في الواجهة على 9266 معنى و40 محورًا"
    },
    {
     "n": 12,
     "id": "knowledge-graph",
     "label": "فتح رسم المعرفة",
     "pass": true,
-    "evidence": "عرض رسم المعرفة: 137071 عقدة"
+    "evidence": "عرض رسم المعرفة: 140166 عقدة"
    },
    {
     "n": 13,
@@ -298,8 +300,8 @@
    "steps": 18,
    "passed": 18,
    "failed": 0,
-   "suites": 78,
-   "runnerJobs": 80
+   "suites": 79,
+   "runnerJobs": 81
   },
   "runner": {
    "file": "scripts/run-all-tests.mjs",
