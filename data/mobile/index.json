@@ -3,7 +3,7 @@
   "phase": 53,
   "name": "Mobile",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T23:56:56.644Z",
+  "builtAt": "2026-12-15T06:30:04.823Z",
   "declaration": "تدقيق جوال حقيقي بنيوي: viewport وأهداف لمس 44px وحقول 16px بلا تزويـم iOS ونقاط تحول ومنع تمرير أفقي وجداول بغلاف تمرير وبيانات تثبيت PWA كاملة، على أسطح الماستر الثمانية، بلا تغيير منطق أو بيانات.",
   "method": "بناء حتمي من index.html وassets/manifest.json وأبعاد PNG وsw.js: عدّ قواعد min-height وحل أحجام خطوط الحقول من الرموز وفحص العلامات والمحاكاة العرضية؛ أي هدف تحت 44px أو حقل تحت 16px أو 100vw أو موضع ثابت يوقف البناء.",
   "publishState": {
@@ -16,10 +16,10 @@
   },
   "summary": {
    "surfaces": 8,
-   "minHeightRules": 42,
-   "minHeightAtLeast44": 42,
+   "minHeightRules": 49,
+   "minHeightAtLeast44": 49,
    "smallTargets": 0,
-   "fieldRules": 9,
+   "fieldRules": 10,
    "smallFields": 0,
    "minFieldFontPx": 16,
    "breakpoints640": 9,
@@ -27,10 +27,10 @@
    "safeMinmax": 2,
    "icons": 3,
    "appleIconPx": 180,
-   "controls": 136,
-   "buttons": 237,
+   "controls": 140,
+   "buttons": 264,
    "checkboxes": 17,
-   "homepageBytes": 1730335,
+   "homepageBytes": 1797666,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
@@ -46,10 +46,10 @@
    "mediaMaxWidth": true,
    "tableMaxWidth": true,
    "width100vw": 0,
-   "fixedPosition": 2,
+   "fixedPosition": 3,
    "safeMinmax": 2,
-   "flexWrap": 29,
-   "minWidthZero": 17,
+   "flexWrap": 32,
+   "minWidthZero": 18,
    "tableWrapScroll": true,
    "safeArea": 6
   },
@@ -113,13 +113,13 @@
    "offlineExists": true
   },
   "controls": {
-   "inputs": 72,
-   "selects": 50,
+   "inputs": 74,
+   "selects": 52,
    "textareas": 14,
-   "buttons": 237,
+   "buttons": 264,
    "checkboxes": 17,
    "navGroups": 7,
-   "backButtons": 62
+   "backButtons": 63
   },
   "widths": [
    {
@@ -374,6 +374,34 @@
     {
      "sel": ".chip",
      "px": 44
+    },
+    {
+     "sel": ".welcome-stats li",
+     "px": 44
+    },
+    {
+     "sel": ".welcome-search input",
+     "px": 52
+    },
+    {
+     "sel": ".welcome-search button,.welcome-start",
+     "px": 52
+    },
+    {
+     "sel": ".welcome-shortcuts button",
+     "px": 48
+    },
+    {
+     "sel": ".welcome-skip",
+     "px": 48
+    },
+    {
+     "sel": ".op-links button,.op-links a",
+     "px": 44
+    },
+    {
+     "sel": ".owner-credit .owner-phone",
+     "px": 44
     }
    ],
    "smallTargets": []
@@ -414,6 +442,10 @@
    {
     "sel": ".correct-panel input[type=\"email\"]",
     "fontSizePx": 16
+   },
+   {
+    "sel": ".welcome-search input",
+    "fontSizePx": 16
    }
   ],
   "fixes": [
@@ -425,16 +457,16 @@
    "مربعات اختيار 20px وغلاف جداول max-width:100%"
   ],
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "verses": 6236,
    "quranMismatch": 0,
    "ktbVerses": 279,
    "elmVerses": 728,
    "coveragePct": 98.53,
-   "meanings": 9016,
-   "senses": 9106,
-   "evidence": 82427,
+   "meanings": 9176,
+   "senses": 9266,
+   "evidence": 85181,
    "patterns": 41,
    "gold": {
     "correct": 14529,
@@ -445,10 +477,10 @@
    }
   },
   "sourceHashes": {
-   "roots": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39",
+   "roots": "2bf0c448a1351bd505c1e8686a394d29c0a3feee7df62108655fa9830c88b135",
    "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
    "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
-   "meanings": "84709082d54edb0af13eb543c6a8ed6ac39750a1cec8d44c76b64245123d183e"
+   "meanings": "2ea10ba034436634d2f743b92c3121d0b261831b96b20577c98c52aa62dab80a"
   },
   "limitations": [
    "التحقق البصري الفعلي على هاتف المستخدم صباحًا؛ لا متصفح رسومي متاح هنا فالدليل بنيوي من HTML/CSS وبيانات PWA والمحاكاة العرضية.",
