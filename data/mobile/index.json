@@ -3,7 +3,7 @@
   "phase": 53,
   "name": "Mobile",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T22:05:03.051Z",
+  "builtAt": "2026-12-14T23:56:56.644Z",
   "declaration": "تدقيق جوال حقيقي بنيوي: viewport وأهداف لمس 44px وحقول 16px بلا تزويـم iOS ونقاط تحول ومنع تمرير أفقي وجداول بغلاف تمرير وبيانات تثبيت PWA كاملة، على أسطح الماستر الثمانية، بلا تغيير منطق أو بيانات.",
   "method": "بناء حتمي من index.html وassets/manifest.json وأبعاد PNG وsw.js: عدّ قواعد min-height وحل أحجام خطوط الحقول من الرموز وفحص العلامات والمحاكاة العرضية؛ أي هدف تحت 44px أو حقل تحت 16px أو 100vw أو موضع ثابت يوقف البناء.",
   "publishState": {
@@ -16,8 +16,8 @@
   },
   "summary": {
    "surfaces": 8,
-   "minHeightRules": 38,
-   "minHeightAtLeast44": 38,
+   "minHeightRules": 42,
+   "minHeightAtLeast44": 42,
    "smallTargets": 0,
    "fieldRules": 9,
    "smallFields": 0,
@@ -30,7 +30,7 @@
    "controls": 136,
    "buttons": 237,
    "checkboxes": 17,
-   "homepageBytes": 1727571,
+   "homepageBytes": 1730335,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
@@ -118,7 +118,7 @@
    "textareas": 14,
    "buttons": 237,
    "checkboxes": 17,
-   "navGroups": 6,
+   "navGroups": 7,
    "backButtons": 62
   },
   "widths": [
@@ -358,6 +358,22 @@
     {
      "sel": ".task-card",
      "px": 84
+    },
+    {
+     "sel": ".nav-summary",
+     "px": 48
+    },
+    {
+     "sel": ".browse-btn",
+     "px": 46
+    },
+    {
+     "sel": ".task-card",
+     "px": 92
+    },
+    {
+     "sel": ".chip",
+     "px": 44
     }
    ],
    "smallTargets": []

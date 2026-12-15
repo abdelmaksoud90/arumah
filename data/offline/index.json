@@ -2,7 +2,7 @@
  "meta": {
   "phase": 59,
   "name": "العمل دون اتصال — Offline",
-  "builtAt": "2026-12-14T22:26:14.474Z",
+  "builtAt": "2026-12-15T00:03:53.833Z",
   "declaration": "دون اتصال جزئي صادق: precache صغير مقيس للأساسيات، وطبقات كسولة تُخزَّن بعد أول استعمال أو بحزم اختيارية بطلبك وبأحجام معلنة. لا ادعاء أن التطبيق كامل دون اتصال، ولا مزامنة ولا حساب.",
   "inventory": {
    "roots": 9281,
@@ -18,13 +18,13 @@
    "quranMismatch": 0
   },
   "precache": {
-   "cache": "arumah-static-v136",
+   "cache": "arumah-static-v137",
    "entries": [
     {
      "url": "index.html",
      "file": "index.html",
-     "bytes": 1727571,
-     "sha256": "76434d026a78975915bb63b8d3daed53c68a23976051479b4fbba15ba771f9bd"
+     "bytes": 1730335,
+     "sha256": "94f9322c89dfa458f249760c5f151a9355ecfa9202a1230021704eb08e37825a"
     },
     {
      "url": "data/roots.json",
@@ -42,25 +42,25 @@
      "url": "data/analyzer-lemmas.json",
      "file": "data/analyzer-lemmas.json",
      "bytes": 192842,
-     "sha256": "cfb0730ef0581bb3bbdb22e6d88b37bf941d7d5bdc7fef575ba9089de05e45c7"
+     "sha256": "c9de646d688d98cd917f34d5f787cca149a924d43ec5288effd52bcbf8fd75ea"
     },
     {
      "url": "data/meanings/index.json",
      "file": "data/meanings/index.json",
      "bytes": 10428,
-     "sha256": "b74c86bbd04627eda680c7c082c6c909c86d5451090cfcb423be1f897ffdcbe4"
+     "sha256": "84d00a75adcdc2f4ad38a75422b4e1392e9b7631f06a077dff6eae4823eeb8d9"
     },
     {
      "url": "data/weights.json",
      "file": "data/weights.json",
      "bytes": 16609,
-     "sha256": "269f0462a66681fda9d3a66b3993c84d68f137e91eb21f7cbb0770a12dabd01f"
+     "sha256": "7541dd1e20614bb9a79ca5d0ed414fad17a0bbac22aafe943922e5f2fde6ce0b"
     },
     {
      "url": "data/offline/index.json",
      "file": "data/offline/index.json",
      "bytes": 39724,
-     "sha256": "986c2b9fb56525b38f5a6290bd06caf886a4b9e8bdcc78b10942b761a16b2020"
+     "sha256": "087c9bc35587f435a2c11a6d71fdce093e7ff43c3a8c2bcc69c42936f30596b9"
     },
     {
      "url": "assets/manifest.json",
@@ -100,9 +100,9 @@
     }
    ],
    "entryCount": 13,
-   "bytes": 3572259,
+   "bytes": 3575023,
    "uniqueFiles": 13,
-   "uniqueBytes": 3572259,
+   "uniqueBytes": 3575023,
    "note": "data/offline/index.json مرجع ذاتي: حجمه وبصمته داخل نفسه لا يثبتان بعد إعادة البناء، ويُحدَّث بـSWR؛ بلا تكرار ./؛ ملفات حرجة صغيرة مضافة (analyzer-lemmas/meanings-index/weights/offline-index) ضمن ميزانية معاد تأسيسها موثقة"
   },
   "runtime": {
@@ -129,7 +129,7 @@
     }
    ],
    "caches": [
-    "arumah-static-v136",
+    "arumah-static-v137",
     "arumah-fonts-v1",
     "arumah-packs-v1",
     "arumah-data-v1"
@@ -150,7 +150,7 @@
     {
      "layer": "accessibility",
      "files": 1,
-     "bytes": 14386,
+     "bytes": 14384,
      "precached": false
     },
     {
@@ -216,7 +216,7 @@
     {
      "layer": "benchmark",
      "files": 1,
-     "bytes": 11281,
+     "bytes": 11282,
      "precached": false
     },
     {
@@ -234,7 +234,7 @@
     {
      "layer": "code-cleanup",
      "files": 1,
-     "bytes": 12866,
+     "bytes": 13048,
      "precached": false
     },
     {
@@ -294,7 +294,7 @@
     {
      "layer": "design-system",
      "files": 1,
-     "bytes": 13578,
+     "bytes": 13579,
      "precached": false
     },
     {
@@ -336,7 +336,7 @@
     {
      "layer": "final-benchmark",
      "files": 1,
-     "bytes": 20532,
+     "bytes": 20535,
      "precached": false
     },
     {
@@ -438,7 +438,7 @@
     {
      "layer": "lexicons",
      "files": 29,
-     "bytes": 24691781,
+     "bytes": 24673228,
      "precached": false
     },
     {
@@ -456,7 +456,7 @@
     {
      "layer": "mobile",
      "files": 1,
-     "bytes": 11606,
+     "bytes": 11816,
      "precached": false
     },
     {
@@ -564,7 +564,7 @@
     {
      "layer": "ux-ui",
      "files": 1,
-     "bytes": 20929,
+     "bytes": 21032,
      "precached": false
     },
     {
@@ -605,7 +605,7 @@
     }
    ],
    "files": 1092,
-   "bytes": 297004565,
+   "bytes": 296986510,
    "note": "كل طبقات data عدا raw وoffline؛ لا تُحفظ مسبقًا عدا roots وword-index"
   },
   "packs": [
@@ -1253,7 +1253,7 @@
      },
      {
       "file": "data/lexicons/index.json",
-      "bytes": 222434
+      "bytes": 203881
      },
      {
       "file": "data/lexicons/أ.json",
@@ -1369,7 +1369,7 @@
      }
     ],
     "fileCount": 87,
-    "bytes": 66246435
+    "bytes": 66227882
    },
    {
     "id": "evidence",

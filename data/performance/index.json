@@ -2,7 +2,7 @@
  "meta": {
   "phase": 55,
   "name": "Performance",
-  "builtAt": "2026-12-14T22:26:16.167Z",
+  "builtAt": "2026-12-15T00:03:53.516Z",
   "publishState": {
    "liveVersion": "published-current",
    "localServiceWorker": "published-current",
@@ -35,28 +35,28 @@
    "surfaces": 8,
    "budgets": 10,
    "budgetFailures": 0,
-   "homepageBytes": 1727571,
-   "homepageGzipBytes": 362238,
+   "homepageBytes": 1730335,
+   "homepageGzipBytes": 362723,
    "precacheFiles": 13,
-   "precacheBytes": 3572259,
-   "precacheGzipBytes": 620647,
+   "precacheBytes": 3575023,
+   "precacheGzipBytes": 621133,
    "lazyLayers": 75,
    "lazyFiles": 1090,
-   "lazyBytes": 297001071,
+   "lazyBytes": 296983016,
    "largestShardBytes": 3505131,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
   },
   "homepage": {
-   "bytes": 1727571,
-   "gzipBytes": 362238,
-   "lines": 23222,
+   "bytes": 1730335,
+   "gzipBytes": 362723,
+   "lines": 23247,
    "sections": [
     {
      "kind": "style",
-     "bytes": 104712,
-     "gzipBytes": 15992
+     "bytes": 106854,
+     "gzipBytes": 16435
     },
     {
      "kind": "style",
@@ -90,8 +90,8 @@
     },
     {
      "kind": "script",
-     "bytes": 1156189,
-     "gzipBytes": 236136
+     "bytes": 1156103,
+     "gzipBytes": 236077
     },
     {
      "kind": "script",
@@ -104,14 +104,14 @@
      "gzipBytes": 1054
     }
    ],
-   "styleBytes": 104781,
-   "scriptBytes": 1413934
+   "styleBytes": 106923,
+   "scriptBytes": 1413848
   },
   "precache": [
    {
     "path": "index.html",
-    "bytes": 1727571,
-    "gzipBytes": 362238
+    "bytes": 1730335,
+    "gzipBytes": 362723
    },
    {
     "path": "data/roots.json",
@@ -141,7 +141,7 @@
    {
     "path": "data/offline/index.json",
     "bytes": 39724,
-    "gzipBytes": 7251
+    "gzipBytes": 7252
    },
    {
     "path": "assets/manifest.json",
@@ -176,8 +176,8 @@
   ],
   "precacheTotal": {
    "files": 13,
-   "bytes": 3572259,
-   "gzipBytes": 620647
+   "bytes": 3575023,
+   "gzipBytes": 621133
   },
   "layers": [
    {
@@ -189,8 +189,8 @@
    {
     "name": "accessibility",
     "files": 1,
-    "bytes": 14386,
-    "largestFileBytes": 14386
+    "bytes": 14384,
+    "largestFileBytes": 14384
    },
    {
     "name": "admin-center",
@@ -255,8 +255,8 @@
    {
     "name": "benchmark",
     "files": 1,
-    "bytes": 11281,
-    "largestFileBytes": 11281
+    "bytes": 11282,
+    "largestFileBytes": 11282
    },
    {
     "name": "benchmark-dataset",
@@ -273,8 +273,8 @@
    {
     "name": "code-cleanup",
     "files": 1,
-    "bytes": 12866,
-    "largestFileBytes": 12866
+    "bytes": 13048,
+    "largestFileBytes": 13048
    },
    {
     "name": "comparison",
@@ -333,8 +333,8 @@
    {
     "name": "design-system",
     "files": 1,
-    "bytes": 13578,
-    "largestFileBytes": 13578
+    "bytes": 13579,
+    "largestFileBytes": 13579
    },
    {
     "name": "diacritization",
@@ -375,8 +375,8 @@
    {
     "name": "final-benchmark",
     "files": 1,
-    "bytes": 20532,
-    "largestFileBytes": 20532
+    "bytes": 20535,
+    "largestFileBytes": 20535
    },
    {
     "name": "final-code-audit",
@@ -477,7 +477,7 @@
    {
     "name": "lexicons",
     "files": 29,
-    "bytes": 24691781,
+    "bytes": 24673228,
     "largestFileBytes": 1550792
    },
    {
@@ -495,8 +495,8 @@
    {
     "name": "mobile",
     "files": 1,
-    "bytes": 11606,
-    "largestFileBytes": 11606
+    "bytes": 11816,
+    "largestFileBytes": 11816
    },
    {
     "name": "nlp",
@@ -591,8 +591,8 @@
    {
     "name": "ux-ui",
     "files": 1,
-    "bytes": 20929,
-    "largestFileBytes": 20929
+    "bytes": 21032,
+    "largestFileBytes": 21032
    },
    {
     "name": "verification",
@@ -634,18 +634,18 @@
   "lazyTotal": {
    "layers": 75,
    "files": 1090,
-   "bytes": 297001071,
+   "bytes": 296983016,
    "largestShardBytes": 3505131
   },
   "timings": {
-   "parseRootsMs": 8.52,
-   "parseQuranMs": 11.19,
-   "searchScanMs": 0.37,
-   "analyzerLookupMs": 0.25,
-   "rootPageAssemblyMs": 0.08,
-   "largeResultsFilterMs": 12.72,
-   "graphShardParseMs": 4.56,
-   "exportStringifyMs": 5.91,
+   "parseRootsMs": 8.67,
+   "parseQuranMs": 10.14,
+   "searchScanMs": 0.24,
+   "analyzerLookupMs": 0.15,
+   "rootPageAssemblyMs": 0.05,
+   "largeResultsFilterMs": 12.6,
+   "graphShardParseMs": 4.72,
+   "exportStringifyMs": 5.96,
    "importParseMs": 0
   },
   "budgets": [
@@ -653,7 +653,7 @@
     "id": "homepage-raw",
     "label": "حجم الصفحة الخام",
     "limit": 1850000,
-    "actual": 1727571,
+    "actual": 1730335,
     "unit": "bytes",
     "pass": true
    },
@@ -661,7 +661,7 @@
     "id": "homepage-gzip",
     "label": "حجم الصفحة مضغوطًا gzip-9",
     "limit": 400000,
-    "actual": 362238,
+    "actual": 362723,
     "unit": "bytes",
     "pass": true
    },
@@ -669,7 +669,7 @@
     "id": "precache-raw",
     "label": "الحفظ المسبق الخام",
     "limit": 3650000,
-    "actual": 3572259,
+    "actual": 3575023,
     "unit": "bytes",
     "pass": true
    },
@@ -677,7 +677,7 @@
     "id": "precache-gzip",
     "label": "الحفظ المسبق مضغوطًا",
     "limit": 750000,
-    "actual": 620647,
+    "actual": 621133,
     "unit": "bytes",
     "pass": true
    },
@@ -693,7 +693,7 @@
     "id": "parse-roots",
     "label": "تحليل roots.json وسيطًا",
     "limit": 150,
-    "actual": 8.52,
+    "actual": 8.67,
     "unit": "ms",
     "pass": true
    },
@@ -701,7 +701,7 @@
     "id": "search-scan",
     "label": "مسح بحث الجذور وسيطًا",
     "limit": 50,
-    "actual": 0.37,
+    "actual": 0.24,
     "unit": "ms",
     "pass": true
    },
@@ -709,7 +709,7 @@
     "id": "large-filter",
     "label": "ترشيح نتائج كبيرة وسيطًا",
     "limit": 150,
-    "actual": 12.72,
+    "actual": 12.6,
     "unit": "ms",
     "pass": true
    },
@@ -717,7 +717,7 @@
     "id": "graph-shard-parse",
     "label": "تحليل شريحة الرسم وسيطًا",
     "limit": 300,
-    "actual": 4.56,
+    "actual": 4.72,
     "unit": "ms",
     "pass": true
    },
@@ -725,7 +725,7 @@
     "id": "export-stringify",
     "label": "تصدير الجذور JSON وسيطًا",
     "limit": 300,
-    "actual": 5.91,
+    "actual": 5.96,
     "unit": "ms",
     "pass": true
    }
@@ -734,27 +734,27 @@
    {
     "id": "initial-load",
     "status": "pass-measured",
-    "evidence": "صفحة 1727571 بايت وgzip 362238 وحفظ مسبق 13 ملفات؛ preload لبيانات الجذور وخط display=swap"
+    "evidence": "صفحة 1730335 بايت وgzip 362723 وحفظ مسبق 13 ملفات؛ preload لبيانات الجذور وخط display=swap"
    },
    {
     "id": "search",
     "status": "pass-measured",
-    "evidence": "مسح جذور وسيط 0.37ms على 9281 جذرًا في Node"
+    "evidence": "مسح جذور وسيط 0.24ms على 9281 جذرًا في Node"
    },
    {
     "id": "root-page",
     "status": "pass-measured",
-    "evidence": "تجميع آيات ك-ت-ب الـ279 وسيط 0.08ms؛ طبقات الجذر كسولة بشريحة واحدة"
+    "evidence": "تجميع آيات ك-ت-ب الـ279 وسيط 0.05ms؛ طبقات الجذر كسولة بشريحة واحدة"
    },
    {
     "id": "large-results",
     "status": "pass-measured",
-    "evidence": "ترشيح 20913 سجلًا وسيط 12.72ms وتصفح 50 في الواجهات الكبيرة"
+    "evidence": "ترشيح 20913 سجلًا وسيط 12.6ms وتصفح 50 في الواجهات الكبيرة"
    },
    {
     "id": "database-queries",
     "status": "pass-measured",
-    "evidence": "تحليل roots وسيط 8.52ms وquran وسيط 11.19ms؛ لا خادم ولا قاعدة بيانات شبكية"
+    "evidence": "تحليل roots وسيط 8.67ms وquran وسيط 10.14ms؛ لا خادم ولا قاعدة بيانات شبكية"
    },
    {
     "id": "import",
@@ -764,12 +764,12 @@
    {
     "id": "export",
     "status": "pass-measured",
-    "evidence": "JSON.stringify للجذور وسيط 5.91ms"
+    "evidence": "JSON.stringify للجذور وسيط 5.96ms"
    },
    {
     "id": "graph-rendering",
     "status": "pass-measured",
-    "evidence": "تحليل شريحة رسم وسيط 4.56ms؛ الرسم حيّز جوار محدود لا الشبكة كلها"
+    "evidence": "تحليل شريحة رسم وسيط 4.72ms؛ الرسم حيّز جوار محدود لا الشبكة كلها"
    }
   ],
   "markers": {
@@ -797,8 +797,8 @@
    "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
    "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
    "meanings": "84709082d54edb0af13eb543c6a8ed6ac39750a1cec8d44c76b64245123d183e",
-   "index": "76434d026a78975915bb63b8d3daed53c68a23976051479b4fbba15ba771f9bd"
+   "index": "94f9322c89dfa458f249760c5f151a9355ecfa9202a1230021704eb08e37825a"
   },
-  "_sizePad": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  "_sizePad": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
  }
 }
