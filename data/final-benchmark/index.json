@@ -3,7 +3,7 @@
   "phase": 76,
   "name": "Final Benchmark",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T23:56:36.618Z",
+  "builtAt": "2026-12-15T06:40:02.633Z",
   "declaration": "إعادة قياس مرجعي بعد الإصلاحات: أبعاد Phase 60 التسعة معاد حسابها من البيانات الحالية، ومجموعة Phase 61 معاد تسجيلها ببحث فهرس حرفي معلن عدم استقلاله، وقياسات أداء ثمانية بميزانيات Phase 60 نفسها. كل مرجع خارجي «غير مقيس» بقيمة null وسبب صريح — لا رقم مخترع ولا ترتيب «الأفضل». المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -13,8 +13,8 @@
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "verses": 6236,
    "quranMismatch": 0,
    "ktb": 279,
@@ -30,12 +30,12 @@
     "id": "root-coverage",
     "label": "تغطية الجذور",
     "arumah": {
-     "roots": 9281,
-     "records": 30194,
+     "roots": 9302,
+     "records": 30215,
      "quranicRootsLinked": 1624,
-     "complete4": 1551,
+     "complete4": 1619,
      "bare": 12,
-     "completenessAverage": 47.52
+     "completenessAverage": 47.66
     },
     "reference": {
      "classes": [
@@ -101,10 +101,10 @@
     "label": "عمق المعاجم",
     "arumah": {
      "books": 9,
-     "entries": 34799,
-     "rootsWithEntries": 9269,
-     "definitionsExtracted": 5120,
-     "truncatedExcerpts": 21726,
+     "entries": 34884,
+     "rootsWithEntries": 9290,
+     "definitionsExtracted": 5123,
+     "truncatedExcerpts": 21761,
      "editionKnown": 0,
      "pageKnown": 0
     },
@@ -122,10 +122,10 @@
     "id": "semantic-tools",
     "label": "الأدوات الدلالية",
     "arumah": {
-     "senses": 9106,
-     "rootsWithSenses": 9016,
-     "fieldAssignments": 3258,
-     "meaningsRoots": 9016
+     "senses": 9266,
+     "rootsWithSenses": 9176,
+     "fieldAssignments": 3313,
+     "meaningsRoots": 9176
     },
     "reference": {
      "classes": [
@@ -141,7 +141,7 @@
     "id": "research-tools",
     "label": "أدوات البحث العلمي",
     "arumah": {
-     "evidence": 82427,
+     "evidence": 85181,
      "verses": 6236,
      "tools": [
       "مدونات",
@@ -167,9 +167,9 @@
     "id": "ux",
     "label": "تجربة الاستخدام",
     "arumah": {
-     "navButtons": 58,
-     "views": 64,
-     "homepageBytes": 1730335,
+     "navButtons": 59,
+     "views": 65,
+     "homepageBytes": 1797666,
      "rtl": true,
      "darkMode": true,
      "mobileFirst": true
@@ -205,13 +205,13 @@
     "id": "data-transparency",
     "label": "شفافية البيانات",
     "arumah": {
-     "qualityScore": 89.48,
+     "qualityScore": 89.52,
      "criticalViolations": 0,
-     "lineageChains": 41,
-     "lineageGapStages": 18,
+     "lineageChains": 45,
+     "lineageGapStages": 29,
      "hadithRecords": 0,
-     "poetryRecords": 0,
-     "proseRecords": 0,
+     "poetryRecords": 521,
+     "proseRecords": 2143,
      "inscriptionRecords": 0
     },
     "reference": {
@@ -323,13 +323,13 @@
     "id": "roots-parse",
     "label": "تحليل roots.json كاملًا",
     "iterations": 30,
-    "resultCount": 9281,
-    "medianMs": 10.48,
-    "p95Ms": 12.07,
-    "minMs": 8.61,
+    "resultCount": 9302,
+    "medianMs": 10.47,
+    "p95Ms": 17.78,
+    "minMs": 8.39,
     "budgetMs": 150,
     "regressionThresholdMs": 150,
-    "phase60MedianMs": 9.54,
+    "phase60MedianMs": 10.43,
     "pass": true,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
@@ -338,12 +338,12 @@
     "label": "مسح بحث جذور بجزء نصي",
     "iterations": 100,
     "resultCount": 1,
-    "medianMs": 0.3,
-    "p95Ms": 0.38,
+    "medianMs": 0.31,
+    "p95Ms": 0.35,
     "minMs": 0.29,
     "budgetMs": 50,
     "regressionThresholdMs": 50,
-    "phase60MedianMs": 0.3,
+    "phase60MedianMs": 0.31,
     "pass": true,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
@@ -366,12 +366,12 @@
     "label": "ترشيح سجلات باحث الكلمات",
     "iterations": 50,
     "resultCount": 20913,
-    "medianMs": 0.51,
-    "p95Ms": 0.72,
+    "medianMs": 0.74,
+    "p95Ms": 1.08,
     "minMs": 0.48,
     "budgetMs": 150,
     "regressionThresholdMs": 150,
-    "phase60MedianMs": 0.48,
+    "phase60MedianMs": 0.59,
     "pass": true,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
@@ -380,12 +380,12 @@
     "label": "تحليل شريحة بحث متقدم",
     "iterations": 30,
     "resultCount": 2,
-    "medianMs": 1.13,
-    "p95Ms": 1.36,
-    "minMs": 1.06,
+    "medianMs": 1.12,
+    "p95Ms": 1.23,
+    "minMs": 1.07,
     "budgetMs": 300,
     "regressionThresholdMs": 300,
-    "phase60MedianMs": 1.07,
+    "phase60MedianMs": 2.73,
     "pass": true,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
@@ -394,12 +394,12 @@
     "label": "تحليل شريحة رسم معرفي",
     "iterations": 30,
     "resultCount": 2,
-    "medianMs": 2.31,
-    "p95Ms": 2.96,
-    "minMs": 2.24,
+    "medianMs": 2.38,
+    "p95Ms": 2.55,
+    "minMs": 2.33,
     "budgetMs": 300,
     "regressionThresholdMs": 300,
-    "phase60MedianMs": 2.32,
+    "phase60MedianMs": 2.41,
     "pass": true,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
@@ -421,13 +421,13 @@
     "id": "export-stringify",
     "label": "تصدير الجذور JSON",
     "iterations": 30,
-    "resultCount": 1039321,
-    "medianMs": 5.96,
-    "p95Ms": 8.61,
-    "minMs": 5.78,
+    "resultCount": 1041126,
+    "medianMs": 6.66,
+    "p95Ms": 8.78,
+    "minMs": 5.66,
     "budgetMs": 300,
     "regressionThresholdMs": 300,
-    "phase60MedianMs": 5.75,
+    "phase60MedianMs": 6.3,
     "pass": true,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    }
@@ -438,7 +438,7 @@
     "label": "أبعاد المقارنة التسعة معاد حسابها",
     "count": 9,
     "pass": true,
-    "evidence": "قيم أرومة في الأبعاد الثابتة السبعة مطابقة لمسجل Phase 60 اختلافات 0 (جذور 9281 وسجلات 30194 وتغطية 98.53% وgold 14529/14544 ومعاجم 9 كتب و34799 مدخلًا وحسوس 9106 وأدلة 82427)، وبعدا UX والأداء محدثان بنمو الواجهة والقياس الجديد"
+    "evidence": "قيم أرومة في الأبعاد الثابتة السبعة مطابقة لمسجل Phase 60 اختلافات 0 (جذور 9302 وسجلات 30215 وتغطية 98.53% وgold 14529/14544 ومعاجم 9 كتب و34884 مدخلًا وحسوس 9266 وأدلة 85181)، وبعدا UX والأداء محدثان بنمو الواجهة والقياس الجديد"
    },
    {
     "id": "external-null",
@@ -459,7 +459,7 @@
     "label": "قياسات الأداء الثمانية بميزانياتها",
     "count": 8,
     "pass": true,
-    "evidence": "تحليل roots.json كاملًا وسيط 10.48ms/ميزانية 150ms؛ مسح بحث جذور بجزء نصي وسيط 0.3ms/ميزانية 50ms؛ بحث كلمة في فهرس الكلمات وسيط 0ms/ميزانية 5ms؛ ترشيح سجلات باحث الكلمات وسيط 0.51ms/ميزانية 150ms؛ تحليل شريحة بحث متقدم وسيط 1.13ms/ميزانية 300ms؛ تحليل شريحة رسم معرفي وسيط 2.31ms/ميزانية 300ms؛ جلب آية وروابط جذر وسيط 0ms/ميزانية 5ms؛ تصدير الجذور JSON وسيط 5.96ms/ميزانية 300ms؛ فشل ميزانية 0 وقاعدة التراجع قائمة: تجاوز الوسيط ميزانيته في إعادة قياس على الجهاز نفسه"
+    "evidence": "تحليل roots.json كاملًا وسيط 10.47ms/ميزانية 150ms؛ مسح بحث جذور بجزء نصي وسيط 0.31ms/ميزانية 50ms؛ بحث كلمة في فهرس الكلمات وسيط 0ms/ميزانية 5ms؛ ترشيح سجلات باحث الكلمات وسيط 0.74ms/ميزانية 150ms؛ تحليل شريحة بحث متقدم وسيط 1.12ms/ميزانية 300ms؛ تحليل شريحة رسم معرفي وسيط 2.38ms/ميزانية 300ms؛ جلب آية وروابط جذر وسيط 0ms/ميزانية 5ms؛ تصدير الجذور JSON وسيط 6.66ms/ميزانية 300ms؛ فشل ميزانية 0 وقاعدة التراجع قائمة: تجاوز الوسيط ميزانيته في إعادة قياس على الجهاز نفسه"
    },
    {
     "id": "performance-budgets",
@@ -485,9 +485,9 @@
    {
     "id": "reachability",
     "label": "قابلية الوصول والواجهة",
-    "count": 64,
+    "count": 65,
     "pass": true,
-    "evidence": "تنقل 58 زرًا بمجموعات 2/9/6/4/7/30 وعروض 64 ومعرّفات 770 بتكرار 0 وطبقات بيانات 71 وأجنحة 78؛ سجل كسول لا يُجلب عند الرئيسية ولا يُحفظ مسبقًا وعرضه بـtextContent فقط"
+    "evidence": "تنقل 59 زرًا بمجموعات 2/10/6/4/7/30 وعروض 65 ومعرّفات 802 بتكرار 0 وطبقات بيانات 74 وأجنحة 79؛ سجل كسول لا يُجلب عند الرئيسية ولا يُحفظ مسبقًا وعرضه بـtextContent فقط"
    },
    {
     "id": "fixes",
@@ -527,24 +527,24 @@
    "searchHit": 900,
    "benchmarks": 8,
    "budgetFailures": 0,
-   "navButtons": 58,
+   "navButtons": 59,
    "navGroups": 6,
    "groupCounts": [
     2,
-    9,
+    10,
     6,
     4,
     7,
     30
    ],
-   "views": 64,
-   "ids": 770,
+   "views": 65,
+   "ids": 802,
    "duplicateIds": 0,
-   "suites": 78,
-   "runnerJobs": 80
+   "suites": 79,
+   "runnerJobs": 81
   },
   "reachability": {
-   "views": 64,
+   "views": 65,
    "viewIds": [
     "rootView",
     "wordView",
@@ -555,6 +555,7 @@
     "sentenceView",
     "corpusView",
     "classicalView",
+    "literatureView",
     "verificationView",
     "nlpView",
     "syntaxView",
@@ -611,18 +612,18 @@
     "sourcesView",
     "methodologyView"
    ],
-   "navButtons": 58,
-   "dataLayers": 71
+   "navButtons": 59,
+   "dataLayers": 74
   },
   "local": {
-   "indexBytes": 1730335,
-   "indexSha256": "94f9322c89dfa458f249760c5f151a9355ecfa9202a1230021704eb08e37825a"
+   "indexBytes": 1797666,
+   "indexSha256": "079e5c360d3e807011403185887d80cedaba4e48349f79ef43e74b0caa46c715"
   },
   "limits": [
    "لا مقارنة عددية مع مرجع خارجي حتى يتوفر قياس موثق المصدر والطريقة والرخصة؛ لا ترتيب «الأفضل»",
    "قياسات Node على جهاز البناء لا تمثل هاتف المستخدم؛ الفحص البصري والأداء الحقيقي على هاتفه بعد النشر",
    "خط أساس مجموعة القياس بحث فهرس حرفي والجذر المتوقع مسجل من الفهرس نفسه؛ 100% ليست دقة محلل مستقلة، والحديثة صفر صريح بلا مدونة مرخصة",
-   "مقتطفات المعاجم أفضل-4 ومقتطعة وحديث/شعر/نثر/نقش صفر صريح، فعمق المعاجم دون النصوص الكاملة"
+   "مقتطفات المعاجم أفضل-4 ومقتطعة وحديث/نقش صفر صريح وشعر/نثر مسجلان، فعمق المعاجم دون النصوص الكاملة"
   ],
   "entryCriteria": [
    "مرجع خارجي يدخل برقم ومصدر وطريقة قياس وتاريخ ورخصة موثقة.",

@@ -3,7 +3,7 @@
   "phase": 79,
   "name": "Final Completeness Check",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T23:56:41.589Z",
+  "builtAt": "2026-12-15T06:40:03.759Z",
   "declaration": "فحص اكتمال نهائي: كل متطلب في الماستر بندًا بندًا في جدول Requirement | Implemented | Tested | Verified | Evidence، ولا بند مكتمل بدون الثلاثة. مراحل 0–78 مكتملة بأقسام تقرير وملفات بوابة وقرارات مسجلة؛ Phase 79 منفذة ومختبرة وتحققها ببوابتها؛ Phase 80 لم تبدأ وتشمل الحالة والتقرير النهائيين وبوابة الإصدار. الفجوات المعلنة في Phase 78 محمولة بلا إخفاء. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -13,8 +13,8 @@
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "verses": 6236,
    "quranMismatch": 0,
    "ktb": 279,
@@ -1201,9 +1201,9 @@
    {
     "id": "reachability",
     "label": "قابلية الوصول والواجهة",
-    "count": 64,
+    "count": 65,
     "pass": true,
-    "evidence": "تنقل 58 زرًا بمجموعات 2/9/6/4/7/30 وعروض 64 ومعرّفات 770 بتكرار 0 وطبقات بيانات 71 وأجنحة 78؛ سجل كسول لا يُجلب عند الرئيسية ولا يُحفظ مسبقًا وعرضه بـtextContent فقط"
+    "evidence": "تنقل 59 زرًا بمجموعات 2/10/6/4/7/30 وعروض 65 ومعرّفات 802 بتكرار 0 وطبقات بيانات 74 وأجنحة 79؛ سجل كسول لا يُجلب عند الرئيسية ولا يُحفظ مسبقًا وعرضه بـtextContent فقط"
    },
    {
     "id": "fixes",
@@ -1231,26 +1231,26 @@
    "pending": 2,
    "masterPhases": 81,
    "masterLines": 2359,
-   "reportLines": 18286,
-   "navButtons": 58,
+   "reportLines": 18378,
+   "navButtons": 59,
    "navGroups": 6,
    "groupCounts": [
     2,
-    9,
+    10,
     6,
     4,
     7,
     30
    ],
-   "views": 64,
-   "ids": 770,
+   "views": 65,
+   "ids": 802,
    "duplicateIds": 0,
-   "dataLayers": 71,
-   "suites": 78,
-   "runnerJobs": 80
+   "dataLayers": 74,
+   "suites": 79,
+   "runnerJobs": 81
   },
   "reachability": {
-   "views": 64,
+   "views": 65,
    "viewIds": [
     "rootView",
     "wordView",
@@ -1261,6 +1261,7 @@
     "sentenceView",
     "corpusView",
     "classicalView",
+    "literatureView",
     "verificationView",
     "nlpView",
     "syntaxView",
@@ -1317,8 +1318,8 @@
     "sourcesView",
     "methodologyView"
    ],
-   "navButtons": 58,
-   "dataLayers": 71
+   "navButtons": 59,
+   "dataLayers": 74
   },
   "limits": [
    "الدليل أقسام التقرير وملفات البوابة والقرارات المسجلة، لا حكم خارجي جديد",

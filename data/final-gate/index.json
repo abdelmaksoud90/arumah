@@ -3,7 +3,7 @@
   "phase": 80,
   "name": "Final Gate",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T23:56:42.495Z",
+  "builtAt": "2026-12-15T06:40:04.360Z",
   "finalStatus": "COMPLETE WITH DOCUMENTED LIMITATIONS",
   "statusReason": "كل مراحل الماستر 0–80 منفذة ومختبرة وموثقة ببواباتها، وبقيت قيود غير حرجة موثقة (فجوات Phase 78) والفحص البصري على هاتف صاحب العمل باقٍ بعد النشر والتحقق الحي",
   "declaration": "البوابة النهائية: الحالة النهائية والتقرير النهائي بالأرقام الحقيقية المقيسة من الطبقات المسجلة. لا اكتمال مطلق مدّعى؛ القيود والفجوات معلنة بلا إخفاء وبلا ملء مخترع. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.",
@@ -15,8 +15,8 @@
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "lemmas": 4284,
    "forms": 16629,
    "verses": 6236,
@@ -28,8 +28,8 @@
    "goldCovered": 14544,
    "wrong": 12,
    "override": 0,
-   "indexBytes": 1730335,
-   "gzipBytes": 362723
+   "indexBytes": 1797666,
+   "gzipBytes": 379285
   },
   "report": [
    {
@@ -42,7 +42,7 @@
      },
      {
       "label": "Architecture",
-      "value": "صفحة ثابتة واحدة 1730335 بايت، 64 عرضًا، 71 طبقة بيانات كسولة، بلا خادم ولا حسابات"
+      "value": "صفحة ثابتة واحدة 1797666 بايت، 65 عرضًا، 74 طبقة بيانات كسولة، بلا خادم ولا حسابات"
      },
      {
       "label": "Health",
@@ -56,11 +56,11 @@
     "lines": [
      {
       "label": "Roots",
-      "value": "9281"
+      "value": "9302"
      },
      {
       "label": "Words / records",
-      "value": "30194"
+      "value": "30215"
      },
      {
       "label": "Lemmas",
@@ -72,11 +72,11 @@
      },
      {
       "label": "Meanings (documented roots)",
-      "value": "9016"
+      "value": "9176"
      },
      {
       "label": "Senses",
-      "value": "9106"
+      "value": "9266"
      },
      {
       "label": "Patterns (attested)",
@@ -88,11 +88,11 @@
      },
      {
       "label": "Dictionary entries",
-      "value": "34799"
+      "value": "34884"
      },
      {
       "label": "Evidence",
-      "value": "82427"
+      "value": "85181"
      },
      {
       "label": "Relations (graph edges)",
@@ -142,7 +142,7 @@
      },
      {
       "label": "Final",
-      "value": "9281"
+      "value": "9302"
      },
      {
       "label": "Coverage percentage",
@@ -160,7 +160,7 @@
     "lines": [
      {
       "label": "Completeness (mean)",
-      "value": "47.52/100 معلن بلا تجميل"
+      "value": "47.66/100 معلن بلا تجميل"
      },
      {
       "label": "Accuracy (gold)",
@@ -168,7 +168,7 @@
      },
      {
       "label": "Data quality score",
-      "value": "89.48/100، انتهاكات حرجة 0"
+      "value": "89.52/100، انتهاكات حرجة 0"
      },
      {
       "label": "Provenance",
@@ -242,7 +242,7 @@
      },
      {
       "label": "Unknown exact phrase",
-      "value": "40/40"
+      "value": "38/38"
      }
     ]
    },
@@ -252,7 +252,7 @@
     "lines": [
      {
       "label": "Load time",
-      "value": "صفحة 1730335 بايت، gzip-9 362723 بايت؛ حفظ مسبق 3574949 بايت"
+      "value": "صفحة 1797666 بايت، gzip-9 379285 بايت؛ حفظ مسبق 3645071 بايت"
      },
      {
       "label": "Search latency",
@@ -260,7 +260,7 @@
      },
      {
       "label": "Database performance",
-      "value": "لا قاعدة خادمية؛ طبقات JSON كسولة، أكبر شريحة 3505131 بايت"
+      "value": "لا قاعدة خادمية؛ طبقات JSON كسولة، أكبر شريحة 3367407 بايت"
      }
     ]
    },
@@ -270,7 +270,7 @@
     "lines": [
      {
       "label": "Vulnerabilities",
-      "value": "أسرار 0 في 184 ملفًا ممسوحًا؛ مصارف XSS غير فارغة 0"
+      "value": "أسرار 0 في 189 ملفًا ممسوحًا؛ مصارف XSS غير فارغة 0"
      },
      {
       "label": "Status",
@@ -306,7 +306,7 @@
     "lines": [
      {
       "label": "Total tests",
-      "value": "78 جناحًا + المدقق + التغطية الرسمية = 80 مهمة"
+      "value": "79 جناحًا + المدقق + التغطية الرسمية = 81 مهمة"
      },
      {
       "label": "Passed",
@@ -336,11 +336,11 @@
      },
      {
       "label": "Strengths",
-      "value": "جذور 9281، أدلة 82427، تغطية 98.53%، شفافية فجوات معلنة"
+      "value": "جذور 9302، أدلة 85181، تغطية 98.53%، شفافية فجوات معلنة"
      },
      {
       "label": "Weaknesses",
-      "value": "معانٍ موثقة 9016 جذرًا فقط؛ حديث/شعر/نثر/نقش صفر صريح"
+      "value": "معانٍ موثقة 9176 جذرًا فقط؛ حديث/نقش صفر صريح وشعر/نثر مسجلان"
      },
      {
       "label": "Remaining gaps",
@@ -353,14 +353,14 @@
    {
     "id": "critical-tests",
     "label": "كل الاختبارات الحرجة ناجحة",
-    "count": 80,
+    "count": 81,
     "pass": true,
-    "evidence": "مشغّل موحّد 80 مهمة (أجنحة + مدقق + تغطية رسمية) أخضر بلا فشل ولا تذبذب"
+    "evidence": "مشغّل موحّد 81 مهمة (أجنحة + مدقق + تغطية رسمية) أخضر بلا فشل ولا تذبذب"
    },
    {
     "id": "data-integrity",
     "label": "سلامة البيانات",
-    "count": 30194,
+    "count": 30215,
     "pass": true,
     "evidence": "جذور 9,281 وسجلات 30,194 ومصحف حرفي 6,236/6,236 وك-ت-ب 279 وع-ل-م 728؛ س-أ-ل بلا مساس"
    },
@@ -369,7 +369,7 @@
     "label": "تغطية الجذور مقيسة",
     "count": 98.53,
     "pass": true,
-    "evidence": "قبل 9274، مضاف 8، موثق 10، متنازع 234، نهائي 9281، تغطية 98.53%"
+    "evidence": "قبل 9274، مضاف 8، موثق 10، متنازع 234، نهائي 9302، تغطية 98.53%"
    },
    {
     "id": "search-morphology",
@@ -446,25 +446,25 @@
    "reportLines": 61,
    "gaps": 24,
    "criticalDefects": 0,
-   "navButtons": 58,
+   "navButtons": 59,
    "navGroups": 6,
    "groupCounts": [
     2,
-    9,
+    10,
     6,
     4,
     7,
     30
    ],
-   "views": 64,
-   "ids": 770,
+   "views": 65,
+   "ids": 802,
    "duplicateIds": 0,
-   "dataLayers": 71,
-   "suites": 78,
-   "runnerJobs": 80
+   "dataLayers": 74,
+   "suites": 79,
+   "runnerJobs": 81
   },
   "reachability": {
-   "views": 64,
+   "views": 65,
    "viewIds": [
     "rootView",
     "wordView",
@@ -475,6 +475,7 @@
     "sentenceView",
     "corpusView",
     "classicalView",
+    "literatureView",
     "verificationView",
     "nlpView",
     "syntaxView",
@@ -531,8 +532,8 @@
     "sourcesView",
     "methodologyView"
    ],
-   "navButtons": 58,
-   "dataLayers": 71
+   "navButtons": 59,
+   "dataLayers": 74
   },
   "limits": [
    "الحالة COMPLETE WITH DOCUMENTED LIMITATIONS لا COMPLETE مطلقة — فجوات Phase 78 قائمة ومعلنة",

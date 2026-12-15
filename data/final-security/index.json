@@ -3,7 +3,7 @@
   "phase": 71,
   "name": "Final Security Check",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T23:56:45.709Z",
+  "builtAt": "2026-12-15T06:39:56.833Z",
   "declaration": "إعادة مسح الأمان كاملة على السطح الحالي بكل ما أضيف منذ Phase 57: أسرار ومصارف XSS وحقن وروابط وتخزين واستيراد مقيسة من الكود والملفات، وغير المنطبق والجزئي معلنان، ولا إصلاح إلا المثبت. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -13,8 +13,8 @@
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "verses": 6236,
    "quranMismatch": 0,
    "ktb": 279,
@@ -31,21 +31,21 @@
     "label": "الأسرار",
     "count": 0,
     "pass": true,
-    "evidence": "مسح 184 ملفًا منشورًا (صفحة وSW وREADME ووثائق وسكربتات) بأنماط مفاتيح معروفة: إصابات 0؛ كان المسح في Phase 57 على 167 ملفًا"
+    "evidence": "مسح 189 ملفًا منشورًا (صفحة وSW وREADME ووثائق وسكربتات) بأنماط مفاتيح معروفة: إصابات 0؛ كان المسح في Phase 57 على 172 ملفًا"
    },
    {
     "id": "xss-sinks",
     "label": "مصارف XSS",
     "count": 0,
     "pass": true,
-    "evidence": "innerHTML كتابات 121 كلها تفريغ وغير الفارغة 0؛ textContent ×308؛ eval/new Function/insertAdjacentHTML/outerHTML/معالجات مضمّنة/javascript:/iframes/سكربتات خارجية كلها صفر؛ document.write ×1 بمحتوى مهرَّب ×1"
+    "evidence": "innerHTML كتابات 124 كلها تفريغ وغير الفارغة 0؛ textContent ×327؛ eval/new Function/insertAdjacentHTML/outerHTML/معالجات مضمّنة/javascript:/iframes/سكربتات خارجية كلها صفر؛ document.write ×1 بمحتوى مهرَّب ×1"
    },
    {
     "id": "external-links",
     "label": "الروابط الخارجية",
-    "count": 2,
+    "count": 3,
     "pass": true,
-    "evidence": "target=_blank ×2 كلها rel=noopener (مقيسة 7)؛ روابط ديناميكية 15 منها محروسة البروتوكول 5 بحارس safeExternalHref والباقي blob تنزيل محلي أو مرساة داخلية؛ مضيفون خارجيون: http://schemas.openxmlformats.org، http://www.w3.org، https://arumah.vercel.app، https://huggingface.co"
+    "evidence": "target=_blank ×3 كلها rel=noopener (مقيسة 10)؛ روابط ديناميكية 19 منها محروسة البروتوكول 9 بحارس safeExternalHref والباقي blob تنزيل محلي أو مرساة داخلية؛ مضيفون خارجيون: http://schemas.openxmlformats.org، http://www.w3.org، https://arumah.vercel.app، https://huggingface.co"
    },
    {
     "id": "csv-formula",
@@ -64,9 +64,9 @@
    {
     "id": "storage",
     "label": "التخزين المحلي",
-    "count": 2,
+    "count": 6,
     "pass": true,
-    "evidence": "مفاتيح localStorage حرفية 2: arumah-analytics-v1، arumah-backup-rollback-v1 — كلها على جهاز المستخدم بلا خادم ولا حسابات"
+    "evidence": "مفاتيح localStorage حرفية 6: arumah-analytics-v1، arumah-backup-rollback-v1، arumah-conflict-notes، arumah-lang، arumah-owner، arumah-phone-check- — كلها على جهاز المستخدم بلا خادم ولا حسابات"
    },
    {
     "id": "prototype",
@@ -78,16 +78,16 @@
    {
     "id": "api-surface",
     "label": "سطح واجهة البيانات",
-    "count": 82,
+    "count": 90,
     "pass": true,
-    "evidence": "fetch ×82 لملفات JSON ثابتة محلية فقط؛ API ثابتة GET/HEAD بلا كتابة ولا مفاتيح ولا مصادقة مدعاة (Phase 58)"
+    "evidence": "fetch ×90 لملفات JSON ثابتة محلية فقط؛ API ثابتة GET/HEAD بلا كتابة ولا مفاتيح ولا مصادقة مدعاة (Phase 58)"
    },
    {
     "id": "new-surfaces",
     "label": "الأسطح الجديدة منذ Phase 57",
-    "count": 64,
+    "count": 65,
     "pass": true,
-    "evidence": "عروض 64 وأزرار تنقل 58 وطبقات بيانات 71 وأجنحة اختبار 78 — كلها داخل إعادة المسح، وعرض فحص الأمان نفسه textContent فقط وكسول"
+    "evidence": "عروض 65 وأزرار تنقل 59 وطبقات بيانات 74 وأجنحة اختبار 79 — كلها داخل إعادة المسح، وعرض فحص الأمان نفسه textContent فقط وكسول"
    },
    {
     "id": "not-applicable",
@@ -112,7 +112,7 @@
    }
   ],
   "sinks": {
-   "innerHTMLWrites": 121,
+   "innerHTMLWrites": 124,
    "innerHTMLNonEmptyWrites": 0,
    "insertAdjacentHTML": 0,
    "documentWrite": 1,
@@ -120,21 +120,21 @@
    "evalCalls": 0,
    "newFunction": 0,
    "outerHTMLWrites": 0,
-   "textContentUses": 308,
-   "createElementUses": 46,
+   "textContentUses": 327,
+   "createElementUses": 50,
    "objectAssign": 0,
    "postMessage": 0,
    "inlineEventHandlers": 0,
    "javascriptUrls": 0,
    "iframes": 0,
    "externalScripts": 0,
-   "fetchCalls": 82
+   "fetchCalls": 90
   },
   "links": {
-   "blankLinks": 2,
-   "blankNoopener": 7,
-   "dynamicHrefs": 15,
-   "guardedHrefs": 5,
+   "blankLinks": 3,
+   "blankNoopener": 10,
+   "dynamicHrefs": 19,
+   "guardedHrefs": 9,
    "externalHosts": [
     "http://schemas.openxmlformats.org",
     "http://www.w3.org",
@@ -145,7 +145,11 @@
   "storage": {
    "localStorageLiteralKeys": [
     "arumah-analytics-v1",
-    "arumah-backup-rollback-v1"
+    "arumah-backup-rollback-v1",
+    "arumah-conflict-notes",
+    "arumah-lang",
+    "arumah-owner",
+    "arumah-phone-check-"
    ],
    "fileInputs": 5,
    "jsonParse": 14,
@@ -156,16 +160,16 @@
    "passed": 12,
    "failed": 0,
    "secretHits": 0,
-   "scannedFiles": 184,
+   "scannedFiles": 189,
    "fixes": 0,
    "innerHTMLNonEmptyWrites": 0,
-   "suites": 78,
-   "runnerJobs": 80,
-   "phase57ScannedFiles": 167,
+   "suites": 79,
+   "runnerJobs": 81,
+   "phase57ScannedFiles": 172,
    "phase57SecretHits": 0
   },
   "reachability": {
-   "views": 64,
+   "views": 65,
    "viewIds": [
     "rootView",
     "wordView",
@@ -176,6 +180,7 @@
     "sentenceView",
     "corpusView",
     "classicalView",
+    "literatureView",
     "verificationView",
     "nlpView",
     "syntaxView",
@@ -232,8 +237,8 @@
     "sourcesView",
     "methodologyView"
    ],
-   "navButtons": 58,
-   "dataLayers": 71,
+   "navButtons": 59,
+   "dataLayers": 74,
    "layers": [
     "academic-export",
     "accessibility",
@@ -277,12 +282,15 @@
     "final-scientific",
     "final-security",
     "final-ux",
+    "grammar",
     "grounded-assistant",
     "human-review",
     "import",
     "knowledge-graph",
+    "lemma-candidates",
     "lexical",
     "lexicons",
+    "literature",
     "meanings",
     "missing-data",
     "mobile",
@@ -309,8 +317,8 @@
    ]
   },
   "local": {
-   "indexBytes": 1730335,
-   "indexSha256": "94f9322c89dfa458f249760c5f151a9355ecfa9202a1230021704eb08e37825a"
+   "indexBytes": 1797666,
+   "indexSha256": "079e5c360d3e807011403185887d80cedaba4e48349f79ef43e74b0caa46c715"
   },
   "limits": [
    "لا CSP مطبقة: السكربت والستايل مضمّنان؛ CSP صارمة تحتاج هيدر استضافة أو إعادة هيكلة — معلنة لا مخفية",

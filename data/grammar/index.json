@@ -1,0 +1,1192 @@
+{
+ "meta": {
+  "name": "GRAMMAR AND MORPHOLOGY",
+  "schemaVersion": 1,
+  "builtAt": "2026-12-15T01:48:47.027Z",
+  "declaration": "طبقة نحو وصرف تعليمية فوق بيانات أرومة: أنماط إعراب بأمثلة قرآنية حرفية موثقة المرجع، جداول تصريف مولدة بقاعدة لجذور مثبتة وموسومة توليدًا، وعمليات إعلال/إبدال/إدغام مربوطة بصيغ مثبتة في السجل المعجمي، وتلميحات جملة قاعدية لا تدعي إعرابًا سياقيًا حاسمًا.",
+  "method": "grammar-layer-v1: لا تغيير في نواة المحلل ولا في ذهبه؛ كل مثال قرآني متحقق حرفيًا من data/raw/quran-text-simple.json وبوجود العبارة مطبعة داخل الآية، وكل صيغة مثبتة موجودة في data/lexical/forms بجذرها، وخلايا التصريف مولدة وموسومة، والتلميحات النحوية إشارات أدوات لا وظائف محسومة.",
+  "totals": {
+   "irabPatterns": 21,
+   "conjugationTables": 9,
+   "conjugationCells": 171,
+   "phonologyProcesses": 12,
+   "sentenceHintDetectors": 12,
+   "attestedPatternCount": 41,
+   "literatureVerses": 211,
+   "literaturePassages": 216,
+   "goldCorrectDistinct": 14529,
+   "goldCoveredDistinct": 14544,
+   "goldCorrectPct": 99.9,
+   "analyzerCoveragePct": 98.53,
+   "wrongDistinct": 12,
+   "wrongTokens": 27
+  },
+  "limitations": [
+   "ليست هذه مدونة إعراب سياقية ولا شجرة تبعية؛ الوظيفة النحوية لكل كلمة في جملة المستخدم ما زالت تحتاج سياقًا ومصدر إعراب موثقًا.",
+   "جداول التصريف تعليمية مولدة بقاعدة لجذور مثبتة؛ لا تُحسب شواهد ولا تدخل عدّ الأدلة.",
+   "شرح الإعلال/الإبدال/الإدغام يبين الأصل الصرفي المشهور للصيغة المثبتة، ولا يدعي أن كل صيغة مشابهة تأخذ الحكم نفسه بلا فحص.",
+   "تلميحات محلل الجمل تنبه إلى الأداة وحكمها العام، وقد تخطئ إذا كانت الأداة مشتركة أو السياق مختلفًا؛ لذلك تظهر بوصفها تلميحًا لا إعرابًا نهائيًا."
+  ],
+  "sources": [
+   {
+    "id": "SRC-QURAN-TEXT-SIMPLE",
+    "role": "أمثلة الإعراب القرآنية الحرفية"
+   },
+   {
+    "id": "SRC-QURAN-CORPUS-DD",
+    "role": "الصيغ والجذور المثبتة في السجل المعجمي"
+   },
+   {
+    "id": "SRC-PROJECT-GRAMMAR",
+    "role": "قواعد النحو والصرف التعليمية في المشروع"
+   },
+   {
+    "id": "SRC-AR-WIKISOURCE-CC-BY-SA",
+    "role": "شواهد الشعر والنثر المرتبطة بالجذور"
+   }
+  ]
+ },
+ "pronouns": [
+  "أنا",
+  "نحن",
+  "أنتَ",
+  "أنتِ",
+  "أنتم",
+  "هو",
+  "هي",
+  "هم"
+ ],
+ "irabPatterns": [
+  {
+   "id": "nominal-sentence",
+   "title": "الجملة الاسمية: مبتدأ وخبر",
+   "rule": "يبدأ الكلام باسم مرفوع (مبتدأ) ويتم المعنى بخبر مرفوع أو شبه جملة في محل رفع.",
+   "example": {
+    "sourceType": "quran",
+    "ref": "1:2",
+    "phrase": "الحمد لله رب العالمين",
+    "text": "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",
+    "textSha256": "f0d8c0de8bacf529b3e51853fc3a90c2375068a557798c5032a2d1593431f95e",
+    "analysis": "«الحمد» مبتدأ مرفوع، و«لله» شبه جملة في محل رفع خبر، و«رب» بدل أو نعت مرفوع وهو مضاف، و«العالمين» مضاف إليه مجرور بالياء.",
+    "status": "verbatim-quran-text; grammatical analysis is project rule explanation"
+   },
+   "status": "project-grammar-rule-with-verbatim-example"
+  },
+  {
+   "id": "verbal-sentence",
+   "title": "الجملة الفعلية: فعل وفاعل ومفعول",
+   "rule": "الفعل يطلب فاعلًا مرفوعًا، فإن كان متعديًا نصب مفعولًا به.",
+   "example": {
+    "sourceType": "quran",
+    "ref": "29:44",
+    "phrase": "خلق الله السماوات والأرض بالحق",
+    "text": "خَلَقَ اللَّهُ السَّمَاوَاتِ وَالْأَرْضَ بِالْحَقِّ ۚ إِنَّ فِي ذَٰلِكَ لَآيَةً لِلْمُؤْمِنِينَ",
+    "textSha256": "767289fba4102b02382d0c8152d25f560236c538c92c9f6435cff47a77bde018",
+    "analysis": "«خلق» فعل ماضٍ، و«الله» فاعل مرفوع، و«السماوات» مفعول به منصوب بالكسرة لأنه جمع مؤنث سالم، و«الأرض» معطوف منصوب.",
+    "status": "verbatim-quran-text; grammatical analysis is project rule explanation"
+   },
+   "status": "project-grammar-rule-with-verbatim-example"
+  },
+  {
+   "id": "kana",
+   "title": "كان وأخواتها",
+   "rule": "تدخل على الجملة الاسمية فترفع الاسم وتنصب الخبر.",
+   "example": {
+    "sourceType": "quran",
+    "ref": "4:96",
+    "phrase": "وكان الله غفورا رحيما",
+    "text": "دَرَجَاتٍ مِنْهُ وَمَغْفِرَةً وَرَحْمَةً ۚ وَكَانَ اللَّهُ غَفُورًا رَحِيمًا",
+    "textSha256": "9220e0473d6f690a2209ac13bbae8cacbac6802a85f48bf1f502f2821d718214",
+    "analysis": "«الله» اسم كان مرفوع، و«غفورًا» خبر كان منصوب، و«رحيمًا» خبر ثانٍ أو نعت منصوب.",
+    "status": "verbatim-quran-text; grammatical analysis is project rule explanation"
+   },
+   "status": "project-grammar-rule-with-verbatim-example"
+  },
+  {
+   "id": "inna",
+   "title": "إن وأخواتها",
+   "rule": "تدخل على الجملة الاسمية فتنصب الاسم وترفع الخبر.",
+   "example": {
+    "sourceType": "quran",
+    "ref": "2:173",
+    "phrase": "إن الله غفور رحيم",
+    "text": "إِنَّمَا حَرَّمَ عَلَيْكُمُ الْمَيْتَةَ وَالدَّمَ وَلَحْمَ الْخِنْزِيرِ وَمَا أُهِلَّ بِهِ لِغَيْرِ اللَّهِ ۖ فَمَنِ اضْطُرَّ غَيْرَ بَاغٍ وَلَا عَادٍ فَلَا إِثْمَ عَلَيْهِ ۚ إِنَّ اللَّهَ غَفُورٌ رَحِيمٌ",
+    "textSha256": "0183d8b88fb0f3a7d1c5eba70f34831bbaac41c53a595436b0bc16b54e3c7dad",
+    "analysis": "«الله» اسم إن منصوب، و«غفور» خبر إن مرفوع، و«رحيم» خبر ثانٍ أو نعت مرفوع.",
+    "status": "verbatim-quran-text; grammatical analysis is project rule explanation"
+   },
+   "status": "project-grammar-rule-with-verbatim-example"
+  },
+  {
+   "id": "jar-idafa",
+   "title": "الجار والمجرور والإضافة",
+   "rule": "حرف الجر يجر الاسم بعده، والمضاف إليه مجرور دائمًا، ويُحذف تنوين المضاف ونون المثنى والجمع عند الإضافة.",
+   "example": {
+    "sourceType": "quran",
+    "ref": "1:1",
+    "phrase": "بسم الله الرحمن الرحيم",
+    "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
+    "textSha256": "43ffde22c1f7320e3683a8b883168d6bfdd1678779e4349cd9833ab80229734f",
+    "analysis": "الباء حرف جر، و«اسم» مجرور وهو مضاف، و«الله» مضاف إليه مجرور، و«الرحمن الرحيم» نعتان مجروران.",
+    "status": "verbatim-quran-text; grammatical analysis is project rule explanation"
+   },
+   "status": "project-grammar-rule-with-verbatim-example"
+  },
+  {
+   "id": "naat",
+   "title": "النعت",
+   "rule": "النعت يتبع المنعوت في الإعراب والتعريف والتنكير غالبًا، وفي العدد والجنس بحسب نوعه.",
+   "example": {
+    "sourceType": "quran",
+    "ref": "1:6",
+    "phrase": "اهدنا الصراط المستقيم",
+    "text": "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+    "textSha256": "968163245a327a0a15fa63bfe7c825f23562f0b1c409b03b2b9750f362b27fd0",
+    "analysis": "«الصراط» مفعول به ثانٍ منصوب، و«المستقيم» نعت منصوب يتبعه في التعريف والإفراد والتذكير.",
+    "status": "verbatim-quran-text; grammatical analysis is project rule explanation"
+   },
+   "status": "project-grammar-rule-with-verbatim-example"
+  },
+  {
+   "id": "hal",
+   "title": "الحال",
+   "rule": "اسم نكرة منصوب أو جملة في محل نصب يبين هيئة صاحبه وقت وقوع الفعل.",
+   "example": {
+    "sourceType": "quran",
+    "ref": "12:16",
+    "phrase": "وجاءوا أباهم عشاء يبكون",
+    "text": "وَجَاءُوا أَبَاهُمْ عِشَاءً يَبْكُونَ",
+    "textSha256": "0adc659e369a0e86576596b51f4915bb48a9180d9813f10ee27694c64a13abc9",
+    "analysis": "جملة «يبكون» في محل نصب حال من فاعل «جاءوا»، و«عشاء» ظرف زمان منصوب.",
+    "status": "verbatim-quran-text; grammatical analysis is project rule explanation"
+   },
+   "status": "project-grammar-rule-with-verbatim-example"
+  },
+  {
+   "id": "tamyiz",
+   "title": "التمييز",
+   "rule": "اسم نكرة منصوب يزيل إبهام ما قبله، ومنه تمييز النسبة بعد فعل أو صفة.",
+   "example": {
+    "sourceType": "quran",
+    "ref": "19:4",
+    "phrase": "واشتعل الرأس شيبا",
+    "text": "قَالَ رَبِّ إِنِّي وَهَنَ الْعَظْمُ مِنِّي وَاشْتَعَلَ الرَّأْسُ شَيْبًا وَلَمْ أَكُنْ بِدُعَائِكَ رَبِّ شَقِيًّا",
+    "textSha256": "d7350b0b8ad2961aca4ee91c4d02871cf75cf607315fbe40d81412eccc99f783",
+    "analysis": "«الرأس» فاعل مرفوع، و«شيبًا» تمييز منصوب بيّن جهة الاشتعال.",
+    "status": "verbatim-quran-text; grammatical analysis is project rule explanation"
+   },
+   "status": "project-grammar-rule-with-verbatim-example"
+  },
+  {
+   "id": "mafoul-mutlaq",
+   "title": "المفعول المطلق",
+   "rule": "مصدر منصوب من لفظ الفعل يؤكده أو يبين نوعه أو عدده.",
+   "example": {
+    "sourceType": "quran",
+    "ref": "4:164",
+    "phrase": "وكلم الله موسى تكليما",
+    "text": "وَرُسُلًا قَدْ قَصَصْنَاهُمْ عَلَيْكَ مِنْ قَبْلُ وَرُسُلًا لَمْ نَقْصُصْهُمْ عَلَيْكَ ۚ وَكَلَّمَ اللَّهُ مُوسَىٰ تَكْلِيمًا",
+    "textSha256": "238c3ccaaea2a377ab1642009281f90c46b514c71ba977db2b90f3f082d2f1d8",
+    "analysis": "«تكليمًا» مفعول مطلق منصوب مؤكد للفعل «كلّم».",
+    "status": "verbatim-quran-text; grammatical analysis is project rule explanation"
+   },
+   "status": "project-grammar-rule-with-verbatim-example"
+  },
+  {
+   "id": "mafoul-liajlih",
+   "title": "المفعول لأجله",
+   "rule": "مصدر قلبي منصوب يبين سبب وقوع الفعل ويشارك فاعله في الزمن غالبًا.",
+   "example": {
+    "sourceType": "quran",
+    "ref": "2:19",
+    "phrase": "يجعلون أصابعهم في آذانهم من الصواعق حذر الموت",
+    "text": "أَوْ كَصَيِّبٍ مِنَ السَّمَاءِ فِيهِ ظُلُمَاتٌ وَرَعْدٌ وَبَرْقٌ يَجْعَلُونَ أَصَابِعَهُمْ فِي آذَانِهِمْ مِنَ الصَّوَاعِقِ حَذَرَ الْمَوْتِ ۚ وَاللَّهُ مُحِيطٌ بِالْكَافِرِينَ",
+    "textSha256": "c390ceb3f7e37729023e1bf0f2e90dae7f327b8bed61ab8603b1215fa5c70dc8",
+    "analysis": "«حذر» مفعول لأجله منصوب وهو مضاف، و«الموت» مضاف إليه مجرور.",
+    "status": "verbatim-quran-text; grammatical analysis is project rule explanation"
+   },
+   "status": "project-grammar-rule-with-verbatim-example"
+  },
+  {
+   "id": "zarf",
+   "title": "الظرف / المفعول فيه",
+   "rule": "اسم منصوب يدل على زمان الفعل أو مكانه ويتضمن معنى «في».",
+   "example": {
+    "sourceType": "quran",
+    "ref": "17:1",
+    "phrase": "سبحان الذي أسرى بعبده ليلا",
+    "text": "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا مِنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى الَّذِي بَارَكْنَا حَوْلَهُ لِنُرِيَهُ مِنْ آيَاتِنَا ۚ إِنَّهُ هُوَ السَّمِيعُ الْبَصِيرُ",
+    "textSha256": "b52a61b374b1edf79db2a68f383c1e1ab3de71d4775aae3a00cde2c4f228d87e",
+    "analysis": "«ليلًا» ظرف زمان منصوب متعلق بـ«أسرى».",
+    "status": "verbatim-quran-text; grammatical analysis is project rule explanation"
+   },
+   "status": "project-grammar-rule-with-verbatim-example"
+  },
+  {
+   "id": "istithna",
+   "title": "الاستثناء بـ«إلا»",
+   "rule": "بعد كلام تام موجب يكون المستثنى منصوبًا وجوبًا في المشهور.",
+   "example": {
+    "sourceType": "quran",
+    "ref": "15:30",
+    "phrase": "فسجد الملائكة كلهم أجمعون",
+    "text": "فَسَجَدَ الْمَلَائِكَةُ كُلُّهُمْ أَجْمَعُونَ",
+    "textSha256": "f8a31c20c1c97a9a6c144ada0d0f583c145935f413dca12ee84bbec1b2c5b63e",
+    "analysis": "هذا الشاهد لتمام الكلام قبل الاستثناء في الآية التالية؛ انظر نمط التوكيد.",
+    "status": "verbatim-quran-text; grammatical analysis is project rule explanation"
+   },
+   "status": "project-grammar-rule-with-verbatim-example"
+  },
+  {
+   "id": "istithna-illa",
+   "title": "المستثنى بعد «إلا»",
+   "rule": "إذا كان الكلام تامًا موجبًا نُصب المستثنى بعد إلا.",
+   "example": {
+    "sourceType": "quran",
+    "ref": "15:31",
+    "phrase": "إلا إبليس أبى أن يكون مع الساجدين",
+    "text": "إِلَّا إِبْلِيسَ أَبَىٰ أَنْ يَكُونَ مَعَ السَّاجِدِينَ",
+    "textSha256": "1d14961cf5933b82edaf99e1b4158790607c58a06b9e4521ef2fe6aac40fb559",
+    "analysis": "«إبليس» مستثنى منصوب بعد «إلا» في سياق الآيتين 30–31.",
+    "status": "verbatim-quran-text; grammatical analysis is project rule explanation"
+   },
+   "status": "project-grammar-rule-with-verbatim-example"
+  },
+  {
+   "id": "nida",
+   "title": "النداء",
+   "rule": "المنادى المفرد العلم أو النكرة المقصودة يُبنى على ما يرفع به في محل نصب، والمضاف والشبيه بالمضاف منصوبان.",
+   "example": {
+    "sourceType": "quran",
+    "ref": "2:21",
+    "phrase": "يا أيها الناس اعبدوا ربكم",
+    "text": "يَا أَيُّهَا النَّاسُ اعْبُدُوا رَبَّكُمُ الَّذِي خَلَقَكُمْ وَالَّذِينَ مِنْ قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ",
+    "textSha256": "f335f575868ccc3c57b7073854acac5b759177f17326e0bd751f382c3df546ac",
+    "analysis": "«أي» منادى مبني على الضم في محل نصب، و«ها» للتنبيه، و«الناس» بدل أو نعت مرفوع.",
+    "status": "verbatim-quran-text; grammatical analysis is project rule explanation"
+   },
+   "status": "project-grammar-rule-with-verbatim-example"
+  },
+  {
+   "id": "la-nafiya-liljins",
+   "title": "لا النافية للجنس",
+   "rule": "تعمل عمل إن بشروطها: تنصب الاسم وترفع الخبر وتنفي جنس اسمها كله.",
+   "example": {
+    "sourceType": "quran",
+    "ref": "37:35",
+    "phrase": "لا إله إلا الله",
+    "text": "إِنَّهُمْ كَانُوا إِذَا قِيلَ لَهُمْ لَا إِلَٰهَ إِلَّا اللَّهُ يَسْتَكْبِرُونَ",
+    "textSha256": "4ee21b06a574a7cda879f45f3132e8519552cdc881a5a3bc9e5c49f46cace1a8",
+    "analysis": "«إله» اسم لا مبني على الفتح في محل نصب، وخبرها محذوف تقديره «موجود/حق» بحسب التقدير المشهور.",
+    "status": "verbatim-quran-text; grammatical analysis is project rule explanation"
+   },
+   "status": "project-grammar-rule-with-verbatim-example"
+  },
+  {
+   "id": "ma-hijaziya",
+   "title": "ما الحجازية",
+   "rule": "تعمل عمل ليس عند الحجازيين بشروطها فترفع الاسم وتنصب الخبر.",
+   "example": {
+    "sourceType": "quran",
+    "ref": "12:31",
+    "phrase": "ما هذا بشرا",
+    "text": "فَلَمَّا سَمِعَتْ بِمَكْرِهِنَّ أَرْسَلَتْ إِلَيْهِنَّ وَأَعْتَدَتْ لَهُنَّ مُتَّكَأً وَآتَتْ كُلَّ وَاحِدَةٍ مِنْهُنَّ سِكِّينًا وَقَالَتِ اخْرُجْ عَلَيْهِنَّ ۖ فَلَمَّا رَأَيْنَهُ أَكْبَرْنَهُ وَقَطَّعْنَ أَيْدِيَهُنَّ وَقُلْنَ حَاشَ لِلَّهِ مَا هَٰذَا بَشَرًا إِنْ هَٰذَا إِلَّا مَلَكٌ كَرِيمٌ",
+    "textSha256": "8abb1f088d4d1cb31a6d3fe0e027bf56c6273fd27b5cb9c9244691d948e247e9",
+    "analysis": "«هذا» اسم ما في محل رفع، و«بشرًا» خبر ما منصوب.",
+    "status": "verbatim-quran-text; grammatical analysis is project rule explanation"
+   },
+   "status": "project-grammar-rule-with-verbatim-example"
+  },
+  {
+   "id": "lam-jazm",
+   "title": "لم: نفي وجزم وقلب",
+   "rule": "«لم» حرف نفي وجزم وقلب، يجزم المضارع ويقلب زمنه إلى الماضي.",
+   "example": {
+    "sourceType": "quran",
+    "ref": "112:3",
+    "phrase": "لم يلد ولم يولد",
+    "text": "لَمْ يَلِدْ وَلَمْ يُولَدْ",
+    "textSha256": "fe38e7c9006a6b6032988cba2fbf80978274b83513edc6338bd33cdf8cda5e30",
+    "analysis": "«يلد» و«يولد» مضارعان مجزومان بعد «لم»، وعلامة الجزم السكون.",
+    "status": "verbatim-quran-text; grammatical analysis is project rule explanation"
+   },
+   "status": "project-grammar-rule-with-verbatim-example"
+  },
+  {
+   "id": "lan-nasb",
+   "title": "لن: نفي ونصب واستقبال",
+   "rule": "«لن» تنصب المضارع وتنفي وقوعه في المستقبل.",
+   "example": {
+    "sourceType": "quran",
+    "ref": "3:92",
+    "phrase": "لن تنالوا البر حتى تنفقوا",
+    "text": "لَنْ تَنَالُوا الْبِرَّ حَتَّىٰ تُنْفِقُوا مِمَّا تُحِبُّونَ ۚ وَمَا تُنْفِقُوا مِنْ شَيْءٍ فَإِنَّ اللَّهَ بِهِ عَلِيمٌ",
+    "textSha256": "6174c089ef33a62e4dd1717bbfad81adb415c4197b1ce64af6b9c9fd38baca99",
+    "analysis": "«تنالوا» مضارع منصوب بلن وعلامة نصبه حذف النون، و«تنفقوا» منصوب بأن مضمرة بعد حتى.",
+    "status": "verbatim-quran-text; grammatical analysis is project rule explanation"
+   },
+   "status": "project-grammar-rule-with-verbatim-example"
+  },
+  {
+   "id": "shart",
+   "title": "الشرط الجازم",
+   "rule": "أداة الشرط الجازمة تجزم فعل الشرط وجوابه إذا كانا مضارعين.",
+   "example": {
+    "sourceType": "quran",
+    "ref": "47:7",
+    "phrase": "إن تنصروا الله ينصركم",
+    "text": "يَا أَيُّهَا الَّذِينَ آمَنُوا إِنْ تَنْصُرُوا اللَّهَ يَنْصُرْكُمْ وَيُثَبِّتْ أَقْدَامَكُمْ",
+    "textSha256": "36bccc63efeffcc4a703e0d5ec71eaa08453d84d09ce09675e9e16bccaab24e0",
+    "analysis": "«تنصروا» فعل الشرط مجزوم بحذف النون، و«ينصركم» جواب الشرط مجزوم بالسكون.",
+    "status": "verbatim-quran-text; grammatical analysis is project rule explanation"
+   },
+   "status": "project-grammar-rule-with-verbatim-example"
+  },
+  {
+   "id": "badal",
+   "title": "البدل",
+   "rule": "البدل تابع يتبع المبدل منه في الإعراب ويقصد بالحكم غالبًا.",
+   "example": {
+    "sourceType": "quran",
+    "ref": "1:7",
+    "phrase": "صراط الذين أنعمت عليهم",
+    "text": "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",
+    "textSha256": "08e9381cc33d5d88bc4ab562e3e2e6598814594157a0f45bfdc0464ef8f78ee3",
+    "analysis": "«صراط» بدل من «الصراط» في الآية السابقة منصوب، وهو مضاف و«الذين» مضاف إليه في محل جر.",
+    "status": "verbatim-quran-text; grammatical analysis is project rule explanation"
+   },
+   "status": "project-grammar-rule-with-verbatim-example"
+  },
+  {
+   "id": "tawkid",
+   "title": "التوكيد المعنوي",
+   "rule": "ألفاظ مثل كل/جميع/نفس/عين تتبع المؤكد وتزيل احتمال المجاز أو عدم الشمول.",
+   "example": {
+    "sourceType": "quran",
+    "ref": "15:30",
+    "phrase": "فسجد الملائكة كلهم أجمعون",
+    "text": "فَسَجَدَ الْمَلَائِكَةُ كُلُّهُمْ أَجْمَعُونَ",
+    "textSha256": "f8a31c20c1c97a9a6c144ada0d0f583c145935f413dca12ee84bbec1b2c5b63e",
+    "analysis": "«كلهم» توكيد معنوي مرفوع للملائكة، و«أجمعون» توكيد ثانٍ مرفوع بالواو.",
+    "status": "verbatim-quran-text; grammatical analysis is project rule explanation"
+   },
+   "status": "project-grammar-rule-with-verbatim-example"
+  }
+ ],
+ "paradigms": [
+  {
+   "id": "sound-kataba",
+   "class": "سالم",
+   "root": "ك-ت-ب",
+   "lemma": "كتب",
+   "presentLemma": "يكتب",
+   "note": "لا حرف علة ولا همزة ولا تضعيف في الأصول، فتبقى الحروف ظاهرة في التصريف.",
+   "past": [
+    "كتبتُ",
+    "كتبنا",
+    "كتبتَ",
+    "كتبتِ",
+    "كتبتم",
+    "كتب",
+    "كتبت",
+    "كتبوا"
+   ],
+   "present": [
+    "أكتب",
+    "نكتب",
+    "تكتب",
+    "تكتبين",
+    "تكتبون",
+    "يكتب",
+    "تكتب",
+    "يكتبون"
+   ],
+   "imperative": [
+    "اكتب",
+    "اكتبي",
+    "اكتبوا"
+   ],
+   "attested": [
+    {
+     "form": "كَتَبْنَا",
+     "normalizedForm": "كتبنا",
+     "root": "ك-ت-ب",
+     "pattern": "فعل",
+     "frequency": 3,
+     "firstVerse": "4:66",
+     "status": "attested-in-recorded-lexical-data"
+    },
+    {
+     "form": "يَكْتُبَ",
+     "normalizedForm": "يكتب",
+     "root": "ك-ت-ب",
+     "pattern": "فعل",
+     "frequency": 2,
+     "firstVerse": "2:282",
+     "status": "attested-in-recorded-lexical-data"
+    }
+   ],
+   "status": "rule-generated-teaching-paradigm-for-attested-root",
+   "warning": "خلايا الجدول مولدة بقاعدة تصريف للتعليم، وليست كل خلية شاهدًا منقولًا؛ الصيغ المثبتة من البيانات مذكورة وحدها في attested."
+  },
+  {
+   "id": "hollow-waw-qala",
+   "class": "أجوف واوي",
+   "root": "ق-و-ل",
+   "lemma": "قال",
+   "presentLemma": "يقول",
+   "note": "عين الفعل واو: قُلتُ في الماضي مع ضمير متحرك، وقال/يقول بقلب الواو ألفًا أو ظهورها بحسب الحركة.",
+   "past": [
+    "قلتُ",
+    "قلنا",
+    "قلتَ",
+    "قلتِ",
+    "قلتم",
+    "قال",
+    "قالت",
+    "قالوا"
+   ],
+   "present": [
+    "أقول",
+    "نقول",
+    "تقول",
+    "تقولين",
+    "تقولون",
+    "يقول",
+    "تقول",
+    "يقولون"
+   ],
+   "imperative": [
+    "قل",
+    "قولي",
+    "قولوا"
+   ],
+   "attested": [
+    {
+     "form": "قَالَ",
+     "normalizedForm": "قال",
+     "root": "ق-و-ل",
+     "pattern": "فعل",
+     "frequency": 416,
+     "firstVerse": "2:30",
+     "status": "attested-in-recorded-lexical-data"
+    },
+    {
+     "form": "يَقُولُ",
+     "normalizedForm": "يقول",
+     "root": "ق-و-ل",
+     "pattern": "فعل",
+     "frequency": 39,
+     "firstVerse": "2:8",
+     "status": "attested-in-recorded-lexical-data"
+    },
+    {
+     "form": "قُلْ",
+     "normalizedForm": "قل",
+     "root": "ق-و-ل",
+     "pattern": "فعل",
+     "frequency": 294,
+     "firstVerse": "2:80",
+     "status": "attested-in-recorded-lexical-data"
+    }
+   ],
+   "status": "rule-generated-teaching-paradigm-for-attested-root",
+   "warning": "خلايا الجدول مولدة بقاعدة تصريف للتعليم، وليست كل خلية شاهدًا منقولًا؛ الصيغ المثبتة من البيانات مذكورة وحدها في attested."
+  },
+  {
+   "id": "hollow-ya-baa",
+   "class": "أجوف يائي",
+   "root": "ب-ي-ع",
+   "lemma": "باع",
+   "presentLemma": "يبيع",
+   "note": "عين الفعل ياء: بِعتُ بكسر الفاء في الماضي، وباع/يبيع بقلب الياء ألفًا في الماضي وظهورها في المضارع.",
+   "past": [
+    "بعتُ",
+    "بعنا",
+    "بعتَ",
+    "بعتِ",
+    "بعتم",
+    "باع",
+    "باعت",
+    "باعوا"
+   ],
+   "present": [
+    "أبيع",
+    "نبيع",
+    "تبيع",
+    "تبيعين",
+    "تبيعون",
+    "يبيع",
+    "تبيع",
+    "يبيعون"
+   ],
+   "imperative": [
+    "بع",
+    "بيعي",
+    "بيعوا"
+   ],
+   "attested": [
+    {
+     "form": "الْبَيْعُ",
+     "normalizedForm": "البيع",
+     "root": "ب-ي-ع",
+     "pattern": "فعل",
+     "frequency": 3,
+     "firstVerse": "2:275",
+     "status": "attested-in-recorded-lexical-data"
+    },
+    {
+     "form": "بَايَعْتُمْ",
+     "normalizedForm": "بايعتم",
+     "root": "ب-ي-ع",
+     "pattern": "فاعل",
+     "frequency": 1,
+     "firstVerse": "9:111",
+     "status": "attested-in-recorded-lexical-data"
+    }
+   ],
+   "status": "rule-generated-teaching-paradigm-for-attested-root",
+   "warning": "خلايا الجدول مولدة بقاعدة تصريف للتعليم، وليست كل خلية شاهدًا منقولًا؛ الصيغ المثبتة من البيانات مذكورة وحدها في attested."
+  },
+  {
+   "id": "defective-waw-daa",
+   "class": "ناقص واوي",
+   "root": "د-ع-و",
+   "lemma": "دعا",
+   "presentLemma": "يدعو",
+   "note": "لام الفعل واو: دعوتُ/يدعو، وتُحذف الواو في الأمر للمفرد المذكر: ادعُ.",
+   "past": [
+    "دعوتُ",
+    "دعونا",
+    "دعوتَ",
+    "دعوتِ",
+    "دعوتم",
+    "دعا",
+    "دعت",
+    "دعوا"
+   ],
+   "present": [
+    "أدعو",
+    "ندعو",
+    "تدعو",
+    "تدعين",
+    "تدعون",
+    "يدعو",
+    "تدعو",
+    "يدعون"
+   ],
+   "imperative": [
+    "ادعُ",
+    "ادعي",
+    "ادعوا"
+   ],
+   "attested": [
+    {
+     "form": "دَعَا",
+     "normalizedForm": "دعا",
+     "root": "د-ع-و",
+     "pattern": "فعل",
+     "frequency": 4,
+     "firstVerse": "3:38",
+     "status": "attested-in-recorded-lexical-data"
+    },
+    {
+     "form": "ادْعُ",
+     "normalizedForm": "ادع",
+     "root": "د-ع-و",
+     "pattern": "فعل",
+     "frequency": 6,
+     "firstVerse": "2:68",
+     "status": "attested-in-recorded-lexical-data"
+    }
+   ],
+   "status": "rule-generated-teaching-paradigm-for-attested-root",
+   "warning": "خلايا الجدول مولدة بقاعدة تصريف للتعليم، وليست كل خلية شاهدًا منقولًا؛ الصيغ المثبتة من البيانات مذكورة وحدها في attested."
+  },
+  {
+   "id": "defective-ya-rama",
+   "class": "ناقص يائي",
+   "root": "ر-م-ي",
+   "lemma": "رمى",
+   "presentLemma": "يرمي",
+   "note": "لام الفعل ياء: رميتُ/يرمي، وتُحذف الياء في الأمر للمفرد المذكر: ارمِ.",
+   "past": [
+    "رميتُ",
+    "رمينا",
+    "رميتَ",
+    "رميتِ",
+    "رميتم",
+    "رمى",
+    "رمت",
+    "رموا"
+   ],
+   "present": [
+    "أرمي",
+    "نرمي",
+    "ترمي",
+    "ترمين",
+    "ترمون",
+    "يرمي",
+    "ترمي",
+    "يرمون"
+   ],
+   "imperative": [
+    "ارمِ",
+    "ارمي",
+    "ارموا"
+   ],
+   "attested": [
+    {
+     "form": "رَمَىٰ",
+     "normalizedForm": "رمي",
+     "root": "ر-م-ي",
+     "pattern": null,
+     "frequency": 1,
+     "firstVerse": "8:17",
+     "status": "attested-in-recorded-lexical-data"
+    },
+    {
+     "form": "تَرْمِي",
+     "normalizedForm": "ترمي",
+     "root": "ر-م-ي",
+     "pattern": null,
+     "frequency": 1,
+     "firstVerse": "77:32",
+     "status": "attested-in-recorded-lexical-data"
+    },
+    {
+     "form": "يَرْمِ",
+     "normalizedForm": "يرم",
+     "root": "ر-م-ي",
+     "pattern": null,
+     "frequency": 1,
+     "firstVerse": "4:112",
+     "status": "attested-in-recorded-lexical-data"
+    }
+   ],
+   "status": "rule-generated-teaching-paradigm-for-attested-root",
+   "warning": "خلايا الجدول مولدة بقاعدة تصريف للتعليم، وليست كل خلية شاهدًا منقولًا؛ الصيغ المثبتة من البيانات مذكورة وحدها في attested."
+  },
+  {
+   "id": "assimilated-waw-waada",
+   "class": "مثال واوي",
+   "root": "و-ع-د",
+   "lemma": "وعد",
+   "presentLemma": "يعد",
+   "note": "فاء الفعل واو تظهر في الماضي وتُحذف في المضارع والأمر في هذا الباب: وعد/يعد/عِد.",
+   "past": [
+    "وعدتُ",
+    "وعدنا",
+    "وعدتَ",
+    "وعدتِ",
+    "وعدتم",
+    "وعد",
+    "وعدت",
+    "وعدوا"
+   ],
+   "present": [
+    "أعد",
+    "نعد",
+    "تعد",
+    "تعدين",
+    "تعدون",
+    "يعد",
+    "تعد",
+    "يعدون"
+   ],
+   "imperative": [
+    "عِد",
+    "عدي",
+    "عدوا"
+   ],
+   "attested": [
+    {
+     "form": "وَعَدَ",
+     "normalizedForm": "وعد",
+     "root": "و-ع-د",
+     "pattern": "فعل",
+     "frequency": 38,
+     "firstVerse": "4:95",
+     "status": "attested-in-recorded-lexical-data"
+    },
+    {
+     "form": "يَعِدُكُمُ",
+     "normalizedForm": "يعدكم",
+     "root": "و-ع-د",
+     "pattern": "فعل",
+     "frequency": 5,
+     "firstVerse": "2:268",
+     "status": "attested-in-recorded-lexical-data"
+    }
+   ],
+   "status": "rule-generated-teaching-paradigm-for-attested-root",
+   "warning": "خلايا الجدول مولدة بقاعدة تصريف للتعليم، وليست كل خلية شاهدًا منقولًا؛ الصيغ المثبتة من البيانات مذكورة وحدها في attested."
+  },
+  {
+   "id": "hamzated-initial-akala",
+   "class": "مهموز الفاء",
+   "root": "أ-ك-ل",
+   "lemma": "أكل",
+   "presentLemma": "يأكل",
+   "note": "الهمزة أصلية في أول الجذر؛ آكل من اجتماع همزتين، والأمر المشهور كُل بحذف الهمزة تخفيفًا.",
+   "past": [
+    "أكلتُ",
+    "أكلنا",
+    "أكلتَ",
+    "أكلتِ",
+    "أكلتم",
+    "أكل",
+    "أكلت",
+    "أكلوا"
+   ],
+   "present": [
+    "آكل",
+    "نأكل",
+    "تأكل",
+    "تأكلين",
+    "تأكلون",
+    "يأكل",
+    "تأكل",
+    "يأكلون"
+   ],
+   "imperative": [
+    "كل",
+    "كلي",
+    "كلوا"
+   ],
+   "attested": [
+    {
+     "form": "أَكَلَ",
+     "normalizedForm": "اكل",
+     "root": "أ-ك-ل",
+     "pattern": null,
+     "frequency": 2,
+     "firstVerse": "5:3",
+     "status": "attested-in-recorded-lexical-data"
+    },
+    {
+     "form": "يَأْكُلُ",
+     "normalizedForm": "ياكل",
+     "root": "أ-ك-ل",
+     "pattern": null,
+     "frequency": 5,
+     "firstVerse": "10:24",
+     "status": "attested-in-recorded-lexical-data"
+    },
+    {
+     "form": "كُلُوا",
+     "normalizedForm": "كلوا",
+     "root": "أ-ك-ل",
+     "pattern": null,
+     "frequency": 15,
+     "firstVerse": "2:57",
+     "status": "attested-in-recorded-lexical-data"
+    }
+   ],
+   "status": "rule-generated-teaching-paradigm-for-attested-root",
+   "warning": "خلايا الجدول مولدة بقاعدة تصريف للتعليم، وليست كل خلية شاهدًا منقولًا؛ الصيغ المثبتة من البيانات مذكورة وحدها في attested."
+  },
+  {
+   "id": "hamzated-final-qaraa",
+   "class": "مهموز اللام",
+   "root": "ق-ر-أ",
+   "lemma": "قرأ",
+   "presentLemma": "يقرأ",
+   "note": "الهمزة أصلية في آخر الجذر، وكرسيها يتغير بحسب الحركة دون أن تصير حرف علة.",
+   "past": [
+    "قرأتُ",
+    "قرأنا",
+    "قرأتَ",
+    "قرأتِ",
+    "قرأتم",
+    "قرأ",
+    "قرأت",
+    "قرأوا"
+   ],
+   "present": [
+    "أقرأ",
+    "نقرأ",
+    "تقرأ",
+    "تقرأين",
+    "تقرأون",
+    "يقرأ",
+    "تقرأ",
+    "يقرأون"
+   ],
+   "imperative": [
+    "اقرأ",
+    "اقرئي",
+    "اقرأوا"
+   ],
+   "attested": [
+    {
+     "form": "اقْرَأْ",
+     "normalizedForm": "اقرا",
+     "root": "ق-ر-أ",
+     "pattern": null,
+     "frequency": 3,
+     "firstVerse": "17:14",
+     "status": "attested-in-recorded-lexical-data"
+    },
+    {
+     "form": "قَرَأْتَ",
+     "normalizedForm": "قرات",
+     "root": "ق-ر-أ",
+     "pattern": null,
+     "frequency": 2,
+     "firstVerse": "16:98",
+     "status": "attested-in-recorded-lexical-data"
+    }
+   ],
+   "status": "rule-generated-teaching-paradigm-for-attested-root",
+   "warning": "خلايا الجدول مولدة بقاعدة تصريف للتعليم، وليست كل خلية شاهدًا منقولًا؛ الصيغ المثبتة من البيانات مذكورة وحدها في attested."
+  },
+  {
+   "id": "geminate-madda",
+   "class": "مضعف",
+   "root": "م-د-د",
+   "lemma": "مدّ",
+   "presentLemma": "يمدّ",
+   "note": "العين واللام متماثلتان: يظهر الإدغام في مدّ/يمدّ، ويفك عند اتصال ضمير رفع متحرك: مددتُ.",
+   "past": [
+    "مددتُ",
+    "مددنا",
+    "مددتَ",
+    "مددتِ",
+    "مددتم",
+    "مدّ",
+    "مدّت",
+    "مدّوا"
+   ],
+   "present": [
+    "أمدّ",
+    "نمدّ",
+    "تمدّ",
+    "تمدّين",
+    "تمدّون",
+    "يمدّ",
+    "تمدّ",
+    "يمدّون"
+   ],
+   "imperative": [
+    "مدّ / امدد",
+    "مدّي",
+    "مدّوا"
+   ],
+   "attested": [
+    {
+     "form": "مَدَّ",
+     "normalizedForm": "مد",
+     "root": "م-د-د",
+     "pattern": "فعل",
+     "frequency": 2,
+     "firstVerse": "13:3",
+     "status": "attested-in-recorded-lexical-data"
+    },
+    {
+     "form": "مَدًّا",
+     "normalizedForm": "مدا",
+     "root": "م-د-د",
+     "pattern": "فعل",
+     "frequency": 2,
+     "firstVerse": "19:75",
+     "status": "attested-in-recorded-lexical-data"
+    }
+   ],
+   "status": "rule-generated-teaching-paradigm-for-attested-root",
+   "warning": "خلايا الجدول مولدة بقاعدة تصريف للتعليم، وليست كل خلية شاهدًا منقولًا؛ الصيغ المثبتة من البيانات مذكورة وحدها في attested."
+  }
+ ],
+ "processes": [
+  {
+   "id": "ilal-qalb-qala",
+   "type": "إعلال بالقلب",
+   "form": "قال",
+   "root": "ق-و-ل",
+   "explanation": "أصلها قَوَلَ؛ تحركت الواو وانفتح ما قبلها فقُلبت ألفًا.",
+   "attested": {
+    "form": "قَالَ",
+    "normalizedForm": "قال",
+    "root": "ق-و-ل",
+    "pattern": "فعل",
+    "frequency": 416,
+    "firstVerse": "2:30",
+    "status": "attested-in-recorded-lexical-data"
+   },
+   "status": "project-rule-explanation-tied-to-attested-form"
+  },
+  {
+   "id": "ilal-qalb-baa",
+   "type": "إعلال بالقلب",
+   "form": "باع",
+   "root": "ب-ي-ع",
+   "explanation": "أصلها بَيَعَ؛ تحركت الياء وانفتح ما قبلها فقُلبت ألفًا، ويشهد للجذر «البيع/بايعتم» في البيانات.",
+   "attested": {
+    "form": "الْبَيْعُ",
+    "normalizedForm": "البيع",
+    "root": "ب-ي-ع",
+    "pattern": "فعل",
+    "frequency": 3,
+    "firstVerse": "2:275",
+    "status": "attested-in-recorded-lexical-data"
+   },
+   "status": "project-rule-explanation-tied-to-attested-form"
+  },
+  {
+   "id": "ilal-qalb-daa",
+   "type": "إعلال بالقلب",
+   "form": "دعا",
+   "root": "د-ع-و",
+   "explanation": "أصلها دَعَوَ؛ قُلبت الواو ألفًا لتحركها وانفتاح ما قبلها.",
+   "attested": {
+    "form": "دَعَا",
+    "normalizedForm": "دعا",
+    "root": "د-ع-و",
+    "pattern": "فعل",
+    "frequency": 4,
+    "firstVerse": "3:38",
+    "status": "attested-in-recorded-lexical-data"
+   },
+   "status": "project-rule-explanation-tied-to-attested-form"
+  },
+  {
+   "id": "ilal-qalb-rama",
+   "type": "إعلال بالقلب",
+   "form": "رمى",
+   "root": "ر-م-ي",
+   "explanation": "أصلها رَمَيَ؛ قُلبت الياء ألفًا ورُسمت ألفًا مقصورة.",
+   "attested": {
+    "form": "رَمَىٰ",
+    "normalizedForm": "رمي",
+    "root": "ر-م-ي",
+    "pattern": null,
+    "frequency": 1,
+    "firstVerse": "8:17",
+    "status": "attested-in-recorded-lexical-data"
+   },
+   "status": "project-rule-explanation-tied-to-attested-form"
+  },
+  {
+   "id": "ilal-hadhf-qul",
+   "type": "إعلال بالحذف",
+   "form": "قل",
+   "root": "ق-و-ل",
+   "explanation": "أمر من قال/يقول؛ حُذفت الواو لالتقاء الساكنين في صورة الأمر للمفرد المذكر.",
+   "attested": {
+    "form": "قُلْ",
+    "normalizedForm": "قل",
+    "root": "ق-و-ل",
+    "pattern": "فعل",
+    "frequency": 294,
+    "firstVerse": "2:80",
+    "status": "attested-in-recorded-lexical-data"
+   },
+   "status": "project-rule-explanation-tied-to-attested-form"
+  },
+  {
+   "id": "ilal-hadhf-yaid",
+   "type": "إعلال بالحذف",
+   "form": "يعدكم",
+   "root": "و-ع-د",
+   "explanation": "المثال واوي؛ حُذفت فاء الواو في المضارع: وَعَدَ ← يَعِدُ.",
+   "attested": {
+    "form": "يَعِدُكُمُ",
+    "normalizedForm": "يعدكم",
+    "root": "و-ع-د",
+    "pattern": "فعل",
+    "frequency": 5,
+    "firstVerse": "2:268",
+    "status": "attested-in-recorded-lexical-data"
+   },
+   "status": "project-rule-explanation-tied-to-attested-form"
+  },
+  {
+   "id": "ilal-naql-yaqul",
+   "type": "إعلال بالنقل",
+   "form": "يقول",
+   "root": "ق-و-ل",
+   "explanation": "أصله يَقْوُلُ؛ نُقلت حركة الواو إلى القاف الساكنة قبلها فصار يقول.",
+   "attested": {
+    "form": "يَقُولُ",
+    "normalizedForm": "يقول",
+    "root": "ق-و-ل",
+    "pattern": "فعل",
+    "frequency": 39,
+    "firstVerse": "2:8",
+    "status": "attested-in-recorded-lexical-data"
+   },
+   "status": "project-rule-explanation-tied-to-attested-form"
+  },
+  {
+   "id": "ibdal-istafa",
+   "type": "إبدال تاء الافتعال طاءً",
+   "form": "اصطفى",
+   "root": "ص-ف-و",
+   "explanation": "أصلها اصتفى على افتعل من صفو؛ أُبدلت تاء الافتعال طاءً بعد الصاد.",
+   "attested": {
+    "form": "اصْطَفَىٰ",
+    "normalizedForm": "اصطفي",
+    "root": "ص-ف-و",
+    "pattern": null,
+    "frequency": 4,
+    "firstVerse": "2:132",
+    "status": "attested-in-recorded-lexical-data"
+   },
+   "status": "project-rule-explanation-tied-to-attested-form"
+  },
+  {
+   "id": "ibdal-izdada",
+   "type": "إبدال تاء الافتعال دالًا",
+   "form": "ازدادوا",
+   "root": "ز-ي-د",
+   "explanation": "أصلها ازتادوا على افتعل من زيد؛ أُبدلت تاء الافتعال دالًا بعد الزاي.",
+   "attested": {
+    "form": "ازْدَادُوا",
+    "normalizedForm": "ازدادوا",
+    "root": "ز-ي-د",
+    "pattern": null,
+    "frequency": 2,
+    "firstVerse": "3:90",
+    "status": "attested-in-recorded-lexical-data"
+   },
+   "status": "project-rule-explanation-tied-to-attested-form"
+  },
+  {
+   "id": "ibdal-idgham-ittaqa",
+   "type": "إبدال وإدغام",
+   "form": "اتقوا",
+   "root": "و-ق-ي",
+   "explanation": "أصلها اوتقوا على افتعل من وقي؛ أُبدلت الواو تاءً ثم أُدغمت في تاء الافتعال.",
+   "attested": {
+    "form": "اتَّقَوْا",
+    "normalizedForm": "اتقوا",
+    "root": "و-ق-ي",
+    "pattern": null,
+    "frequency": 29,
+    "firstVerse": "2:212",
+    "status": "attested-in-recorded-lexical-data"
+   },
+   "status": "project-rule-explanation-tied-to-attested-form"
+  },
+  {
+   "id": "idgham-madda",
+   "type": "إدغام المضعف",
+   "form": "مدّ",
+   "root": "م-د-د",
+   "explanation": "العين واللام دالان متماثلتان؛ أُدغمت الأولى في الثانية وظهرت الشدة.",
+   "attested": {
+    "form": "مَدَّ",
+    "normalizedForm": "مد",
+    "root": "م-د-د",
+    "pattern": "فعل",
+    "frequency": 2,
+    "firstVerse": "13:3",
+    "status": "attested-in-recorded-lexical-data"
+   },
+   "status": "project-rule-explanation-tied-to-attested-form"
+  },
+  {
+   "id": "idgham-ruddu",
+   "type": "إدغام المضعف",
+   "form": "ردّوا",
+   "root": "ر-د-د",
+   "explanation": "أصلها رُدِدوا؛ أُدغمت الدال الأولى في الثانية.",
+   "attested": {
+    "form": "رُدُّوا",
+    "normalizedForm": "ردوا",
+    "root": "ر-د-د",
+    "pattern": "فعل",
+    "frequency": 3,
+    "firstVerse": "4:91",
+    "status": "attested-in-recorded-lexical-data"
+   },
+   "status": "project-rule-explanation-tied-to-attested-form"
+  }
+ ],
+ "sentenceHints": [
+  {
+   "id": "inna-family",
+   "title": "إنّ وأخواتها",
+   "triggers": "إن، أن، كأن، لكن، ليت، لعل",
+   "hint": "تنصب الاسم وترفع الخبر؛ يحتاج تحديد الاسم والخبر إلى سياق الجملة.",
+   "status": "rule-based-hint-not-definitive-irab"
+  },
+  {
+   "id": "kana-family",
+   "title": "كان وأخواتها",
+   "triggers": "كان، أصبح، أضحى، أمسى، ظل، بات، صار، ليس، ما زال",
+   "hint": "ترفع الاسم وتنصب الخبر؛ الفعل الناقص لا يكتفي بمرفوعه.",
+   "status": "rule-based-hint-not-definitive-irab"
+  },
+  {
+   "id": "lam-lamma",
+   "title": "لم / لما",
+   "triggers": "لم، لما",
+   "hint": "تجزم المضارع؛ لم تنفي الماضي، ولما تنفي مع توقع الحدوث غالبًا.",
+   "status": "rule-based-hint-not-definitive-irab"
+  },
+  {
+   "id": "lan",
+   "title": "لن",
+   "triggers": "لن",
+   "hint": "تنصب المضارع وتنفي المستقبل.",
+   "status": "rule-based-hint-not-definitive-irab"
+  },
+  {
+   "id": "an-ki-hatta",
+   "title": "أن / كي / حتى / لام التعليل",
+   "triggers": "أن، كي، حتى، لِـ",
+   "hint": "قد تنصب المضارع بأن ظاهرة أو مضمرة بحسب الأداة والسياق.",
+   "status": "rule-based-hint-not-definitive-irab"
+  },
+  {
+   "id": "conditional",
+   "title": "أدوات الشرط",
+   "triggers": "إن، من، ما، مهما، متى، أين، حيثما، كيفما، أي",
+   "hint": "قد تجزم فعل الشرط وجوابه؛ بعضها غير جازم مثل إذا ولو ولولا.",
+   "status": "rule-based-hint-not-definitive-irab"
+  },
+  {
+   "id": "preposition",
+   "title": "حروف الجر",
+   "triggers": "من، إلى، عن، على، في، ب، ك، ل، حتى، منذ، مذ، رب، واو القسم، تاء القسم",
+   "hint": "الاسم بعدها مجرور، وشبه الجملة يتعلق بفعل أو ما يشبهه أو يقع خبرًا/حالًا/نعتًا بحسب السياق.",
+   "status": "rule-based-hint-not-definitive-irab"
+  },
+  {
+   "id": "vocative",
+   "title": "النداء",
+   "triggers": "يا، أيا، هيا، أي، الهمزة",
+   "hint": "المنادى في محل نصب؛ نوعه يحدد البناء أو النصب الظاهر.",
+   "status": "rule-based-hint-not-definitive-irab"
+  },
+  {
+   "id": "exception",
+   "title": "الاستثناء",
+   "triggers": "إلا، غير، سوى، عدا، خلا، حاشا",
+   "hint": "حكم المستثنى يختلف بتمام الكلام وإيجابه ونوع الأداة.",
+   "status": "rule-based-hint-not-definitive-irab"
+  },
+  {
+   "id": "la-nafiya",
+   "title": "لا النافية للجنس",
+   "triggers": "لا + اسم نكرة",
+   "hint": "تعمل عمل إن بشروطها وتنفي الجنس كله؛ ليست كل «لا» نافية للجنس.",
+   "status": "rule-based-hint-not-definitive-irab"
+  },
+  {
+   "id": "istifham",
+   "title": "الاستفهام",
+   "triggers": "هل، الهمزة، من، ما، متى، أين، كيف، كم، أي",
+   "hint": "أداة الاستفهام لها الصدارة غالبًا، ومحلها الإعرابي بحسب نوعها وجوابها.",
+   "status": "rule-based-hint-not-definitive-irab"
+  },
+  {
+   "id": "idafa-signal",
+   "title": "إشارة إضافة محتملة",
+   "triggers": "اسم بلا تنوين/أل + اسم مجرور بعده",
+   "hint": "قد تكون إضافة، لكن الحسم يحتاج معنى وسياقًا؛ لا يُجزم من الشكل وحده.",
+   "status": "rule-based-hint-not-definitive-irab"
+  }
+ ]
+}

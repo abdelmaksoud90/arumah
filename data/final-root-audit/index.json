@@ -3,7 +3,7 @@
   "phase": 67,
   "name": "Final Root Audit",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T23:56:45.054Z",
+  "builtAt": "2026-12-15T06:30:17.149Z",
   "declaration": "تدقيق جذور نهائي من البيانات المسجلة وبوابات الاكتشاف/التوسع فقط: قبل ومكتشف ومضاف ومكرر ومرفوض ومتنازع وموثق ونهائي، كل رقم بعدّه ومصدره. لا جذر ولا معنى يُخترع لملء فجوة: العاري والمتنازع والمحتجَز يبقون معلنين حتى مصدر معتمد مراجع. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -13,8 +13,8 @@
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "verses": 6236,
    "ktb": 279,
    "alm": 728,
@@ -33,20 +33,20 @@
    "heldNotImported": 3481,
    "disputed": 234,
    "verified": 10,
-   "basic": 9271,
-   "final": 9281,
+   "basic": 9292,
+   "final": 9302,
    "byLength": {
-    "3": 6543,
-    "4": 2555,
+    "3": 6560,
+    "4": 2559,
     "5": 183
    },
    "bare": 12,
-   "lexiconRoots": 9269,
-   "complete4": 1551,
-   "meanings": 9016,
+   "lexiconRoots": 9290,
+   "complete4": 1619,
+   "meanings": 9176,
    "quranByRoot": 1624,
    "wordIndexKeys": 13988,
-   "averageCompleteness": 47.52
+   "averageCompleteness": 47.66
   },
   "rows": [
    {
@@ -75,7 +75,7 @@
     "label": "DUPLICATES — مكرر",
     "count": 0,
     "pass": true,
-    "evidence": "جذور مكررة 0 وأسماء بشرطة مكررة 0 من 9281 سجلًا؛ الصيغ ذات الحرف الضعيف الأخير مربوطة بالجذر الموجود مع عرض الخلاف لا مكررة"
+    "evidence": "جذور مكررة 0 وأسماء بشرطة مكررة 0 من 9302 سجلًا؛ الصيغ ذات الحرف الضعيف الأخير مربوطة بالجذر الموجود مع عرض الخلاف لا مكررة"
    },
    {
     "id": "rejected",
@@ -96,25 +96,25 @@
     "label": "VERIFIED — موثّق",
     "count": 10,
     "pass": true,
-    "evidence": "عشرة جذور موثقة بطبقة verified: ح-ك-م، د-ر-س، ر-ح-م، س-ف-ر، ش-ر-ب، ع-ل-م، ف-ت-ح، ق-ل-م، ك-ت-ب، ن-ص-ر؛ وبقية 9271 بطبقة basic مسجلة، ومعانٍ موثقة الملخص 9016 جذرًا و9106 حسوس"
+    "evidence": "عشرة جذور موثقة بطبقة verified: ح-ك-م، د-ر-س، ر-ح-م، س-ف-ر، ش-ر-ب، ع-ل-م، ف-ت-ح، ق-ل-م، ك-ت-ب، ن-ص-ر؛ وبقية 9292 بطبقة basic مسجلة، ومعانٍ موثقة الملخص 9176 جذرًا و9266 حسوس"
    },
    {
     "id": "final",
     "label": "FINAL — النهائي الحالي",
-    "count": 9281,
+    "count": 9302,
     "pass": true,
-    "evidence": "9281 جذرًا (ثلاثي 6543 ورباعي 2555 وخماسي 183)، 4284 لمّة و16629 صيغة و82427 شاهدًا؛ عارٍ بلا مقتطف معجمي 12 معلن لا يُملأ بلا مصدر، وتغطية المحلل 98.53% وgold ‏14,529/14,544"
+    "evidence": "9302 جذرًا (ثلاثي 6560 ورباعي 2559 وخماسي 183)، 4284 لمّة و16629 صيغة و85181 شاهدًا؛ عارٍ بلا مقتطف معجمي 12 معلن لا يُملأ بلا مصدر، وتغطية المحلل 98.53% وgold ‏14,529/14,544"
    }
   ],
   "summary": {
    "checks": 8,
    "passed": 8,
    "failed": 0,
-   "suites": 78,
-   "runnerJobs": 80
+   "suites": 79,
+   "runnerJobs": 81
   },
   "reachability": {
-   "views": 64,
+   "views": 65,
    "viewIds": [
     "rootView",
     "wordView",
@@ -125,6 +125,7 @@
     "sentenceView",
     "corpusView",
     "classicalView",
+    "literatureView",
     "verificationView",
     "nlpView",
     "syntaxView",
@@ -181,8 +182,8 @@
     "sourcesView",
     "methodologyView"
    ],
-   "navButtons": 58,
-   "dataLayers": 71,
+   "navButtons": 59,
+   "dataLayers": 74,
    "layers": [
     "academic-export",
     "accessibility",
@@ -226,12 +227,15 @@
     "final-scientific",
     "final-security",
     "final-ux",
+    "grammar",
     "grounded-assistant",
     "human-review",
     "import",
     "knowledge-graph",
+    "lemma-candidates",
     "lexical",
     "lexicons",
+    "literature",
     "meanings",
     "missing-data",
     "mobile",
@@ -258,13 +262,13 @@
    ]
   },
   "local": {
-   "indexBytes": 1730335,
-   "indexSha256": "94f9322c89dfa458f249760c5f151a9355ecfa9202a1230021704eb08e37825a"
+   "indexBytes": 1797666,
+   "indexSha256": "079e5c360d3e807011403185887d80cedaba4e48349f79ef43e74b0caa46c715"
   },
   "limits": [
    "الأرقام التاريخية (قبل/مكتشف/مرفوض) من بوابات Phase 6/7 المسجلة، والحالية معاد حسابها من البيانات؛ لا حكم خارجي جديد",
    "العاري 12 والمتنازع 234 والمحتجَز 3,481 معلنون بلا ملء مخترع حتى مصدر معتمد مراجع",
-   "حديث/شعر/نثر/نقش صفر صريح حتى مصدر موثق مرخص",
+   "حديث/نقش صفر صريح وشعر/نثر مسجلان حتى مصدر موثق مرخص",
    "الفحص البصري على هاتف المستخدم بعد تحققه والنشر"
   ],
   "sources": [

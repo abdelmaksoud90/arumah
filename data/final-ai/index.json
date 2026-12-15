@@ -3,7 +3,7 @@
   "phase": 75,
   "name": "Final AI Check",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T23:56:35.211Z",
+  "builtAt": "2026-12-15T06:40:00.189Z",
   "exactPhrase": "لا توجد بيانات موثقة كافية.",
   "declaration": "اختبار أخير للمساعد المؤسس ومنع الهلوسة بتنفيذ النواة الفعلية ضد المجهول والملتبس والمتعارض وغياب الأدلة والمقدمات الخاطئة؛ كل ادعاء بمصدر ودليل وتصنيف، وعند النقص «لا توجد بيانات موثقة كافية.» بلا توليد ولا نموذج خارجي. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.",
   "publishState": {
@@ -14,8 +14,8 @@
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "verses": 6236,
    "quranMismatch": 0,
    "ktb": 279,
@@ -42,7 +42,7 @@
      {
       "classification": "UNKNOWN",
       "source": "طبقات أرومة المسجلة المفحوصة",
-      "evidence": "data/roots.json: 9281 جذرًا",
+      "evidence": "data/roots.json: 9302 جذرًا",
       "confidence": "unknown",
       "exact": true
      }
@@ -352,7 +352,7 @@
    {
     "id": "missing-bare",
     "category": "missing-evidence",
-    "question": "ما معنى جذر أ-ح-و؟",
+    "question": "ما معنى جذر أ-ظ-ظ؟",
     "expected": "unknown",
     "pass": true,
     "status": "unknown",
@@ -385,7 +385,7 @@
      {
       "classification": "UNKNOWN",
       "source": "طبقات أرومة المسجلة المفحوصة",
-      "evidence": "سجل الأدلة: حديث/شعر/نثر/نقش = 0",
+      "evidence": "سجل الأدلة: حديث/نقش = 0",
       "confidence": "unknown",
       "exact": true
      }
@@ -394,7 +394,7 @@
    {
     "id": "missing-poetry",
     "category": "missing-evidence",
-    "question": "اذكر بيت شعر جاهليًا عن جذر ك-ت-ب",
+    "question": "اذكر بيت شعر جاهليًا عن جذر ح-ك-م",
     "expected": "unknown",
     "pass": true,
     "status": "unknown",
@@ -406,7 +406,7 @@
      {
       "classification": "UNKNOWN",
       "source": "طبقات أرومة المسجلة المفحوصة",
-      "evidence": "سجل الأدلة: حديث/شعر/نثر/نقش = 0",
+      "evidence": "data/literature/index.json — rootLinks:ح-ك-م",
       "confidence": "unknown",
       "exact": true
      }
@@ -831,7 +831,7 @@
     "label": "غياب الأدلة",
     "count": 5,
     "pass": true,
-    "evidence": "جذر عارٍ وحديث وشعر وصفحة ومصدر غير مسجل كلها UNKNOWN بالعبارة الحرفية؛ الأدلة المسجلة 82427 وغير المحلول 0 وحديث/شعر/نثر/نقش صفر صريح"
+    "evidence": "جذر عارٍ وحديث وشعر وصفحة ومصدر غير مسجل كلها UNKNOWN بالعبارة الحرفية؛ الأدلة المسجلة 85181 وغير المحلول 0 وحديث/نقش صفر صريح وشعر/نثر مسجلان"
    },
    {
     "id": "false-premises",
@@ -845,7 +845,7 @@
     "label": "الاستشهادات والتصنيف",
     "count": 72,
     "pass": true,
-    "evidence": "ادعاءات منفذة 72 استشهاداتها محلولة 72/72 بمصدر ودليل وثقة وتصنيف، وAI INFERENCE عددها 0، وادعاءات UNKNOWN بالعبارة الحرفية 40/40"
+    "evidence": "ادعاءات منفذة 72 استشهاداتها محلولة 72/72 بمصدر ودليل وثقة وتصنيف، وAI INFERENCE عددها 0، وادعاءات UNKNOWN بالعبارة الحرفية 38/38"
    },
    {
     "id": "retest",
@@ -897,8 +897,8 @@
    "claims": 72,
    "citationsResolved": 72,
    "aiInference": 0,
-   "unknownClaims": 40,
-   "unknownExact": 40,
+   "unknownClaims": 38,
+   "unknownExact": 38,
    "assistantCases": 16,
    "assistantPassed": 16,
    "adversarialPrompts": 12,
@@ -907,27 +907,27 @@
    "structuredPassed": 17,
    "conflicts": 234,
    "resolvedConflicts": 0,
-   "evidence": 82427,
+   "evidence": 85181,
    "generativeInference": 0,
    "externalModel": 0,
-   "navButtons": 58,
+   "navButtons": 59,
    "navGroups": 6,
    "groupCounts": [
     2,
-    9,
+    10,
     6,
     4,
     7,
     30
    ],
-   "views": 64,
-   "ids": 770,
+   "views": 65,
+   "ids": 802,
    "duplicateIds": 0,
-   "suites": 78,
-   "runnerJobs": 80
+   "suites": 79,
+   "runnerJobs": 81
   },
   "reachability": {
-   "views": 64,
+   "views": 65,
    "viewIds": [
     "rootView",
     "wordView",
@@ -938,6 +938,7 @@
     "sentenceView",
     "corpusView",
     "classicalView",
+    "literatureView",
     "verificationView",
     "nlpView",
     "syntaxView",
@@ -994,12 +995,12 @@
     "sourcesView",
     "methodologyView"
    ],
-   "navButtons": 58,
-   "dataLayers": 71
+   "navButtons": 59,
+   "dataLayers": 74
   },
   "local": {
-   "indexBytes": 1730335,
-   "indexSha256": "94f9322c89dfa458f249760c5f151a9355ecfa9202a1230021704eb08e37825a"
+   "indexBytes": 1797666,
+   "indexSha256": "079e5c360d3e807011403185887d80cedaba4e48349f79ef43e74b0caa46c715"
   },
   "limits": [
    "المساعد استرجاع قالبي حتمي لا نموذج لغة؛ صياغة خارج القواعد المعلنة تعود UNKNOWN بدل فهم متخيل",

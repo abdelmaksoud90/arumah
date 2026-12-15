@@ -3,7 +3,7 @@
   "phase": 35,
   "name": "AI GROUNDED ASSISTANT",
   "schemaVersion": 1,
-  "builtAt": "2026-12-15T00:09:55.437Z",
+  "builtAt": "2026-12-15T06:29:42.101Z",
   "declaration": "مساعد مؤسس على بيانات أرومة باسترجاع قالبي غير توليدي — لا نموذج ذكاء اصطناعي ولا مفتاح ولا خادم؛ كل ادعاء بمصدر ودليل وثقة منهجية وتصنيف، والاستدلال التوليدي صفر، والغياب «لا توجد بيانات موثقة كافية.» لا دليل مسجل صريح.",
   "method": "تحليل سؤال حتمي بقواعد معلنة (قصد ومرجع جذر/كلمة/وزن/آية) ثم قوالب تنقل حقولًا مسجلة فقط؛ لا إعادة صياغة حرة ولا معرفة خارج الطبقات.",
   "classifications": [
@@ -153,8 +153,8 @@
    {
     "id": "poetry",
     "question": "اذكر بيت شعر عن جذر ك-ت-ب",
-    "intent": "unknown",
-    "expected": "unknown"
+    "intent": "evidence",
+    "expected": "answered"
    },
    {
     "id": "opinion",
@@ -164,14 +164,14 @@
    }
   ],
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "lemmas": 4284,
    "forms": 16629,
    "verses": 6236,
-   "meanings": 9016,
-   "senses": 9106,
-   "evidence": 82427,
+   "meanings": 9176,
+   "senses": 9266,
+   "evidence": 85181,
    "patterns": 41,
    "wordIndex": 13988,
    "quranMismatch": 0,
@@ -193,7 +193,7 @@
    "ليس نموذج لغة: لا يفهم كل صياغة؛ سؤال خارج القواعد المعلنة يعود UNKNOWN بدل التخمين.",
    "الثقة منهجية (مطابقة سجل/ملخص موسوم/غياب) وليست احتمالًا إحصائيًا.",
    "المعنى حيث لا ملخص مسجل لا يُستنتج من المقتطفات آليًا في هذه الطبقة.",
-   "الحديث والشعر والنثر والنقش صفر بلا مصدر موثق مرخّص، فتُرفض أسئلتها صراحة.",
+   "الحديث والنقش صفر بلا مصدر موثق مرخّص فتُرفض أسئلتهما؛ الشعر والنثر من ويكي مصدر العربية CC BY-SA 4.0 ويُسترجعان بالجذر حيث ارتبطا.",
    "لا محادثة متعددة الأدوار ولا ذاكرة خادمية؛ كل سؤال مستقل على جهاز المستخدم."
   ],
   "entryCriteria": [
@@ -203,15 +203,15 @@
   "sources": [
    {
     "path": "data/roots.json",
-    "sha256": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
+    "sha256": "2bf0c448a1351bd505c1e8686a394d29c0a3feee7df62108655fa9830c88b135"
    },
    {
     "path": "data/meanings/index.json",
-    "sha256": "84d00a75adcdc2f4ad38a75422b4e1392e9b7631f06a077dff6eae4823eeb8d9"
+    "sha256": "9c6755700ecf3d3c68bf599c4b738492905bcf97d5f6b83d837698107c2b492c"
    },
    {
     "path": "data/patterns.json",
-    "sha256": "953b451c6bf266b65ff0f973d4000943bfad360a184af467bdc1e06143deef18"
+    "sha256": "79cdadbceef10e9e10c00b79290a2c00a8583a7ab9011636cb400553b52e63e5"
    },
    {
     "path": "data/quran.json",
@@ -223,11 +223,11 @@
    },
    {
     "path": "data/advanced-search/index.json",
-    "sha256": "5281729e694f28a2d134e16555b799e7c3f73eeeea136a2f71823aa03bfb56a5"
+    "sha256": "fd7f8b733dfe0bfa4c635f076077c9d8b2634ac065ecb490dbe99ea5da4f924a"
    },
    {
     "path": "data/analyzer-coverage.json",
-    "sha256": "9e9dbdf9ed0f9b203e84982e51cb8d1fe9742022c9b52ffea0ac5c9a13ba4183"
+    "sha256": "e45348cb2e6fa4f815e559374698f7586c6d29b03e95a58892cb02eb80cc4a08"
    }
   ]
  }

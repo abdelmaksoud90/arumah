@@ -3,7 +3,7 @@
   "phase": 45,
   "name": "IMPORT ENGINE",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T23:56:47.719Z",
+  "builtAt": "2026-12-15T06:29:56.567Z",
   "declaration": "محرك استيراد محلي على الجهاز فقط: معاينة وتخطيط حقول وتحقق مخطط ومصدر وترخيص وازدواج وتعارض وفرق تجريبي (dry-run) وتصدير حزمة مرحّلة وتقرير أخطاء ورجوع بمسح التجهيز — لا دمج آلي في البيانات المنشورة أبدًا، ولا جلب شبكي، ولا تنفيذ SQL.",
   "method": "ست صيغ (JSON/CSV/XML/TXT/SQL INSERT/API ملصقة) تُحلَّل محليًا وتُخطَّط أسماء حقولها العربية والإنجليزية إلى مخططات جذر/معنى/مصدر؛ المصدر والترخيص إلزاميان؛ المكرر الحرفي يُحذف من التجهيز ويُعدّ، والمتعارض مع مسجل أو داخل الحزمة يذهب للمراجعة لا للإضافة، والفاسد يُرفض بسبب معلن؛ عشر حالات معلنة بمتوقعها تُقاس بنواة الواجهة نفسها.",
   "publishState": {
@@ -191,7 +191,7 @@
    {
     "id": "json-meaning-valid",
     "format": "json",
-    "input": "[{\"type\":\"meaning\",\"root\":\"أ-ح-و\",\"summary\":\"معنى مرحّل تجريبي للقياس فقط\",\"source\":\"مصدر تجريبي معلن\",\"license\":\"CC BY-SA 4.0\",\"quote\":\"نقل تجريبي معلن\",\"quoteType\":\"بالمعنى\"}]",
+    "input": "[{\"type\":\"meaning\",\"root\":\"أ-ظ-ظ\",\"summary\":\"معنى مرحّل تجريبي للقياس فقط\",\"source\":\"مصدر تجريبي معلن\",\"license\":\"CC BY-SA 4.0\",\"quote\":\"نقل تجريبي معلن\",\"quoteType\":\"بالمعنى\"}]",
     "expected": {
      "parsed": 1,
      "staged": 1,
@@ -205,7 +205,7 @@
    {
     "id": "csv-source-and-missing-license",
     "format": "csv",
-    "input": "type,name,source,license,root,summary\nsource,معجم تجريبي,ناشر تجريبي,CC0,,\nmeaning,,, ,أ-ح-و,معنى بلا ترخيص",
+    "input": "type,name,source,license,root,summary\nsource,معجم تجريبي,ناشر تجريبي,CC0,,\nmeaning,,, ,أ-ظ-ظ,معنى بلا ترخيص",
     "expected": {
      "parsed": 2,
      "staged": 1,
@@ -233,7 +233,7 @@
    {
     "id": "txt-invalid-and-valid",
     "format": "txt",
-    "input": "type=meaning;root=أ-ح-و;summary=معنى تجريبي;source=مصدر تجريبي;license=CC0;quote=نقل;quoteType=حرفي\nسطر بلا حقول",
+    "input": "type=meaning;root=أ-ظ-ظ;summary=معنى تجريبي;source=مصدر تجريبي;license=CC0;quote=نقل;quoteType=حرفي\nسطر بلا حقول",
     "expected": {
      "parsed": 2,
      "staged": 1,
@@ -289,7 +289,7 @@
    {
     "id": "json-invalid-batch",
     "format": "json",
-    "input": "[{\"type\":\"bogus\",\"root\":\"ك-ت-ب\",\"source\":\"x\",\"license\":\"CC0\"},{\"type\":\"root\",\"root\":\"ك\",\"gloss\":\"قصير\",\"source\":\"x\",\"license\":\"CC0\"},{\"type\":\"meaning\",\"root\":\"ز-ز-ز\",\"summary\":\"جذر غير موجود\",\"source\":\"x\",\"license\":\"CC0\",\"quote\":\"q\",\"quoteType\":\"بالمعنى\"},{\"type\":\"meaning\",\"root\":\"أ-ح-و\",\"summary\":\"نوع نقل فاسد\",\"source\":\"x\",\"license\":\"CC0\",\"quote\":\"q\",\"quoteType\":\"مخترع\"}]",
+    "input": "[{\"type\":\"bogus\",\"root\":\"ك-ت-ب\",\"source\":\"x\",\"license\":\"CC0\"},{\"type\":\"root\",\"root\":\"ك\",\"gloss\":\"قصير\",\"source\":\"x\",\"license\":\"CC0\"},{\"type\":\"meaning\",\"root\":\"ز-ز-ز\",\"summary\":\"جذر غير موجود\",\"source\":\"x\",\"license\":\"CC0\",\"quote\":\"q\",\"quoteType\":\"بالمعنى\"},{\"type\":\"meaning\",\"root\":\"أ-ظ-ظ\",\"summary\":\"نوع نقل فاسد\",\"source\":\"x\",\"license\":\"CC0\",\"quote\":\"q\",\"quoteType\":\"مخترع\"}]",
     "expected": {
      "parsed": 4,
      "staged": 0,
@@ -303,7 +303,7 @@
    {
     "id": "json-meaning-no-quote-review",
     "format": "json",
-    "input": "[{\"type\":\"meaning\",\"root\":\"أ-ح-و\",\"summary\":\"معنى بلا نقل حرفي\",\"source\":\"مصدر تجريبي\",\"license\":\"CC0\"}]",
+    "input": "[{\"type\":\"meaning\",\"root\":\"أ-ظ-ظ\",\"summary\":\"معنى بلا نقل حرفي\",\"source\":\"مصدر تجريبي\",\"license\":\"CC0\"}]",
     "expected": {
      "parsed": 1,
      "staged": 1,
@@ -331,16 +331,16 @@
    }
   ],
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "verses": 6236,
    "quranMismatch": 0,
    "ktbVerses": 279,
    "elmVerses": 728,
    "coveragePct": 98.53,
-   "meanings": 9016,
-   "senses": 9106,
-   "evidence": 82427,
+   "meanings": 9176,
+   "senses": 9266,
+   "evidence": 85181,
    "patterns": 41,
    "gold": {
     "correct": 14529,

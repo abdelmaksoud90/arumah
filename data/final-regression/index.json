@@ -3,7 +3,7 @@
   "phase": 77,
   "name": "Final Full Regression",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T23:56:44.842Z",
+  "builtAt": "2026-12-15T06:40:02.967Z",
   "declaration": "انحدار كامل نهائي: كل الاختبارات مرة أخيرة بالمشغّل الموحّد (الأجنحة كلها ثم المدقق ثم التغطية الرسمية)، وخطوط الأساس الذهبية معاد حسابها من البيانات والكود الحاليين،  أي كسر أو فشل أو تذبذب فشل صريح لا يُخفى. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -13,8 +13,8 @@
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "verses": 6236,
    "quranMismatch": 0,
    "ktb": 279,
@@ -29,15 +29,15 @@
    {
     "id": "roots",
     "label": "الجذور",
-    "expected": 9281,
-    "actual": 9281,
+    "expected": 9302,
+    "actual": 9302,
     "pass": true
    },
    {
     "id": "records",
     "label": "السجلات (جذور+لمّات+صيغ)",
-    "expected": 30194,
-    "actual": 30194,
+    "expected": 30215,
+    "actual": 30215,
     "pass": true
    },
    {
@@ -127,15 +127,15 @@
    {
     "id": "meanings-roots",
     "label": "جذور بملخص معنى موثق",
-    "expected": 9006,
-    "actual": 9006,
+    "expected": 9166,
+    "actual": 9166,
     "pass": true
    },
    {
     "id": "senses",
     "label": "المعاني المفصلة",
-    "expected": 9106,
-    "actual": 9106,
+    "expected": 9266,
+    "actual": 9266,
     "pass": true
    },
    {
@@ -176,22 +176,22 @@
    {
     "id": "suites",
     "label": "أجنحة الاختبار",
-    "expected": 78,
-    "actual": 78,
+    "expected": 79,
+    "actual": 79,
     "pass": true
    },
    {
     "id": "nav-buttons",
     "label": "أزرار التنقل",
-    "expected": 58,
-    "actual": 58,
+    "expected": 59,
+    "actual": 59,
     "pass": true
    },
    {
     "id": "views",
     "label": "العروض",
-    "expected": 64,
-    "actual": 64,
+    "expected": 65,
+    "actual": 65,
     "pass": true
    }
   ],
@@ -209,14 +209,14 @@
     "label": "خطوط الأساس الذهبية معاد حسابها",
     "count": 24,
     "pass": true,
-    "evidence": "خطوط أساس 24/24 ناجحة اختلافات 0: جذور 9281 وسجلات 30194 ولمّات 4284 وصيغ 16629 ومصحف 6236 حرفي 6236/6236 وك-ت-ب 279 وع-ل-م 728"
+    "evidence": "خطوط أساس 24/24 ناجحة اختلافات 0: جذور 9302 وسجلات 30215 ولمّات 4284 وصيغ 16629 ومصحف 6236 حرفي 6236/6236 وك-ت-ب 279 وع-ل-م 728"
    },
    {
     "id": "runner-inventory",
     "label": "جرد المشغّل الموحّد الكامل",
-    "count": 80,
+    "count": 81,
     "pass": true,
-    "evidence": "أجنحة اختبار 78 أبجديًا ثم المدقق ثم التغطية الرسمية بـ--json إلى مسار التقرير فقط = 80 مهمة؛ الفاشل يعاد مرة واحدة لكشف التذبذب ولا يُخفى فشله الأول، والخروج بصفر فقط إن خضرّ الكل بلا تذبذب"
+    "evidence": "أجنحة اختبار 79 أبجديًا ثم المدقق ثم التغطية الرسمية بـ--json إلى مسار التقرير فقط = 81 مهمة؛ الفاشل يعاد مرة واحدة لكشف التذبذب ولا يُخفى فشله الأول، والخروج بصفر فقط إن خضرّ الكل بلا تذبذب"
    },
    {
     "id": "actual-run",
@@ -242,16 +242,16 @@
    {
     "id": "drift",
     "label": "الانحراف مقابل الحي مفسَّر",
-    "count": 514275,
+    "count": 581606,
     "pass": true,
-    "evidence": "المحلي 1730335 بايت وSW v130؛ الانحراف 514275 بايت مفسَّر كله بعروض وطبقات المراحل 32–77 المحتجزة بلا نشر حتى تحقق المستخدم — لا انحراف سلوك غير مفسَّر وخطوط الأساس تثبت أن القديم لم ينكسر"
+    "evidence": "المحلي 1797666 بايت وSW v130؛ الانحراف 581606 بايت مفسَّر كله بعروض وطبقات المراحل 32–77 المحتجزة بلا نشر حتى تحقق المستخدم — لا انحراف سلوك غير مفسَّر وخطوط الأساس تثبت أن القديم لم ينكسر"
    },
    {
     "id": "reachability",
     "label": "قابلية الوصول والواجهة",
-    "count": 64,
+    "count": 65,
     "pass": true,
-    "evidence": "تنقل 58 زرًا بمجموعات 2/9/6/4/7/30 وعروض 64 ومعرّفات 770 بتكرار 0 وطبقات بيانات 71 وأجنحة 78؛ سجل كسول لا يُجلب عند الرئيسية ولا يُحفظ مسبقًا وعرضه بـtextContent فقط"
+    "evidence": "تنقل 59 زرًا بمجموعات 2/10/6/4/7/30 وعروض 65 ومعرّفات 802 بتكرار 0 وطبقات بيانات 74 وأجنحة 79؛ سجل كسول لا يُجلب عند الرئيسية ولا يُحفظ مسبقًا وعرضه بـtextContent فقط"
    },
    {
     "id": "fixes",
@@ -281,8 +281,8 @@
   "runner": {
    "file": "scripts/run-all-tests.mjs",
    "command": "node scripts/run-all-tests.mjs --json <مسار التقرير>",
-   "suites": 78,
-   "jobs": 80,
+   "suites": 79,
+   "jobs": 81,
    "rule": "تشغيل كامل: الأجنحة كلها أبجديًا ثم المدقق ثم التغطية الرسمية بـ--json إلى التقرير فقط؛ إعادة الفاشل مرة لكشف التذبذب بلا إخفاء؛ صفر فشل وصفر تذبذب شرط البوابة"
   },
   "live": {
@@ -294,13 +294,13 @@
    "note": "نُشر لاحقًا وتحقق حيًا؛ كانت v80 قبل النشر وقت البناء الأصلي"
   },
   "local": {
-   "indexBytes": 1730335,
-   "indexSha256": "94f9322c89dfa458f249760c5f151a9355ecfa9202a1230021704eb08e37825a",
+   "indexBytes": 1797666,
+   "indexSha256": "079e5c360d3e807011403185887d80cedaba4e48349f79ef43e74b0caa46c715",
    "serviceWorker": "published-current",
-   "navButtons": 58,
-   "views": 64,
-   "dataLayers": 71,
-   "driftBytes": 514275,
+   "navButtons": 59,
+   "views": 65,
+   "dataLayers": 74,
+   "driftBytes": 581606,
    "driftExplanation": "أرقام تاريخية وقت البناء الأصلي؛ النشر الحالي يُتحقق حيًا بالحجم والبصمة"
   },
   "summary": {
@@ -311,29 +311,29 @@
    "baselines": 24,
    "baselinesPassed": 24,
    "baselinesFailed": 0,
-   "suites": 78,
-   "runnerJobs": 80,
+   "suites": 79,
+   "runnerJobs": 81,
    "runnerPassed": 77,
    "runnerFailed": 0,
    "runnerFlaky": 0,
    "runnerTotalMs": 180798,
-   "navButtons": 58,
+   "navButtons": 59,
    "navGroups": 6,
    "groupCounts": [
     2,
-    9,
+    10,
     6,
     4,
     7,
     30
    ],
-   "views": 64,
-   "ids": 770,
+   "views": 65,
+   "ids": 802,
    "duplicateIds": 0,
-   "dataLayers": 71
+   "dataLayers": 74
   },
   "reachability": {
-   "views": 64,
+   "views": 65,
    "viewIds": [
     "rootView",
     "wordView",
@@ -344,6 +344,7 @@
     "sentenceView",
     "corpusView",
     "classicalView",
+    "literatureView",
     "verificationView",
     "nlpView",
     "syntaxView",
@@ -400,8 +401,8 @@
     "sourcesView",
     "methodologyView"
    ],
-   "navButtons": 58,
-   "dataLayers": 71
+   "navButtons": 59,
+   "dataLayers": 74
   },
   "limits": [
    "المقارنة بالحي على مستوى الصفحة والبصمة وSW، لا زحف كامل لكل ملف حي",

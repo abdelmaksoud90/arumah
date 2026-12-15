@@ -3,7 +3,7 @@
   "phase": 66,
   "name": "Final Data Rebuild",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T23:56:44.515Z",
+  "builtAt": "2026-12-15T06:30:16.963Z",
   "declaration": "إعادة بناء نهائية في شجرة معزولة لا في الحية: كل باني أعيد تشغيله من مصادره وقورن مخرجه بالحالي ملفًا ملفًا. المطابق لا يُمسّ، والطابع الزمني وحده ليس محتوى، والمختلف صُنّف بصمات متسلسلة وتوقيتات وجرودًا قديمة معلنة — ولا يُطبّق على البيانات إلا مثبت، فالمطبّق صفر لأن المحتوى العلمي مطابق. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -13,8 +13,8 @@
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "verses": 6236,
    "ktb": 279,
    "alm": 728,
@@ -66,7 +66,7 @@
     "id": "integrity",
     "label": "فحص السلامة",
     "pass": true,
-    "evidence": "9281 جذرًا و4284 لمّة و16629 صيغة و82427 شاهدًا (حديث/شعر/نثر/نقش صفر صريح)"
+    "evidence": "9302 جذرًا و4284 لمّة و16629 صيغة و85181 شاهدًا (حديث/نقش صفر صريح وشعر/نثر مسجلان)"
    },
    {
     "id": "duplicates",
@@ -97,11 +97,11 @@
    "checks": 8,
    "passed": 8,
    "failed": 0,
-   "suites": 78,
-   "runnerJobs": 80
+   "suites": 79,
+   "runnerJobs": 81
   },
   "reachability": {
-   "views": 64,
+   "views": 65,
    "viewIds": [
     "rootView",
     "wordView",
@@ -112,6 +112,7 @@
     "sentenceView",
     "corpusView",
     "classicalView",
+    "literatureView",
     "verificationView",
     "nlpView",
     "syntaxView",
@@ -168,8 +169,8 @@
     "sourcesView",
     "methodologyView"
    ],
-   "navButtons": 58,
-   "dataLayers": 71,
+   "navButtons": 59,
+   "dataLayers": 74,
    "layers": [
     "academic-export",
     "accessibility",
@@ -213,12 +214,15 @@
     "final-scientific",
     "final-security",
     "final-ux",
+    "grammar",
     "grounded-assistant",
     "human-review",
     "import",
     "knowledge-graph",
+    "lemma-candidates",
     "lexical",
     "lexicons",
+    "literature",
     "meanings",
     "missing-data",
     "mobile",
@@ -245,13 +249,13 @@
    ]
   },
   "local": {
-   "indexBytes": 1730335,
-   "indexSha256": "94f9322c89dfa458f249760c5f151a9355ecfa9202a1230021704eb08e37825a"
+   "indexBytes": 1797666,
+   "indexSha256": "079e5c360d3e807011403185887d80cedaba4e48349f79ef43e74b0caa46c715"
   },
   "limits": [
    "إعادة البناء في شجرة معزولة على هذا الجهاز؛ لا نشر ولا تطبيق على البيانات الحية في هذه المرحلة",
    "المختلف الـ37 جرود وبصمات وتوقيتات لا محتوى علمي؛ تحديث الجرود القديمة (تصميم/أمن/نسخة احتياطية) يغيّر بصمات متسلسلة كثيرة فأُعلن ولم يُطبّق",
-   "حديث/شعر/نثر/نقش صفر صريح حتى مصدر موثق مرخص",
+   "حديث/نقش صفر صريح وشعر/نثر مسجلان حتى مصدر موثق مرخص",
    "الفحص البصري على هاتف المستخدم بعد تحققه والنشر"
   ],
   "sources": [
