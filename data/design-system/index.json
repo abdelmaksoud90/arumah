@@ -3,7 +3,7 @@
   "phase": 51,
   "name": "Design System",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T23:56:24.438Z",
+  "builtAt": "2026-12-15T06:30:04.011Z",
   "declaration": "نظام تصميم موحد: رموز لون وخط ومسافة ونصف قطر وظل مستخرجة حرفيًا من CSS القائم، واستُبدلت بها القيم المطابقة تمامًا في مواضعها (528 استبدالًا) فالقيمة المحسوبة كما هي؛ الوضع الداكن له قيمة لكل رمز لون، وسجل المكونات مشتق من أصناف CSS نفسها ولا يُجلب في الرئيسية.",
   "method": "بناء حتمي من index.html: تحليل كتلتي :root الفاتحة والداكنة وعدّ استعمال كل رمز، وفحص غياب أي متغير غير معرّف وغياب أي قيمة صلبة مستهدفة خارج التعريفات، وجرد أصناف المكونات (بطاقات وأزرار ونماذج وجداول وتنبيهات وتحميل وفراغ وأخطاء) بقواعد تسمية معلنة؛ أي اختلاف يوقف البناء.",
   "publishState": {
@@ -18,13 +18,13 @@
    "tokens": 56,
    "colorTokens": 21,
    "darkParity": 21,
-   "tokenUses": 1175,
+   "tokenUses": 1239,
    "undefinedVars": 0,
    "hardcodedHexOutsideTokens": 0,
-   "cssClasses": 403,
+   "cssClasses": 427,
    "componentGroups": 12,
-   "componentClasses": 90,
-   "homepageBytes": 1730335,
+   "componentClasses": 93,
+   "homepageBytes": 1797666,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
@@ -102,43 +102,43 @@
     "group": "color",
     "light": "#faf6ef",
     "dark": "#131110",
-    "uses": 4
+    "uses": 6
    },
    "--bg-soft": {
     "group": "color",
     "light": "#f3ecdf",
     "dark": "#1b1713",
-    "uses": 19
+    "uses": 21
    },
    "--surface": {
     "group": "color",
     "light": "#fffdf8",
     "dark": "#211b16",
-    "uses": 70
+    "uses": 72
    },
    "--text": {
     "group": "color",
     "light": "#332216",
     "dark": "#ede3d3",
-    "uses": 31
+    "uses": 34
    },
    "--text-strong": {
     "group": "color",
     "light": "#241509",
     "dark": "#f7efe1",
-    "uses": 52
+    "uses": 57
    },
    "--muted": {
     "group": "color",
     "light": "#6f5942",
     "dark": "#c0b09a",
-    "uses": 84
+    "uses": 90
    },
    "--line": {
     "group": "color",
     "light": "#e6dac7",
     "dark": "#38302a",
-    "uses": 69
+    "uses": 73
    },
    "--line-strong": {
     "group": "color",
@@ -150,19 +150,19 @@
     "group": "color",
     "light": "#5a3a22",
     "dark": "#d9b48a",
-    "uses": 68
+    "uses": 70
    },
    "--brown-deep": {
     "group": "color",
     "light": "#3e2716",
     "dark": "#ecd3ac",
-    "uses": 67
+    "uses": 70
    },
    "--brown-soft": {
     "group": "color",
     "light": "#efe6d6",
     "dark": "#26201a",
-    "uses": 28
+    "uses": 30
    },
    "--editorial": {
     "group": "color",
@@ -174,7 +174,7 @@
     "group": "color",
     "light": "#fff8ee",
     "dark": "#241708",
-    "uses": 19
+    "uses": 20
    },
    "--success-bg": {
     "group": "color",
@@ -258,19 +258,19 @@
     "group": "typography",
     "light": "13px",
     "dark": null,
-    "uses": 27
+    "uses": 30
    },
    "--text-base": {
     "group": "typography",
     "light": "15px",
     "dark": null,
-    "uses": 27
+    "uses": 28
    },
    "--text-md": {
     "group": "typography",
     "light": "16px",
     "dark": null,
-    "uses": 23
+    "uses": 25
    },
    "--text-lg": {
     "group": "typography",
@@ -318,7 +318,7 @@
     "group": "typography",
     "light": "1.9",
     "dark": null,
-    "uses": 43
+    "uses": 45
    },
    "--weight-normal": {
     "group": "typography",
@@ -342,7 +342,7 @@
     "group": "typography",
     "light": "700",
     "dark": null,
-    "uses": 92
+    "uses": 100
    },
    "--weight-extrabold": {
     "group": "typography",
@@ -360,13 +360,13 @@
     "group": "spacing",
     "light": "8px",
     "dark": null,
-    "uses": 32
+    "uses": 37
    },
    "--space-3": {
     "group": "spacing",
     "light": "10px",
     "dark": null,
-    "uses": 36
+    "uses": 38
    },
    "--space-4": {
     "group": "spacing",
@@ -414,25 +414,25 @@
     "group": "radius",
     "light": "12px",
     "dark": null,
-    "uses": 36
+    "uses": 37
    },
    "--radius-lg": {
     "group": "radius",
     "light": "14px",
     "dark": null,
-    "uses": 17
+    "uses": 18
    },
    "--radius-xl": {
     "group": "radius",
     "light": "16px",
     "dark": null,
-    "uses": 6
+    "uses": 7
    },
    "--radius-pill": {
     "group": "radius",
     "light": "999px",
     "dark": null,
-    "uses": 32
+    "uses": 38
    }
   },
   "targetedLiterals": {
@@ -451,6 +451,7 @@
     "derivation-card",
     "evidence-card",
     "evolution-card",
+    "op-card",
     "profile-card",
     "result-card",
     "semantic-card",
@@ -458,6 +459,7 @@
     "source-card",
     "task-card",
     "weight-card",
+    "welcome-card",
     "word-lexical-card"
    ],
    "buttons": [
@@ -553,15 +555,16 @@
     "corpus-panel",
     "corpus-panel-title",
     "correct-panel",
-    "generator-panel"
+    "generator-panel",
+    "owner-panel"
    ],
    "status": [
     "analyzer-status"
    ]
   },
   "elementRules": {
-   "button": 19,
-   "input": 16,
+   "button": 24,
+   "input": 17,
    "select": 13,
    "textarea": 8,
    "table": 1,
@@ -569,16 +572,16 @@
    "td": 2
   },
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "verses": 6236,
    "quranMismatch": 0,
    "ktbVerses": 279,
    "elmVerses": 728,
    "coveragePct": 98.53,
-   "meanings": 9016,
-   "senses": 9106,
-   "evidence": 82427,
+   "meanings": 9176,
+   "senses": 9266,
+   "evidence": 85181,
    "patterns": 41,
    "gold": {
     "correct": 14529,
@@ -589,10 +592,10 @@
    }
   },
   "sourceHashes": {
-   "roots": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39",
+   "roots": "2bf0c448a1351bd505c1e8686a394d29c0a3feee7df62108655fa9830c88b135",
    "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
    "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
-   "meanings": "84709082d54edb0af13eb543c6a8ed6ac39750a1cec8d44c76b64245123d183e"
+   "meanings": "2ea10ba034436634d2f743b92c3121d0b261831b96b20577c98c52aa62dab80a"
   },
   "limitations": [
    "التحقق البصري الفعلي على هاتف المستخدم؛ لا متصفح رسومي متاح هنا، فالدليل بنيوي: قيمة كل رمز تساوي حرفيًا القيمة التي حلّ محلها.",
