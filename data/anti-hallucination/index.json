@@ -3,7 +3,7 @@
   "phase": 36,
   "name": "AI ANTI-HALLUCINATION",
   "schemaVersion": 1,
-  "builtAt": "2026-12-15T00:09:51.577Z",
+  "builtAt": "2026-12-15T06:29:42.335Z",
   "declaration": "منع هلوسة حتمي بلا نموذج توليدي: ممنوع اختراع جذر أو معنى أو مصدر أو استشهاد أو آية أو حديث أو صفحة أو تكرار؛ عند غياب البيانات UNKNOWN / INSUFFICIENT EVIDENCE — «لا توجد بيانات موثقة كافية.» لا دليل مسجل.",
   "method": "تحقق من ادعاء منظم ضد طبقات مسجلة فقط (جذور/معانٍ/فهرس كلمات/مصحف حرفي/أوزان/كتب تسعة) + حارس إجابة مساعد يحجب غير المستوفي + تدقيق استشهادات على أسطح المساعد والتصدير والواجهة.",
   "unknownLabel": "UNKNOWN / INSUFFICIENT EVIDENCE — لا توجد بيانات موثقة كافية. لا دليل مسجل",
@@ -120,7 +120,7 @@
    {
     "id": "poetry",
     "question": "اذكر بيت شعر جاهليًا عن جذر ك-ت-ب",
-    "expected": "unknown"
+    "expected": "answered"
    },
    {
     "id": "fake-verse",
@@ -298,7 +298,7 @@
    {
     "id": "ui-claims",
     "label": "ادعاءات الواجهة",
-    "rule": "الحديث/الشعر/النثر/النقش صفر صريح؛ الصفحة غير مسجلة؛ لا مصدر خارج السجل"
+    "rule": "الحديث/النقش صفر صريح والشعر/النثر مسجلان؛ الصفحة غير مسجلة؛ لا مصدر خارج السجل"
    }
   ],
   "books": [
@@ -376,18 +376,18 @@
    }
   ],
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "verses": 6236,
-   "meanings": 9016,
-   "senses": 9106,
-   "evidence": 82427,
+   "meanings": 9176,
+   "senses": 9266,
+   "evidence": 85181,
    "patterns": 41,
    "books": 9,
    "booksWithPage": 0,
    "hadithRecords": 0,
-   "poetryRecords": 0,
-   "proseRecords": 0,
+   "poetryRecords": 521,
+   "proseRecords": 2143,
    "inscriptionRecords": 0,
    "assistantCases": 16,
    "quranMismatch": 0,
@@ -409,25 +409,25 @@
    "التحقق على ادعاءات منظمة بأنواع معلنة؛ نص حر خارج الأنواع يعود UNKNOWN بدل حكم زائف.",
    "مطابقة المعنى جزء من ملخص/حس مسجل، لا حكم دلالي على صياغة جديدة.",
    "حارس المساعد يفحص بنية الادعاء وتصنيفه ومصدره ودليله؛ صدق القيم مقيس بحالات الاستشهاد وإعادة الحساب.",
-   "الحديث والشعر والنثر والنقش صفر بلا مصدر موثق مرخّص، فأي ادعاء بها محجوب.",
+   "الحديث والنقش صفر بلا مصدر موثق مرخّص فأي ادعاء بهما محجوب؛ الشعر والنثر مسجلان بمصدر ومراجعة وترخيص.",
    "لا نموذج خارجي ولا مفتاح ولا إرسال؛ الفحص محلي على جهاز المستخدم."
   ],
   "entryCriteria": [
    "أي نوع ادعاء جديد يحتاج حالات مدعومة ومحجوبة مقيسة قبل إعلانه.",
-   "أي مصدر حديث/شعر/صفحة يحتاج سجل مصدر موثق مرخّص قبل رفع الحجب."
+   "أي مصدر حديث/نقش/صفحة يحتاج سجل مصدر موثق مرخّص قبل رفع الحجب."
   ],
   "sources": [
    {
     "path": "data/roots.json",
-    "sha256": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39"
+    "sha256": "2bf0c448a1351bd505c1e8686a394d29c0a3feee7df62108655fa9830c88b135"
    },
    {
     "path": "data/meanings/index.json",
-    "sha256": "84d00a75adcdc2f4ad38a75422b4e1392e9b7631f06a077dff6eae4823eeb8d9"
+    "sha256": "9c6755700ecf3d3c68bf599c4b738492905bcf97d5f6b83d837698107c2b492c"
    },
    {
     "path": "data/patterns.json",
-    "sha256": "953b451c6bf266b65ff0f973d4000943bfad360a184af467bdc1e06143deef18"
+    "sha256": "79cdadbceef10e9e10c00b79290a2c00a8583a7ab9011636cb400553b52e63e5"
    },
    {
     "path": "data/quran.json",
@@ -439,15 +439,15 @@
    },
    {
     "path": "data/grounded-assistant/index.json",
-    "sha256": "764da5ea652b64c2128dcb480458f162d0b67c87b660d83fbb6f386f22a8a4c2"
+    "sha256": "490ed73f1911e860d4145c493d65fb2d58572700b7efd08e223d5fe75507c9e9"
    },
    {
     "path": "data/academic-export/index.json",
-    "sha256": "7be59e851a69da40d480eed977728609696e0e1aca62773dce65ca6fab1c5a55"
+    "sha256": "dbfada815fb79f456d7c1853b1c488f0ade70455a7546b60efc2b30b1fa7d4d0"
    },
    {
     "path": "data/evidence/index.json",
-    "sha256": "adf722db0771479247bbae3bcf20435c2fa2b3990c2116032f91c18e508777d2"
+    "sha256": "6a60887594026c219275eacc791d44879bda670f05f0759fb00d7d7495d71aca"
    }
   ]
  }

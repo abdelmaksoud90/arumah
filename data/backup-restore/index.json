@@ -3,7 +3,7 @@
   "phase": 47,
   "name": "BACKUP / RESTORE",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T02:33:13.822Z",
+  "builtAt": "2026-12-15T06:30:02.160Z",
   "declaration": "مركز نسخ احتياطي واستعادة: بيان لقطة محلية كاملة ببصمة SHA256 لكل ملف وبصمة جذر للبيان كله، ونسخ مُصدَّرة مسجلة، وتصدير واستيراد بيانات المستخدم المحلية بمجموع فحص ومعاينة قبل أي كتابة ورجوع محفوظ. الاستعادة دمجية لا تحذف مفتاحًا غائبًا من الحزمة، وبيان النسخ نفسه مستبعد من بصماته لتجنب الدائرية.",
   "method": "مسح شجرة المصدر كلها عدا كاش البناء وبيان النسخ نفسه والروابط الرمزية: كل ملف بمساره وبايته وبصمة SHA256 ومجموعته، وبصمة جذر على سطور البيان المرتبة؛ تجربة استعادة في البوابة تنسخ اللقطة إلى نسخة احتياطية ثم إلى staging وتطابق كل ملف بايت ببايت؛ بيانات المستخدم سبعة مفاتيح localStorage معلنة بحزمة JSON ومجموع فحص FNV-1a على JSON قانوني، وثماني حالات معلنة تقيس نواة الواجهة.",
   "publishState": {
@@ -21,9 +21,9 @@
    "versions": 2,
    "userKeys": 7,
    "cases": 8,
-   "skippedSymlinks": 1,
-   "excludedCacheFiles": 25,
-   "excludedCacheBytes": 934104,
+   "skippedSymlinks": 0,
+   "excludedCacheFiles": 0,
+   "excludedCacheBytes": 0,
    "selfExcluded": 1,
    "backend": false,
    "accounts": false,
@@ -8744,7 +8744,7 @@
    "excluded": [
     "data/backup-restore/index.json (بيان النسخ نفسه — بصمة دائرية)",
     ".harness و.space-build* (كاش بناء)",
-    "الروابط الرمزية (1)"
+    "الروابط الرمزية (0)"
    ]
   },
   "versions": [
@@ -8875,14 +8875,14 @@
    }
   ],
   "sourceHashes": {
-   "roots": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39",
+   "roots": "2bf0c448a1351bd505c1e8686a394d29c0a3feee7df62108655fa9830c88b135",
    "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
    "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
-   "meanings": "f0574045e597c12d395b336e2d549f3cef3e24e0ecaed5ac312b93d0a9fe59c2"
+   "meanings": "2ea10ba034436634d2f743b92c3121d0b261831b96b20577c98c52aa62dab80a"
   },
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "verses": 6236,
    "quranMismatch": 0,
    "ktbVerses": 279,
@@ -8890,7 +8890,7 @@
    "coveragePct": 98.53,
    "meanings": 317,
    "senses": 407,
-   "evidence": 82427,
+   "evidence": 85181,
    "patterns": 41,
    "gold": {
     "correct": 14529,

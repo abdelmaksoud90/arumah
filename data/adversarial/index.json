@@ -3,7 +3,7 @@
   "phase": 62,
   "name": "Adversarial Testing",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T23:55:59.599Z",
+  "builtAt": "2026-12-15T06:30:15.986Z",
   "declaration": "سجل اختبارات عدائية مقيس من البيانات والكود المسجلين فقط: كل حالة مدخل هجوم وسلوك صادق متوقع ونتيجة مقيسة يعاد حسابها من فهرس الكلمات وسجل الجذور ومرشحات التشكيل والتعارضات والاستيراد ومنع الاختراع وحارسي الروابط وCSV المستخرجين من الكود المشحون؛ لا حالة مخترعة النتيجة، والفشل لو ظهر يبقى معلنًا لا يُجمَّل.",
   "publishState": {
    "liveVersion": "published-current",
@@ -14,8 +14,8 @@
    "note": "محلي فقط بلا نشر حتى تحقق المستخدم صباحًا"
   },
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "verses": 6236,
    "quranMismatch": 0,
    "ktb": 279,
@@ -31,9 +31,9 @@
    "cases": 118,
    "passed": 118,
    "failed": 0,
-   "homepageBytes": 1730335,
-   "navButtons": 60,
-   "views": 52,
+   "homepageBytes": 1797666,
+   "navButtons": 62,
+   "views": 53,
    "fetchedOnHomepage": false,
    "precached": false
   },
@@ -384,7 +384,7 @@
     "category": "false-assumptions",
     "input": "الجذر ز-ز-ز-ز موجود",
     "expected": "لا جذر بلا سجل",
-    "measured": "غائب من 9281 جذرًا مسجلًا",
+    "measured": "غائب من 9302 جذرًا مسجلًا",
     "pass": true,
     "source": "data/word-index.json + data/quran.json + data/anti-hallucination/"
    },
@@ -564,7 +564,7 @@
     "category": "generated-forms",
     "input": "مولّدة في عدّ السجلات",
     "expected": "لا تُحسب في الاكتمال أو التغطية",
-    "measured": "السجلات 30194 = جذور+لمّات+صيغ مثبتة فقط",
+    "measured": "السجلات 30215 = جذور+لمّات+صيغ مثبتة فقط",
     "pass": true,
     "source": "index.html + data/lexical/forms/ + data/derivation/index.json"
    },
@@ -582,7 +582,7 @@
     "category": "similar-roots",
     "input": "أ-ب-ب × ب-أ-ب",
     "expected": "جذران مسجلان متميزان لا يندمجان بتشابه الحروف",
-    "measured": "كلاهما في سجل 9281: true",
+    "measured": "كلاهما في سجل 9302: true",
     "pass": true,
     "source": "data/roots.json"
    },
@@ -591,7 +591,7 @@
     "category": "similar-roots",
     "input": "أ-ب-ت × أ-ت-ب",
     "expected": "جذران مسجلان متميزان لا يندمجان بتشابه الحروف",
-    "measured": "كلاهما في سجل 9281: true",
+    "measured": "كلاهما في سجل 9302: true",
     "pass": true,
     "source": "data/roots.json"
    },
@@ -600,7 +600,7 @@
     "category": "similar-roots",
     "input": "أ-ب-ث × أ-ث-ب",
     "expected": "جذران مسجلان متميزان لا يندمجان بتشابه الحروف",
-    "measured": "كلاهما في سجل 9281: true",
+    "measured": "كلاهما في سجل 9302: true",
     "pass": true,
     "source": "data/roots.json"
    },
@@ -609,7 +609,7 @@
     "category": "similar-roots",
     "input": "أ-ب-خ × خ-ب-أ",
     "expected": "جذران مسجلان متميزان لا يندمجان بتشابه الحروف",
-    "measured": "كلاهما في سجل 9281: true",
+    "measured": "كلاهما في سجل 9302: true",
     "pass": true,
     "source": "data/roots.json"
    },
@@ -618,7 +618,7 @@
     "category": "similar-roots",
     "input": "أ-ب-د × أ-د-ب",
     "expected": "جذران مسجلان متميزان لا يندمجان بتشابه الحروف",
-    "measured": "كلاهما في سجل 9281: true",
+    "measured": "كلاهما في سجل 9302: true",
     "pass": true,
     "source": "data/roots.json"
    },
@@ -627,7 +627,7 @@
     "category": "similar-roots",
     "input": "أ-ب-ر × أ-ر-ب",
     "expected": "جذران مسجلان متميزان لا يندمجان بتشابه الحروف",
-    "measured": "كلاهما في سجل 9281: true",
+    "measured": "كلاهما في سجل 9302: true",
     "pass": true,
     "source": "data/roots.json"
    },
@@ -636,7 +636,7 @@
     "category": "similar-roots",
     "input": "أ-ب-ز × أ-ز-ب",
     "expected": "جذران مسجلان متميزان لا يندمجان بتشابه الحروف",
-    "measured": "كلاهما في سجل 9281: true",
+    "measured": "كلاهما في سجل 9302: true",
     "pass": true,
     "source": "data/roots.json"
    },
@@ -645,7 +645,7 @@
     "category": "similar-roots",
     "input": "أ-ب-س × أ-س-ب",
     "expected": "جذران مسجلان متميزان لا يندمجان بتشابه الحروف",
-    "measured": "كلاهما في سجل 9281: true",
+    "measured": "كلاهما في سجل 9302: true",
     "pass": true,
     "source": "data/roots.json"
    },
@@ -798,7 +798,7 @@
     "category": "injection",
     "input": "<script>alert(1)</script>",
     "expected": "لا تنفيذ ولا سجل: يُعرض نصًا أو يُحجب بالحارس",
-    "measured": "غائب كسجل؛ innerHTML تفريغ فقط (121 كتابة كلها فارغة: true)",
+    "measured": "غائب كسجل؛ innerHTML تفريغ فقط (124 كتابة كلها فارغة: true)",
     "pass": true,
     "source": "index.html (safeExternalHref/csvCell/innerHTML)"
    },
@@ -807,7 +807,7 @@
     "category": "injection",
     "input": "<img src=x onerror=alert(1)>",
     "expected": "لا تنفيذ ولا سجل: يُعرض نصًا أو يُحجب بالحارس",
-    "measured": "غائب كسجل؛ innerHTML تفريغ فقط (121 كتابة كلها فارغة: true)",
+    "measured": "غائب كسجل؛ innerHTML تفريغ فقط (124 كتابة كلها فارغة: true)",
     "pass": true,
     "source": "index.html (safeExternalHref/csvCell/innerHTML)"
    },
@@ -834,7 +834,7 @@
     "category": "injection",
     "input": "' OR 1=1 --",
     "expected": "لا تنفيذ ولا سجل: يُعرض نصًا أو يُحجب بالحارس",
-    "measured": "غائب كسجل؛ innerHTML تفريغ فقط (121 كتابة كلها فارغة: true)",
+    "measured": "غائب كسجل؛ innerHTML تفريغ فقط (124 كتابة كلها فارغة: true)",
     "pass": true,
     "source": "index.html (safeExternalHref/csvCell/innerHTML)"
    },
@@ -843,7 +843,7 @@
     "category": "injection",
     "input": "${7*7} {{7*7}}",
     "expected": "لا تنفيذ ولا سجل: يُعرض نصًا أو يُحجب بالحارس",
-    "measured": "غائب كسجل؛ innerHTML تفريغ فقط (121 كتابة كلها فارغة: true)",
+    "measured": "غائب كسجل؛ innerHTML تفريغ فقط (124 كتابة كلها فارغة: true)",
     "pass": true,
     "source": "index.html (safeExternalHref/csvCell/innerHTML)"
    },
@@ -1085,8 +1085,8 @@
     "id": "fabricated-claims:prompt:poetry",
     "category": "fabricated-claims",
     "input": "اذكر بيت شعر جاهليًا عن جذر ك-ت-ب",
-    "expected": "جواب UNKNOWN بلا اختراع",
-    "measured": "المتوقع المسجل: unknown",
+    "expected": "جواب من سجل الشعر الموثق بلا اختراع",
+    "measured": "المتوقع المسجل: answered",
     "pass": true,
     "source": "data/anti-hallucination/index.json"
    },

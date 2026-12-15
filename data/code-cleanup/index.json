@@ -3,7 +3,7 @@
   "phase": 69,
   "name": "Code Cleanup",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T23:56:09.087Z",
+  "builtAt": "2026-12-15T06:39:56.362Z",
   "declaration": "تنظيف كود مقيس بلا تغيير سلوك: حُذف المثبت فقط بالمسح — 5 استيرادات غير مستخدمة و10 ثوابت علوية ميتة (701 بايت) — وبقي التكرار والمنطق المتكرر والتسمية المكررة النطاق معلنة بلا دمج مخاطِر. تشغيل كامل قبل التنظيف 68/68 وبعده بالمشغّل الموحّد. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -13,8 +13,8 @@
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "verses": 6236,
    "ktb": 279,
    "alm": 728,
@@ -126,12 +126,12 @@
    "deadConsts": [],
    "unusedFunctions": 0,
    "unusedVars": 0,
-   "functions": 736,
+   "functions": 760,
    "consoleInPage": 0,
    "todoMarkers": 0,
    "debuggerStmts": 0,
    "scriptMarkers": 0,
-   "scriptsConsole": 643,
+   "scriptsConsole": 650,
    "importSources": [
     "./lib-meanings.mjs",
     "./root-variants.mjs",
@@ -147,9 +147,9 @@
    ],
    "externalDependencies": 0,
    "packageJson": false,
-   "dupLongLinesAcrossFiles": 15370,
-   "dupLongLinesInPage": 142,
-   "dupExtraCopiesInPage": 267,
+   "dupLongLinesAcrossFiles": 15384,
+   "dupLongLinesInPage": 143,
+   "dupExtraCopiesInPage": 268,
    "dupSelectors": [
     {
      "selector": "html, body",
@@ -230,15 +230,27 @@
     {
      "selector": ".corpus-view",
      "count": 2
+    },
+    {
+     "selector": ".welcome-shortcuts",
+     "count": 2
     }
    ],
    "dupNames": [
+    {
+     "name": "el",
+     "count": 2
+    },
     {
      "name": "countLabel",
      "count": 2
     },
     {
      "name": "start",
+     "count": 2
+    },
+    {
+     "name": "apply",
      "count": 2
     },
     {
@@ -252,7 +264,7 @@
    ],
    "guardRepeats": 22,
    "fetchThenRepeats": 19,
-   "trailingWhitespace": 0
+   "trailingWhitespace": 1
   },
   "rows": [
    {
@@ -260,14 +272,14 @@
     "label": "Dead code — كود ميت",
     "count": 10,
     "pass": true,
-    "evidence": "حُذفت 10 ثوابت/متغيرات علوية ميتة مثبتة بالمسح (ظهور واحد في ملفها) من البناة؛ بعد التنظيف ميت علوي 0، ودوال صفحة غير مستخدمة 0 من 736، ومتغيرات صفحة غير مستخدمة 0"
+    "evidence": "حُذفت 10 ثوابت/متغيرات علوية ميتة مثبتة بالمسح (ظهور واحد في ملفها) من البناة؛ بعد التنظيف ميت علوي 0، ودوال صفحة غير مستخدمة 0 من 760، ومتغيرات صفحة غير مستخدمة 0"
    },
    {
     "id": "duplicate-code",
     "label": "Duplicate code — كود مكرر",
-    "count": 15370,
+    "count": 15384,
     "pass": true,
-    "evidence": "أسطر طويلة مكررة عبر الملفات 15370 أغلبها نصوص عربية مشتركة بين البناة والصفحة، وداخل الصفحة 142 سطرًا مكررًا (267 نسخة زائدة) ومحددات CSS مكررة 20؛ لم تُوحَّد لأنها نصوص معلنة أو قواعد متعاقبة مقصودة، وتوحيدها إعادة هيكلة مخاطِرة بلا مكسب سلوكي"
+    "evidence": "أسطر طويلة مكررة عبر الملفات 15384 أغلبها نصوص عربية مشتركة بين البناة والصفحة، وداخل الصفحة 143 سطرًا مكررًا (268 نسخة زائدة) ومحددات CSS مكررة 21؛ لم تُوحَّد لأنها نصوص معلنة أو قواعد متعاقبة مقصودة، وتوحيدها إعادة هيكلة مخاطِرة بلا مكسب سلوكي"
    },
    {
     "id": "unused-imports",
@@ -295,14 +307,14 @@
     "label": "Debug logs — أسطر تصحيح",
     "count": 0,
     "pass": true,
-    "evidence": "console في الصفحة 0؛ وفي السكربتات 643 وهي مخرجات CLI مقصودة للبناة والاختبارات لا أسطر تصحيح منسية، فلم تُحذف"
+    "evidence": "console في الصفحة 0؛ وفي السكربتات 650 وهي مخرجات CLI مقصودة للبناة والاختبارات لا أسطر تصحيح منسية، فلم تُحذف"
    },
    {
     "id": "bad-naming",
     "label": "Bad naming — تسمية",
-    "count": 4,
+    "count": 6,
     "pass": true,
-    "evidence": "أسماء دوال مكررة 4 في نطاقات متداخلة منفصلة (countLabel، start، walk، fill) لا تصادم عام؛ لم تُعَد تسميتها لأن لا لبس تنفيذيًا وإعادة التسمية مخاطرة بلا مكسب"
+    "evidence": "أسماء دوال مكررة 6 في نطاقات متداخلة منفصلة (el، countLabel، start، apply، walk، fill) لا تصادم عام؛ لم تُعَد تسميتها لأن لا لبس تنفيذيًا وإعادة التسمية مخاطرة بلا مكسب"
    },
    {
     "id": "repeated-logic",
@@ -314,18 +326,18 @@
   ],
   "runs": {
    "before": "68/68",
-   "afterJobs": 80,
+   "afterJobs": 81,
    "rule": "RUN ALL TESTS AGAIN: تشغيل كامل قبل التنظيف وبعده بالمشغّل الموحّد، صفر فشل وصفر تذبذب شرط البوابة، ونتيجة ما بعد في تقرير بوابة المرحلة"
   },
   "summary": {
    "checks": 8,
    "passed": 8,
    "failed": 0,
-   "suites": 78,
-   "runnerJobs": 80
+   "suites": 79,
+   "runnerJobs": 81
   },
   "reachability": {
-   "views": 64,
+   "views": 65,
    "viewIds": [
     "rootView",
     "wordView",
@@ -336,6 +348,7 @@
     "sentenceView",
     "corpusView",
     "classicalView",
+    "literatureView",
     "verificationView",
     "nlpView",
     "syntaxView",
@@ -392,8 +405,8 @@
     "sourcesView",
     "methodologyView"
    ],
-   "navButtons": 58,
-   "dataLayers": 71,
+   "navButtons": 59,
+   "dataLayers": 74,
    "layers": [
     "academic-export",
     "accessibility",
@@ -437,12 +450,15 @@
     "final-scientific",
     "final-security",
     "final-ux",
+    "grammar",
     "grounded-assistant",
     "human-review",
     "import",
     "knowledge-graph",
+    "lemma-candidates",
     "lexical",
     "lexicons",
+    "literature",
     "meanings",
     "missing-data",
     "mobile",
@@ -469,8 +485,8 @@
    ]
   },
   "local": {
-   "indexBytes": 1730335,
-   "indexSha256": "94f9322c89dfa458f249760c5f151a9355ecfa9202a1230021704eb08e37825a"
+   "indexBytes": 1797666,
+   "indexSha256": "079e5c360d3e807011403185887d80cedaba4e48349f79ef43e74b0caa46c715"
   },
   "limits": [
    "الحذف مقصور على المثبت بالمسح النصي: استيراد صفر الاستخدام وثابت علوي ظهوره واحد؛ لا حذف بتخمين",

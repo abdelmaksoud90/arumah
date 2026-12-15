@@ -3,7 +3,7 @@
   "phase": 49,
   "name": "ANALYTICS",
   "schemaVersion": 1,
-  "builtAt": "2026-12-14T23:56:00.262Z",
+  "builtAt": "2026-12-15T06:30:03.300Z",
   "declaration": "تحليلات بلا تتبع: أشهر الجذور والكلمات واللمّات من تكرارات المصحف المسجلة في بيانات أرومة فقط، ونشاطك أنت (بحثك وصفحاتك وصفر نتائجك) على جهازك فقط إن فعّلته بنفسك — مقفول افتراضيًا، قابل للمسح والتصدير، ولا يُرسل لأي خادم ولا توجد حسابات ولا أرقام زوار.",
   "method": "أشهر الجذور بترتيب quranCount المسجل تنازليًا والتعادل أبجديًا؛ أشهر الكلمات واللمّات بتكرار سجلات البحث المتقدم المسجل تنازليًا والتعادل أبجديًا؛ نشاط الجهاز أحداث محلية (search/root/word/zero) بسقف 500 وبإلغاء تكرار ثانيتين، وتجميعها واتجاهها اليومي بقواعد معلنة في النواة قابلة لإعادة الحساب.",
   "publishState": {
@@ -25,7 +25,7 @@
    "topLemma": "الله",
    "topLemmaFrequency": 2699,
    "rootsWithQuranCount": 1625,
-   "records": 30194,
+   "records": 30215,
    "verses": 6236,
    "backend": false,
    "accounts": false,
@@ -481,7 +481,7 @@
   ],
   "freqBands": {
    "1": 10720,
-   "zero": 7657,
+   "zero": 7678,
    "21-100": 976,
    "2-5": 6293,
    "101+": 279,
@@ -567,16 +567,16 @@
    "sentAnywhere": false
   },
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "verses": 6236,
    "quranMismatch": 0,
    "ktbVerses": 279,
    "elmVerses": 728,
    "coveragePct": 98.53,
-   "meanings": 9016,
-   "senses": 9106,
-   "evidence": 82427,
+   "meanings": 9176,
+   "senses": 9266,
+   "evidence": 85181,
    "patterns": 41,
    "gold": {
     "correct": 14529,
@@ -587,14 +587,14 @@
    }
   },
   "sourceHashes": {
-   "roots": "40fa37242fad2ecca1928713f2bf41d363deca1520968bea2afdf8200e9cec39",
+   "roots": "2bf0c448a1351bd505c1e8686a394d29c0a3feee7df62108655fa9830c88b135",
    "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
    "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
-   "meanings": "84709082d54edb0af13eb543c6a8ed6ac39750a1cec8d44c76b64245123d183e",
-   "lexical": "240a32d0516b4c7d04101fedbc7e7510668f0c25c1da49347dfe19d78661eb16",
-   "advancedIndex": "7f12d8dabcf1e3fce291b2db8e535c3bce103c9c2e0fb6403fe673612368dac7",
-   "evidence": "adf722db0771479247bbae3bcf20435c2fa2b3990c2116032f91c18e508777d2",
-   "patterns": "7f5dbf61d3a2ff4a143116a985f4c6fe4edc0a6fe8942888dece3f37adb0bed8"
+   "meanings": "2ea10ba034436634d2f743b92c3121d0b261831b96b20577c98c52aa62dab80a",
+   "lexical": "6a0e5c05e7c219e7468454315b49dbd40755ff28ac54188e21e1fd99d2e78d69",
+   "advancedIndex": "fd7f8b733dfe0bfa4c635f076077c9d8b2634ac065ecb490dbe99ea5da4f924a",
+   "evidence": "6a60887594026c219275eacc791d44879bda670f05f0759fb00d7d7495d71aca",
+   "patterns": "79cdadbceef10e9e10c00b79290a2c00a8583a7ab9011636cb400553b52e63e5"
   },
   "limitations": [
    "الشهرة هنا تكرار في مدونة المصحف المسجلة فقط، لا شعبية استخدام ولا بحث عند الناس.",
