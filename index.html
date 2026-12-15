@@ -62,17 +62,17 @@
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #17110c;
-          --bg-soft: #1e1710;
-          --surface: #241b12;
+          --bg: #131110;
+          --bg-soft: #1b1713;
+          --surface: #211b16;
           --text: #ede3d3;
           --text-strong: #f7efe1;
-          --muted: #b3a08a;
-          --line: #3a2c1e;
-          --line-strong: #4a3826;
+          --muted: #c0b09a;
+          --line: #38302a;
+          --line-strong: #4a4038;
           --brown: #d9b48a;
           --brown-deep: #ecd3ac;
-          --brown-soft: #2e2115;
+          --brown-soft: #26201a;
           --editorial: #7fd1c8;
           --shadow: 0 18px 40px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.25);
           --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.22);
@@ -2482,7 +2482,27 @@
       @media(min-width:640px){.task-grid{grid-template-columns:repeat(3,1fr)}}
       @media(min-width:900px){.dict-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}.corpus-view{max-width:920px}}
       @media(min-width:1200px){.page{--container:760px}.corpus-view{max-width:1040px}}
-    </style>
+          /* v137 — تنقّل مدمج: مجموعات قابلة للطي وشبكة عمودين، لا حبوب عملاقة */
+      .nav-actions{display:block;width:100%;max-width:var(--container);margin:18px auto 0;text-align:start}
+      .nav-visible-label{font-size:var(--text-base);font-weight:var(--weight-bold);color:var(--text-strong);text-align:start;margin:26px auto 4px;max-width:var(--container)}
+      .nav-group{border:1px solid var(--line);border-radius:var(--radius-xl);background:var(--surface);margin:10px 0;overflow:hidden}
+      .nav-summary{cursor:pointer;list-style:none;padding:var(--space-4) var(--space-6);min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
+      .nav-summary::-webkit-details-marker{display:none}
+      .nav-summary::after{content:"▾";color:var(--muted);font-size:var(--text-base);transition:transform .15s ease}
+      .nav-group:not([open]) .nav-summary::after{transform:rotate(90deg)}
+      .nav-summary .nav-group-title{flex:1 1 auto;width:auto;margin:0;text-align:start;font-size:var(--text-base);color:var(--text-strong)}
+      .nav-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2);padding:4px var(--space-4) 14px}
+      .nav-grid .nav-group-title{grid-column:1/-1;text-align:start;margin:12px 0 0}
+      .browse-btn{width:100%;min-height:46px;padding:var(--space-2) var(--space-4);border-radius:var(--radius-md);font-size:var(--text-base);justify-content:flex-start;gap:var(--space-2);box-shadow:none;background:var(--bg-soft)}
+      .browse-btn svg{width:17px;height:17px;flex:0 0 auto}
+      .task-grid{gap:var(--space-3)}
+      .task-card{border-radius:var(--radius-xl);padding:var(--space-6);min-height:92px}
+      .chips{gap:var(--space-2)}
+      .chip{min-height:44px;padding:var(--space-2) var(--space-7);border-radius:var(--radius-pill);font-size:var(--text-md)}
+      footer,.site-footer{text-align:center;line-height:var(--leading-loose)}
+      @media(max-width:400px){.nav-grid{grid-template-columns:1fr 1fr;gap:6px;padding-inline:var(--space-2)}.browse-btn{font-size:14px;padding:var(--space-2) var(--space-3)}}
+</style>
+
   </head>
   <body>
     <a class="skip-link" href="#mainContent">تخطَّ إلى المحتوى</a>
@@ -2521,7 +2541,7 @@
         </div>
         <p class="nav-visible-label" aria-hidden="true">القائمة — كل الأدوات</p>
         <nav class="browse-link-wrap nav-actions" aria-label="أقسام أرومة">
-          <h2 class="nav-group-title">البحث والاستكشاف</h2>
+<details class="nav-group" open><summary class="nav-summary"><h2 class="nav-group-title">البحث والاستكشاف</h2></summary><div class="nav-grid">
           <button type="button" class="browse-btn" id="browseBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect></svg>
             تصفح الحروف
@@ -2530,7 +2550,8 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v18"></path><path d="M16 3v18"></path><path d="M4 8h4"></path><path d="M16 16h4"></path><path d="M5 8l3-3 3 3"></path><path d="M13 16l3 3 3-3"></path></svg>
             قارن جذرين
           </button>
-          <h2 class="nav-group-title">النصوص والتحليل</h2>
+          </div></details>
+<details class="nav-group" open><summary class="nav-summary"><h2 class="nav-group-title">النصوص والتحليل</h2></summary><div class="nav-grid">
           <button type="button" class="browse-btn" id="analyzerBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 11h16"></path><path d="M4 16h10"></path></svg>
             حلّل نص
@@ -2567,7 +2588,8 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"></path><path d="M4 12h10"></path><path d="M4 18h13"></path><circle cx="19" cy="12" r="2"></circle></svg>
             محلل الجمل
           </button>
-          <h2 class="nav-group-title">البحث المتخصص</h2>
+          </div></details>
+<details class="nav-group"><summary class="nav-summary"><h2 class="nav-group-title">البحث المتخصص</h2></summary><div class="nav-grid">
           <button type="button" class="browse-btn" id="rootFinderBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.8-3.8"></path><path d="M11 8v6M8 11h6"></path></svg>
             باحث الجذور
@@ -2592,7 +2614,8 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2.5"></circle><circle cx="19" cy="6" r="2.5"></circle><circle cx="12" cy="18" r="2.5"></circle><path d="M7.5 6h9M6.5 8l4 7.5M17.5 8l-4 7.5"></path></svg>
             الرسم المعرفي
           </button>
-          <h2 class="nav-group-title">البحث العلمي</h2>
+          </div></details>
+<details class="nav-group"><summary class="nav-summary"><h2 class="nav-group-title">البحث العلمي</h2></summary><div class="nav-grid">
           <button type="button" class="browse-btn" id="workspaceBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 19a2 2 0 0 1 2-2h13"></path><path d="M9 7h6M9 11h4"></path></svg>
             مساحة البحث
@@ -2609,7 +2632,8 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
             منع الهلوسة
           </button>
-          <h2 class="nav-group-title">الجودة والبيانات</h2>
+          </div></details>
+<details class="nav-group nav-dev"><summary class="nav-summary"><h2 class="nav-group-title">أدوات متقدمة — للباحث والمطوّر</h2></summary><div class="nav-grid"><h2 class="nav-group-title">الجودة والبيانات</h2>
           <button type="button" class="browse-btn" id="rootCompletenessBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"></path><path d="M10 20V4"></path><path d="M16 20v-7"></path><path d="M22 20H2"></path></svg>
             اكتمال الجذور
@@ -2759,7 +2783,8 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"></path><path d="M9 8h7"></path><path d="M9 12h7"></path><path d="M9 16h4"></path></svg>
             التوثيق
           </button>
-        </nav>
+        </div></details>
+</nav>
         <div class="install-wrap">
           <button type="button" class="install-btn" id="installBtn" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 11l5 5 5-5"></path><path d="M4 20h16"></path></svg>
@@ -17554,8 +17579,7 @@
               '<title>' + exportXmlEscape(title) + '</title>' +
               '<style>body{font-family:serif;line-height:2;margin:2cm;white-space:pre-wrap}</style>' +
               '</head><body>' + exportXmlEscape(exportTxt(academicExportItems, title)) +
-              '    <div class="toast" id="appToast" role="status" aria-live="polite" hidden></div>
-  </body></html>');
+              '</body></html>');
             w.document.close();
             w.focus();
             w.print();
@@ -23162,6 +23186,7 @@
         });
       })();
     </script>
+    <div class="toast" id="appToast" role="status" aria-live="polite" hidden></div>
     <button type="button" class="back-to-top" id="backToTopBtn" aria-label="العودة إلى أعلى الصفحة">↑ الأعلى</button>
     <script>
       /* إصلاحات عيوب 2026-12-14: عودة للأعلى + أرقام عربية مشرقية في العرض فقط.
