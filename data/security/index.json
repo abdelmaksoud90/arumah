@@ -2,18 +2,18 @@
  "meta": {
   "phase": 57,
   "name": "Security",
-  "builtAt": "2026-12-14T23:57:37.507Z",
+  "builtAt": "2026-12-15T06:30:11.947Z",
   "inventory": {
-   "roots": 9281,
-   "records": 30194,
+   "roots": 9302,
+   "records": 30215,
    "verses": 6236,
    "quranMismatch": 0,
    "ktbVerses": 279,
    "elmVerses": 728,
    "coveragePct": 98.53,
-   "meanings": 9016,
-   "senses": 9106,
-   "evidence": 82427,
+   "meanings": 9176,
+   "senses": 9266,
+   "evidence": 85181,
    "patterns": 41,
    "gold": {
     "correct": 14529,
@@ -30,13 +30,13 @@
    "present": 7,
    "fixes": 2,
    "secretHits": 0,
-   "scannedFiles": 167,
+   "scannedFiles": 172,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
   },
   "sinks": {
-   "innerHTMLWrites": 121,
+   "innerHTMLWrites": 124,
    "innerHTMLNonEmptyWrites": 0,
    "insertAdjacentHTML": 0,
    "documentWrite": 1,
@@ -44,8 +44,8 @@
    "evalCalls": 0,
    "newFunction": 0,
    "outerHTMLWrites": 0,
-   "textContentUses": 308,
-   "createElementUses": 46,
+   "textContentUses": 327,
+   "createElementUses": 50,
    "objectAssign": 0,
    "postMessage": 0,
    "inlineEventHandlers": 0,
@@ -54,10 +54,10 @@
    "externalScripts": 0
   },
   "links": {
-   "blankLinks": 2,
-   "blankNoopener": 7,
-   "dynamicHrefs": 15,
-   "guardedHrefs": 5,
+   "blankLinks": 3,
+   "blankNoopener": 10,
+   "dynamicHrefs": 19,
+   "guardedHrefs": 9,
    "externalHosts": [
     "http://schemas.openxmlformats.org",
     "http://www.w3.org",
@@ -68,7 +68,11 @@
   "storage": {
    "localStorageLiteralKeys": [
     "arumah-analytics-v1",
-    "arumah-backup-rollback-v1"
+    "arumah-backup-rollback-v1",
+    "arumah-conflict-notes",
+    "arumah-lang",
+    "arumah-owner",
+    "arumah-phone-check-"
    ],
    "fileInputs": 5,
    "jsonParse": 14,
@@ -98,7 +102,7 @@
    {
     "id": "xss",
     "status": "present-measured",
-    "evidence": "innerHTML كتابات 121 كلها تفريغ، غير الفارغة 0؛ textContent ×308؛ eval 0"
+    "evidence": "innerHTML كتابات 124 كلها تفريغ، غير الفارغة 0؛ textContent ×327؛ eval 0"
    },
    {
     "id": "csrf",
@@ -118,7 +122,7 @@
    {
     "id": "secrets",
     "status": "present-measured",
-    "evidence": "مسح 167 ملفًا منشورًا بأنماط مفاتيح معروفة: إصابات 0"
+    "evidence": "مسح 172 ملفًا منشورًا بأنماط مفاتيح معروفة: إصابات 0"
    },
    {
     "id": "rate-limiting",
@@ -128,7 +132,7 @@
    {
     "id": "external-links",
     "status": "present-measured",
-    "evidence": "target=_blank ×2 كلها rel=noopener؛ روابط ديناميكية 15 منها محروسة البروتوكول 5"
+    "evidence": "target=_blank ×3 كلها rel=noopener؛ روابط ديناميكية 19 منها محروسة البروتوكول 9"
    },
    {
     "id": "csp",
