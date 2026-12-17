@@ -62,7 +62,7 @@ check('suites/runner',meta.summary.suites===suites.length&&
  meta.summary.runnerJobs===suites.length+2&&suites.length===79);
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v130 no precache',sw.includes('arumah-static-v148')&&
+ check(f+' v130 no precache',sw.includes('arumah-static-v149')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-gate/.test(sw));}
 check('index bytes',meta.inventory.indexBytes===Buffer.byteLength(html));
 check('limits declared',meta.limits.length===4);

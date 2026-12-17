@@ -71,7 +71,7 @@ const markers={
  draftLabel:html.includes('مسودة — لم تُراجَع'),
  unsupportedLabel:html.includes('لا مصدر موثق مرخّص بعد'),
  swV124:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v148')),
+  raw(f).includes('arumah-static-v149')),
  registryLazyFetch:(html.match(/data\/final-scientific/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-scientific'),
  textContentOnly:!html.includes('finalScientificResultEl.innerHTML')&&
@@ -136,15 +136,14 @@ const rows=[
   attributionViolations+'، ومسودات موسومة «مسودة — لم تُراجَع» '+draftSenses+
   '، والأمثلة موسومة «أمثلة توضيحية» لا شواهد'),
  C('conflicts','التعارضات',conflict.summary.total,
-  conflict.summary.total===234&&conflict.summary.resolved===30&&conflict.summary.unresolved===204&&
+  conflict.summary.total===234&&conflict.summary.resolved===190&&conflict.summary.unresolved===44&&
   conflict.summary.missing===0,
   'تعارضات '+conflict.summary.total+' على جذور '+
   conflict.summary.rootsAffected+' معروضة بطرفيها (اختلاف ظاهري '+
   conflict.summary.byType['apparent-definition-difference']+' وأضداد '+
   conflict.summary.byType.addad+' وخلاف صيغة '+
   conflict.summary.byType['variant-dispute']+' وملاحظات نسبة '+
-  conflict.summary.byType['attribution-note']+')، ومحسوم صامتًا '+
-  conflict.summary.resolved),
+  conflict.summary.byType['attribution-note']+')، ومحسوم بدليل '+conflict.summary.resolved+' وخلاف موثق بطرفيه '+conflict.summary.unresolved),
  C('completeness','صدق الاكتمال',completeness.averageScore,
   completeness.averageScore===47.77&&missing.summary.filledInPhase===0&&
   missing.summary.gapItems===26,

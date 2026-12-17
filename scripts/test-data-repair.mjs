@@ -92,7 +92,7 @@ check('ui lazy',['dataRepairView','dataRepairBtn',
  html.split("fetch('data/data-repair/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v95 lazy',sw.includes('arumah-static-v148')&&
+ check(f+' v95 lazy',sw.includes('arumah-static-v149')&&
   !sw.includes('data/data-repair'));}
 const raw=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));

@@ -104,7 +104,7 @@ const books = dictionary.books.map((b) => {
     id: b.id, short: b.short, author: b.author || 'غير معروف في البيانات — فجوة نسبة صريحة', authorDeath: b.authorDeath,
     governingOrder: b.governingOrder,
     entries: per.entries ?? null, roots: per.roots ?? null,
-    edition: null, volume: null, page: null,
+    edition: b.edition ?? null, printEdition: b.printEdition ?? null, printEditionStatus: b.printEditionStatus ?? null, digitalSource: b.digitalSource ?? null, editionNote: b.editionNote ?? null, volume: null, page: null,
     locationStatus: b.locationStatus,
     datasetLicense: b.datasetLicense,
     fullText: false,

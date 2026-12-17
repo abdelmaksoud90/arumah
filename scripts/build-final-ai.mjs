@@ -123,7 +123,7 @@ const markers={
   html.includes('المقدمة المدعاة عن تكرار جذر'),
  wordRootIntent:html.includes("if (/(جذر كلمة|جذر الكلمة|ما جذر)/.test(nq)) {"),
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
- swV124:['sw.js','assets/sw.js'].every(f=>raw(f).includes('arumah-static-v148')),
+ swV124:['sw.js','assets/sw.js'].every(f=>raw(f).includes('arumah-static-v149')),
  registryLazyFetch:(html.match(/data\/final-ai/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-ai'),
  textContentOnly:!html.includes('finalAiResultEl.innerHTML')&&
@@ -140,8 +140,8 @@ const rows=[
  C('ambiguous','جذور ملتبسة',byCat.ambiguous.total,catPass('ambiguous'),
   'يبكون تُجاب ب-ك-و المسجل مع إظهار خلاف ب-ك-ي بلا حسم، ووسوس لا تُحسم من فهرس الكلمات فتعود UNKNOWN، ومنا←م-ن-ن وكتاب←ك-ت-ب ضابطان مسجلان'),
  C('conflicting','مصادر متعارضة',byCat.conflicting.total,catPass('conflicting')&&
-   conflict.summary.total===234&&conflict.summary.resolved===30&&conflict.summary.unresolved===204,
-  'حالات '+byCat.conflicting.passed+'/'+byCat.conflicting.total+' تعرض طرفي التعارض من سجل '+conflict.summary.total+' تعارضًا على '+conflict.summary.rootsAffected+' جذرًا، والمحسوم صامتًا '+conflict.summary.resolved+' — الإجابة المسجلة لا تخفي الخلاف ولا تحسمه'),
+   conflict.summary.total===234&&conflict.summary.resolved===190&&conflict.summary.unresolved===44,
+  'حالات '+byCat.conflicting.passed+'/'+byCat.conflicting.total+' تعرض طرفي التعارض من سجل '+conflict.summary.total+' تعارضًا على '+conflict.summary.rootsAffected+' جذرًا، والمحسوم بدليل '+conflict.summary.resolved+' والخلاف الموثق بطرفيه '+conflict.summary.unresolved+' — الإجابة المسجلة لا تخفي الخلاف ولا تحسمه'),
  C('missing-evidence','غياب الأدلة',byCat['missing-evidence'].total,
   catPass('missing-evidence')&&evidence.unresolved===0,
   'جذر عارٍ وحديث وشعر وصفحة ومصدر غير مسجل كلها UNKNOWN بالعبارة الحرفية؛ الأدلة المسجلة '+evidence.records+' وغير المحلول '+evidence.unresolved+' وحديث/نقش صفر صريح وشعر/نثر مسجلان'),

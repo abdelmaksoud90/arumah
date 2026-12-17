@@ -75,10 +75,9 @@ const gaps=[
   'مراجعة تحريرية بشرية بمصدرين معتمدين لكل جذر',
   'لا جذر مكرر؛ الخلافي يُربط بالجذر القائم مع إظهار الخلاف',
   'open-editorial-review','data/final-root-audit'),
- G('P1','conflicts-unresolved','تعارضات معروضة بطرفيها بلا حسم',conflict.summary.total,
+ G('P1','conflicts-unresolved','تعارضات معروضة بطرفيها بلا حسم',conflict.summary.unresolved,
   conflict.summary.total+' تعارضًا على '+conflict.summary.rootsAffected+
-  ' جذرًا (ظاهري 160 وأضداد 30 وصيغة 35 ونسبة 9)، محسوم صامتًا '+
-  conflict.summary.resolved,
+  ' جذرًا (ظاهري 160 وأضداد 30 وصيغة 35 ونسبة 9)، محسوم بدليل '+conflict.summary.resolved+' وباقٍ خلاف موثق '+conflict.summary.unresolved,
   'مصدر مراجع ومرحلة تحرير معلنة لحسم كل تعارض',
   'الحسم بالدليل مع بقاء الطرفين في السجل؛ لا حسم صامت أبدًا',
   'open-editorial-review','data/conflict'),
@@ -162,7 +161,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV127:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v148')),
+  raw(f).includes('arumah-static-v149')),
  registryLazyFetch:(html.match(/data\/final-gap-analysis/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-gap-analysis'),
  textContentOnly:!html.includes('finalGapResultEl.innerHTML')&&
@@ -170,7 +169,7 @@ const markers={
  missingRecordMatches:missing.summary.gapItems===26&&
   missing.summary.filledInPhase===0,
  conflictRecordMatches:conflict.summary.total===234&&
-  conflict.summary.resolved===30&&conflict.summary.unresolved===204};
+  conflict.summary.resolved===190&&conflict.summary.unresolved===44};
 const C=(id,label,count,pass,evidence)=>({id,label,count,pass:!!pass,evidence});
 const rows=[
  C('p0','P0 حرجة مصنفة بلا إخفاء',byPriority.P0,

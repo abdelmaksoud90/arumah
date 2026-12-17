@@ -45,7 +45,7 @@ check('ui lazy',['importView','importBtn','الاستيراد — تجهيز م�
  'arumah-import-staging-v1'].every(m=>html.includes(m))&&
  html.split("fetch('data/import/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v94 lazy',sw.includes('arumah-static-v148')&&!sw.includes('data/import'));}
+ check(f+' v94 lazy',sw.includes('arumah-static-v149')&&!sw.includes('data/import'));}
 const raw=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))if(rawMap.get(r)!==t)mismatch++;

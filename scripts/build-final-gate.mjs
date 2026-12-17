@@ -62,7 +62,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV129:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v148')),
+  raw(f).includes('arumah-static-v149')),
  registryLazyFetch:(html.match(/data\/final-gate/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-gate'),
  textContentOnly:!html.includes('finalGateResultEl.innerHTML')&&
@@ -107,8 +107,7 @@ const report=[
   L('Data quality score',quality.summary.overallScore+'/100، انتهاكات حرجة '+
    quality.summary.criticalViolations),
   L('Provenance','نسبة بلا اقتباس موسومة مسودة؛ طبعة/صفحة المعاجم null صريحة'),
-  L('Conflicts',conflict.summary.total+' معروضة بطرفيها، محسوم صامتًا '+
-   conflict.summary.resolved)]},
+  L('Conflicts',conflict.summary.total+' معروضة بطرفيها، محسوم بدليل '+conflict.summary.resolved+' وخلاف موثق '+conflict.summary.unresolved)]},
  {id:'nlp',title:'NLP — معالجة اللغة',lines:[
   L('Morphology','مرشحات مرتبة وغموض معلن؛ تغطية المحلل '+
    coverage.analyzedDistinctPct+'%'),

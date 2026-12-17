@@ -97,7 +97,7 @@ check('citations resolved inference 0',
  meta.summary.aiInference===0&&resolved===claims&&inference===0&&
  unknownExact===unknownClaims&&retestResolved===retestClaims);
 check('conflicts 234 resolved 0 generative 0',
- conflict.summary.total===234&&conflict.summary.resolved===30&&conflict.summary.unresolved===204&&
+ conflict.summary.total===234&&conflict.summary.resolved===190&&conflict.summary.unresolved===44&&
  meta.summary.generativeInference===0&&meta.summary.externalModel===0);
 check('sal verbatim',meanings.find(m=>m.root==='س-أ-ل').summary
  .startsWith('السؤال: طلبُ الشيءِ أو الخبر')&&meta.markers.salVerbatim);
@@ -116,7 +116,7 @@ check('registry lazy not precached',
  (html.match(/data\/final-ai/g)||[]).length===1&&
  !raw('sw.js').includes('data/final-ai'));
 for(const f of ['sw.js','assets/sw.js'])
- check(f+' v124',raw(f).includes('arumah-static-v148'));
+ check(f+' v124',raw(f).includes('arumah-static-v149'));
 check('index size matches',meta.local.indexBytes===Buffer.byteLength(html));
 check('gold/coverage unchanged',meta.inventory.goldCorrect===14529&&
  meta.inventory.goldCovered===14544&&meta.inventory.wrong===12&&

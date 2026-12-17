@@ -20,7 +20,7 @@ for(const[p,h]of Object.entries(meta.sourceHashes))
  check('source hash '+p,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex')===h);
 check('ui lazy',['missingDataView','missingDataBtn','مركز البيانات المفقودة',"fetch('data/missing-data/index.json')",'function missingDataFilter','function missingImportSummary','function openMissingData','missingDataZeroBtn','missingDataImportFile'].every(m=>html.includes(m))&&html.split("fetch('data/missing-data/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v90 lazy',sw.includes('arumah-static-v148')&&!sw.includes('data/missing-data'));}
+ check(f+' v90 lazy',sw.includes('arumah-static-v149')&&!sw.includes('data/missing-data'));}
 /* independent recomputation */
 const adv=read('data/advanced-search/index.json').meta.inventory;
 const zero=read('data/zero-result/index.json').meta;

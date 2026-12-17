@@ -87,7 +87,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV128:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v148')),
+  raw(f).includes('arumah-static-v149')),
  registryLazyFetch:(html.match(/data\/final-completeness/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-completeness'),
  textContentOnly:!html.includes('finalCompletenessResultEl.innerHTML')&&

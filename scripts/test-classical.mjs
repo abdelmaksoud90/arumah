@@ -62,11 +62,16 @@ for (const b of d.books) {
   const src = dictionary.books.find((x) => x.id === b.id);
   const per = dictionary.perBook[b.id] || {};
   if (!src || b.entries !== per.entries || b.roots !== per.roots ||
-      b.edition !== null || b.volume !== null || b.page !== null ||
+      b.edition !== src.edition || b.printEdition !== src.printEdition ||
+      b.printEditionStatus !== src.printEditionStatus ||
+      JSON.stringify(b.digitalSource) !== JSON.stringify(src.digitalSource) ||
+      !b.digitalSource || b.digitalSource.proven !== true ||
+      b.volume !== null || b.page !== null ||
       b.datasetLicense !== src.datasetLicense) bookDiffs++;
 }
-check('الكتب التسعة مطابقة لفهرس Phase 17 (مداخل/جذور/ترخيص، طبعة null)',
-  bookDiffs === 0 &&
+check('الكتب التسعة مطابقة لفهرس Phase 17 (مصدر رقمي مثبت للكل، طبعة مطبوعة لين فقط و8 null)',
+  bookDiffs === 0 && d.books.filter((b) => b.printEdition !== null).length === 1 &&
+  d.books.find((b) => b.printEdition !== null).id === 'SRC-DICT-ENGLISH' &&
   d.books.reduce((s, b) => s + b.entries, 0) === dictionary.entries);
 check('مؤلف المعجم الإنجليزي مثبت: Edward William Lane',
   d.books.find((b) => b.id === 'SRC-DICT-ENGLISH').author ===
@@ -155,7 +160,7 @@ check('بيانات النصوص الكلاسيكية كسولة: جلب واح�
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = readFileSync(join(ROOT, swFile), 'utf8');
   check('SW v71 وبلا حفظ مسبق للنصوص الكلاسيكية: ' + swFile,
-    sw.includes('arumah-static-v148') && !sw.includes('data/classical'));
+    sw.includes('arumah-static-v149') && !sw.includes('data/classical'));
 }
 
 console.log(`\ntest-classical: ${passed} passed, ${failed} failed`);

@@ -14,7 +14,7 @@ const cs=meta.coverageStandard;
 check('coverage denominator union',cs.lisan345===9263&&cs.reviewedAdditions===11&&cs.zeroDecisionRoots===7&&cs.union===9302&&cs.present===9302&&cs.listCoveragePct===100&&cs.lexiconRoots===9290&&cs.derivativeRoots===1619&&cs.derivativeLemmas===4253);
 for(const s of meta.sources)check('source hash '+s.path,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,s.path))).digest('hex')===s.sha256);
 check('ui lazy',['rootCompletenessView','rootCompletenessBtn','اكتمال الجذور',"fetch('data/root-completeness/index.json')",'rootCompletenessSection','renderRootCompleteness(entry)'].every(m=>html.includes(m))&&html.split("fetch('data/root-completeness/index.json')").length===2);
-for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');check(f+' v89 lazy',sw.includes('arumah-static-v148')&&!sw.includes('data/root-completeness'));}
+for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');check(f+' v89 lazy',sw.includes('arumah-static-v149')&&!sw.includes('data/root-completeness'));}
 /* independent recomputation from recorded layers */
 const roots=read('data/roots.json'),quran=read('data/quran.json'),patterns=read('data/patterns.json');
 const shardRoots=dir=>{const m=new Map();

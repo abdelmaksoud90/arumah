@@ -26,10 +26,12 @@ check('meta phase/formats/books/types/cases', meta.phase === 34 &&
 check('formats master+brief', ['pdf', 'docx', 'txt', 'csv', 'json',
   'bibtex', 'ris', 'csl-json', 'plain'].every((id) =>
   meta.formats.some((f) => f.id === id)));
-check('books recomputed null edition/volume/page',
+check('books recomputed edition from dict (Lane only), null volume/page',
   meta.books.every((b, i) => b.id === dict.books[i].id &&
-    b.author === dict.books[i].author && b.edition === null &&
-    b.volume === null && b.page === null));
+    b.author === dict.books[i].author && b.edition === dict.books[i].edition &&
+    b.volume === null && b.page === null) &&
+  meta.books.filter((b) => b.edition !== null).length === 1 &&
+  meta.books.find((b) => b.edition !== null).id === 'SRC-DICT-ENGLISH');
 check('inventory recomputed', inv.roots === roots.length &&
   inv.records === 30215 && inv.verses === Object.keys(quran.verses).length &&
   inv.meanings === 9290 && inv.senses === 9380 && inv.evidence === 85181 &&
@@ -51,7 +53,7 @@ check('ui markers/lazy', ['academicExportView', 'academicExportBtn',
   html.split("fetch('data/academic-export/index.json')").length === 2);
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = fs.readFileSync(path.join(root, swFile), 'utf8');
-  check(swFile + ' v83 no precache', sw.includes('arumah-static-v148') &&
+  check(swFile + ' v83 no precache', sw.includes('arumah-static-v149') &&
     !sw.includes('data/academic-export'));
 }
 
@@ -126,6 +128,13 @@ check('pdf declared print text', E.exportRender('pdf', items, 'بحث PDF')
 check('bibliography sorted deterministic',
   JSON.stringify(E.exportBibliography(items).map((x) => x.id)) ===
   JSON.stringify(E.exportBibliography(items.slice().reverse()).map((x) => x.id)));
+const laneItem = E.exportBookItem(meta.books.find((b) => b.id === 'SRC-DICT-ENGLISH'));
+check('Lane proven edition exported, volume/page null',
+  laneItem.edition === meta.books.find((b) => b.id === 'SRC-DICT-ENGLISH').edition &&
+  laneItem.volume === null && laneItem.page === null &&
+  E.exportPlain([laneItem], 'Lane').includes('Arabic-English Lexicon, London 1863-93') &&
+  /edition\s*=/.test(E.exportBibtex([laneItem])) &&
+  JSON.parse(E.exportJson([laneItem], 'Lane')).items[0].edition === laneItem.edition);
 check('invalid rejected', throws(() => E.exportNormalizeItems([])) &&
   throws(() => E.exportNormalizeItems([{ type: 'x', title: 't' }])) &&
   throws(() => E.exportVerseItem('x', 't')) &&

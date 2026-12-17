@@ -68,11 +68,13 @@ const entityTypes = [
 const books = dict.meta.books.map((b) => ({
   id: b.id, title: b.short, fullTitle: b.book, author: b.author,
   authorDeath: b.authorDeath, governingOrder: b.governingOrder,
-  edition: null, volume: null, page: null,
+  edition: b.edition ?? null, volume: null, page: null,
   locationStatus: b.locationStatus, datasetLicense: b.datasetLicense
 }));
-if (books.length !== 9 || books.some((b) => b.edition !== null ||
-    b.volume !== null || b.page !== null)) {
+if (books.length !== 9 ||
+    books.filter((b) => b.edition !== null).length !== 1 ||
+    books.find((b) => b.edition !== null).id !== 'SRC-DICT-ENGLISH' ||
+    books.some((b) => b.volume !== null || b.page !== null)) {
   throw new Error('books registry differs');
 }
 const cases = [
@@ -85,7 +87,7 @@ const cases = [
   { id: 'json-roundtrip', label: 'JSON ذهاب وعودة بمطابقة العناصر' },
   { id: 'docx-zip', label: 'DOCX حزمة OOXML قابلة للفتح والتحقق' },
   { id: 'pdf-print', label: 'PDF بعرض طباعة RTL معلن' },
-  { id: 'null-fields', label: 'طبعة ومجلد وصفحة null صريحة في كل الصيغ' }
+  { id: 'null-fields', label: 'المجلد والصفحة null صريحة، وطبعة Lane المثبتة وحدها تظهر' }
 ];
 
 const data = {
@@ -121,7 +123,7 @@ const data = {
       coveragePct: inv.coveragePct
     },
     limitations: [
-      'الطبعة والمجلد والصفحة غير مثبتة للمعاجم التسعة في سجل المصادر — تظهر «غير مسجل» ولا تُستكمل من الذاكرة.',
+      'طبعة Lane وحدها مثبتة في سجل المصادر وتُصدَّر كما سُجلت؛ طبعات المعاجم العربية الثمانية غير معلنة من مصدرها الرقمي، والمجلد والصفحة غير مسجلين لأي كتاب — تظهر «غير مسجل» ولا تُستكمل من الذاكرة.',
       'سنة وفاة المؤلف حيث ثبتت ليست سنة نشر الطبعة، ولا تُصدَّر حقل سنة نشر.',
       'PDF يولّده متصفح المستخدم من عرض طباعة RTL؛ لا خط عربي مضمّن من أرومة ولا ادعاء تطابق بصري بين المتصفحات.',
       'حواشي DOCX فقرات مرقمة في نهاية المستند، لا حواشي Word سفلية أصلية.',

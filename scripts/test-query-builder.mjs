@@ -197,7 +197,7 @@ for (const marker of ['queryBuilderView', 'queryBuilderBtn', 'function openQuery
 check('lazy: one query-builder fetch site', html.split("fetch('data/query-builder/index.json')").length === 2);
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = fs.readFileSync(path.join(root, swFile), 'utf8');
-  check(swFile + ' v79, no precache', sw.includes('arumah-static-v148') &&
+  check(swFile + ' v79, no precache', sw.includes('arumah-static-v149') &&
     !sw.includes('data/query-builder'));
 }
 console.log(`test-query-builder: ${passed}/${passed + failed}`);

@@ -132,7 +132,7 @@ check(html.includes('wordSemanticSection'), 'قسم الدلالة في صفحة
 check(html.includes("fetch('data/semantic/'"), 'جلب شظية الدلالة كسولًا');
 const sw = readFileSync(join(ROOT, 'sw.js'), 'utf8');
 const swAssets = readFileSync(join(ROOT, 'assets/sw.js'), 'utf8');
-check(sw.includes('arumah-static-v148') && swAssets.includes('arumah-static-v148'),
+check(sw.includes('arumah-static-v149') && swAssets.includes('arumah-static-v149'),
   'SW v68 في المسارين (Phase 19)');
 check(!sw.includes('data/semantic'), 'شظايا الدلالة غير محفوظة مسبقًا');
 

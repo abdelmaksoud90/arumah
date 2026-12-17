@@ -43,7 +43,7 @@ check('p0 honest',gap['release-held'].priority==='P1'&&
  gap['critical-defects'].count===0&&meta.summary.criticalDefects===0&&
  read('data/data-quality/index.json').meta.summary.criticalViolations===0);
 check('p1 counts recomputed',gap['conflicts-unresolved'].count===
-  read('data/conflict/index.json').meta.summary.total&&
+  read('data/conflict/index.json').meta.summary.unresolved&&
  gap['human-review-queue'].count===
   read('data/human-review/index.json').meta.summary.total&&
  gap['completeness-average'].count===
@@ -70,7 +70,7 @@ check('view wiring',html.includes(
  html.includes('!finalGapView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v128 no precache',sw.includes('arumah-static-v148')&&
+ check(f+' v128 no precache',sw.includes('arumah-static-v149')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-gap-analysis/.test(sw));}
 check('markers all',Object.values(meta.markers).every(Boolean));
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);

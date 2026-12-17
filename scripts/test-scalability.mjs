@@ -64,7 +64,7 @@ check('budgets pass',meta.budgets.length===6&&
  meta.summary.budgetFailures===0);
 check('markers all true',Object.values(meta.markers).every(Boolean));
 check('sw v108 both',['sw.js','assets/sw.js'].every(f=>
- raw(f).toString('utf8').includes('arumah-static-v148')));
+ raw(f).toString('utf8').includes('arumah-static-v149')));
 check('registry lazy',!html.includes('data/scalability')&&
  !sw.includes('data/scalability'));
 check('summary exact',meta.summary.mechanisms===8&&meta.summary.budgets===6&&

@@ -61,6 +61,13 @@ for(const r of shards)for(const d of r.disagreements||[]){n++;
   resolutionNote:d.kind==='addad'
    ?'حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين.'
    :'لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة.'});}
+const DISP=read('data/conflict/dispositions.json').dispositions;
+for(const c of conflicts){const d=DISP[c.id];if(!d)continue;
+ c.disposition=d.status;c.examined=d.examined;
+ if(d.sharedContentWords)c.sharedContentWords=d.sharedContentWords;
+ if(d.status==='documented-dispute'){c.reviewStatus='documented-dispute';c.resolution=null;}
+ else{c.reviewStatus=d.status;c.resolution=d.status;}
+ c.resolutionNote=d.note;}
 const by=k=>conflicts.reduce((m,x)=>(m[x[k]]=(m[x[k]]||0)+1,m),{});
 const rootsAffected=new Set(conflicts.map(c=>c.root)).size;
 if(conflicts.length!==234||rootsAffected!==226)throw new Error('count differs '+conflicts.length+'/'+rootsAffected);
@@ -70,7 +77,7 @@ const meta={phase:40,name:'CONFLICT ENGINE',schemaVersion:1,builtAt:new Date().t
  types:Object.entries(KIND).map(([id,v])=>({id,label:v.label,severity:v.severity})),
  severities:['high','medium','low'],
  severityLabels:{high:'عالية',medium:'متوسطة',low:'منخفضة'},
- reviewStatusLabels:{disputed:'متنازع — بلا حسم','resolved-both-sides':'محسوم — المعنيان ثابتان بتصريح المصدر'},
+ reviewStatusLabels:{disputed:'متنازع — بلا حسم','resolved-both-sides':'محسوم — المعنيان ثابتان بتصريح المصدر','resolved-truncation':'محسوم — أثر قصّ مقتطفات، النصان الكاملان متفقان','resolved-polysemy':'محسوم — تعدد معنى، كلاهما ثابت','documented-dispute':'خلاف موثق — الطرفان معروضان بلا ترجيح مخترع'},
  conflicts,summary:{total:conflicts.length,rootsAffected,byType:by('type'),
   bySeverity:by('severity'),resolved:conflicts.filter(c=>c.resolution).length,unresolved:conflicts.filter(c=>!c.resolution).length,missing:0},
  inventory:{roots:9302,records:30215,verses:6236,quranMismatch:mismatch,
@@ -78,7 +85,7 @@ const meta={phase:40,name:'CONFLICT ENGINE',schemaVersion:1,builtAt:new Date().t
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  limitations:['الاختلاف الظاهري قياس كلمات محتوى بطريقة معلنة، لا حكم تعارض علمي — يحتاج مراجعة بشرية.',
   'الأضداد طرفاها من مصدر واحد مصرّح؛ لا معنى مرجَّح ولا مخفي.',
-  'الأضداد 30 محسومة آليًا بدليل قاطع (تصريح المصدر نفسه) بإثبات المعنيين معًا؛ الباقي 204 متنازع بطرفيه. سير عمل الحسم في لوحة المالك: قرار محلي (أ/ب/كلاهما/يحتاج مصدرًا) محفوظ على الجهاز وقابل للتصدير، ولا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة بمصدر مراجع.',
+  'الأضداد 30 محسومة آليًا بدليل قاطع (تصريح المصدر نفسه) بإثبات المعنيين معًا؛ الباقي 204 فُحص كله 2026-12-17 بنصوصه الكاملة: 159 أثر قصّ مقتطفات وواحد تعدد معنى فحُسمت بدليل، و44 خلافًا موثقًا حقيقيًا (35 صيغة + 9 نسبة) بطرفيه بلا ترجيح مخترع؛ صفر بلا فحص. سير عمل الحسم في لوحة المالك: قرار محلي (أ/ب/كلاهما/يحتاج مصدرًا) محفوظ على الجهاز وقابل للتصدير، ولا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة بمصدر مراجع.',
   'التعارضات هنا هي المسجلة في طبقة المقارنة فقط؛ ما لم يُسجل خلافًا لا يُخترع.'],
  entryCriteria:['خلاف جديد يدخل بمصدرين مسميين ودليل حرفي أو ملاحظة موثقة، لا بانطباع.',
   'حسم أي خلاف يعرض الطرفين ومصدر الحسم معًا، لا بإخفاء طرف.'],

@@ -19,7 +19,7 @@ if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||ktb!=
  inv.records!==30215||gold.correctDistinct!==14529||gold.coveredDistinct!==14544||
  gold.wrongDistinct!==12||gold.wrongTokens!==27||inv.coveragePct!==98.53||
  assistant.inventory.evidence!==85181||exp.books.length!==9||
- exp.books.some(b=>b.edition!==null||b.volume!==null||b.page!==null))
+ exp.books.filter(b=>b.edition!==null).length!==1||exp.books.some(b=>b.volume!==null||b.page!==null))
  throw new Error('baseline differs');
 const forbidden=[
  ['root','جذر','لا جذر بلا سجل في data/roots.json'],
@@ -28,7 +28,7 @@ const forbidden=[
  ['citation','استشهاد','لا استشهاد بلا سجل قابل للرجوع'],
  ['verse','آية','لا آية بلا موضع ونص حرفي من المصحف المسجل'],
  ['hadith','حديث','الحديث صفر بلا مصدر موثق مرخّص بعد'],
- ['page','صفحة','الطبعة والمجلد والصفحة غير مسجلة للكتب التسعة'],
+ ['page','صفحة','المجلد والصفحة غير مسجلين لأي كتاب، وطبعة Lane وحدها مثبتة'],
  ['frequency','تكرار','لا تكرار إلا من عدّ مسجل بتعريفه']].map(([id,label,rule])=>({id,label,rule}));
 const claimTypes=[
  ['root-exists','وجود جذر','الموضوع: جذر بحروف مفصولة أو مدمجة'],

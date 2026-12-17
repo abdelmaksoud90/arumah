@@ -68,7 +68,7 @@ check('attribution violations 0 draft labelled',viol===0&&
  html.includes('أمثلة توضيحية')&&html.includes('مسودة — لم تُراجَع'));
 const conf=read('data/conflict/index.json').meta;
 check('conflicts 234 resolved 0',conf.summary.total===234&&
- conf.summary.resolved===30&&conf.summary.missing===0);
+ conf.summary.resolved===190&&conf.summary.unresolved===44&&conf.summary.missing===0);
 check('completeness honesty 47.77 gaps 26 filled 0',
  meta.summary.completenessAverage===47.77&&meta.summary.gaps===26&&
  meta.summary.filledGaps===0);
@@ -84,7 +84,7 @@ check('registry lazy not precached',
  (html.match(/data\/final-scientific/g)||[]).length===1&&
  !raw('sw.js').includes('data/final-scientific'));
 for(const f of ['sw.js','assets/sw.js'])
- check(f+' v124',raw(f).includes('arumah-static-v148'));
+ check(f+' v124',raw(f).includes('arumah-static-v149'));
 check('index size matches',meta.local.indexBytes===Buffer.byteLength(html));
 check('gold/coverage unchanged',meta.inventory.goldCorrect===14529&&
  meta.inventory.goldCovered===14544&&meta.inventory.wrong===12&&

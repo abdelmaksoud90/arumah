@@ -12,8 +12,8 @@ const meta=read('data/versioned-data/index.json').meta;
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 check('meta',meta.phase===42&&meta.schemaVersion===1&&
  meta.datasetVersion==='arumah-data-phase42-2026-12-14');
-check('summary',meta.summary.layers===44&&meta.summary.files===1118&&
- meta.summary.bytes===312002151&&meta.summary.schemaVersioned===32&&
+check('summary',meta.summary.layers===44&&meta.summary.files===1119&&
+ meta.summary.bytes===312877158&&meta.summary.schemaVersioned===32&&
  meta.summary.legacyUnversioned===12&&meta.summary.changelogEntries===24&&
  meta.summary.missingGateRecords===18);
 check('inventory',meta.inventory.roots===9302&&meta.inventory.records===30215&&
@@ -51,9 +51,9 @@ for(const l of meta.layers){
  const canonical=l.fileHashes.map(f=>f.path+'\0'+f.bytes+'\0'+f.sha256).join('\n');
  if(bytes!==l.bytes||sha(Buffer.from(canonical,'utf8'))!==l.contentHash)
   layerMismatches++;}
-check('all 1118 file hashes recomputed',filesSeen===1118&&fileMismatches===0);
-check('all 44 layer hashes recomputed',layerMismatches===0&&bytesSeen===312002151);
-check('no duplicate file paths',seenPaths.size===1118);
+check('all 1119 file hashes recomputed',filesSeen===1119&&fileMismatches===0);
+check('all 44 layer hashes recomputed',layerMismatches===0&&bytesSeen===312877158);
+check('no duplicate file paths',seenPaths.size===1119);
 const datasetHash=sha(Buffer.from(meta.layers.map(l=>
  l.id+'\0'+l.bytes+'\0'+l.contentHash).join('\n'),'utf8'));
 check('dataset hash recomputed',datasetHash===meta.datasetHash);
@@ -67,7 +67,7 @@ for(const name of fs.readdirSync(path.join(root,'data')).sort()){
  const abs=path.join(root,'data',name);
  if(fs.statSync(abs).isDirectory())walk(abs,'data/'+name,disk);
  else disk.push('data/'+name);}
-check('manifest covers disk exactly',disk.length===1118&&
+check('manifest covers disk exactly',disk.length===1119&&
  disk.every(p=>seenPaths.has(p)));
 const layer=id=>meta.layers.find(l=>l.id===id);
 check('core counts',layer('roots.json').counts.roots===9302&&
@@ -117,7 +117,7 @@ check('ui lazy',['versionedDataView','versionedDataBtn','البيانات الم
  'versionedExportBtn','versionedChangeExportBtn'].every(m=>html.includes(m))&&
  html.split("fetch('data/versioned-data/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v91 lazy',sw.includes('arumah-static-v148')&&!sw.includes('data/versioned-data'));}
+ check(f+' v91 lazy',sw.includes('arumah-static-v149')&&!sw.includes('data/versioned-data'));}
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  raw=read('data/raw/quran-text-simple.json').quran,
  wordIndex=read('data/word-index.json'),meanings=loadMeaningsData().meanings;

@@ -17,7 +17,7 @@ if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  missing.inventory.gold.correct!==14529||missing.inventory.gold.covered!==14544||
  missing.inventory.gold.wrong!==12||missing.inventory.gold.wrongTokens!==27||
  missing.inventory.coveragePct!==98.53||versioned.summary.layers!==44||
- versioned.summary.files!==1118)throw new Error('baseline differs');
+ versioned.summary.files!==1119 /* +data/conflict/dispositions.json 2026-12-17 */)throw new Error('baseline differs');
 
 const LABELS={'academic-export':'التصدير الأكاديمي','advanced-search':'البحث المتقدم',
  'analyzer-coverage.json':'تغطية المحلل','analyzer-lemmas.json':'لمّات المحلل',

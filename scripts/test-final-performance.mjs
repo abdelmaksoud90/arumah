@@ -138,7 +138,7 @@ check('ui lazy',html.includes('id="finalPerformanceView"')&&
  html.includes('finalPerformanceView.hidden = view !== finalPerformanceView'));
 for(const f of ['sw.js','assets/sw.js']){
  const s=raw(f).toString('utf8');
- check(f+' v122 no precache',s.includes('arumah-static-v148')&&
+ check(f+' v122 no precache',s.includes('arumah-static-v149')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-performance/.test(s));}
 check('limits declared',meta.limits.length===4&&
  meta.declaration.includes('المصحف حرفي'));

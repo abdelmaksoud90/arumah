@@ -51,6 +51,22 @@ const BOOKS = [
     : 'غير مؤرخ في سجل المصادر — لا سنة وفاة مثبتة فلا تأريخ',
   datasetSourceId: 'SRC-LEXICON-DATASET-HF',
   datasetLicense: 'GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة',
+  digitalSource: {
+    proven: true,
+    site: 'The Arabic Lexicon — arabiclexicon.hawramani.com (Ikram Hawramani, since 2015)',
+    hawramaniBook: b.hawramaniBook,
+    rawEntries: ({33:1608,27:11835,3:9245,10:6588,8:5600,11:3729,21:10325,5:2723,50:4953})[b.hawramaniBook],
+    entryUrlPattern: 'http://arabiclexicon.hawramani.com/<root>/?book=' + b.hawramaniBook,
+    dataset: 'MohamedRashad/arabic-roots (HuggingFace, GPL-3.0, train-00000-of-00001.parquet, 56,606 rows; every row carries its Hawramani entry URL)',
+    evidence: ['https://arabiclexicon.hawramani.com/', 'https://huggingface.co/datasets/MohamedRashad/arabic-roots/tree/main', 'data/raw/arabic-roots.json (url field, all 56,606 rows Hawramani)'],
+    checkedAt: '2026-12-17',
+  },
+  printEdition: b.edition ? b.edition : null,
+  printEditionStatus: b.edition ? 'proven' : 'not-stated-by-digital-source',
+  editor: null, publisher: null, place: null, year: null, volumes: null,
+  editionNote: b.edition
+    ? 'الطبعة المطبوعة مثبتة بتصريح المصدر الرقمي نفسه (Hawramani: 8 parts, London, 1863-93؛ النص الرقمي Tufts/Perseus CC BY-SA 3.0 US).'
+    : 'المصدر الرقمي مثبت بسلسلة كاملة (رابط مدخل Hawramani لكل سجل ← مجموعة HuggingFace)، لكن Hawramani لا يعلن طبعة مطبوعة ولا محققًا ولا ناشرًا لهذا الكتاب — صفحة الموقع تصف الكتاب ومؤلفه فقط، وتقول في لسان العرب صراحة إن المطبوع 15 أو 18 مجلدًا «depending on the edition». لذلك لا تُلصق طبعة مشهورة بنص لا يعلنها: المحقق والناشر والمكان والسنة والمجلدات null صريحة، والصفحة غير متاحة لأن النص الرقمي بلا خريطة صفحات (حقوله root/definition/book_name/url فقط).',
 }));
 const BOOK_BY_NAME = new Map(BOOKS.map((b) => [b.book, b]));
 BOOK_BY_NAME.set('لسان العرب', BOOK_BY_NAME.get('لسان العرب لابن منظور')); // hand-sense source alias
