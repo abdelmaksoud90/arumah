@@ -3,7 +3,7 @@
   "phase": 39,
   "name": "HUMAN REVIEW",
   "schemaVersion": 1,
-  "builtAt": "2026-12-15T06:29:50.114Z",
+  "builtAt": "2026-12-17T05:48:45.883Z",
   "declaration": "قائمة مراجعة بشرية من عناصر مسجلة فقط: حسوس مسودة وخلافات معجمية بطرفيها وجذور عارية ومشاكل جودة في الانتظار، بحالات ست (جديد/يحتاج مراجعة/موثّق/متنازع/مرفوض/مهمل) وأولوية ومصدر لكل عنصر. القرار بشري محلي على جهاز المستخدم فقط باسم مراجع وملاحظات وتاريخ يدخلها بنفسه، قابل للتصدير والاستيراد JSON، ولا يغيّر أي بيانات منشورة ولا يملأ verifiedBy — لا حساب ولا خادم ولا مراجع مخترع.",
   "method": "العناصر مشتقة آليًا من طبقات مسجلة بعدّ مقيس: مسودة semantic حيث status=draft-unreviewed؛ خلافات comparison بأنواعها الأربعة؛ عارية حيث status=no-entry-recorded؛ مشاكل data-quality في الانتظار. الحالة الابتدائية معلنة لكل نوع، والقرارات المحلية (اعتماد/رفض/تعليم متنازع/إهمال) تُحفظ في localStorage بمفتاح معلن وتُصدَّر/تُستورد JSON بتحقق من المعرف والحالة. سجل صفر النتائج المحلي (Phase 31) يُستورد عناصرَ جديدة بمعرفات مشتقة من محتواه بلا تكرار.",
   "statuses": [
@@ -2852,7 +2852,7 @@
     "type": "quality-gap",
     "root": null,
     "title": "[الأدلة] كل ادعاء/حس مربوط بسجل دليل محلول",
-    "detail": "مخالفات 150 من 9266 (1.62%) — الإجراء: يبقى موسومًا مسودة/تحريريًا لا يُرقّى لشاهد منقول",
+    "detail": "مخالفات 150 من 9380 (1.6%) — الإجراء: يبقى موسومًا مسودة/تحريريًا لا يُرقّى لشاهد منقول",
     "source": "data/data-quality",
     "priority": "medium",
     "status": "new"
@@ -2862,7 +2862,7 @@
     "type": "quality-gap",
     "root": null,
     "title": "[المعاني] جذر بمعنى/حس مسجل",
-    "detail": "مخالفات 126 من 9302 (1.35%) — الإجراء: تُملأ من معجم معتمد فقط",
+    "detail": "مخالفات 12 من 9302 (0.13%) — الإجراء: تُملأ من معجم معتمد فقط",
     "source": "data/data-quality",
     "priority": "medium",
     "status": "new"
@@ -2922,7 +2922,7 @@
     "type": "quality-gap",
     "root": null,
     "title": "[الدلالة] حس غير مسودة (منقول أو موثق)",
-    "detail": "مخالفات 29 من 9266 (0.31%) — الإجراء: المسودة موسومة «مسودة — لم تُراجَع» حتى مراجعة بشرية",
+    "detail": "مخالفات 29 من 9380 (0.31%) — الإجراء: المسودة موسومة «مسودة — لم تُراجَع» حتى مراجعة بشرية",
     "source": "data/data-quality",
     "priority": "low",
     "status": "new"
@@ -2981,7 +2981,7 @@
    "ktbVerses": 279,
    "elmVerses": 728,
    "coveragePct": 98.53,
-   "qualityScore": 89.52,
+   "qualityScore": 89.55,
    "gold": {
     "correct": 14529,
     "covered": 14544,
@@ -3009,9 +3009,9 @@
    "data/roots.json"
   ],
   "sourceHashes": {
-   "data/semantic/index.json": "a9911da3c2f98707717de38ffde28398f9f46e1658953896877ac2f9197d3059",
-   "data/comparison/index.json": "3a3d8c688783d5b764ae8e406d92b97411931672b15a8af0c05ee9ba01f21b2b",
-   "data/data-quality/index.json": "d9e5d1fcb8957b55d2a29d372586f36c0d8b55da6d12c15d14e485ec0989f5ad",
+   "data/semantic/index.json": "fd160fec7677047377eb8c7d3d37a8b646c8dec044edbd94ddf7d09b3036f1ac",
+   "data/comparison/index.json": "1426902da18aa17ab77f3e78f06995fb169a997e428f7770f5aed55a78121bbe",
+   "data/data-quality/index.json": "95967d82b6e8614d75ec52169a27ef2041eac3c814323a3a8a183e41b8c8ead6",
    "data/roots.json": "2bf0c448a1351bd505c1e8686a394d29c0a3feee7df62108655fa9830c88b135"
   }
  }
