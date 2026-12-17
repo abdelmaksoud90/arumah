@@ -67,7 +67,7 @@ check('gold recomputed',coverage.goldCorrectDistinct===14529&&
 const layers=fs.readdirSync(path.join(root,'data'),{withFileTypes:true})
  .filter(d=>d.isDirectory()&&d.name!=='raw').map(d=>d.name).sort();
 check('layers recomputed',meta.reachability.dataLayers===layers.length&&
- layers.length===74&&layers.includes('documentation'));
+ layers.length===75&&layers.includes('documentation'));
 const viewIds=[...html.matchAll(/<section[^>]*\bid="(\w+View)"/g)]
  .map(m=>m[1]);
 const navRegion=html.slice(html.indexOf('nav-actions'));
@@ -89,7 +89,7 @@ check('ui lazy',html.includes('id="documentationView"')&&
  html.includes('documentationView.hidden = view !== documentationView'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v144')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v148')&&
   !/PRECACHE_URLS[\s\S]*?data\/documentation/.test(sw));}
 check('limits declared',meta.limits.length===4&&
  meta.declaration.includes('المصحف حرفي'));

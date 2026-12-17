@@ -33,8 +33,8 @@ check('nav 59 groups 2/10/6/4/7/30',
 check('views 65 hidden 65',viewIds.length===65&&
  count(html,/<section[^>]*\bid="\w+View" hidden/g)===65&&
  viewIds.includes('finalUxView'));
-check('ids 802 no duplicates',ids.length===802&&
- new Set(ids).size===802&&meta.summary.duplicateIds===0);
+check('ids 809 no duplicates',ids.length===809&&
+ new Set(ids).size===809&&meta.summary.duplicateIds===0);
 check('aria-live 119',count(html,/aria-live="polite"/g)===119&&
  meta.summary.ariaLive===119);
 check('status/error 58/58',
@@ -57,7 +57,7 @@ const buttons=[...html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)]
 check('buttons named',buttons.length===meta.summary.buttons&&
  buttons.every(b=>b.text||/aria-label=/.test(b.attrs)));
 check('contrast failures 0',meta.summary.contrastFailures===0&&
- meta.summary.contrastPairs===38&&meta.summary.minContrast>=4.5);
+ meta.summary.contrastPairs===42&&meta.summary.minContrast>=4.5);
 check('skip link + focus-visible',html.includes('تخطَّ إلى المحتوى')&&
  css.includes(':focus-visible'));
 check('dark tokens + media',html.includes('--bg: #131110')&&
@@ -70,7 +70,7 @@ check('registry lazy not precached',
  (html.match(/data\/final-ux/g)||[]).length===1&&
  !raw('sw.js').includes('data/final-ux'));
 for(const f of ['sw.js','assets/sw.js'])
- check(f+' v122',raw(f).includes('arumah-static-v144'));
+ check(f+' v122',raw(f).includes('arumah-static-v148'));
 check('index size matches',meta.local.indexBytes===Buffer.byteLength(html));
 check('gold/coverage unchanged',meta.inventory.goldCorrect===14529&&
  meta.inventory.goldCovered===14544&&meta.inventory.wrong===12&&

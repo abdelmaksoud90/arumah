@@ -10,12 +10,12 @@ const roots=read('data/roots.json'), meanings=loadMeaningsData().meanings,
  patterns=read('data/patterns.json').patterns, quran=read('data/quran.json'),
  raw=read('data/raw/quran-text-simple.json').quran, wordIndex=read('data/word-index.json');
 check('meta/cases/intents/classes',meta.phase===35&&meta.cases.length===16&&meta.intents.length===7&&meta.classifications.length===4);
-check('inventory',inv.roots===9302&&inv.records===30215&&inv.verses===6236&&inv.meanings===9176&&inv.senses===9266&&inv.evidence===85181&&inv.patterns===41&&inv.generativeInference===0&&inv.externalModel===0);
+check('inventory',inv.roots===9302&&inv.records===30215&&inv.verses===6236&&inv.meanings===9290&&inv.senses===9380&&inv.evidence===85181&&inv.patterns===41&&inv.generativeInference===0&&inv.externalModel===0);
 check('quran controls',inv.quranMismatch===0&&inv.ktbVerses===279&&inv.elmVerses===728&&quran.verses['2:2']===raw.find(x=>x.chapter===2&&x.verse===2).text);
 check('gold/coverage',inv.gold.correctDistinct===14529&&inv.gold.coveredDistinct===14544&&inv.gold.wrongDistinct===12&&inv.gold.wrongTokens===27&&inv.coveragePct===98.53);
 for(const s of meta.sources)check('source hash '+s.path,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,s.path))).digest('hex')===s.sha256);
 check('ui lazy',['assistantView','assistantBtn','المساعد المؤسس على البيانات',"fetch('data/grounded-assistant/index.json')",'لا دليل مسجل'].every(m=>html.includes(m))&&html.split("fetch('data/grounded-assistant/index.json')").length===2);
-for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');check(f+' v84 lazy',sw.includes('arumah-static-v144')&&!sw.includes('data/grounded-assistant'));}
+for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');check(f+' v84 lazy',sw.includes('arumah-static-v148')&&!sw.includes('data/grounded-assistant'));}
 const a=html.indexOf('/* ASSISTANT-CORE-START */'),b=html.indexOf('/* ASSISTANT-CORE-END */');
 check('core markers',a>=0&&b>a);
 const ctx={console};vm.createContext(ctx);

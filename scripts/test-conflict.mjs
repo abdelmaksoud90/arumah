@@ -12,14 +12,14 @@ check('inventory',inv.roots===9302&&inv.records===30215&&inv.verses===6236&&inv.
 check('gold',inv.gold.correct===14529&&inv.gold.covered===14544&&inv.gold.wrong===12&&inv.gold.wrongTokens===27&&inv.gold.override===0);
 check('byType',sum.byType['variant-dispute']===35&&sum.byType['attribution-note']===9&&sum.byType.addad===30&&sum.byType['apparent-definition-difference']===160);
 check('bySeverity',sum.bySeverity.high===44&&sum.bySeverity.medium===190);
-check('no silent resolution',sum.resolved===0&&sum.unresolved===234&&sum.missing===0&&cs.every(c=>c.resolution===null&&c.reviewStatus==='disputed'));
+check('decisive-only auto resolution',sum.resolved===30&&sum.unresolved===204&&sum.missing===0&&cs.filter(c=>c.resolution).every(c=>c.type==='addad'&&c.resolution==='both-sides-confirmed'&&c.reviewStatus==='resolved-both-sides')&&cs.filter(c=>!c.resolution).every(c=>c.reviewStatus==='disputed'));
 check('unique ids',new Set(cs.map(c=>c.id)).size===cs.length);
 check('both sides sourced',cs.every(c=>c.sourceA.name&&c.sourceA.text&&c.sourceB.name&&c.sourceB.text&&c.difference&&c.evidence&&c.method&&c.source&&c.severity&&c.typeLabel));
 for(const[p,h]of Object.entries(meta.sourceHashes))
  check('source hash '+p,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex')===h);
 check('ui lazy',['conflictView','conflictBtn','نظام التعارضات','تعارضات هذا الجذر',"fetch('data/conflict/index.json')",'function conflictFilter','function openConflict','function loadRootConflicts'].every(m=>html.includes(m))&&html.split("fetch('data/conflict/index.json')").length===3);
 for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v89 lazy',sw.includes('arumah-static-v144')&&!sw.includes('data/conflict'));}
+ check(f+' v89 lazy',sw.includes('arumah-static-v148')&&!sw.includes('data/conflict'));}
 /* independent recomputation */
 const shards=fs.readdirSync(path.join(root,'data/comparison')).filter(f=>f.endsWith('.json')&&f!=='index.json')
  .flatMap(f=>read(path.join('data/comparison',f)).roots||[]);

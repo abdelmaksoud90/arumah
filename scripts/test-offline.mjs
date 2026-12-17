@@ -22,7 +22,7 @@ check('inventory baseline',meta.inventory.roots===9302&&
  meta.inventory.override===0&&meta.inventory.ktb===279&&
  meta.inventory.alm===728&&meta.inventory.quranMismatch===0);
 /* precache recomputed from sw.js */
-const block=sw.match(/var PRECACHE_URLS = \[([\s\S]*?)\];/)[1];
+const block=sw.match(/var PRECACHE_URLS = \[([\s\S]*?)\];/)[1]+((sw.match(/var PRECACHE_EXTRA_URLS = \[([\s\S]*?)\];/)||[])[1]||''); /* Fix18-3 core+background */
 const entries=[...block.matchAll(/appUrl\('([^']*)'\)/g)].map(m=>m[1]);
 if(block.includes('OFFLINE_URL'))entries.push('assets/offline.html');
 check('precache entries recomputed',entries.length===meta.precache.entryCount&&
@@ -37,7 +37,7 @@ check('precache core only',block.includes('data/offline/index.json')&&
  !block.includes('data/evidence')&&!block.includes('data/lexicons')&&
  block.includes('data/roots.json')&&block.includes('data/word-index.json'));
 check('sw v108 both packs preserved',[sw,swA].every(s=>
- s.includes('arumah-static-v144')&&s.includes('arumah-packs-v1')&&
+ s.includes('arumah-static-v148')&&s.includes('arumah-packs-v1')&&
  s.includes('key !== PACK_CACHE')&&s.includes('skipWaiting')&&
  s.includes('clients.claim')&&s.includes('navigationPreload')));
 check('strategies declared',meta.runtime.strategies.length===4&&

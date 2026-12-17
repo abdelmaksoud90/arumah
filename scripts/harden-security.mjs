@@ -56,6 +56,13 @@ const vercel = {
       { key: 'X-Permitted-Cross-Domain-Policies', value: 'none' },
       { key: 'Origin-Agent-Cluster', value: '?1' },
     ],
+  }, {
+    /* Fix18-3: أيقونات/مانيفست/صفحة دون اتصال — كاش HTTP يوم + SWR أسبوع.
+       البيانات لا تُكاش HTTP طويلًا حتى لا تتقادم بعد النشر. */
+    source: '/assets/(.*)',
+    headers: [
+      { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' },
+    ],
   }],
 };
 fs.writeFileSync(path.join(root, 'vercel.json'), JSON.stringify(vercel, null, 2) + '\n');

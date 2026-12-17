@@ -54,7 +54,7 @@ check('ui lazy',html.includes('id="automatedTestingView"')&&
  html.includes('id="automatedTestingBtn"'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v144')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v148')&&
   !/PRECACHE_URLS[\s\S]*?data\/automated-testing/.test(sw));}
 const quran=read('data/quran.json'),rawQ=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(rawQ.map(x=>[x.chapter+':'+x.verse,x.text]));

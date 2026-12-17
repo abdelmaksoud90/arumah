@@ -88,18 +88,18 @@ check('view wiring',html.includes(
  html.includes('!finalRegressionView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v128 no precache',sw.includes('arumah-static-v144')&&
+ check(f+' v128 no precache',sw.includes('arumah-static-v148')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-regression/.test(sw));}
 check('markers all',Object.values(meta.markers).every(Boolean));
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 const viewIds=[...html.matchAll(/<section[^>]*\bid="(\w+View)"/g)].map(m=>m[1]);
-check('nav59 views65 ids802',meta.summary.navButtons===59&&
- meta.summary.views===65&&meta.summary.ids===802&&
- ids.length===802&&new Set(ids).size===802&&viewIds.length===65&&
+check('nav59 views65 ids809',meta.summary.navButtons===59&&
+ meta.summary.views===65&&meta.summary.ids===809&&
+ ids.length===809&&new Set(ids).size===809&&viewIds.length===65&&
  JSON.stringify(meta.summary.groupCounts)==='[2,10,6,4,7,30]');
-check('layers 74',meta.summary.dataLayers===74&&
+check('layers 75',meta.summary.dataLayers===75&&
  fs.readdirSync(path.join(root,'data'),{withFileTypes:true})
-  .filter(d=>d.isDirectory()&&d.name!=='raw').length===74);
+  .filter(d=>d.isDirectory()&&d.name!=='raw').length===75);
 check('limits declared',meta.limits.length===4);
 check('sources exist',meta.sources.every(s=>
  fs.existsSync(path.join(root,s))));

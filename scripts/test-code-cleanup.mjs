@@ -97,7 +97,7 @@ check('gold recomputed',coverage.goldCorrectDistinct===14529&&
 const layers=fs.readdirSync(path.join(root,'data'),{withFileTypes:true})
  .filter(d=>d.isDirectory()&&d.name!=='raw').map(d=>d.name).sort();
 check('layers recomputed',meta.reachability.dataLayers===layers.length&&
- layers.length===74&&layers.includes('code-cleanup'));
+ layers.length===75&&layers.includes('code-cleanup'));
 const viewIds=[...html.matchAll(/<section[^>]*\bid="(\w+View)"/g)]
  .map(m=>m[1]);
 const navRegion=html.slice(html.indexOf('nav-actions'));
@@ -118,7 +118,7 @@ check('ui lazy',html.includes('id="codeCleanupView"')&&
  html.includes('codeCleanupView.hidden = view !== codeCleanupView'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v144')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v148')&&
   !/PRECACHE_URLS[\s\S]*?data\/code-cleanup/.test(sw));}
 check('limits declared',meta.limits.length===5&&
  meta.declaration.includes('المصحف حرفي'));

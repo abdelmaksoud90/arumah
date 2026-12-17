@@ -17,7 +17,7 @@ check('held',meta.publishState.liveVersion==='published-current'&&
 check('audit arithmetic',meta.audit.before===9274&&
  meta.audit.discoveredQueue===3533&&meta.audit.added===8&&
  meta.audit.duplicates===0&&meta.audit.rejected===9241&&
- meta.audit.heldNotImported===3481&&meta.audit.disputed===234&&
+ meta.audit.heldNotImported===3460&&meta.audit.heldReaudit.newAccepted===0&&meta.audit.heldReaudit.heldNow===3458&&meta.audit.disputed===234&&
  meta.audit.verified===10&&meta.audit.basic===9292&&
  meta.audit.final===9302&&
  meta.audit.before+7+21===meta.audit.final);
@@ -92,7 +92,7 @@ check('ui lazy',html.includes('id="finalRootAuditView"')&&
  html.includes('finalRootAuditView.hidden = view !== finalRootAuditView'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v144')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v148')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-root-audit/.test(sw));}
 check('limits declared',meta.limits.length===4&&
  meta.declaration.includes('المصحف حرفي'));
