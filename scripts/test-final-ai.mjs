@@ -97,7 +97,7 @@ check('citations resolved inference 0',
  meta.summary.aiInference===0&&resolved===claims&&inference===0&&
  unknownExact===unknownClaims&&retestResolved===retestClaims);
 check('conflicts 234 resolved 0 generative 0',
- conflict.summary.total===234&&conflict.summary.resolved===0&&
+ conflict.summary.total===234&&conflict.summary.resolved===30&&conflict.summary.unresolved===204&&
  meta.summary.generativeInference===0&&meta.summary.externalModel===0);
 check('sal verbatim',meanings.find(m=>m.root==='س-أ-ل').summary
  .startsWith('السؤال: طلبُ الشيءِ أو الخبر')&&meta.markers.salVerbatim);
@@ -106,8 +106,8 @@ check('controls',wordIndex['كتاب']==='ك-ت-ب'&&
  wordIndex['منا']==='م-ن-ن');
 check('nav 59 groups 2/10/6/4/7/30',meta.summary.navButtons===59&&
  JSON.stringify(meta.summary.groupCounts)==='[2,10,6,4,7,30]');
-check('views 65 ids 802 dup 0',meta.summary.views===65&&
- meta.summary.ids===802&&meta.summary.duplicateIds===0);
+check('views 65 ids 809 dup 0',meta.summary.views===65&&
+ meta.summary.ids===809&&meta.summary.duplicateIds===0);
 check('lazy view wiring',html.includes("fetch('data/final-ai/index.json')")&&
  html.includes('id="finalAiBtn"')&&
  html.includes('finalAiView.hidden = view !== finalAiView')&&
@@ -116,7 +116,7 @@ check('registry lazy not precached',
  (html.match(/data\/final-ai/g)||[]).length===1&&
  !raw('sw.js').includes('data/final-ai'));
 for(const f of ['sw.js','assets/sw.js'])
- check(f+' v124',raw(f).includes('arumah-static-v144'));
+ check(f+' v124',raw(f).includes('arumah-static-v148'));
 check('index size matches',meta.local.indexBytes===Buffer.byteLength(html));
 check('gold/coverage unchanged',meta.inventory.goldCorrect===14529&&
  meta.inventory.goldCovered===14544&&meta.inventory.wrong===12&&

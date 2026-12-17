@@ -59,7 +59,7 @@ check('buttons named exact',buttons.length===meta.summary.buttons&&
 check('tabindex only -1',JSON.stringify(
  [...html.matchAll(/tabindex="(-?\d+)"/g)].map(m=>+m[1]))==='[-1]');
 check('aria counts',count(/aria-live=/g)===meta.summary.ariaLive&&
- count(/aria-label=/g)===132&&count(/aria-expanded=/g)===4&&
+ count(/aria-label=/g)===156 /* Fix18-7 measured baseline */&&count(/aria-expanded=/g)===4&&
  count(/setAttribute\('aria-label'/g)>=10);
 check('keyboard handlers',count(/addEventListener\('keydown'/g)>=5&&
  count(/Escape/g)>=5&&count(/\.focus\(\)/g)>=3);
@@ -79,16 +79,18 @@ check('font scaling',css.includes('html { font-size: 100%; }')&&
  !html.includes('user-scalable=no')&&css.includes('clamp(64px, 18vw, 96px)'));
 /* تباين مستقل */
 const blocks=[...css.matchAll(/:root\s*\{([^}]*)\}/g)].map(m=>m[1]);
-const parse=b=>{const o={};for(const m of b.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g))
+const parse=b=>{const o={};for(const m of b.matchAll(/(--[\w-]+)\s*:\s*([^;]+?)(?:;|$)/g))
  o[m[1]]=m[2].trim();return o;};
-const light=parse(blocks[0]),dark={...light,...parse(blocks[1])};
+const parsed=blocks.map(parse);
+const light={...parsed[0],...parsed[2]},
+ dark={...parsed[0],...parsed[1],...parsed[2],...parsed[3]};
 const lum=h=>{const rgb=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255)
  .map(x=>x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4);
  return 0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2];};
 const ratio=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((p,q)=>q-p);
  return Math.round(((x+0.05)/(y+0.05))*100)/100;};
-check('muted fixed',light['--muted']==='#6f5942');
-check('contrast pairs exact',meta.contrast.length===38&&
+check('muted fixed',blocks.length===4&&light['--muted']==='#63503c');
+check('contrast pairs exact',meta.contrast.length===42&&
  meta.contrast.every(x=>{const t=x.theme==='light'?light:dark;
   return t[x.fg]===x.fgValue&&t[x.bg]===x.bgValue&&
    ratio(t[x.fg],t[x.bg])===x.ratio&&x.ratio>=4.5&&x.aaText;}));
@@ -126,7 +128,7 @@ check('registry not fetched',!html.includes('data/accessibility'));
 const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
 const swA=fs.readFileSync(path.join(root,'assets/sw.js'),'utf8');
 check('sw v103 lazy',[sw,swA].every(s=>
- s.includes('arumah-static-v144')&&!s.includes('data/accessibility')));
+ s.includes('arumah-static-v148')&&!s.includes('data/accessibility')));
 check('homepage bytes',meta.summary.homepageBytes+0===Buffer.byteLength(html) /* Phase 55 preload delta */);
 const quran=read('data/quran.json'),raw=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));

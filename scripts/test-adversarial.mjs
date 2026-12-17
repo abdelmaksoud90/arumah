@@ -62,8 +62,8 @@ check('similar roots recomputed',meta.cases
    a.split('-').sort().join('-')===b.split('-').sort().join('-');}));
 const conflict=read('data/conflict/index.json').meta;
 check('conflicts unresolved recomputed',
- conflict.summary.total===234&&conflict.summary.resolved===0&&
- conflict.conflicts.every(c=>c.resolution===null&&
+ conflict.summary.total===234&&conflict.summary.resolved===30&&conflict.summary.unresolved===204&&
+ conflict.conflicts.every(c=>(c.type==='addad'?c.resolution==='both-sides-confirmed':c.resolution===null)&&
   c.sourceA.text&&c.sourceB.text));
 const forms=[];
 for(const f of fs.readdirSync(path.join(root,'data/lexical/forms')))
@@ -122,7 +122,7 @@ check('view wiring',html.includes(
  html.includes('!adversarialView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v144')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v148')&&
   !/PRECACHE_URLS[\s\S]*?data\/adversarial/.test(sw));}
 check('summary exact',meta.summary.homepageBytes===size('index.html')&&
  meta.summary.navButtons===

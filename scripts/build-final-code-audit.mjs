@@ -131,7 +131,7 @@ const rows=[
   ' كتلة catch و'+audit.throwStmts+' رمية خطأ معلنة؛ لا خدمة '+
   'خارجية ولا مفاتيح في الكود (Phase 57: أسرار صفر)'),
  C('database','Database layer — طبقة البيانات',audit.dataLayers,
-  audit.dataLayers===74,
+  audit.dataLayers===75,
   audit.dataLayers+' طبقة JSON ثابتة و'+audit.dataFiles+' ملفًا و'+
   audit.dataBytes+' بايت (عدا raw)؛ لا قاعدة بيانات ولا كتابة '+
   'خادمية، وبيانات المستخدم محلية على جهازه فقط'),

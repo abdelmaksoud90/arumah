@@ -262,8 +262,8 @@ check(labelled === seenRecords, 'وسم الأصالة على 100% من السج
 check(unresolved === 0, 'كل الاستشهادات تحل: غير المحلول صفر');
 check(duplicateIds === 0 && schemaFailures === 0, 'لا معرّفات مكررة ولا فشل مخطط');
 check(quranSetDiffs === 0 && dictSetDiffs === 0, 'مجموعتا القرآن والمعاجم تطابقان المصدر تمامًا');
-check(claimLinks === 9266 && claimsLinked === idx.meta.claimsWithResolvedEvidence &&
-  claimDiffs === 0, 'روابط الحسس 9266 وكلها محلولة أو موسومة بلا سجل');
+check(claimLinks === 9380 && claimsLinked === idx.meta.claimsWithResolvedEvidence &&
+  claimDiffs === 0, 'روابط الحسس 9380 وكلها محلولة أو موسومة بلا سجل');
 check(countDiffs === 0, 'عدّ كل جذر وملخص صيغه ومستبعداته يطابق إعادة الحساب');
 check(rootsWithQuran === idx.meta.rootsWithQuran &&
   rootsWithDictionary === idx.meta.rootsWithDictionary &&
@@ -291,7 +291,7 @@ check((html.match(/fetch\('data\/evidence\//g) || []).length === 1,
   'جلب شظية الأدلة في موضع كسول واحد فقط');
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = readFileSync(join(ROOT, swFile), 'utf8');
-  check(sw.includes('arumah-static-v144'), swFile + ' على v68');
+  check(sw.includes('arumah-static-v148'), swFile + ' على v68');
   check(!sw.includes('data/evidence'), swFile + ' لا يحفظ شظايا الأدلة مسبقًا');
 }
 

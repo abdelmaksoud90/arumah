@@ -135,7 +135,7 @@ const benchmarks=[
  bench('export-stringify','تصدير الجذور JSON',300,30,
   ()=>JSON.stringify(roots).length)];
 const markers={
- preloadRoots:html.includes('<link rel="preload" href="data/roots.json" as="fetch" />'),
+ preloadRoots:html.includes('<link rel="preload" href="data/roots.json" as="fetch" crossorigin="anonymous" fetchpriority="high" />'),
  fontDisplaySwap:!html.includes('fonts.googleapis.com'),
  fontPreconnect:!html.includes('fonts.googleapis.com')&&!html.includes('fonts.gstatic.com'),
  navigationPreload:['sw.js','assets/sw.js'].every(f=>{
@@ -143,7 +143,7 @@ const markers={
   return s.includes('navigationPreload.enable()')&&
    s.includes('event.preloadResponse');}),
  swV122:['sw.js','assets/sw.js'].every(f=>
-  raw(f).toString('utf8').includes('arumah-static-v144')),
+  raw(f).toString('utf8').includes('arumah-static-v148')),
  registryLazyFetch:(html.match(/data\/final-performance/g)||[]).length===1,
  registryNotPrecached:!sw.includes('data/final-performance'),
  lazyLayersNotPrecached:!precache.some(x=>

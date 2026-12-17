@@ -87,7 +87,7 @@ check('ui lazy',['backupRestoreView','backupRestoreBtn',
  html.split("fetch('data/backup-restore/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v96 lazy',sw.includes('arumah-static-v144')&&
+ check(f+' v96 lazy',sw.includes('arumah-static-v148')&&
   !sw.includes('data/backup-restore'));}
 const raw=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));

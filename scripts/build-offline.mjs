@@ -27,7 +27,7 @@ if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
  throw new Error('baseline differs');
 /* جرد precache من نص sw.js نفسه */
-const block=sw.match(/var PRECACHE_URLS = \[([\s\S]*?)\];/)[1];
+const block=sw.match(/var PRECACHE_URLS = \[([\s\S]*?)\];/)[1]+((sw.match(/var PRECACHE_EXTRA_URLS = \[([\s\S]*?)\];/)||[])[1]||''); /* Fix18-3 core+background */
 const entries=[...block.matchAll(/appUrl\('([^']*)'\)/g)].map(m=>m[1]);
 if(block.includes('OFFLINE_URL'))entries.push('assets/offline.html');
 const precache=entries.map(p=>{
@@ -138,8 +138,8 @@ const meta={
   fallbackRegistration:html.includes("register('assets/sw.js')")},
  offlinePage:{file:'assets/offline.html',bytes:size('assets/offline.html'),
   honestClaim:!offlineHtml.includes('سيعمل التطبيق كاملًا')},
- markers:{swV108:sw.includes('arumah-static-v144')&&
-   swA.includes('arumah-static-v144'),
+ markers:{swV108:sw.includes('arumah-static-v148')&&
+   swA.includes('arumah-static-v148'),
   offlineView:html.includes('id="offlineView"'),
   offlineLazy:html.includes("fetch('data/offline/index.json')"),
   precacheOfflineIndex:block.includes('data/offline/index.json'),

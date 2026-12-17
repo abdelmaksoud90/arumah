@@ -24,7 +24,7 @@ const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
  (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30215||
- lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==9266||
+ lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==9380||
  evidence.records!==85181||patterns.canonicalPatterns!==41||
  coverage.analyzedDistinctPct!==98.53||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
@@ -99,13 +99,13 @@ const overflow={
  tableWrapScroll:css.includes('.corpus-table-wrap { overflow-x: auto;')&&
   css.includes('.corpus-table-wrap { max-width: 100%; }'),
  safeArea:count(/env\(safe-area-inset-/g,css)};
-if(!overflow.overflowXHidden||overflow.width100vw||overflow.fixedPosition>3 /* back-to-top + toast + welcome overlay */||
+if(!overflow.overflowXHidden||overflow.width100vw||overflow.fixedPosition>3 /* back-to-top + toast + welcome — لا تنقّل سفلي في تصميم ٢ */||
  overflow.safeArea<6)throw new Error('overflow guard missing '+
  JSON.stringify(overflow));
 const markers={
  viewport:html.includes('<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />'),
- themeLight:html.includes('<meta name="theme-color" content="#faf6ef" media="(prefers-color-scheme: light)" />'),
- themeDark:html.includes('<meta name="theme-color" content="#17110c" media="(prefers-color-scheme: dark)" />'),
+ themeLight:html.includes('<meta name="theme-color" content="#0c2b26" media="(prefers-color-scheme: light)" />'),
+ themeDark:html.includes('<meta name="theme-color" content="#071613" media="(prefers-color-scheme: dark)" />'),
  manifestLink:html.includes('<link rel="manifest" href="assets/manifest.json" />'),
  appleCapable:html.includes('<meta name="apple-mobile-web-app-capable" content="yes" />')&&
   html.includes('<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />'),
@@ -177,7 +177,7 @@ const meta={phase:53,name:'Mobile',schemaVersion:1,
   'text-size-adjust:100% ضد تضخيم نص iOS الأفقي وإلغاء وميض اللمس الرمادي',
   'مربعات اختيار 20px وغلاف جداول max-width:100%'],
  inventory:{roots:9302,records:30215,verses:6236,quranMismatch:mismatch,
-  ktbVerses:279,elmVerses:728,coveragePct:98.53,meanings:9176,senses:9266,
+  ktbVerses:279,elmVerses:728,coveragePct:98.53,meanings:9290,senses:9380,
   evidence:85181,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  sourceHashes:{roots:sha('data/roots.json'),quran:sha('data/quran.json'),

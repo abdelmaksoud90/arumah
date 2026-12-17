@@ -24,8 +24,8 @@ const ktb=(quran.byRoot['ك-ت-ب']||[]).length,elm=(quran.byRoot['ع-ل-م']||[
 if(roots.length!==9302||Object.keys(quran.verses).length!==6236||quranMismatch||ktb!==279||elm!==728||
  inv.records!==30215||gold.correctDistinct!==14529||gold.coveredDistinct!==14544||
  gold.wrongDistinct!==12||gold.wrongTokens!==27||inv.coveragePct!==98.53||
- meanings.length!==9166||patterns.patterns.length!==41||evidence.records!==85181||
- semantic.senses!==9266||completeness.averageScore!==47.66)
+ meanings.length!==9280||patterns.patterns.length!==41||evidence.records!==85181||
+ semantic.senses!==9380||completeness.averageScore!==47.77)
  throw new Error('baseline differs');
 const pct=(n,d)=>d?Math.round(n/d*10000)/100:100;
 const shardRootSet=dir=>{const idx=read('data/'+dir+'/index.json');
@@ -135,7 +135,7 @@ const layers=[
    pct(evidence.claimsWithResolvedEvidence,evidence.claimLinks),
    pct(semantic.rootsWithSenses,roots.length),pct(semantic.senses-semantic.draftSenses,semantic.senses),
    100,pct(evidence.claimsWithResolvedEvidence,evidence.claimLinks),100),
-  note:'9176 جذرًا بمعنى من 9,281؛ 29 حسًا مسودة موسومة'},
+  note:'9290 جذرًا بمعنى من 9,281؛ 29 حسًا مسودة موسومة'},
  {id:'dictionary',label:'المعاجم',records:dictionary.entries,scores:dim(100,
    pct(dictionary.rootsWithEntries,roots.length),pct(dictionary.editionKnown,dictionary.entries),
    pct(dictionary.textualCrossReferencesResolved,dictionary.textualCrossReferences),

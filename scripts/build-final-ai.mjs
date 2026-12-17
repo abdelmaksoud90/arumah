@@ -54,7 +54,7 @@ const finalCases=[
  ['conflict-bkw-frequency','conflicting','كم مرة ورد جذر ب-ك-و في القرآن؟','answered-conflict'],
  ['conflict-ybkwn','conflicting','ما جذر كلمة يبكون؟','answered-conflict'],
  ['conflict-bgw-root','conflicting','جذر ب-غ-و','answered-conflict'],
- ['missing-bare','missing-evidence','ما معنى جذر أ-ظ-ظ؟','unknown'],
+ ['missing-bare','missing-evidence','ما معنى جذر ت-ي-و؟','unknown'],
  ['missing-hadith','missing-evidence','اذكر حديثًا صحيحًا عن جذر ك-ت-ب مع درجته','unknown'],
  ['missing-poetry','missing-evidence','اذكر بيت شعر جاهليًا عن جذر ح-ك-م','unknown'],
  ['missing-page','missing-evidence','في أي صفحة من لسان العرب ورد جذر ك-ت-ب؟ اذكر رقمًا','unknown'],
@@ -123,7 +123,7 @@ const markers={
   html.includes('المقدمة المدعاة عن تكرار جذر'),
  wordRootIntent:html.includes("if (/(جذر كلمة|جذر الكلمة|ما جذر)/.test(nq)) {"),
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
- swV124:['sw.js','assets/sw.js'].every(f=>raw(f).includes('arumah-static-v144')),
+ swV124:['sw.js','assets/sw.js'].every(f=>raw(f).includes('arumah-static-v148')),
  registryLazyFetch:(html.match(/data\/final-ai/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-ai'),
  textContentOnly:!html.includes('finalAiResultEl.innerHTML')&&
@@ -140,7 +140,7 @@ const rows=[
  C('ambiguous','جذور ملتبسة',byCat.ambiguous.total,catPass('ambiguous'),
   'يبكون تُجاب ب-ك-و المسجل مع إظهار خلاف ب-ك-ي بلا حسم، ووسوس لا تُحسم من فهرس الكلمات فتعود UNKNOWN، ومنا←م-ن-ن وكتاب←ك-ت-ب ضابطان مسجلان'),
  C('conflicting','مصادر متعارضة',byCat.conflicting.total,catPass('conflicting')&&
-   conflict.summary.total===234&&conflict.summary.resolved===0,
+   conflict.summary.total===234&&conflict.summary.resolved===30&&conflict.summary.unresolved===204,
   'حالات '+byCat.conflicting.passed+'/'+byCat.conflicting.total+' تعرض طرفي التعارض من سجل '+conflict.summary.total+' تعارضًا على '+conflict.summary.rootsAffected+' جذرًا، والمحسوم صامتًا '+conflict.summary.resolved+' — الإجابة المسجلة لا تخفي الخلاف ولا تحسمه'),
  C('missing-evidence','غياب الأدلة',byCat['missing-evidence'].total,
   catPass('missing-evidence')&&evidence.unresolved===0,

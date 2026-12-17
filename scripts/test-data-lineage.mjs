@@ -10,18 +10,18 @@ const check=(n,c)=>{if(c)passed++;else{failed++;console.error('FAIL',n);}};
 const meta=read('data/data-lineage/index.json').meta;
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 check('meta',meta.phase===43&&meta.schemaVersion===1&&meta.name==='DATA LINEAGE');
-check('summary',meta.summary.chains===45&&meta.summary.publishedLayers===44&&
- meta.summary.rawFiles===123&&meta.summary.totalStages===270&&
- meta.summary.recordedStages===236&&meta.summary.explicitGapStages===29&&
+check('summary',meta.summary.chains===46&&meta.summary.publishedLayers===45&&
+ meta.summary.rawFiles===123&&meta.summary.totalStages===276&&
+ meta.summary.recordedStages===241&&meta.summary.explicitGapStages===30&&
  meta.summary.notApplicableStages===5&&meta.summary.fullyResolvedLayers===30&&
- meta.summary.layersWithGaps===14&&meta.summary.withBuildScript===41&&
- meta.summary.withRecordedSource===37&&meta.summary.liveLayers===33&&
+ meta.summary.layersWithGaps===15&&meta.summary.withBuildScript===42&&
+ meta.summary.withRecordedSource===38&&meta.summary.liveLayers===34&&
  meta.summary.heldLayers===11&&meta.summary.recordTypes===13);
 check('inventory',meta.inventory.roots===9302&&meta.inventory.records===30215&&
  meta.inventory.verses===6236&&meta.inventory.quranMismatch===0&&
  meta.inventory.ktbVerses===279&&meta.inventory.elmVerses===728&&
- meta.inventory.coveragePct===98.53&&meta.inventory.meanings===9176&&
- meta.inventory.senses===9266&&meta.inventory.evidence===85181&&
+ meta.inventory.coveragePct===98.53&&meta.inventory.meanings===9290&&
+ meta.inventory.senses===9380&&meta.inventory.evidence===85181&&
  meta.inventory.patterns===41);
 check('gold',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
@@ -32,7 +32,7 @@ check('publish held',meta.publishState.liveVersion==='published-current'&&
  meta.publishState.githubHead==='7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
 check('stages order',meta.stages.map(s=>s.id).join()===
  'raw,parsed,normalized,structured,enriched,published');
-check('unique chains',new Set(meta.chains.map(c=>c.id)).size===45&&
+check('unique chains',new Set(meta.chains.map(c=>c.id)).size===46&&
  !meta.chains.some(c=>c.id==='data-lineage'));
 check('every chain complete',meta.chains.every(c=>c.label&&c.path&&
  c.contentHash.length===64&&c.files>0&&c.bytes>0&&c.publishState&&
@@ -50,7 +50,7 @@ function walk(abs,rel,out){for(const e of fs.readdirSync(abs,{withFileTypes:true
 let hashMismatches=0,countMismatches=0;
 const diskLayers=fs.readdirSync(path.join(root,'data')).sort()
  .filter(n=>n!=='data-lineage'&&n!=='admin-center'&&n!=='import'&&n!=='data-repair'&&n!=='backup-restore'&&n!=='dashboard'&&n!=='analytics'&&n!=='ux-ui'&&n!=='design-system'&&n!=='rtl'&&n!=='mobile'&&n!=='accessibility'&&n!=='performance'&&n!=='scalability'&&n!=='security'&&n!=='api'&&n!=='offline'&&n!=='benchmark'&&n!=='benchmark-dataset'&&n!=='adversarial'&&n!=='automated-testing'&&n!=='regression'&&n!=='system-test'&&n!=='final-rebuild'&&n!=='final-root-audit'&&n!=='final-code-audit'&&n!=='code-cleanup'&&n!=='documentation'&&n!=='final-security'&&n!=='final-performance'&&n!=='final-ux'&&n!=='final-scientific'&&n!=='final-ai'&&n!=='final-benchmark'&&n!=='final-regression'&&n!=='final-gap-analysis'&&n!=='final-completeness'&&n!=='final-gate');
-check('chains cover disk exactly',diskLayers.length===45&&
+check('chains cover disk exactly',diskLayers.length===46&&
  diskLayers.every(n=>meta.chains.some(c=>c.id===n)));
 for(const c of meta.chains){
  const abs=path.join(root,c.path),files=[];
@@ -60,7 +60,7 @@ for(const c of meta.chains){
  const h=sha(Buffer.from(files.map(f=>f.path+'\0'+f.bytes+'\0'+f.sha256).join('\n'),'utf8'));
  if(h!==c.contentHash)hashMismatches++;
  if(files.length!==c.files||files.reduce((s,f)=>s+f.bytes,0)!==c.bytes)countMismatches++;}
-check('all 45 content hashes recomputed',hashMismatches===0);
+check('all 46 content hashes recomputed',hashMismatches===0);
 check('all file/byte counts recomputed',countMismatches===0);
 /* stage statuses recomputed from source/script/phase presence */
 let stageMismatches=0;
@@ -102,8 +102,8 @@ check('record types',meta.recordTypes.length===13&&
  rt('word-index').count===Object.keys(wordIndex).length&&
  rt('records').count===30215&&rt('lemmas').count===4284&&
  rt('forms').count===16629&&rt('dictionary-entries').count===34884&&
- rt('evidence').count===85181&&rt('senses').count===9266&&
- rt('meanings').count===9176&&rt('patterns').count===41&&
+ rt('evidence').count===85181&&rt('senses').count===9380&&
+ rt('meanings').count===9290&&rt('patterns').count===41&&
  rt('lexicon-roots').count===9290);
 check('record type layers resolve',meta.recordTypes.every(r=>
  r.count>0&&r.provenance&&r.layers.every(l=>chain(l))));
@@ -113,7 +113,7 @@ check('ui lazy',['dataLineageView','dataLineageBtn','سلسلة مصدر الب�
  'dataLineageExportBtn'].every(m=>html.includes(m))&&
  html.split("fetch('data/data-lineage/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v93 lazy',sw.includes('arumah-static-v144')&&!sw.includes('data/data-lineage'));}
+ check(f+' v93 lazy',sw.includes('arumah-static-v148')&&!sw.includes('data/data-lineage'));}
 const raw=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));
 let mismatch=0;for(const[r,t]of Object.entries(quran.verses))if(rawMap.get(r)!==t)mismatch++;
@@ -130,10 +130,10 @@ const ctx={console};vm.createContext(ctx);
 vm.runInContext(html.slice(a,b)+
  '\nthis.dataLineageFilter=dataLineageFilter;'+
  'this.dataLineageChainText=dataLineageChainText;',ctx);
-check('filter all',ctx.dataLineageFilter(meta.chains,'','').items.length===45);
+check('filter all',ctx.dataLineageFilter(meta.chains,'','').items.length===46);
 check('filter resolved',ctx.dataLineageFilter(meta.chains,'','resolved').items.length===31);
-check('filter gaps',ctx.dataLineageFilter(meta.chains,'','gaps').items.length===14);
-check('filter live',ctx.dataLineageFilter(meta.chains,'','published-live-v80').items.length===33);
+check('filter gaps',ctx.dataLineageFilter(meta.chains,'','gaps').items.length===15);
+check('filter live',ctx.dataLineageFilter(meta.chains,'','published-live-v80').items.length===34);
 check('filter held',ctx.dataLineageFilter(meta.chains,'','held-local-no-publish').items.length===11);
 check('filter raw',ctx.dataLineageFilter(meta.chains,'','raw-never-published').items.length===1);
 check('filter evidence',ctx.dataLineageFilter(meta.chains,'evidence','').items.length===1);

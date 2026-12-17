@@ -32,7 +32,7 @@ check('books recomputed null edition/volume/page',
     b.volume === null && b.page === null));
 check('inventory recomputed', inv.roots === roots.length &&
   inv.records === 30215 && inv.verses === Object.keys(quran.verses).length &&
-  inv.meanings === 9176 && inv.senses === 9266 && inv.evidence === 85181 &&
+  inv.meanings === 9290 && inv.senses === 9380 && inv.evidence === 85181 &&
   inv.patterns === 41);
 check('quran verbatim controls', inv.quranMismatch === 0 &&
   inv.ktbVerses === 279 && inv.elmVerses === 728 && raw.length === 6236 &&
@@ -51,7 +51,7 @@ check('ui markers/lazy', ['academicExportView', 'academicExportBtn',
   html.split("fetch('data/academic-export/index.json')").length === 2);
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = fs.readFileSync(path.join(root, swFile), 'utf8');
-  check(swFile + ' v83 no precache', sw.includes('arumah-static-v144') &&
+  check(swFile + ' v83 no precache', sw.includes('arumah-static-v148') &&
     !sw.includes('data/academic-export'));
 }
 

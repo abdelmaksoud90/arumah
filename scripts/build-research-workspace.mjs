@@ -39,8 +39,8 @@ const inv = advanced.meta.inventory;
 const graphInv = graph.meta.inventory;
 const summary = coverage.summary || {};
 const gold = inv.gold;
-if (inv.records !== 30215 || graphInv.totalNodes !== 140166 ||
-    graphInv.totalEdges !== 615488 || gold.correctDistinct !== 14529 ||
+if (inv.records !== 30215 || graphInv.totalNodes !== 140394 ||
+    graphInv.totalEdges !== 616245 || gold.correctDistinct !== 14529 ||
     gold.coveredDistinct !== 14544 || gold.wrongDistinct !== 12 ||
     gold.wrongTokens !== 27 || inv.coveragePct !== 98.53) {
   throw new Error('baseline differs: records/graph/gold/coverage mismatch');

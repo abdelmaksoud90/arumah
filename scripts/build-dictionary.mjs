@@ -41,6 +41,11 @@ const BOOKS = [
   volume: null,
   page: null,
   locationStatus: b.edition ? 'الطبعة مثبتة بسجل المصادر؛ المجلد والصفحة لكل مقتطف غير مسجلين' : 'غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر',
+  editionStatus: b.edition ? 'proven' : 'null-declared',
+  pageStatus: 'null-declared',
+  registerBasis: b.edition
+    ? 'docs/SOURCE-REGISTRY.md + مادة Lane المعروفة: Arabic-English Lexicon, London 1863-93؛ الصفحة لكل مقتطف غير مثبتة فتبقى null'
+    : 'docs/SOURCE-REGISTRY.md §3.2: الطبعة/الناشر/التاريخ غير معروف من دليل القرص؛ لا استنتاج من اسم الكتاب، والصفحة null معلنة',
   datingBasis: b.authorDeath
     ? 'وفاة المؤلف مثبتة في سجل المصادر؛ حدّ أقصى لتسجيل المدخل لا تاريخ نشأة المعنى'
     : 'غير مؤرخ في سجل المصادر — لا سنة وفاة مثبتة فلا تأريخ',

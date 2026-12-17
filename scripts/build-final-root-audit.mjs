@@ -54,7 +54,7 @@ const rows=[
   'تعارضات مسجلة '+disputed+' على جذورها بطرفيها (صيغة 35 ونسبة 9 وأضداد 30 واختلاف ظاهري 160)، محسوم صفر بلا حسم صامت؛ والمتنازعان القرآنيان محتجَزان'),
  C('verified','VERIFIED — موثّق',tiers.verified||0,(tiers.verified||0)===10,
   'عشرة جذور موثقة بطبقة verified: '+verifiedRoots.join('، ')+
-  '؛ وبقية '+ (tiers.basic||0) +' بطبقة basic مسجلة، ومعانٍ موثقة الملخص 9176 جذرًا و9266 حسوس'),
+  '؛ وبقية '+ (tiers.basic||0) +' بطبقة basic مسجلة، ومعانٍ موثقة الملخص 9290 جذرًا و9380 حسوس'),
  C('final','FINAL — النهائي الحالي',roots.length,roots.length===9302,
   roots.length+' جذرًا (ثلاثي '+(byLen[3]||0)+' ورباعي '+(byLen[4]||0)+
   ' وخماسي '+(byLen[5]||0)+')، '+lexical.lemmas+' لمّة و'+lexical.forms+
@@ -73,7 +73,7 @@ const meta={phase:67,name:'Final Root Audit',schemaVersion:1,
   goldCovered:coverage.goldCoveredDistinct,
   wrong:coverage.wrongDistinct,override:coverage.goldParticleOverrideDistinct},
  audit:{before:9274,discoveredQueue:3533,added:8,duplicates:dupRoots+dupHyph,
-  rejected:9241,heldNotImported:3481,disputed,
+  rejected:9241,heldNotImported:3460,heldReaudit:{original:3479,acceptedExpansion2:21,heldNow:3458,newAccepted:0,rule:'>=3 Arabic governing books + consonantal + verb family, not variant/particle/proper/loan'},disputed,
   verified:tiers.verified||0,basic:tiers.basic||0,final:roots.length,
   byLength:byLen,bare,lexiconRoots:completeness.coverageStandard.lexiconRoots,
   complete4:completeness.coverageStandard.complete4,

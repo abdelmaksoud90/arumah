@@ -21,7 +21,7 @@ const ktb=(quran.byRoot['ك-ت-ب']||[]).length,elm=(quran.byRoot['ع-ل-م']||[
 if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||ktb!==279||elm!==728||
  inv.records!==30215||gold.correctDistinct!==14529||gold.coveredDistinct!==14544||
  gold.wrongDistinct!==12||gold.wrongTokens!==27||inv.coveragePct!==98.53||
- meanings.length!==9166||patterns.patterns.length!==41||
+ meanings.length!==9280||patterns.patterns.length!==41||
  Object.keys(lexiconIndex.roots).length!==9290||
  Object.keys(derivIndex.roots).length!==1619||derivIndex.meta.totalLemmas!==4253)
  throw new Error('baseline differs');
@@ -83,11 +83,11 @@ for(const r of roots){
   counts:[books,senses,lem,pat,pos,e.counts.quran,e.counts.dictionary,rel,att,verses,r.quranCount||0],
   quranCount:r.quranCount||0,letter:r.letters[0]});
 }
-if(evidenceTotal!==85181||sensesTotal!==9266)throw new Error('evidence/senses baseline differs '+evidenceTotal+'/'+sensesTotal);
+if(evidenceTotal!==85181||sensesTotal!==9380)throw new Error('evidence/senses baseline differs '+evidenceTotal+'/'+sensesTotal);
 const meaningRoots=records.filter(r=>r.counts[1]>0).length;
 const complete4=records.filter(r=>r.counts[1]>0&&r.counts[0]>0&&r.counts[2]>0&&r.counts[9]>0).length;
 const bare=records.filter(r=>r.counts[0]===0);
-if(meaningRoots!==9176||bare.length!==12)throw new Error('completeness baseline differs '+meaningRoots+'/'+complete4);
+if(meaningRoots!==9290||bare.length!==12)throw new Error('completeness baseline differs '+meaningRoots+'/'+complete4);
 const tierDist=tiers.map(t=>({...t,roots:records.filter(r=>r.tier===t.id).length}));
 const dimAvg=dimensions.map((d,i)=>({id:d.id,label:d.label,
  average:Math.round(records.reduce((n,r)=>n+r.scores[i],0)/records.length*100)/100,

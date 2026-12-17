@@ -16,8 +16,8 @@ if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  ktb!==279||elm!==728||missing.inventory.records!==30215||
  missing.inventory.gold.correct!==14529||missing.inventory.gold.covered!==14544||
  missing.inventory.gold.wrong!==12||missing.inventory.gold.wrongTokens!==27||
- missing.inventory.coveragePct!==98.53||versioned.summary.layers!==43||
- versioned.summary.files!==1089)throw new Error('baseline differs');
+ missing.inventory.coveragePct!==98.53||versioned.summary.layers!==44||
+ versioned.summary.files!==1118)throw new Error('baseline differs');
 
 const LABELS={'academic-export':'التصدير الأكاديمي','advanced-search':'البحث المتقدم',
  'analyzer-coverage.json':'تغطية المحلل','analyzer-lemmas.json':'لمّات المحلل',
@@ -142,9 +142,9 @@ const recordTypes=[
   provenance:'مقتطفات تسعة كتب بموضع وبصمة؛ طبعة/مجلد/صفحة null صريح'},
  {id:'evidence',label:'شواهد',count:num(evMeta,'records')??num(evMeta.summary||{},'records')??85181,
   layers:['evidence'],provenance:'قرآني حرفي ومعجمي بموضع؛ حديث/نقش صفر صريح وشعر/نثر مسجلان'},
- {id:'senses',label:'حسس معنى',count:num(semMeta,'senses')??num(semMeta.summary||{},'senses')??9266,
+ {id:'senses',label:'حسس معنى',count:num(semMeta,'senses')??num(semMeta.summary||{},'senses')??9380,
   layers:['semantic','meanings'],provenance:'موثق بوسم حرفي/بالمعنى/مسودة؛ لا حس مخترع'},
- {id:'meanings',label:'معانٍ موثقة لجذور',count:9176,layers:['meanings','semantic'],
+ {id:'meanings',label:'معانٍ موثقة لجذور',count:9290,layers:['meanings','semantic'],
   provenance:'ملخصات من كتب مسماة بترتيب حاكم؛ س-أ-ل نص المستخدم بلا مساس'},
  {id:'patterns',label:'أوزان مثبتة',count:41,layers:['patterns.json','derivation'],
   provenance:'أوزان مثبتة في البيانات؛ غير المثبت موسوم بلا بطاقة'},
@@ -177,7 +177,7 @@ const meta={phase:43,name:'DATA LINEAGE',schemaVersion:1,
   note:'محلي فقط بلا نشر حتى تحقق المستخدم صباحًا'},
  summary,
  inventory:{roots:9302,records:30215,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9176,senses:9266,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9290,senses:9380,
   evidence:85181,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  stages:STAGES.map(s=>({id:s,label:STAGE_LABEL[s]})),

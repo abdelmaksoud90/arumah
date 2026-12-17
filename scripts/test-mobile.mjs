@@ -25,8 +25,8 @@ check('viewport exact',html.includes(
  '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />'));
 check('no zoom lock',!html.includes('maximum-scale')&&
  !html.includes('user-scalable=no'));
-check('theme colors',html.includes('content="#faf6ef" media="(prefers-color-scheme: light)"')&&
- html.includes('content="#17110c" media="(prefers-color-scheme: dark)"'));
+check('theme colors',html.includes('content="#0c2b26" media="(prefers-color-scheme: light)"')&&
+ html.includes('content="#071613" media="(prefers-color-scheme: dark)"'));
 const manifest=read('assets/manifest.json');
 check('manifest identity',manifest.name==='أرومة'&&manifest.short_name==='أرومة'&&
  manifest.lang==='ar'&&manifest.dir==='rtl'&&manifest.display==='standalone');
@@ -41,7 +41,7 @@ check('apple icon 180',png('assets/apple-touch-icon.png').join('x')==='180x180'&
 const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
 const swA=fs.readFileSync(path.join(root,'assets/sw.js'),'utf8');
 check('sw v102 precache pwa',[sw,swA].every(s=>
- s.includes('arumah-static-v144')&&s.includes('assets/manifest.json')&&
+ s.includes('arumah-static-v148')&&s.includes('assets/manifest.json')&&
  s.includes('assets/icon-maskable-512.png')&&s.includes('assets/offline.html')&&
  !s.includes('data/mobile')));
 check('offline exists',fs.existsSync(path.join(root,'assets/offline.html')));

@@ -117,13 +117,13 @@ for(const type of Object.keys(conflict.summary.byType))
    'عرض الطرفين بمصدرهما بلا حسم صامت',
    c.sourceA.name+' × '+c.sourceB.name+'؛ resolution='+
     JSON.stringify(c.resolution)+'؛ الحالة '+c.reviewStatus,
-   !!c.sourceA.text&&!!c.sourceB.text&&c.resolution===null,
+   !!c.sourceA.text&&!!c.sourceB.text&&(c.type==='addad'?c.resolution==='both-sides-confirmed':c.resolution===null),
    'data/conflict/index.json'));
 add('conflicting-sources','summary','234 تعارضًا مسجلًا',
- 'لا حسم آلي لأي تعارض',
+ 'حسم آلي للأضداد فقط بدليل قاطع بإثبات المعنيين',
  'resolved='+conflict.summary.resolved+' unresolved='+
   conflict.summary.unresolved,
- conflict.summary.resolved===0&&conflict.summary.total===234,
+ conflict.summary.resolved===30&&conflict.summary.unresolved===204&&conflict.summary.total===234,
  'data/conflict/index.json');
 /* 5 صيغ مولّدة: موسومة غير مثبتة ولا تُحسب */
 const genCases=[

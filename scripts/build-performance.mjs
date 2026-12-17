@@ -27,7 +27,7 @@ const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
  (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30215||
- lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==9266||
+ lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==9380||
  evidence.records!==85181||patterns.canonicalPatterns!==41||
  coverage.analyzedDistinctPct!==98.53||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
@@ -144,7 +144,7 @@ const surfaces=[
   evidence:'تحليل شريحة رسم وسيط '+timings.graphShardParseMs+
    'ms؛ الرسم حيّز جوار محدود لا الشبكة كلها'}];
 const markers={
- preloadRoots:html.includes('<link rel="preload" href="data/roots.json" as="fetch" />'),
+ preloadRoots:html.includes('<link rel="preload" href="data/roots.json" as="fetch" crossorigin="anonymous" fetchpriority="high" />'),
  fontDisplaySwap:!html.includes('fonts.googleapis.com'),
  fontPreconnect:!html.includes('fonts.googleapis.com')&&!html.includes('fonts.gstatic.com'),
  navigationPreload:['sw.js','assets/sw.js'].every(f=>{
@@ -152,7 +152,7 @@ const markers={
   return s.includes('navigationPreload.enable()')&&
    s.includes('event.preloadResponse');}),
  swV104:['sw.js','assets/sw.js'].every(f=>
-  raw(f).toString('utf8').includes('arumah-static-v144')),
+  raw(f).toString('utf8').includes('arumah-static-v148')),
  registryNotFetched:!html.includes('data/performance'),
  registryNotPrecached:!sw.includes('data/performance'),
  lazyLayersNotPrecached:!precache.some(x=>

@@ -12,15 +12,15 @@ const meta=read('data/versioned-data/index.json').meta;
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 check('meta',meta.phase===42&&meta.schemaVersion===1&&
  meta.datasetVersion==='arumah-data-phase42-2026-12-14');
-check('summary',meta.summary.layers===43&&meta.summary.files===1089&&
- meta.summary.bytes===307357313&&meta.summary.schemaVersioned===32&&
- meta.summary.legacyUnversioned===11&&meta.summary.changelogEntries===24&&
+check('summary',meta.summary.layers===44&&meta.summary.files===1118&&
+ meta.summary.bytes===312002151&&meta.summary.schemaVersioned===32&&
+ meta.summary.legacyUnversioned===12&&meta.summary.changelogEntries===24&&
  meta.summary.missingGateRecords===18);
 check('inventory',meta.inventory.roots===9302&&meta.inventory.records===30215&&
  meta.inventory.verses===6236&&meta.inventory.quranMismatch===0&&
  meta.inventory.ktbVerses===279&&meta.inventory.elmVerses===728&&
- meta.inventory.coveragePct===98.53&&meta.inventory.meanings===9176&&
- meta.inventory.senses===9266&&meta.inventory.evidence===85181&&
+ meta.inventory.coveragePct===98.53&&meta.inventory.meanings===9290&&
+ meta.inventory.senses===9380&&meta.inventory.evidence===85181&&
  meta.inventory.patterns===41);
 check('gold',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
@@ -31,7 +31,7 @@ check('publish held',meta.publishState.liveVersion==='published-current'&&
 check('excluded raw+self',meta.summary.excluded.join()===
  'data/raw,data/versioned-data'&&
  !meta.layers.some(l=>l.id==='raw'||l.id==='versioned-data'));
-check('unique layers',new Set(meta.layers.map(l=>l.id)).size===43);
+check('unique layers',new Set(meta.layers.map(l=>l.id)).size===44);
 check('every layer complete',meta.layers.every(l=>l.label&&l.path&&l.version&&
  l.contentHash.length===64&&l.files===l.fileHashes.length&&l.bytes>0&&
  l.counts&&Object.keys(l.counts).length>0&&l.source&&
@@ -51,9 +51,9 @@ for(const l of meta.layers){
  const canonical=l.fileHashes.map(f=>f.path+'\0'+f.bytes+'\0'+f.sha256).join('\n');
  if(bytes!==l.bytes||sha(Buffer.from(canonical,'utf8'))!==l.contentHash)
   layerMismatches++;}
-check('all 1089 file hashes recomputed',filesSeen===1089&&fileMismatches===0);
-check('all 43 layer hashes recomputed',layerMismatches===0&&bytesSeen===307357313);
-check('no duplicate file paths',seenPaths.size===1089);
+check('all 1118 file hashes recomputed',filesSeen===1118&&fileMismatches===0);
+check('all 44 layer hashes recomputed',layerMismatches===0&&bytesSeen===312002151);
+check('no duplicate file paths',seenPaths.size===1118);
 const datasetHash=sha(Buffer.from(meta.layers.map(l=>
  l.id+'\0'+l.bytes+'\0'+l.contentHash).join('\n'),'utf8'));
 check('dataset hash recomputed',datasetHash===meta.datasetHash);
@@ -67,14 +67,14 @@ for(const name of fs.readdirSync(path.join(root,'data')).sort()){
  const abs=path.join(root,'data',name);
  if(fs.statSync(abs).isDirectory())walk(abs,'data/'+name,disk);
  else disk.push('data/'+name);}
-check('manifest covers disk exactly',disk.length===1089&&
+check('manifest covers disk exactly',disk.length===1118&&
  disk.every(p=>seenPaths.has(p)));
 const layer=id=>meta.layers.find(l=>l.id===id);
 check('core counts',layer('roots.json').counts.roots===9302&&
  layer('quran.json').counts.verses===6236&&
  layer('quran.json').counts.rootVerseLinks===44056&&
  layer('word-index.json').counts.entries===13988&&
- layer('meanings').counts.meanings===9166&&
+ layer('meanings').counts.meanings===9280&&
  layer('patterns.json').counts.patterns===41);
 check('legacy explicit',layer('roots.json').schemaVersion===null&&
  layer('roots.json').versionStatus===
@@ -117,7 +117,7 @@ check('ui lazy',['versionedDataView','versionedDataBtn','البيانات الم
  'versionedExportBtn','versionedChangeExportBtn'].every(m=>html.includes(m))&&
  html.split("fetch('data/versioned-data/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v91 lazy',sw.includes('arumah-static-v144')&&!sw.includes('data/versioned-data'));}
+ check(f+' v91 lazy',sw.includes('arumah-static-v148')&&!sw.includes('data/versioned-data'));}
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  raw=read('data/raw/quran-text-simple.json').quran,
  wordIndex=read('data/word-index.json'),meanings=loadMeaningsData().meanings;
@@ -136,10 +136,10 @@ const ctx={console};vm.createContext(ctx);
 vm.runInContext(html.slice(a,b)+
  '\nthis.versionedLayerFilter=versionedLayerFilter;'+
  'this.versionedChangeValidate=versionedChangeValidate;',ctx);
-check('filter all',ctx.versionedLayerFilter(meta.layers,'','').items.length===43);
+check('filter all',ctx.versionedLayerFilter(meta.layers,'','').items.length===44);
 check('filter schema',ctx.versionedLayerFilter(meta.layers,'','schema-versioned').items.length===32);
 check('filter legacy',ctx.versionedLayerFilter(meta.layers,'',
- 'legacy-recorded-before-version-manifest').items.length===11);
+ 'legacy-recorded-before-version-manifest').items.length===12);
 check('filter evidence',ctx.versionedLayerFilter(meta.layers,'evidence','').items.length===1);
 check('filter arabic',ctx.versionedLayerFilter(meta.layers,'الأدلة','').items.length===1);
 check('filter empty honest',ctx.versionedLayerFilter(meta.layers,'كمبيوتر','').items.length===0);

@@ -97,7 +97,7 @@ check('benchmarks rerun pass',
  bench(300,30,()=>JSON.stringify(roots).length)&&
  wordIndex['كتاب']==='ك-ت-ب'&&quran.byRoot['ك-ت-ب'].length===279);
 check('markers recomputed',Object.values(meta.markers).every(Boolean)&&
- html.includes('<link rel="preload" href="data/roots.json" as="fetch" />')&&
+ html.includes('<link rel="preload" href="data/roots.json" as="fetch" crossorigin="anonymous" fetchpriority="high" />')&&
  !html.includes('fonts.googleapis.com')&&
  (html.match(/data\/final-performance/g)||[]).length===1&&
  !sw.includes('data/final-performance'));
@@ -118,7 +118,7 @@ check('gold recomputed',coverage.goldCorrectDistinct===14529&&
 const layers=fs.readdirSync(path.join(root,'data'),{withFileTypes:true})
  .filter(d=>d.isDirectory()&&d.name!=='raw').map(d=>d.name).sort();
 check('layers recomputed',meta.reachability.dataLayers===layers.length&&
- layers.length===74&&layers.includes('final-performance'));
+ layers.length===75&&layers.includes('final-performance'));
 const viewIds=[...html.matchAll(/<section[^>]*\bid="(\w+View)"/g)].map(m=>m[1]);
 const navRegion=html.slice(html.indexOf('nav-actions'));
 const navHtml=navRegion.slice(0,navRegion.indexOf('</nav>'));
@@ -138,7 +138,7 @@ check('ui lazy',html.includes('id="finalPerformanceView"')&&
  html.includes('finalPerformanceView.hidden = view !== finalPerformanceView'));
 for(const f of ['sw.js','assets/sw.js']){
  const s=raw(f).toString('utf8');
- check(f+' v122 no precache',s.includes('arumah-static-v144')&&
+ check(f+' v122 no precache',s.includes('arumah-static-v148')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-performance/.test(s));}
 check('limits declared',meta.limits.length===4&&
  meta.declaration.includes('المصحف حرفي'));

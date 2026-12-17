@@ -35,7 +35,7 @@ check(index.meta.roots === 9302, 'فهرس الدلالة: 9302 جذرًا');
 check(index.meta.meronym === 0 && index.meta.holonym === 0,
   'الجزء/الكل صفر غير مدعوم — لا علاقة مخترعة');
 check(index.shards.length === 28, '28 شظية بحرف الجذر الأول');
-check(index.meta.senses === 9266, '9266 حسس مسجلة (607 معنى + 10 موجز + 30 يدوي + 60 لمّة)');
+check(index.meta.senses === 9380, '9380 حسس مسجلة (607 معنى + 10 موجز + 30 يدوي + 60 لمّة)');
 check(index.meta.draftSenses === 29, '29 حسًا مسودة موسومة لم تُراجَع');
 
 const recordByRoot = new Map();
@@ -132,7 +132,7 @@ check(html.includes('wordSemanticSection'), 'قسم الدلالة في صفحة
 check(html.includes("fetch('data/semantic/'"), 'جلب شظية الدلالة كسولًا');
 const sw = readFileSync(join(ROOT, 'sw.js'), 'utf8');
 const swAssets = readFileSync(join(ROOT, 'assets/sw.js'), 'utf8');
-check(sw.includes('arumah-static-v144') && swAssets.includes('arumah-static-v144'),
+check(sw.includes('arumah-static-v148') && swAssets.includes('arumah-static-v148'),
   'SW v68 في المسارين (Phase 19)');
 check(!sw.includes('data/semantic'), 'شظايا الدلالة غير محفوظة مسبقًا');
 

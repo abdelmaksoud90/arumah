@@ -25,7 +25,7 @@ const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
  (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30215||
- lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==9266||
+ lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==9380||
  evidence.records!==85181||patterns.canonicalPatterns!==41||
  coverage.analyzedDistinctPct!==98.53||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
@@ -33,29 +33,36 @@ if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
 /* CSS الرئيسي */
 const css=(html.match(/<style[^>]*>([\s\S]*?)<\/style>/)||[])[1];
 if(!css)throw new Error('main style missing');
-/* كتلتا :root الفاتحة والداكنة */
+/* كتل :root الأربع: أساس فاتح/داكن ثم طبقة إعادة تصميم 2026-12-17
+   فاتحة/داكنة فوقها — القيمة الفعّالة هي دمج التسلسل بترتيب الملف */
 const rootBlocks=[...css.matchAll(/:root\s*\{([^}]*)\}/g)].map(m=>m[1]);
-if(rootBlocks.length!==2)throw new Error('expected 2 :root blocks');
+if(rootBlocks.length!==4)throw new Error('expected 4 :root blocks');
 const parseTokens=block=>{const out={};
- for(const m of block.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g))
+ for(const m of block.matchAll(/(--[\w-]+)\s*:\s*([^;]+?)(?:;|$)/g))
   out[m[1]]=m[2].trim();return out;};
-const light=parseTokens(rootBlocks[0]),dark=parseTokens(rootBlocks[1]);
+const parsed=rootBlocks.map(parseTokens);
+const light={...parsed[0],...parsed[2]},
+ dark={...parsed[0],...parsed[1],...parsed[2],...parsed[3]};
 const colorTokens=['--bg','--bg-soft','--surface','--text','--text-strong',
  '--muted','--line','--line-strong','--brown','--brown-deep','--brown-soft',
  '--editorial','--on-brown','--success-bg','--success-line','--success-text',
- '--success-text-soft','--warn-bg','--warn-line','--warn-text','--danger-text'];
+ '--success-text-soft','--warn-bg','--warn-line','--warn-text','--danger-text','--border-ui',
+ '--surface-raised','--gold','--danger-bg','--danger-line',
+ '--info-bg','--info-line','--info-text'];
 for(const t of colorTokens)
  if(!light[t]||!dark[t])throw new Error('color token parity missing '+t);
 const groups={
  color:colorTokens,
- shadow:['--shadow','--shadow-sm','--focus-ring'],
- typography:['--font-sans','--text-xs','--text-sm','--text-base','--text-md',
+ shadow:['--shadow','--shadow-sm','--shadow-md','--focus-ring'],
+ typography:['--font-sans','--font-display','--text-xs','--text-sm','--text-base','--text-md',
   '--text-lg','--text-xl','--text-2xl','--text-3xl','--leading-tight',
   '--leading-normal','--leading-relaxed','--leading-loose','--weight-normal',
   '--weight-medium','--weight-semibold','--weight-bold','--weight-extrabold'],
  spacing:['--space-1','--space-2','--space-3','--space-4','--space-5',
   '--space-6','--space-7','--space-8','--container'],
- radius:['--radius-sm','--radius-md','--radius-lg','--radius-xl','--radius-pill']};
+ radius:['--radius-xs','--radius-sm','--radius-md','--radius-lg',
+  '--radius-xl','--radius-2xl','--radius-pill'],
+ motion:['--dur','--ease']};
 const tokens={};
 for(const[g,names]of Object.entries(groups))for(const n of names){
  if(!light[n])throw new Error('token missing '+n);
@@ -74,8 +81,11 @@ const targetedLiterals={
  fontWeight:[...cssNoRoot.matchAll(/font-weight:\s*(?:400|500|600|700|800)(?=[;}])/g)].length,
  radius:[...cssNoRoot.matchAll(/border-radius:\s*(?:10|12|14|16|999)px(?=[;}])/g)].length,
  gap:[...cssNoRoot.matchAll(/(?<![\w-])gap:\s*(?:8|10|12|14)px(?=[;}])/g)].length,
- container:[...cssNoRoot.matchAll(/max-width:\s*680px(?=[;}])/g)].length};
-if(hardcodedHex.length||Object.values(targetedLiterals).some(Boolean))
+ container:[...cssNoRoot.matchAll(/max-width:\s*720px(?=[;}])/g)].length};
+/* hex وحيد معلن: خلفية طباعة بيضاء مقصودة لا تتبع الوضع الداكن */
+if(hardcodedHex.length!==1||hardcodedHex[0]!=='#fff'||
+ !cssNoRoot.includes('body{padding-bottom:0;background:#fff}')||
+ Object.values(targetedLiterals).some(Boolean))
  throw new Error('targeted literals remain '+JSON.stringify(
   {hardcodedHex,targetedLiterals}));
 /* جرد المكونات من أصناف CSS */
@@ -119,7 +129,7 @@ const meta={phase:51,name:'Design System',schemaVersion:1,
   note:'محلي فقط بلا نشر حتى تحقق المستخدم صباحًا'},
  summary,groups,tokens,targetedLiterals,components,elementRules,
  inventory:{roots:9302,records:30215,verses:6236,quranMismatch:mismatch,
-  ktbVerses:279,elmVerses:728,coveragePct:98.53,meanings:9176,senses:9266,
+  ktbVerses:279,elmVerses:728,coveragePct:98.53,meanings:9290,senses:9380,
   evidence:85181,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  sourceHashes:{roots:sha('data/roots.json'),quran:sha('data/quran.json'),

@@ -26,7 +26,7 @@ if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  missing.inventory.gold.covered!==14544||
  missing.inventory.gold.wrong!==12||
  missing.inventory.gold.wrongTokens!==27||
- missing.inventory.coveragePct!==98.53||meanings.length!==9166)
+ missing.inventory.coveragePct!==98.53||meanings.length!==9280)
  throw new Error('baseline differs');
 /* — بيان اللقطة الكاملة — */
 const excludedDirs=new Set(['.harness','.space-build',

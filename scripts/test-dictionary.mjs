@@ -40,7 +40,7 @@ check(books.filter((b) => b.authorDeath).length === 8 &&
   'وفاة مؤلف مثبتة لثمانية كتب والمفردات null صريح');
 check(idx.meta.entries === 34884 && idx.meta.rootsWithEntries === 9290 &&
   idx.meta.rootsWithoutEntries === 12, 'مجاميع meta: 34884 مدخلًا، 9290 جذرًا، 12 فارغًا');
-check(idx.meta.lemmaEntries === 60 && idx.meta.senses === 9266, '60 مدخل لمّة و9266 حسس');
+check(idx.meta.lemmaEntries === 60 && idx.meta.senses === 9380, '60 مدخل لمّة و9380 حسس');
 check(idx.meta.fieldCompleteness.edition === 0 &&
   idx.meta.fieldCompleteness.volume === 0 &&
   idx.meta.fieldCompleteness.page === 0, 'اكتمال الطبعة/المجلد/الصفحة صفر صريح');
@@ -101,7 +101,7 @@ check(seen === 9302, 'كل الجذور 9302 لها سجل معجمي');
 check(entries === idx.meta.entries, 'عدد المداخل يطابق meta');
 check(definitions === idx.meta.definitionsExtracted, 'عدد التعريفات يطابق meta');
 check(examples === idx.meta.examples, 'عدد الشواهد يطابق meta');
-check(lemmas === 60 && senses === 9266 && emptyRoots === 12, 'لمّات/حسس/فارغة بالمقيس');
+check(lemmas === 60 && senses === 9380 && emptyRoots === 12, 'لمّات/حسس/فارغة بالمقيس');
 check(substringFailures === 0, 'برهان الشرائح الحرفية: صفر فشل');
 check(hashFailures === 0, 'بصمات المقتطفات: صفر فشل');
 check(attributionFailures === 0, 'نسبة المصدر: صفر غير محلول');
@@ -132,7 +132,7 @@ check((html.match(/fetch\('data\/dictionary\//g) || []).length === 1,
   'جلب شظية المعاجم في موضع كسول واحد فقط');
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = readFileSync(join(ROOT, swFile), 'utf8');
-  check(sw.includes('arumah-static-v144'), swFile + ' على v68');
+  check(sw.includes('arumah-static-v148'), swFile + ' على v68');
   check(!sw.includes('data/dictionary'), swFile + ' لا يحفظ شظايا المعاجم مسبقًا');
 }
 

@@ -70,8 +70,8 @@ const gaps=[
  fromMissing('P1','roots-no-meaning'),
  fromMissing('P1','quran-no-meaning'),
  fromMissing('P1','bare-roots'),
- G('P1','held-roots','جذور محتجزة لم تُستورد بانتظار مراجعة تحريرية',3481,
-  'طابور الاكتشاف 3,533: محتجَز 3,481 (متنازعان + 3,479 مراجعة تحريرية) وروابط صيغ خلافية 35 وملاحظات نسبة 9؛ لم يُستورد منها شيء بلا حسم',
+ G('P1','held-roots','جذور محتجزة لم تُستورد بانتظار مراجعة تحريرية',3460,
+  'إعادة تدقيق Fix18-15: المحتجَز الأصلي 3,479 ناقص 21 قُبلت في توسعة الجذور = 3,458 حاليًا + متنازعان = 3,460؛ أُعيد فحصها بقاعدة >=3 كتب حاكمة فلم يثبت جديد (0 قبول)، والباقي معلن بأسبابه: كتاب واحد 3,043 وكتابان 400 ومعتلّ/صيغة 5 وساقط فحص يدوي 9 وبلا كتاب عربي 1',
   'مراجعة تحريرية بشرية بمصدرين معتمدين لكل جذر',
   'لا جذر مكرر؛ الخلافي يُربط بالجذر القائم مع إظهار الخلاف',
   'open-editorial-review','data/final-root-audit'),
@@ -162,7 +162,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV127:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v144')),
+  raw(f).includes('arumah-static-v148')),
  registryLazyFetch:(html.match(/data\/final-gap-analysis/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-gap-analysis'),
  textContentOnly:!html.includes('finalGapResultEl.innerHTML')&&
@@ -170,14 +170,14 @@ const markers={
  missingRecordMatches:missing.summary.gapItems===26&&
   missing.summary.filledInPhase===0,
  conflictRecordMatches:conflict.summary.total===234&&
-  conflict.summary.resolved===0};
+  conflict.summary.resolved===30&&conflict.summary.unresolved===204};
 const C=(id,label,count,pass,evidence)=>({id,label,count,pass:!!pass,evidence});
 const rows=[
  C('p0','P0 حرجة مصنفة بلا إخفاء',byPriority.P0,
   byPriority.P0===1&&quality.summary.criticalViolations===0,
   'P0 بند إثبات واحد: عيوب حرجة مفتوحة في الكود أو البيانات صفر مثبت؛ النشر حدث وتحقق حيًا وبقي فحص الهاتف P1 — لا حرجي مخفي'),
  C('p1','P1 مهمة جدًا مصنفة',byPriority.P1,byPriority.P1===9,
-  'P1 تسعة منها فحص الهاتف البصري: معانٍ مفقودة 265 وقرآنية بلا معنى 1,007 وعارية 12 ومحتجزة 3,481 وتعارضات 234 وأنواع شواهد فارغة 4 وطابور مراجعة 291 ومتوسط اكتمال 47.66 — كلها بعدّها ومصدرها المطلوب'),
+  'P1 تسعة منها فحص الهاتف البصري: معانٍ مفقودة 265 وقرآنية بلا معنى 1,007 وعارية 12 ومحتجزة 3,481 وتعارضات 234 وأنواع شواهد فارغة 4 وطابور مراجعة 291 ومتوسط اكتمال 47.77 — كلها بعدّها ومصدرها المطلوب'),
  C('p2','P2 مهمة مصنفة',byPriority.P2,byPriority.P2===9,
   'P2 تسعة: طبعات المعاجم وتصنيف الصيغ وربط اللمّات ومعانيها والحديثة الصفر والمرجع الخارجي وCSP وسقوف الملفات وقرارا §73-ب/§74 وغياب الخادم المعلن'),
  C('p3','P3 تحسين مصنفة',byPriority.P3,byPriority.P3===5,

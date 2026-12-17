@@ -247,7 +247,7 @@ check('lazy: one graph index fetch site',
   html.split("fetch('data/knowledge-graph/index.json')").length === 2);
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = fs.readFileSync(path.join(root, swFile), 'utf8');
-  check(swFile + ' v81, no precache', sw.includes('arumah-static-v144') &&
+  check(swFile + ' v81, no precache', sw.includes('arumah-static-v148') &&
     !sw.includes('data/knowledge-graph'));
 }
 console.log(`test-knowledge-graph: ${passed}/${passed + failed}`);

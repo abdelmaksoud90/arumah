@@ -940,7 +940,7 @@ check(html.includes('aria-live="polite"'), '§36-1: رسالة النسخ aria-l
 check(html.includes('id="correctCopy"') && html.includes('انسخ التصحيح'), '§36-1: زر «انسخ التصحيح» موجود');
 check(html.includes('id="correctClose"'), '§36-1: زر «إغلاق» موجود');
 check(html.includes('type="email"') && html.includes('id="correctMail"'), '§36-1: حقل بريد اختياري type=email');
-check(html.includes('<select id="correctField" required>'), '§36-1: select النوع مطلوب');
+check(html.includes('<select id="correctField" required aria-label="نوع الخطأ">'), '§36-1: select النوع مطلوب'); /* Fix18-7 aria-label */
 check(html.includes('<textarea id="correctNote" maxlength="500"'), '§36-1: textarea الملاحظة بحد 500');
 for (const opt of ['حروف الجذر', 'نوع الجذر', 'المعنى', 'الاقتباس أو المصدر', 'المشتقات', 'غير ذلك']) {
   check(html.includes('value="' + opt + '"'), `§36-1: خيار النوع «${opt}» موجود`);

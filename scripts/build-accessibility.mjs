@@ -24,7 +24,7 @@ const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
  (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30215||
- lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==9266||
+ lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==9380||
  evidence.records!==85181||patterns.canonicalPatterns!==41||
  coverage.analyzedDistinctPct!==98.53||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
@@ -35,10 +35,13 @@ if(!css||!body)throw new Error('style/body missing');
 const count=(re,s=html)=>(s.match(re)||[]).length;
 /* رموز الألوان: فاتح وداكن */
 const blocks=[...css.matchAll(/:root\s*\{([^}]*)\}/g)].map(m=>m[1]);
-if(blocks.length!==2)throw new Error('root blocks '+blocks.length);
-const parse=b=>{const o={};for(const m of b.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g))
+if(blocks.length!==4)throw new Error('root blocks '+blocks.length);
+const parse=b=>{const o={};for(const m of b.matchAll(/(--[\w-]+)\s*:\s*([^;]+?)(?:;|$)/g))
  o[m[1]]=m[2].trim();return o;};
-const light=parse(blocks[0]),dark={...light,...parse(blocks[1])};
+/* فعّال بعد طبقة إعادة التصميم: فاتح=أساس+طبقة، داكن=الكل بترتيب الملف */
+const parsed=blocks.map(parse);
+const light={...parsed[0],...parsed[2]},
+ dark={...parsed[0],...parsed[1],...parsed[2],...parsed[3]};
 const lum=h=>{const rgb=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255)
  .map(x=>x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4);
  return 0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2];};
@@ -52,7 +55,8 @@ const pairDefs=[['--text','--bg'],['--text','--surface'],
  ['--editorial','--bg'],['--editorial','--surface'],
  ['--success-text','--success-bg'],['--success-text-soft','--success-bg'],
  ['--warn-text','--warn-bg'],['--danger-text','--surface'],
- ['--danger-text','--bg']];
+ ['--danger-text','--bg'],['--info-text','--info-bg'],
+ ['--danger-text','--danger-bg']];
 const contrast=[];
 for(const[theme,tokens]of[['light',light],['dark',dark]])
  for(const[fg,bg]of pairDefs)
@@ -105,7 +109,7 @@ const markers={
  searchLandmark:body.includes('role="search" aria-label="بحث عن جذر"'),
  focusVisible:css.includes('button:focus-visible, a:focus-visible, input:focus-visible,'),
  focusRing35:light['--focus-ring']===
-  '0 0 0 4px color-mix(in srgb, var(--brown) 35%, transparent)',
+  '0 0 0 3px var(--surface),0 0 0 6px var(--editorial)',
  forcedColors:css.includes('@media (forced-colors: active)')&&
   css.includes('outline: 2px solid CanvasText'),
  reducedMotion:count(/@media \(prefers-reduced-motion: reduce\)/g,css)>=2&&
@@ -114,7 +118,7 @@ const markers={
   css.includes('text-size-adjust: 100%')&&
   !html.includes('maximum-scale')&&!html.includes('user-scalable=no'),
  tableScope:html.includes("th.setAttribute('scope', 'col')"),
- mutedFixed:light['--muted']==='#6f5942'};
+ mutedFixed:light['--muted']==='#63503c'};
 if(!Object.values(markers).every(Boolean))
  throw new Error('a11y marker missing '+JSON.stringify(markers));
 const inventoryA11y={
@@ -158,7 +162,7 @@ const surfaces=[
  {id:'focus',label:'التركيز',status:'pass-structural',
   evidence:'outline ‏2px عند focus-visible وحلقة 35% للحقول وألوان قسرية CanvasText وتباين مؤشر التركيز فوق 3:1'},
  {id:'contrast',label:'التباين',status:'pass-measured',
-  evidence:'38 زوج رموز فاتح/داكن محسوبًا بمعادلة WCAG وكلها AA نص 4.5:1 فأكثر بعد إصلاح muted الفاتح'},
+  evidence:'42 زوج رموز فاتح/داكن محسوبًا بمعادلة WCAG وكلها AA نص 4.5:1 فأكثر بعد إصلاح muted الفاتح'},
  {id:'font-scaling',label:'تكبير الخط',status:'pass-structural',
   evidence:'viewport بلا قفل تزويـم وhtml ‏100% وtext-size-adjust ‏100% وعناوين clamp وحقول 16px فأكثر'},
  {id:'reduced-motion',label:'الحركة المخفضة',status:'pass-structural',
@@ -176,7 +180,7 @@ const summary={surfaces:surfaces.length,controls:controls.length,
 const meta={phase:54,name:'Accessibility',schemaVersion:1,
  builtAt:new Date().toISOString(),
  declaration:'تدقيق إمكانية وصول بنيوي ومقيس: لوحة مفاتيح وقارئ شاشة وتركيز وتباين WCAG من الرموز وتكبير خط وحركة مخفضة وHTML دلالي، بإصلاح المثبت فقط وبلا تغيير منطق أو بيانات.',
- method:'بناء حتمي من index.html: حساب تباين 38 زوج رموز بمعادلة WCAG النسبية، وفحص تسميات الضوابط الثابتة (label for/تغليف/aria) وأسماء الأزرار والمعرّفات ومراجع aria-labelledby والمعالم والعناوين وtabindex وعلامات التركيز والحركة؛ أي زوج تحت 4.5:1 أو ضابط بلا تسمية يوقف البناء.',
+ method:'بناء حتمي من index.html: حساب تباين 42 زوج رموز بمعادلة WCAG النسبية، وفحص تسميات الضوابط الثابتة (label for/تغليف/aria) وأسماء الأزرار والمعرّفات ومراجع aria-labelledby والمعالم والعناوين وtabindex وعلامات التركيز والحركة؛ أي زوج تحت 4.5:1 أو ضابط بلا تسمية يوقف البناء.',
  publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127',syncEntries:217,
   note:'محلي فقط بلا نشر حتى تحقق المستخدم صباحًا'},
@@ -188,7 +192,7 @@ const meta={phase:54,name:'Accessibility',schemaVersion:1,
   'عناوين جداول corpusTable صارت th scope=col لقارئات الشاشة',
   'ألوان قسرية forced-colors بمؤشر CanvasText وhtml font-size:100% صريح'],
  inventory:{roots:9302,records:30215,verses:6236,quranMismatch:mismatch,
-  ktbVerses:279,elmVerses:728,coveragePct:98.53,meanings:9176,senses:9266,
+  ktbVerses:279,elmVerses:728,coveragePct:98.53,meanings:9290,senses:9380,
   evidence:85181,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  sourceHashes:{roots:sha('data/roots.json'),quran:sha('data/quran.json'),

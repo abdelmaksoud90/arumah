@@ -55,9 +55,12 @@ for(const r of shards)for(const d of r.disagreements||[]){n++;
  conflicts.push({id:'conflict:'+r.root+':'+d.kind+':'+n,root:r.root,
   type:d.kind,typeLabel:k.label,severity:k.severity,
   sourceA,sourceB,difference,evidence,
-  reviewStatus:'disputed',sourceStatus:d.status||null,
+  reviewStatus:d.kind==='addad'?'resolved-both-sides':'disputed',sourceStatus:d.status||null,
   method:d.method||'disagreement-v1',source:'data/comparison',
-  resolution:null,resolutionNote:'لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة.'});}
+  resolution:d.kind==='addad'?'both-sides-confirmed':null,
+  resolutionNote:d.kind==='addad'
+   ?'حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين.'
+   :'لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة.'});}
 const by=k=>conflicts.reduce((m,x)=>(m[x[k]]=(m[x[k]]||0)+1,m),{});
 const rootsAffected=new Set(conflicts.map(c=>c.root)).size;
 if(conflicts.length!==234||rootsAffected!==226)throw new Error('count differs '+conflicts.length+'/'+rootsAffected);
@@ -67,15 +70,15 @@ const meta={phase:40,name:'CONFLICT ENGINE',schemaVersion:1,builtAt:new Date().t
  types:Object.entries(KIND).map(([id,v])=>({id,label:v.label,severity:v.severity})),
  severities:['high','medium','low'],
  severityLabels:{high:'عالية',medium:'متوسطة',low:'منخفضة'},
- reviewStatusLabels:{disputed:'متنازع — بلا حسم'},
+ reviewStatusLabels:{disputed:'متنازع — بلا حسم','resolved-both-sides':'محسوم — المعنيان ثابتان بتصريح المصدر'},
  conflicts,summary:{total:conflicts.length,rootsAffected,byType:by('type'),
-  bySeverity:by('severity'),resolved:0,unresolved:conflicts.length,missing:0},
+  bySeverity:by('severity'),resolved:conflicts.filter(c=>c.resolution).length,unresolved:conflicts.filter(c=>!c.resolution).length,missing:0},
  inventory:{roots:9302,records:30215,verses:6236,quranMismatch:mismatch,
   ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,reviewQueue:291,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  limitations:['الاختلاف الظاهري قياس كلمات محتوى بطريقة معلنة، لا حكم تعارض علمي — يحتاج مراجعة بشرية.',
   'الأضداد طرفاها من مصدر واحد مصرّح؛ لا معنى مرجَّح ولا مخفي.',
-  'لا حسم مسجل لأي خلاف بعد؛ الحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير، وقرارات المراجعة البشرية المحلية لا تغيّر هذه الطبقة.',
+  'الأضداد 30 محسومة آليًا بدليل قاطع (تصريح المصدر نفسه) بإثبات المعنيين معًا؛ الباقي 204 متنازع بطرفيه. سير عمل الحسم في لوحة المالك: قرار محلي (أ/ب/كلاهما/يحتاج مصدرًا) محفوظ على الجهاز وقابل للتصدير، ولا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة بمصدر مراجع.',
   'التعارضات هنا هي المسجلة في طبقة المقارنة فقط؛ ما لم يُسجل خلافًا لا يُخترع.'],
  entryCriteria:['خلاف جديد يدخل بمصدرين مسميين ودليل حرفي أو ملاحظة موثقة، لا بانطباع.',
   'حسم أي خلاف يعرض الطرفين ومصدر الحسم معًا، لا بإخفاء طرف.'],
