@@ -7827,7 +7827,8 @@
           var meta = [];
           meta.push('المؤلف: ' + (book.author || 'غير مسجل'));
           meta.push(book.authorDeath ? 'وفاة المؤلف: ' + book.authorDeath : 'غير مؤرخ في سجل المصادر');
-          meta.push('الطبعة: غير مسجل');
+          meta.push(book.printEdition ? 'الطبعة: ' + book.printEdition : 'الطبعة المطبوعة: لم يعلنها المصدر الرقمي');
+          if (book.digitalSource) meta.push('المصدر الرقمي المثبت: Hawramani كتاب ' + book.digitalSource.hawramaniBook + ' عبر MohamedRashad/arabic-roots');
           meta.push('المجلد: غير مسجل');
           meta.push('الصفحة: غير مسجل');
           card.appendChild(el('p', 'dictionary-meta', meta.join(' · ')));
@@ -14258,7 +14259,7 @@
             panel.appendChild(corpusTable(['الكتاب', 'المؤلف', 'وفاة المؤلف', 'المداخل', 'الجذور', 'الطبعة/المجلد/الصفحة'],
               dictCat.books.map(function (b) {
                 return [b.short, b.author, b.authorDeath || 'غير مؤرخ في سجل المصادر',
-                  corpusNum(b.entries), corpusNum(b.roots), 'غير مسجلة'];
+                  corpusNum(b.entries), corpusNum(b.roots), b.printEdition ? b.printEdition : 'المصدر الرقمي مثبت (Hawramani)؛ الطبعة المطبوعة لم يعلنها المصدر'];
               })));
             classicalBooksEl.appendChild(panel);
           }
@@ -18117,7 +18118,7 @@
             quote: exportText(raw.quote, 5000),
             note: exportText(raw.note, 5000),
             url: exportText(raw.url, 2000),
-            edition: null, volume: null, page: null
+            edition: exportText(raw.edition, 500) || null, volume: null, page: null
           };
           if (!item.title) exportFail('عنوان العنصر مطلوب');
           if (item.url && !/^https?:\/\//.test(item.url)) exportFail('رابط غير صالح');
@@ -18139,13 +18140,17 @@
           return { root: 'جذر', word: 'كلمة', book: 'كتاب معجمي', verse: 'آية',
             workspace: 'عنصر مساحة بحث', citation: 'استشهاد' }[type] || type;
         }
+        function exportEditionNote(item) {
+          return item.edition ? 'الطبعة المثبتة: ' + item.edition + '؛ المجلد والصفحة: غير مسجل'
+            : 'الطبعة والمجلد والصفحة: غير مسجل';
+        }
         function exportPlainLine(item) {
           var parts = [];
           if (item.author) parts.push(item.author);
           parts.push('«' + item.title + '»');
           if (item.source && item.source !== item.title) parts.push(item.source);
           if (item.locator) parts.push(item.locator);
-          parts.push('الطبعة والمجلد والصفحة: غير مسجل');
+          parts.push(exportEditionNote(item));
           if (item.url) parts.push(item.url);
           return parts.join('، ') + '.';
         }
@@ -18167,7 +18172,7 @@
             lines.push((i + 1) + '. ' + exportTypeLabel(item.type) + ' — ' +
               (item.source || 'مصدر غير مسجل') +
               (item.note ? '؛ ' + item.note : '') +
-              '؛ الطبعة والمجلد والصفحة غير مسجلة فلا تُخترع.');
+              '؛ ' + exportEditionNote(item) + ' — غير المسجل لا يُخترع.');
           });
           return lines.join('\n') + '\n';
         }
@@ -18181,9 +18186,9 @@
             var fields = [['title', item.title]];
             if (item.author) fields.push(['author', item.author]);
             if (item.source && item.type !== 'book') fields.push(['howpublished', item.source]);
-            if (item.locator) fields.push(['note', item.locator +
-              '؛ الطبعة والمجلد والصفحة غير مسجل']);
-            else fields.push(['note', 'الطبعة والمجلد والصفحة غير مسجل']);
+            if (item.edition) fields.push(['edition', item.edition]);
+            fields.push(['note', (item.locator ? item.locator + '؛ ' : '') +
+              exportEditionNote(item)]);
             if (item.url) fields.push(['url', item.url]);
             return '@' + (item.type === 'book' ? 'book' : 'misc') + '{' + key + ',\n' +
               fields.map(function (f) {
@@ -18198,7 +18203,7 @@
             lines.push('TI  - ' + item.title);
             if (item.source && item.type !== 'book') lines.push('T2  - ' + item.source);
             if (item.locator) lines.push('N1  - ' + item.locator);
-            lines.push('N1  - الطبعة والمجلد والصفحة: غير مسجل');
+            lines.push('N1  - ' + exportEditionNote(item));
             if (item.quote) lines.push('AB  - ' + item.quote);
             if (item.url) lines.push('UR  - ' + item.url);
             lines.push('ER  - ');
@@ -18209,7 +18214,8 @@
           return exportNormalizeItems(items).map(function (item) {
             var out = { id: item.id, type: item.type === 'book' ? 'book' : 'document',
               title: item.title, language: 'ar',
-              note: 'الطبعة والمجلد والصفحة: غير مسجل' };
+              note: exportEditionNote(item) };
+            if (item.edition) out.edition = item.edition;
             if (item.author) out.author = [{ literal: item.author }];
             if (item.source && item.type !== 'book') out['container-title'] = item.source;
             if (item.locator) out.locator = item.locator;
@@ -18387,6 +18393,7 @@
           return exportNormalizeItem({ id: book.id, type: 'book',
             title: book.title, author: book.author,
             source: book.fullTitle, locator: book.locationStatus,
+            edition: book.edition || null,
             note: book.authorDeath ? 'وفاة المؤلف المسجلة: ' + book.authorDeath +
               ' — ليست سنة نشر طبعة' : 'وفاة المؤلف غير مؤرخة في سجل المصادر' });
         }
@@ -18824,7 +18831,7 @@
             'الحديث صفر في أرومة بلا مصدر موثق مرخّص بعد — أي حديث مدعى محجوب.',
             'سجل الأدلة', 'hadith records = 0');
           if (type === 'page') return antiHallucinationResult(false,
-            'الطبعة والمجلد والصفحة غير مسجلة للكتب التسعة — أي رقم صفحة محجوب.',
+            'المجلد والصفحة غير مسجلين لأي كتاب (طبعة Lane وحدها مثبتة) — أي رقم صفحة محجوب.',
             'data/academic-export/index.json', 'booksWithPage = 0');
           if (type === 'root-exists') return root ?
             antiHallucinationResult(true, 'الجذر ' + hyph + ' مسجل.', 'data/roots.json', 'root:' + root.root) :
