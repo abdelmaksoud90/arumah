@@ -3,7 +3,7 @@
   "phase": 69,
   "name": "Code Cleanup",
   "schemaVersion": 1,
-  "builtAt": "2026-12-15T06:39:56.362Z",
+  "builtAt": "2026-12-17T05:54:29.916Z",
   "declaration": "تنظيف كود مقيس بلا تغيير سلوك: حُذف المثبت فقط بالمسح — 5 استيرادات غير مستخدمة و10 ثوابت علوية ميتة (701 بايت) — وبقي التكرار والمنطق المتكرر والتسمية المكررة النطاق معلنة بلا دمج مخاطِر. تشغيل كامل قبل التنظيف 68/68 وبعده بالمشغّل الموحّد. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -126,12 +126,12 @@
    "deadConsts": [],
    "unusedFunctions": 0,
    "unusedVars": 0,
-   "functions": 760,
+   "functions": 765,
    "consoleInPage": 0,
    "todoMarkers": 0,
    "debuggerStmts": 0,
    "scriptMarkers": 0,
-   "scriptsConsole": 650,
+   "scriptsConsole": 652,
    "importSources": [
     "./lib-meanings.mjs",
     "./root-variants.mjs",
@@ -149,10 +149,14 @@
    "packageJson": false,
    "dupLongLinesAcrossFiles": 15384,
    "dupLongLinesInPage": 143,
-   "dupExtraCopiesInPage": 268,
+   "dupExtraCopiesInPage": 269,
    "dupSelectors": [
     {
      "selector": "html, body",
+     "count": 2
+    },
+    {
+     "selector": "button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible",
      "count": 2
     },
     {
@@ -165,7 +169,7 @@
     },
     {
      "selector": "body",
-     "count": 2
+     "count": 3
     },
     {
      "selector": ".page",
@@ -176,12 +180,32 @@
      "count": 2
     },
     {
-     "selector": ".chips",
+     "selector": ".examples-label",
      "count": 2
     },
     {
-     "selector": ".chip",
+     "selector": ".chips",
      "count": 3
+    },
+    {
+     "selector": ".chip",
+     "count": 5
+    },
+    {
+     "selector": ".result-card",
+     "count": 2
+    },
+    {
+     "selector": ".result-card:hover",
+     "count": 2
+    },
+    {
+     "selector": ".result-root",
+     "count": 2
+    },
+    {
+     "selector": ".root-gloss",
+     "count": 2
     },
     {
      "selector": ".documented-notice-title",
@@ -193,14 +217,26 @@
     },
     {
      "selector": ".browse-btn",
-     "count": 3
+     "count": 4
+    },
+    {
+     "selector": ".browse-btn:hover",
+     "count": 2
     },
     {
      "selector": ".browse-btn svg",
+     "count": 3
+    },
+    {
+     "selector": ".view-title",
      "count": 2
     },
     {
      "selector": ".view-sub",
+     "count": 3
+    },
+    {
+     "selector": ".letter-tile",
      "count": 2
     },
     {
@@ -209,6 +245,26 @@
     },
     {
      "selector": ".corpus-table th",
+     "count": 3
+    },
+    {
+     "selector": ".install-btn",
+     "count": 2
+    },
+    {
+     "selector": ".prose",
+     "count": 2
+    },
+    {
+     "selector": ".prose h3",
+     "count": 2
+    },
+    {
+     "selector": ".source-list",
+     "count": 2
+    },
+    {
+     "selector": ".source-card",
      "count": 2
     },
     {
@@ -216,7 +272,27 @@
      "count": 2
     },
     {
+     "selector": ".footer-links",
+     "count": 2
+    },
+    {
+     "selector": ".footer-link",
+     "count": 2
+    },
+    {
+     "selector": ".footer-link:hover",
+     "count": 2
+    },
+    {
+     "selector": ".footer-note",
+     "count": 2
+    },
+    {
      "selector": ".skip-link",
+     "count": 2
+    },
+    {
+     "selector": ".back-to-top",
      "count": 2
     },
     {
@@ -225,14 +301,102 @@
     },
     {
      "selector": ".task-card",
-     "count": 3
+     "count": 5
+    },
+    {
+     "selector": ".task-card:hover",
+     "count": 2
+    },
+    {
+     "selector": ".task-card strong",
+     "count": 2
+    },
+    {
+     "selector": ".task-card span",
+     "count": 2
+    },
+    {
+     "selector": ".section-nav",
+     "count": 2
+    },
+    {
+     "selector": ".toast",
+     "count": 2
     },
     {
      "selector": ".corpus-view",
+     "count": 3
+    },
+    {
+     "selector": ".nav-group",
+     "count": 2
+    },
+    {
+     "selector": ".nav-summary",
+     "count": 2
+    },
+    {
+     "selector": ".nav-summary::after",
+     "count": 2
+    },
+    {
+     "selector": ".nav-summary .nav-group-title",
+     "count": 2
+    },
+    {
+     "selector": ".nav-grid",
+     "count": 2
+    },
+    {
+     "selector": ".welcome-card",
+     "count": 3
+    },
+    {
+     "selector": ".welcome-title",
+     "count": 2
+    },
+    {
+     "selector": ".welcome-tagline",
+     "count": 2
+    },
+    {
+     "selector": ".welcome-intro",
+     "count": 2
+    },
+    {
+     "selector": ".welcome-stats",
+     "count": 2
+    },
+    {
+     "selector": ".welcome-search",
+     "count": 2
+    },
+    {
+     "selector": ".welcome-search input",
      "count": 2
     },
     {
      "selector": ".welcome-shortcuts",
+     "count": 2
+    },
+    {
+     "selector": ".owner-lock",
+     "count": 2
+    },
+    {
+     "selector": ".page > section:not(.hero)",
+     "count": 2
+    },
+    {
+     "selector": ".hero .search input",
+     "count": 2
+    },
+    {
+     "selector": ".hero .search button",
+     "count": 2
+    },
+    {
+     "selector": ".hero .index-intro",
      "count": 2
     }
    ],
@@ -260,11 +424,15 @@
     {
      "name": "fill",
      "count": 2
+    },
+    {
+     "name": "open",
+     "count": 2
     }
    ],
-   "guardRepeats": 22,
+   "guardRepeats": 23,
    "fetchThenRepeats": 19,
-   "trailingWhitespace": 1
+   "trailingWhitespace": 2
   },
   "rows": [
    {
@@ -272,14 +440,14 @@
     "label": "Dead code — كود ميت",
     "count": 10,
     "pass": true,
-    "evidence": "حُذفت 10 ثوابت/متغيرات علوية ميتة مثبتة بالمسح (ظهور واحد في ملفها) من البناة؛ بعد التنظيف ميت علوي 0، ودوال صفحة غير مستخدمة 0 من 760، ومتغيرات صفحة غير مستخدمة 0"
+    "evidence": "حُذفت 10 ثوابت/متغيرات علوية ميتة مثبتة بالمسح (ظهور واحد في ملفها) من البناة؛ بعد التنظيف ميت علوي 0، ودوال صفحة غير مستخدمة 0 من 765، ومتغيرات صفحة غير مستخدمة 0"
    },
    {
     "id": "duplicate-code",
     "label": "Duplicate code — كود مكرر",
     "count": 15384,
     "pass": true,
-    "evidence": "أسطر طويلة مكررة عبر الملفات 15384 أغلبها نصوص عربية مشتركة بين البناة والصفحة، وداخل الصفحة 143 سطرًا مكررًا (268 نسخة زائدة) ومحددات CSS مكررة 21؛ لم تُوحَّد لأنها نصوص معلنة أو قواعد متعاقبة مقصودة، وتوحيدها إعادة هيكلة مخاطِرة بلا مكسب سلوكي"
+    "evidence": "أسطر طويلة مكررة عبر الملفات 15384 أغلبها نصوص عربية مشتركة بين البناة والصفحة، وداخل الصفحة 143 سطرًا مكررًا (269 نسخة زائدة) ومحددات CSS مكررة 62؛ لم تُوحَّد لأنها نصوص معلنة أو قواعد متعاقبة مقصودة، وتوحيدها إعادة هيكلة مخاطِرة بلا مكسب سلوكي"
    },
    {
     "id": "unused-imports",
@@ -307,21 +475,21 @@
     "label": "Debug logs — أسطر تصحيح",
     "count": 0,
     "pass": true,
-    "evidence": "console في الصفحة 0؛ وفي السكربتات 650 وهي مخرجات CLI مقصودة للبناة والاختبارات لا أسطر تصحيح منسية، فلم تُحذف"
+    "evidence": "console في الصفحة 0؛ وفي السكربتات 652 وهي مخرجات CLI مقصودة للبناة والاختبارات لا أسطر تصحيح منسية، فلم تُحذف"
    },
    {
     "id": "bad-naming",
     "label": "Bad naming — تسمية",
-    "count": 6,
+    "count": 7,
     "pass": true,
-    "evidence": "أسماء دوال مكررة 6 في نطاقات متداخلة منفصلة (el، countLabel، start، apply، walk، fill) لا تصادم عام؛ لم تُعَد تسميتها لأن لا لبس تنفيذيًا وإعادة التسمية مخاطرة بلا مكسب"
+    "evidence": "أسماء دوال مكررة 7 في نطاقات متداخلة منفصلة (el، countLabel، start، apply، walk، fill، open) لا تصادم عام؛ لم تُعَد تسميتها لأن لا لبس تنفيذيًا وإعادة التسمية مخاطرة بلا مكسب"
    },
    {
     "id": "repeated-logic",
     "label": "Repeated logic — منطق متكرر",
-    "count": 22,
+    "count": 23,
     "pass": true,
-    "evidence": "حارس الجذر الحالي مكرر 22 مرة وسلسلة fetch مكررة 19 مرة في إغلاقات عروض منفصلة؛ دمجها في مساعد مشترك إعادة هيكلة للصفحة الواحدة مخاطِرة، فأُعلنت ولم تُدمج بلا تغيير سلوك"
+    "evidence": "حارس الجذر الحالي مكرر 23 مرة وسلسلة fetch مكررة 19 مرة في إغلاقات عروض منفصلة؛ دمجها في مساعد مشترك إعادة هيكلة للصفحة الواحدة مخاطِرة، فأُعلنت ولم تُدمج بلا تغيير سلوك"
    }
   ],
   "runs": {
@@ -406,7 +574,7 @@
     "methodologyView"
    ],
    "navButtons": 59,
-   "dataLayers": 74,
+   "dataLayers": 75,
    "layers": [
     "academic-export",
     "accessibility",
@@ -468,6 +636,7 @@
     "query-builder",
     "regression",
     "research-workspace",
+    "rich-roots",
     "root-completeness",
     "root-finder",
     "rtl",
@@ -485,8 +654,8 @@
    ]
   },
   "local": {
-   "indexBytes": 1797666,
-   "indexSha256": "079e5c360d3e807011403185887d80cedaba4e48349f79ef43e74b0caa46c715"
+   "indexBytes": 1837079,
+   "indexSha256": "146146b6b8d79db0ce067be619f7d4648f5c57c74ef6b6e676f4f21fb47bbad6"
   },
   "limits": [
    "الحذف مقصور على المثبت بالمسح النصي: استيراد صفر الاستخدام وثابت علوي ظهوره واحد؛ لا حذف بتخمين",
