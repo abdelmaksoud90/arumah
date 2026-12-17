@@ -3,7 +3,7 @@
   "phase": 43,
   "name": "DATA LINEAGE",
   "schemaVersion": 1,
-  "builtAt": "2026-12-15T06:40:10.736Z",
+  "builtAt": "2026-12-17T06:08:49.545Z",
   "declaration": "سلسلة مصدر البيانات: كل طبقة منشورة متتبعة عبر الخام ← المحلَّل ← المطبَّع ← المنظَّم ← المُثرى ← المنشور، بمصدرها المسجل وسكربت بنائها وبصمة محتواها وحالة نشرها؛ والمرحلة غير الموثقة فجوة صريحة معلنة لا تُملأ بالتخمين، والخام نفسه مخزن لا يُنشر ولا يُمس نص المصحف فيه.",
   "method": "لكل مجلد/ملف في data عدا data-lineage نفسها: بصمة محتوى SHA256 على أسطر مرتبة «المسار\\0البايت\\0بصمة الملف» كما في Phase 42، والمصدر من بيانات الطبقة نفسها إن سُجل، وسكربت البناء من scripts/build-*.mjs إن وجد على القرص، وحالة النشر من مرحلة الإدخال (≤31 حية v80، بعدها محتجزة). إعادة الإنتاج تعيد حساب كل بصمة وعدّ من القرص وتقارن.",
   "publishState": {
@@ -15,19 +15,19 @@
    "note": "محلي فقط بلا نشر حتى تحقق المستخدم صباحًا"
   },
   "summary": {
-   "chains": 45,
-   "publishedLayers": 44,
+   "chains": 46,
+   "publishedLayers": 45,
    "rawFiles": 123,
    "stagesPerChain": 6,
-   "totalStages": 270,
-   "recordedStages": 236,
-   "explicitGapStages": 29,
+   "totalStages": 276,
+   "recordedStages": 241,
+   "explicitGapStages": 30,
    "notApplicableStages": 5,
    "fullyResolvedLayers": 30,
-   "layersWithGaps": 14,
-   "withBuildScript": 41,
-   "withRecordedSource": 37,
-   "liveLayers": 33,
+   "layersWithGaps": 15,
+   "withBuildScript": 42,
+   "withRecordedSource": 38,
+   "liveLayers": 34,
    "heldLayers": 11,
    "recordTypes": 13,
    "excluded": [
@@ -42,8 +42,8 @@
    "ktbVerses": 279,
    "elmVerses": 728,
    "coveragePct": 98.53,
-   "meanings": 9176,
-   "senses": 9266,
+   "meanings": 9290,
+   "senses": 9380,
    "evidence": 85181,
    "patterns": 41,
    "gold": {
@@ -99,24 +99,24 @@
      },
      {
       "path": "data/dictionary/index.json",
-      "sha256": "524f17b26f601ded739b9f1afe3d0743958248f30426cbcd7e5db7fed3b6e389"
+      "sha256": "b96f709fe8bae8b352700dcc5cc6b22ad9defcc71c257b67d219dd3e1e804a17"
      },
      {
       "path": "data/advanced-search/index.json",
-      "sha256": "fd7f8b733dfe0bfa4c635f076077c9d8b2634ac065ecb490dbe99ea5da4f924a"
+      "sha256": "b4b05b7adc22c827a5ea420274f060e833cc9d9a3f5e6dee2a0e95607121aea5"
      },
      {
       "path": "data/research-workspace/index.json",
-      "sha256": "8eb1c2b3a21b4f36ae64f53a6529e50ec59ee332448b49152472f466aae5e504"
+      "sha256": "8df385885dd2aa175c565ccc05f4ce9d957b37a03a2a2a3e5639997ae1ec2dd5"
      },
      {
       "path": "data/analyzer-coverage.json",
-      "sha256": "e45348cb2e6fa4f815e559374698f7586c6d29b03e95a58892cb02eb80cc4a08"
+      "sha256": "58f174cf643fca4c9388c5867da92b7e54c0eb78f8397513d96ffd59e4a52291"
      }
     ],
     "files": 1,
     "bytes": 13216,
-    "contentHash": "91401015e3791c21738715ba776937339dfd72903065f7b0a550973b9f68312a",
+    "contentHash": "d1f51fdb3d96ff165899296b5b69a2d4f0dceff22b08333954057cf5fc0ca91b",
     "publishState": "held-local-no-publish",
     "stages": [
      {
@@ -196,7 +196,7 @@
      {
       "id": "meanings",
       "file": "data/meanings/index.json",
-      "sha256": "9c6755700ecf3d3c68bf599c4b738492905bcf97d5f6b83d837698107c2b492c"
+      "sha256": "668f622061feb1204276d33dc08a18118a8c48a1c155aee4db47fc4596caecd3"
      },
      {
       "id": "quran",
@@ -206,37 +206,37 @@
      {
       "id": "lexical-index",
       "file": "data/lexical/index.json",
-      "sha256": "6a0e5c05e7c219e7468454315b49dbd40755ff28ac54188e21e1fd99d2e78d69"
+      "sha256": "f691cf372cf129821ee42f86bdad3875156b0c57957ee1116dcc8290bcfd2712"
      },
      {
       "id": "semantic-index",
       "file": "data/semantic/index.json",
-      "sha256": "a9911da3c2f98707717de38ffde28398f9f46e1658953896877ac2f9197d3059"
+      "sha256": "fd160fec7677047377eb8c7d3d37a8b646c8dec044edbd94ddf7d09b3036f1ac"
      },
      {
       "id": "evolution-index",
       "file": "data/evolution/index.json",
-      "sha256": "18d60b2dbd29e387fdd5610093f8eea034f2d8a3cc0f380a8c9f1c194c3819da"
+      "sha256": "377bfddb01f1669d561c441bd843239a07b5399508cdbd87d72bdfa69b101c3c"
      },
      {
       "id": "dictionary-index",
       "file": "data/dictionary/index.json",
-      "sha256": "524f17b26f601ded739b9f1afe3d0743958248f30426cbcd7e5db7fed3b6e389"
+      "sha256": "b96f709fe8bae8b352700dcc5cc6b22ad9defcc71c257b67d219dd3e1e804a17"
      },
      {
       "id": "evidence-index",
       "file": "data/evidence/index.json",
-      "sha256": "6a60887594026c219275eacc791d44879bda670f05f0759fb00d7d7495d71aca"
+      "sha256": "229c3ad86de783366da713e29b228d2c8bfc3b29056a0eea2a4e4ee0a6a28983"
      },
      {
       "id": "analyzer-coverage",
       "file": "data/analyzer-coverage.json",
-      "sha256": "e45348cb2e6fa4f815e559374698f7586c6d29b03e95a58892cb02eb80cc4a08"
+      "sha256": "58f174cf643fca4c9388c5867da92b7e54c0eb78f8397513d96ffd59e4a52291"
      }
     ],
     "files": 29,
-    "bytes": 10071763,
-    "contentHash": "acd22eec2b34e02ce7bb4744a0e0424a7c76567b3329ac379b2d3346c4d26c20",
+    "bytes": 10111201,
+    "contentHash": "85a116ca8be2473f5fc5905188dda6ff06c00c5957caddb45805eb06afa0b920",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -310,7 +310,7 @@
     "source": null,
     "files": 1,
     "bytes": 28038,
-    "contentHash": "0e31d023989bff852bd330f6083e4c519aa0bd85d21e58faea78ba77930fdccd",
+    "contentHash": "30e87af27337713cacf659449e04c1a680e47a01299d5f25deaf5542b12397a4",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -382,7 +382,7 @@
     "source": "data/derivatives/*.json (4253 merged lemmas)",
     "files": 1,
     "bytes": 192842,
-    "contentHash": "c0281c7c302ef126bafad717a03b10c9600f875b37fd38bb914cfd6c53d128fb",
+    "contentHash": "7218cfabec5f2fe5fc370af944b55e3f9e797baa1d40e8bf0c643b610b373e94",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -460,11 +460,11 @@
      },
      {
       "path": "data/meanings/index.json",
-      "sha256": "9c6755700ecf3d3c68bf599c4b738492905bcf97d5f6b83d837698107c2b492c"
+      "sha256": "668f622061feb1204276d33dc08a18118a8c48a1c155aee4db47fc4596caecd3"
      },
      {
       "path": "data/patterns.json",
-      "sha256": "79cdadbceef10e9e10c00b79290a2c00a8583a7ab9011636cb400553b52e63e5"
+      "sha256": "1b800428d2cc6d0e8f6e4f2d8734a97eba629a6402df96bc472b465a5d91d27a"
      },
      {
       "path": "data/quran.json",
@@ -476,20 +476,20 @@
      },
      {
       "path": "data/grounded-assistant/index.json",
-      "sha256": "490ed73f1911e860d4145c493d65fb2d58572700b7efd08e223d5fe75507c9e9"
+      "sha256": "0593bebd0643ded700a3ecc57fc415a79b4a0453f9551bffdce4330fe5b99a8d"
      },
      {
       "path": "data/academic-export/index.json",
-      "sha256": "dbfada815fb79f456d7c1853b1c488f0ade70455a7546b60efc2b30b1fa7d4d0"
+      "sha256": "10c49afad09d9d0f96d0688815643e7bdf37ce83db8f34e4b9a08107b7c9635a"
      },
      {
       "path": "data/evidence/index.json",
-      "sha256": "6a60887594026c219275eacc791d44879bda670f05f0759fb00d7d7495d71aca"
+      "sha256": "229c3ad86de783366da713e29b228d2c8bfc3b29056a0eea2a4e4ee0a6a28983"
      }
     ],
     "files": 1,
     "bytes": 13165,
-    "contentHash": "26a075fa78fc79c5356466e71a4b3481762c81997b8b596e4d1ca847dc805753",
+    "contentHash": "1b4c7616a1455ce0398812380d5b0e8f3bf4eba71ebcba6abc1e52ebeffb7547",
     "publishState": "held-local-no-publish",
     "stages": [
      {
@@ -580,7 +580,7 @@
     ],
     "files": 1,
     "bytes": 30591,
-    "contentHash": "cdc82fdbc15bc94c096d3b0ed7e277e6fe9a051c6c081f140448c90b94b1f120",
+    "contentHash": "9fe9dbdb463e0f011a62575d0beb463c75bbbcaacba8e6ea467c03f14cf4fcb3",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -658,7 +658,7 @@
     ],
     "files": 29,
     "bytes": 30537305,
-    "contentHash": "fc183601e98119db1593e9140649c3f7eb30bd7e6419d7de530e531da735edaa",
+    "contentHash": "55d2533e5f0d1e6bfb502a7b825f9cc88fac6593c334b033c3609b92bc8a7a1c",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -734,8 +734,8 @@
      "data/human-review"
     ],
     "files": 1,
-    "bytes": 366189,
-    "contentHash": "634b56e56f948f510e768207cedb43beb30f6e06f454a5b05743d84f1031c337",
+    "bytes": 391457,
+    "contentHash": "e4794e13ca2d73758151c65f886dd9c9812a164bac636bf3c14ccab4f8ec346c",
     "publishState": "held-local-no-publish",
     "stages": [
      {
@@ -809,7 +809,7 @@
     "source": null,
     "files": 29,
     "bytes": 22270076,
-    "contentHash": "a5586f8c462e893bf8e78f79523a29cb5aaa28790677873552b0740a81a10f58",
+    "contentHash": "36e836425ddf28e3189c669dc3ccf6196a7ced388ff9298da6d5afe2587fdf49",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -893,60 +893,60 @@
      },
      {
       "path": "data/meanings/index.json",
-      "sha256": "9c6755700ecf3d3c68bf599c4b738492905bcf97d5f6b83d837698107c2b492c"
+      "sha256": "668f622061feb1204276d33dc08a18118a8c48a1c155aee4db47fc4596caecd3"
      },
      {
       "path": "data/patterns.json",
-      "sha256": "79cdadbceef10e9e10c00b79290a2c00a8583a7ab9011636cb400553b52e63e5"
+      "sha256": "1b800428d2cc6d0e8f6e4f2d8734a97eba629a6402df96bc472b465a5d91d27a"
      },
      {
       "path": "data/advanced-search/index.json",
-      "sha256": "fd7f8b733dfe0bfa4c635f076077c9d8b2634ac065ecb490dbe99ea5da4f924a"
+      "sha256": "b4b05b7adc22c827a5ea420274f060e833cc9d9a3f5e6dee2a0e95607121aea5"
      },
      {
       "path": "data/lexical/index.json",
-      "sha256": "6a0e5c05e7c219e7468454315b49dbd40755ff28ac54188e21e1fd99d2e78d69"
+      "sha256": "f691cf372cf129821ee42f86bdad3875156b0c57957ee1116dcc8290bcfd2712"
      },
      {
       "path": "data/dictionary/index.json",
-      "sha256": "524f17b26f601ded739b9f1afe3d0743958248f30426cbcd7e5db7fed3b6e389"
+      "sha256": "b96f709fe8bae8b352700dcc5cc6b22ad9defcc71c257b67d219dd3e1e804a17"
      },
      {
       "path": "data/evidence/index.json",
-      "sha256": "6a60887594026c219275eacc791d44879bda670f05f0759fb00d7d7495d71aca"
+      "sha256": "229c3ad86de783366da713e29b228d2c8bfc3b29056a0eea2a4e4ee0a6a28983"
      },
      {
       "path": "data/semantic/index.json",
-      "sha256": "a9911da3c2f98707717de38ffde28398f9f46e1658953896877ac2f9197d3059"
+      "sha256": "fd160fec7677047377eb8c7d3d37a8b646c8dec044edbd94ddf7d09b3036f1ac"
      },
      {
       "path": "data/evolution/index.json",
-      "sha256": "18d60b2dbd29e387fdd5610093f8eea034f2d8a3cc0f380a8c9f1c194c3819da"
+      "sha256": "377bfddb01f1669d561c441bd843239a07b5399508cdbd87d72bdfa69b101c3c"
      },
      {
       "path": "data/derivation/index.json",
-      "sha256": "e7ad7d4360d928a89d14a138446c5c84fdecdc41e587f896013f7548982eac2d"
+      "sha256": "27d9e9108fe6b26b37bd7282a0d269de6045e83c5e0c54ab0d5c3eaf93ae45a9"
      },
      {
       "path": "data/comparison/index.json",
-      "sha256": "3a3d8c688783d5b764ae8e406d92b97411931672b15a8af0c05ee9ba01f21b2b"
+      "sha256": "1426902da18aa17ab77f3e78f06995fb169a997e428f7770f5aed55a78121bbe"
      },
      {
       "path": "data/root-completeness/index.json",
-      "sha256": "aa6f24dbb9b4b9de0c71fcb811c9c5e3afcd2b16d68943fddd6ea26ed7c15294"
+      "sha256": "df0c6131338e1251787431d177a608dc70af08f155f616f6bdbe90decfed3f19"
      },
      {
       "path": "data/derivatives/index.json",
-      "sha256": "bcab78d03b9d66653786b4aa10f5ab5a2ba81cc7de1c9e62a9ff399376cf14b4"
+      "sha256": "211ca640eadb589c13bf4d17ece6bdd684a9ba91116510e1c124f19206b1ed8f"
      },
      {
       "path": "data/lexicons/index.json",
-      "sha256": "0c8f8054812d2b3b2ec61a4c0736414db361e988139bad70ee45a487b24ad71e"
+      "sha256": "3dbf545446de394182a09c52f8958178426b31b1c8557aa1d365763e3f544c65"
      }
     ],
     "files": 1,
-    "bytes": 29128,
-    "contentHash": "0e467aab5797b025351c52b41d29f9742a0ad096279c97a3efd98584640f097d",
+    "bytes": 29121,
+    "contentHash": "b44d91b455b5e5247c8f6adde6800207c43da6e28e923fbf10a8d70824545f25",
     "publishState": "held-local-no-publish",
     "stages": [
      {
@@ -1024,8 +1024,8 @@
      "SRC-PROJECT-ORIGINAL"
     ],
     "files": 29,
-    "bytes": 13005668,
-    "contentHash": "a5e8e4b1b792175e243a420888b189a77dba3ae8d57a9b65f30a7c3f7554f36b",
+    "bytes": 13057618,
+    "contentHash": "e9ef0568c8d88a1bc03a98f05d6e1dcd3255a00088df4c7771b759d406008284",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -1102,7 +1102,7 @@
     },
     "files": 29,
     "bytes": 744088,
-    "contentHash": "2cac7ffecfc36f391d3badcc0133a1d0d00e274de5b183299bc9102da362715f",
+    "contentHash": "99c95c880b277669dcc197b9015edab6f9bdeedae00569ab736a301e8092dcae",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -1184,13 +1184,13 @@
       "id": "lexical",
       "label": "الصيغة المشكولة في السجل المعجمي",
       "file": "data/lexical/index.json",
-      "sha256": "6a0e5c05e7c219e7468454315b49dbd40755ff28ac54188e21e1fd99d2e78d69"
+      "sha256": "f691cf372cf129821ee42f86bdad3875156b0c57957ee1116dcc8290bcfd2712"
      },
      {
       "id": "hand-pattern",
       "label": "أمثلة الأوزان اليدوية المشكولة",
       "file": "data/patterns.json",
-      "sha256": "79cdadbceef10e9e10c00b79290a2c00a8583a7ab9011636cb400553b52e63e5"
+      "sha256": "1b800428d2cc6d0e8f6e4f2d8734a97eba629a6402df96bc472b465a5d91d27a"
      },
      {
       "id": "word-index",
@@ -1201,7 +1201,7 @@
     ],
     "files": 29,
     "bytes": 2973681,
-    "contentHash": "93aaa164185706dd15938251a3bd6608fdc8c6b522ee6bc2600698d92cd1c956",
+    "contentHash": "f47aeb6aa2294f2dc42ea4f327a3de79554edb490e841884caa875b024d63be9",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -1279,8 +1279,8 @@
      "SRC-QURAN-CORPUS-DD"
     ],
     "files": 29,
-    "bytes": 41138693,
-    "contentHash": "452128e2e1072147206a2c58953e391b2eb5ee18faabeb505065fcc3ab504500",
+    "bytes": 41336313,
+    "contentHash": "aa89b548ffe9adf8f075bbdcb3e65415485eecd589f00603684e1c8f453445da",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -1424,8 +1424,8 @@
      }
     ],
     "files": 32,
-    "bytes": 56062607,
-    "contentHash": "1490818abbef7c1af54f76c573038aa78835157ca9fc7e952f11c613be4b063e",
+    "bytes": 56088825,
+    "contentHash": "303617b2931922fe7ccbabbcd44326a25656a04ef7926959becf6b0036a60e34",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -1504,8 +1504,8 @@
      "SRC-PROJECT-MEANING-SUMMARIES"
     ],
     "files": 29,
-    "bytes": 23409295,
-    "contentHash": "04cea465be1ecd8f9d1679af12407a4108c40356d3f9a87c4a59a0dcfe5f5d51",
+    "bytes": 23500256,
+    "contentHash": "1ea1d66a267496ed9f8013b621f391f43d37bb8f6f586eb2e700c91063ba2417",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -1596,7 +1596,7 @@
     ],
     "files": 1,
     "bytes": 46980,
-    "contentHash": "11b23bd063ab0e495802ae39e40216ceda2b5639f8f1124010893dd576a80dd4",
+    "contentHash": "c26abee38decdaa58673d383d43cced0157e7ab68325e67fda5aa6309960f146",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -1674,11 +1674,11 @@
      },
      {
       "path": "data/meanings/index.json",
-      "sha256": "9c6755700ecf3d3c68bf599c4b738492905bcf97d5f6b83d837698107c2b492c"
+      "sha256": "668f622061feb1204276d33dc08a18118a8c48a1c155aee4db47fc4596caecd3"
      },
      {
       "path": "data/patterns.json",
-      "sha256": "79cdadbceef10e9e10c00b79290a2c00a8583a7ab9011636cb400553b52e63e5"
+      "sha256": "1b800428d2cc6d0e8f6e4f2d8734a97eba629a6402df96bc472b465a5d91d27a"
      },
      {
       "path": "data/quran.json",
@@ -1690,16 +1690,16 @@
      },
      {
       "path": "data/advanced-search/index.json",
-      "sha256": "fd7f8b733dfe0bfa4c635f076077c9d8b2634ac065ecb490dbe99ea5da4f924a"
+      "sha256": "b4b05b7adc22c827a5ea420274f060e833cc9d9a3f5e6dee2a0e95607121aea5"
      },
      {
       "path": "data/analyzer-coverage.json",
-      "sha256": "e45348cb2e6fa4f815e559374698f7586c6d29b03e95a58892cb02eb80cc4a08"
+      "sha256": "58f174cf643fca4c9388c5867da92b7e54c0eb78f8397513d96ffd59e4a52291"
      }
     ],
     "files": 1,
     "bytes": 7379,
-    "contentHash": "301b5f638a7023beed754fecc53bba221d8b5a27728da8ff05d10cd2b023cf79",
+    "contentHash": "5729be3934caf37c93d068a9761e544ca2ebdcd2191cef518b15cb0217f71a8c",
     "publishState": "held-local-no-publish",
     "stages": [
      {
@@ -1772,8 +1772,8 @@
     "buildScript": null,
     "source": null,
     "files": 1,
-    "bytes": 4765,
-    "contentHash": "e3211064fedb677c80d6668f9cfa14b69fc53960fa4f379812d508c9ee378be1",
+    "bytes": 10767,
+    "contentHash": "05c0986a080f9b15bafe8d9e6e597711c1eb9513526f19993ff291bc29cb82c1",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -1850,8 +1850,8 @@
      "data/roots.json"
     ],
     "files": 1,
-    "bytes": 190013,
-    "contentHash": "9aad9ef1f3f750037ab5b0bb59690692d6a5f44b4d951a3f5df65a09c532d537",
+    "bytes": 190011,
+    "contentHash": "90f8731a84250d888c282441d72a2f441d4613a43ea38b5cd61bcb856e1502b5",
     "publishState": "held-local-no-publish",
     "stages": [
      {
@@ -1931,7 +1931,7 @@
      {
       "id": "meanings",
       "file": "data/meanings/index.json",
-      "sha256": "9c6755700ecf3d3c68bf599c4b738492905bcf97d5f6b83d837698107c2b492c"
+      "sha256": "668f622061feb1204276d33dc08a18118a8c48a1c155aee4db47fc4596caecd3"
      },
      {
       "id": "quran",
@@ -1941,42 +1941,42 @@
      {
       "id": "patterns",
       "file": "data/patterns.json",
-      "sha256": "79cdadbceef10e9e10c00b79290a2c00a8583a7ab9011636cb400553b52e63e5"
+      "sha256": "1b800428d2cc6d0e8f6e4f2d8734a97eba629a6402df96bc472b465a5d91d27a"
      },
      {
       "id": "advanced-search-index",
       "file": "data/advanced-search/index.json",
-      "sha256": "fd7f8b733dfe0bfa4c635f076077c9d8b2634ac065ecb490dbe99ea5da4f924a"
+      "sha256": "b4b05b7adc22c827a5ea420274f060e833cc9d9a3f5e6dee2a0e95607121aea5"
      },
      {
       "id": "semantic-index",
       "file": "data/semantic/index.json",
-      "sha256": "a9911da3c2f98707717de38ffde28398f9f46e1658953896877ac2f9197d3059"
+      "sha256": "fd160fec7677047377eb8c7d3d37a8b646c8dec044edbd94ddf7d09b3036f1ac"
      },
      {
       "id": "evidence-index",
       "file": "data/evidence/index.json",
-      "sha256": "6a60887594026c219275eacc791d44879bda670f05f0759fb00d7d7495d71aca"
+      "sha256": "229c3ad86de783366da713e29b228d2c8bfc3b29056a0eea2a4e4ee0a6a28983"
      },
      {
       "id": "dictionary-index",
       "file": "data/dictionary/index.json",
-      "sha256": "524f17b26f601ded739b9f1afe3d0743958248f30426cbcd7e5db7fed3b6e389"
+      "sha256": "b96f709fe8bae8b352700dcc5cc6b22ad9defcc71c257b67d219dd3e1e804a17"
      },
      {
       "id": "lexical-index",
       "file": "data/lexical/index.json",
-      "sha256": "6a0e5c05e7c219e7468454315b49dbd40755ff28ac54188e21e1fd99d2e78d69"
+      "sha256": "f691cf372cf129821ee42f86bdad3875156b0c57957ee1116dcc8290bcfd2712"
      },
      {
       "id": "analyzer-coverage",
       "file": "data/analyzer-coverage.json",
-      "sha256": "e45348cb2e6fa4f815e559374698f7586c6d29b03e95a58892cb02eb80cc4a08"
+      "sha256": "58f174cf643fca4c9388c5867da92b7e54c0eb78f8397513d96ffd59e4a52291"
      }
     ],
     "files": 30,
-    "bytes": 17413528,
-    "contentHash": "ab14f8236a5694687f88c5e97cde817b91e15167e5f21b9f7cdc7b9ed2226ad1",
+    "bytes": 17535901,
+    "contentHash": "6f75495fdb1862084b6dc6bbac778ac73bb181e06fc9fa59d25a0c1824e9d351",
     "publishState": "held-local-no-publish",
     "stages": [
      {
@@ -2129,7 +2129,7 @@
     ],
     "files": 622,
     "bytes": 22172715,
-    "contentHash": "cef1b05f4551c535bcba1dfd8dde2d16446903dd05a09ffac55b25fc6c89364e",
+    "contentHash": "b07b33a9106717bd7764c46a8fb2a61bdf0beb907c863a558ac45e25da8bd2f6",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -2203,7 +2203,7 @@
     "source": "https://huggingface.co/datasets/MohamedRashad/arabic-roots/resolve/main/data/train-00000-of-00001.parquet",
     "files": 29,
     "bytes": 24723619,
-    "contentHash": "860b4be3bc980202cc6ff55b8406f45498340e675f2983459d2e58e21590b51e",
+    "contentHash": "85cd1c9df6f6298a00f70956caf4d06b575eecbd29b90c893683a0767fb4f03b",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -2284,7 +2284,7 @@
     },
     "files": 2,
     "bytes": 1842410,
-    "contentHash": "42d82e527fd75a7070c5efeee0444739091b0f524091b0082ac2f5cfcd3d2fce",
+    "contentHash": "8073ea8cea63e4c35196e54d27a5353de003ddfe20686abf4dcfece085bf49fc",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -2357,8 +2357,8 @@
     "buildScript": "scripts/build-meanings.mjs",
     "source": "data/lexicons (first excerpt, order: لسان العرب > تاج العروس > المحكم; 11 roots resolved from fallback entries in order: تاج العروس > المحكم > الصحاح > أساس البلاغة > المعجم العربي; 2026-12-05 Qur'anic-usage review: 94 summaries rewritten to lead with the Qur'anic meaning — 52 quotes switched to the entry covering it, 42 editorial summaries tagged «ملخص تحريري»; 2026-12-06 weak-entries fix: 5 roots reordered to lead with the Qur'anic meaning with summaries from the full entry text (ن-و-ر، م-ل-ك، ك-و-ن، ق-ر-ر، ع-ي-ن), ق-ب-ل quote/summary from the full الصحاح text, 34 of the remaining 39 editorial roots converted to «ملخص بالمعنى» from the full entry text of the covering book (new book order: المفردات > تاج العروس > لسان العرب > المحكم > الصحاح > أساس البلاغة > القاموس المحيط > كتاب العين), 5 roots stay editorial, quotes re-windowed to start at the Qur'anic-meaning passage; 2026-12-06 pre-publish fixes: 400-char summary cap — 8 over-long summaries shortened to the shortest connected passage covering the Qur'anic meaning (أ-ذ-ن، ض-ر-ب، ب-ش-ر، م-ل-ك، ن-و-ر، ب-ي-ن، ع-ر-ف، ش-ط-ن), ش-ط-ن switched to تاج العروس, س-م-و switched to المحكم, ج-ن-ن and م-ر-أ switched to لسان العرب (Taj brackets removed), ع-ي-ن trailing fragment removed, ق-ر-ر kept on الصحاح after checking المفردات (no entry) and تاج العروس (no clean bracket-free passage covering القرار والمستقر)); 2026-12-14 meanings-expansion batch 1: +100 Qur'anic roots (quranCount 28..18, part-8 summaries بالمعنى ≤400 chars from the named book excerpt in data/lexicons only, governing order المفردات > تاج العروس > لسان العرب > المحكم > الصحاح > أساس البلاغة > القاموس المحيط > كتاب العين, next covering book where تاج excerpt missed the Qur'anic sense; skipped insufficient خ-ز-و/م-ن-ي/ن-ش-ر and took غ-ر-ب/ف-ك-ه/ث-ب-ت to reach 100); 2026-12-14 meanings-expansion batch 2: +100 Qur'anic roots (quranCount 18..12, part-9 summaries بالمعنى ≤400 chars from the named book excerpt in data/lexicons only, same governing order, next covering book where the earlier excerpt missed the Qur'anic sense; skipped insufficient خ-ز-و/م-ن-ي/ن-ش-ر still, plus م-ل-ل/س-و-ر/ل-ب-ب/ث-و-و/ع-ش-و/ح-و-ر/ج-ب-ي/ح-س-ر, and took through ط-ي-ن to reach 100); 2026-12-14 meanings-expansion batch 3: +100 Qur'anic roots (quranCount 12..8, part-10 summaries بالمعنى ≤400 chars from the named book excerpt in data/lexicons only, same governing order, next covering book where the earlier excerpt missed the Qur'anic sense; skipped insufficient ل-ح-م/ض-ح-ك/د-و-م/ص-ف-ح plus earlier skipped still, and took through ت-ر-ف to reach 100); 2026-12-14 meanings-expansion batches 4-13: +939 remaining Qur'anic roots (part-11..20, 54 skipped insufficient, Qur'anic without meaning 69); batches 14-23: +999 non-Qur'anic wave 1 (part-21..30, 1 skipped); batches 24-43: +1,990 non-Qur'anic wave 2 (part-31..50, 10 skipped); wave 3: +4,471 remaining non-Qur'anic roots with excerpts (part-51..95, 184 skipped insufficient) — same method throughout: summaries بالمعنى ≤400 chars from the named book excerpt in data/lexicons only, governing order المفردات > تاج العروس > لسان العرب > المحكم > الصحاح > أساس البلاغة > القاموس المحيط > كتاب العين, المعجم العربي الإنجليزي last resort only, verbatim quote verified exact substring, never invented; total entries 9,006)",
     "files": 29,
-    "bytes": 7667365,
-    "contentHash": "1fe76a841e3546deb754f313b3a922d6fa8bd2be6bfab3397e569fcd9de57c6b",
+    "bytes": 7774632,
+    "contentHash": "fc6aec34f21beccc1c3b37a877738cc4ce5ad268605e89be4e5a02420a7fca73",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -2442,7 +2442,7 @@
     ],
     "files": 1,
     "bytes": 22132,
-    "contentHash": "1196b2598f310929d818d30f872a881deefc27adb83ef553244248cc3975dacd",
+    "contentHash": "1a94ac6acbdccd765cdbad426d1c713012e18693aca3a7ee8ca697c084515740",
     "publishState": "held-local-no-publish",
     "stages": [
      {
@@ -2520,11 +2520,11 @@
      },
      {
       "file": "data/analyzer-coverage.json",
-      "sha256": "e45348cb2e6fa4f815e559374698f7586c6d29b03e95a58892cb02eb80cc4a08"
+      "sha256": "58f174cf643fca4c9388c5867da92b7e54c0eb78f8397513d96ffd59e4a52291"
      },
      {
       "file": "data/lexical/index.json",
-      "sha256": "6a0e5c05e7c219e7468454315b49dbd40755ff28ac54188e21e1fd99d2e78d69"
+      "sha256": "f691cf372cf129821ee42f86bdad3875156b0c57957ee1116dcc8290bcfd2712"
      },
      {
       "file": "data/word-index.json",
@@ -2533,7 +2533,7 @@
     ],
     "files": 1,
     "bytes": 8987,
-    "contentHash": "40780697a05f00cd4d058c6d3125b53f269246d3cc2dd0fc1b8918b4b11bf789",
+    "contentHash": "f4de32c6b90ccf9bd744802982d94de08b2b7f583a0c5dd6029cf7885479717f",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -2612,7 +2612,7 @@
     ],
     "files": 1,
     "bytes": 1977720,
-    "contentHash": "cd083dc7f7ec50903003c25c9672211339a89973870e951d04a59f3a5e6a5256",
+    "contentHash": "9f3f6925f127559cc9c3c7881a4a6d628e0fdf0b1a51290f78312ad12b2e1c7b",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -2687,12 +2687,12 @@
      {
       "id": "advanced-search-index",
       "file": "data/advanced-search/index.json",
-      "sha256": "fd7f8b733dfe0bfa4c635f076077c9d8b2634ac065ecb490dbe99ea5da4f924a"
+      "sha256": "b4b05b7adc22c827a5ea420274f060e833cc9d9a3f5e6dee2a0e95607121aea5"
      }
     ],
     "files": 1,
     "bytes": 32079,
-    "contentHash": "d9ca3b0a5d3b24da369dc555f4cdd5556a2fa2610a32a69e7964afb1db94762d",
+    "contentHash": "e09cd9ecf07c54bf0ba5f7d47201fcba32a1fad0907554252e7b840bab4a680a",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -2916,28 +2916,28 @@
      },
      {
       "path": "data/advanced-search/index.json",
-      "sha256": "fd7f8b733dfe0bfa4c635f076077c9d8b2634ac065ecb490dbe99ea5da4f924a"
+      "sha256": "b4b05b7adc22c827a5ea420274f060e833cc9d9a3f5e6dee2a0e95607121aea5"
      },
      {
       "path": "data/knowledge-graph/index.json",
-      "sha256": "fae626c2a35ee027df8779ec64a9da09e1fcbb4c98aea2e47d7f2d33ce410f25"
+      "sha256": "8d94f39f3d0f4ad783d3cc260e3e87965e69c905275bd448bd1304d394ec368e"
      },
      {
       "path": "data/zero-result/index.json",
-      "sha256": "3ca6067ff2e73be86731416dc9e2f45655db78aae1f73e76c42f54a53777690f"
+      "sha256": "2c6d59d1ddce3159b17a33c1b5249958d48944f7cc7a97c3e42b8540d8b07f45"
      },
      {
       "path": "data/analyzer-coverage.json",
-      "sha256": "e45348cb2e6fa4f815e559374698f7586c6d29b03e95a58892cb02eb80cc4a08"
+      "sha256": "58f174cf643fca4c9388c5867da92b7e54c0eb78f8397513d96ffd59e4a52291"
      },
      {
       "path": "data/patterns.json",
-      "sha256": "79cdadbceef10e9e10c00b79290a2c00a8583a7ab9011636cb400553b52e63e5"
+      "sha256": "1b800428d2cc6d0e8f6e4f2d8734a97eba629a6402df96bc472b465a5d91d27a"
      }
     ],
     "files": 1,
     "bytes": 9043,
-    "contentHash": "01d83e3687850c373b01d067a08e3935bc068b841b5434fc0a959c97cfac7e35",
+    "contentHash": "58407b9bdaed5b6fc8772b1515b55b7437cedae9b73c9312b3d02eb6535a4d2c",
     "publishState": "held-local-no-publish",
     "stages": [
      {
@@ -3002,6 +3002,84 @@
     "unresolvedStages": 0
    },
    {
+    "id": "rich-roots",
+    "label": "rich-roots",
+    "path": "data/rich-roots",
+    "kind": "directory",
+    "phase": null,
+    "buildScript": "scripts/build-rich-roots.mjs",
+    "source": [
+     "data/derivatives",
+     "data/word-index.json",
+     "data/roots.json"
+    ],
+    "files": 29,
+    "bytes": 3811857,
+    "contentHash": "4502a9d1e551d57d3659ecd1d678a38350647873de01e6490a3e2abb5eab0265",
+    "publishState": "published-live-v80",
+    "stages": [
+     {
+      "stage": "raw",
+      "label": "المصدر الخام",
+      "status": "recorded",
+      "detail": "مصدر مسجل في بيانات الطبقة نفسها",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "parsed",
+      "label": "المحلَّل",
+      "status": "recorded",
+      "detail": "التحليل في سكربت البناء المسجل",
+      "inputs": [
+       "المصدر المسجل أعلاه"
+      ],
+      "outputs": [],
+      "script": "scripts/build-rich-roots.mjs"
+     },
+     {
+      "stage": "normalized",
+      "label": "المطبَّع",
+      "status": "recorded",
+      "detail": "التطبيع للمطابقة داخل سكربت البناء/المحلل؛ النص المنشور لا يُمس",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-rich-roots.mjs"
+     },
+     {
+      "stage": "structured",
+      "label": "المنظَّم",
+      "status": "recorded",
+      "detail": "التنظيم إلى سجلات/شرائح في سكربت البناء المسجل",
+      "inputs": [],
+      "outputs": [],
+      "script": "scripts/build-rich-roots.mjs"
+     },
+     {
+      "stage": "enriched",
+      "label": "المُثرى",
+      "status": "explicit-gap",
+      "detail": "طبقة قبل مراحل الماستر؛ إثراؤها في تقارير المراحل المبكرة لا في بيان مرحلة",
+      "inputs": [],
+      "outputs": [],
+      "script": null
+     },
+     {
+      "stage": "published",
+      "label": "المنشور",
+      "status": "recorded",
+      "detail": "منشورة حية ضمن v80 أو أقدم؛ بصمة المحتوى أعلاه",
+      "inputs": [],
+      "outputs": [
+       "data/rich-roots"
+      ],
+      "script": null
+     }
+    ],
+    "unresolvedStages": 1
+   },
+   {
     "id": "root-completeness",
     "label": "اكتمال الجذور",
     "path": "data/root-completeness",
@@ -3015,11 +3093,11 @@
      },
      {
       "path": "data/meanings/index.json",
-      "sha256": "9c6755700ecf3d3c68bf599c4b738492905bcf97d5f6b83d837698107c2b492c"
+      "sha256": "668f622061feb1204276d33dc08a18118a8c48a1c155aee4db47fc4596caecd3"
      },
      {
       "path": "data/patterns.json",
-      "sha256": "79cdadbceef10e9e10c00b79290a2c00a8583a7ab9011636cb400553b52e63e5"
+      "sha256": "1b800428d2cc6d0e8f6e4f2d8734a97eba629a6402df96bc472b465a5d91d27a"
      },
      {
       "path": "data/quran.json",
@@ -3027,36 +3105,36 @@
      },
      {
       "path": "data/dictionary/index.json",
-      "sha256": "524f17b26f601ded739b9f1afe3d0743958248f30426cbcd7e5db7fed3b6e389"
+      "sha256": "b96f709fe8bae8b352700dcc5cc6b22ad9defcc71c257b67d219dd3e1e804a17"
      },
      {
       "path": "data/evidence/index.json",
-      "sha256": "6a60887594026c219275eacc791d44879bda670f05f0759fb00d7d7495d71aca"
+      "sha256": "229c3ad86de783366da713e29b228d2c8bfc3b29056a0eea2a4e4ee0a6a28983"
      },
      {
       "path": "data/evolution/index.json",
-      "sha256": "18d60b2dbd29e387fdd5610093f8eea034f2d8a3cc0f380a8c9f1c194c3819da"
+      "sha256": "377bfddb01f1669d561c441bd843239a07b5399508cdbd87d72bdfa69b101c3c"
      },
      {
       "path": "data/semantic/index.json",
-      "sha256": "a9911da3c2f98707717de38ffde28398f9f46e1658953896877ac2f9197d3059"
+      "sha256": "fd160fec7677047377eb8c7d3d37a8b646c8dec044edbd94ddf7d09b3036f1ac"
      },
      {
       "path": "data/derivatives/index.json",
-      "sha256": "bcab78d03b9d66653786b4aa10f5ab5a2ba81cc7de1c9e62a9ff399376cf14b4"
+      "sha256": "211ca640eadb589c13bf4d17ece6bdd684a9ba91116510e1c124f19206b1ed8f"
      },
      {
       "path": "data/lexicons/index.json",
-      "sha256": "0c8f8054812d2b3b2ec61a4c0736414db361e988139bad70ee45a487b24ad71e"
+      "sha256": "3dbf545446de394182a09c52f8958178426b31b1c8557aa1d365763e3f544c65"
      },
      {
       "path": "data/advanced-search/index.json",
-      "sha256": "fd7f8b733dfe0bfa4c635f076077c9d8b2634ac065ecb490dbe99ea5da4f924a"
+      "sha256": "b4b05b7adc22c827a5ea420274f060e833cc9d9a3f5e6dee2a0e95607121aea5"
      }
     ],
     "files": 29,
-    "bytes": 723928,
-    "contentHash": "492c27e6b074febc97a91b756b604b70a96f4fa6db426072d5897cae7dd9e43d",
+    "bytes": 722972,
+    "contentHash": "721bac0886f2511ef3ab2745c4bddd030a1f8ded3f0716cee8a6ef40b0ed889e",
     "publishState": "held-local-no-publish",
     "stages": [
      {
@@ -3146,27 +3224,27 @@
      {
       "id": "analyzer-lemmas",
       "file": "data/analyzer-lemmas.json",
-      "sha256": "630e5dba6fa6c9688333c767deeaea65e8f3ef131442339fb8b15c6f88bf3f8c"
+      "sha256": "2de6ef3db5a8279bab23b615521a415077bfef1c56e384d2b99afee36842999a"
      },
      {
       "id": "meanings",
       "file": "data/meanings/index.json",
-      "sha256": "2ea10ba034436634d2f743b92c3121d0b261831b96b20577c98c52aa62dab80a"
+      "sha256": "f11bb8bc6e8a921c5de144749ac95ee3843b038d8450718b107f44a79ad4d1aa"
      },
      {
       "id": "lexical-index",
       "file": "data/lexical/index.json",
-      "sha256": "6a0e5c05e7c219e7468454315b49dbd40755ff28ac54188e21e1fd99d2e78d69"
+      "sha256": "f691cf372cf129821ee42f86bdad3875156b0c57957ee1116dcc8290bcfd2712"
      },
      {
       "id": "analyzer-coverage",
       "file": "data/analyzer-coverage.json",
-      "sha256": "e45348cb2e6fa4f815e559374698f7586c6d29b03e95a58892cb02eb80cc4a08"
+      "sha256": "58f174cf643fca4c9388c5867da92b7e54c0eb78f8397513d96ffd59e4a52291"
      }
     ],
     "files": 1,
     "bytes": 11603,
-    "contentHash": "daa50b8eb5a7165d9f78513594ba058396b70c063db3f6f1b2dfeeb3279602e0",
+    "contentHash": "c877ca8917a5958316bb1f9dee3311cca534585bd12cad0e7da122f3ce77d82c",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -3315,8 +3393,8 @@
      "SRC-QURAN-CORPUS-DD"
     ],
     "files": 29,
-    "bytes": 18616673,
-    "contentHash": "433d4d21e42e920697b56344d5404ff80bbbdc5ddac5468a455d082b4e41e21a",
+    "bytes": 18745635,
+    "contentHash": "6f93cb4c966c6f06f4de91224f37ea4e69ade5c1c3738fe20a988c93f8a9ee48",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -3406,32 +3484,32 @@
      {
       "id": "analyzer-lemmas",
       "file": "data/analyzer-lemmas.json",
-      "sha256": "630e5dba6fa6c9688333c767deeaea65e8f3ef131442339fb8b15c6f88bf3f8c"
+      "sha256": "2de6ef3db5a8279bab23b615521a415077bfef1c56e384d2b99afee36842999a"
      },
      {
       "id": "meanings",
       "file": "data/meanings/index.json",
-      "sha256": "2ea10ba034436634d2f743b92c3121d0b261831b96b20577c98c52aa62dab80a"
+      "sha256": "f11bb8bc6e8a921c5de144749ac95ee3843b038d8450718b107f44a79ad4d1aa"
      },
      {
       "id": "diacritization-index",
       "file": "data/diacritization/index.json",
-      "sha256": "327e6ba39f3b48e8f8a54ef985fe07bfa8bde8fc03314b891eba0c2ff2a519bd"
+      "sha256": "29534305832cc4524bb9f5f3033b845773d8ee6c28115f55648c5d4dd8a5636d"
      },
      {
       "id": "lexical-index",
       "file": "data/lexical/index.json",
-      "sha256": "6a0e5c05e7c219e7468454315b49dbd40755ff28ac54188e21e1fd99d2e78d69"
+      "sha256": "f691cf372cf129821ee42f86bdad3875156b0c57957ee1116dcc8290bcfd2712"
      },
      {
       "id": "analyzer-coverage",
       "file": "data/analyzer-coverage.json",
-      "sha256": "e45348cb2e6fa4f815e559374698f7586c6d29b03e95a58892cb02eb80cc4a08"
+      "sha256": "58f174cf643fca4c9388c5867da92b7e54c0eb78f8397513d96ffd59e4a52291"
      }
     ],
     "files": 1,
     "bytes": 15890,
-    "contentHash": "d50251f72cc669bdff1aa195fcfac1d24eebc91501bc9184f078ac2eef203935",
+    "contentHash": "be3d5c06529e069c2bb280fbc38533765acae63efae86662069d6f1cbe18199c",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -3510,11 +3588,11 @@
      },
      {
       "file": "data/lexical/index.json",
-      "sha256": "6a0e5c05e7c219e7468454315b49dbd40755ff28ac54188e21e1fd99d2e78d69"
+      "sha256": "f691cf372cf129821ee42f86bdad3875156b0c57957ee1116dcc8290bcfd2712"
      },
      {
       "file": "data/nlp/index.json",
-      "sha256": "8c843a0e53d285b130342b27e9478f49655a6b020810fc21fe06a31d734d3b4e"
+      "sha256": "be9ed5a8f749fccdba91cfb4a85413b316bc0f1e7ef5e487dcfa8919b04d7b0b"
      },
      {
       "file": "data/quran.json",
@@ -3522,12 +3600,12 @@
      },
      {
       "file": "data/analyzer-coverage.json",
-      "sha256": "e45348cb2e6fa4f815e559374698f7586c6d29b03e95a58892cb02eb80cc4a08"
+      "sha256": "58f174cf643fca4c9388c5867da92b7e54c0eb78f8397513d96ffd59e4a52291"
      }
     ],
     "files": 1,
     "bytes": 16870,
-    "contentHash": "92774f2ff63ec7fd60112f7002d28acdfd926be66b4a38c3652af754c5137745",
+    "contentHash": "0480f7fd9ca2fc313afe4aae1fec290647c4eee996ae63c5ff55a43c4cd31f61",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -3605,7 +3683,7 @@
     ],
     "files": 1,
     "bytes": 10967,
-    "contentHash": "a233a2a6113deebd8e5969ce8b35efdb587521eb652df41f3993f78502bd4d9e",
+    "contentHash": "6ae1795f30f4aae147babcba309b59890a4e037913a7a32e2005fea611a9b88a",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -3681,8 +3759,8 @@
      "~/workspace/arumah-gates/phase*-gate.json"
     ],
     "files": 1,
-    "bytes": 301142,
-    "contentHash": "7a01c099bbd8e7b8971f0161b33941df43894cf716905beb29df68babdb3eb9d",
+    "bytes": 307155,
+    "contentHash": "e0c618fc3b976f11c07c7fcdd8f02a3c5862df95cf6fdf4afb9e740460c3346a",
     "publishState": "held-local-no-publish",
     "stages": [
      {
@@ -3756,7 +3834,7 @@
     "source": null,
     "files": 1,
     "bytes": 16609,
-    "contentHash": "07b15491d591d429b80e58bf0618c29323e2fe5bbd0c6fcabb17041e6c5a3a28",
+    "contentHash": "77367112cebddb22a57d5afc2bb912cc1233affa8eda5478d36513ccbd8aa8a7",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -3829,17 +3907,17 @@
      {
       "id": "lexical-index",
       "file": "data/lexical/index.json",
-      "sha256": "6a0e5c05e7c219e7468454315b49dbd40755ff28ac54188e21e1fd99d2e78d69"
+      "sha256": "f691cf372cf129821ee42f86bdad3875156b0c57957ee1116dcc8290bcfd2712"
      },
      {
       "id": "patterns",
       "file": "data/patterns.json",
-      "sha256": "79cdadbceef10e9e10c00b79290a2c00a8583a7ab9011636cb400553b52e63e5"
+      "sha256": "1b800428d2cc6d0e8f6e4f2d8734a97eba629a6402df96bc472b465a5d91d27a"
      },
      {
       "id": "meanings",
       "file": "data/meanings/index.json",
-      "sha256": "2ea10ba034436634d2f743b92c3121d0b261831b96b20577c98c52aa62dab80a"
+      "sha256": "f11bb8bc6e8a921c5de144749ac95ee3843b038d8450718b107f44a79ad4d1aa"
      },
      {
       "id": "roots",
@@ -3854,12 +3932,12 @@
      {
       "id": "analyzer-coverage",
       "file": "data/analyzer-coverage.json",
-      "sha256": "e45348cb2e6fa4f815e559374698f7586c6d29b03e95a58892cb02eb80cc4a08"
+      "sha256": "58f174cf643fca4c9388c5867da92b7e54c0eb78f8397513d96ffd59e4a52291"
      }
     ],
     "files": 1,
-    "bytes": 3367407,
-    "contentHash": "99c1becab9b19c415059e9d26f325ad06aee1b4ede4da05dacd0e07e55b5f8c4",
+    "bytes": 3405295,
+    "contentHash": "ffdd5b684f486a9073a218a41cdca9e9ffaf46c9e10a26f77247078db33cd3e3",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -4006,17 +4084,17 @@
      {
       "id": "advanced-search-index",
       "file": "data/advanced-search/index.json",
-      "sha256": "fd7f8b733dfe0bfa4c635f076077c9d8b2634ac065ecb490dbe99ea5da4f924a"
+      "sha256": "b4b05b7adc22c827a5ea420274f060e833cc9d9a3f5e6dee2a0e95607121aea5"
      },
      {
       "id": "query-builder-index",
       "file": "data/query-builder/index.json",
-      "sha256": "ecbda351245855e9aee5cdef3ce0ad9d2aed4d54a4b5755807dc62de5f4201fa"
+      "sha256": "fa2fe0ea1dbda1ef21124f8cc31ce1cf5563613c7fabdb3443f0639fc4cada72"
      }
     ],
     "files": 1,
-    "bytes": 17848,
-    "contentHash": "8914e8b05fcaf1e374d51c9fc2ea9304b862540e5c07e57fae0151a383e11595",
+    "bytes": 17847,
+    "contentHash": "9c35078fe7880b9fa1afbc91494c272ed0e71b5f4b66a69889aac3d2bed67cef",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -4168,7 +4246,7 @@
    {
     "id": "senses",
     "label": "حسس معنى",
-    "count": 9266,
+    "count": 9380,
     "layers": [
      "semantic",
      "meanings"
@@ -4178,7 +4256,7 @@
    {
     "id": "meanings",
     "label": "معانٍ موثقة لجذور",
-    "count": 9176,
+    "count": 9290,
     "layers": [
      "meanings",
      "semantic"
