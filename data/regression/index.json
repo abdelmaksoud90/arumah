@@ -2,7 +2,7 @@
  "meta": {
   "phase": 64,
   "name": "Regression Testing",
-  "builtAt": "2026-12-15T06:30:16.519Z",
+  "builtAt": "2026-12-17T05:55:07.498Z",
   "declaration": "خطوط أساس ذهبية مقيسة من البيانات والكود المحليين مقابل الحي v80: كل ميزة جديدة يجب ألا تكسر القديمة، والانحراف الوحيد المعلن هو طبقات المراحل 32–77 المحتجزة بلا نشر حتى تحقق المستخدم؛ أي كسر في خط أساس فشل صريح لا يُخفى.",
   "publishState": {
    "liveVersion": "published-current",
@@ -21,13 +21,13 @@
    "note": "قيس الحي مباشرة: الصفحة وبصمتها وSW وعرض الانحدار غائب حيًا كما هو متوقع قبل النشر"
   },
   "local": {
-   "indexBytes": 1797666,
-   "indexSha256": "079e5c360d3e807011403185887d80cedaba4e48349f79ef43e74b0caa46c715",
+   "indexBytes": 1837079,
+   "indexSha256": "146146b6b8d79db0ce067be619f7d4648f5c57c74ef6b6e676f4f21fb47bbad6",
    "serviceWorker": "v124",
    "navButtons": 59,
    "views": 65,
-   "dataLayers": 74,
-   "driftBytes": 581606,
+   "dataLayers": 75,
+   "driftBytes": 621019,
    "driftExplanation": "الفرق كله عروض وطبقات المراحل 32–77 المحتجزة محليًا بلا نشر؛ خطوط الأساس الذهبية أدناه تثبت أن القديم لم ينكسر"
   },
   "inventory": {
@@ -145,15 +145,15 @@
    {
     "id": "meanings-roots",
     "label": "جذور بملخص معنى موثق",
-    "expected": 9166,
-    "actual": 9166,
+    "expected": 9280,
+    "actual": 9280,
     "pass": true
    },
    {
     "id": "senses",
     "label": "المعاني المفصلة",
-    "expected": 9266,
-    "actual": 9266,
+    "expected": 9380,
+    "actual": 9380,
     "pass": true
    },
    {
