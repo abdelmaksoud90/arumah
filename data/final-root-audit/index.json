@@ -3,7 +3,7 @@
   "phase": 67,
   "name": "Final Root Audit",
   "schemaVersion": 1,
-  "builtAt": "2026-12-15T06:30:17.149Z",
+  "builtAt": "2026-12-17T05:55:08.153Z",
   "declaration": "تدقيق جذور نهائي من البيانات المسجلة وبوابات الاكتشاف/التوسع فقط: قبل ومكتشف ومضاف ومكرر ومرفوض ومتنازع وموثق ونهائي، كل رقم بعدّه ومصدره. لا جذر ولا معنى يُخترع لملء فجوة: العاري والمتنازع والمحتجَز يبقون معلنين حتى مصدر معتمد مراجع. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -30,7 +30,14 @@
    "added": 8,
    "duplicates": 0,
    "rejected": 9241,
-   "heldNotImported": 3481,
+   "heldNotImported": 3460,
+   "heldReaudit": {
+    "original": 3479,
+    "acceptedExpansion2": 21,
+    "heldNow": 3458,
+    "newAccepted": 0,
+    "rule": ">=3 Arabic governing books + consonantal + verb family, not variant/particle/proper/loan"
+   },
    "disputed": 234,
    "verified": 10,
    "basic": 9292,
@@ -43,10 +50,10 @@
    "bare": 12,
    "lexiconRoots": 9290,
    "complete4": 1619,
-   "meanings": 9176,
+   "meanings": 9290,
    "quranByRoot": 1624,
    "wordIndexKeys": 13988,
-   "averageCompleteness": 47.66
+   "averageCompleteness": 47.77
   },
   "rows": [
    {
@@ -96,7 +103,7 @@
     "label": "VERIFIED — موثّق",
     "count": 10,
     "pass": true,
-    "evidence": "عشرة جذور موثقة بطبقة verified: ح-ك-م، د-ر-س، ر-ح-م، س-ف-ر، ش-ر-ب، ع-ل-م، ف-ت-ح، ق-ل-م، ك-ت-ب، ن-ص-ر؛ وبقية 9292 بطبقة basic مسجلة، ومعانٍ موثقة الملخص 9176 جذرًا و9266 حسوس"
+    "evidence": "عشرة جذور موثقة بطبقة verified: ح-ك-م، د-ر-س، ر-ح-م، س-ف-ر، ش-ر-ب، ع-ل-م، ف-ت-ح، ق-ل-م، ك-ت-ب، ن-ص-ر؛ وبقية 9292 بطبقة basic مسجلة، ومعانٍ موثقة الملخص 9290 جذرًا و9380 حسوس"
    },
    {
     "id": "final",
@@ -183,7 +190,7 @@
     "methodologyView"
    ],
    "navButtons": 59,
-   "dataLayers": 74,
+   "dataLayers": 75,
    "layers": [
     "academic-export",
     "accessibility",
@@ -245,6 +252,7 @@
     "query-builder",
     "regression",
     "research-workspace",
+    "rich-roots",
     "root-completeness",
     "root-finder",
     "rtl",
@@ -262,8 +270,8 @@
    ]
   },
   "local": {
-   "indexBytes": 1797666,
-   "indexSha256": "079e5c360d3e807011403185887d80cedaba4e48349f79ef43e74b0caa46c715"
+   "indexBytes": 1837079,
+   "indexSha256": "146146b6b8d79db0ce067be619f7d4648f5c57c74ef6b6e676f4f21fb47bbad6"
   },
   "limits": [
    "الأرقام التاريخية (قبل/مكتشف/مرفوض) من بوابات Phase 6/7 المسجلة، والحالية معاد حسابها من البيانات؛ لا حكم خارجي جديد",
