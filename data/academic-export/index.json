@@ -3,7 +3,7 @@
   "phase": 34,
   "name": "ACADEMIC EXPORT",
   "schemaVersion": 1,
-  "builtAt": "2026-12-17T05:48:39.850Z",
+  "builtAt": "2026-12-17T07:46:08.539Z",
   "declaration": "تصدير أكاديمي من حقول مسجلة فقط — استشهادات وقائمة مراجع وحواشٍ عربية RTL بـUTF-8؛ الطبعة والمجلد والصفحة وسنة النشر غير المسجلة تبقى صريحة الغياب ولا تُخترع، وPDF بطباعة المتصفح معلنًا.",
   "method": "نواة تصدير نقية تحوّل عناصر موحدة (جذر/كلمة/كتاب/آية/عنصر أو استشهاد مساحة بحث) إلى تسع صيغ، مع تحقق محللات وذهاب وعودة في الاختبارات.",
   "formats": [
@@ -215,7 +215,7 @@
     "author": "Edward William Lane",
     "authorDeath": "1876م",
     "governingOrder": 9,
-    "edition": null,
+    "edition": "Arabic-English Lexicon, London 1863-93, 8 parts (Lane-Poole completed VI-VIII); digital text Tufts/Perseus CC BY-SA 3.0 US via Hawramani",
     "volume": null,
     "page": null,
     "locationStatus": "الطبعة مثبتة بسجل المصادر؛ المجلد والصفحة لكل مقتطف غير مسجلين",
@@ -261,7 +261,7 @@
    },
    {
     "id": "null-fields",
-    "label": "طبعة ومجلد وصفحة null صريحة في كل الصيغ"
+    "label": "المجلد والصفحة null صريحة، وطبعة Lane المثبتة وحدها تظهر"
    }
   ],
   "inventory": {
@@ -309,7 +309,7 @@
    "coveragePct": 98.53
   },
   "limitations": [
-   "الطبعة والمجلد والصفحة غير مثبتة للمعاجم التسعة في سجل المصادر — تظهر «غير مسجل» ولا تُستكمل من الذاكرة.",
+   "طبعة Lane وحدها مثبتة في سجل المصادر وتُصدَّر كما سُجلت؛ طبعات المعاجم العربية الثمانية غير معلنة من مصدرها الرقمي، والمجلد والصفحة غير مسجلين لأي كتاب — تظهر «غير مسجل» ولا تُستكمل من الذاكرة.",
    "سنة وفاة المؤلف حيث ثبتت ليست سنة نشر الطبعة، ولا تُصدَّر حقل سنة نشر.",
    "PDF يولّده متصفح المستخدم من عرض طباعة RTL؛ لا خط عربي مضمّن من أرومة ولا ادعاء تطابق بصري بين المتصفحات.",
    "حواشي DOCX فقرات مرقمة في نهاية المستند، لا حواشي Word سفلية أصلية.",
@@ -330,19 +330,19 @@
    },
    {
     "path": "data/dictionary/index.json",
-    "sha256": "b96f709fe8bae8b352700dcc5cc6b22ad9defcc71c257b67d219dd3e1e804a17"
+    "sha256": "baf9ced16b015d94417cb642e0d3e72aa829e57319564d93e7cca19f88cfd0cf"
    },
    {
     "path": "data/advanced-search/index.json",
-    "sha256": "b4b05b7adc22c827a5ea420274f060e833cc9d9a3f5e6dee2a0e95607121aea5"
+    "sha256": "ef0e197c5c94d069b18b17bbd01c3bee32265bf68fc7afd3fa2efb7a57504056"
    },
    {
     "path": "data/research-workspace/index.json",
-    "sha256": "8df385885dd2aa175c565ccc05f4ce9d957b37a03a2a2a3e5639997ae1ec2dd5"
+    "sha256": "10f11cfa2c3b8b99331f34d680c5154bc7c9ae1edaa712d4a9b9d8e4bdbdd872"
    },
    {
     "path": "data/analyzer-coverage.json",
-    "sha256": "58f174cf643fca4c9388c5867da92b7e54c0eb78f8397513d96ffd59e4a52291"
+    "sha256": "984e35f8cb3af1eca11ad8d34d7998c57b80645433c3c5ab79dc03fc55f911e9"
    }
   ]
  }

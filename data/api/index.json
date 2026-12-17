@@ -2,7 +2,7 @@
  "meta": {
   "phase": 58,
   "name": "API",
-  "builtAt": "2026-12-17T06:08:50.248Z",
+  "builtAt": "2026-12-17T07:52:08.530Z",
   "apiVersion": "1.0.0",
   "kind": "static-json-catalog",
   "inventory": {
@@ -27,8 +27,8 @@
   },
   "summary": {
    "layers": 82,
-   "files": 1156,
-   "bytes": 313750043,
+   "files": 1157,
+   "bytes": 314625575,
    "resources": 7,
    "examples": 4,
    "methods": [
@@ -143,7 +143,7 @@
     "id": "academic-export",
     "category": "other",
     "files": 1,
-    "bytes": 13216,
+    "bytes": 13538,
     "endpoint": "/data/academic-export/index.json",
     "filePattern": [
      "/data/academic-export/index.json"
@@ -157,7 +157,7 @@
      "name": "ACADEMIC EXPORT",
      "version": 1
     },
-    "indexSha256": "10c49afad09d9d0f96d0688815643e7bdf37ce83db8f34e4b9a08107b7c9635a"
+    "indexSha256": "7d0c45ff65f7d64e90de4d063feb4d8c8cd6de95e7ab7146b0857d71f0ccbc3f"
    },
    {
     "id": "accessibility",
@@ -177,13 +177,13 @@
      "name": "Accessibility",
      "version": 1
     },
-    "indexSha256": "d7c11d005da3fc67f6434b056a307e725b4a6e74843c80def3806b60fed70426"
+    "indexSha256": "ba8ae2714b92e7d97f991dd446702b5c47c34591d0ead05185e7338357886bed"
    },
    {
     "id": "admin-center",
     "category": "other",
     "files": 1,
-    "bytes": 8512,
+    "bytes": 8513,
     "endpoint": "/data/admin-center/index.json",
     "filePattern": [
      "/data/admin-center/index.json"
@@ -197,7 +197,7 @@
      "name": "ADMIN CENTER",
      "version": 1
     },
-    "indexSha256": "23000f09e29de0ee606ee60b39ad848fdd4dd4d35b42df936278168103faf401"
+    "indexSha256": "823e3313e28650dbf094e6714dbbdeb1fdbdc96015a9109f557d633a7cc67b91"
    },
    {
     "id": "advanced-search",
@@ -220,13 +220,13 @@
      "name": "ADVANCED SEARCH",
      "version": 1
     },
-    "indexSha256": "b4b05b7adc22c827a5ea420274f060e833cc9d9a3f5e6dee2a0e95607121aea5"
+    "indexSha256": "ef0e197c5c94d069b18b17bbd01c3bee32265bf68fc7afd3fa2efb7a57504056"
    },
    {
     "id": "adversarial",
     "category": "other",
     "files": 1,
-    "bytes": 51831,
+    "bytes": 52006,
     "endpoint": "/data/adversarial/index.json",
     "filePattern": [
      "/data/adversarial/index.json"
@@ -240,7 +240,7 @@
      "name": "Adversarial Testing",
      "version": 1
     },
-    "indexSha256": "8aac6da5a433370ce43365a7b2a467ce8eb38963a1c739b1af8e85722418bf76"
+    "indexSha256": "7f67d9fedfd3dd163ba3d452e3c60b3fc408545c70de3bd23ed12809e2ebafa1"
    },
    {
     "id": "analytics",
@@ -260,13 +260,13 @@
      "name": "ANALYTICS",
      "version": 1
     },
-    "indexSha256": "c5a1e17c30cf6b45f0cff46e859a4e1b21167d9f0dd01ed5509aa15070ff7854"
+    "indexSha256": "d648c5c09d633df2bdb5b46430f856e790e648e19bc094af13e9db57fb3429ef"
    },
    {
     "id": "analyzer-coverage",
     "category": "morphology",
     "files": 1,
-    "bytes": 28038,
+    "bytes": 28039,
     "endpoint": "/data/analyzer-coverage.json",
     "filePattern": [
      "/data/analyzer-coverage.json"
@@ -284,7 +284,7 @@
      "name": null,
      "version": "unversioned-declared"
     },
-    "indexSha256": "58f174cf643fca4c9388c5867da92b7e54c0eb78f8397513d96ffd59e4a52291"
+    "indexSha256": "984e35f8cb3af1eca11ad8d34d7998c57b80645433c3c5ab79dc03fc55f911e9"
    },
    {
     "id": "analyzer-lemmas",
@@ -311,7 +311,7 @@
     "id": "anti-hallucination",
     "category": "other",
     "files": 1,
-    "bytes": 13165,
+    "bytes": 13318,
     "endpoint": "/data/anti-hallucination/index.json",
     "filePattern": [
      "/data/anti-hallucination/index.json"
@@ -325,7 +325,7 @@
      "name": "AI ANTI-HALLUCINATION",
      "version": 1
     },
-    "indexSha256": "640af3088d6199271a074f7d5f729769f4be1c38f748a5ba4f4f4d3c7eb25c8f"
+    "indexSha256": "49489fdcc93bc6f3e187483b2aefff66b22da1614556dd77bb5df22702cf7b98"
    },
    {
     "id": "automated-testing",
@@ -345,7 +345,7 @@
      "name": "Automated Testing",
      "version": "phase-63"
     },
-    "indexSha256": "c70d9c929ce96c8cbb1d56268c66be304a24ca89037c1e36f608b889c770ead8"
+    "indexSha256": "f5f36a4f5bb1f5f68124053be41ae615349c5ffa63fb07bd7fb452cb8e838ba3"
    },
    {
     "id": "backup-restore",
@@ -365,13 +365,13 @@
      "name": "BACKUP / RESTORE",
      "version": 1
     },
-    "indexSha256": "035b74cbeff71f33d562c76e1366cf94cc387623cc75ea618071bdc9ae86c62e"
+    "indexSha256": "195f2cb3a4232ec4657cd0cd82a49f8b508c80f2a43c2c2f27eebd870633fff4"
    },
    {
     "id": "benchmark",
     "category": "other",
     "files": 1,
-    "bytes": 11288,
+    "bytes": 11286,
     "endpoint": "/data/benchmark/index.json",
     "filePattern": [
      "/data/benchmark/index.json"
@@ -385,7 +385,7 @@
      "name": "Benchmark",
      "version": 1
     },
-    "indexSha256": "a4618745cf276d62dd52eea4d1a1e1267cffa37a298fa2c5d8fb0146b755a518"
+    "indexSha256": "399bd53e07688623e68351b9ed2a4e5f4653af865cf35515415dac024a52d0a1"
    },
    {
     "id": "benchmark-dataset",
@@ -405,13 +405,13 @@
      "name": "Benchmark Dataset",
      "version": 1
     },
-    "indexSha256": "2d9e7f0c835618bef0c9617b1ff32d91e9c6d4e37dd775e73ce971cad0104bea"
+    "indexSha256": "c2c06c77e06107eaefb662fa641967344b0b7aa19274efedbc4037f8cea16e1d"
    },
    {
     "id": "classical",
     "category": "sources",
     "files": 1,
-    "bytes": 30591,
+    "bytes": 44435,
     "endpoint": "/data/classical/index.json",
     "filePattern": [
      "/data/classical/index.json"
@@ -425,7 +425,7 @@
      "name": "CLASSICAL TEXTS",
      "version": 1
     },
-    "indexSha256": "8fbaf5b3b797c13f419e2fcacfc13ee4309ff349b7286a58b81acc7bf3c5467c"
+    "indexSha256": "be294f559a42847466e4d1ac5ce883ed68436e9e30d7a3f2851c2573b4c96ebe"
    },
    {
     "id": "code-cleanup",
@@ -445,7 +445,7 @@
      "name": "Code Cleanup",
      "version": 1
     },
-    "indexSha256": "4f1304d0ee9bd8a248aa6e59f7cf55fa793fad3471f3f3babb8cc0d134385e91"
+    "indexSha256": "cec0edfacd8c5f256edd3f2b30205e26dc82654df22e7a5c88c5bd7fdb53110f"
    },
    {
     "id": "comparison",
@@ -466,16 +466,16 @@
      "name": "CROSS-DICTIONARY COMPARISON",
      "version": 1
     },
-    "indexSha256": "1426902da18aa17ab77f3e78f06995fb169a997e428f7770f5aed55a78121bbe"
+    "indexSha256": "e578439c3a0e1643af5b1cbc036cac47ca75f6a18ef29345536866df730656e4"
    },
    {
     "id": "conflict",
     "category": "other",
-    "files": 1,
-    "bytes": 391457,
+    "files": 2,
+    "bytes": 871926,
     "endpoint": "/data/conflict/index.json",
     "filePattern": [
-     "/data/conflict/index.json"
+     "/data/conflict/{file}.json"
     ],
     "schema": {
      "type": "object",
@@ -486,7 +486,7 @@
      "name": "CONFLICT ENGINE",
      "version": 1
     },
-    "indexSha256": "4308ed42bfed4c9a2b906997af4e3e0072ed63942d370aae37bda3c47943549d"
+    "indexSha256": "8f3a0def1025be4db53badbe51339bed5c7bd7e8c7e12bdcd9e8d6b786207766"
    },
    {
     "id": "corpus",
@@ -507,13 +507,13 @@
      "name": "CORPUS SYSTEM",
      "version": 1
     },
-    "indexSha256": "e0a406693faf71fe3bef008362152c04706e1bb8d0d30a9a736affe46df0213e"
+    "indexSha256": "3f58f8d69826f76912a83eaca6bb17ff9d691e997243bef166144b67a69f8ad3"
    },
    {
     "id": "dashboard",
     "category": "other",
     "files": 1,
-    "bytes": 11463,
+    "bytes": 11464,
     "endpoint": "/data/dashboard/index.json",
     "filePattern": [
      "/data/dashboard/index.json"
@@ -527,7 +527,7 @@
      "name": "DASHBOARD",
      "version": 1
     },
-    "indexSha256": "6dec0dd5808b94ff91a40cbd5d4e7042ac14a33eb159d6a2838dae33da6b5e69"
+    "indexSha256": "a74ce99e687a4fb06d101e91aa609f06426752e0ad2670ff0cf292e60daacdf7"
    },
    {
     "id": "data-lineage",
@@ -547,7 +547,7 @@
      "name": "DATA LINEAGE",
      "version": 1
     },
-    "indexSha256": "de2713e58d748c570fceba313625b15b3f4b89a5c2b2f7df28606c2dd78f8dbf"
+    "indexSha256": "9e0d74cc496d2315e772d60a097666f547c496369776436571dba6f2cbec1a93"
    },
    {
     "id": "data-quality",
@@ -567,7 +567,7 @@
      "name": "DATA QUALITY",
      "version": 1
     },
-    "indexSha256": "95967d82b6e8614d75ec52169a27ef2041eac3c814323a3a8a183e41b8c8ead6"
+    "indexSha256": "e9552831aa0dff4c62df6cbad13823b8072a60d4200137ad99570263126044aa"
    },
    {
     "id": "data-repair",
@@ -587,7 +587,7 @@
      "name": "DATA REPAIR ENGINE",
      "version": 1
     },
-    "indexSha256": "8fe66b0e252a0bb0bfc6c253980770428aecbd37424e32863d928a91db448711"
+    "indexSha256": "31710809e28357649b2bb794de9f72d483f502209071c00b089917d4804c2b7e"
    },
    {
     "id": "derivation",
@@ -608,7 +608,7 @@
      "name": "DERIVATION SYSTEM",
      "version": 1
     },
-    "indexSha256": "27d9e9108fe6b26b37bd7282a0d269de6045e83c5e0c54ab0d5c3eaf93ae45a9"
+    "indexSha256": "e21f8a8692b3a9695a83042b31e84df0e1df554e6154fac1a2ec92991076015d"
    },
    {
     "id": "derivatives",
@@ -649,7 +649,7 @@
      "name": "Design System",
      "version": 1
     },
-    "indexSha256": "34c42cd4e04303aff50fd2b6f8c4acd63fc97125364940d5c093b88e63ac25fe"
+    "indexSha256": "34ee65ba4a0d9f61a4225c6c6f4eb779e087097571b1f083cf75d6d5345948af"
    },
    {
     "id": "diacritization",
@@ -669,13 +669,13 @@
      "name": "DIACRITIZATION",
      "version": 1
     },
-    "indexSha256": "29534305832cc4524bb9f5f3033b845773d8ee6c28115f55648c5d4dd8a5636d"
+    "indexSha256": "92550c5aa4c3c97e284173db49e9267ad3ce3f7571e1a241907ef96a0e030313"
    },
    {
     "id": "dictionary",
     "category": "sources",
     "files": 29,
-    "bytes": 41336313,
+    "bytes": 41716533,
     "endpoint": "/data/dictionary/index.json",
     "filePattern": [
      "/data/dictionary/{file}.json"
@@ -690,7 +690,7 @@
      "name": "DICTIONARY SYSTEM",
      "version": 1
     },
-    "indexSha256": "b96f709fe8bae8b352700dcc5cc6b22ad9defcc71c257b67d219dd3e1e804a17"
+    "indexSha256": "baf9ced16b015d94417cb642e0d3e72aa829e57319564d93e7cca19f88cfd0cf"
    },
    {
     "id": "documentation",
@@ -710,7 +710,7 @@
      "name": "Documentation",
      "version": 1
     },
-    "indexSha256": "e5ec7b7a48823a748f8d3cb3ef879bc3bdd331d59f2d7de1f8ffcfdf1e7c70c1"
+    "indexSha256": "072ca4639d67d5260dbe96d1b11c56b354b73eae7f0de0944d23742d991b5290"
    },
    {
     "id": "evidence",
@@ -752,13 +752,13 @@
      "name": "SEMANTIC EVOLUTION",
      "version": 1
     },
-    "indexSha256": "377bfddb01f1669d561c441bd843239a07b5399508cdbd87d72bdfa69b101c3c"
+    "indexSha256": "51acf63bdab5e8670c07079b17a4c25e72861de847008836ba57b96742ece1cd"
    },
    {
     "id": "final-ai",
     "category": "other",
     "files": 1,
-    "bytes": 26327,
+    "bytes": 26421,
     "endpoint": "/data/final-ai/index.json",
     "filePattern": [
      "/data/final-ai/index.json"
@@ -772,13 +772,13 @@
      "name": "Final AI Check",
      "version": 1
     },
-    "indexSha256": "4b181bf54048f4490bbac5a625f9e0f8d5dfd12a1c104194331e819df4cbbef9"
+    "indexSha256": "69fabb7ab2da6cf34976045dbcd8f01869472b229c26020a26041413be79b004"
    },
    {
     "id": "final-benchmark",
     "category": "other",
     "files": 1,
-    "bytes": 20581,
+    "bytes": 20578,
     "endpoint": "/data/final-benchmark/index.json",
     "filePattern": [
      "/data/final-benchmark/index.json"
@@ -792,7 +792,7 @@
      "name": "Final Benchmark",
      "version": 1
     },
-    "indexSha256": "4268ca908281ef78686f38728b2bf09285424817aa497fd3b41dac56ee527a4c"
+    "indexSha256": "8725ff4520816ade0ae79db8b172fa9fed125e9db8cc03126d560cd59f4b4852"
    },
    {
     "id": "final-code-audit",
@@ -812,7 +812,7 @@
      "name": "Final Code Audit",
      "version": 1
     },
-    "indexSha256": "f6ac52945e3a591f3b8c25f2442ec393595f17b1660ea9f87084c46f666ddea2"
+    "indexSha256": "1e628abce502643fad3fa6f380f2e377c688657fcac84fef5fe36893bf81f477"
    },
    {
     "id": "final-completeness",
@@ -832,13 +832,13 @@
      "name": "Final Completeness Check",
      "version": 1
     },
-    "indexSha256": "2fc84aa9712970987557d1291a345421da2321ddf03cda2630b38c16c51c2d77"
+    "indexSha256": "a7afce8950a9d8f45882f287e45a44ebcb03c46c0562738f3fa02dc0400d327d"
    },
    {
     "id": "final-gap-analysis",
     "category": "other",
     "files": 1,
-    "bytes": 23227,
+    "bytes": 23257,
     "endpoint": "/data/final-gap-analysis/index.json",
     "filePattern": [
      "/data/final-gap-analysis/index.json"
@@ -852,13 +852,13 @@
      "name": "Final Gap Analysis",
      "version": 1
     },
-    "indexSha256": "6062adf4f8f98d3699602b296b1f2958f01776745160fa9cf0a45bf292277afd"
+    "indexSha256": "a720e4d6f711f1a489ae5ea468063fcbd159e10ce4b2ec3cc61e27d2c19eaf7b"
    },
    {
     "id": "final-gate",
     "category": "other",
     "files": 1,
-    "bytes": 15794,
+    "bytes": 15816,
     "endpoint": "/data/final-gate/index.json",
     "filePattern": [
      "/data/final-gate/index.json"
@@ -872,7 +872,7 @@
      "name": "Final Gate",
      "version": 1
     },
-    "indexSha256": "4786628ec958c0405d33c56b267b30ccf605161413fbbd723849f9d7a4d8600e"
+    "indexSha256": "fc3c5ec6b654420decf3ffdbd48ca10ea0636c6684084bc2dd74a7d11a0ccfc1"
    },
    {
     "id": "final-performance",
@@ -892,7 +892,7 @@
      "name": "Final Performance Check",
      "version": 1
     },
-    "indexSha256": "8ace788305a6adc3594a6a1ae4e9fdcfda5d3a1a478f47dab0c7687aa28ee17d"
+    "indexSha256": "4537225cc236983a3bcb5ed0da34ba20e6d424c2545c03bcbb9c4b0eae5cae59"
    },
    {
     "id": "final-rebuild",
@@ -912,7 +912,7 @@
      "name": "Final Data Rebuild",
      "version": 1
     },
-    "indexSha256": "5eea53e132cd85a0767f837bf27a0d69ae62a91a2c9140d23969575804d80eb1"
+    "indexSha256": "995c5001b9398d1371ed63cf500c31091a7fbd7f4d618493d2baee52db0b5ecd"
    },
    {
     "id": "final-regression",
@@ -932,7 +932,7 @@
      "name": "Final Full Regression",
      "version": 1
     },
-    "indexSha256": "ddbd2e9bbba0e043f4ecc2872dd4347d8f32142472787f8e2df0e80408a39cd5"
+    "indexSha256": "68c9bcf27a36930df2858a0095a722e34622f90b66239ad89040335b0abb91e8"
    },
    {
     "id": "final-root-audit",
@@ -952,13 +952,13 @@
      "name": "Final Root Audit",
      "version": 1
     },
-    "indexSha256": "4f30bf791460ff85a78a0fcce799eda32b6d16a6419509edc1c737fe77d6854f"
+    "indexSha256": "30fc6769e6c322820ce6854fe1415046d93f4bd2a52df6d1c2f3cc85c937c8b1"
    },
    {
     "id": "final-scientific",
     "category": "other",
     "files": 1,
-    "bytes": 9874,
+    "bytes": 9910,
     "endpoint": "/data/final-scientific/index.json",
     "filePattern": [
      "/data/final-scientific/index.json"
@@ -972,7 +972,7 @@
      "name": "Final Scientific Check",
      "version": 1
     },
-    "indexSha256": "cbfbee6aa673c39edc0a5a8240cc6eb599404234c08650efede6bb3078e29519"
+    "indexSha256": "f6131731298fcfcf72cdd99aa5bcda307cd1a66437cc79e69f390e445329e1c2"
    },
    {
     "id": "final-security",
@@ -992,7 +992,7 @@
      "name": "Final Security Check",
      "version": 1
     },
-    "indexSha256": "0eeb174d5974c29e4edfe42051d9ec7bdd59196073f31a184f701a1ba16820cb"
+    "indexSha256": "4899673ed7ce673b1ccc8bcbb93d37c4add56717a7e06448e39624acc34f361d"
    },
    {
     "id": "final-ux",
@@ -1012,7 +1012,7 @@
      "name": "Final UX Check",
      "version": 1
     },
-    "indexSha256": "f4dcc81afa7b4895a4df6445b5a313ec0fd27abb0e75a31905f186cfb1623116"
+    "indexSha256": "6d0d4529c05b51819ede68b5c2f9eabed55667b477ed7da2a87e4a55aeb30b87"
    },
    {
     "id": "grammar",
@@ -1057,7 +1057,7 @@
      "name": "AI GROUNDED ASSISTANT",
      "version": 1
     },
-    "indexSha256": "0593bebd0643ded700a3ecc57fc415a79b4a0453f9551bffdce4330fe5b99a8d"
+    "indexSha256": "66604e7fd1831488e6ca4e69caa9f3469cb8153c70cbd62fe91976e7226fe200"
    },
    {
     "id": "hadith-inscription",
@@ -1099,7 +1099,7 @@
      "name": "HUMAN REVIEW",
      "version": 1
     },
-    "indexSha256": "446f943bb19cc68048f48ee28984905234e914553cafd73e25bd9e28f9808d3c"
+    "indexSha256": "ebfaaf7f38ba399074e1c8bb3664f8e0187cc988a0dba05d8340b2e26f8e8ab6"
    },
    {
     "id": "import",
@@ -1119,7 +1119,7 @@
      "name": "IMPORT ENGINE",
      "version": 1
     },
-    "indexSha256": "c90877a8ed9842eb19bb7a9ad733a0bbf032e87a941efe56204ea7a90bd0284b"
+    "indexSha256": "79b747b3432cdf8ea2ac7151107439f40b0d508d57f0c07bffd88da9e33598a2"
    },
    {
     "id": "knowledge-graph",
@@ -1144,7 +1144,7 @@
      "name": "KNOWLEDGE GRAPH",
      "version": 1
     },
-    "indexSha256": "8d94f39f3d0f4ad783d3cc260e3e87965e69c905275bd448bd1304d394ec368e"
+    "indexSha256": "1835552b361dafec234a8723d3737cc506e983f65e3ea6bc9569addb27588642"
    },
    {
     "id": "lemma-candidates",
@@ -1191,7 +1191,7 @@
      "name": "LEXICAL DATABASE",
      "version": 1
     },
-    "indexSha256": "f691cf372cf129821ee42f86bdad3875156b0c57957ee1116dcc8290bcfd2712"
+    "indexSha256": "b6da8ffb41f3f2b6f9a02171a7c1622d1c3a49dc4d60ee90e65d896fba9418b1"
    },
    {
     "id": "lexicons",
@@ -1262,7 +1262,7 @@
     "id": "missing-data",
     "category": "other",
     "files": 1,
-    "bytes": 22132,
+    "bytes": 22130,
     "endpoint": "/data/missing-data/index.json",
     "filePattern": [
      "/data/missing-data/index.json"
@@ -1276,7 +1276,7 @@
      "name": "MISSING DATA CENTER",
      "version": 1
     },
-    "indexSha256": "53aa4dd52013aaabb2b224dde5d63bff9d5005e1c47dbafee5c9302a2347c133"
+    "indexSha256": "4fce62afc47f5a3f427cc04bd8d42f6ce990685b81b26e7492c26f2609d3a201"
    },
    {
     "id": "mobile",
@@ -1296,7 +1296,7 @@
      "name": "Mobile",
      "version": 1
     },
-    "indexSha256": "dc7bfdb94122220b175ddde55779bc566c9d816e0a6633790997ba4d07a47e83"
+    "indexSha256": "64607445e34dc5121efd3929208367a5a2858da57052dfd356aa9a91952604cd"
    },
    {
     "id": "nlp",
@@ -1316,7 +1316,7 @@
      "name": "NLP ENGINE",
      "version": 1
     },
-    "indexSha256": "be9ed5a8f749fccdba91cfb4a85413b316bc0f1e7ef5e487dcfa8919b04d7b0b"
+    "indexSha256": "5dc2ed3ece44f53dc1b5de657726a6f48f8bb5f999923a1ed0619c8bf43974af"
    },
    {
     "id": "offline",
@@ -1336,7 +1336,7 @@
      "name": "العمل دون اتصال — Offline",
      "version": "phase-59"
     },
-    "indexSha256": "4b5eec0409df30b1a1be1afb96d1e0a0f002e7307760c10927e3bd02c59c08a5"
+    "indexSha256": "81c1747f4208e7015cc87a2a9a4d2fea80f685acacd995a042b35fa87e1e15d7"
    },
    {
     "id": "patterns",
@@ -1360,7 +1360,7 @@
      "name": "PATTERN SYSTEM",
      "version": 1
     },
-    "indexSha256": "1b800428d2cc6d0e8f6e4f2d8734a97eba629a6402df96bc472b465a5d91d27a"
+    "indexSha256": "70de8b7f9cb441f916c321092db815dd3996b7b7531f0ae1a1be4c3e577a151a"
    },
    {
     "id": "performance",
@@ -1380,7 +1380,7 @@
      "name": "Performance",
      "version": "phase-55"
     },
-    "indexSha256": "68c87e4af155c9a8af40981a25bb3e1f6c3be16509f1e6be5a4a4455b7ad462c"
+    "indexSha256": "ee2d2465564b5331245a7b5ae67c07282e7d278dd5a5320587575cf06f88b7b8"
    },
    {
     "id": "query-builder",
@@ -1400,7 +1400,7 @@
      "name": "QUERY BUILDER",
      "version": 1
     },
-    "indexSha256": "fa2fe0ea1dbda1ef21124f8cc31ce1cf5563613c7fabdb3443f0639fc4cada72"
+    "indexSha256": "8c93339c92ec6bfefcceea8e036621f6eed7721e34a1bb030a8719d2fb3e0c00"
    },
    {
     "id": "quran",
@@ -1441,7 +1441,7 @@
      "name": "Regression Testing",
      "version": "phase-64"
     },
-    "indexSha256": "cb6710b87d58f2b271d3fe3e4c29699997a2caf309d316679fcadf2deba08f3f"
+    "indexSha256": "dec556402cdc77960090591a6cdf86de3f39b63f45ec259e2cd82e58f7a733ed"
    },
    {
     "id": "research-workspace",
@@ -1461,7 +1461,7 @@
      "name": "RESEARCH WORKSPACE",
      "version": 1
     },
-    "indexSha256": "8df385885dd2aa175c565ccc05f4ce9d957b37a03a2a2a3e5639997ae1ec2dd5"
+    "indexSha256": "10f11cfa2c3b8b99331f34d680c5154bc7c9ae1edaa712d4a9b9d8e4bdbdd872"
    },
    {
     "id": "rich-roots",
@@ -1502,7 +1502,7 @@
      "name": "ROOT COMPLETENESS",
      "version": 1
     },
-    "indexSha256": "df0c6131338e1251787431d177a608dc70af08f155f616f6bdbe90decfed3f19"
+    "indexSha256": "e46b6e963ace4e9b50bdb8cd06bba54ef3e1a578353995fd527110f733dfc7fb"
    },
    {
     "id": "root-finder",
@@ -1522,7 +1522,7 @@
      "name": "ROOT FINDER",
      "version": 1
     },
-    "indexSha256": "b0414c1406e58dece53765e6f7942e6c0e458b8d510f436abbda70872be02f7a"
+    "indexSha256": "1d4d5c20b85429e1bea9e537d3af24c867a8b7795ffd80e38a632101c577b2e8"
    },
    {
     "id": "roots",
@@ -1573,7 +1573,7 @@
      "name": "RTL System",
      "version": 1
     },
-    "indexSha256": "75f5284460984954014da0108bcdf51cf5dbf8cacb6f8acac3cb9349c3b86d7f"
+    "indexSha256": "3486b2c18d2d28b509fa08e34d90848a5b668589f39cb663428c4c0fc6178fb7"
    },
    {
     "id": "scalability",
@@ -1593,7 +1593,7 @@
      "name": "Scalability",
      "version": "phase-56"
     },
-    "indexSha256": "2892c52a96e3b6f0a805fc13c7ed77566b095207a2a5f902b0deeafd1d0c23ed"
+    "indexSha256": "3edac641f67a3425f8a70073da09cb4b9bde713627acdc62e36bd14e7e442c31"
    },
    {
     "id": "security",
@@ -1613,7 +1613,7 @@
      "name": "Security",
      "version": "phase-57"
     },
-    "indexSha256": "351d22bc35d4a57a58b257780de7247d86f762438af8fdcc25e9f936807c0094"
+    "indexSha256": "33c03a4f6d2466a0d33597b9e645a7fda9e5b75ece9207369f348f73b3bbc47c"
    },
    {
     "id": "semantic",
@@ -1634,7 +1634,7 @@
      "name": "SEMANTIC SYSTEM",
      "version": 1
     },
-    "indexSha256": "fd160fec7677047377eb8c7d3d37a8b646c8dec044edbd94ddf7d09b3036f1ac"
+    "indexSha256": "4390d193366edd68aa499180ad75f6c32fccfbb35b5a45f5385dc86678925737"
    },
    {
     "id": "sentence-analyzer",
@@ -1654,7 +1654,7 @@
      "name": "SENTENCE ANALYZER",
      "version": 1
     },
-    "indexSha256": "fc6ec50280750673392b50d596c671ff6e2cee2a6ef776d6e9e8fe84be84e3e5"
+    "indexSha256": "58b924eb96f949f13e07045f881b800c09c61368e9e8b59bd8c0014e67cfee97"
    },
    {
     "id": "syntax",
@@ -1674,7 +1674,7 @@
      "name": "SYNTAX / NAHW",
      "version": 1
     },
-    "indexSha256": "0b8085924528333a37f9fb924ab2cc65b8d539eed131632033578538444117d5"
+    "indexSha256": "be10f46e602ab201b6394539c48df158c9aa210b4d6f967307e0b13504250564"
    },
    {
     "id": "system-test",
@@ -1694,7 +1694,7 @@
      "name": "Full System Test",
      "version": "phase-65"
     },
-    "indexSha256": "5a9f1bb429408e0a9b1521ba4e237b2c1190d2327361f8ba367028d1d64c28d4"
+    "indexSha256": "cf80e3b635419d67a3fae20ac5415a9becd0b289bed8873c4b0786c776c49324"
    },
    {
     "id": "ux-ui",
@@ -1714,7 +1714,7 @@
      "name": "UX/UI",
      "version": 1
     },
-    "indexSha256": "f8a0a1b6ac5a9b872a0a8a183b55ee039ac77b4ac3332593d292c87d29404d07"
+    "indexSha256": "d0bc7a12e3b99042e33f1ac785e677db63a5682657cc46e8d740e76b00adf02e"
    },
    {
     "id": "verification",
@@ -1734,13 +1734,13 @@
      "name": "QUR'AN / HADITH VERIFICATION",
      "version": 1
     },
-    "indexSha256": "07e8bbb7be2fc832955659db8f83e7ea327ecd9e8bdcad6d85235be5351bf2eb"
+    "indexSha256": "d66b7b450d4d33aaded7842d5a05721d2757670d936f079c119d2d118920268e"
    },
    {
     "id": "versioned-data",
     "category": "other",
     "files": 1,
-    "bytes": 307155,
+    "bytes": 307326,
     "endpoint": "/data/versioned-data/index.json",
     "filePattern": [
      "/data/versioned-data/index.json"
@@ -1754,7 +1754,7 @@
      "name": "VERSIONED DATA",
      "version": 1
     },
-    "indexSha256": "1082a0126de740ecfe75c2854bed9c647d40a24520504cdcdf314459af6d47f8"
+    "indexSha256": "60584840ce066d965db210ed4661d95f2c8c440c5a689388c63bd1bcc9cc1d4d"
    },
    {
     "id": "weights",
@@ -1798,7 +1798,7 @@
      "name": "WORD FINDER",
      "version": 1
     },
-    "indexSha256": "0d60c47eced2029a4ea6adf80b34f42f7b4cc2d7650a05c70a02033de3d846ba"
+    "indexSha256": "a36ea7ef0c71be5e14ab36537620e0ce3a9f58a86287205fcee8ccd4af7561b6"
    },
    {
     "id": "word-index",
@@ -1867,7 +1867,7 @@
      "name": "ZERO RESULT ENGINE",
      "version": 1
     },
-    "indexSha256": "2c6d59d1ddce3159b17a33c1b5249958d48944f7cc7a97c3e42b8540d8b07f45"
+    "indexSha256": "3f9a63c824988c5ea13b1c2b2f1a82a9d80bcaecaba865d45404acafcc2a187f"
    }
   ],
   "examples": [

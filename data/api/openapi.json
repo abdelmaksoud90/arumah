@@ -14,7 +14,7 @@
   "/data/academic-export/index.json": {
    "get": {
     "operationId": "get_academic_export",
-    "summary": "Static JSON layer academic-export (1 files, 13216 bytes)",
+    "summary": "Static JSON layer academic-export (1 files, 13538 bytes)",
     "parameters": [],
     "responses": {
      "200": {
@@ -58,7 +58,7 @@
   "/data/admin-center/index.json": {
    "get": {
     "operationId": "get_admin_center",
-    "summary": "Static JSON layer admin-center (1 files, 8512 bytes)",
+    "summary": "Static JSON layer admin-center (1 files, 8513 bytes)",
     "parameters": [],
     "responses": {
      "200": {
@@ -112,7 +112,7 @@
   "/data/adversarial/index.json": {
    "get": {
     "operationId": "get_adversarial",
-    "summary": "Static JSON layer adversarial (1 files, 51831 bytes)",
+    "summary": "Static JSON layer adversarial (1 files, 52006 bytes)",
     "parameters": [],
     "responses": {
      "200": {
@@ -156,7 +156,7 @@
   "/data/analyzer-coverage.json": {
    "get": {
     "operationId": "get_analyzer_coverage",
-    "summary": "Static JSON layer analyzer-coverage (1 files, 28038 bytes)",
+    "summary": "Static JSON layer analyzer-coverage (1 files, 28039 bytes)",
     "parameters": [],
     "responses": {
      "200": {
@@ -200,7 +200,7 @@
   "/data/anti-hallucination/index.json": {
    "get": {
     "operationId": "get_anti_hallucination",
-    "summary": "Static JSON layer anti-hallucination (1 files, 13165 bytes)",
+    "summary": "Static JSON layer anti-hallucination (1 files, 13318 bytes)",
     "parameters": [],
     "responses": {
      "200": {
@@ -266,7 +266,7 @@
   "/data/benchmark/index.json": {
    "get": {
     "operationId": "get_benchmark",
-    "summary": "Static JSON layer benchmark (1 files, 11288 bytes)",
+    "summary": "Static JSON layer benchmark (1 files, 11286 bytes)",
     "parameters": [],
     "responses": {
      "200": {
@@ -310,7 +310,7 @@
   "/data/classical/index.json": {
    "get": {
     "operationId": "get_classical",
-    "summary": "Static JSON layer classical (1 files, 30591 bytes)",
+    "summary": "Static JSON layer classical (1 files, 44435 bytes)",
     "parameters": [],
     "responses": {
      "200": {
@@ -383,11 +383,21 @@
     }
    }
   },
-  "/data/conflict/index.json": {
+  "/data/conflict/{file}.json": {
    "get": {
     "operationId": "get_conflict",
-    "summary": "Static JSON layer conflict (1 files, 391457 bytes)",
-    "parameters": [],
+    "summary": "Static JSON layer conflict (2 files, 871926 bytes)",
+    "parameters": [
+     {
+      "name": "file",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "shard file name without .json"
+     }
+    ],
     "responses": {
      "200": {
       "description": "JSON document",
@@ -440,7 +450,7 @@
   "/data/dashboard/index.json": {
    "get": {
     "operationId": "get_dashboard",
-    "summary": "Static JSON layer dashboard (1 files, 11463 bytes)",
+    "summary": "Static JSON layer dashboard (1 files, 11464 bytes)",
     "parameters": [],
     "responses": {
      "200": {
@@ -646,7 +656,7 @@
   "/data/dictionary/{file}.json": {
    "get": {
     "operationId": "get_dictionary",
-    "summary": "Static JSON layer dictionary (29 files, 41336313 bytes)",
+    "summary": "Static JSON layer dictionary (29 files, 41716533 bytes)",
     "parameters": [
      {
       "name": "file",
@@ -764,7 +774,7 @@
   "/data/final-ai/index.json": {
    "get": {
     "operationId": "get_final_ai",
-    "summary": "Static JSON layer final-ai (1 files, 26327 bytes)",
+    "summary": "Static JSON layer final-ai (1 files, 26421 bytes)",
     "parameters": [],
     "responses": {
      "200": {
@@ -786,7 +796,7 @@
   "/data/final-benchmark/index.json": {
    "get": {
     "operationId": "get_final_benchmark",
-    "summary": "Static JSON layer final-benchmark (1 files, 20581 bytes)",
+    "summary": "Static JSON layer final-benchmark (1 files, 20578 bytes)",
     "parameters": [],
     "responses": {
      "200": {
@@ -852,7 +862,7 @@
   "/data/final-gap-analysis/index.json": {
    "get": {
     "operationId": "get_final_gap_analysis",
-    "summary": "Static JSON layer final-gap-analysis (1 files, 23227 bytes)",
+    "summary": "Static JSON layer final-gap-analysis (1 files, 23257 bytes)",
     "parameters": [],
     "responses": {
      "200": {
@@ -874,7 +884,7 @@
   "/data/final-gate/index.json": {
    "get": {
     "operationId": "get_final_gate",
-    "summary": "Static JSON layer final-gate (1 files, 15794 bytes)",
+    "summary": "Static JSON layer final-gate (1 files, 15816 bytes)",
     "parameters": [],
     "responses": {
      "200": {
@@ -984,7 +994,7 @@
   "/data/final-scientific/index.json": {
    "get": {
     "operationId": "get_final_scientific",
-    "summary": "Static JSON layer final-scientific (1 files, 9874 bytes)",
+    "summary": "Static JSON layer final-scientific (1 files, 9910 bytes)",
     "parameters": [],
     "responses": {
      "200": {
@@ -1416,7 +1426,7 @@
   "/data/missing-data/index.json": {
    "get": {
     "operationId": "get_missing_data",
-    "summary": "Static JSON layer missing-data (1 files, 22132 bytes)",
+    "summary": "Static JSON layer missing-data (1 files, 22130 bytes)",
     "parameters": [],
     "responses": {
      "200": {
@@ -1952,7 +1962,7 @@
   "/data/versioned-data/index.json": {
    "get": {
     "operationId": "get_versioned_data",
-    "summary": "Static JSON layer versioned-data (1 files, 307155 bytes)",
+    "summary": "Static JSON layer versioned-data (1 files, 307326 bytes)",
     "parameters": [],
     "responses": {
      "200": {

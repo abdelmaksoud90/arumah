@@ -3,7 +3,7 @@
   "phase": 36,
   "name": "AI ANTI-HALLUCINATION",
   "schemaVersion": 1,
-  "builtAt": "2026-12-17T05:48:40.407Z",
+  "builtAt": "2026-12-17T07:46:08.761Z",
   "declaration": "منع هلوسة حتمي بلا نموذج توليدي: ممنوع اختراع جذر أو معنى أو مصدر أو استشهاد أو آية أو حديث أو صفحة أو تكرار؛ عند غياب البيانات UNKNOWN / INSUFFICIENT EVIDENCE — «لا توجد بيانات موثقة كافية.» لا دليل مسجل.",
   "method": "تحقق من ادعاء منظم ضد طبقات مسجلة فقط (جذور/معانٍ/فهرس كلمات/مصحف حرفي/أوزان/كتب تسعة) + حارس إجابة مساعد يحجب غير المستوفي + تدقيق استشهادات على أسطح المساعد والتصدير والواجهة.",
   "unknownLabel": "UNKNOWN / INSUFFICIENT EVIDENCE — لا توجد بيانات موثقة كافية. لا دليل مسجل",
@@ -41,7 +41,7 @@
    {
     "id": "page",
     "label": "صفحة",
-    "rule": "الطبعة والمجلد والصفحة غير مسجلة للكتب التسعة"
+    "rule": "المجلد والصفحة غير مسجلين لأي كتاب، وطبعة Lane وحدها مثبتة"
    },
    {
     "id": "frequency",
@@ -370,7 +370,7 @@
     "id": "SRC-DICT-ENGLISH",
     "title": "المعجم العربي الإنجليزي",
     "fullTitle": "المعجم العربي الإنجليزي",
-    "edition": null,
+    "edition": "Arabic-English Lexicon, London 1863-93, 8 parts (Lane-Poole completed VI-VIII); digital text Tufts/Perseus CC BY-SA 3.0 US via Hawramani",
     "volume": null,
     "page": null
    }
@@ -427,7 +427,7 @@
    },
    {
     "path": "data/patterns.json",
-    "sha256": "1b800428d2cc6d0e8f6e4f2d8734a97eba629a6402df96bc472b465a5d91d27a"
+    "sha256": "70de8b7f9cb441f916c321092db815dd3996b7b7531f0ae1a1be4c3e577a151a"
    },
    {
     "path": "data/quran.json",
@@ -439,11 +439,11 @@
    },
    {
     "path": "data/grounded-assistant/index.json",
-    "sha256": "0593bebd0643ded700a3ecc57fc415a79b4a0453f9551bffdce4330fe5b99a8d"
+    "sha256": "66604e7fd1831488e6ca4e69caa9f3469cb8153c70cbd62fe91976e7226fe200"
    },
    {
     "path": "data/academic-export/index.json",
-    "sha256": "10c49afad09d9d0f96d0688815643e7bdf37ce83db8f34e4b9a08107b7c9635a"
+    "sha256": "7d0c45ff65f7d64e90de4d063feb4d8c8cd6de95e7ab7146b0857d71f0ccbc3f"
    },
    {
     "path": "data/evidence/index.json",

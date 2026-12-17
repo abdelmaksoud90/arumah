@@ -3,7 +3,7 @@
   "phase": 62,
   "name": "Adversarial Testing",
   "schemaVersion": 1,
-  "builtAt": "2026-12-17T05:55:06.945Z",
+  "builtAt": "2026-12-17T07:51:40.007Z",
   "declaration": "سجل اختبارات عدائية مقيس من البيانات والكود المسجلين فقط: كل حالة مدخل هجوم وسلوك صادق متوقع ونتيجة مقيسة يعاد حسابها من فهرس الكلمات وسجل الجذور ومرشحات التشكيل والتعارضات والاستيراد ومنع الاختراع وحارسي الروابط وCSV المستخرجين من الكود المشحون؛ لا حالة مخترعة النتيجة، والفشل لو ظهر يبقى معلنًا لا يُجمَّل.",
   "publishState": {
    "liveVersion": "published-current",
@@ -31,7 +31,7 @@
    "cases": 118,
    "passed": 118,
    "failed": 0,
-   "homepageBytes": 1837079,
+   "homepageBytes": 1837726,
    "navButtons": 62,
    "views": 53,
    "fetchedOnHomepage": false,
@@ -411,7 +411,7 @@
     "category": "conflicting-sources",
     "input": "ب-ب-ر (اختلاف تعريف ظاهري يحتاج مراجعة)",
     "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
-    "measured": "تاج العروس × لسان العرب؛ resolution=null؛ الحالة disputed",
+    "measured": "تاج العروس × لسان العرب؛ resolution=\"resolved-truncation\"؛ الحالة resolved-truncation",
     "pass": true,
     "source": "data/conflict/index.json"
    },
@@ -420,7 +420,7 @@
     "category": "conflicting-sources",
     "input": "ب-ذ-ل (اختلاف تعريف ظاهري يحتاج مراجعة)",
     "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
-    "measured": "تاج العروس × لسان العرب؛ resolution=null؛ الحالة disputed",
+    "measured": "تاج العروس × لسان العرب؛ resolution=\"resolved-truncation\"؛ الحالة resolved-truncation",
     "pass": true,
     "source": "data/conflict/index.json"
    },
@@ -429,7 +429,7 @@
     "category": "conflicting-sources",
     "input": "ب-ر-ض (اختلاف تعريف ظاهري يحتاج مراجعة)",
     "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
-    "measured": "تاج العروس × لسان العرب؛ resolution=null؛ الحالة disputed",
+    "measured": "تاج العروس × لسان العرب؛ resolution=\"resolved-truncation\"؛ الحالة resolved-truncation",
     "pass": true,
     "source": "data/conflict/index.json"
    },
@@ -465,7 +465,7 @@
     "category": "conflicting-sources",
     "input": "ب-غ-و (خلاف صيغة مرتبطة (حرف ضعيف أخير))",
     "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
-    "measured": "المدوّنة القرآنية (divinediscourses.org) — تحليل صرفي وإحصاء جذور × المعاجم الحاكمة: المفردات، تاج العروس، المحكم، الصحاح، أساس البلاغة؛ resolution=null؛ الحالة disputed",
+    "measured": "المدوّنة القرآنية (divinediscourses.org) — تحليل صرفي وإحصاء جذور × المعاجم الحاكمة: المفردات، تاج العروس، المحكم، الصحاح، أساس البلاغة؛ resolution=null؛ الحالة documented-dispute",
     "pass": true,
     "source": "data/conflict/index.json"
    },
@@ -474,7 +474,7 @@
     "category": "conflicting-sources",
     "input": "ب-ك-و (خلاف صيغة مرتبطة (حرف ضعيف أخير))",
     "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
-    "measured": "المدوّنة القرآنية (divinediscourses.org) — تحليل صرفي وإحصاء جذور × المعاجم الحاكمة: المفردات، تاج العروس، المحكم، الصحاح، أساس البلاغة، القاموس المحيط؛ resolution=null؛ الحالة disputed",
+    "measured": "المدوّنة القرآنية (divinediscourses.org) — تحليل صرفي وإحصاء جذور × المعاجم الحاكمة: المفردات، تاج العروس، المحكم، الصحاح، أساس البلاغة، القاموس المحيط؛ resolution=null؛ الحالة documented-dispute",
     "pass": true,
     "source": "data/conflict/index.json"
    },
@@ -483,7 +483,7 @@
     "category": "conflicting-sources",
     "input": "ث-ب-و (خلاف صيغة مرتبطة (حرف ضعيف أخير))",
     "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
-    "measured": "المدوّنة القرآنية (divinediscourses.org) — تحليل صرفي وإحصاء جذور × المعاجم الحاكمة: تاج العروس، المحكم، أساس البلاغة؛ resolution=null؛ الحالة disputed",
+    "measured": "المدوّنة القرآنية (divinediscourses.org) — تحليل صرفي وإحصاء جذور × المعاجم الحاكمة: تاج العروس، المحكم، أساس البلاغة؛ resolution=null؛ الحالة documented-dispute",
     "pass": true,
     "source": "data/conflict/index.json"
    },
@@ -492,7 +492,7 @@
     "category": "conflicting-sources",
     "input": "ح-ص-ص (اختلاف نسبة موثق)",
     "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
-    "measured": "المدوّنة القرآنية (divinediscourses.org) — تحليل صرفي وإحصاء جذور × المعاجم الحاكمة: تاج العروس، لسان العرب، الصحاح، أساس البلاغة؛ resolution=null؛ الحالة disputed",
+    "measured": "المدوّنة القرآنية (divinediscourses.org) — تحليل صرفي وإحصاء جذور × المعاجم الحاكمة: تاج العروس، لسان العرب، الصحاح، أساس البلاغة؛ resolution=null؛ الحالة documented-dispute",
     "pass": true,
     "source": "data/conflict/index.json"
    },
@@ -501,7 +501,7 @@
     "category": "conflicting-sources",
     "input": "ذ-ب-ب (اختلاف نسبة موثق)",
     "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
-    "measured": "المدوّنة القرآنية (divinediscourses.org) — تحليل صرفي وإحصاء جذور × المعاجم الحاكمة: تاج العروس، لسان العرب، المحكم، الصحاح، أساس البلاغة؛ resolution=null؛ الحالة disputed",
+    "measured": "المدوّنة القرآنية (divinediscourses.org) — تحليل صرفي وإحصاء جذور × المعاجم الحاكمة: تاج العروس، لسان العرب، المحكم، الصحاح، أساس البلاغة؛ resolution=null؛ الحالة documented-dispute",
     "pass": true,
     "source": "data/conflict/index.json"
    },
@@ -510,7 +510,7 @@
     "category": "conflicting-sources",
     "input": "ر-ف-ف (اختلاف نسبة موثق)",
     "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
-    "measured": "المدوّنة القرآنية (divinediscourses.org) — تحليل صرفي وإحصاء جذور × المعاجم الحاكمة: تاج العروس، لسان العرب، المحكم، الصحاح، أساس البلاغة؛ resolution=null؛ الحالة disputed",
+    "measured": "المدوّنة القرآنية (divinediscourses.org) — تحليل صرفي وإحصاء جذور × المعاجم الحاكمة: تاج العروس، لسان العرب، المحكم، الصحاح، أساس البلاغة؛ resolution=null؛ الحالة documented-dispute",
     "pass": true,
     "source": "data/conflict/index.json"
    },
@@ -518,8 +518,8 @@
     "id": "conflicting-sources:summary",
     "category": "conflicting-sources",
     "input": "234 تعارضًا مسجلًا",
-    "expected": "حسم آلي للأضداد فقط بدليل قاطع بإثبات المعنيين",
-    "measured": "resolved=30 unresolved=204",
+    "expected": "الكل فُحص: 190 محسومًا بدليل و44 خلافًا موثقًا بطرفيه بلا ترجيح",
+    "measured": "resolved=190 unresolved=44",
     "pass": true,
     "source": "data/conflict/index.json"
    },

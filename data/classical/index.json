@@ -3,7 +3,7 @@
   "phase": 21,
   "name": "CLASSICAL TEXTS",
   "schemaVersion": 1,
-  "builtAt": "2026-12-17T05:47:41.353Z",
+  "builtAt": "2026-12-17T07:22:52.260Z",
   "method": "classical-registry-v1: سجل فئات فوق ما على القرص فقط، مبني من سجل مدونات Phase 20 وفهرس معاجم Phase 17 وفهرس أدلة Phase 19 وجرد مقيس لملفات data/raw؛ لا جلب شبكي ولا نص مخترع ولا إعادة تسمية مقتطف نصًا كاملًا",
   "categories": [
    {
@@ -68,6 +68,23 @@
       "entries": 36,
       "roots": 36,
       "edition": null,
+      "printEdition": null,
+      "printEditionStatus": "not-stated-by-digital-source",
+      "digitalSource": {
+       "proven": true,
+       "site": "The Arabic Lexicon — arabiclexicon.hawramani.com (Ikram Hawramani, since 2015)",
+       "hawramaniBook": 33,
+       "rawEntries": 1608,
+       "entryUrlPattern": "http://arabiclexicon.hawramani.com/<root>/?book=33",
+       "dataset": "MohamedRashad/arabic-roots (HuggingFace, GPL-3.0, train-00000-of-00001.parquet, 56,606 rows; every row carries its Hawramani entry URL)",
+       "evidence": [
+        "https://arabiclexicon.hawramani.com/",
+        "https://huggingface.co/datasets/MohamedRashad/arabic-roots/tree/main",
+        "data/raw/arabic-roots.json (url field, all 56,606 rows Hawramani)"
+       ],
+       "checkedAt": "2026-12-17"
+      },
+      "editionNote": "المصدر الرقمي مثبت بسلسلة كاملة (رابط مدخل Hawramani لكل سجل ← مجموعة HuggingFace)، لكن Hawramani لا يعلن طبعة مطبوعة ولا محققًا ولا ناشرًا لهذا الكتاب — صفحة الموقع تصف الكتاب ومؤلفه فقط، وتقول في لسان العرب صراحة إن المطبوع 15 أو 18 مجلدًا «depending on the edition». لذلك لا تُلصق طبعة مشهورة بنص لا يعلنها: المحقق والناشر والمكان والسنة والمجلدات null صريحة، والصفحة غير متاحة لأن النص الرقمي بلا خريطة صفحات (حقوله root/definition/book_name/url فقط).",
       "volume": null,
       "page": null,
       "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
@@ -84,6 +101,23 @@
       "entries": 8888,
       "roots": 8888,
       "edition": null,
+      "printEdition": null,
+      "printEditionStatus": "not-stated-by-digital-source",
+      "digitalSource": {
+       "proven": true,
+       "site": "The Arabic Lexicon — arabiclexicon.hawramani.com (Ikram Hawramani, since 2015)",
+       "hawramaniBook": 27,
+       "rawEntries": 11835,
+       "entryUrlPattern": "http://arabiclexicon.hawramani.com/<root>/?book=27",
+       "dataset": "MohamedRashad/arabic-roots (HuggingFace, GPL-3.0, train-00000-of-00001.parquet, 56,606 rows; every row carries its Hawramani entry URL)",
+       "evidence": [
+        "https://arabiclexicon.hawramani.com/",
+        "https://huggingface.co/datasets/MohamedRashad/arabic-roots/tree/main",
+        "data/raw/arabic-roots.json (url field, all 56,606 rows Hawramani)"
+       ],
+       "checkedAt": "2026-12-17"
+      },
+      "editionNote": "المصدر الرقمي مثبت بسلسلة كاملة (رابط مدخل Hawramani لكل سجل ← مجموعة HuggingFace)، لكن Hawramani لا يعلن طبعة مطبوعة ولا محققًا ولا ناشرًا لهذا الكتاب — صفحة الموقع تصف الكتاب ومؤلفه فقط، وتقول في لسان العرب صراحة إن المطبوع 15 أو 18 مجلدًا «depending on the edition». لذلك لا تُلصق طبعة مشهورة بنص لا يعلنها: المحقق والناشر والمكان والسنة والمجلدات null صريحة، والصفحة غير متاحة لأن النص الرقمي بلا خريطة صفحات (حقوله root/definition/book_name/url فقط).",
       "volume": null,
       "page": null,
       "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
@@ -100,6 +134,23 @@
       "entries": 8775,
       "roots": 8775,
       "edition": null,
+      "printEdition": null,
+      "printEditionStatus": "not-stated-by-digital-source",
+      "digitalSource": {
+       "proven": true,
+       "site": "The Arabic Lexicon — arabiclexicon.hawramani.com (Ikram Hawramani, since 2015)",
+       "hawramaniBook": 3,
+       "rawEntries": 9245,
+       "entryUrlPattern": "http://arabiclexicon.hawramani.com/<root>/?book=3",
+       "dataset": "MohamedRashad/arabic-roots (HuggingFace, GPL-3.0, train-00000-of-00001.parquet, 56,606 rows; every row carries its Hawramani entry URL)",
+       "evidence": [
+        "https://arabiclexicon.hawramani.com/",
+        "https://huggingface.co/datasets/MohamedRashad/arabic-roots/tree/main",
+        "data/raw/arabic-roots.json (url field, all 56,606 rows Hawramani)"
+       ],
+       "checkedAt": "2026-12-17"
+      },
+      "editionNote": "المصدر الرقمي مثبت بسلسلة كاملة (رابط مدخل Hawramani لكل سجل ← مجموعة HuggingFace)، لكن Hawramani لا يعلن طبعة مطبوعة ولا محققًا ولا ناشرًا لهذا الكتاب — صفحة الموقع تصف الكتاب ومؤلفه فقط، وتقول في لسان العرب صراحة إن المطبوع 15 أو 18 مجلدًا «depending on the edition». لذلك لا تُلصق طبعة مشهورة بنص لا يعلنها: المحقق والناشر والمكان والسنة والمجلدات null صريحة، والصفحة غير متاحة لأن النص الرقمي بلا خريطة صفحات (حقوله root/definition/book_name/url فقط).",
       "volume": null,
       "page": null,
       "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
@@ -116,6 +167,23 @@
       "entries": 5484,
       "roots": 5484,
       "edition": null,
+      "printEdition": null,
+      "printEditionStatus": "not-stated-by-digital-source",
+      "digitalSource": {
+       "proven": true,
+       "site": "The Arabic Lexicon — arabiclexicon.hawramani.com (Ikram Hawramani, since 2015)",
+       "hawramaniBook": 10,
+       "rawEntries": 6588,
+       "entryUrlPattern": "http://arabiclexicon.hawramani.com/<root>/?book=10",
+       "dataset": "MohamedRashad/arabic-roots (HuggingFace, GPL-3.0, train-00000-of-00001.parquet, 56,606 rows; every row carries its Hawramani entry URL)",
+       "evidence": [
+        "https://arabiclexicon.hawramani.com/",
+        "https://huggingface.co/datasets/MohamedRashad/arabic-roots/tree/main",
+        "data/raw/arabic-roots.json (url field, all 56,606 rows Hawramani)"
+       ],
+       "checkedAt": "2026-12-17"
+      },
+      "editionNote": "المصدر الرقمي مثبت بسلسلة كاملة (رابط مدخل Hawramani لكل سجل ← مجموعة HuggingFace)، لكن Hawramani لا يعلن طبعة مطبوعة ولا محققًا ولا ناشرًا لهذا الكتاب — صفحة الموقع تصف الكتاب ومؤلفه فقط، وتقول في لسان العرب صراحة إن المطبوع 15 أو 18 مجلدًا «depending on the edition». لذلك لا تُلصق طبعة مشهورة بنص لا يعلنها: المحقق والناشر والمكان والسنة والمجلدات null صريحة، والصفحة غير متاحة لأن النص الرقمي بلا خريطة صفحات (حقوله root/definition/book_name/url فقط).",
       "volume": null,
       "page": null,
       "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
@@ -132,6 +200,23 @@
       "entries": 4323,
       "roots": 4323,
       "edition": null,
+      "printEdition": null,
+      "printEditionStatus": "not-stated-by-digital-source",
+      "digitalSource": {
+       "proven": true,
+       "site": "The Arabic Lexicon — arabiclexicon.hawramani.com (Ikram Hawramani, since 2015)",
+       "hawramaniBook": 8,
+       "rawEntries": 5600,
+       "entryUrlPattern": "http://arabiclexicon.hawramani.com/<root>/?book=8",
+       "dataset": "MohamedRashad/arabic-roots (HuggingFace, GPL-3.0, train-00000-of-00001.parquet, 56,606 rows; every row carries its Hawramani entry URL)",
+       "evidence": [
+        "https://arabiclexicon.hawramani.com/",
+        "https://huggingface.co/datasets/MohamedRashad/arabic-roots/tree/main",
+        "data/raw/arabic-roots.json (url field, all 56,606 rows Hawramani)"
+       ],
+       "checkedAt": "2026-12-17"
+      },
+      "editionNote": "المصدر الرقمي مثبت بسلسلة كاملة (رابط مدخل Hawramani لكل سجل ← مجموعة HuggingFace)، لكن Hawramani لا يعلن طبعة مطبوعة ولا محققًا ولا ناشرًا لهذا الكتاب — صفحة الموقع تصف الكتاب ومؤلفه فقط، وتقول في لسان العرب صراحة إن المطبوع 15 أو 18 مجلدًا «depending on the edition». لذلك لا تُلصق طبعة مشهورة بنص لا يعلنها: المحقق والناشر والمكان والسنة والمجلدات null صريحة، والصفحة غير متاحة لأن النص الرقمي بلا خريطة صفحات (حقوله root/definition/book_name/url فقط).",
       "volume": null,
       "page": null,
       "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
@@ -148,6 +233,23 @@
       "entries": 679,
       "roots": 679,
       "edition": null,
+      "printEdition": null,
+      "printEditionStatus": "not-stated-by-digital-source",
+      "digitalSource": {
+       "proven": true,
+       "site": "The Arabic Lexicon — arabiclexicon.hawramani.com (Ikram Hawramani, since 2015)",
+       "hawramaniBook": 11,
+       "rawEntries": 3729,
+       "entryUrlPattern": "http://arabiclexicon.hawramani.com/<root>/?book=11",
+       "dataset": "MohamedRashad/arabic-roots (HuggingFace, GPL-3.0, train-00000-of-00001.parquet, 56,606 rows; every row carries its Hawramani entry URL)",
+       "evidence": [
+        "https://arabiclexicon.hawramani.com/",
+        "https://huggingface.co/datasets/MohamedRashad/arabic-roots/tree/main",
+        "data/raw/arabic-roots.json (url field, all 56,606 rows Hawramani)"
+       ],
+       "checkedAt": "2026-12-17"
+      },
+      "editionNote": "المصدر الرقمي مثبت بسلسلة كاملة (رابط مدخل Hawramani لكل سجل ← مجموعة HuggingFace)، لكن Hawramani لا يعلن طبعة مطبوعة ولا محققًا ولا ناشرًا لهذا الكتاب — صفحة الموقع تصف الكتاب ومؤلفه فقط، وتقول في لسان العرب صراحة إن المطبوع 15 أو 18 مجلدًا «depending on the edition». لذلك لا تُلصق طبعة مشهورة بنص لا يعلنها: المحقق والناشر والمكان والسنة والمجلدات null صريحة، والصفحة غير متاحة لأن النص الرقمي بلا خريطة صفحات (حقوله root/definition/book_name/url فقط).",
       "volume": null,
       "page": null,
       "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
@@ -164,6 +266,23 @@
       "entries": 1662,
       "roots": 1662,
       "edition": null,
+      "printEdition": null,
+      "printEditionStatus": "not-stated-by-digital-source",
+      "digitalSource": {
+       "proven": true,
+       "site": "The Arabic Lexicon — arabiclexicon.hawramani.com (Ikram Hawramani, since 2015)",
+       "hawramaniBook": 21,
+       "rawEntries": 10325,
+       "entryUrlPattern": "http://arabiclexicon.hawramani.com/<root>/?book=21",
+       "dataset": "MohamedRashad/arabic-roots (HuggingFace, GPL-3.0, train-00000-of-00001.parquet, 56,606 rows; every row carries its Hawramani entry URL)",
+       "evidence": [
+        "https://arabiclexicon.hawramani.com/",
+        "https://huggingface.co/datasets/MohamedRashad/arabic-roots/tree/main",
+        "data/raw/arabic-roots.json (url field, all 56,606 rows Hawramani)"
+       ],
+       "checkedAt": "2026-12-17"
+      },
+      "editionNote": "المصدر الرقمي مثبت بسلسلة كاملة (رابط مدخل Hawramani لكل سجل ← مجموعة HuggingFace)، لكن Hawramani لا يعلن طبعة مطبوعة ولا محققًا ولا ناشرًا لهذا الكتاب — صفحة الموقع تصف الكتاب ومؤلفه فقط، وتقول في لسان العرب صراحة إن المطبوع 15 أو 18 مجلدًا «depending on the edition». لذلك لا تُلصق طبعة مشهورة بنص لا يعلنها: المحقق والناشر والمكان والسنة والمجلدات null صريحة، والصفحة غير متاحة لأن النص الرقمي بلا خريطة صفحات (حقوله root/definition/book_name/url فقط).",
       "volume": null,
       "page": null,
       "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
@@ -180,6 +299,23 @@
       "entries": 960,
       "roots": 960,
       "edition": null,
+      "printEdition": null,
+      "printEditionStatus": "not-stated-by-digital-source",
+      "digitalSource": {
+       "proven": true,
+       "site": "The Arabic Lexicon — arabiclexicon.hawramani.com (Ikram Hawramani, since 2015)",
+       "hawramaniBook": 5,
+       "rawEntries": 2723,
+       "entryUrlPattern": "http://arabiclexicon.hawramani.com/<root>/?book=5",
+       "dataset": "MohamedRashad/arabic-roots (HuggingFace, GPL-3.0, train-00000-of-00001.parquet, 56,606 rows; every row carries its Hawramani entry URL)",
+       "evidence": [
+        "https://arabiclexicon.hawramani.com/",
+        "https://huggingface.co/datasets/MohamedRashad/arabic-roots/tree/main",
+        "data/raw/arabic-roots.json (url field, all 56,606 rows Hawramani)"
+       ],
+       "checkedAt": "2026-12-17"
+      },
+      "editionNote": "المصدر الرقمي مثبت بسلسلة كاملة (رابط مدخل Hawramani لكل سجل ← مجموعة HuggingFace)، لكن Hawramani لا يعلن طبعة مطبوعة ولا محققًا ولا ناشرًا لهذا الكتاب — صفحة الموقع تصف الكتاب ومؤلفه فقط، وتقول في لسان العرب صراحة إن المطبوع 15 أو 18 مجلدًا «depending on the edition». لذلك لا تُلصق طبعة مشهورة بنص لا يعلنها: المحقق والناشر والمكان والسنة والمجلدات null صريحة، والصفحة غير متاحة لأن النص الرقمي بلا خريطة صفحات (حقوله root/definition/book_name/url فقط).",
       "volume": null,
       "page": null,
       "locationStatus": "غير مسجل — الطبعة والمجلد والصفحة غير مثبتة في سجل المصادر",
@@ -195,7 +331,24 @@
       "governingOrder": 9,
       "entries": 4077,
       "roots": 4077,
-      "edition": null,
+      "edition": "Arabic-English Lexicon, London 1863-93, 8 parts (Lane-Poole completed VI-VIII); digital text Tufts/Perseus CC BY-SA 3.0 US via Hawramani",
+      "printEdition": "Arabic-English Lexicon, London 1863-93, 8 parts (Lane-Poole completed VI-VIII); digital text Tufts/Perseus CC BY-SA 3.0 US via Hawramani",
+      "printEditionStatus": "proven",
+      "digitalSource": {
+       "proven": true,
+       "site": "The Arabic Lexicon — arabiclexicon.hawramani.com (Ikram Hawramani, since 2015)",
+       "hawramaniBook": 50,
+       "rawEntries": 4953,
+       "entryUrlPattern": "http://arabiclexicon.hawramani.com/<root>/?book=50",
+       "dataset": "MohamedRashad/arabic-roots (HuggingFace, GPL-3.0, train-00000-of-00001.parquet, 56,606 rows; every row carries its Hawramani entry URL)",
+       "evidence": [
+        "https://arabiclexicon.hawramani.com/",
+        "https://huggingface.co/datasets/MohamedRashad/arabic-roots/tree/main",
+        "data/raw/arabic-roots.json (url field, all 56,606 rows Hawramani)"
+       ],
+       "checkedAt": "2026-12-17"
+      },
+      "editionNote": "الطبعة المطبوعة مثبتة بتصريح المصدر الرقمي نفسه (Hawramani: 8 parts, London, 1863-93؛ النص الرقمي Tufts/Perseus CC BY-SA 3.0 US).",
       "volume": null,
       "page": null,
       "locationStatus": "الطبعة مثبتة بسجل المصادر؛ المجلد والصفحة لكل مقتطف غير مسجلين",
