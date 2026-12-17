@@ -2,7 +2,7 @@
    يخزّن صفحة التطبيق وملف البيانات والخطوط والأيقونات ليعمل التطبيق بدون إنترنت،
    ويعرض صفحة احتياطية عند فشل التنقّل بدون اتصال. */
 
-var STATIC_CACHE = 'arumah-static-v146';
+var STATIC_CACHE = 'arumah-static-v148';
 var FONT_CACHE = 'arumah-fonts-v1';
 /* Phase 59: حزم اختيارية بطلب المستخدم — لا تُمسح عند التفعيل */
 var PACK_CACHE = 'arumah-packs-v1';
@@ -20,20 +20,24 @@ var OFFLINE_URL = appUrl('assets/offline.html');
 
 /* ملفات تُخزَّن وقت التثبيت — كل ملف على حدة حتى لا يفشل التثبيت كله
    إن تعذّر الوصول لملف واحد (مثل data/roots.json في بعض بيئات النشر) */
+/* Fix18-3: الأساسيات فقط تحجب التثبيت؛ الباقي يُخزَّن في الخلفية بعد التفعيل
+   (نفس الملفات في النهاية، وruntime cache يكمّل أي نقص) */
 var PRECACHE_URLS = [
   appUrl('index.html'),
   appUrl('data/roots.json'),
-  appUrl('data/word-index.json'),
-  appUrl('data/analyzer-lemmas.json'),
   appUrl('data/meanings/index.json'),
   appUrl('data/weights.json'),
-  appUrl('data/offline/index.json'),
   appUrl('assets/manifest.json'),
   appUrl('assets/icon-192.png'),
   appUrl('assets/icon-512.png'),
   appUrl('assets/icon-maskable-512.png'),
   appUrl('assets/apple-touch-icon.png'),
   OFFLINE_URL
+];
+var PRECACHE_EXTRA_URLS = [
+  appUrl('data/word-index.json'),
+  appUrl('data/analyzer-lemmas.json'),
+  appUrl('data/offline/index.json')
 ];
 
 self.addEventListener('install', function (event) {
@@ -46,6 +50,13 @@ self.addEventListener('install', function (event) {
       );
     }).then(function () {
       return self.skipWaiting();
+    }).then(function () {
+      /* خلفية: لا تحجب التفعيل ولا أول رسم */
+      return caches.open(STATIC_CACHE).then(function (cache) {
+        return Promise.all(PRECACHE_EXTRA_URLS.map(function (url) {
+          return cache.add(url).catch(function () {});
+        }));
+      }).catch(function () {});
     })
   );
 });

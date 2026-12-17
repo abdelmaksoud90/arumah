@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="manifest" href="assets/manifest.json" />
     <!-- Phase 55: بدء جلب بيانات الجذور بالتوازي مع تحليل الصفحة (نفس الرابط الذي يجلبه التطبيق عند الإقلاع) -->
-    <link rel="preload" href="data/roots.json" as="fetch" />
+    <link rel="preload" href="data/roots.json" as="fetch" crossorigin="anonymous" fetchpriority="high" />
     <meta name="theme-color" content="#0c2b26" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#071613" media="(prefers-color-scheme: dark)" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -16,7 +16,19 @@
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <title>أرومة — قاموس جذور الكلمات العربية</title>
-    <meta name="description" content="أرومة — قاموس ومستكشف جذور الكلمات العربية" />
+    <meta name="description" content="أرومة — قاموس ومستكشف جذور الكلمات العربية: ٩٬٣٠٢ جذر بمعانيها الموثقة ومشتقاتها وصيغها في القرآن الكريم وآياتها، مع محلل صرفي وبحث بالكلمة والجملة. مجاني وبدون إعلانات، ويعمل دون اتصال." />
+    <link rel="canonical" href="https://arumah.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="أرومة" />
+    <meta property="og:title" content="أرومة — قاموس جذور الكلمات العربية" />
+    <meta property="og:description" content="أرومة — قاموس ومستكشف جذور الكلمات العربية: ٩٬٣٠٢ جذر بمعانيها الموثقة ومشتقاتها وصيغها في القرآن الكريم وآياتها، مع محلل صرفي وبحث بالكلمة والجملة. مجاني وبدون إعلانات، ويعمل دون اتصال." />
+    <meta property="og:url" content="https://arumah.vercel.app/" />
+    <meta property="og:image" content="https://arumah.vercel.app/assets/icon-512.png" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="أرومة — قاموس جذور الكلمات العربية" />
+    <meta name="twitter:description" content="أرومة — قاموس ومستكشف جذور الكلمات العربية: ٩٬٣٠٢ جذر بمعانيها الموثقة ومشتقاتها وصيغها في القرآن الكريم وآياتها، مع محلل صرفي وبحث بالكلمة والجملة. مجاني وبدون إعلانات، ويعمل دون اتصال." />
+    <meta name="twitter:image" content="https://arumah.vercel.app/assets/icon-512.png" />
     <!-- Autonomous §5: لا خطوط خارجية. مكدّس خطوط عربية محلية قوي؛
          استضافة ذاتية بملفات خط ثنائية غير متاحة عبر مسار النشر النصي الحالي (معلن في docs). -->
     <style>
@@ -46,7 +58,7 @@
         --danger-text: #9b2c2c;
         --font-sans: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Noto Kufi Arabic", "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
         --font-display: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", serif;
-        --text-xs: 12px; --text-sm: 13px; --text-base: 15px;
+        --text-xs: 13.5px; --text-sm: 14.5px; --text-base: 15px;
         --text-md: 16px; --text-lg: 17px; --text-xl: 20px;
         --text-2xl: 24px; --text-3xl: 30px;
         --leading-tight: 1.15; --leading-normal: 1.7;
@@ -95,7 +107,7 @@
       }
       .nav-group-title {
         flex: 1 1 100%; width: 100%; margin: 14px 0 2px;
-        font-size: 13px; font-weight: var(--weight-bold); color: var(--muted);
+        font-size: 14.5px; font-weight: var(--weight-bold); color: var(--muted);
         text-align: center; letter-spacing: 0;
       }
       .nav-group-title:first-child { margin-top: 4px; }
@@ -422,7 +434,7 @@
       .analyzer-fallback-btn {
         appearance: none;
         font: inherit;
-        font-size: 14px;
+        font-size: var(--text-base);
         font-weight: var(--weight-semibold);
         color: var(--brown-deep);
         background: var(--brown-soft);
@@ -518,7 +530,7 @@
         gap: 7px;
         border-radius: var(--radius-pill);
         padding: 6px 16px;
-        font-size: 14px;
+        font-size: var(--text-base);
         font-weight: var(--weight-bold);
         line-height: 1.6;
         border: 1px solid var(--line-strong);
@@ -527,9 +539,6 @@
         background: var(--success-bg);
         border-color: var(--success-line);
         color: var(--success-text);
-      }
-      @media (prefers-color-scheme: dark) {
-        .verify-badge.is-verified { background: var(--success-bg); border-color: var(--success-line); color: var(--success-text); }
       }
       .verify-badge.is-pending {
         background: var(--brown-soft);
@@ -685,7 +694,7 @@
         gap: 4px 14px;
       }
       .form-word { font-size: var(--text-xl); font-weight: var(--weight-bold); color: var(--text-strong); }
-      .form-pattern { font-size: 14px; font-weight: var(--weight-semibold); color: var(--brown); }
+      .form-pattern { font-size: var(--text-base); font-weight: var(--weight-semibold); color: var(--brown); }
       .form-type { font-size: var(--text-sm); color: var(--muted); }
       .form-meaning { flex: 1 1 100%; font-size: var(--text-base); line-height: var(--leading-relaxed); color: var(--text); }
       /* شجرة عائلة الجذر — الجذر في الأعلى وفروع مجمّعة حسب النوع، CSS فقط بلا مكتبات */
@@ -932,7 +941,7 @@
       button.pattern-chip { cursor: pointer; }
       button.pattern-chip:hover, button.pattern-chip:focus-visible { border-color: var(--brown); }
       .pattern-chip.is-plain { color: var(--muted); background: var(--bg-soft); }
-      .profile-gaps { margin: 0; font-size: 14px; line-height: var(--leading-relaxed); color: var(--muted); }
+      .profile-gaps { margin: 0; font-size: var(--text-base); line-height: var(--leading-relaxed); color: var(--muted); }
       .profile-row[hidden], .profile-gaps[hidden] { display: none; }
       /* شجرة الاشتقاق (Phase 14): مطويات كسولة، المولّدة موسومة منفصلة لا تُحسب، ألوان السمة والتفاف كامل. */
       #derivationSection[hidden], .word-derivation[hidden] { display: none; }
@@ -1214,7 +1223,7 @@
         box-shadow: var(--shadow-sm);
       }
       .quran-word-form { font-size: var(--text-xl); font-weight: var(--weight-bold); color: var(--text-strong); }
-      .quran-word-count { font-size: 14px; font-weight: var(--weight-semibold); color: var(--brown); white-space: nowrap; }
+      .quran-word-count { font-size: var(--text-base); font-weight: var(--weight-semibold); color: var(--brown); white-space: nowrap; }
       .quran-words-note {
         margin: 10px 0 0;
         font-size: var(--text-sm);
@@ -1224,7 +1233,7 @@
       /* سطر تعريفي صغير تحت عنوان القسم مباشرةً */
       .section-sub {
         margin: 0 0 12px;
-        font-size: 14px;
+        font-size: var(--text-base);
         line-height: var(--leading-relaxed);
         color: var(--muted);
       }
@@ -1251,8 +1260,8 @@
       }
       .derivative-word { font-size: var(--text-xl); font-weight: var(--weight-bold); color: var(--text-strong); }
       a.derivative-word { color: var(--brown); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-      .derivative-pos { font-size: 14px; font-weight: var(--weight-semibold); color: var(--muted); }
-      .derivative-count { font-size: 14px; font-weight: var(--weight-semibold); color: var(--brown); white-space: nowrap; margin-inline-start: auto; }
+      .derivative-pos { font-size: var(--text-base); font-weight: var(--weight-semibold); color: var(--muted); }
+      .derivative-count { font-size: var(--text-base); font-weight: var(--weight-semibold); color: var(--brown); white-space: nowrap; margin-inline-start: auto; }
       /* آيات الجذر في القرآن — نص الآية كاملًا مع اسم السورة ورقمها */
       .quran-verses-list {
         margin: 0;
@@ -1281,13 +1290,13 @@
         color: var(--text-strong);
       }
       .quran-verse-ref {
-        font-size: 14px;
+        font-size: var(--text-base);
         font-weight: var(--weight-semibold);
         color: var(--brown);
       }
       .verses-loading {
         margin: 0 0 12px;
-        font-size: 14px;
+        font-size: var(--text-base);
         color: var(--muted);
       }
       .verses-more-btn {
@@ -1313,7 +1322,7 @@
       /* ملاحظة قسم التطور الدلالي */
       .timeline-note {
         margin: 12px 0 0;
-        font-size: 13px;
+        font-size: 14.5px;
         line-height: var(--leading-relaxed);
         color: var(--muted);
       }
@@ -1752,7 +1761,7 @@
         padding: 0 4px;
       }
       .sentence-verse-ref {
-        font-size: 14px;
+        font-size: var(--text-base);
         font-weight: var(--weight-semibold);
         color: var(--brown);
       }
@@ -1787,10 +1796,10 @@
       .workspace-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: 14px; }
       .workspace-actions .download-btn { min-height: 48px; padding: 0 18px; font-size: var(--text-base); }
       .workspace-item-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: 8px; }
-      .workspace-item-actions button { font: inherit; font-size: 14px; font-weight: var(--weight-bold); color: var(--text-strong); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-pill); min-height: 44px; padding: 0 14px; cursor: pointer; }
+      .workspace-item-actions button { font: inherit; font-size: var(--text-base); font-weight: var(--weight-bold); color: var(--text-strong); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-pill); min-height: 44px; padding: 0 14px; cursor: pointer; }
       .qb-not { display: inline-flex; gap: 6px; align-items: center; font-weight: var(--weight-bold); color: var(--muted); }
-      .qb-small { font: inherit; font-size: 14px; font-weight: var(--weight-bold); color: var(--text-strong); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); min-height: 44px; padding: 0 12px; cursor: pointer; }
-      .word-finder-form label { display: block; font-size: 14px; font-weight: var(--weight-bold); color: var(--muted); margin-bottom: 6px; }
+      .qb-small { font: inherit; font-size: var(--text-base); font-weight: var(--weight-bold); color: var(--text-strong); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); min-height: 44px; padding: 0 12px; cursor: pointer; }
+      .word-finder-form label { display: block; font-size: var(--text-base); font-weight: var(--weight-bold); color: var(--muted); margin-bottom: 6px; }
       .word-finder-form select, .word-finder-form input { width: 100%; font: inherit; font-size: var(--text-md); color: var(--text-strong); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); min-height: 52px; padding: 0 14px; box-sizing: border-box; }
       .word-finder-pager { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: center; margin-top: 14px; }
       .corpus-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: 10px; }
@@ -1816,7 +1825,7 @@
       .compare-field label {
         display: block;
         margin-bottom: 8px;
-        font-size: 14px;
+        font-size: var(--text-base);
         font-weight: var(--weight-semibold);
         color: var(--muted);
       }
@@ -1922,7 +1931,7 @@
       }
       .cmp-quote-book {
         margin: 8px 0 0;
-        font-size: 14px;
+        font-size: var(--text-base);
         font-weight: var(--weight-semibold);
         color: var(--muted);
       }
@@ -1975,7 +1984,7 @@
       }
       .weight-examples-label {
         margin: 14px 0 0;
-        font-size: 14px;
+        font-size: var(--text-base);
         font-weight: var(--weight-bold);
         color: var(--muted);
       }
@@ -2048,11 +2057,11 @@
       .generator-label {
         display: inline-block; margin-inline-start: 10px; padding: 2px 10px;
         border: 1px solid var(--line-strong); border-radius: var(--radius-pill);
-        font-size: 13px; font-weight: var(--weight-bold); color: var(--brown-deep); vertical-align: middle;
+        font-size: 14.5px; font-weight: var(--weight-bold); color: var(--brown-deep); vertical-align: middle;
       }
       .generator-steps { margin: 8px 0 0; padding-inline-start: 20px; line-height: var(--leading-loose); color: var(--muted); }
       .generator-source { margin: 8px 0 0; line-height: var(--leading-loose); color: var(--muted); }
-      .generator-copy { margin-top: 10px; padding: 8px 14px; font-size: 14px; }
+      .generator-copy { margin-top: 10px; padding: 8px 14px; font-size: var(--text-base); }
       /* تجميع المشتقات حسب الوزن في صفحة الجذر — المجموعة برأسها
          (اسم الوزن + زر صغير يفتح صفحة الأوزان على الوزن ده)،
          ومجموعة «بدون وزن» في الآخر بلا زر */
@@ -2085,7 +2094,7 @@
         background: var(--surface);
         color: var(--brown);
         font: inherit;
-        font-size: 13px;
+        font-size: 14.5px;
         font-weight: var(--weight-bold);
         min-height: 44px;
         padding: 0 12px;
@@ -2262,7 +2271,7 @@
       .correct-panel label {
         display: block;
         margin: 14px 0 8px;
-        font-size: 14px;
+        font-size: var(--text-base);
         font-weight: var(--weight-semibold);
         color: var(--muted);
       }
@@ -2291,7 +2300,7 @@
       }
       .correct-count {
         margin: 6px 0 0;
-        font-size: 13px;
+        font-size: 14.5px;
         color: var(--muted);
         text-align: end;
       }
@@ -2341,7 +2350,7 @@
       .correct-close:hover { background: var(--brown-soft); }
       .correct-msg {
         margin: 12px 0 0;
-        font-size: 14px;
+        font-size: var(--text-base);
         font-weight: var(--weight-bold);
         color: var(--brown-deep);
       }
@@ -2351,7 +2360,7 @@
         min-height: 120px;
         margin-top: 12px;
         font: inherit;
-        font-size: 14px;
+        font-size: var(--text-base);
         color: var(--text-strong);
         background: var(--bg);
         border: 1px solid var(--line);
@@ -2393,7 +2402,7 @@
       .footer-link:hover { background: var(--brown-soft); color: var(--brown-deep); text-decoration: underline; }
       .footer-note {
         margin: 8px 0 0;
-        font-size: 13px;
+        font-size: 14.5px;
         line-height: var(--leading-relaxed);
         color: var(--muted);
       }
@@ -2486,6 +2495,9 @@
       .nav-actions{display:block;width:100%;max-width:var(--container);margin:18px auto 0;text-align:start}
       .nav-visible-label{font-size:var(--text-base);font-weight:var(--weight-bold);color:var(--text-strong);text-align:start;margin:26px auto 4px;max-width:var(--container)}
       .nav-dev,.owner-only{display:none!important}body.owner-mode .nav-dev{display:block!important}body.owner-mode .owner-only{display:inline-flex!important}
+      /* Fix18-6: لا عنوان مجموعة فارغ — مجموعة بلا أزرار أو عنوان داخلي بلا عناصر بعده يُخفى */
+      .nav-group:not(:has(.browse-btn)){display:none!important}
+      .nav-grid>.nav-group-title:has(+ .nav-group-title),.nav-grid>.nav-group-title:last-child{display:none!important}
       .nav-group{border:1px solid var(--line);border-radius:var(--radius-xl);background:var(--surface);margin:10px 0;overflow:hidden}
       .nav-summary{cursor:pointer;list-style:none;padding:var(--space-4) var(--space-6);min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
       .nav-summary::-webkit-details-marker{display:none}
@@ -2501,7 +2513,7 @@
       .chips{gap:var(--space-2)}
       .chip{min-height:44px;padding:var(--space-2) var(--space-7);border-radius:var(--radius-pill);font-size:var(--text-md)}
       footer,.site-footer{text-align:center;line-height:var(--leading-loose)}
-      @media(max-width:400px){.nav-grid{grid-template-columns:1fr 1fr;gap:6px;padding-inline:var(--space-2)}.browse-btn{font-size:14px;padding:var(--space-2) var(--space-3)}}
+      @media(max-width:400px){.nav-grid{grid-template-columns:1fr 1fr;gap:6px;padding-inline:var(--space-2)}.browse-btn{font-size:var(--text-base);padding:var(--space-2) var(--space-3)}}
 
       /* شاشة الترحيب + اعتماد الصانع 2026-12-15 */
       .welcome-overlay{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto;background:radial-gradient(760px 460px at 50% -6%,var(--bg-soft) 0%,transparent 62%),var(--bg)}
@@ -2624,7 +2636,7 @@
       .hero .mark span, .welcome-card .mark span { display: none; }
       .mark::after {
         content: "ك ـ ت ـ ب"; font-family: var(--font-display);
-        font-size: 21px; letter-spacing: .35em; color: var(--brass);
+        font-size: 21px; letter-spacing: 0; color: var(--brass);
       }
       .hero h1 {
         font-family: var(--font-display); color: var(--ink-text);
@@ -2670,7 +2682,7 @@
       .result-card:hover { border-color: var(--line-strong); background: var(--surface-raised); }
       .result-root { font-family: var(--font-display); color: var(--text-strong); }
       .hero .root-examples { margin-top: 30px; padding-bottom: 52px; }
-      .examples-label { color: var(--ink-muted); font-size: var(--text-sm); letter-spacing: .12em; margin: 0 0 14px; }
+      .examples-label { color: var(--ink-muted); font-size: var(--text-sm); letter-spacing: 0; margin: 0 0 14px; }
       .chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); max-width: 520px; margin-inline: auto; }
       .chip {
         background: transparent; color: var(--ink-text);
@@ -2828,14 +2840,14 @@
         border-radius: 6px; min-width: 52px; min-height: 52px;
       }
       .lang-toggle {
-        border-radius: 6px !important; background: var(--ink) !important;
-        color: var(--ink-text) !important; border: 1px solid var(--brass) !important;
-        font-family: var(--font-display); font-size: 18px !important; padding: 8px 16px !important;
+        border-radius: 6px; background: var(--ink);
+        color: var(--ink-text); border: 1px solid var(--brass);
+        font-family: var(--font-display); font-size: 18px; padding: 8px 16px;
       }
       .close-gaps-audio {
-        border-radius: 6px !important; background: var(--surface) !important;
-        color: var(--text-strong) !important; border: 1px solid var(--gold) !important;
-        bottom: 18px !important; inset-inline-start: auto !important; inset-inline-end: 14px !important; font: inherit; font-weight: var(--weight-bold);
+        border-radius: 6px; background: var(--surface);
+        color: var(--text-strong); border: 1px solid var(--gold);
+        bottom: 18px; inset-inline-start: auto; inset-inline-end: 14px; font: inherit; font-weight: var(--weight-bold);
       }
       .close-gaps-box { margin-top: 22px; }
 
@@ -2915,7 +2927,7 @@
         border-radius: 6px; min-width: 48px; min-height: 48px; cursor: pointer;
       }
       .app-footer .owner-credit, .welcome-card .owner-credit { margin-top: 26px; }
-      .owner-role { color: var(--ink-muted); font-size: var(--text-sm); letter-spacing: .08em; }
+      .owner-role { color: var(--ink-muted); font-size: var(--text-sm); letter-spacing: 0; }
       .welcome-card .owner-role { color: var(--muted); }
       .owner-name { font-family: var(--font-display); font-size: var(--text-2xl); color: var(--ink-text); }
       .welcome-card .owner-name, .page > section .owner-name { color: var(--text-strong); }
@@ -2966,7 +2978,7 @@
         <p class="welcome-intro" id="welcomeIntro">أهلًا بك في «أرومة» — ابحث عن جذر أو كلمة لتصل إلى معناه الموثّق من كبرى المعاجم العربية، ومشتقاته وآياته، في مكان واحد هادئ يعمل حتى دون اتصال.</p>
         <ul class="welcome-stats" aria-label="أرقام المنصة">
           <li><span id="welcomeRootsCount">٩٬٣٠٢</span>&nbsp;جذرًا</li>
-          <li><span id="welcomeMeaningsCount">٩٬١٦٦</span>&nbsp;مدخل معنى موثّق</li>
+          <li><span id="welcomeMeaningsCount">٩٬٢٨٠</span>&nbsp;مدخل معنى موثّق</li>
           <li class="owner-only">٩٨٫٥٣٪ تغطية المحلّل</li>
         </ul>
         <form class="welcome-search" id="welcomeSearchForm" role="search" aria-label="بحث سريع من شاشة الترحيب">
@@ -3323,7 +3335,7 @@
           </button>
           <div class="correct-panel" id="correctPanel" hidden>
             <label for="correctField">نوع الخطأ *</label>
-            <select id="correctField" required>
+            <select id="correctField" required aria-label="نوع الخطأ">
               <option value="">اختر نوع الخطأ…</option>
               <option value="حروف الجذر">حروف الجذر</option>
               <option value="نوع الجذر">نوع الجذر</option>
@@ -3333,10 +3345,10 @@
               <option value="غير ذلك">غير ذلك</option>
             </select>
             <label for="correctNote">الملاحظة *</label>
-            <textarea id="correctNote" maxlength="500" placeholder="اكتب التصحيح المقترح هنا..." required></textarea>
+            <textarea id="correctNote" maxlength="500" placeholder="اكتب التصحيح المقترح هنا..." required aria-label="الملاحظة — التصحيح المقترح"></textarea>
             <p class="correct-count"><span id="correctNoteCount">0</span> / 500</p>
             <label for="correctMail">بريدك للمراسلة (اختياري)</label>
-            <input id="correctMail" type="email" dir="ltr" placeholder="name@example.com" autocomplete="email">
+            <input id="correctMail" type="email" dir="ltr" placeholder="name@example.com" autocomplete="email" aria-label="بريدك للمراسلة (اختياري)">
             <div class="correct-actions">
               <button type="button" class="correct-send" id="correctCopy">انسخ التصحيح</button>
               <button type="button" class="correct-close" id="correctClose">إغلاق</button>
@@ -3365,6 +3377,10 @@
         <div class="quoted-meaning" id="quotedMeaningSection" hidden>
           <p class="quoted-meaning-text" id="quotedMeaningText"></p>
           <p class="quoted-meaning-source">مقتبس من <span id="quotedMeaningBook"></span> · <button type="button" class="quoted-link" id="quotedMeaningLink">اقرأ النص كامل</button></p>
+        </div>
+        <div class="quoted-meaning" id="laneMeaningSection" hidden>
+          <p class="quoted-meaning-text" id="laneMeaningText" dir="ltr" lang="en"></p>
+          <p class="quoted-meaning-source">English meaning — verbatim excerpt from <span lang="en">Lane, Arabic-English Lexicon (المعجم العربي الإنجليزي)</span> · <button type="button" class="quoted-link" id="laneMeaningLink">اقرأ النص كامل</button></p>
         </div>
         <div class="senses-section" id="verifiedSensesSection">
           <h3 class="section-title">المعاني الموثّقة</h3>
@@ -3482,7 +3498,7 @@
           <h3 class="section-title">صيغ وردت في القرآن</h3>
           <p class="section-sub">كما وردت في الآيات، بعدد مراتها</p>
           <ul class="quran-words-list" id="rootQuranWords"></ul>
-          <p class="quran-words-note">أرقام الصيغ دي من مصدر صرفي بالرسم العثماني، وهي عدّ لمّات مش توكنات، فمش كلها بتفتح صفحة كلمة.</p>
+          <p class="quran-words-note">أرقام الصيغ دي من مصدر صرفي بالرسم العثماني، وهي عدّ لمّات مش توكنات، فمش كلها بتفتح صفحة كلمة. ومجموع أعداد الصيغ قد لا يساوي إجمالي «ورد في القرآن كذا مرة» في أعلى الصفحة: الإجمالي عدّ مرات ورود الجذر بكل صيغه من مدوّنة الجذور، وأعداد الصيغ هنا من مصدر صرفي آخر — فأي فارق صغير بين المصدرين معلن لا مخفي. وعدد الآيات المميزة أقل من مرات الورود لأن الجذر قد يتكرر أكثر من مرة في الآية الواحدة.</p>
           <p class="quran-words-note">كما وردت في المصحف، وبعضها بأحرف زائدة</p>
         </div>
         <div id="quranVersesSection" hidden>
@@ -3623,11 +3639,11 @@
         <div class="compare-selects">
           <div class="compare-field">
             <label for="compareSelectA">الجذر الأول</label>
-            <select id="compareSelectA"></select>
+            <select id="compareSelectA" aria-label="الجذر الأول"></select>
           </div>
           <div class="compare-field">
             <label for="compareSelectB">الجذر الثاني</label>
-            <select id="compareSelectB"></select>
+            <select id="compareSelectB" aria-label="الجذر الثاني"></select>
           </div>
         </div>
         <div class="compare-grid" id="compareGrid"></div>
@@ -3665,7 +3681,7 @@
         <p class="view-sub">الصق جملة أو آية كاملة — نبحث عنها في آيات القرآن الكريم كلها</p>
         <textarea class="analyzer-input" id="sentenceInput" rows="4" placeholder="مثال: الحمد لله رب العالمين" aria-label="الجملة المراد البحث عنها"></textarea>
         <label class="sentence-toggle" for="sentenceAllWords">
-          <input type="checkbox" id="sentenceAllWords">
+          <input type="checkbox" id="sentenceAllWords" aria-label="كل الكلمات — الآيات التي فيها كل كلمات الجملة بأي ترتيب">
           <span>كل الكلمات — الآيات اللي فيها كل كلمات الجملة بأي ترتيب</span>
         </label>
         <div class="analyzer-actions">
@@ -3718,7 +3734,7 @@
             <button type="button" class="download-btn" id="corpusRunBtn">ابحث</button>
           </div>
           <label class="sentence-toggle" for="corpusAllWords">
-            <input type="checkbox" id="corpusAllWords">
+            <input type="checkbox" id="corpusAllWords" aria-label="في بحث السياق: كل الكلمات بأي ترتيب">
             <span>في بحث السياق: كل الكلمات بأي ترتيب</span>
           </label>
           <div id="corpusResults"></div>
@@ -4009,17 +4025,17 @@
         <p class="view-sub">مستكشف رسم معرفي فوق كيانات مسجلة فقط: جذر وكلمة ولمّة ووزن وحس ومعنى ومصدر وكتاب وشاهد وآية وحقل دلالي وجذر مرتبط، بحواف مكتوبة النوع من سجلاتها وبلا علاقة مخترعة…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>مستكشف رسم معرفي فوق كيانات مسجلة فقط: جذر وكلمة ولمّة ووزن وحس ومعنى ومصدر وكتاب وشاهد وآية وحقل دلالي وجذر مرتبط، بحواف مكتوبة النوع من سجلاتها وبلا علاقة مخترعة. اعرض جوار جذر أو كلمة بمرشحات الحواف، أو مسارًا بين جذرين عبر العلاقات المسجلة أو الحقول التحريرية المشتركة أو الأوزان القانونية المشتركة؛ الحقل المشترك ليس ترادفًا والوزن المشترك ليس صلة دلالية، واللا مسار يُقال صراحة</p></details>
         <input class="analyzer-input" id="knowledgeGraphInput" type="search" placeholder="جذر أو كلمة — مثال: ك-ت-ب أو كتاب" aria-label="جذر أو كلمة لاستكشاف الرسم المعرفي">
         <div class="analyzer-actions" id="knowledgeGraphFilters" aria-label="مرشحات حواف الجوار">
-          <label><input type="checkbox" value="lemmas" checked> اللمّات</label>
-          <label><input type="checkbox" value="forms" checked> الكلمات</label>
-          <label><input type="checkbox" value="patterns" checked> الأوزان</label>
-          <label><input type="checkbox" value="senses" checked> الحسس</label>
-          <label><input type="checkbox" value="meaning" checked> المعنى</label>
-          <label><input type="checkbox" value="books" checked> الكتب</label>
-          <label><input type="checkbox" value="evidence" checked> الشواهد</label>
-          <label><input type="checkbox" value="verses" checked> الآيات</label>
-          <label><input type="checkbox" value="fields" checked> الحقول</label>
-          <label><input type="checkbox" value="relations" checked> العلاقات</label>
-          <label><input type="checkbox" value="sources" checked> المصادر</label>
+          <label><input type="checkbox" value="lemmas" checked aria-label="مرشح الحواف: اللمّات"> اللمّات</label>
+          <label><input type="checkbox" value="forms" checked aria-label="مرشح الحواف: الكلمات"> الكلمات</label>
+          <label><input type="checkbox" value="patterns" checked aria-label="مرشح الحواف: الأوزان"> الأوزان</label>
+          <label><input type="checkbox" value="senses" checked aria-label="مرشح الحواف: الحسس"> الحسس</label>
+          <label><input type="checkbox" value="meaning" checked aria-label="مرشح الحواف: المعنى"> المعنى</label>
+          <label><input type="checkbox" value="books" checked aria-label="مرشح الحواف: الكتب"> الكتب</label>
+          <label><input type="checkbox" value="evidence" checked aria-label="مرشح الحواف: الشواهد"> الشواهد</label>
+          <label><input type="checkbox" value="verses" checked aria-label="مرشح الحواف: الآيات"> الآيات</label>
+          <label><input type="checkbox" value="fields" checked aria-label="مرشح الحواف: الحقول"> الحقول</label>
+          <label><input type="checkbox" value="relations" checked aria-label="مرشح الحواف: العلاقات"> العلاقات</label>
+          <label><input type="checkbox" value="sources" checked aria-label="مرشح الحواف: المصادر"> المصادر</label>
         </div>
         <div class="analyzer-actions">
           <button type="button" class="download-btn" id="knowledgeGraphRunBtn">اعرض الجوار</button>
@@ -4029,9 +4045,9 @@
           <input class="analyzer-input" id="knowledgeGraphFrom" type="search" placeholder="من جذر — مثال: ك-ت-ب" aria-label="جذر بداية المسار">
           <input class="analyzer-input" id="knowledgeGraphTo" type="search" placeholder="إلى جذر — مثال: ق-ل-م" aria-label="جذر نهاية المسار">
           <div class="analyzer-actions" id="knowledgeGraphVia" aria-label="مرشحات حواف المسار">
-            <label><input type="checkbox" value="related" checked> علاقات مسجلة</label>
-            <label><input type="checkbox" value="field" checked> حقول تحريرية مشتركة</label>
-            <label><input type="checkbox" value="pattern" checked> أوزان قانونية مشتركة</label>
+            <label><input type="checkbox" value="related" checked aria-label="مرشح المسار: علاقات مسجلة"> علاقات مسجلة</label>
+            <label><input type="checkbox" value="field" checked aria-label="مرشح المسار: حقول تحريرية مشتركة"> حقول تحريرية مشتركة</label>
+            <label><input type="checkbox" value="pattern" checked aria-label="مرشح المسار: أوزان قانونية مشتركة"> أوزان قانونية مشتركة</label>
           </div>
           <div class="analyzer-actions">
             <button type="button" class="download-btn" id="knowledgeGraphPathBtn">ابحث عن أقصر مسار مسجل</button>
@@ -4281,7 +4297,7 @@
             <button type="button" class="download-btn" id="humanReviewZeroBtn">استورد سجل صفر النتائج المحلي</button>
             <button type="button" class="download-btn" id="humanReviewExportBtn">صدّر القرارات JSON</button>
             <label class="download-btn" for="humanReviewImportFile">استورد قرارات JSON</label>
-            <input id="humanReviewImportFile" type="file" accept="application/json" hidden>
+            <input id="humanReviewImportFile" type="file" accept="application/json" hidden aria-label="استورد قرارات JSON">
           </div>
         </div>
         <div id="humanReviewResult"></div><div id="humanReviewStats"></div>
@@ -4344,7 +4360,7 @@
           <div class="workspace-actions">
             <button type="button" class="download-btn" id="missingDataRunBtn">اعرض الفجوات</button>
             <button type="button" class="download-btn" id="missingDataZeroBtn">استورد سجل صفر النتائج المحلي</button>
-            <label class="download-btn">استورد ملف سجل صفر<input id="missingDataImportFile" type="file" accept="application/json" hidden></label>
+            <label class="download-btn">استورد ملف سجل صفر<input id="missingDataImportFile" type="file" accept="application/json" hidden aria-label="استورد ملف سجل صفر"></label>
           </div>
         </div>
         <div id="missingDataResult"></div><div id="missingDataStats"></div>
@@ -4783,7 +4799,7 @@
         <p class="analyzer-status" id="analyticsStatus" hidden aria-live="polite">جارٍ تحميل التحليلات…</p>
         <p class="analyzer-error" id="analyticsError" hidden aria-live="polite"></p>
         <div class="corpus-panel"><h3 class="corpus-panel-title">نشاط جهازك — بموافقتك فقط</h3>
-          <label class="corpus-line"><input type="checkbox" id="analyticsOptIn"> فعّل تسجيل بحثي وصفحاتي وصفر نتائجي على هذا الجهاز فقط</label>
+          <label class="corpus-line"><input type="checkbox" id="analyticsOptIn" aria-label="فعّل تسجيل بحثي وصفحاتي وصفر نتائجي على هذا الجهاز فقط"> فعّل تسجيل بحثي وصفحاتي وصفر نتائجي على هذا الجهاز فقط</label>
           <div class="workspace-actions">
             <button type="button" class="download-btn" id="analyticsRunBtn">اعرض التحليلات</button>
             <button type="button" class="download-btn" id="analyticsExportBtn">صدّر التحليلات JSON</button>
@@ -4848,8 +4864,8 @@
           <ul class="fact-list">
             <li><strong>مجاني بالكامل:</strong> كل ما في التطبيق متاح للجميع دون اشتراك أو دفع.</li>
             <li><strong>بدون إعلانات:</strong> لا إعلانات ولا تتبّع؛ التطبيق يعمل حتى دون اتصال بالإنترنت بعد تثبيته.</li>
-            <li><strong>الكود مفتوح:</strong> كود المشروع مفتوح للجميع للاطّلاع والتعلم والمساهمة.</li>
-            <li><strong>البيانات مفتوحة:</strong> بيانات الجذور متاحة للجميع لإعادة الاستخدام وفق رخصة CC BY-SA 4.0، مع الإشارة إلى المصدر — انظر صفحة المصادر.</li>
+            <li><strong>الكود والبيانات الأصلية:</strong> ملك صاحب البرنامج مهندس أحمد عبد المقصود، ولا يُعاد استخدامهما إلا بإذنه — باستثناء طبقات المصادر المرخصة في صفحة المصادر.</li>
+            <li><strong>الترخيص طبقي:</strong> الترخيص طبقي بحسب المصدر — النص القرآني ملك عام؛ نصوص ويكي مصدر العربية CC BY-SA مع النسبة إلى مصدرها؛ مادة Lane CC BY-SA 3.0 مع النسبة؛ المواد القديمة مجهولة الترخيص مقيدة لا يُعاد نشرها بلا إذن؛ وكود «أرومة» وبياناتها الأصلية ملك صاحبها مهندس أحمد عبد المقصود — انظر صفحة المصادر.</li>
           </ul>
           <p>وإن وجدت خطأ في أي جذر، ففي صفحة كل جذر زر «اقترح تصحيح» يفتح لك رسالة بريد جاهزة باسم الجذر — مساهمتك تصل مباشرة وتساعد في تحسين القاموس للجميع.</p>
           <h3>صانع البرنامج</h3>
@@ -4908,9 +4924,14 @@
           </article>
         </div>
         <div class="license-box">
-          <h3>ترخيص البيانات</h3>
-          <p>بيانات الجذور في «أرومة» — المعاني والمشتقات والأمثلة ومحطات تطوّر المعنى — منشورة برخصة المشاع الإبداعي: النسبة إلى المصدر والترخيص بالمثل. يجوز لك نسخها وتعديلها وإعادة نشرها، بما في ذلك لأغراض تجارية، بشرط نسبة العمل إلى «أرومة» ومصادره، ونشر أي عمل مشتق بالرخصة نفسها.</p>
-          <span class="license-name bidi-ltr">CC BY-SA 4.0</span>
+          <h3>الترخيص طبقي بحسب المصدر</h3>
+          <p>لا توجد رخصة واحدة شاملة لكل محتوى «أرومة»؛ كل طبقة برخصتها:</p>
+          <p>١) النص القرآني: ملك عام.</p>
+          <p>٢) نصوص ويكي مصدر العربية (الأدب والحديث وغيرهما): CC BY-SA مع النسبة إلى ويكي مصدر العربية ومصدرها الأصلي، والمشاركة بالمثل.</p>
+          <p>٣) مادة معجم Lane: CC BY-SA 3.0 مع النسبة إلى مصدرها.</p>
+          <p>٤) المواد القديمة مجهولة الترخيص: مقيدة — لا يُعاد نشرها أو استخدامها تجاريًا بلا إذن صاحب الحق.</p>
+          <p>٥) كود «أرومة» وبياناتها الأصلية (المعاني والمشتقات والأمثلة ومحطات تطوّر المعنى من صياغة البرنامج): ملك صاحبها مهندس أحمد عبد المقصود، ولا يُعاد استخدامهما إلا بإذنه.</p>
+          <span class="license-name bidi-ltr">Layered licensing — see sources</span>
         </div>
         <div class="download-wrap">
           <button type="button" class="download-btn" id="downloadCsvBtn">
@@ -4950,11 +4971,12 @@
       <section class="owner-panel" id="ownerPanel" hidden aria-labelledby="ownerPanelTitle">
         <h2 id="ownerPanelTitle">لوحة التحكم</h2>
         <p class="op-sub">للمالك فقط — أرقام حقيقية من بيانات البرنامج، والنسخة <span id="opVersion">—</span></p>
+        <p class="op-sub">حدّ صريح: إخفاء الأدوات الداخلية ده على مستوى الواجهة فقط في موقع ثابت — مش حماية ولا تحكّم في الوصول، وملفات البيانات قابلة للوصول المباشر بطبيعة الاستضافة الثابتة. الفتح بقفل الفوتر أو ٧ نقرات على العنوان.</p>
         <div class="op-grid">
           <div class="op-card"><b>٩٬٣٠٢</b><span>جذر</span></div>
-          <div class="op-card"><b id="opMeanings">٩٬١٦٦</b><span>مدخل معنى موثّق</span></div>
-          <div class="op-card"><b>٩٬١٧٦</b><span>جذر موثّق المعنى</span></div>
-          <div class="op-card"><b>١٢٦</b><span>باقٍ بلا معنى موثّق</span></div>
+          <div class="op-card"><b id="opMeanings">٩٬٢٨٠</b><span>مدخل معنى موثّق</span></div>
+          <div class="op-card"><b>٩٬٢٩٠</b><span>جذر موثّق المعنى</span></div>
+          <div class="op-card"><b>١٢</b><span>باقٍ بلا معنى موثّق</span></div>
           <div class="op-card"><b>٩٨٫٥٣٪</b><span>تغطية المحلّل</span></div>
           <div class="op-card"><b>١٤٬٥٢٩/١٤٬٥٤٤</b><span>الذهب</span></div>
           <div class="op-card"><b>٨٩٫٤٨</b><span>جودة البيانات /١٠٠</span></div>
@@ -4963,6 +4985,12 @@
           <div class="op-card"><b id="opProse">٢١٦</b><span>مقطع نثر موثّق</span></div>
           <div class="op-card"><b>٢٩١</b><span>في قائمة المراجعة</span></div>
           <div class="op-card"><b>٢٣٤</b><span>تعارض معاجم معروض</span></div>
+        </div>
+        <div class="op-audit" id="opAudit1517">
+          <p class="op-sub">إعادة تدقيق المحتجَز: ٣٬٤٧٩ أصلًا − ٢١ قُبلت سابقًا = ٣٬٤٥٨ محتجَزًا معلنًا بأسبابه (كتاب حاكم واحد ٣٬٠٤٣، كتابان ٤٠٠، معتلّ/صيغة ٥، ساقط فحص يدوي ٩، بلا كتاب عربي ١) — جديد مثبت بقاعدة ٣ كتب حاكمة فأكثر: صفر، فلا قبول آلي.</p>
+          <p class="op-sub">سجل طبعات المعاجم: طبعة Lane مثبتة (London 1863-93)؛ طبعات المعاجم العربية الثمانية وصفحة كل مقتطف غير مثبتة في سجل المصادر فتبقى فارغة معلنة (null) — لا رقم مخترع.</p>
+          <p class="op-sub" id="opConflictWorkflow">حسم التعارضات ٢٣٤: الأضداد ٣٠ محسومة آليًا بتصريح المصدر نفسه بإثبات المعنيين؛ الباقي ٢٠٤ بطرفيه. قرارك لكل تعارض من بطاقته في وضع المالك (أ/ب/كلاهما/يحتاج مصدرًا) يُحفظ على هذا الجهاز ويُصدَّر JSON، ولا يغيّر البيانات المنشورة حتى مرحلة تحرير بمصدر مراجع. <span id="opConflictDecided"></span></p>
+          <button type="button" id="opConflictExport">تصدير قرارات التعارضات JSON</button>
         </div>
         <div class="op-links" role="group" aria-label="أدوات المالك">
           <button type="button" data-op-target="dashboardBtn">لوحة المؤشرات</button>
@@ -5001,8 +5029,8 @@
           <p class="owner-role">Eng. Ahmed AbdelMaksoud — Developer and Designer · صانع البرنامج كاملًا</p>
           <a class="owner-phone" href="tel:+201202224118" aria-label="اتصال بمهندس أحمد عبد المقصود">٠١٢٠٢٢٢٤١١٨</a>
         </div>
-        <p class="footer-note">أرومة — مجاني وبدون إعلانات</p>
-        <p class="footer-note">أرومة — قاموس جذور الكلمات العربية · مجاني وبدون إعلانات · البيانات برخصة CC BY-SA 4.0</p>
+        <p class="footer-note">أرومة — قاموس جذور الكلمات العربية · مجاني وبدون إعلانات</p>
+        <p class="footer-note">الترخيص طبقي بحسب المصدر — النص القرآني ملك عام؛ نصوص ويكي مصدر العربية CC BY-SA مع النسبة إلى مصدرها؛ مادة Lane CC BY-SA 3.0 مع النسبة؛ المواد القديمة مجهولة الترخيص مقيدة لا يُعاد نشرها بلا إذن؛ وكود «أرومة» وبياناتها الأصلية ملك صاحبها مهندس أحمد عبد المقصود — انظر صفحة المصادر.</p>
       </footer>
     </main>
     <script>window.__ARWMA_ROOTS__ = [{"examples":["كتبَ الطالبُ الدرسَ في دفتره","تضمّ المكتبةُ آلافَ الكتبِ في شتّى العلوم"],"forms":[{"meaning":"دوَّن وخطَّ بالقلم","pattern":"فَعَلَ","type":"فعل ماضٍ","word":"كَتَبَ"},{"meaning":"يدوِّن ويخطّ","pattern":"يَفْعُلُ","type":"فعل مضارع","word":"يَكْتُبُ"},{"meaning":"ما يُكتب فيه ويُقرأ","pattern":"فِعال","type":"اسم","word":"كِتاب"},{"meaning":"من يقوم بالكتابة","pattern":"فاعِل","type":"اسم فاعل","word":"كاتِب"},{"meaning":"فعل التدوين نفسه","pattern":"فِعالة","type":"مصدر","word":"كِتابة"},{"meaning":"مكان حفظ الكتب وبيعها","pattern":"مَفْعَلة","type":"اسم مكان","word":"مَكْتَبة"},{"meaning":"ما دُوِّن وسُجِّل","pattern":"مَفْعول","type":"اسم مفعول","word":"مَكْتوب"}],"gloss":"الكتابة والتدوين والفرض","letters":["ك","ت","ب"],"quranCount":319,"root":"كتب","timeline":[{"era":"قبل الإسلام","meaning":"الأصل الحسي: الكتاب هو الخَرْز؛ كتبتُ القِربة إذا خرزتُها، أي ضممتَ جلدها بعضه إلى بعض بالخرز — ومن هذا الضمّ والجمع جاء المعنى المجرد: كتب الشيء أي جمعه وضمّ بعضه إلى بعض، ومنه سُمّيت الكتيبة لاجتماع الجيش فيها.","source":"لسان العرب","quote":"كتبتُ القربة إذا خرزتُها","quoteType":"حرفي"},{"era":"العصر الوسيط","meaning":"استقرّ المعنى على التدوين والخطّ بالقلم، واتسع «الكتاب» ليشمل المؤلَّفات والمصنّفات في العلوم.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"العصر الحديث","meaning":"صار «الكتاب» يدلّ على المؤلَّف المطبوع، وظهرت «المكتبة» بمعنى المؤسسة ومتجر بيع الكتب.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"المعاصر","meaning":"اتسع للكتابة الرقمية: «كتب منشورًا» على المنصات، وظهر الكتاب الإلكتروني والصوتي.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"}],"senses":[{"source":"لسان العرب","text":"كتب الشيء أي جمعه وضمّ بعضه إلى بعض","quote":"كتب الشيء أي جمعه وضمّ بعضه إلى بعض","quoteType":"بالمعنى"},{"source":"مسودة — لم تُراجَع","text":"التدوين والخطّ بالقلم","quote":"","quoteType":"بالمعنى"},{"source":"مسودة — لم تُراجَع","text":"الفرض والإيجاب، نحو: كُتب عليكم الصيام","quote":"","quoteType":"بالمعنى"}],"verifiedBy":""},{"examples":["علِمَ الطالبُ قيمةَ الوقتِ فاجتهد","المعلّمُ يبني العقولَ بالعلمِ والتربية"],"forms":[{"meaning":"عرف وأدرك حقيقة الشيء","pattern":"فَعِلَ","type":"فعل ماضٍ","word":"عَلِمَ"},{"meaning":"يعرف ويدرك","pattern":"يَفْعَلُ","type":"فعل مضارع","word":"يَعْلَمُ"},{"meaning":"المعرفة المنظّمة بالشيء","pattern":"فِعْل","type":"مصدر","word":"عِلْم"},{"meaning":"من يعلم ويدرك الحقائق","pattern":"فاعِل","type":"اسم فاعل","word":"عالِم"},{"meaning":"نقل المعرفة إلى غيره","pattern":"فَعَّلَ","type":"فعل ماضٍ","word":"عَلَّمَ"},{"meaning":"من يُعلِّم الناس","pattern":"مُفَعِّل","type":"اسم فاعل","word":"مُعَلِّم"},{"meaning":"أمارة تدلّ على الشيء","pattern":"فَعالة","type":"اسم","word":"عَلامة"}],"gloss":"المعرفة والإدراك واليقين","letters":["ع","ل","م"],"quranCount":854,"root":"علم","timeline":[{"era":"قبل الإسلام","meaning":"الأصل: الأثر والعلامة التي يُستدلّ بها؛ العَلَم للجبل والراية، وعلامة الثوب تدلّ على صاحبه.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"العصر الوسيط","meaning":"غلب معنى إدراك الشيء بحقيقته واليقين به، وتفرّعت «العلوم» وتصنيفها عند العلماء.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"العصر الحديث","meaning":"اختصّ «العلم» بالعلوم التجريبية والطبيعية الحديثة القائمة على الملاحظة والتجربة.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"المعاصر","meaning":"ظهرت تراكيب جديدة: علم البيانات، وعلوم الحاسوب، والتعلّم الآلي.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"}],"senses":[{"source":"مسودة — لم تُراجَع","text":"الأثر والعلامة التي يُستدلّ بها على الشيء","quote":"","quoteType":"بالمعنى"},{"source":"مسودة — لم تُراجَع","text":"إدراك الشيء بحقيقته واليقين به","quote":"","quoteType":"بالمعنى"},{"source":"مسودة — لم تُراجَع","text":"المعرفة المنظّمة، وفي الحديث: العلوم التجريبية القائمة على الملاحظة والتجربة","quote":"","quoteType":"بالمعنى"}],"verifiedBy":""},{"examples":["حكَمَ القاضي بين المتخاصمين بالعدل","الحكمةُ أن تقولَ ما ينفعُ في الوقتِ المناسب"],"forms":[{"meaning":"قضى وفصل بين الخصوم","pattern":"فَعَلَ","type":"فعل ماضٍ","word":"حَكَمَ"},{"meaning":"يقضي ويفصل","pattern":"يَفْعُلُ","type":"فعل مضارع","word":"يَحْكُمُ"},{"meaning":"القضاء والفصل في الأمر","pattern":"فُعْل","type":"مصدر","word":"حُكْم"},{"meaning":"من يقضي أو يتولّى الحكم","pattern":"فاعِل","type":"اسم فاعل","word":"حاكِم"},{"meaning":"وضع الأمور في مواضعها الصحيحة","pattern":"فِعْلة","type":"اسم","word":"حِكْمة"},{"meaning":"مُتقِن للأمور ذو حكمة","pattern":"فَعيل","type":"صفة مشبّهة","word":"حَكيم"},{"meaning":"دار القضاء والفصل في المنازعات","pattern":"مَفْعَلة","type":"اسم مكان","word":"مَحْكَمة"}],"gloss":"الإتقان والقضاء والمنع من الفساد","letters":["ح","ك","م"],"quranCount":210,"root":"حكم","timeline":[{"era":"قبل الإسلام","meaning":"الأصل: المنع والردع عن الفساد؛ الحَكَمة ما أحاط بحنكي الفرس من اللجام ليمنعه ويردعه.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"العصر الوسيط","meaning":"استقرّ على القضاء والفصل بين الخصوم، والحكمة: إتقان الأمور ووضعها في مواضعها.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"العصر الحديث","meaning":"ظهرت «الحكومة» بمعنى السلطة التنفيذية للدولة، و«المحكمة» بمعنى المؤسسة القضائية.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"المعاصر","meaning":"دخلت «الحوكمة» بمعنى إدارة المؤسسات وضوابطها، وشاع مصطلح «الحكم الرشيد».","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"}],"senses":[{"source":"مسودة — لم تُراجَع","text":"المنع والردع عن الفساد","quote":"","quoteType":"بالمعنى"},{"source":"مسودة — لم تُراجَع","text":"القضاء والفصل بين الخصوم","quote":"","quoteType":"بالمعنى"},{"source":"مسودة — لم تُراجَع","text":"الحكمة: إتقان الأمور ووضعها في مواضعها الصحيحة","quote":"","quoteType":"بالمعنى"}],"verifiedBy":""},{"examples":["رحِمَ الرجلُ الضعفاءَ فأعانهم","الأرحامُ يُوصَلون ولا يُقطَعون"],"forms":[{"meaning":"عطف وشفِق على غيره","pattern":"فَعِلَ","type":"فعل ماضٍ","word":"رَحِمَ"},{"meaning":"يعطف ويشفِق","pattern":"يَفْعَلُ","type":"فعل مضارع","word":"يَرْحَمُ"},{"meaning":"الرقّة والعطف والإحسان","pattern":"فَعْلة","type":"مصدر","word":"رَحْمة"},{"meaning":"من يعطف على غيره","pattern":"فاعِل","type":"اسم فاعل","word":"راحِم"},{"meaning":"كثير الرحمة","pattern":"فَعيل","type":"صيغة مبالغة","word":"رَحيم"},{"meaning":"واسع الرحمة الشاملة","pattern":"فَعْلان","type":"صيغة مبالغة","word":"رَحْمن"},{"meaning":"الأقارب وذوو القرابة","pattern":"أَفْعال","type":"جمع","word":"أَرْحام"}],"gloss":"الرقّة والعطف والشفقة","letters":["ر","ح","م"],"quranCount":339,"root":"رحم","timeline":[{"era":"قبل الإسلام","meaning":"الرقّة والتعطّف؛ ومنه الرَّحِم للقرابة، لأنها موضع العطف والصلة بين الأقارب.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"العصر الوسيط","meaning":"ترسّخ المعنى في الرحمة الإلهية الشاملة والإحسان إلى الخلق، ومنه صفتا الرحمن الرحيم.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"العصر الحديث","meaning":"اتسع الاستعمال الإنساني: الرحمة بالضعفاء، والرفق بالحيوان، والرحمة قيمة اجتماعية عامة.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"المعاصر","meaning":"شاعت «صلة الرحم» بوسائل الاتصال الحديثة، و«التراحم» في الخطاب المجتمعي والخيري.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"}],"senses":[{"source":"مسودة — لم تُراجَع","text":"الرقّة والتعطّف والشفقة","quote":"","quoteType":"بالمعنى"},{"source":"مسودة — لم تُراجَع","text":"الرحمة الإلهية الشاملة والإحسان إلى الخلق","quote":"","quoteType":"بالمعنى"},{"source":"مسودة — لم تُراجَع","text":"القرابة وصلة الأرحام، وهي موضع العطف بين الأقارب","quote":"","quoteType":"بالمعنى"}],"verifiedBy":""},{"examples":["سافرَ المسافرُ إلى بلدٍ بعيد","حملَ الحمارُ أسفارًا ثقيلةً من الكتب"],"forms":[{"meaning":"انتقل من بلد إلى بلد","pattern":"فاعَلَ","type":"فعل ماضٍ","word":"سافَرَ"},{"meaning":"ينتقل ويرتحل","pattern":"يُفاعِلُ","type":"فعل مضارع","word":"يُسافِرُ"},{"meaning":"قطع المسافة والانتقال","pattern":"فَعَل","type":"مصدر","word":"سَفَر"},{"meaning":"من هو في سفر","pattern":"مُفاعِل","type":"اسم فاعل","word":"مُسافِر"},{"meaning":"الرسول المُصلِح بين القوم","pattern":"فَعيل","type":"اسم","word":"سَفير"},{"meaning":"الكتاب الكبير","pattern":"فِعْل","type":"اسم","word":"سِفْر"},{"meaning":"الكتب الكبار، جمع سِفْر","pattern":"أَفْعال","type":"جمع","word":"أَسْفار"}],"gloss":"الكشف والظهور، ومنه قطع المسافة","letters":["س","ف","ر"],"quranCount":12,"root":"سفر","timeline":[{"era":"قبل الإسلام","meaning":"الأصل: الكشف والإظهار؛ سفرت المرأة عن وجهها إذا كشفته، وأسفر الصبح إذا أضاء.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"العصر الوسيط","meaning":"غلب معنى قطع المسافة والارتحال بين البلدان، والسفير: الرسول المُصلح بين القوم.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"العصر الحديث","meaning":"ارتبط السفر بوسائل النقل الحديثة، وظهرت «السفارة» مقرًّا للبعثة الدبلوماسية.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"المعاصر","meaning":"صار التخطيط والحجز للسفر إلكترونيًّا، و«السفير» يُطلق أيضًا على ممثّل العلامات والجهات.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"}],"senses":[{"source":"مسودة — لم تُراجَع","text":"الكشف والإظهار، نحو: أسفر الصبح إذا أضاء","quote":"","quoteType":"بالمعنى"},{"source":"مسودة — لم تُراجَع","text":"قطع المسافة والارتحال بين البلدان","quote":"","quoteType":"بالمعنى"},{"source":"مسودة — لم تُراجَع","text":"السفير: الرسول المُصلح بين القوم","quote":"","quoteType":"بالمعنى"}],"verifiedBy":""},{"examples":["كتبَ الكاتبُ مقالَه بقلمٍ جديد","أقسمَ اللهُ بالقلمِ وما يسطرون"],"forms":[{"meaning":"قطع وبرى","pattern":"فَعَلَ","type":"فعل ماضٍ","word":"قَلَمَ"},{"meaning":"يقطع ويبري","pattern":"يَفْعِلُ","type":"فعل مضارع","word":"يَقْلِمُ"},{"meaning":"أداة الكتابة المعروفة","pattern":"فَعَل","type":"اسم","word":"قَلَم"},{"meaning":"جمع قلم","pattern":"أَفْعال","type":"جمع","word":"أَقْلام"},{"meaning":"برى وشذّب، كتقليم الأظافر","pattern":"فَعَّلَ","type":"فعل ماضٍ","word":"قَلَّمَ"},{"meaning":"فعل البري والتشذيب","pattern":"تَفْعيل","type":"مصدر","word":"تَقْليم"},{"meaning":"وعاء تُحفَظ فيه الأقلام","pattern":"مِفْعَلة","type":"اسم آلة","word":"مِقْلَمة"}],"gloss":"القطع والبري، وبه سُمّي قلم الكتابة","letters":["ق","ل","م"],"quranCount":4,"root":"قلم","timeline":[{"era":"قبل الإسلام","meaning":"الأصل: القطع والبري؛ قلمتُ الظفر قطعته، وسُمّي القلم لأنه يُقلم أي يُبرى قبل الكتابة به.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"العصر الوسيط","meaning":"استقرّ اسمًا لأداة الكتابة، وصار رمزًا للعلم والتدوين وأهله.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"العصر الحديث","meaning":"تنوّعت الأقلام (الرصاص والحبر الجاف)، و«الأقلام» صارت كناية عن الكتّاب والصحفيين.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"المعاصر","meaning":"ظهر «القلم الرقمي» للكتابة والرسم على الشاشات اللمسية.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"}],"senses":[{"source":"مسودة — لم تُراجَع","text":"القطع والبري، نحو: قلمتُ الظفر إذا قطعته","quote":"","quoteType":"بالمعنى"},{"source":"مسودة — لم تُراجَع","text":"أداة الكتابة المعروفة، ورمز العلم والتدوين","quote":"","quoteType":"بالمعنى"},{"source":"مسودة — لم تُراجَع","text":"الأقلام كناية عن الكتّاب والصحفيين","quote":"","quoteType":"بالمعنى"}],"verifiedBy":""},{"examples":["درَسَ الطالبُ درسَ النحوِ جيدًا","بنى أهلُ القريةِ مدرسةً جديدة"],"forms":[{"meaning":"تعلَّم وتتبَّع العلم","pattern":"فَعَلَ","type":"فعل ماضٍ","word":"دَرَسَ"},{"meaning":"يتعلَّم ويذاكر","pattern":"يَفْعُلُ","type":"فعل مضارع","word":"يَدْرُسُ"},{"meaning":"ما يُتعلَّم في جلسة واحدة","pattern":"فَعْل","type":"مصدر","word":"دَرْس"},{"meaning":"من يدرس ويتعلّم","pattern":"فاعِل","type":"اسم فاعل","word":"دارِس"},{"meaning":"التعلّم والبحث المتأنّي","pattern":"فِعالة","type":"مصدر","word":"دِراسة"},{"meaning":"مكان التعلّم والتدريس","pattern":"مَفْعَلة","type":"اسم مكان","word":"مَدْرَسة"},{"meaning":"من يُدرِّس الطلاب","pattern":"مُفَعِّل","type":"اسم فاعل","word":"مُدَرِّس"}],"gloss":"التتبّع والتكرار حتى يثبت الشيء","letters":["د","ر","س"],"quranCount":6,"root":"درس","timeline":[{"era":"قبل الإسلام","meaning":"الأصل: الأثر والعَفاء؛ درس الأثر إذا انمحى، ومن تتبّع الشيء وتكراره جاء معنى المذاكرة.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"العصر الوسيط","meaning":"غلب معنى تعلّم العلم وتتبّعه؛ درس الكتاب قرأه وتفهّمه، والدراسة: البحث والتأمل.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"العصر الحديث","meaning":"صارت «المدرسة» مؤسسة تعليمية نظامية، و«الدراسة» بحثًا علميًّا منهجيًّا.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"المعاصر","meaning":"شاعت «الدراسة» بمعنى البحث الأكاديمي المنشور، وظهرت الدراسة عن بُعد عبر الإنترنت.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"}],"senses":[{"source":"مسودة — لم تُراجَع","text":"تتبّع الشيء وتكراره، ومن الأثر إذا انمحى وعفا","quote":"","quoteType":"بالمعنى"},{"source":"مسودة — لم تُراجَع","text":"تعلّم العلم وتفهّمه بالمذاكرة والقراءة","quote":"","quoteType":"بالمعنى"},{"source":"مسودة — لم تُراجَع","text":"الدراسة: البحث العلمي المنهجي المتأنّي","quote":"","quoteType":"بالمعنى"}],"verifiedBy":""},{"examples":["فتحَ الولدُ البابَ لأخيه","ضاعَ المفتاحُ فلم يستطيعوا الدخول"],"forms":[{"meaning":"أزال الإغلاق","pattern":"فَعَلَ","type":"فعل ماضٍ","word":"فَتَحَ"},{"meaning":"يزيل الإغلاق","pattern":"يَفْعَلُ","type":"فعل مضارع","word":"يَفْتَحُ"},{"meaning":"إزالة الإغلاق، والنصر","pattern":"فَعْل","type":"مصدر","word":"فَتْح"},{"meaning":"من يفتح","pattern":"فاعِل","type":"اسم فاعل","word":"فاتِح"},{"meaning":"آلة فتح الأقفال","pattern":"مِفْعال","type":"اسم آلة","word":"مِفْتاح"},{"meaning":"ما أُزيل إغلاقه","pattern":"مَفْعول","type":"اسم مفعول","word":"مَفْتوح"},{"meaning":"كثير الفتح والفصل بين الخلق","pattern":"فَعّال","type":"صيغة مبالغة","word":"فَتّاح"}],"gloss":"إزالة الإغلاق، ومنه النصر والفصل","letters":["ف","ت","ح"],"quranCount":38,"root":"فتح","timeline":[{"era":"قبل الإسلام","meaning":"الأصل: إزالة الإغلاق ونقيض الإقفال؛ فتح الباب أزال غلقه.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"العصر الوسيط","meaning":"اتسع للنصر ودخول البلاد فتوحًا، وللفصل والقضاء؛ فالله هو الفتّاح الفاصل بين عباده.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"العصر الحديث","meaning":"ظهر «الافتتاح» للمشروعات والمؤسسات، و«الانفتاح» سياسةً اقتصادية واجتماعية.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"المعاصر","meaning":"دخل عالم الحوسبة: فتح الملفات والتطبيقات، و«المفتاح» في التشفير الرقمي.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"}],"senses":[{"source":"مسودة — لم تُراجَع","text":"إزالة الإغلاق ونقيض الإقفال","quote":"","quoteType":"بالمعنى"},{"source":"مسودة — لم تُراجَع","text":"النصر ودخول البلاد فتوحًا","quote":"","quoteType":"بالمعنى"},{"source":"مسودة — لم تُراجَع","text":"الفصل والقضاء بين الخصوم","quote":"","quoteType":"بالمعنى"}],"verifiedBy":""},{"examples":["نصرَ اللهُ عبادَه المؤمنين","كان الأنصارُ أعوانًا لإخوانهم المهاجرين"],"forms":[{"meaning":"أعان وأيَّد على العدو","pattern":"فَعَلَ","type":"فعل ماضٍ","word":"نَصَرَ"},{"meaning":"يعين ويؤيّد","pattern":"يَفْعُلُ","type":"فعل مضارع","word":"يَنْصُرُ"},{"meaning":"العون والغلبة على العدو","pattern":"فَعْل","type":"مصدر","word":"نَصْر"},{"meaning":"من يعين ويؤيّد","pattern":"فاعِل","type":"اسم فاعل","word":"ناصِر"},{"meaning":"كثير النصر والعون","pattern":"فَعيل","type":"صيغة مبالغة","word":"نَصير"},{"meaning":"من نُصِر وأُيِّد","pattern":"مَفْعول","type":"اسم مفعول","word":"مَنْصور"},{"meaning":"الأعوان والمؤيّدون، جمع ناصر","pattern":"أَفْعال","type":"جمع","word":"أَنْصار"}],"gloss":"العون والتأييد على العدو","letters":["ن","ص","ر"],"quranCount":158,"root":"نصر","timeline":[{"era":"قبل الإسلام","meaning":"الأصل: إتيان الخير والعون؛ نصرتُ القوم أعنتهم، ونصر الله الأرض غاثها بالمطر.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"العصر الوسيط","meaning":"استقرّ على التأييد والغلبة على العدوّ، والنصير: المعين المؤيّد.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"العصر الحديث","meaning":"شاع «الانتصار» في الحروب الحديثة، و«النصير» للمؤيّد لقضية أو حزب.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"المعاصر","meaning":"ظهرت «المناصرة» بمعنى دعم القضايا بالحملات والإعلام ووسائل التواصل.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"}],"senses":[{"source":"مسودة — لم تُراجَع","text":"إتيان الخير والعون","quote":"","quoteType":"بالمعنى"},{"source":"مسودة — لم تُراجَع","text":"التأييد والغلبة على العدوّ","quote":"","quoteType":"بالمعنى"},{"source":"مسودة — لم تُراجَع","text":"المناصرة: دعم القضايا بالحملات والإعلام","quote":"","quoteType":"بالمعنى"}],"verifiedBy":""},{"examples":["شربَ الظمآنُ الماءَ العذبَ فارْتَوى","مشربُ القومِ عند البئرِ القديمة"],"forms":[{"meaning":"تناول الماء أو الشراب","pattern":"فَعِلَ","type":"فعل ماضٍ","word":"شَرِبَ"},{"meaning":"يتناول الشراب","pattern":"يَفْعَلُ","type":"فعل مضارع","word":"يَشْرَبُ"},{"meaning":"فعل تناول الشراب","pattern":"فُعْل","type":"مصدر","word":"شُرْب"},{"meaning":"من يشرب","pattern":"فاعِل","type":"اسم فاعل","word":"شارِب"},{"meaning":"كل ما يُشرَب من السوائل","pattern":"فَعال","type":"اسم","word":"شَراب"},{"meaning":"موضع الشرب ومورده","pattern":"مَفْعَل","type":"اسم مكان","word":"مَشْرَب"},{"meaning":"الجرعة الواحدة من الشراب","pattern":"فَعْلة","type":"اسم مرّة","word":"شَرْبة"}],"gloss":"تناول الماء ونحوه من السوائل","letters":["ش","ر","ب"],"quranCount":39,"root":"شرب","timeline":[{"era":"قبل الإسلام","meaning":"تناول الماء ونحوه؛ والمَشرب موضع الشرب، والشِّرب: الحصة والنصيب من الماء.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"العصر الوسيط","meaning":"استقرّ على جرع السوائل، واتسع مجازًا: أُشرب قلبُه حبَّ الشيء إذا خالطه وتمكّن منه.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"العصر الحديث","meaning":"ظهرت «المشروبات» صناعةً ومنتجات معبّأة، وشاع «شرب» بمعنى تدخين التبغ.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"},{"era":"المعاصر","meaning":"تنوّعت المشروبات الحديثة كمشروبات الطاقة والغازية، وارتبط الشرب بالعادات الصحية.","source":"مسودة — لم تُراجَع","quote":"","quoteType":"بالمعنى"}],"senses":[{"source":"مسودة — لم تُراجَع","text":"تناول الماء ونحوه من السوائل","quote":"","quoteType":"بالمعنى"},{"source":"مسودة — لم تُراجَع","text":"الشِّرب: الحصة والنصيب من الماء","quote":"","quoteType":"بالمعنى"},{"source":"مسودة — لم تُراجَع","text":"مجازًا: تمكّن الشيء من القلب، نحو: أُشرب قلبُه حبَّ الشيء","quote":"","quoteType":"بالمعنى"}],"verifiedBy":""}];</script>
@@ -6636,6 +6664,21 @@
           };
           section.hidden = false;
           document.getElementById('basicNotice').hidden = true;
+          return true;
+        }
+        /* بند 18: المعنى الإنجليزي من مقتطف Lane الموجود أصلًا في
+           بيانات الجذر فقط — شريحة حرفية بادئة بحد 260 حرفًا،
+           موسومة بمصدرها، ولا ترجمة مخترعة؛ يظهر حيث يوجد Lane
+           (4,077 جذرًا) ويختفي حيث لا يوجد. */
+        function renderLaneMeaning(excerpts) {
+          var section = document.getElementById('laneMeaningSection');
+          var lane = null;
+          (excerpts || []).forEach(function (ex) { if (!lane && ex.book === ENGLISH_BOOK_NAME) lane = ex; });
+          if (!lane || !lane.text) { section.hidden = true; return false; }
+          var txt = String(lane.text).trim();
+          document.getElementById('laneMeaningText').textContent =
+            txt.length > 260 ? txt.slice(0, 260) + '…' : txt;
+          section.hidden = false;
           return true;
         }
         function renderLexiconCard(ex) {
@@ -8624,10 +8667,10 @@
             card.appendChild(profileRow('التصنيف الصرفي:', classText + ' — تصنيف مشتق من حروف الجذر'));
             /* التكرار المقيس */
             var freq = [];
-            if (typeof d.quranCount === 'number') freq.push('ورد في القرآن ' + arabicCount(d.quranCount, COUNT_FORMS.time));
+            if (typeof d.quranCount === 'number') freq.push('ورد في القرآن ' + arabicCount(d.quranCount, COUNT_FORMS.time) + ' (مرات ورود، وقد يتكرر الجذر في الآية الواحدة)');
             else freq.push('لا ورود قرآني مسجل في المدوّنة');
             if ((d.quranWords || []).length) freq.push('صيغ قرآنية: ' + arabicCount(d.quranWords.length, COUNT_FORMS.word));
-            if (typeof state.verses === 'number') freq.push('آيات مربوطة: ' + arabicCount(state.verses, COUNT_FORMS.verse));
+            if (typeof state.verses === 'number') freq.push('في ' + arabicCount(state.verses, COUNT_FORMS.verse, true) + ' مميزة مربوطة');
             if (state.derivatives && state.derivatives.count != null) freq.push('مشتقات: ' + arabicCount(state.derivatives.count, COUNT_FORMS.derivative));
             card.appendChild(profileRow('الورود والتكرار:', freq.join(' · ')));
             /* الاكتمال مقابل معيار الاكتمال النهائي */
@@ -8848,7 +8891,7 @@
              جملة «لسه مش موثّقة» لجذر موثّق ولو لحظة. */
           document.getElementById('basicNotice').hidden = true;
           document.getElementById('documentedNotice').hidden = true;
-          document.getElementById('quotedMeaningSection').hidden = true;
+          document.getElementById('quotedMeaningSection').hidden = true; document.getElementById('laneMeaningSection').hidden = true;
           /* شارة التصنيف في رأس الصفحة — تبدّل شارة «مراجعة
              أولية»: «موثّق من المعاجم» / «ملخّص تحريري» /
              «بيانات أساسية»، من الداتا فقط عبر rootTier. الجذر
@@ -9130,7 +9173,26 @@
             if (!currentRootEntry || currentRootEntry.data !== d) return;
             if (!idx || !idx.roots) { profile.setDerivatives('unknown'); return; }
             var file = idx.roots[rootHyphenated];
-            if (!file) { profile.setDerivatives(null); return; }
+            if (!file) { /* بند 9: صيغ موسّعة — موثّقة أو مولّدة موسومة ليست شاهدًا */
+              fetch('data/rich-roots/' + encodeURIComponent(rootHyphenated.split('-')[0]) + '.json')
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (recs) {
+                  if (!currentRootEntry || currentRootEntry.data !== d) return;
+                  var rec = null;
+                  (recs || []).forEach(function (x) { if (x.root === rootHyphenated) rec = x; });
+                  profile.setDerivatives(null);
+                  if (!rec || (!rec.attestedForms.length && !rec.generated.length)) return;
+                  dvSection.hidden = false;
+                  dvTitle.textContent = 'صيغ موسّعة';
+                  if (rec.attestedForms.length) {
+                    dvList.appendChild(el('p', 'evidence-note', 'صيغ موثّقة في المدوّنة القرآنية (' + rec.attestedForms.length + '): ' + rec.attestedForms.slice(0, 24).map(function (f) { return f.word; }).join('، ')));
+                  }
+                  if (rec.generated.length) {
+                    dvList.appendChild(el('p', 'evidence-note', 'صيغ مولّدة قياسًا على أوزان صرفية — ليست شاهدًا ولا دليل ورود: ' + rec.generated.map(function (g) { return g.word + ' (' + g.pattern + ')'; }).join('، ')));
+                  }
+                }).catch(function () { profile.setDerivatives(null); });
+              return;
+            }
             dvSection.hidden = false;
             dvLoading.hidden = false;
             loadDerivativeFile(file).then(function (entries) {
@@ -9287,7 +9349,7 @@
                 if (entries[i].root === rootHyphenated) { found = entries[i]; break; }
               }
               if (!found || !found.excerpts || !found.excerpts.length) { lxSection.hidden = true; profile.setLexicons(null); return; }
-              profile.setLexicons(found.excerpts);
+              profile.setLexicons(found.excerpts); renderLaneMeaning(found.excerpts);
               loadDictionaryShard((d.letters || [])[0]).then(function (shard) {
                 if (!currentRootEntry || currentRootEntry.data !== d) return;
                 var record = shard && shard.map[rootHyphenated];
@@ -20821,6 +20883,25 @@
           card.appendChild(el('p', 'corpus-line', 'الفرق: ' + c.difference));
           card.appendChild(el('p', 'corpus-note', 'الدليل: ' + c.evidence +
             ' — الطريقة ' + c.method + '، المصدر ' + c.source + '. ' + c.resolutionNote));
+          if (document.body.classList.contains('owner-mode') && !c.resolution) {
+            var decisions = {};
+            try { decisions = JSON.parse(localStorage.getItem('arumah-conflict-decisions') || '{}'); } catch (e) {}
+            var row = el('p', 'corpus-line', 'قرار المالك المحلي: ');
+            [['a','ترجيح أ'],['b','ترجيح ب'],['both','كلاهما ثابت'],['needs-source','يحتاج مصدر حسم']].forEach(function (opt) {
+              var btn = el('button', 'download-btn', opt[1] + (decisions[c.id] === opt[0] ? ' ✓' : ''));
+              btn.type = 'button';
+              btn.setAttribute('aria-label', 'قرار تعارض ' + c.root + ': ' + opt[1]);
+              btn.addEventListener('click', function () {
+                var d = {};
+                try { d = JSON.parse(localStorage.getItem('arumah-conflict-decisions') || '{}'); } catch (e) {}
+                d[c.id] = opt[0];
+                try { localStorage.setItem('arumah-conflict-decisions', JSON.stringify(d)); } catch (e) {}
+                renderConflict();
+              });
+              row.appendChild(btn);
+            });
+            card.appendChild(row);
+          }
           return card;
         }
         function renderConflict() {
@@ -24251,10 +24332,10 @@
       })();
     </script>
 <script>
-      /* إخفاء الأدوات الداخلية عن العملاء — فتح المالك: ?owner=1 أو ٧ نقرات على العنوان */
-      (function(){try{var q=new URLSearchParams(location.search);
-        if(q.get('owner')==='1')localStorage.setItem('arumah-owner','1');
-        if(q.get('owner')==='0')localStorage.removeItem('arumah-owner');
+      /* إخفاء الأدوات الداخلية عن العملاء — فتح المالك: ٧ نقرات على العنوان أو قفل الفوتر فقط.
+         حدّ صريح: ده إخفاء على مستوى الواجهة في موقع ثابت، مش تحكّم في الوصول؛
+         ملفات البيانات عامة بطبيعة الاستضافة الثابتة. */
+      (function(){try{
         if(localStorage.getItem('arumah-owner')==='1')document.body.classList.add('owner-mode');
         var t=document.getElementById('app-title'),n=0,timer=null;
         if(t)t.addEventListener('click',function(){n++;clearTimeout(timer);
@@ -24276,8 +24357,16 @@
           fetch('data/literature/index.json').then(function(r){return r.json();}).then(function(d){if(d&&d.meta&&d.meta.totals){document.getElementById('opPoetry').textContent=eastern(d.meta.totals.verses);document.getElementById('opProse').textContent=eastern(d.meta.totals.passages);}}).catch(function(){});}
         if(lock)lock.addEventListener('click',function(){if(panel.hidden)openPanel();else panel.hidden=true;});
         panel.querySelectorAll('[data-op-target]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.getAttribute('data-op-target'));if(t)t.click();});});
+        var laneLink=document.getElementById('laneMeaningLink');
+        if(laneLink)laneLink.addEventListener('click',function(){var w=document.getElementById('rootLexiconsEnglish');if(w){w.hidden=false;w.scrollIntoView({behavior:'smooth',block:'start'});}});
+        function refreshDecided(){try{var d=JSON.parse(localStorage.getItem('arumah-conflict-decisions')||'{}');var s=document.getElementById('opConflictDecided');if(s)s.textContent='قرارات محلية مسجلة: '+Object.keys(d).length+' من ٢٠٤.';}catch(e){}}
+        refreshDecided();
+        var expBtn=document.getElementById('opConflictExport');
+        if(expBtn)expBtn.addEventListener('click',function(){var d='{}';try{d=localStorage.getItem('arumah-conflict-decisions')||'{}';}catch(e){}
+          var blob=new Blob([d],{type:'application/json'});var a=document.createElement('a');
+          a.href=URL.createObjectURL(blob);a.download='arumah-conflict-decisions.json';a.click();
+          setTimeout(function(){URL.revokeObjectURL(a.href);},1000);});
         document.getElementById('opHideBtn').addEventListener('click',function(){document.body.classList.remove('owner-mode');localStorage.removeItem('arumah-owner');panel.hidden=true;});
-        if(localStorage.getItem('arumah-owner')==='1'&&new URLSearchParams(location.search).get('panel')==='1')openPanel();
       }catch(e){}})();
     </script>
 <script>
@@ -24351,7 +24440,7 @@ var D={
 "المجموعات والمجلدات":"Collections and folders","الدفتر العابر للكتب":"Cross-book notebook",
 "حفظ جذر أو كلمة أو آية أو بحث أو مصدر":"Save a root, word, verse, search or source",
 "إخفاء الأدوات الداخلية":"Hide internal tools","أرومة — مجاني وبدون إعلانات":"Arumah — free, no ads",
-"أرومة — قاموس جذور الكلمات العربية · مجاني وبدون إعلانات · البيانات برخصة CC BY-SA ٤.٠":"Arumah — Dictionary of Arabic Word Roots · free, no ads · data under CC BY-SA 4.0",
+"أرومة — قاموس جذور الكلمات العربية · مجاني وبدون إعلانات":"Arumah — Dictionary of Arabic Word Roots · free, no ads","الترخيص طبقي بحسب المصدر — النص القرآني ملك عام؛ نصوص ويكي مصدر العربية CC BY-SA مع النسبة إلى مصدرها؛ مادة Lane CC BY-SA 3.0 مع النسبة؛ المواد القديمة مجهولة الترخيص مقيدة لا يُعاد نشرها بلا إذن؛ وكود «أرومة» وبياناتها الأصلية ملك صاحبها مهندس أحمد عبد المقصود — انظر صفحة المصادر.":"Layered licensing by source — Qur'an text is public domain; Arabic Wikisource texts CC BY-SA with attribution; Lane material CC BY-SA 3.0 with attribution; legacy unknown-license material is restricted; Arumah code and original data belong to Eng. Ahmed AbdelMaksoud — see Sources.",
 "واجهة البيانات API":"Data API","ترخيص البيانات":"Data license","مجاني ومفتوح":"Free and open",
 "ما هو «أرومة»؟":"What is Arumah?","لماذا صُنع؟":"Why was it made?","من أين تأتي المعاني؟":"Where do meanings come from?",
 "من أين تأتي المشتقات؟":"Where do derivatives come from?","المنهجية والحدود":"Methodology and limits",
@@ -24360,7 +24449,7 @@ var D={
 var btn=document.createElement('button');
 btn.type='button';btn.id='langToggleBtn';btn.className='lang-toggle';
 btn.setAttribute('aria-label','Switch language / تبديل اللغة');
-btn.style.cssText='position:fixed;top:12px;inset-inline-end:12px;z-index:9999;min-width:64px;min-height:44px;padding:10px 16px;border-radius:999px;border:1px solid currentColor;background:rgba(20,14,8,.85);color:#f3e2c2;font-size:var(--text-md);cursor:pointer';
+btn.style.cssText='position:fixed;top:12px;inset-inline-end:12px;z-index:9999;min-width:64px;min-height:44px;cursor:pointer';
 document.body.appendChild(btn);
 var lang='ar';try{lang=localStorage.getItem('arumah-lang')||'ar';}catch(e){}
 var orig=new WeakMap();
@@ -24501,6 +24590,45 @@ if(panel){
   });
   panel.appendChild(wf);
 }
+})();
+</script>
+<script>
+/* بند 14: حفظ محلي IndexedDB — مرآة لمفاتيح arumah-* في localStorage
+   (مساحة العمل/الملاحظات/المفضلة/الكاش) واسترجاع المفقود منها عند الفتح.
+   هذا حفظ على نفس الجهاز والمتصفح فقط؛ المزامنة بين الأجهزة تحتاج
+   خادمًا وحسابًا (بند 19 مستبعد) فلا تُدّعى هنا. */
+(function(){
+  if(!window.indexedDB) return;
+  function open(){return new Promise(function(res,rej){
+    var r=indexedDB.open('arumah-local',1);
+    r.onupgradeneeded=function(){r.result.createObjectStore('kv');};
+    r.onsuccess=function(){res(r.result);}; r.onerror=function(){rej(r.error);};});}
+  function tx(db,mode,fn){return new Promise(function(res,rej){
+    var t=db.transaction('kv',mode),st=t.objectStore('kv'),out;
+    fn(st,function(v){out=v;}); t.oncomplete=function(){res(out);};
+    t.onerror=function(){rej(t.error);};});}
+  open().then(function(db){
+    return tx(db,'readonly',function(st,done){
+      var req=st.getAllKeys(); req.onsuccess=function(){
+        var keys=req.result||[],pending=keys.length,restored=0;
+        if(!pending){done(0);return;}
+        keys.forEach(function(k){var g=st.get(k);g.onsuccess=function(){
+          try{if(localStorage.getItem(k)===null&&typeof g.result==='string'){localStorage.setItem(k,g.result);restored++;}}catch(e){}
+          if(--pending===0)done(restored);};});};
+    }).then(function(restored){
+      if(restored>0&&!sessionStorage.getItem('arumah-idb-restored')){
+        sessionStorage.setItem('arumah-idb-restored','1'); location.reload(); return;}
+      function mirror(){
+        var pairs=[];
+        try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+          if(k&&k.indexOf('arumah-')===0)pairs.push([k,localStorage.getItem(k)]);}}catch(e){}
+        tx(db,'readwrite',function(st){pairs.forEach(function(pr){st.put(pr[1],pr[0]);});}).catch(function(){});
+      }
+      mirror(); setInterval(mirror,5000);
+      document.addEventListener('visibilitychange',function(){if(document.hidden)mirror();});
+      window.addEventListener('beforeunload',mirror);
+    });
+  }).catch(function(){});
 })();
 </script>
 </body>
