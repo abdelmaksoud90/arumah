@@ -3,7 +3,7 @@
   "phase": 44,
   "name": "ADMIN CENTER",
   "schemaVersion": 1,
-  "builtAt": "2026-12-15T06:29:56.201Z",
+  "builtAt": "2026-12-17T06:08:49.735Z",
   "declaration": "مركز إدارة محلي على الجهاز فقط: لوحة تجمع حالة الجذور والكلمات والمصادر والمعاجم والاستيرادات والمراجعات والتعارضات والمستخدمين والسجلات والنسخ والصحة من طبقات مسجلة، بإعدادات وسجل تدقيق محليين وتصدير تقرير — بلا خادم ولا حسابات ولا تسجيل دخول ولا ادعاء حماية، وأفعال الإدارة لا تغيّر البيانات المنشورة.",
   "method": "كل عدّ من بيان طبقته المسجلة (جودة/اكتمال/مراجعة/تعارض/مفقود/إصدارات/نسب) أو من البيانات نفسها؛ الاستيرادات والمستخدمون صفر صريح لأنه لا محرك استيراد ولا حسابات بعد؛ الإعدادات والسجل في localStorage على الجهاز بسقف معلن وتصدير JSON.",
   "publishState": {
@@ -23,15 +23,15 @@
    "records": 30215,
    "reviewTotal": 291,
    "conflictTotal": 234,
-   "conflictResolved": 0,
+   "conflictResolved": 30,
    "missingGaps": 26,
-   "qualityScore": 89.52,
+   "qualityScore": 89.55,
    "criticalViolations": 0,
-   "completenessAverage": 47.66,
-   "versionLayers": 43,
-   "versionFiles": 1089,
-   "lineageChains": 45,
-   "lineageGaps": 29,
+   "completenessAverage": 47.77,
+   "versionLayers": 44,
+   "versionFiles": 1118,
+   "lineageChains": 46,
+   "lineageGaps": 30,
    "users": 0,
    "imports": 0,
    "backend": false,
@@ -44,7 +44,7 @@
     "label": "الجذور",
     "status": "recorded",
     "count": 9302,
-    "detail": "جذور مسجلة؛ معانٍ موثقة 9176، عارية 12، مكتملة الطبقات الأربع 9176",
+    "detail": "جذور مسجلة؛ معانٍ موثقة 9290، عارية 12، مكتملة الطبقات الأربع 9290",
     "source": "data/roots.json + data/meanings/index.json"
    },
    {
@@ -59,8 +59,8 @@
     "id": "sources",
     "label": "المصادر",
     "status": "recorded",
-    "count": 37,
-    "detail": "طبقات بمصدر مسجل من 44 طبقة منشورة؛ الباقي فجوة نسب صريحة في Phase 43",
+    "count": 38,
+    "detail": "طبقات بمصدر مسجل من 45 طبقة منشورة؛ الباقي فجوة نسب صريحة في Phase 43",
     "source": "data/data-lineage/index.json"
    },
    {
@@ -92,7 +92,7 @@
     "label": "التعارضات",
     "status": "recorded",
     "count": 234,
-    "detail": "محلولة 0 وغير محلولة 234؛ الطرفان معروضان بمصدرهما",
+    "detail": "محلولة 30 وغير محلولة 204؛ الطرفان معروضان بمصدرهما",
     "source": "data/conflict/index.json"
    },
    {
@@ -108,7 +108,7 @@
     "label": "جودة البيانات",
     "status": "recorded",
     "count": 35,
-    "detail": "قواعد تحقق؛ ناجحة 19 ومنتظرة 16؛ مخالفات حرجة 0؛ درجة 89.52/100",
+    "detail": "قواعد تحقق؛ ناجحة 19 ومنتظرة 16؛ مخالفات حرجة 0؛ درجة 89.55/100",
     "source": "data/data-quality/index.json"
    },
    {
@@ -116,23 +116,23 @@
     "label": "اكتمال الجذور",
     "status": "recorded",
     "count": 9302,
-    "detail": "متوسط اكتمال 47.66/100 بعشرة أبعاد مسجلة",
+    "detail": "متوسط اكتمال 47.77/100 بعشرة أبعاد مسجلة",
     "source": "data/root-completeness/index.json"
    },
    {
     "id": "versions",
     "label": "الإصدارات",
     "status": "recorded",
-    "count": 43,
-    "detail": "طبقات مُصدَّرة؛ ملفات 1089 ببصماتها؛ سجل تغيير 24 قيدًا",
+    "count": 44,
+    "detail": "طبقات مُصدَّرة؛ ملفات 1118 ببصماتها؛ سجل تغيير 24 قيدًا",
     "source": "data/versioned-data/index.json"
    },
    {
     "id": "lineage",
     "label": "سلسلة المصدر",
     "status": "recorded",
-    "count": 45,
-    "detail": "سلاسل؛ مراحل موثقة 236 من 270؛ فجوات صريحة 29",
+    "count": 46,
+    "detail": "سلاسل؛ مراحل موثقة 241 من 276؛ فجوات صريحة 30",
     "source": "data/data-lineage/index.json"
    },
    {
@@ -176,8 +176,8 @@
    "ktbVerses": 279,
    "elmVerses": 728,
    "coveragePct": 98.53,
-   "meanings": 9176,
-   "senses": 9266,
+   "meanings": 9290,
+   "senses": 9380,
    "evidence": 85181,
    "patterns": 41,
    "gold": {

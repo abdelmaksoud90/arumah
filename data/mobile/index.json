@@ -3,7 +3,7 @@
   "phase": 53,
   "name": "Mobile",
   "schemaVersion": 1,
-  "builtAt": "2026-12-15T06:30:04.823Z",
+  "builtAt": "2026-12-17T05:54:56.964Z",
   "declaration": "تدقيق جوال حقيقي بنيوي: viewport وأهداف لمس 44px وحقول 16px بلا تزويـم iOS ونقاط تحول ومنع تمرير أفقي وجداول بغلاف تمرير وبيانات تثبيت PWA كاملة، على أسطح الماستر الثمانية، بلا تغيير منطق أو بيانات.",
   "method": "بناء حتمي من index.html وassets/manifest.json وأبعاد PNG وsw.js: عدّ قواعد min-height وحل أحجام خطوط الحقول من الرموز وفحص العلامات والمحاكاة العرضية؛ أي هدف تحت 44px أو حقل تحت 16px أو 100vw أو موضع ثابت يوقف البناء.",
   "publishState": {
@@ -16,10 +16,10 @@
   },
   "summary": {
    "surfaces": 8,
-   "minHeightRules": 49,
-   "minHeightAtLeast44": 49,
+   "minHeightRules": 67,
+   "minHeightAtLeast44": 67,
    "smallTargets": 0,
-   "fieldRules": 10,
+   "fieldRules": 13,
    "smallFields": 0,
    "minFieldFontPx": 16,
    "breakpoints640": 9,
@@ -28,9 +28,9 @@
    "icons": 3,
    "appleIconPx": 180,
    "controls": 140,
-   "buttons": 264,
+   "buttons": 266,
    "checkboxes": 17,
-   "homepageBytes": 1797666,
+   "homepageBytes": 1837079,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
@@ -48,8 +48,8 @@
    "width100vw": 0,
    "fixedPosition": 3,
    "safeMinmax": 2,
-   "flexWrap": 32,
-   "minWidthZero": 18,
+   "flexWrap": 33,
+   "minWidthZero": 19,
    "tableWrapScroll": true,
    "safeArea": 6
   },
@@ -116,7 +116,7 @@
    "inputs": 74,
    "selects": 52,
    "textareas": 14,
-   "buttons": 264,
+   "buttons": 266,
    "checkboxes": 17,
    "navGroups": 7,
    "backButtons": 63
@@ -402,6 +402,78 @@
     {
      "sel": ".owner-credit .owner-phone",
      "px": 44
+    },
+    {
+     "sel": ".hero .search input",
+     "px": 52
+    },
+    {
+     "sel": ".hero .search button",
+     "px": 52
+    },
+    {
+     "sel": ".chip",
+     "px": 48
+    },
+    {
+     "sel": ".task-card",
+     "px": 88
+    },
+    {
+     "sel": ".nav-summary",
+     "px": 60
+    },
+    {
+     "sel": ".browse-btn",
+     "px": 52
+    },
+    {
+     "sel": ".install-btn",
+     "px": 52
+    },
+    {
+     "sel": ".back-btn, .home-link",
+     "px": 48
+    },
+    {
+     "sel": ".download-btn, .generator-btn, .correct-send, .welcome-start",
+     "px": 52
+    },
+    {
+     "sel": ".section-nav button, .dict-tabs [role=\"tab\"]",
+     "px": 48
+    },
+    {
+     "sel": ".back-to-top",
+     "px": 52
+    },
+    {
+     "sel": ".welcome-search input",
+     "px": 50
+    },
+    {
+     "sel": ".welcome-search button",
+     "px": 50
+    },
+    {
+     "sel": ".welcome-shortcuts button, .welcome-skip",
+     "px": 48
+    },
+    {
+     "sel": ".footer-link",
+     "px": 48
+    },
+    {
+     "sel": ".owner-lock",
+     "px": 48
+    },
+    {
+     "sel": ".app-footer .owner-phone, .welcome-card .owner-phone",
+     "px": 48
+    },
+    {
+     "sel": ".task-card",
+     "px": 76
     }
    ],
    "smallTargets": []
@@ -446,6 +518,18 @@
    {
     "sel": ".welcome-search input",
     "fontSizePx": 16
+   },
+   {
+    "sel": ".hero .search input",
+    "fontSizePx": 21
+   },
+   {
+    "sel": ".welcome-search input",
+    "fontSizePx": 19
+   },
+   {
+    "sel": ".hero .search input",
+    "fontSizePx": 18
    }
   ],
   "fixes": [
@@ -464,8 +548,8 @@
    "ktbVerses": 279,
    "elmVerses": 728,
    "coveragePct": 98.53,
-   "meanings": 9176,
-   "senses": 9266,
+   "meanings": 9290,
+   "senses": 9380,
    "evidence": 85181,
    "patterns": 41,
    "gold": {
@@ -480,7 +564,7 @@
    "roots": "2bf0c448a1351bd505c1e8686a394d29c0a3feee7df62108655fa9830c88b135",
    "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
    "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
-   "meanings": "2ea10ba034436634d2f743b92c3121d0b261831b96b20577c98c52aa62dab80a"
+   "meanings": "f11bb8bc6e8a921c5de144749ac95ee3843b038d8450718b107f44a79ad4d1aa"
   },
   "limitations": [
    "التحقق البصري الفعلي على هاتف المستخدم صباحًا؛ لا متصفح رسومي متاح هنا فالدليل بنيوي من HTML/CSS وبيانات PWA والمحاكاة العرضية.",

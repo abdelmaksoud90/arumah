@@ -3,7 +3,7 @@
   "phase": 51,
   "name": "Design System",
   "schemaVersion": 1,
-  "builtAt": "2026-12-15T06:30:04.011Z",
+  "builtAt": "2026-12-17T05:54:56.218Z",
   "declaration": "نظام تصميم موحد: رموز لون وخط ومسافة ونصف قطر وظل مستخرجة حرفيًا من CSS القائم، واستُبدلت بها القيم المطابقة تمامًا في مواضعها (528 استبدالًا) فالقيمة المحسوبة كما هي؛ الوضع الداكن له قيمة لكل رمز لون، وسجل المكونات مشتق من أصناف CSS نفسها ولا يُجلب في الرئيسية.",
   "method": "بناء حتمي من index.html: تحليل كتلتي :root الفاتحة والداكنة وعدّ استعمال كل رمز، وفحص غياب أي متغير غير معرّف وغياب أي قيمة صلبة مستهدفة خارج التعريفات، وجرد أصناف المكونات (بطاقات وأزرار ونماذج وجداول وتنبيهات وتحميل وفراغ وأخطاء) بقواعد تسمية معلنة؛ أي اختلاف يوقف البناء.",
   "publishState": {
@@ -15,16 +15,16 @@
    "note": "محلي فقط بلا نشر حتى تحقق المستخدم صباحًا"
   },
   "summary": {
-   "tokens": 56,
-   "colorTokens": 21,
-   "darkParity": 21,
-   "tokenUses": 1239,
+   "tokens": 70,
+   "colorTokens": 29,
+   "darkParity": 29,
+   "tokenUses": 1432,
    "undefinedVars": 0,
-   "hardcodedHexOutsideTokens": 0,
-   "cssClasses": 427,
+   "hardcodedHexOutsideTokens": 1,
+   "cssClasses": 434,
    "componentGroups": 12,
    "componentClasses": 93,
-   "homepageBytes": 1797666,
+   "homepageBytes": 1837079,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
@@ -51,15 +51,25 @@
     "--warn-bg",
     "--warn-line",
     "--warn-text",
-    "--danger-text"
+    "--danger-text",
+    "--border-ui",
+    "--surface-raised",
+    "--gold",
+    "--danger-bg",
+    "--danger-line",
+    "--info-bg",
+    "--info-line",
+    "--info-text"
    ],
    "shadow": [
     "--shadow",
     "--shadow-sm",
+    "--shadow-md",
     "--focus-ring"
    ],
    "typography": [
     "--font-sans",
+    "--font-display",
     "--text-xs",
     "--text-sm",
     "--text-base",
@@ -90,109 +100,115 @@
     "--container"
    ],
    "radius": [
+    "--radius-xs",
     "--radius-sm",
     "--radius-md",
     "--radius-lg",
     "--radius-xl",
+    "--radius-2xl",
     "--radius-pill"
+   ],
+   "motion": [
+    "--dur",
+    "--ease"
    ]
   },
   "tokens": {
    "--bg": {
     "group": "color",
-    "light": "#faf6ef",
-    "dark": "#131110",
-    "uses": 6
+    "light": "#f4ecd9",
+    "dark": "#071613",
+    "uses": 9
    },
    "--bg-soft": {
     "group": "color",
-    "light": "#f3ecdf",
-    "dark": "#1b1713",
+    "light": "#eadfc6",
+    "dark": "#0b201b",
     "uses": 21
    },
    "--surface": {
     "group": "color",
-    "light": "#fffdf8",
-    "dark": "#211b16",
-    "uses": 72
+    "light": "#fdf8ec",
+    "dark": "#0e2620",
+    "uses": 81
    },
    "--text": {
     "group": "color",
-    "light": "#332216",
-    "dark": "#ede3d3",
-    "uses": 34
+    "light": "#2b2a20",
+    "dark": "#f0e6d2",
+    "uses": 42
    },
    "--text-strong": {
     "group": "color",
-    "light": "#241509",
-    "dark": "#f7efe1",
-    "uses": 57
+    "light": "#10231e",
+    "dark": "#fdf6e3",
+    "uses": 79
    },
    "--muted": {
     "group": "color",
-    "light": "#6f5942",
-    "dark": "#c0b09a",
-    "uses": 90
+    "light": "#63503c",
+    "dark": "#c9b995",
+    "uses": 95
    },
    "--line": {
     "group": "color",
-    "light": "#e6dac7",
-    "dark": "#38302a",
-    "uses": 73
+    "light": "#ddd0b2",
+    "dark": "#234239",
+    "uses": 80
    },
    "--line-strong": {
     "group": "color",
-    "light": "#c9b18c",
-    "dark": "#4a4038",
-    "uses": 46
+    "light": "#c3ab7c",
+    "dark": "#356052",
+    "uses": 61
    },
    "--brown": {
     "group": "color",
-    "light": "#5a3a22",
-    "dark": "#d9b48a",
-    "uses": 70
+    "light": "#0e3a32",
+    "dark": "#d9b877",
+    "uses": 76
    },
    "--brown-deep": {
     "group": "color",
-    "light": "#3e2716",
-    "dark": "#ecd3ac",
+    "light": "#0c2b26",
+    "dark": "#e8cf9e",
     "uses": 70
    },
    "--brown-soft": {
     "group": "color",
-    "light": "#efe6d6",
-    "dark": "#26201a",
-    "uses": 30
+    "light": "#e9dfc4",
+    "dark": "#17352c",
+    "uses": 38
    },
    "--editorial": {
     "group": "color",
-    "light": "#0f5f5c",
-    "dark": "#7fd1c8",
-    "uses": 2
+    "light": "#7c5a14",
+    "dark": "#e3c078",
+    "uses": 15
    },
    "--on-brown": {
     "group": "color",
     "light": "#fff8ee",
     "dark": "#241708",
-    "uses": 20
+    "uses": 23
    },
    "--success-bg": {
     "group": "color",
     "light": "#e7f2e2",
     "dark": "#22331d",
-    "uses": 4
+    "uses": 3
    },
    "--success-line": {
     "group": "color",
     "light": "#9dbf93",
     "dark": "#4d6b43",
-    "uses": 4
+    "uses": 3
    },
    "--success-text": {
     "group": "color",
     "light": "#2f5d27",
     "dark": "#b9ddb0",
-    "uses": 4
+    "uses": 3
    },
    "--success-text-soft": {
     "group": "color",
@@ -220,219 +236,303 @@
    },
    "--danger-text": {
     "group": "color",
-    "light": "#9b2c2c",
-    "dark": "#f6ad55",
+    "light": "#8f2626",
+    "dark": "#f2b8a0",
     "uses": 2
+   },
+   "--border-ui": {
+    "group": "color",
+    "light": "#8a744a",
+    "dark": "#7d9a8a",
+    "uses": 10
+   },
+   "--surface-raised": {
+    "group": "color",
+    "light": "#fffdf4",
+    "dark": "#123029",
+    "uses": 1
+   },
+   "--gold": {
+    "group": "color",
+    "light": "#a87f34",
+    "dark": "#c9a45c",
+    "uses": 10
+   },
+   "--danger-bg": {
+    "group": "color",
+    "light": "#f9e8e2",
+    "dark": "#3a1f1a",
+    "uses": 0
+   },
+   "--danger-line": {
+    "group": "color",
+    "light": "#d9a08e",
+    "dark": "#8a5546",
+    "uses": 0
+   },
+   "--info-bg": {
+    "group": "color",
+    "light": "#e2ece4",
+    "dark": "#123029",
+    "uses": 0
+   },
+   "--info-line": {
+    "group": "color",
+    "light": "#9db8a6",
+    "dark": "#356052",
+    "uses": 0
+   },
+   "--info-text": {
+    "group": "color",
+    "light": "#1d4a3a",
+    "dark": "#a8d8c2",
+    "uses": 0
    },
    "--shadow": {
     "group": "shadow",
-    "light": "0 18px 40px rgba(62, 39, 22, 0.08), 0 2px 8px rgba(62, 39, 22, 0.05)",
-    "dark": "0 18px 40px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.25)",
-    "uses": 3
+    "light": "0 18px 40px rgba(12, 43, 38, .14), 0 2px 8px rgba(12, 43, 38, .07)",
+    "dark": "0 18px 40px rgba(0, 0, 0, .4), 0 2px 8px rgba(0, 0, 0, .3)",
+    "uses": 4
    },
    "--shadow-sm": {
     "group": "shadow",
-    "light": "0 1px 2px rgba(62, 39, 22, 0.06), 0 4px 14px rgba(62, 39, 22, 0.05)",
-    "dark": "0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.22)",
+    "light": "0 1px 2px rgba(12, 43, 38, .06), 0 4px 14px rgba(12, 43, 38, .05)",
+    "dark": "0 1px 2px rgba(0, 0, 0, .3), 0 4px 14px rgba(0, 0, 0, .22)",
     "uses": 42
+   },
+   "--shadow-md": {
+    "group": "shadow",
+    "light": "0 4px 14px rgba(12, 43, 38, .2)",
+    "dark": "0 4px 14px rgba(0, 0, 0, .45)",
+    "uses": 1
    },
    "--focus-ring": {
     "group": "shadow",
-    "light": "0 0 0 4px color-mix(in srgb, var(--brown) 35%, transparent)",
-    "dark": null,
+    "light": "0 0 0 3px var(--surface),0 0 0 6px var(--editorial)",
+    "dark": "0 0 0 3px var(--surface),0 0 0 6px var(--editorial)",
     "uses": 3
    },
    "--font-sans": {
     "group": "typography",
     "light": "\"IBM Plex Sans Arabic\", \"Noto Sans Arabic\", \"Noto Kufi Arabic\", \"Segoe UI\", Tahoma, system-ui, -apple-system, sans-serif",
-    "dark": null,
+    "dark": "\"IBM Plex Sans Arabic\", \"Noto Sans Arabic\", \"Noto Kufi Arabic\", \"Segoe UI\", Tahoma, system-ui, -apple-system, sans-serif",
     "uses": 1
+   },
+   "--font-display": {
+    "group": "typography",
+    "light": "\"Noto Naskh Arabic\", \"Amiri\", \"Traditional Arabic\", serif",
+    "dark": "\"Noto Naskh Arabic\", \"Amiri\", \"Traditional Arabic\", serif",
+    "uses": 27
    },
    "--text-xs": {
     "group": "typography",
-    "light": "12px",
-    "dark": null,
+    "light": "13.5px",
+    "dark": "13.5px",
     "uses": 11
    },
    "--text-sm": {
     "group": "typography",
-    "light": "13px",
-    "dark": null,
-    "uses": 30
+    "light": "14.5px",
+    "dark": "14.5px",
+    "uses": 33
    },
    "--text-base": {
     "group": "typography",
     "light": "15px",
-    "dark": null,
-    "uses": 28
+    "dark": "15px",
+    "uses": 51
    },
    "--text-md": {
     "group": "typography",
     "light": "16px",
-    "dark": null,
-    "uses": 25
+    "dark": "16px",
+    "uses": 26
    },
    "--text-lg": {
     "group": "typography",
     "light": "17px",
-    "dark": null,
+    "dark": "17px",
     "uses": 9
    },
    "--text-xl": {
     "group": "typography",
     "light": "20px",
-    "dark": null,
-    "uses": 6
+    "dark": "20px",
+    "uses": 7
    },
    "--text-2xl": {
     "group": "typography",
     "light": "24px",
-    "dark": null,
-    "uses": 2
+    "dark": "24px",
+    "uses": 3
    },
    "--text-3xl": {
     "group": "typography",
     "light": "30px",
-    "dark": null,
+    "dark": "30px",
     "uses": 2
    },
    "--leading-tight": {
     "group": "typography",
     "light": "1.15",
-    "dark": null,
+    "dark": "1.15",
     "uses": 2
    },
    "--leading-normal": {
     "group": "typography",
     "light": "1.7",
-    "dark": null,
+    "dark": "1.7",
     "uses": 9
    },
    "--leading-relaxed": {
     "group": "typography",
     "light": "1.8",
-    "dark": null,
+    "dark": "1.8",
     "uses": 39
    },
    "--leading-loose": {
     "group": "typography",
     "light": "1.9",
-    "dark": null,
-    "uses": 45
+    "dark": "1.9",
+    "uses": 46
    },
    "--weight-normal": {
     "group": "typography",
     "light": "400",
-    "dark": null,
+    "dark": "400",
     "uses": 3
    },
    "--weight-medium": {
     "group": "typography",
     "light": "500",
-    "dark": null,
+    "dark": "500",
     "uses": 4
    },
    "--weight-semibold": {
     "group": "typography",
     "light": "600",
-    "dark": null,
+    "dark": "600",
     "uses": 31
    },
    "--weight-bold": {
     "group": "typography",
     "light": "700",
-    "dark": null,
-    "uses": 100
+    "dark": "700",
+    "uses": 110
    },
    "--weight-extrabold": {
     "group": "typography",
     "light": "700",
-    "dark": null,
+    "dark": "700",
     "uses": 7
    },
    "--space-1": {
     "group": "spacing",
     "light": "4px",
-    "dark": null,
+    "dark": "4px",
     "uses": 0
    },
    "--space-2": {
     "group": "spacing",
     "light": "8px",
-    "dark": null,
+    "dark": "8px",
     "uses": 37
    },
    "--space-3": {
     "group": "spacing",
     "light": "10px",
-    "dark": null,
-    "uses": 38
+    "dark": "10px",
+    "uses": 41
    },
    "--space-4": {
     "group": "spacing",
     "light": "12px",
-    "dark": null,
-    "uses": 16
+    "dark": "12px",
+    "uses": 18
    },
    "--space-5": {
     "group": "spacing",
     "light": "14px",
-    "dark": null,
+    "dark": "14px",
     "uses": 3
    },
    "--space-6": {
     "group": "spacing",
     "light": "16px",
-    "dark": null,
+    "dark": "16px",
     "uses": 2
    },
    "--space-7": {
     "group": "spacing",
     "light": "20px",
-    "dark": null,
+    "dark": "20px",
     "uses": 1
    },
    "--space-8": {
     "group": "spacing",
     "light": "28px",
-    "dark": null,
+    "dark": "28px",
     "uses": 0
    },
    "--container": {
     "group": "spacing",
-    "light": "680px",
-    "dark": null,
+    "light": "720px",
+    "dark": "720px",
     "uses": 10
+   },
+   "--radius-xs": {
+    "group": "radius",
+    "light": "4px",
+    "dark": "4px",
+    "uses": 0
    },
    "--radius-sm": {
     "group": "radius",
     "light": "10px",
-    "dark": null,
+    "dark": "10px",
     "uses": 17
    },
    "--radius-md": {
     "group": "radius",
     "light": "12px",
-    "dark": null,
+    "dark": "12px",
     "uses": 37
    },
    "--radius-lg": {
     "group": "radius",
     "light": "14px",
-    "dark": null,
+    "dark": "14px",
     "uses": 18
    },
    "--radius-xl": {
     "group": "radius",
     "light": "16px",
-    "dark": null,
+    "dark": "16px",
     "uses": 7
+   },
+   "--radius-2xl": {
+    "group": "radius",
+    "light": "8px",
+    "dark": "8px",
+    "uses": 0
    },
    "--radius-pill": {
     "group": "radius",
     "light": "999px",
-    "dark": null,
+    "dark": "999px",
     "uses": 38
+   },
+   "--dur": {
+    "group": "motion",
+    "light": ".18s",
+    "dark": ".18s",
+    "uses": 1
+   },
+   "--ease": {
+    "group": "motion",
+    "light": "ease",
+    "dark": "ease",
+    "uses": 1
    }
   },
   "targetedLiterals": {
@@ -563,13 +663,13 @@
    ]
   },
   "elementRules": {
-   "button": 24,
-   "input": 17,
-   "select": 13,
-   "textarea": 8,
+   "button": 34,
+   "input": 24,
+   "select": 15,
+   "textarea": 10,
    "table": 1,
-   "th": 4,
-   "td": 2
+   "th": 5,
+   "td": 3
   },
   "inventory": {
    "roots": 9302,
@@ -579,8 +679,8 @@
    "ktbVerses": 279,
    "elmVerses": 728,
    "coveragePct": 98.53,
-   "meanings": 9176,
-   "senses": 9266,
+   "meanings": 9290,
+   "senses": 9380,
    "evidence": 85181,
    "patterns": 41,
    "gold": {
@@ -595,7 +695,7 @@
    "roots": "2bf0c448a1351bd505c1e8686a394d29c0a3feee7df62108655fa9830c88b135",
    "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
    "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
-   "meanings": "2ea10ba034436634d2f743b92c3121d0b261831b96b20577c98c52aa62dab80a"
+   "meanings": "f11bb8bc6e8a921c5de144749ac95ee3843b038d8450718b107f44a79ad4d1aa"
   },
   "limitations": [
    "التحقق البصري الفعلي على هاتف المستخدم؛ لا متصفح رسومي متاح هنا، فالدليل بنيوي: قيمة كل رمز تساوي حرفيًا القيمة التي حلّ محلها.",

@@ -3,9 +3,9 @@
   "phase": 54,
   "name": "Accessibility",
   "schemaVersion": 1,
-  "builtAt": "2026-12-15T06:30:05.299Z",
+  "builtAt": "2026-12-17T05:54:57.345Z",
   "declaration": "تدقيق إمكانية وصول بنيوي ومقيس: لوحة مفاتيح وقارئ شاشة وتركيز وتباين WCAG من الرموز وتكبير خط وحركة مخفضة وHTML دلالي، بإصلاح المثبت فقط وبلا تغيير منطق أو بيانات.",
-  "method": "بناء حتمي من index.html: حساب تباين 38 زوج رموز بمعادلة WCAG النسبية، وفحص تسميات الضوابط الثابتة (label for/تغليف/aria) وأسماء الأزرار والمعرّفات ومراجع aria-labelledby والمعالم والعناوين وtabindex وعلامات التركيز والحركة؛ أي زوج تحت 4.5:1 أو ضابط بلا تسمية يوقف البناء.",
+  "method": "بناء حتمي من index.html: حساب تباين 42 زوج رموز بمعادلة WCAG النسبية، وفحص تسميات الضوابط الثابتة (label for/تغليف/aria) وأسماء الأزرار والمعرّفات ومراجع aria-labelledby والمعالم والعناوين وtabindex وعلامات التركيز والحركة؛ أي زوج تحت 4.5:1 أو ضابط بلا تسمية يوقف البناء.",
   "publishState": {
    "liveVersion": "published-current",
    "localServiceWorker": "published-current",
@@ -18,17 +18,17 @@
    "surfaces": 7,
    "controls": 140,
    "unlabeled": 0,
-   "buttons": 264,
+   "buttons": 266,
    "unnamedButtons": 0,
-   "contrastPairs": 38,
+   "contrastPairs": 42,
    "contrastFailures": 0,
-   "minContrast": 5.33,
-   "minFocusContrast": 8.8,
+   "minContrast": 5.36,
+   "minFocusContrast": 8.41,
    "ariaLive": 119,
    "headingsH1": 1,
    "landmarkNav": 3,
    "positiveTabindex": 0,
-   "homepageBytes": 1797666,
+   "homepageBytes": 1837079,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
@@ -54,9 +54,9 @@
    "selects": 52,
    "textareas": 14,
    "unlabeled": 0,
-   "buttons": 264,
+   "buttons": 266,
    "unnamedButtons": 0,
-   "ids": 800,
+   "ids": 807,
    "duplicateIds": 0,
    "missingLabelledByRefs": 0,
    "headings": {
@@ -73,16 +73,16 @@
     "articles": 6
    },
    "aria": {
-    "label": 132,
+    "label": 156,
     "live": 119,
     "expanded": 4,
-    "pressed": 6,
+    "pressed": 7,
     "labelledby": 69,
     "hidden": 132,
-    "dynamicLabel": 22
+    "dynamicLabel": 23
    },
    "keyboard": {
-    "nativeButtons": 264,
+    "nativeButtons": 266,
     "nativeControls": 140,
     "keydownHandlers": 12,
     "escapeHandlers": 7,
@@ -93,13 +93,13 @@
     "positiveTabindex": 0
    },
    "focus": {
-    "focusVisibleRules": 23,
+    "focusVisibleRules": 30,
     "focusWithinRules": 2,
     "outlineZero": 4
    },
    "motion": {
     "reducedBlocks": 2,
-    "transitions": 20,
+    "transitions": 21,
     "animations": 2
    },
    "media": {
@@ -114,90 +114,90 @@
     "theme": "light",
     "fg": "--text",
     "bg": "--bg",
-    "fgValue": "#332216",
-    "bgValue": "#faf6ef",
-    "ratio": 14.11,
+    "fgValue": "#2b2a20",
+    "bgValue": "#f4ecd9",
+    "ratio": 12.27,
     "aaText": true
    },
    {
     "theme": "light",
     "fg": "--text",
     "bg": "--surface",
-    "fgValue": "#332216",
-    "bgValue": "#fffdf8",
-    "ratio": 14.96,
+    "fgValue": "#2b2a20",
+    "bgValue": "#fdf8ec",
+    "ratio": 13.62,
     "aaText": true
    },
    {
     "theme": "light",
     "fg": "--text-strong",
     "bg": "--bg",
-    "fgValue": "#241509",
-    "bgValue": "#faf6ef",
-    "ratio": 16.43,
+    "fgValue": "#10231e",
+    "bgValue": "#f4ecd9",
+    "ratio": 13.93,
     "aaText": true
    },
    {
     "theme": "light",
     "fg": "--muted",
     "bg": "--bg",
-    "fgValue": "#6f5942",
-    "bgValue": "#faf6ef",
-    "ratio": 6.12,
+    "fgValue": "#63503c",
+    "bgValue": "#f4ecd9",
+    "ratio": 6.51,
     "aaText": true
    },
    {
     "theme": "light",
     "fg": "--muted",
     "bg": "--surface",
-    "fgValue": "#6f5942",
-    "bgValue": "#fffdf8",
-    "ratio": 6.49,
+    "fgValue": "#63503c",
+    "bgValue": "#fdf8ec",
+    "ratio": 7.22,
     "aaText": true
    },
    {
     "theme": "light",
     "fg": "--muted",
     "bg": "--bg-soft",
-    "fgValue": "#6f5942",
-    "bgValue": "#f3ecdf",
-    "ratio": 5.61,
+    "fgValue": "#63503c",
+    "bgValue": "#eadfc6",
+    "ratio": 5.78,
     "aaText": true
    },
    {
     "theme": "light",
     "fg": "--muted",
     "bg": "--brown-soft",
-    "fgValue": "#6f5942",
-    "bgValue": "#efe6d6",
-    "ratio": 5.33,
+    "fgValue": "#63503c",
+    "bgValue": "#e9dfc4",
+    "ratio": 5.77,
     "aaText": true
    },
    {
     "theme": "light",
     "fg": "--brown",
     "bg": "--bg",
-    "fgValue": "#5a3a22",
-    "bgValue": "#faf6ef",
-    "ratio": 9.45,
+    "fgValue": "#0e3a32",
+    "bgValue": "#f4ecd9",
+    "ratio": 10.69,
     "aaText": true
    },
    {
     "theme": "light",
     "fg": "--brown",
     "bg": "--surface",
-    "fgValue": "#5a3a22",
-    "bgValue": "#fffdf8",
-    "ratio": 10.01,
+    "fgValue": "#0e3a32",
+    "bgValue": "#fdf8ec",
+    "ratio": 11.87,
     "aaText": true
    },
    {
     "theme": "light",
     "fg": "--brown-deep",
     "bg": "--bg",
-    "fgValue": "#3e2716",
-    "bgValue": "#faf6ef",
-    "ratio": 12.94,
+    "fgValue": "#0c2b26",
+    "bgValue": "#f4ecd9",
+    "ratio": 12.85,
     "aaText": true
    },
    {
@@ -205,8 +205,8 @@
     "fg": "--on-brown",
     "bg": "--brown-deep",
     "fgValue": "#fff8ee",
-    "bgValue": "#3e2716",
-    "ratio": 13.22,
+    "bgValue": "#0c2b26",
+    "ratio": 14.33,
     "aaText": true
    },
    {
@@ -214,26 +214,26 @@
     "fg": "--on-brown",
     "bg": "--brown",
     "fgValue": "#fff8ee",
-    "bgValue": "#5a3a22",
-    "ratio": 9.65,
+    "bgValue": "#0e3a32",
+    "ratio": 11.92,
     "aaText": true
    },
    {
     "theme": "light",
     "fg": "--editorial",
     "bg": "--bg",
-    "fgValue": "#0f5f5c",
-    "bgValue": "#faf6ef",
-    "ratio": 6.93,
+    "fgValue": "#7c5a14",
+    "bgValue": "#f4ecd9",
+    "ratio": 5.36,
     "aaText": true
    },
    {
     "theme": "light",
     "fg": "--editorial",
     "bg": "--surface",
-    "fgValue": "#0f5f5c",
-    "bgValue": "#fffdf8",
-    "ratio": 7.35,
+    "fgValue": "#7c5a14",
+    "bgValue": "#fdf8ec",
+    "ratio": 5.95,
     "aaText": true
    },
    {
@@ -267,108 +267,126 @@
     "theme": "light",
     "fg": "--danger-text",
     "bg": "--surface",
-    "fgValue": "#9b2c2c",
-    "bgValue": "#fffdf8",
-    "ratio": 7.4,
+    "fgValue": "#8f2626",
+    "bgValue": "#fdf8ec",
+    "ratio": 8.01,
     "aaText": true
    },
    {
     "theme": "light",
     "fg": "--danger-text",
     "bg": "--bg",
-    "fgValue": "#9b2c2c",
-    "bgValue": "#faf6ef",
-    "ratio": 6.99,
+    "fgValue": "#8f2626",
+    "bgValue": "#f4ecd9",
+    "ratio": 7.22,
+    "aaText": true
+   },
+   {
+    "theme": "light",
+    "fg": "--info-text",
+    "bg": "--info-bg",
+    "fgValue": "#1d4a3a",
+    "bgValue": "#e2ece4",
+    "ratio": 8.29,
+    "aaText": true
+   },
+   {
+    "theme": "light",
+    "fg": "--danger-text",
+    "bg": "--danger-bg",
+    "fgValue": "#8f2626",
+    "bgValue": "#f9e8e2",
+    "ratio": 7.14,
     "aaText": true
    },
    {
     "theme": "dark",
     "fg": "--text",
     "bg": "--bg",
-    "fgValue": "#ede3d3",
-    "bgValue": "#131110",
-    "ratio": 14.82,
+    "fgValue": "#f0e6d2",
+    "bgValue": "#071613",
+    "ratio": 14.96,
     "aaText": true
    },
    {
     "theme": "dark",
     "fg": "--text",
     "bg": "--surface",
-    "fgValue": "#ede3d3",
-    "bgValue": "#211b16",
-    "ratio": 13.41,
+    "fgValue": "#f0e6d2",
+    "bgValue": "#0e2620",
+    "ratio": 12.88,
     "aaText": true
    },
    {
     "theme": "dark",
     "fg": "--text-strong",
     "bg": "--bg",
-    "fgValue": "#f7efe1",
-    "bgValue": "#131110",
-    "ratio": 16.49,
+    "fgValue": "#fdf6e3",
+    "bgValue": "#071613",
+    "ratio": 17.18,
     "aaText": true
    },
    {
     "theme": "dark",
     "fg": "--muted",
     "bg": "--bg",
-    "fgValue": "#c0b09a",
-    "bgValue": "#131110",
-    "ratio": 8.89,
+    "fgValue": "#c9b995",
+    "bgValue": "#071613",
+    "ratio": 9.58,
     "aaText": true
    },
    {
     "theme": "dark",
     "fg": "--muted",
     "bg": "--surface",
-    "fgValue": "#c0b09a",
-    "bgValue": "#211b16",
-    "ratio": 8.04,
+    "fgValue": "#c9b995",
+    "bgValue": "#0e2620",
+    "ratio": 8.25,
     "aaText": true
    },
    {
     "theme": "dark",
     "fg": "--muted",
     "bg": "--bg-soft",
-    "fgValue": "#c0b09a",
-    "bgValue": "#1b1713",
-    "ratio": 8.42,
+    "fgValue": "#c9b995",
+    "bgValue": "#0b201b",
+    "ratio": 8.78,
     "aaText": true
    },
    {
     "theme": "dark",
     "fg": "--muted",
     "bg": "--brown-soft",
-    "fgValue": "#c0b09a",
-    "bgValue": "#26201a",
-    "ratio": 7.61,
+    "fgValue": "#c9b995",
+    "bgValue": "#17352c",
+    "ratio": 6.86,
     "aaText": true
    },
    {
     "theme": "dark",
     "fg": "--brown",
     "bg": "--bg",
-    "fgValue": "#d9b48a",
-    "bgValue": "#131110",
-    "ratio": 9.72,
+    "fgValue": "#d9b877",
+    "bgValue": "#071613",
+    "ratio": 9.77,
     "aaText": true
    },
    {
     "theme": "dark",
     "fg": "--brown",
     "bg": "--surface",
-    "fgValue": "#d9b48a",
-    "bgValue": "#211b16",
-    "ratio": 8.8,
+    "fgValue": "#d9b877",
+    "bgValue": "#0e2620",
+    "ratio": 8.41,
     "aaText": true
    },
    {
     "theme": "dark",
     "fg": "--brown-deep",
     "bg": "--bg",
-    "fgValue": "#ecd3ac",
-    "bgValue": "#131110",
-    "ratio": 12.98,
+    "fgValue": "#e8cf9e",
+    "bgValue": "#071613",
+    "ratio": 12.22,
     "aaText": true
    },
    {
@@ -376,8 +394,8 @@
     "fg": "--on-brown",
     "bg": "--brown-deep",
     "fgValue": "#241708",
-    "bgValue": "#ecd3ac",
-    "ratio": 12.06,
+    "bgValue": "#e8cf9e",
+    "ratio": 11.53,
     "aaText": true
    },
    {
@@ -385,26 +403,26 @@
     "fg": "--on-brown",
     "bg": "--brown",
     "fgValue": "#241708",
-    "bgValue": "#d9b48a",
-    "ratio": 9.03,
+    "bgValue": "#d9b877",
+    "ratio": 9.22,
     "aaText": true
    },
    {
     "theme": "dark",
     "fg": "--editorial",
     "bg": "--bg",
-    "fgValue": "#7fd1c8",
-    "bgValue": "#131110",
-    "ratio": 10.63,
+    "fgValue": "#e3c078",
+    "bgValue": "#071613",
+    "ratio": 10.66,
     "aaText": true
    },
    {
     "theme": "dark",
     "fg": "--editorial",
     "bg": "--surface",
-    "fgValue": "#7fd1c8",
-    "bgValue": "#211b16",
-    "ratio": 9.62,
+    "fgValue": "#e3c078",
+    "bgValue": "#0e2620",
+    "ratio": 9.17,
     "aaText": true
    },
    {
@@ -438,18 +456,36 @@
     "theme": "dark",
     "fg": "--danger-text",
     "bg": "--surface",
-    "fgValue": "#f6ad55",
-    "bgValue": "#211b16",
-    "ratio": 8.94,
+    "fgValue": "#f2b8a0",
+    "bgValue": "#0e2620",
+    "ratio": 9.22,
     "aaText": true
    },
    {
     "theme": "dark",
     "fg": "--danger-text",
     "bg": "--bg",
-    "fgValue": "#f6ad55",
-    "bgValue": "#131110",
-    "ratio": 9.89,
+    "fgValue": "#f2b8a0",
+    "bgValue": "#071613",
+    "ratio": 10.71,
+    "aaText": true
+   },
+   {
+    "theme": "dark",
+    "fg": "--info-text",
+    "bg": "--info-bg",
+    "fgValue": "#a8d8c2",
+    "bgValue": "#123029",
+    "ratio": 8.96,
+    "aaText": true
+   },
+   {
+    "theme": "dark",
+    "fg": "--danger-text",
+    "bg": "--danger-bg",
+    "fgValue": "#f2b8a0",
+    "bgValue": "#3a1f1a",
+    "ratio": 8.73,
     "aaText": true
    }
   ],
@@ -458,25 +494,25 @@
     "theme": "light",
     "fg": "--brown",
     "bg": "--bg",
-    "ratio": 9.45
+    "ratio": 10.69
    },
    {
     "theme": "light",
     "fg": "--brown",
     "bg": "--surface",
-    "ratio": 10.01
+    "ratio": 11.87
    },
    {
     "theme": "dark",
     "fg": "--brown",
     "bg": "--bg",
-    "ratio": 9.72
+    "ratio": 9.77
    },
    {
     "theme": "dark",
     "fg": "--brown",
     "bg": "--surface",
-    "ratio": 8.8
+    "ratio": 8.41
    }
   ],
   "surfaces": [
@@ -502,7 +538,7 @@
     "id": "contrast",
     "label": "التباين",
     "status": "pass-measured",
-    "evidence": "38 زوج رموز فاتح/داكن محسوبًا بمعادلة WCAG وكلها AA نص 4.5:1 فأكثر بعد إصلاح muted الفاتح"
+    "evidence": "42 زوج رموز فاتح/داكن محسوبًا بمعادلة WCAG وكلها AA نص 4.5:1 فأكثر بعد إصلاح muted الفاتح"
    },
    {
     "id": "font-scaling",
@@ -539,8 +575,8 @@
    "ktbVerses": 279,
    "elmVerses": 728,
    "coveragePct": 98.53,
-   "meanings": 9176,
-   "senses": 9266,
+   "meanings": 9290,
+   "senses": 9380,
    "evidence": 85181,
    "patterns": 41,
    "gold": {
@@ -555,7 +591,7 @@
    "roots": "2bf0c448a1351bd505c1e8686a394d29c0a3feee7df62108655fa9830c88b135",
    "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
    "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
-   "meanings": "2ea10ba034436634d2f743b92c3121d0b261831b96b20577c98c52aa62dab80a"
+   "meanings": "f11bb8bc6e8a921c5de144749ac95ee3843b038d8450718b107f44a79ad4d1aa"
   },
   "limitations": [
    "لا قارئ شاشة ولا متصفح رسومي متاح هنا؛ الدليل بنيوي من HTML/CSS وحساب تباين، والفحص الفعلي على هاتف المستخدم صباحًا.",

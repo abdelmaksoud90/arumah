@@ -3,7 +3,7 @@
   "phase": 37,
   "name": "ROOT COMPLETENESS",
   "schemaVersion": 1,
-  "builtAt": "2026-12-15T06:29:45.358Z",
+  "builtAt": "2026-12-17T05:48:42.643Z",
   "declaration": "درجة اكتمال حقيقية لكل جذر من طبقات مسجلة فقط: عشرة أبعاد ×10، كل بعد بعدّ مسجل وقاعدة معلنة، والنقص فجوة في قائمة أولويات — لا جذر ولا معنى مخترع.",
   "method": "الهوية والمصدر والمعاني والكلمات والأوزان والصرف والشواهد والعلاقات والتاريخ والسياق، من جذور/معاجم/دلالة/مشتقات/أوزان/أدلة/تطور/مصحف مسجلة؛ الدرجة مجموع الأبعاد وشرحها عدّ كل بعد وقاعدته.",
   "coverageStandard": {
@@ -19,7 +19,7 @@
    "quranByRoot": 1624,
    "quranCountRoots": 1625,
    "complete4": 1619,
-   "meanings": 9176,
+   "meanings": 9290,
    "lexiconRoots": 9290,
    "derivativeRoots": 1619,
    "derivativeLemmas": 4253,
@@ -149,21 +149,21 @@
     "label": "متوسط",
     "min": 45,
     "max": 59,
-    "roots": 2290
+    "roots": 2300
    },
    {
     "id": "basic",
     "label": "أساسي",
     "min": 30,
     "max": 44,
-    "roots": 5390
+    "roots": 5439
    },
    {
     "id": "deficient",
     "label": "ناقص",
     "min": 0,
     "max": 29,
-    "roots": 71
+    "roots": 12
    }
   ],
   "dimensionAverages": [
@@ -184,8 +184,8 @@
    {
     "id": "meanings",
     "label": "المعاني",
-    "average": 6.91,
-    "zero": 126,
+    "average": 6.99,
+    "zero": 12,
     "full": 10
    },
    {
@@ -219,14 +219,14 @@
    {
     "id": "relations",
     "label": "العلاقات",
-    "average": 3.28,
-    "zero": 6141,
-    "full": 2927
+    "average": 3.3,
+    "zero": 6129,
+    "full": 2939
    },
    {
     "id": "history",
     "label": "التاريخ",
-    "average": 7.73,
+    "average": 7.74,
     "zero": 11,
     "full": 10
    },
@@ -238,7 +238,7 @@
     "full": 103
    }
   ],
-  "averageScore": 47.66,
+  "averageScore": 47.77,
   "maxScore": 96,
   "minScore": 14,
   "gapCategories": [
@@ -250,7 +250,7 @@
    {
     "id": "no-meaning",
     "label": "بلا معنى/حس مسجل",
-    "roots": 126
+    "roots": 12
    },
    {
     "id": "quran-no-meaning",
@@ -270,7 +270,7 @@
    {
     "id": "no-relations",
     "label": "بلا علاقات/حقول مسجلة",
-    "roots": 6141
+    "roots": 6129
    },
    {
     "id": "no-quran-context",
@@ -598,13 +598,455 @@
    {
     "priority": 4,
     "category": "lowest-score",
+    "root": "ش-ي-و",
+    "score": 31,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "المعاني",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "أ-س-ب-ر-ج",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "أ-س-ف-ط",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "أ-ص-ف-ط",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "أ-ص-ف-ع-د",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "أ-ص-و",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "أ-ف-ك-ل",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "أ-ف-و",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "أ-ل-ب-ن",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "أ-ل-ع-ن-ز",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "أ-ن-د-ر-م",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "أ-ن-ك-ل-س",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "أ-ه-و",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "ب-ت-ر-د",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "ب-ت-و",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "ب-ج-و",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "ب-ر-ص-م",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "ب-س-و",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "ب-ش-و",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "ب-ط-و",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "ب-غ-ذ-د",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "ب-غ-ذ-ذ",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "ب-ه-د-ر",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "ب-ه-و-ز",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "ت-ت-و",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
+    "root": "ت-ح-ط",
+    "score": 34,
+    "tier": "basic",
+    "quranCount": 0,
+    "missing": [
+     "المصدر",
+     "الكلمات",
+     "الأوزان",
+     "الصرف",
+     "العلاقات",
+     "السياق"
+    ],
+    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
+   },
+   {
+    "priority": 4,
+    "category": "lowest-score",
     "root": "ت-خ-ط-ع",
-    "score": 27,
-    "tier": "deficient",
+    "score": 34,
+    "tier": "basic",
     "quranCount": 0,
     "missing": [
      "المصدر",
-     "المعاني",
      "الكلمات",
      "الأوزان",
      "الصرف",
@@ -616,481 +1058,12 @@
    {
     "priority": 4,
     "category": "lowest-score",
-    "root": "ج-ح-ش-ن",
-    "score": 27,
-    "tier": "deficient",
+    "root": "ت-س-غ",
+    "score": 34,
+    "tier": "basic",
     "quranCount": 0,
     "missing": [
      "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "ج-ر-ن-د-ق",
-    "score": 27,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "ج-ه-م-ن",
-    "score": 27,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "ح-ث-ك-ل",
-    "score": 27,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "خ-ن-ب-ل",
-    "score": 27,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "د-ر-ع-م",
-    "score": 27,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "ذ-ح-ر",
-    "score": 27,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "س-ذ-م",
-    "score": 27,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "س-ن-ب-ه",
-    "score": 27,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "ش-غ-ز-ن",
-    "score": 27,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "ع-ت-ب-د",
-    "score": 27,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "ع-ز-ه-م",
-    "score": 27,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "ع-ص-ن-ص-ر",
-    "score": 27,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "ع-م-ب-ر",
-    "score": 27,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "ع-ي-ث-م",
-    "score": 27,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "ق-ر-ص-ط-ن",
-    "score": 27,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "ك-ش-خ-ن",
-    "score": 27,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "ل-ث-ل",
-    "score": 27,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "م-ن-د-د",
-    "score": 27,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "ن-ي-ب-ق",
-    "score": 27,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "أ-ب-ه-ل",
-    "score": 28,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "أ-ظ-ظ",
-    "score": 28,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "أ-ن-ب-ج",
-    "score": 28,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "ب-خ-ث-ع",
-    "score": 28,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "ب-خ-ن-ك",
-    "score": 28,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "ب-ذ-ن-ج",
-    "score": 28,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
-     "الكلمات",
-     "الأوزان",
-     "الصرف",
-     "العلاقات",
-     "السياق"
-    ],
-    "reason": "أدنى درجة اكتمال بين ذوي المقتطف المعجمي"
-   },
-   {
-    "priority": 4,
-    "category": "lowest-score",
-    "root": "ب-ن-ق-ص",
-    "score": 28,
-    "tier": "deficient",
-    "quranCount": 0,
-    "missing": [
-     "المصدر",
-     "المعاني",
      "الكلمات",
      "الأوزان",
      "الصرف",
@@ -1118,113 +1091,113 @@
     "letter": "أ",
     "file": "أ.json",
     "roots": 281,
-    "bytes": 20817,
-    "sha256": "baf7630fc26e83d4b8cd1c35616726f77f26f5a2ac9b0cd775e6468ff6ed24c7"
+    "bytes": 20811,
+    "sha256": "f817fc0410fc3d002faa11ea3550fe0cbc538b45b1fac9580915a059c370e98e"
    },
    {
     "letter": "ب",
     "file": "ب.json",
     "roots": 474,
-    "bytes": 35184,
-    "sha256": "d5e15f2f72355013223c6e58896c92e1678ea3ec4cb7ee2196e6a04f4496f3f5"
+    "bytes": 35174,
+    "sha256": "d932678df9bff638ce4b821c241cd61a3d64be00bafe0a84ccee7961fa17eaef"
    },
    {
     "letter": "ت",
     "file": "ت.json",
     "roots": 191,
-    "bytes": 13978,
-    "sha256": "530d2eb34af6a00ca4b557be4a1f17ad6037e7928353ba57451d94e3eee6dde4"
+    "bytes": 13974,
+    "sha256": "1db8563e4f3310e2f5b4fec9e03506817ffe11d129124bb60c70a1e0e90ca2ff"
    },
    {
     "letter": "ث",
     "file": "ث.json",
     "roots": 153,
     "bytes": 11293,
-    "sha256": "5ec07d6a60ed12872f58b45807bc7a909769e6f0c28b0c79c11374d87fb01668"
+    "sha256": "7f204ee2ba3bb23c08f31ae398a20c866fd66c12dfc1d78521cae4f9ea21f40d"
    },
    {
     "letter": "ج",
     "file": "ج.json",
     "roots": 439,
-    "bytes": 32596,
-    "sha256": "074893783bed500daa65e2c752e2c5019c3019498de0fca3ba6cb390db68f69b"
+    "bytes": 32579,
+    "sha256": "228ec50d776df302aa7c1762e935d92605851da1367299f383be6ea0e9b8ed75"
    },
    {
     "letter": "ح",
     "file": "ح.json",
     "roots": 461,
-    "bytes": 34313,
-    "sha256": "04bc64240a672a3f99db1ddd522f6518bb9358847d727c7e3280712d2c3c8a23"
+    "bytes": 34297,
+    "sha256": "2b13f34a884c64410334b6bc7f6d731705c1f2e02824d7a0d9bf2052e28435f7"
    },
    {
     "letter": "خ",
     "file": "خ.json",
     "roots": 399,
-    "bytes": 29560,
-    "sha256": "ad06553a15635757a867d08fa5c443608ab0748fb956570e5231198dceeba986"
+    "bytes": 29552,
+    "sha256": "0afc460fc5e2d8e5f9abad5d8f3fbc4843bc1d998a5e02431eed9896b46c15ae"
    },
    {
     "letter": "د",
     "file": "د.json",
     "roots": 451,
-    "bytes": 33331,
-    "sha256": "c114f87af34f44b5de7c90f68ac580bc831c4c7c41a1c1298f63189ca530a267"
+    "bytes": 33315,
+    "sha256": "ac57fd5c35b9ff29c2c7e13fcd037a7bd7502c2746a11033429d3d36637d1fac"
    },
    {
     "letter": "ذ",
     "file": "ذ.json",
     "roots": 126,
-    "bytes": 9261,
-    "sha256": "14f4ded71a83df3119e12be633c62e8b3269954d9c3aa0a94bc2b292c329e2bd"
+    "bytes": 9253,
+    "sha256": "4993e86919cf4cf55c362dc6052e9da8158a6ca26b60bae69fd8fc8e2e0ffae9"
    },
    {
     "letter": "ر",
     "file": "ر.json",
     "roots": 374,
-    "bytes": 27476,
-    "sha256": "41a7caa7bb4f5f697140c906ac09477fc0b2f6e9ecb4e688054ce73a76f00692"
+    "bytes": 27479,
+    "sha256": "2be26c04378813793b122444919daa394a35066486c6c5b25047bcae24814c65"
    },
    {
     "letter": "ز",
     "file": "ز.json",
     "roots": 303,
-    "bytes": 22323,
-    "sha256": "177d68d793fb22634be75f67b19f6012ff31a60d2d667273c10dad90f559f87c"
+    "bytes": 22322,
+    "sha256": "2528c72011bbb41c01dbaf4a59121915321c13864e965a2d61c9f1cc8ceb5083"
    },
    {
     "letter": "س",
     "file": "س.json",
     "roots": 439,
-    "bytes": 32811,
-    "sha256": "c114b3fa8491bb9d16d2808087af7b4bc295488365e3ae7886ded4bbee036d18"
+    "bytes": 32797,
+    "sha256": "9a46af4adde3ed2404f7803a36f48bb5846a14c5367874e7fb910d46b2ac6058"
    },
    {
     "letter": "ش",
     "file": "ش.json",
     "roots": 418,
-    "bytes": 30828,
-    "sha256": "af8039f44a7a1aaf51e7ea14419191bd6f93c9684597b9e0ff7b01dc34796c06"
+    "bytes": 30810,
+    "sha256": "927cf4be860947dcf0f681af21d2480a2154dc87bf8b3d5f3db835231c48d9a3"
    },
    {
     "letter": "ص",
     "file": "ص.json",
     "roots": 264,
-    "bytes": 19605,
-    "sha256": "6d96567d2aff62d9ee152c9013ac9f1a751d0be575faf20d976ac24ad35b371c"
+    "bytes": 19597,
+    "sha256": "a8fb2aa19dc2b46af5f6236906f06ceb5ea9ea4f24bd9284ba8da41f22c2a9d4"
    },
    {
     "letter": "ض",
     "file": "ض.json",
     "roots": 197,
     "bytes": 14478,
-    "sha256": "11843ea95b9bad22d95a79012ac3d7e95ad9836154e3decaedc9cc5405839a1a"
+    "sha256": "f43251d163caf7cac68cf275d4c2e8329f34a5221f05e03ed8382def452ad98b"
    },
    {
     "letter": "ط",
     "file": "ط.json",
     "roots": 250,
     "bytes": 18519,
-    "sha256": "8e237e9c0d303857b8b2d4722e4f05848f7ab6576975c0f5c8ce193ea6a348e2"
+    "sha256": "464c203155b7006326204e1c28e73fa72364c98235485459887e95025245029d"
    },
    {
     "letter": "ظ",
@@ -1237,64 +1210,64 @@
     "letter": "ع",
     "file": "ع.json",
     "roots": 602,
-    "bytes": 44869,
-    "sha256": "71113a376c24fc6040c5d221758e3865cb4ec68b0d1f0b503b7c8c82695d8665"
+    "bytes": 44837,
+    "sha256": "dcf3de4ac8409389873acb6fed73c3ff813ab4bc77083ab5446b9e44ca9a9f46"
    },
    {
     "letter": "غ",
     "file": "غ.json",
     "roots": 224,
-    "bytes": 16671,
-    "sha256": "53b7a7c9a6f67980f2a86b5a50d7201fb19b40a6142adb5023a185db3b14563d"
+    "bytes": 16667,
+    "sha256": "40838ba703a4bc7d019f1c0c770105feccefbf582f4bbc9c20a3c7aa60fbc03e"
    },
    {
     "letter": "ف",
     "file": "ف.json",
     "roots": 364,
     "bytes": 27023,
-    "sha256": "3a654be605e587142c8866047b4e423ae966ccd909edc1bd22d281c67568f3f7"
+    "sha256": "270e71f450ecb05860125fac7ff96ec37e913025fa93eadd648d51abd8a031ce"
    },
    {
     "letter": "ق",
     "file": "ق.json",
     "roots": 548,
-    "bytes": 40824,
-    "sha256": "861464993062da25b6c597739afb5d36e8950f4157ddfddcbd4f3fa102891e44"
+    "bytes": 40819,
+    "sha256": "76458a3d304a2bee20a5c22d30acc3827998dd1031ccc8607ee780a9de7e758b"
    },
    {
     "letter": "ك",
     "file": "ك.json",
     "roots": 405,
-    "bytes": 29942,
-    "sha256": "802f875793f012b463a26f920ebc51aa893cd8ee38c3a6db27b96c14c6f2cd37"
+    "bytes": 29930,
+    "sha256": "c99fca5b3e841a4fc1b079f5ef09a4c8ce8bf44ded5e1c7ea6cb9c3eb96f05d6"
    },
    {
     "letter": "ل",
     "file": "ل.json",
     "roots": 300,
-    "bytes": 21973,
-    "sha256": "8c91f5810813dc7424070f852bde1d572395b6ddec1cf83e0e9b4bbcf6bf546f"
+    "bytes": 21965,
+    "sha256": "539f5c721a337f1a4aaaff952a9c996bfeb29fb97eeaa2c44d9b292d8725d75e"
    },
    {
     "letter": "م",
     "file": "م.json",
     "roots": 343,
-    "bytes": 25227,
-    "sha256": "1c2a685e8849e3c1a2016ef77a3581761b6c0a4ef5fafc888ddd2f4948b546ee"
+    "bytes": 25221,
+    "sha256": "41195643f870e482ac22a7f0dd5ee80659057554e667922d5302700041c9d5a4"
    },
    {
     "letter": "ن",
     "file": "ن.json",
     "roots": 439,
-    "bytes": 32369,
-    "sha256": "e3172bdf4313779dfd966586dab2409b771d5c92583932426a867b2ccc1f42e8"
+    "bytes": 32365,
+    "sha256": "ae7300a6eb005ab7c07d752fd41fb6cf0a61329148829aa494882ae37a64e7d4"
    },
    {
     "letter": "ه",
     "file": "ه.json",
     "roots": 383,
-    "bytes": 28200,
-    "sha256": "b66d36f63eda82d63e96dff1b6d5b6b41d85c8fa6d28549f136341c805c8b216"
+    "bytes": 28192,
+    "sha256": "0bab0643626fe5580c481763b924dbd20772bc8e689c25445d99de1905e72293"
    },
    {
     "letter": "و",
@@ -1315,8 +1288,8 @@
    "roots": 9302,
    "records": 30215,
    "verses": 6236,
-   "meanings": 9176,
-   "senses": 9266,
+   "meanings": 9290,
+   "senses": 9380,
    "evidence": 85181,
    "patterns": 41,
    "complete4": 1619,
@@ -1356,11 +1329,11 @@
    },
    {
     "path": "data/meanings/index.json",
-    "sha256": "9c6755700ecf3d3c68bf599c4b738492905bcf97d5f6b83d837698107c2b492c"
+    "sha256": "668f622061feb1204276d33dc08a18118a8c48a1c155aee4db47fc4596caecd3"
    },
    {
     "path": "data/patterns.json",
-    "sha256": "79cdadbceef10e9e10c00b79290a2c00a8583a7ab9011636cb400553b52e63e5"
+    "sha256": "1b800428d2cc6d0e8f6e4f2d8734a97eba629a6402df96bc472b465a5d91d27a"
    },
    {
     "path": "data/quran.json",
@@ -1368,31 +1341,31 @@
    },
    {
     "path": "data/dictionary/index.json",
-    "sha256": "524f17b26f601ded739b9f1afe3d0743958248f30426cbcd7e5db7fed3b6e389"
+    "sha256": "b96f709fe8bae8b352700dcc5cc6b22ad9defcc71c257b67d219dd3e1e804a17"
    },
    {
     "path": "data/evidence/index.json",
-    "sha256": "6a60887594026c219275eacc791d44879bda670f05f0759fb00d7d7495d71aca"
+    "sha256": "229c3ad86de783366da713e29b228d2c8bfc3b29056a0eea2a4e4ee0a6a28983"
    },
    {
     "path": "data/evolution/index.json",
-    "sha256": "18d60b2dbd29e387fdd5610093f8eea034f2d8a3cc0f380a8c9f1c194c3819da"
+    "sha256": "377bfddb01f1669d561c441bd843239a07b5399508cdbd87d72bdfa69b101c3c"
    },
    {
     "path": "data/semantic/index.json",
-    "sha256": "a9911da3c2f98707717de38ffde28398f9f46e1658953896877ac2f9197d3059"
+    "sha256": "fd160fec7677047377eb8c7d3d37a8b646c8dec044edbd94ddf7d09b3036f1ac"
    },
    {
     "path": "data/derivatives/index.json",
-    "sha256": "bcab78d03b9d66653786b4aa10f5ab5a2ba81cc7de1c9e62a9ff399376cf14b4"
+    "sha256": "211ca640eadb589c13bf4d17ece6bdd684a9ba91116510e1c124f19206b1ed8f"
    },
    {
     "path": "data/lexicons/index.json",
-    "sha256": "0c8f8054812d2b3b2ec61a4c0736414db361e988139bad70ee45a487b24ad71e"
+    "sha256": "3dbf545446de394182a09c52f8958178426b31b1c8557aa1d365763e3f544c65"
    },
    {
     "path": "data/advanced-search/index.json",
-    "sha256": "fd7f8b733dfe0bfa4c635f076077c9d8b2634ac065ecb490dbe99ea5da4f924a"
+    "sha256": "b4b05b7adc22c827a5ea420274f060e833cc9d9a3f5e6dee2a0e95607121aea5"
    }
   ]
  }

@@ -3,7 +3,7 @@
   "phase": 79,
   "name": "Final Completeness Check",
   "schemaVersion": 1,
-  "builtAt": "2026-12-15T06:40:03.759Z",
+  "builtAt": "2026-12-17T05:54:36.137Z",
   "declaration": "فحص اكتمال نهائي: كل متطلب في الماستر بندًا بندًا في جدول Requirement | Implemented | Tested | Verified | Evidence، ولا بند مكتمل بدون الثلاثة. مراحل 0–78 مكتملة بأقسام تقرير وملفات بوابة وقرارات مسجلة؛ Phase 79 منفذة ومختبرة وتحققها ببوابتها؛ Phase 80 لم تبدأ وتشمل الحالة والتقرير النهائيين وبوابة الإصدار. الفجوات المعلنة في Phase 78 محمولة بلا إخفاء. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -1203,7 +1203,7 @@
     "label": "قابلية الوصول والواجهة",
     "count": 65,
     "pass": true,
-    "evidence": "تنقل 59 زرًا بمجموعات 2/10/6/4/7/30 وعروض 65 ومعرّفات 802 بتكرار 0 وطبقات بيانات 74 وأجنحة 79؛ سجل كسول لا يُجلب عند الرئيسية ولا يُحفظ مسبقًا وعرضه بـtextContent فقط"
+    "evidence": "تنقل 59 زرًا بمجموعات 2/10/6/4/7/30 وعروض 65 ومعرّفات 809 بتكرار 0 وطبقات بيانات 75 وأجنحة 79؛ سجل كسول لا يُجلب عند الرئيسية ولا يُحفظ مسبقًا وعرضه بـtextContent فقط"
    },
    {
     "id": "fixes",
@@ -1231,7 +1231,7 @@
    "pending": 2,
    "masterPhases": 81,
    "masterLines": 2359,
-   "reportLines": 18378,
+   "reportLines": 18389,
    "navButtons": 59,
    "navGroups": 6,
    "groupCounts": [
@@ -1243,9 +1243,9 @@
     30
    ],
    "views": 65,
-   "ids": 802,
+   "ids": 809,
    "duplicateIds": 0,
-   "dataLayers": 74,
+   "dataLayers": 75,
    "suites": 79,
    "runnerJobs": 81
   },
@@ -1319,7 +1319,7 @@
     "methodologyView"
    ],
    "navButtons": 59,
-   "dataLayers": 74
+   "dataLayers": 75
   },
   "limits": [
    "الدليل أقسام التقرير وملفات البوابة والقرارات المسجلة، لا حكم خارجي جديد",

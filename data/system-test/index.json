@@ -2,7 +2,7 @@
  "meta": {
   "phase": 65,
   "name": "Full System Test",
-  "builtAt": "2026-12-15T06:30:16.769Z",
+  "builtAt": "2026-12-17T05:55:07.758Z",
   "declaration": "رحلة كاملة 18 خطوة من فتح المنصة إلى الأداء، كل خطوة مقيسة من الكود والبيانات المحليين بدليلها؛ الاختبار بنيوي من الكود لتعذر المتصفح الرسومي في الصندوق، ولا ادعاء تجربة متصفح أو هاتف — الفحص البصري الفعلي على هاتف المستخدم بعد تحققه والنشر.",
   "publishState": {
    "liveVersion": "published-current",
@@ -12,12 +12,12 @@
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
   "local": {
-   "indexBytes": 1797666,
-   "indexSha256": "079e5c360d3e807011403185887d80cedaba4e48349f79ef43e74b0caa46c715",
+   "indexBytes": 1837079,
+   "indexSha256": "146146b6b8d79db0ce067be619f7d4648f5c57c74ef6b6e676f4f21fb47bbad6",
    "serviceWorker": "v124",
    "navButtons": 59,
    "views": 65,
-   "dataLayers": 74
+   "dataLayers": 75
   },
   "reachability": {
    "views": 65,
@@ -150,8 +150,8 @@
     "weightsBtn",
     "docsBtn"
    ],
-   "dataLayers": 74,
-   "layersWithIndex": 74,
+   "dataLayers": 75,
+   "layersWithIndex": 75,
    "layersWithoutIndex": [],
    "suites": 79,
    "runnerJobs": 81
@@ -223,7 +223,7 @@
     "id": "meanings",
     "label": "عرض المعاني",
     "pass": true,
-    "evidence": "9266 معنى مفصلًا و40 معنى محوريًا، ولجذر كتب 3 معانٍ مسجلة"
+    "evidence": "9380 معنى مفصلًا و40 معنى محوريًا، ولجذر كتب 3 معانٍ مسجلة"
    },
    {
     "n": 9,
@@ -244,14 +244,14 @@
     "id": "semantic-map",
     "label": "فتح الخريطة الدلالية",
     "pass": true,
-    "evidence": "الخريطة الدلالية في الواجهة على 9266 معنى و40 محورًا"
+    "evidence": "الخريطة الدلالية في الواجهة على 9380 معنى و40 محورًا"
    },
    {
     "n": 12,
     "id": "knowledge-graph",
     "label": "فتح رسم المعرفة",
     "pass": true,
-    "evidence": "عرض رسم المعرفة: 140166 عقدة"
+    "evidence": "عرض رسم المعرفة: 140394 عقدة"
    },
    {
     "n": 13,
@@ -286,7 +286,7 @@
     "id": "accessibility",
     "label": "إمكانية الوصول",
     "pass": true,
-    "evidence": "ضوابط بلا عنوان 0 وفشل تباين 0 وأدنى تباين 5.33:1"
+    "evidence": "ضوابط بلا عنوان 0 وفشل تباين 0 وأدنى تباين 5.36:1"
    },
    {
     "n": 18,

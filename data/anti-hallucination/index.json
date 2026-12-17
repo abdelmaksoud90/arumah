@@ -3,7 +3,7 @@
   "phase": 36,
   "name": "AI ANTI-HALLUCINATION",
   "schemaVersion": 1,
-  "builtAt": "2026-12-15T06:29:42.335Z",
+  "builtAt": "2026-12-17T05:48:40.407Z",
   "declaration": "منع هلوسة حتمي بلا نموذج توليدي: ممنوع اختراع جذر أو معنى أو مصدر أو استشهاد أو آية أو حديث أو صفحة أو تكرار؛ عند غياب البيانات UNKNOWN / INSUFFICIENT EVIDENCE — «لا توجد بيانات موثقة كافية.» لا دليل مسجل.",
   "method": "تحقق من ادعاء منظم ضد طبقات مسجلة فقط (جذور/معانٍ/فهرس كلمات/مصحف حرفي/أوزان/كتب تسعة) + حارس إجابة مساعد يحجب غير المستوفي + تدقيق استشهادات على أسطح المساعد والتصدير والواجهة.",
   "unknownLabel": "UNKNOWN / INSUFFICIENT EVIDENCE — لا توجد بيانات موثقة كافية. لا دليل مسجل",
@@ -379,8 +379,8 @@
    "roots": 9302,
    "records": 30215,
    "verses": 6236,
-   "meanings": 9176,
-   "senses": 9266,
+   "meanings": 9290,
+   "senses": 9380,
    "evidence": 85181,
    "patterns": 41,
    "books": 9,
@@ -423,11 +423,11 @@
    },
    {
     "path": "data/meanings/index.json",
-    "sha256": "9c6755700ecf3d3c68bf599c4b738492905bcf97d5f6b83d837698107c2b492c"
+    "sha256": "668f622061feb1204276d33dc08a18118a8c48a1c155aee4db47fc4596caecd3"
    },
    {
     "path": "data/patterns.json",
-    "sha256": "79cdadbceef10e9e10c00b79290a2c00a8583a7ab9011636cb400553b52e63e5"
+    "sha256": "1b800428d2cc6d0e8f6e4f2d8734a97eba629a6402df96bc472b465a5d91d27a"
    },
    {
     "path": "data/quran.json",
@@ -439,15 +439,15 @@
    },
    {
     "path": "data/grounded-assistant/index.json",
-    "sha256": "490ed73f1911e860d4145c493d65fb2d58572700b7efd08e223d5fe75507c9e9"
+    "sha256": "0593bebd0643ded700a3ecc57fc415a79b4a0453f9551bffdce4330fe5b99a8d"
    },
    {
     "path": "data/academic-export/index.json",
-    "sha256": "dbfada815fb79f456d7c1853b1c488f0ade70455a7546b60efc2b30b1fa7d4d0"
+    "sha256": "10c49afad09d9d0f96d0688815643e7bdf37ce83db8f34e4b9a08107b7c9635a"
    },
    {
     "path": "data/evidence/index.json",
-    "sha256": "6a60887594026c219275eacc791d44879bda670f05f0759fb00d7d7495d71aca"
+    "sha256": "229c3ad86de783366da713e29b228d2c8bfc3b29056a0eea2a4e4ee0a6a28983"
    }
   ]
  }

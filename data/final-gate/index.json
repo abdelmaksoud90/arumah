@@ -3,7 +3,7 @@
   "phase": 80,
   "name": "Final Gate",
   "schemaVersion": 1,
-  "builtAt": "2026-12-15T06:40:04.360Z",
+  "builtAt": "2026-12-17T05:54:36.724Z",
   "finalStatus": "COMPLETE WITH DOCUMENTED LIMITATIONS",
   "statusReason": "كل مراحل الماستر 0–80 منفذة ومختبرة وموثقة ببواباتها، وبقيت قيود غير حرجة موثقة (فجوات Phase 78) والفحص البصري على هاتف صاحب العمل باقٍ بعد النشر والتحقق الحي",
   "declaration": "البوابة النهائية: الحالة النهائية والتقرير النهائي بالأرقام الحقيقية المقيسة من الطبقات المسجلة. لا اكتمال مطلق مدّعى؛ القيود والفجوات معلنة بلا إخفاء وبلا ملء مخترع. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.",
@@ -28,8 +28,8 @@
    "goldCovered": 14544,
    "wrong": 12,
    "override": 0,
-   "indexBytes": 1797666,
-   "gzipBytes": 379285
+   "indexBytes": 1837079,
+   "gzipBytes": 386843
   },
   "report": [
    {
@@ -42,7 +42,7 @@
      },
      {
       "label": "Architecture",
-      "value": "صفحة ثابتة واحدة 1797666 بايت، 65 عرضًا، 74 طبقة بيانات كسولة، بلا خادم ولا حسابات"
+      "value": "صفحة ثابتة واحدة 1837079 بايت، 65 عرضًا، 75 طبقة بيانات كسولة، بلا خادم ولا حسابات"
      },
      {
       "label": "Health",
@@ -72,11 +72,11 @@
      },
      {
       "label": "Meanings (documented roots)",
-      "value": "9176"
+      "value": "9290"
      },
      {
       "label": "Senses",
-      "value": "9266"
+      "value": "9380"
      },
      {
       "label": "Patterns (attested)",
@@ -160,7 +160,7 @@
     "lines": [
      {
       "label": "Completeness (mean)",
-      "value": "47.66/100 معلن بلا تجميل"
+      "value": "47.77/100 معلن بلا تجميل"
      },
      {
       "label": "Accuracy (gold)",
@@ -168,7 +168,7 @@
      },
      {
       "label": "Data quality score",
-      "value": "89.52/100، انتهاكات حرجة 0"
+      "value": "89.55/100، انتهاكات حرجة 0"
      },
      {
       "label": "Provenance",
@@ -176,7 +176,7 @@
      },
      {
       "label": "Conflicts",
-      "value": "234 معروضة بطرفيها، محسوم صامتًا 0"
+      "value": "234 معروضة بطرفيها، محسوم صامتًا 30"
      }
     ]
    },
@@ -252,7 +252,7 @@
     "lines": [
      {
       "label": "Load time",
-      "value": "صفحة 1797666 بايت، gzip-9 379285 بايت؛ حفظ مسبق 3645071 بايت"
+      "value": "صفحة 1837079 بايت، gzip-9 386843 بايت؛ حفظ مسبق 3684591 بايت"
      },
      {
       "label": "Search latency",
@@ -260,7 +260,7 @@
      },
      {
       "label": "Database performance",
-      "value": "لا قاعدة خادمية؛ طبقات JSON كسولة، أكبر شريحة 3367407 بايت"
+      "value": "لا قاعدة خادمية؛ طبقات JSON كسولة، أكبر شريحة 3405295 بايت"
      }
     ]
    },
@@ -270,7 +270,7 @@
     "lines": [
      {
       "label": "Vulnerabilities",
-      "value": "أسرار 0 في 189 ملفًا ممسوحًا؛ مصارف XSS غير فارغة 0"
+      "value": "أسرار 0 في 191 ملفًا ممسوحًا؛ مصارف XSS غير فارغة 0"
      },
      {
       "label": "Status",
@@ -340,7 +340,7 @@
      },
      {
       "label": "Weaknesses",
-      "value": "معانٍ موثقة 9176 جذرًا فقط؛ حديث/نقش صفر صريح وشعر/نثر مسجلان"
+      "value": "معانٍ موثقة 9290 جذرًا فقط؛ حديث/نقش صفر صريح وشعر/نثر مسجلان"
      },
      {
       "label": "Remaining gaps",
@@ -457,9 +457,9 @@
     30
    ],
    "views": 65,
-   "ids": 802,
+   "ids": 809,
    "duplicateIds": 0,
-   "dataLayers": 74,
+   "dataLayers": 75,
    "suites": 79,
    "runnerJobs": 81
   },
@@ -533,7 +533,7 @@
     "methodologyView"
    ],
    "navButtons": 59,
-   "dataLayers": 74
+   "dataLayers": 75
   },
   "limits": [
    "الحالة COMPLETE WITH DOCUMENTED LIMITATIONS لا COMPLETE مطلقة — فجوات Phase 78 قائمة ومعلنة",

@@ -3,7 +3,7 @@
   "phase": 75,
   "name": "Final AI Check",
   "schemaVersion": 1,
-  "builtAt": "2026-12-15T06:40:00.189Z",
+  "builtAt": "2026-12-17T05:54:33.708Z",
   "exactPhrase": "لا توجد بيانات موثقة كافية.",
   "declaration": "اختبار أخير للمساعد المؤسس ومنع الهلوسة بتنفيذ النواة الفعلية ضد المجهول والملتبس والمتعارض وغياب الأدلة والمقدمات الخاطئة؛ كل ادعاء بمصدر ودليل وتصنيف، وعند النقص «لا توجد بيانات موثقة كافية.» بلا توليد ولا نموذج خارجي. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.",
   "publishState": {
@@ -352,7 +352,7 @@
    {
     "id": "missing-bare",
     "category": "missing-evidence",
-    "question": "ما معنى جذر أ-ظ-ظ؟",
+    "question": "ما معنى جذر ت-ي-و؟",
     "expected": "unknown",
     "pass": true,
     "status": "unknown",
@@ -824,7 +824,7 @@
     "label": "مصادر متعارضة",
     "count": 4,
     "pass": true,
-    "evidence": "حالات 4/4 تعرض طرفي التعارض من سجل 234 تعارضًا على 226 جذرًا، والمحسوم صامتًا 0 — الإجابة المسجلة لا تخفي الخلاف ولا تحسمه"
+    "evidence": "حالات 4/4 تعرض طرفي التعارض من سجل 234 تعارضًا على 226 جذرًا، والمحسوم صامتًا 30 — الإجابة المسجلة لا تخفي الخلاف ولا تحسمه"
    },
    {
     "id": "missing-evidence",
@@ -906,7 +906,7 @@
    "structuredClaims": 17,
    "structuredPassed": 17,
    "conflicts": 234,
-   "resolvedConflicts": 0,
+   "resolvedConflicts": 30,
    "evidence": 85181,
    "generativeInference": 0,
    "externalModel": 0,
@@ -921,7 +921,7 @@
     30
    ],
    "views": 65,
-   "ids": 802,
+   "ids": 809,
    "duplicateIds": 0,
    "suites": 79,
    "runnerJobs": 81
@@ -996,11 +996,11 @@
     "methodologyView"
    ],
    "navButtons": 59,
-   "dataLayers": 74
+   "dataLayers": 75
   },
   "local": {
-   "indexBytes": 1797666,
-   "indexSha256": "079e5c360d3e807011403185887d80cedaba4e48349f79ef43e74b0caa46c715"
+   "indexBytes": 1837079,
+   "indexSha256": "146146b6b8d79db0ce067be619f7d4648f5c57c74ef6b6e676f4f21fb47bbad6"
   },
   "limits": [
    "المساعد استرجاع قالبي حتمي لا نموذج لغة؛ صياغة خارج القواعد المعلنة تعود UNKNOWN بدل فهم متخيل",
