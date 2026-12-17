@@ -3,7 +3,7 @@
   "phase": 68,
   "name": "Final Code Audit",
   "schemaVersion": 1,
-  "builtAt": "2026-12-17T06:08:47.401Z",
+  "builtAt": "2026-12-17T07:51:55.818Z",
   "declaration": "تدقيق كود نهائي مقيس من القرص ببنود الماستر الثمانية: معمارية ومكونات وخدمات وطبقة بيانات وواجهة بيانات وأدوات وأنواع واختبارات، مع كود ميت وتكرار وتعقيد ومعالجة أخطاء بالأرقام. لا عيب مثبت فالمطبق صفر، والتنظيف مرحلة 69. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -25,14 +25,14 @@
    "override": 0
   },
   "audit": {
-   "htmlBytes": 1837079,
-   "htmlLines": 24635,
+   "htmlBytes": 1837726,
+   "htmlLines": 24642,
    "scriptBlocks": 14,
-   "scriptBytes": 1471692,
+   "scriptBytes": 1472339,
    "styleBlocks": 2,
    "styleBytes": 136530,
-   "functions": 765,
-   "uniqueFunctions": 758,
+   "functions": 766,
+   "uniqueFunctions": 759,
    "duplicateNames": [
     {
      "name": "el",
@@ -71,7 +71,7 @@
    "medianFunctionLines": 13,
    "functionsOver200Lines": 5,
    "spanArtifacts": 1,
-   "branchKeywords": 2408,
+   "branchKeywords": 2410,
    "tryBlocks": 53,
    "catchBlocks": 217,
    "promiseCatch": 164,
@@ -91,8 +91,8 @@
    "buildScripts": 80,
    "testSuites": 79,
    "otherScripts": 122,
-   "buildLines": 19300,
-   "testLines": 13592,
+   "buildLines": 19322,
+   "testLines": 13606,
    "otherLines": 292468,
    "imports": [
     "./lib-meanings.mjs",
@@ -111,8 +111,8 @@
    "scriptsTodo": 13,
    "dupLongLines": 15384,
    "dataLayers": 75,
-   "dataFiles": 1150,
-   "dataBytes": 308306138,
+   "dataFiles": 1151,
+   "dataBytes": 309181860,
    "apiPaths": 85,
    "views": 65,
    "navButtons": 59,
@@ -123,9 +123,9 @@
    {
     "id": "architecture",
     "label": "Architecture — المعمارية",
-    "count": 1837079,
+    "count": 1837726,
     "pass": true,
-    "evidence": "صفحة واحدة ثابتة 1837079 بايت و24635 سطرًا: 14 كتل سكربت (1471692 بايت) و2 كتل ستايل (136530 بايت)، بلا خادم ولا حسابات ولا eval؛ عنق الزجاجة المعلن منذ Phase 56 هو الملف الواحد نفسه"
+    "evidence": "صفحة واحدة ثابتة 1837726 بايت و24642 سطرًا: 14 كتل سكربت (1472339 بايت) و2 كتل ستايل (136530 بايت)، بلا خادم ولا حسابات ولا eval؛ عنق الزجاجة المعلن منذ Phase 56 هو الملف الواحد نفسه"
    },
    {
     "id": "components",
@@ -146,7 +146,7 @@
     "label": "Database layer — طبقة البيانات",
     "count": 75,
     "pass": true,
-    "evidence": "75 طبقة JSON ثابتة و1150 ملفًا و308306138 بايت (عدا raw)؛ لا قاعدة بيانات ولا كتابة خادمية، وبيانات المستخدم محلية على جهازه فقط"
+    "evidence": "75 طبقة JSON ثابتة و1151 ملفًا و309181860 بايت (عدا raw)؛ لا قاعدة بيانات ولا كتابة خادمية، وبيانات المستخدم محلية على جهازه فقط"
    },
    {
     "id": "api",
@@ -160,7 +160,7 @@
     "label": "Utilities — الأدوات والبناة",
     "count": 80,
     "pass": true,
-    "evidence": "80 بانٍ و122 أداة أخرى (19300 و292468 سطرًا)، استيراداتها ./lib-meanings.mjs، ./root-variants.mjs، ./strict-weights.mjs، node:child_process، node:crypto، node:fs، node:path، node:perf_hooks، node:url، node:vm، node:zlib فقط؛ كود ميت مقيس: دوال غير مستخدمة 0 وconsole في الصفحة 0 وTODO/FIXME 0"
+    "evidence": "80 بانٍ و122 أداة أخرى (19322 و292468 سطرًا)، استيراداتها ./lib-meanings.mjs، ./root-variants.mjs، ./strict-weights.mjs، node:child_process، node:crypto، node:fs، node:path، node:perf_hooks، node:url، node:vm، node:zlib فقط؛ كود ميت مقيس: دوال غير مستخدمة 0 وconsole في الصفحة 0 وTODO/FIXME 0"
    },
    {
     "id": "types",
@@ -174,7 +174,7 @@
     "label": "Tests — الاختبارات",
     "count": 79,
     "pass": true,
-    "evidence": "79 جناح اختبار (13592 سطرًا) بمشغّل موحّد واحد مع المدقق والتغطية الرسمية؛ تعقيد مقيس: 765 دالة وسيطها 13 سطرًا وأطولها openRoot ‏546 سطرًا و5 فوق 200 سطر و2408 كلمة تفرع"
+    "evidence": "79 جناح اختبار (13606 سطرًا) بمشغّل موحّد واحد مع المدقق والتغطية الرسمية؛ تعقيد مقيس: 766 دالة وسيطها 13 سطرًا وأطولها openRoot ‏546 سطرًا و5 فوق 200 سطر و2410 كلمة تفرع"
    }
   ],
   "summary": {
@@ -334,8 +334,8 @@
    ]
   },
   "local": {
-   "indexBytes": 1837079,
-   "indexSha256": "146146b6b8d79db0ce067be619f7d4648f5c57c74ef6b6e676f4f21fb47bbad6"
+   "indexBytes": 1837726,
+   "indexSha256": "4b6d41132509eaf1b717563266aeed9e0e442801a1dc4e852ada05a8d3779d16"
   },
   "limits": [
    "قياس الدوال نصي بلا محلل AST: أطوال الدوال بمطابقة أقواس و1 مدى شاذ مستبعد معلن (أقواس داخل نصوص/تعبيرات)",

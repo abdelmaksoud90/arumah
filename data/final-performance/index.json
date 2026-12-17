@@ -3,7 +3,7 @@
   "phase": 72,
   "name": "Final Performance Check",
   "schemaVersion": 1,
-  "builtAt": "2026-12-17T06:08:41.961Z",
+  "builtAt": "2026-12-17T07:52:51.775Z",
   "declaration": "إعادة قياس الأداء كاملة على السطح الحالي بميزانيات Phase 55 العشر وقياسات Phase 60 الثمانية بحدودها نفسها بلا تخفيف، وأحجام مقيسة من القرص وتوقيتات وسيطة Node، والنمو منذ Phase 55 معلن بالأرقام، ولا تحسين إلا الآمن المثبت. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -31,42 +31,42 @@
     "label": "ميزانيات Phase 55 العشر",
     "count": 10,
     "pass": true,
-    "evidence": "homepage-raw 1837079/1850000bytes؛ homepage-gzip 386843/400000bytes؛ precache-raw 3684591/3700000bytes؛ precache-gzip 645618/750000bytes؛ largest-lazy-shard 3405295/3600000bytes؛ parse-roots 10.81/150ms؛ search-scan 0.24/50ms؛ large-filter 11.28/150ms؛ graph-shard-parse 3.78/300ms؛ export-stringify 6.89/300ms — الحدود نفسها بلا تخفيف"
+    "evidence": "homepage-raw 1837726/1850000bytes؛ homepage-gzip 387129/400000bytes؛ precache-raw 3685238/3700000bytes؛ precache-gzip 645906/750000bytes؛ largest-lazy-shard 3405295/3600000bytes؛ parse-roots 10.4/150ms؛ search-scan 0.24/50ms؛ large-filter 11.72/150ms؛ graph-shard-parse 3.5/300ms؛ export-stringify 6.03/300ms — الحدود نفسها بلا تخفيف"
    },
    {
     "id": "benchmarks",
     "label": "قياسات Phase 60 الثمانية",
     "count": 8,
     "pass": true,
-    "evidence": "roots-parse وسيط 8.96ms/150ms؛ root-search-scan وسيط 0.3ms/50ms؛ word-index-lookup وسيط 0ms/5ms؛ word-finder-filter وسيط 0.51ms/150ms؛ advanced-shard-parse وسيط 1.12ms/300ms؛ graph-shard-parse وسيط 2.45ms/300ms؛ quran-verse-lookup وسيط 0ms/5ms؛ export-stringify وسيط 6.01ms/300ms — الوسيط أساس الحكم وقاعدة التراجع قائمة"
+    "evidence": "roots-parse وسيط 8.84ms/150ms؛ root-search-scan وسيط 0.31ms/50ms؛ word-index-lookup وسيط 0ms/5ms؛ word-finder-filter وسيط 0.49ms/150ms؛ advanced-shard-parse وسيط 1.2ms/300ms؛ graph-shard-parse وسيط 2.43ms/300ms؛ quran-verse-lookup وسيط 0ms/5ms؛ export-stringify وسيط 5.9ms/300ms — الوسيط أساس الحكم وقاعدة التراجع قائمة"
    },
    {
     "id": "homepage",
     "label": "حجم الصفحة",
-    "count": 1837079,
+    "count": 1837726,
     "pass": true,
-    "evidence": "صفحة 1837079 بايت وgzip-9 ‏386843 و24634 سطرًا؛ كانت في Phase 55 ‏1565578 وgzip ‏339143 فالنمو 271501 بايت من عروض المراحل المحتجزة، داخل الميزانية"
+    "evidence": "صفحة 1837726 بايت وgzip-9 ‏387129 و24641 سطرًا؛ كانت في Phase 55 ‏1565578 وgzip ‏339143 فالنمو 272148 بايت من عروض المراحل المحتجزة، داخل الميزانية"
    },
    {
     "id": "precache",
     "label": "الحفظ المسبق",
-    "count": 3684591,
+    "count": 3685238,
     "pass": true,
-    "evidence": "حفظ مسبق 13 ملفات و3684591 بايت خامًا و645618 مضغوطًا؛ كان في Phase 55 ‏3150552 فالنمو 534039 بايت، داخل الميزانية"
+    "evidence": "حفظ مسبق 13 ملفات و3685238 بايت خامًا و645906 مضغوطًا؛ كان في Phase 55 ‏3150552 فالنمو 534686 بايت، داخل الميزانية"
    },
    {
     "id": "lazy-layers",
     "label": "الطبقات الكسولة",
-    "count": 1157,
+    "count": 1158,
     "pass": true,
-    "evidence": "طبقات 82 وملفات 1157 و313821854 بايت لا تُجلب عند الرئيسية؛ أكبر شريحة 3405295 بايت كما في Phase 55 ‏3436856"
+    "evidence": "طبقات 82 وملفات 1158 و314697577 بايت لا تُجلب عند الرئيسية؛ أكبر شريحة 3405295 بايت كما في Phase 55 ‏3436856"
    },
    {
     "id": "timings",
     "label": "توقيتات الأسطح",
     "count": 9,
     "pass": true,
-    "evidence": "تحليل جذور 10.81ms ومصحف 12.06ms ومسح بحث 0.24ms وترشيح كبير 11.28ms وشريحة رسم 3.78ms وتصدير 6.89ms (وسيطات Node)"
+    "evidence": "تحليل جذور 10.4ms ومصحف 11.88ms ومسح بحث 0.24ms وترشيح كبير 11.72ms وشريحة رسم 3.5ms وتصدير 6.03ms (وسيطات Node)"
    },
    {
     "id": "markers",
@@ -103,8 +103,8 @@
     "label": "حجم الصفحة الخام",
     "limit": 1850000,
     "unit": "bytes",
-    "phase55Actual": 1837079,
-    "actual": 1837079,
+    "phase55Actual": 1837726,
+    "actual": 1837726,
     "pass": true
    },
    {
@@ -112,8 +112,8 @@
     "label": "حجم الصفحة مضغوطًا gzip-9",
     "limit": 400000,
     "unit": "bytes",
-    "phase55Actual": 386843,
-    "actual": 386843,
+    "phase55Actual": 387129,
+    "actual": 387129,
     "pass": true
    },
    {
@@ -121,8 +121,8 @@
     "label": "الحفظ المسبق الخام",
     "limit": 3700000,
     "unit": "bytes",
-    "phase55Actual": 3684591,
-    "actual": 3684591,
+    "phase55Actual": 3685238,
+    "actual": 3685238,
     "pass": true
    },
    {
@@ -130,8 +130,8 @@
     "label": "الحفظ المسبق مضغوطًا",
     "limit": 750000,
     "unit": "bytes",
-    "phase55Actual": 645618,
-    "actual": 645618,
+    "phase55Actual": 645906,
+    "actual": 645906,
     "pass": true
    },
    {
@@ -148,8 +148,8 @@
     "label": "تحليل roots.json وسيطًا",
     "limit": 150,
     "unit": "ms",
-    "phase55Actual": 8.65,
-    "actual": 10.81,
+    "phase55Actual": 8.7,
+    "actual": 10.4,
     "pass": true
    },
    {
@@ -157,7 +157,7 @@
     "label": "مسح بحث الجذور وسيطًا",
     "limit": 50,
     "unit": "ms",
-    "phase55Actual": 0.39,
+    "phase55Actual": 0.23,
     "actual": 0.24,
     "pass": true
    },
@@ -166,8 +166,8 @@
     "label": "ترشيح نتائج كبيرة وسيطًا",
     "limit": 150,
     "unit": "ms",
-    "phase55Actual": 13,
-    "actual": 11.28,
+    "phase55Actual": 12.53,
+    "actual": 11.72,
     "pass": true
    },
    {
@@ -175,8 +175,8 @@
     "label": "تحليل شريحة الرسم وسيطًا",
     "limit": 300,
     "unit": "ms",
-    "phase55Actual": 4.47,
-    "actual": 3.78,
+    "phase55Actual": 4.46,
+    "actual": 3.5,
     "pass": true
    },
    {
@@ -184,8 +184,8 @@
     "label": "تصدير الجذور JSON وسيطًا",
     "limit": 300,
     "unit": "ms",
-    "phase55Actual": 5.97,
-    "actual": 6.89,
+    "phase55Actual": 9.08,
+    "actual": 6.03,
     "pass": true
    }
   ],
@@ -195,13 +195,13 @@
     "label": "تحليل roots.json كاملًا",
     "iterations": 30,
     "resultCount": 9302,
-    "medianMs": 8.96,
-    "p95Ms": 11.45,
-    "minMs": 8.66,
+    "medianMs": 8.84,
+    "p95Ms": 11.67,
+    "minMs": 8.49,
     "budgetMs": 150,
     "regressionThresholdMs": 150,
     "pass": true,
-    "phase60MedianMs": 10.31,
+    "phase60MedianMs": 8.83,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
    {
@@ -209,8 +209,8 @@
     "label": "مسح بحث جذور بجزء نصي",
     "iterations": 100,
     "resultCount": 1,
-    "medianMs": 0.3,
-    "p95Ms": 0.41,
+    "medianMs": 0.31,
+    "p95Ms": 0.36,
     "minMs": 0.29,
     "budgetMs": 50,
     "regressionThresholdMs": 50,
@@ -237,13 +237,13 @@
     "label": "ترشيح سجلات باحث الكلمات",
     "iterations": 50,
     "resultCount": 20913,
-    "medianMs": 0.51,
-    "p95Ms": 0.75,
-    "minMs": 0.46,
+    "medianMs": 0.49,
+    "p95Ms": 0.6,
+    "minMs": 0.47,
     "budgetMs": 150,
     "regressionThresholdMs": 150,
     "pass": true,
-    "phase60MedianMs": 0.49,
+    "phase60MedianMs": 0.5,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
    {
@@ -251,13 +251,13 @@
     "label": "تحليل شريحة بحث متقدم",
     "iterations": 30,
     "resultCount": 2,
-    "medianMs": 1.12,
-    "p95Ms": 1.44,
-    "minMs": 1.07,
+    "medianMs": 1.2,
+    "p95Ms": 1.32,
+    "minMs": 1.1,
     "budgetMs": 300,
     "regressionThresholdMs": 300,
     "pass": true,
-    "phase60MedianMs": 1.19,
+    "phase60MedianMs": 1.11,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
    {
@@ -265,13 +265,13 @@
     "label": "تحليل شريحة رسم معرفي",
     "iterations": 30,
     "resultCount": 2,
-    "medianMs": 2.45,
-    "p95Ms": 3.1,
-    "minMs": 2.39,
+    "medianMs": 2.43,
+    "p95Ms": 2.7,
+    "minMs": 2.33,
     "budgetMs": 300,
     "regressionThresholdMs": 300,
     "pass": true,
-    "phase60MedianMs": 2.47,
+    "phase60MedianMs": 2.41,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
    {
@@ -293,25 +293,25 @@
     "label": "تصدير الجذور JSON",
     "iterations": 30,
     "resultCount": 1041126,
-    "medianMs": 6.01,
-    "p95Ms": 11.19,
-    "minMs": 5.84,
+    "medianMs": 5.9,
+    "p95Ms": 8.26,
+    "minMs": 5.76,
     "budgetMs": 300,
     "regressionThresholdMs": 300,
     "pass": true,
-    "phase60MedianMs": 5.92,
+    "phase60MedianMs": 5.79,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    }
   ],
   "timings": {
-   "parseRootsMs": 10.81,
-   "parseQuranMs": 12.06,
+   "parseRootsMs": 10.4,
+   "parseQuranMs": 11.88,
    "searchScanMs": 0.24,
-   "analyzerLookupMs": 0.14,
-   "rootPageAssemblyMs": 0.03,
-   "largeResultsFilterMs": 11.28,
-   "graphShardParseMs": 3.78,
-   "exportStringifyMs": 6.89,
+   "analyzerLookupMs": 0.11,
+   "rootPageAssemblyMs": 0.02,
+   "largeResultsFilterMs": 11.72,
+   "graphShardParseMs": 3.5,
+   "exportStringifyMs": 6.03,
    "importParseMs": 0
   },
   "markers": {
@@ -325,15 +325,15 @@
    "lazyLayersNotPrecached": true
   },
   "homepage": {
-   "bytes": 1837079,
-   "gzipBytes": 386843,
-   "lines": 24634
+   "bytes": 1837726,
+   "gzipBytes": 387129,
+   "lines": 24641
   },
   "precache": [
    {
     "path": "index.html",
-    "bytes": 1837079,
-    "gzipBytes": 386843
+    "bytes": 1837726,
+    "gzipBytes": 387129
    },
    {
     "path": "data/roots.json",
@@ -388,7 +388,7 @@
    {
     "path": "data/offline/index.json",
     "bytes": 40504,
-    "gzipBytes": 7396
+    "gzipBytes": 7398
    },
    {
     "path": "assets/offline.html",
@@ -398,13 +398,13 @@
   ],
   "precacheTotal": {
    "files": 13,
-   "bytes": 3684591,
-   "gzipBytes": 645618
+   "bytes": 3685238,
+   "gzipBytes": 645906
   },
   "lazyTotal": {
    "layers": 82,
-   "files": 1157,
-   "bytes": 313821854,
+   "files": 1158,
+   "bytes": 314697577,
    "largestShardBytes": 3405295
   },
   "phase55": {
@@ -427,14 +427,14 @@
    "benchmarks": 8,
    "benchmarksPassed": 8,
    "benchFailures": 0,
-   "homepageBytes": 1837079,
-   "homepageGzipBytes": 386843,
+   "homepageBytes": 1837726,
+   "homepageGzipBytes": 387129,
    "precacheFiles": 13,
-   "precacheBytes": 3684591,
-   "precacheGzipBytes": 645618,
+   "precacheBytes": 3685238,
+   "precacheGzipBytes": 645906,
    "lazyLayers": 82,
-   "lazyFiles": 1157,
-   "lazyBytes": 313821854,
+   "lazyFiles": 1158,
+   "lazyBytes": 314697577,
    "largestShardBytes": 3405295,
    "suites": 79,
    "runnerJobs": 81
@@ -512,8 +512,8 @@
    "dataLayers": 75
   },
   "local": {
-   "indexBytes": 1837079,
-   "indexSha256": "146146b6b8d79db0ce067be619f7d4648f5c57c74ef6b6e676f4f21fb47bbad6"
+   "indexBytes": 1837726,
+   "indexSha256": "4b6d41132509eaf1b717563266aeed9e0e442801a1dc4e852ada05a8d3779d16"
   },
   "limits": [
    "التوقيتات من Node على جهاز البناء لا من متصفح أو هاتف؛ الفحص الفعلي على هاتف المستخدم بعد تحققه والنشر",
@@ -534,6 +534,6 @@
    "data/advanced-search/",
    "data/knowledge-graph/"
   ],
-  "_sizePad": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  "_sizePad": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
  }
 }

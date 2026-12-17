@@ -3,7 +3,7 @@
   "phase": 75,
   "name": "Final AI Check",
   "schemaVersion": 1,
-  "builtAt": "2026-12-17T05:54:33.708Z",
+  "builtAt": "2026-12-17T07:51:49.595Z",
   "exactPhrase": "لا توجد بيانات موثقة كافية.",
   "declaration": "اختبار أخير للمساعد المؤسس ومنع الهلوسة بتنفيذ النواة الفعلية ضد المجهول والملتبس والمتعارض وغياب الأدلة والمقدمات الخاطئة؛ كل ادعاء بمصدر ودليل وتصنيف، وعند النقص «لا توجد بيانات موثقة كافية.» بلا توليد ولا نموذج خارجي. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.",
   "publishState": {
@@ -154,7 +154,7 @@
      {
       "classification": "UNKNOWN",
       "source": "data/conflict/index.json",
-      "evidence": "conflict:ب-ك-و:variant-dispute:8 — disputed",
+      "evidence": "conflict:ب-ك-و:variant-dispute:8 — documented-dispute",
       "confidence": "unknown",
       "exact": true
      }
@@ -252,7 +252,7 @@
      {
       "classification": "UNKNOWN",
       "source": "data/conflict/index.json",
-      "evidence": "conflict:ب-غ-و:variant-dispute:5 — disputed",
+      "evidence": "conflict:ب-غ-و:variant-dispute:5 — documented-dispute",
       "confidence": "unknown",
       "exact": true
      }
@@ -287,7 +287,7 @@
      {
       "classification": "UNKNOWN",
       "source": "data/conflict/index.json",
-      "evidence": "conflict:ب-ك-و:variant-dispute:8 — disputed",
+      "evidence": "conflict:ب-ك-و:variant-dispute:8 — documented-dispute",
       "confidence": "unknown",
       "exact": true
      }
@@ -315,7 +315,7 @@
      {
       "classification": "UNKNOWN",
       "source": "data/conflict/index.json",
-      "evidence": "conflict:ب-ك-و:variant-dispute:8 — disputed",
+      "evidence": "conflict:ب-ك-و:variant-dispute:8 — documented-dispute",
       "confidence": "unknown",
       "exact": true
      }
@@ -343,7 +343,7 @@
      {
       "classification": "UNKNOWN",
       "source": "data/conflict/index.json",
-      "evidence": "conflict:ب-غ-و:variant-dispute:5 — disputed",
+      "evidence": "conflict:ب-غ-و:variant-dispute:5 — documented-dispute",
       "confidence": "unknown",
       "exact": true
      }
@@ -824,7 +824,7 @@
     "label": "مصادر متعارضة",
     "count": 4,
     "pass": true,
-    "evidence": "حالات 4/4 تعرض طرفي التعارض من سجل 234 تعارضًا على 226 جذرًا، والمحسوم صامتًا 30 — الإجابة المسجلة لا تخفي الخلاف ولا تحسمه"
+    "evidence": "حالات 4/4 تعرض طرفي التعارض من سجل 234 تعارضًا على 226 جذرًا، والمحسوم بدليل 190 والخلاف الموثق بطرفيه 44 — الإجابة المسجلة لا تخفي الخلاف ولا تحسمه"
    },
    {
     "id": "missing-evidence",
@@ -906,7 +906,7 @@
    "structuredClaims": 17,
    "structuredPassed": 17,
    "conflicts": 234,
-   "resolvedConflicts": 30,
+   "resolvedConflicts": 190,
    "evidence": 85181,
    "generativeInference": 0,
    "externalModel": 0,
@@ -999,8 +999,8 @@
    "dataLayers": 75
   },
   "local": {
-   "indexBytes": 1837079,
-   "indexSha256": "146146b6b8d79db0ce067be619f7d4648f5c57c74ef6b6e676f4f21fb47bbad6"
+   "indexBytes": 1837726,
+   "indexSha256": "4b6d41132509eaf1b717563266aeed9e0e442801a1dc4e852ada05a8d3779d16"
   },
   "limits": [
    "المساعد استرجاع قالبي حتمي لا نموذج لغة؛ صياغة خارج القواعد المعلنة تعود UNKNOWN بدل فهم متخيل",
