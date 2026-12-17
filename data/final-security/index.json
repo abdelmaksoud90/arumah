@@ -3,7 +3,7 @@
   "phase": 71,
   "name": "Final Security Check",
   "schemaVersion": 1,
-  "builtAt": "2026-12-15T06:39:56.833Z",
+  "builtAt": "2026-12-17T05:54:30.391Z",
   "declaration": "إعادة مسح الأمان كاملة على السطح الحالي بكل ما أضيف منذ Phase 57: أسرار ومصارف XSS وحقن وروابط وتخزين واستيراد مقيسة من الكود والملفات، وغير المنطبق والجزئي معلنان، ولا إصلاح إلا المثبت. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -31,14 +31,14 @@
     "label": "الأسرار",
     "count": 0,
     "pass": true,
-    "evidence": "مسح 189 ملفًا منشورًا (صفحة وSW وREADME ووثائق وسكربتات) بأنماط مفاتيح معروفة: إصابات 0؛ كان المسح في Phase 57 على 172 ملفًا"
+    "evidence": "مسح 191 ملفًا منشورًا (صفحة وSW وREADME ووثائق وسكربتات) بأنماط مفاتيح معروفة: إصابات 0؛ كان المسح في Phase 57 على 174 ملفًا"
    },
    {
     "id": "xss-sinks",
     "label": "مصارف XSS",
     "count": 0,
     "pass": true,
-    "evidence": "innerHTML كتابات 124 كلها تفريغ وغير الفارغة 0؛ textContent ×327؛ eval/new Function/insertAdjacentHTML/outerHTML/معالجات مضمّنة/javascript:/iframes/سكربتات خارجية كلها صفر؛ document.write ×1 بمحتوى مهرَّب ×1"
+    "evidence": "innerHTML كتابات 124 كلها تفريغ وغير الفارغة 0؛ textContent ×330؛ eval/new Function/insertAdjacentHTML/outerHTML/معالجات مضمّنة/javascript:/iframes/سكربتات خارجية كلها صفر؛ document.write ×1 بمحتوى مهرَّب ×1"
    },
    {
     "id": "external-links",
@@ -59,14 +59,14 @@
     "label": "تحقق المدخلات",
     "count": 2,
     "pass": true,
-    "evidence": "فك هاش محمي try/catch ×2؛ JSON.parse ×14؛ استيراد مرحّلي بلا دمج آلي (Phase 45)؛ مداخل ملفات 5 تُقرأ محليًا بلا رفع وبلا تنفيذ"
+    "evidence": "فك هاش محمي try/catch ×2؛ JSON.parse ×17؛ استيراد مرحّلي بلا دمج آلي (Phase 45)؛ مداخل ملفات 5 تُقرأ محليًا بلا رفع وبلا تنفيذ"
    },
    {
     "id": "storage",
     "label": "التخزين المحلي",
-    "count": 6,
+    "count": 7,
     "pass": true,
-    "evidence": "مفاتيح localStorage حرفية 6: arumah-analytics-v1، arumah-backup-rollback-v1، arumah-conflict-notes، arumah-lang، arumah-owner، arumah-phone-check- — كلها على جهاز المستخدم بلا خادم ولا حسابات"
+    "evidence": "مفاتيح localStorage حرفية 7: arumah-analytics-v1، arumah-backup-rollback-v1، arumah-conflict-decisions، arumah-conflict-notes، arumah-lang، arumah-owner، arumah-phone-check- — كلها على جهاز المستخدم بلا خادم ولا حسابات"
    },
    {
     "id": "prototype",
@@ -78,16 +78,16 @@
    {
     "id": "api-surface",
     "label": "سطح واجهة البيانات",
-    "count": 90,
+    "count": 91,
     "pass": true,
-    "evidence": "fetch ×90 لملفات JSON ثابتة محلية فقط؛ API ثابتة GET/HEAD بلا كتابة ولا مفاتيح ولا مصادقة مدعاة (Phase 58)"
+    "evidence": "fetch ×91 لملفات JSON ثابتة محلية فقط؛ API ثابتة GET/HEAD بلا كتابة ولا مفاتيح ولا مصادقة مدعاة (Phase 58)"
    },
    {
     "id": "new-surfaces",
     "label": "الأسطح الجديدة منذ Phase 57",
     "count": 65,
     "pass": true,
-    "evidence": "عروض 65 وأزرار تنقل 59 وطبقات بيانات 74 وأجنحة اختبار 79 — كلها داخل إعادة المسح، وعرض فحص الأمان نفسه textContent فقط وكسول"
+    "evidence": "عروض 65 وأزرار تنقل 59 وطبقات بيانات 75 وأجنحة اختبار 79 — كلها داخل إعادة المسح، وعرض فحص الأمان نفسه textContent فقط وكسول"
    },
    {
     "id": "not-applicable",
@@ -120,15 +120,15 @@
    "evalCalls": 0,
    "newFunction": 0,
    "outerHTMLWrites": 0,
-   "textContentUses": 327,
-   "createElementUses": 50,
+   "textContentUses": 330,
+   "createElementUses": 51,
    "objectAssign": 0,
    "postMessage": 0,
    "inlineEventHandlers": 0,
    "javascriptUrls": 0,
    "iframes": 0,
    "externalScripts": 0,
-   "fetchCalls": 90
+   "fetchCalls": 91
   },
   "links": {
    "blankLinks": 3,
@@ -146,13 +146,14 @@
    "localStorageLiteralKeys": [
     "arumah-analytics-v1",
     "arumah-backup-rollback-v1",
+    "arumah-conflict-decisions",
     "arumah-conflict-notes",
     "arumah-lang",
     "arumah-owner",
     "arumah-phone-check-"
    ],
    "fileInputs": 5,
-   "jsonParse": 14,
+   "jsonParse": 17,
    "decodeGuarded": 2
   },
   "summary": {
@@ -160,12 +161,12 @@
    "passed": 12,
    "failed": 0,
    "secretHits": 0,
-   "scannedFiles": 189,
+   "scannedFiles": 191,
    "fixes": 0,
    "innerHTMLNonEmptyWrites": 0,
    "suites": 79,
    "runnerJobs": 81,
-   "phase57ScannedFiles": 172,
+   "phase57ScannedFiles": 174,
    "phase57SecretHits": 0
   },
   "reachability": {
@@ -238,7 +239,7 @@
     "methodologyView"
    ],
    "navButtons": 59,
-   "dataLayers": 74,
+   "dataLayers": 75,
    "layers": [
     "academic-export",
     "accessibility",
@@ -300,6 +301,7 @@
     "query-builder",
     "regression",
     "research-workspace",
+    "rich-roots",
     "root-completeness",
     "root-finder",
     "rtl",
@@ -317,8 +319,8 @@
    ]
   },
   "local": {
-   "indexBytes": 1797666,
-   "indexSha256": "079e5c360d3e807011403185887d80cedaba4e48349f79ef43e74b0caa46c715"
+   "indexBytes": 1837079,
+   "indexSha256": "146146b6b8d79db0ce067be619f7d4648f5c57c74ef6b6e676f4f21fb47bbad6"
   },
   "limits": [
    "لا CSP مطبقة: السكربت والستايل مضمّنان؛ CSP صارمة تحتاج هيدر استضافة أو إعادة هيكلة — معلنة لا مخفية",
