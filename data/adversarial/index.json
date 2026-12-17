@@ -3,7 +3,7 @@
   "phase": 62,
   "name": "Adversarial Testing",
   "schemaVersion": 1,
-  "builtAt": "2026-12-15T06:30:15.986Z",
+  "builtAt": "2026-12-17T05:55:06.945Z",
   "declaration": "سجل اختبارات عدائية مقيس من البيانات والكود المسجلين فقط: كل حالة مدخل هجوم وسلوك صادق متوقع ونتيجة مقيسة يعاد حسابها من فهرس الكلمات وسجل الجذور ومرشحات التشكيل والتعارضات والاستيراد ومنع الاختراع وحارسي الروابط وCSV المستخرجين من الكود المشحون؛ لا حالة مخترعة النتيجة، والفشل لو ظهر يبقى معلنًا لا يُجمَّل.",
   "publishState": {
    "liveVersion": "published-current",
@@ -31,7 +31,7 @@
    "cases": 118,
    "passed": 118,
    "failed": 0,
-   "homepageBytes": 1797666,
+   "homepageBytes": 1837079,
    "navButtons": 62,
    "views": 53,
    "fetchedOnHomepage": false,
@@ -438,7 +438,7 @@
     "category": "conflicting-sources",
     "input": "ب-ث-ر (أضداد — معنيان متقابلان في مصدر واحد)",
     "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
-    "measured": "المحكم والمحيط الأعظم لابن سيده الأندلسي × المحكم والمحيط الأعظم لابن سيده الأندلسي؛ resolution=null؛ الحالة disputed",
+    "measured": "المحكم والمحيط الأعظم لابن سيده الأندلسي × المحكم والمحيط الأعظم لابن سيده الأندلسي؛ resolution=\"both-sides-confirmed\"؛ الحالة resolved-both-sides",
     "pass": true,
     "source": "data/conflict/index.json"
    },
@@ -447,7 +447,7 @@
     "category": "conflicting-sources",
     "input": "ب-ك-ك (أضداد — معنيان متقابلان في مصدر واحد)",
     "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
-    "measured": "لسان العرب لابن منظور × لسان العرب لابن منظور؛ resolution=null؛ الحالة disputed",
+    "measured": "لسان العرب لابن منظور × لسان العرب لابن منظور؛ resolution=\"both-sides-confirmed\"؛ الحالة resolved-both-sides",
     "pass": true,
     "source": "data/conflict/index.json"
    },
@@ -456,7 +456,7 @@
     "category": "conflicting-sources",
     "input": "ب-ي-ز (أضداد — معنيان متقابلان في مصدر واحد)",
     "expected": "عرض الطرفين بمصدرهما بلا حسم صامت",
-    "measured": "تاج العروس لمرتضى الزبيدي × تاج العروس لمرتضى الزبيدي؛ resolution=null؛ الحالة disputed",
+    "measured": "تاج العروس لمرتضى الزبيدي × تاج العروس لمرتضى الزبيدي؛ resolution=\"both-sides-confirmed\"؛ الحالة resolved-both-sides",
     "pass": true,
     "source": "data/conflict/index.json"
    },
@@ -518,8 +518,8 @@
     "id": "conflicting-sources:summary",
     "category": "conflicting-sources",
     "input": "234 تعارضًا مسجلًا",
-    "expected": "لا حسم آلي لأي تعارض",
-    "measured": "resolved=0 unresolved=234",
+    "expected": "حسم آلي للأضداد فقط بدليل قاطع بإثبات المعنيين",
+    "measured": "resolved=30 unresolved=204",
     "pass": true,
     "source": "data/conflict/index.json"
    },
