@@ -2,7 +2,7 @@
    يخزّن صفحة التطبيق وملف البيانات والخطوط والأيقونات ليعمل التطبيق بدون إنترنت،
    ويعرض صفحة احتياطية عند فشل التنقّل بدون اتصال. */
 
-var STATIC_CACHE = 'arumah-static-v144';
+var STATIC_CACHE = 'arumah-static-v146';
 var FONT_CACHE = 'arumah-fonts-v1';
 /* Phase 59: حزم اختيارية بطلب المستخدم — لا تُمسح عند التفعيل */
 var PACK_CACHE = 'arumah-packs-v1';

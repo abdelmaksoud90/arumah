@@ -7,8 +7,8 @@
     <link rel="manifest" href="assets/manifest.json" />
     <!-- Phase 55: بدء جلب بيانات الجذور بالتوازي مع تحليل الصفحة (نفس الرابط الذي يجلبه التطبيق عند الإقلاع) -->
     <link rel="preload" href="data/roots.json" as="fetch" />
-    <meta name="theme-color" content="#faf6ef" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#17110c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0c2b26" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#071613" media="(prefers-color-scheme: dark)" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -2543,7 +2543,417 @@
       .app-footer .owner-credit{margin-top:20px}
       @media(max-width:400px){.welcome-card{padding:30px 18px 24px}.welcome-shortcuts{grid-template-columns:1fr 1fr}}
       @media(prefers-reduced-motion:reduce){.welcome-card{animation:none}}
-</style>
+
+      /* ═══ أرومة — إعادة تصميم ٢ (2026-12-17، محلي محتجَز) ═══
+         مخطوط عربي × تحرير علمي حديث: شريط حبر أخضر عميق بعرض كامل،
+         ورق رملي دافئ، خطوط نحاسية شعرية، فهرس تحريري مرقّم،
+         زوايا حادة نسبيًا — لا شريط علوي ولا تنقّل سفلي ولا حبوب. */
+      :root {
+        --bg: #f4ecd9; --bg-soft: #eadfc6;
+        --surface: #fdf8ec; --surface-raised: #fffdf4;
+        --text: #2b2a20; --text-strong: #10231e; --muted: #63503c;
+        --line: #ddd0b2; --line-strong: #c3ab7c; --border-ui: #8a744a;
+        --brown: #0e3a32; --brown-deep: #0c2b26; --brown-soft: #e9dfc4;
+        --editorial: #7c5a14; --on-brown: #fff8ee; --gold: #a87f34;
+        --danger-bg: #f9e8e2; --danger-line: #d9a08e; --danger-text: #8f2626;
+        --info-bg: #e2ece4; --info-line: #9db8a6; --info-text: #1d4a3a;
+        --ink: #0c2b26; --ink-2: #113a31; --ink-text: #f7ecd2;
+        --ink-muted: #d8c69a; --brass: #c9a45c;
+        --shadow: 0 18px 40px rgba(12, 43, 38, .14), 0 2px 8px rgba(12, 43, 38, .07);
+        --shadow-sm: 0 1px 2px rgba(12, 43, 38, .06), 0 4px 14px rgba(12, 43, 38, .05);
+        --shadow-md: 0 4px 14px rgba(12, 43, 38, .2);
+        --radius-xs: 4px; --radius-2xl: 8px;
+        --container: 720px;
+        --focus-ring: 0 0 0 3px var(--surface),0 0 0 6px var(--editorial);
+        --dur: .18s; --ease: ease;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #071613; --bg-soft: #0b201b;
+          --surface: #0e2620; --surface-raised: #123029;
+          --text: #f0e6d2; --text-strong: #fdf6e3; --muted: #c9b995;
+          --line: #234239; --line-strong: #356052; --border-ui: #7d9a8a;
+          --brown: #d9b877; --brown-deep: #e8cf9e; --brown-soft: #17352c;
+          --editorial: #e3c078; --on-brown: #241708; --gold: #c9a45c;
+          --danger-bg: #3a1f1a; --danger-line: #8a5546; --danger-text: #f2b8a0;
+          --info-bg: #123029; --info-line: #356052; --info-text: #a8d8c2;
+          --ink: #05110e; --ink-2: #0a201a;
+          --shadow: 0 18px 40px rgba(0, 0, 0, .4), 0 2px 8px rgba(0, 0, 0, .3);
+          --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 14px rgba(0, 0, 0, .22);
+          --shadow-md: 0 4px 14px rgba(0, 0, 0, .45);
+        }
+      }
+      ::selection { background: var(--brass); color: var(--ink); }
+      body {
+        background:
+          radial-gradient(900px 460px at 50% -140px, color-mix(in srgb, var(--brass) 14%, transparent), transparent 65%),
+          var(--bg);
+        color: var(--text);
+      }
+      button { border-radius: 6px; }
+      button:focus-visible, a:focus-visible, input:focus-visible,
+      select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+        outline: 3px solid var(--editorial); outline-offset: 3px;
+      }
+      input, select, textarea {
+        background: var(--surface); color: var(--text);
+        border: 1px solid var(--line-strong); border-radius: 6px;
+      }
+      [class*="-card"], [class*="-panel"] { border-radius: 8px; }
+      [class*="chip"], [class*="badge"], [class*="pill"] { border-radius: 6px; }
+
+      /* ── هيكل الصفحة: الشريط بعرض كامل، العروض على الورق ── */
+      .page { padding: 0 0 0; align-items: stretch; }
+      .page > section:not(.hero), .page > .app-footer {
+        width: 100%; margin-inline: auto; padding-inline: 20px;
+      }
+      .page > section:not(.hero) { padding-top: 40px; padding-bottom: 72px; }
+      .corpus-view { max-width: 1040px; }
+
+      /* ── شريط الحبر: العنوان والبحث ── */
+      .hero {
+        width: 100%; max-width: none; margin: 0; text-align: center;
+        padding: 84px 0 0; color: var(--ink-text);
+        background:
+          radial-gradient(860px 400px at 50% -120px, color-mix(in srgb, var(--brass) 20%, transparent), transparent 65%),
+          repeating-linear-gradient(180deg, transparent 0 33px, color-mix(in srgb, var(--brass) 5%, transparent) 33px 34px),
+          linear-gradient(180deg, var(--ink-2), var(--ink) 58%);
+      }
+      .hero > * { width: min(100% - 40px, 640px); margin-inline: auto; }
+      .hero .mark { margin-bottom: 6px; text-align: center; justify-content: center; }
+      .hero .mark span, .welcome-card .mark span { display: none; }
+      .mark::after {
+        content: "ك ـ ت ـ ب"; font-family: var(--font-display);
+        font-size: 21px; letter-spacing: .35em; color: var(--brass);
+      }
+      .hero h1 {
+        font-family: var(--font-display); color: var(--ink-text);
+        font-size: clamp(84px, 15vw, 132px); line-height: 1.25; text-align: center;
+        font-weight: var(--weight-bold); margin-block: 0;
+      }
+      .hero .tagline {
+        margin: 2px auto 0; color: var(--ink-muted);
+        font-family: var(--font-display); font-size: clamp(19px, 4.6vw, 23px);
+        display: flex; align-items: center; justify-content: center; gap: 18px;
+      }
+      .hero .tagline::before, .hero .tagline::after {
+        content: ""; height: 1px; width: 56px; background: var(--brass); opacity: .65;
+      }
+      .hero .search-wrap { width: min(100% - 40px, 680px); margin-top: 40px; }
+      .hero .search {
+        background: transparent; border: 0; border-radius: 0; box-shadow: none;
+        border-bottom: 2px solid var(--brass); padding: 0 2px 10px;
+        gap: var(--space-4); align-items: end;
+      }
+      .hero .search-icon { color: var(--brass); padding-bottom: 8px; }
+      .hero .search input {
+        background: transparent; border: 0; color: var(--ink-text);
+        font-size: 21px; min-height: 52px; padding: 4px 2px;
+      }
+      .hero .search input::placeholder { color: var(--ink-muted); opacity: .85; }
+      .hero .search input:focus-visible { outline: 3px solid var(--brass); outline-offset: 4px; }
+      .hero .search button {
+        background: var(--brass); color: var(--ink); border: 1px solid var(--brass);
+        border-radius: 6px; min-height: 52px; min-width: 96px; padding: 0 26px;
+        font-family: var(--font-display); font-size: 21px; font-weight: var(--weight-bold);
+        box-shadow: none; cursor: pointer;
+      }
+      .hero .search button:hover { background: var(--ink-text); border-color: var(--ink-text); }
+      .hero .results { width: min(100% - 40px, 680px); margin-top: 22px; color: var(--ink-text); text-align: start; }
+      .hero .results-note, .hero .no-results-text { color: var(--ink-muted); }
+      .hero .no-results-title { color: var(--ink-text); font-family: var(--font-display); }
+      .result-card {
+        background: var(--surface); color: var(--text); border: 1px solid var(--line);
+        border-inline-start: 3px solid var(--gold); border-radius: 8px;
+        box-shadow: none; padding: 18px 20px;
+      }
+      .result-card:hover { border-color: var(--line-strong); background: var(--surface-raised); }
+      .result-root { font-family: var(--font-display); color: var(--text-strong); }
+      .hero .root-examples { margin-top: 30px; padding-bottom: 52px; }
+      .examples-label { color: var(--ink-muted); font-size: var(--text-sm); letter-spacing: .12em; margin: 0 0 14px; }
+      .chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); max-width: 520px; margin-inline: auto; }
+      .chip {
+        background: transparent; color: var(--ink-text);
+        border: 1px solid color-mix(in srgb, var(--brass) 55%, transparent);
+        border-radius: 6px; min-height: 48px; min-width: 0; padding: 0 10px;
+        font-family: var(--font-display); font-size: 21px; box-shadow: none; cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center; line-height: 1.4;
+      }
+      .chip:hover, .chip[aria-pressed="true"] { background: var(--brass); color: var(--ink); border-color: var(--brass); }
+
+      /* ── ورقة الرمل: الفهرس التحريري المرقّم ── */
+      .hero .index-intro, .hero .index-grid, .hero .nav-visible-label,
+      .hero .nav-actions, .hero .install-wrap {
+        width: 100%; max-width: none; background: var(--bg); color: var(--text);
+        padding-inline: max(20px, calc(50% - 360px)); margin-inline: 0; margin-bottom: 0;
+      }
+      .hero .index-intro {
+        margin-top: 0; padding-top: 48px; padding-bottom: 6px;
+        border-top: 2px solid var(--brass); text-align: start;
+        font-family: var(--font-display); font-size: 22px; line-height: 1.85;
+        color: var(--text-strong); max-width: none;
+      }
+      .hero .index-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px;
+        margin-top: 0; padding-top: 18px; padding-bottom: 10px; text-align: start;
+        counter-reset: taskidx;
+      }
+      .task-card {
+        counter-increment: taskidx; position: relative; min-height: 88px;
+        background: transparent; border: 0; border-top: 1px solid var(--line-strong);
+        border-radius: 0; padding-block: 18px 16px; padding-inline-start: 52px; padding-inline-end: 30px; text-align: start;
+        color: var(--text); cursor: pointer; font: inherit; box-shadow: none;
+      }
+      
+      .task-card::before {
+        content: "٠" counter(taskidx, arabic-indic);
+        position: absolute; inset-inline-start: 2px; top: 20px;
+        font-family: var(--font-display); font-size: 19px; color: var(--editorial);
+      }
+      .task-card::after {
+        content: "←"; position: absolute; inset-inline-end: 4px; top: 22px;
+        color: var(--editorial); font-size: 19px; transition: transform var(--dur) var(--ease);
+      }
+      [dir="ltr"] .task-card::after { content: "→"; }
+      .task-card:hover { background: var(--brown-soft); }
+      .task-card:hover::after { transform: translateX(-4px); }
+      [dir="ltr"] .task-card:hover::after { transform: translateX(4px); }
+      .task-card strong {
+        display: block; font-family: var(--font-display); font-size: 23px;
+        color: var(--text-strong); margin-bottom: 2px;
+      }
+      .task-card span { color: var(--muted); font-size: var(--text-base); }
+      .task-card[aria-current="page"] { background: var(--brown-soft); }
+      .task-card[aria-current="page"] strong, .task-card[aria-current="page"] span { color: var(--text-strong); }
+      .hero .nav-visible-label {
+        margin-top: 0; padding-top: 40px; padding-bottom: 4px; text-align: start;
+        font-family: var(--font-display); font-size: 26px; color: var(--text-strong);
+        border-top: 1px solid var(--line-strong);
+      }
+      .hero .nav-actions { margin-top: 0; padding-top: 6px; padding-bottom: 26px; text-align: start; counter-reset: navidx; }
+      .nav-group {
+        counter-increment: navidx; background: transparent; border: 0;
+        border-top: 1px solid var(--line); border-radius: 0; margin: 0; overflow: visible;
+      }
+      .nav-summary {
+        min-height: 60px; padding: 10px 4px; display: flex; align-items: center;
+        gap: var(--space-4); cursor: pointer; list-style: none;
+      }
+      .nav-summary::before {
+        content: "٠" counter(navidx, arabic-indic);
+        font-family: var(--font-display); font-size: 19px; color: var(--editorial);
+        border: 1px solid var(--line-strong); border-radius: 4px; padding: 2px 9px;
+      }
+      .nav-summary .nav-group-title {
+        font-family: var(--font-display); font-size: 22px; color: var(--text-strong);
+        text-align: start; margin: 0;
+      }
+      .nav-summary::after { content: "▾"; color: var(--editorial); }
+      .nav-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; padding: 2px 4px 20px; }
+      .browse-btn {
+        display: flex; align-items: center; gap: var(--space-3); min-height: 52px;
+        background: transparent; border: 0; border-bottom: 1px solid var(--line);
+        border-radius: 0; padding: 10px 4px; text-align: start;
+        font: inherit; font-size: var(--text-md); color: var(--text); cursor: pointer; box-shadow: none;
+      }
+      .browse-btn svg { width: 20px; height: 20px; color: var(--editorial); flex: 0 0 auto; }
+      .browse-btn:hover { background: var(--brown-soft); color: var(--text-strong); }
+      .browse-btn[aria-current="page"] { background: var(--brown-soft); color: var(--text-strong); }
+      .hero .install-wrap { margin-top: 0; padding-bottom: 64px; text-align: center; }
+      .install-btn {
+        background: var(--brown); color: var(--on-brown); border: 1px solid var(--brown);
+        border-radius: 6px; min-height: 52px; padding: 0 30px; font: inherit;
+        font-weight: var(--weight-bold); cursor: pointer;
+      }
+
+      /* ── رؤوس العروض والمكونات المشتركة ── */
+      .view-head { text-align: start; border-bottom: 2px solid var(--brass); padding-bottom: 18px; margin-bottom: 26px; }
+      .view-title {
+        font-family: var(--font-display); text-align: start; margin: 8px 0 0;
+        font-size: clamp(34px, 7vw, 46px); line-height: 1.35; color: var(--text-strong);
+      }
+      .view-sub { text-align: start; margin: 10px 0 0; color: var(--muted); line-height: 1.85; max-width: 62ch; }
+      .back-btn, .home-link {
+        background: transparent; color: var(--editorial); border: 1px solid var(--line-strong);
+        border-radius: 6px; min-height: 48px; padding: 0 20px; font: inherit;
+        font-weight: var(--weight-bold); cursor: pointer; box-shadow: none;
+      }
+      .back-btn:hover, .home-link:hover { background: var(--brown-soft); }
+      .section-title, .corpus-panel-title {
+        font-family: var(--font-display); color: var(--text-strong);
+        border-bottom: 1px solid var(--line-strong); padding-bottom: 8px;
+      }
+      .corpus-panel, .generator-panel, .correct-panel {
+        background: var(--surface); border: 1px solid var(--line);
+        border-top: 3px solid var(--gold); box-shadow: none; padding: 22px;
+      }
+      .corpus-card, .sense-card, .evidence-card, .semantic-card, .compare-card,
+      .source-card, .weight-card, .profile-card, .derivation-card, .dictionary-summary,
+      .cross-dictionary-card, .morphology-candidate, .op-card, .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-inline-start: 3px solid var(--gold); box-shadow: none;
+      }
+      .download-btn, .generator-btn, .correct-send, .welcome-start {
+        background: var(--brown); color: var(--on-brown); border: 1px solid var(--brown);
+        border-radius: 6px; min-height: 52px; padding: 0 28px; font: inherit;
+        font-weight: var(--weight-bold); cursor: pointer; box-shadow: none;
+      }
+      .section-nav {
+        background: color-mix(in srgb, var(--bg) 94%, transparent);
+        border-bottom: 1px solid var(--line-strong); padding: 8px 2px;
+      }
+      .section-nav button, .dict-tabs [role="tab"] {
+        background: transparent; color: var(--muted); border: 0; border-radius: 0;
+        border-bottom: 2px solid transparent; min-height: 48px; padding: 0 14px;
+        font: inherit; font-weight: var(--weight-bold); cursor: pointer;
+      }
+      .section-nav button[aria-current="true"], .dict-tabs [role="tab"][aria-selected="true"] {
+        color: var(--text-strong); border-bottom-color: var(--gold); background: transparent;
+      }
+      .corpus-table th { background: var(--ink); color: var(--ink-text); }
+      .corpus-table td { border-bottom: 1px solid var(--line); }
+      .letter-tile {
+        background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px;
+        font-family: var(--font-display); color: var(--text-strong); box-shadow: none;
+      }
+      .letter-tile:hover { background: var(--brown-soft); border-color: var(--gold); }
+      .meta-pill, .pattern-chip, .corpus-chip, .cross-chip, .tier-badge,
+      .evidence-badge, .semantic-badge, .verify-badge, .derivation-badge, .evolution-badge {
+        background: var(--brown-soft); color: var(--text-strong);
+        border: 1px solid var(--line-strong);
+      }
+      .toast { background: var(--ink); color: var(--ink-text); border: 1px solid var(--brass); border-radius: 8px; }
+      .back-to-top {
+        background: var(--ink); color: var(--ink-text); border: 1px solid var(--brass);
+        border-radius: 6px; min-width: 52px; min-height: 52px;
+      }
+      .lang-toggle {
+        border-radius: 6px !important; background: var(--ink) !important;
+        color: var(--ink-text) !important; border: 1px solid var(--brass) !important;
+        font-family: var(--font-display); font-size: 18px !important; padding: 8px 16px !important;
+      }
+      .close-gaps-audio {
+        border-radius: 6px !important; background: var(--surface) !important;
+        color: var(--text-strong) !important; border: 1px solid var(--gold) !important;
+        bottom: 18px !important; inset-inline-start: auto !important; inset-inline-end: 14px !important; font: inherit; font-weight: var(--weight-bold);
+      }
+      .close-gaps-box { margin-top: 22px; }
+
+      /* ── صفحة الجذر والكلمة ── */
+      .root-title, .word-title {
+        font-family: var(--font-display); color: var(--text-strong);
+        font-size: clamp(52px, 11vw, 76px); line-height: 1.3; text-align: start;
+      }
+      .root-gloss, .word-meta { color: var(--editorial); font-family: var(--font-display); font-size: 22px; }
+      .sense-text, .quoted-meaning-text, .dictionary-definition { line-height: 1.95; }
+      .sense-source, .quoted-meaning-source { color: var(--editorial); }
+      .quran-verse, .sentence-verse {
+        background: var(--surface); border: 1px solid var(--line-strong);
+        border-inline-start: 3px solid var(--gold); border-radius: 8px; padding: 20px 22px;
+      }
+      .quran-verse-text, .sentence-verse-text {
+        font-family: var(--font-display); font-size: 23px; line-height: 2.05; color: var(--text-strong);
+      }
+      .quran-verse-ref, .sentence-verse-ref { color: var(--editorial); font-weight: var(--weight-bold); }
+      .tree-root-word, .cmp-root, .analyzer-word-title, .word-lexical-val {
+        font-family: var(--font-display); color: var(--text-strong);
+      }
+      .source-list { display: grid; gap: 0; }
+      .source-card { border-inline-start: 0; border-top: 0; border-inline: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; padding: 20px 4px; }
+      .prose { line-height: 1.95; }
+      .prose h3 { font-family: var(--font-display); color: var(--text-strong); }
+
+      /* ── الترحيب: صفحة عنوان مخطوط ── */
+      .welcome-overlay {
+        background:
+          radial-gradient(820px 420px at 50% -100px, color-mix(in srgb, var(--brass) 18%, transparent), transparent 65%),
+          var(--ink);
+        padding: 20px;
+      }
+      .welcome-card {
+        background: var(--surface); color: var(--text); border-radius: 8px;
+        border: 1px solid var(--gold); outline: 1px solid var(--line-strong); outline-offset: 6px;
+        box-shadow: var(--shadow); padding: 40px 34px; text-align: center;
+      }
+      .welcome-title {
+        font-family: var(--font-display); color: var(--text-strong);
+        font-size: clamp(56px, 13vw, 80px); line-height: 1.3; margin: 0;
+      }
+      .welcome-tagline { font-family: var(--font-display); color: var(--editorial); font-size: 21px; }
+      .welcome-intro { line-height: var(--leading-loose); color: var(--muted); }
+      .welcome-stats {
+        border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong);
+        padding: 14px 4px; font-family: var(--font-display); font-size: 19px; color: var(--text-strong);
+      }
+      .welcome-search { border-bottom: 2px solid var(--gold); border-radius: 0; background: transparent; box-shadow: none; padding: 0 2px 8px; }
+      .welcome-search input { background: transparent; border: 0; color: var(--text); font-size: 19px; min-height: 50px; }
+      .welcome-search button {
+        background: var(--brown); color: var(--on-brown); border: 1px solid var(--brown);
+        border-radius: 6px; min-height: 50px; padding: 0 24px; font: inherit; font-weight: var(--weight-bold); cursor: pointer;
+      }
+      .welcome-shortcuts button, .welcome-skip {
+        background: transparent; color: var(--text-strong); border: 1px solid var(--line-strong);
+        border-radius: 6px; min-height: 48px; padding: 0 18px; font: inherit; cursor: pointer;
+      }
+      .welcome-shortcuts button:hover, .welcome-skip:hover { background: var(--brown-soft); }
+
+      /* ── التذييل: شريط حبر ختامي ── */
+      .page > .app-footer {
+        max-width: none; margin-top: 0; padding: 44px 20px 52px;
+        background: var(--ink); color: var(--ink-text); text-align: center;
+        border-top: 2px solid var(--brass);
+      }
+      .footer-links { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; align-items: center; }
+      .footer-link {
+        background: transparent; color: var(--ink-muted); border: 0; border-radius: 0;
+        border-bottom: 1px solid transparent; min-height: 48px; padding: 0 12px;
+        font: inherit; cursor: pointer; text-decoration: none;
+      }
+      .footer-link:hover { color: var(--ink-text); border-bottom-color: var(--brass); }
+      .owner-lock {
+        background: transparent; color: var(--brass); border: 1px solid color-mix(in srgb, var(--brass) 55%, transparent);
+        border-radius: 6px; min-width: 48px; min-height: 48px; cursor: pointer;
+      }
+      .app-footer .owner-credit, .welcome-card .owner-credit { margin-top: 26px; }
+      .owner-role { color: var(--ink-muted); font-size: var(--text-sm); letter-spacing: .08em; }
+      .welcome-card .owner-role { color: var(--muted); }
+      .owner-name { font-family: var(--font-display); font-size: var(--text-2xl); color: var(--ink-text); }
+      .welcome-card .owner-name, .page > section .owner-name { color: var(--text-strong); }
+      .owner-phone { color: var(--brass); font-size: 19px; text-decoration: none; font-weight: var(--weight-bold); }
+      .welcome-card .owner-phone { color: var(--editorial); }
+      .footer-note { color: var(--ink-muted); font-size: var(--text-sm); }
+
+
+      .app-footer .owner-name { color: var(--ink-text); }
+      .app-footer .owner-role { color: var(--ink-muted); }
+      .app-footer .owner-phone, .welcome-card .owner-phone {
+        background: transparent; border: 1px solid var(--gold); border-radius: 6px;
+        padding: 8px 22px; display: inline-block; min-height: 48px; line-height: 1.6;
+      }
+      .app-footer .owner-phone { color: var(--brass); border-color: color-mix(in srgb, var(--brass) 55%, transparent); }
+      .welcome-stats li, .profile-check, .result-forms > *, .license-name,
+      .hero .results a, .word-forms-list > * { border-radius: 6px; }
+      .root-gloss { text-align: start; }
+      .section-nav, .dict-tabs { scrollbar-width: none; }
+      .section-nav::-webkit-scrollbar, .dict-tabs::-webkit-scrollbar { display: none; }
+
+      @media print { body{padding-bottom:0;background:#fff} .lang-toggle, .close-gaps-audio, .back-to-top { display: none !important; } }
+      /* ── جوال ── */
+      @media (max-width: 700px) {
+        .hero { padding-top: 72px; }
+        .hero .search button { min-width: 80px; padding: 0 18px; }
+        .hero .index-grid, .nav-grid { grid-template-columns: 1fr; }
+        .task-card { min-height: 76px; padding-top: 15px; padding-bottom: 13px; }
+        .hero .index-intro { font-size: var(--text-xl); padding-top: 40px; }
+        .welcome-card { padding: 32px 22px; }
+        .page > section:not(.hero) { padding-top: 30px; }
+      }
+      @media (max-width: 380px) {
+        .hero .tagline::before, .hero .tagline::after { width: 28px; }
+        .chip { min-width: 72px; padding: 0 14px; }
+        .hero .search input { font-size: 18px; }
+      }
+    </style>
 
   </head>
   <body>
@@ -2556,7 +2966,7 @@
         <p class="welcome-intro" id="welcomeIntro">أهلًا بك في «أرومة» — ابحث عن جذر أو كلمة لتصل إلى معناه الموثّق من كبرى المعاجم العربية، ومشتقاته وآياته، في مكان واحد هادئ يعمل حتى دون اتصال.</p>
         <ul class="welcome-stats" aria-label="أرقام المنصة">
           <li><span id="welcomeRootsCount">٩٬٣٠٢</span>&nbsp;جذرًا</li>
-          <li><span id="welcomeMeaningsCount">٩٬٠٠٦</span>&nbsp;مدخل معنى موثّق</li>
+          <li><span id="welcomeMeaningsCount">٩٬١٦٦</span>&nbsp;مدخل معنى موثّق</li>
           <li class="owner-only">٩٨٫٥٣٪ تغطية المحلّل</li>
         </ul>
         <form class="welcome-search" id="welcomeSearchForm" role="search" aria-label="بحث سريع من شاشة الترحيب">
@@ -2597,7 +3007,7 @@
           </form>
         </div>
         <div class="results" id="results" aria-live="polite"></div>
-        <div class="examples">
+        <div class="examples root-examples">
           <p class="examples-label" id="examplesLabel">جرّب جذرًا</p>
           <div class="chips" role="group" aria-labelledby="examplesLabel">
             <button type="button" class="chip" data-root="كتب" aria-pressed="false">كتب</button>
@@ -2606,8 +3016,8 @@
             <button type="button" class="chip" data-root="رحم" aria-pressed="false">رحم</button>
           </div>
         </div>
-        <p class="home-intro">ابحث عن جذر أو كلمة لتصل إلى معناه الموثّق من المعاجم ومشتقاته وآياته — أو ابدأ من مهمة:</p>
-        <div class="task-grid" role="group" aria-label="مهام رئيسية">
+        <p class="home-intro index-intro">ابحث عن جذر أو كلمة لتصل إلى معناه الموثّق من المعاجم ومشتقاته وآياته — أو ابدأ من مهمة:</p>
+        <div class="task-grid index-grid" role="group" aria-label="مهام رئيسية">
           <button type="button" class="task-card" data-task-target="browseBtn"><strong>تصفّح الجذور</strong><span>بالحرف الأول</span></button>
           <button type="button" class="task-card" data-task-target="analyzerBtn"><strong>حلّل كلمة</strong><span>جذرها ووزنها</span></button>
           <button type="button" class="task-card" data-task-target="compareBtn"><strong>قارن جذرين</strong><span>معنى ومشتقات</span></button>
