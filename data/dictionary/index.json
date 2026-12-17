@@ -3,7 +3,7 @@
     "phase": 17,
     "name": "DICTIONARY SYSTEM",
     "schemaVersion": 1,
-    "builtAt": "2026-12-17T05:47:30.620Z",
+    "builtAt": "2026-12-17T07:22:41.695Z",
     "shardKey": "first root letter",
     "governingOrder": [
       "المفردات في غريب القرآن",
@@ -34,7 +34,29 @@
         "registerBasis": "docs/SOURCE-REGISTRY.md §3.2: الطبعة/الناشر/التاريخ غير معروف من دليل القرص؛ لا استنتاج من اسم الكتاب، والصفحة null معلنة",
         "datingBasis": "غير مؤرخ في سجل المصادر — لا سنة وفاة مثبتة فلا تأريخ",
         "datasetSourceId": "SRC-LEXICON-DATASET-HF",
-        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة",
+        "digitalSource": {
+          "proven": true,
+          "site": "The Arabic Lexicon — arabiclexicon.hawramani.com (Ikram Hawramani, since 2015)",
+          "hawramaniBook": 33,
+          "rawEntries": 1608,
+          "entryUrlPattern": "http://arabiclexicon.hawramani.com/<root>/?book=33",
+          "dataset": "MohamedRashad/arabic-roots (HuggingFace, GPL-3.0, train-00000-of-00001.parquet, 56,606 rows; every row carries its Hawramani entry URL)",
+          "evidence": [
+            "https://arabiclexicon.hawramani.com/",
+            "https://huggingface.co/datasets/MohamedRashad/arabic-roots/tree/main",
+            "data/raw/arabic-roots.json (url field, all 56,606 rows Hawramani)"
+          ],
+          "checkedAt": "2026-12-17"
+        },
+        "printEdition": null,
+        "printEditionStatus": "not-stated-by-digital-source",
+        "editor": null,
+        "publisher": null,
+        "place": null,
+        "year": null,
+        "volumes": null,
+        "editionNote": "المصدر الرقمي مثبت بسلسلة كاملة (رابط مدخل Hawramani لكل سجل ← مجموعة HuggingFace)، لكن Hawramani لا يعلن طبعة مطبوعة ولا محققًا ولا ناشرًا لهذا الكتاب — صفحة الموقع تصف الكتاب ومؤلفه فقط، وتقول في لسان العرب صراحة إن المطبوع 15 أو 18 مجلدًا «depending on the edition». لذلك لا تُلصق طبعة مشهورة بنص لا يعلنها: المحقق والناشر والمكان والسنة والمجلدات null صريحة، والصفحة غير متاحة لأن النص الرقمي بلا خريطة صفحات (حقوله root/definition/book_name/url فقط)."
       },
       {
         "id": "SRC-DICT-TAJ",
@@ -53,7 +75,29 @@
         "registerBasis": "docs/SOURCE-REGISTRY.md §3.2: الطبعة/الناشر/التاريخ غير معروف من دليل القرص؛ لا استنتاج من اسم الكتاب، والصفحة null معلنة",
         "datingBasis": "وفاة المؤلف مثبتة في سجل المصادر؛ حدّ أقصى لتسجيل المدخل لا تاريخ نشأة المعنى",
         "datasetSourceId": "SRC-LEXICON-DATASET-HF",
-        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة",
+        "digitalSource": {
+          "proven": true,
+          "site": "The Arabic Lexicon — arabiclexicon.hawramani.com (Ikram Hawramani, since 2015)",
+          "hawramaniBook": 27,
+          "rawEntries": 11835,
+          "entryUrlPattern": "http://arabiclexicon.hawramani.com/<root>/?book=27",
+          "dataset": "MohamedRashad/arabic-roots (HuggingFace, GPL-3.0, train-00000-of-00001.parquet, 56,606 rows; every row carries its Hawramani entry URL)",
+          "evidence": [
+            "https://arabiclexicon.hawramani.com/",
+            "https://huggingface.co/datasets/MohamedRashad/arabic-roots/tree/main",
+            "data/raw/arabic-roots.json (url field, all 56,606 rows Hawramani)"
+          ],
+          "checkedAt": "2026-12-17"
+        },
+        "printEdition": null,
+        "printEditionStatus": "not-stated-by-digital-source",
+        "editor": null,
+        "publisher": null,
+        "place": null,
+        "year": null,
+        "volumes": null,
+        "editionNote": "المصدر الرقمي مثبت بسلسلة كاملة (رابط مدخل Hawramani لكل سجل ← مجموعة HuggingFace)، لكن Hawramani لا يعلن طبعة مطبوعة ولا محققًا ولا ناشرًا لهذا الكتاب — صفحة الموقع تصف الكتاب ومؤلفه فقط، وتقول في لسان العرب صراحة إن المطبوع 15 أو 18 مجلدًا «depending on the edition». لذلك لا تُلصق طبعة مشهورة بنص لا يعلنها: المحقق والناشر والمكان والسنة والمجلدات null صريحة، والصفحة غير متاحة لأن النص الرقمي بلا خريطة صفحات (حقوله root/definition/book_name/url فقط)."
       },
       {
         "id": "SRC-DICT-LISAN",
@@ -72,7 +116,29 @@
         "registerBasis": "docs/SOURCE-REGISTRY.md §3.2: الطبعة/الناشر/التاريخ غير معروف من دليل القرص؛ لا استنتاج من اسم الكتاب، والصفحة null معلنة",
         "datingBasis": "وفاة المؤلف مثبتة في سجل المصادر؛ حدّ أقصى لتسجيل المدخل لا تاريخ نشأة المعنى",
         "datasetSourceId": "SRC-LEXICON-DATASET-HF",
-        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة",
+        "digitalSource": {
+          "proven": true,
+          "site": "The Arabic Lexicon — arabiclexicon.hawramani.com (Ikram Hawramani, since 2015)",
+          "hawramaniBook": 3,
+          "rawEntries": 9245,
+          "entryUrlPattern": "http://arabiclexicon.hawramani.com/<root>/?book=3",
+          "dataset": "MohamedRashad/arabic-roots (HuggingFace, GPL-3.0, train-00000-of-00001.parquet, 56,606 rows; every row carries its Hawramani entry URL)",
+          "evidence": [
+            "https://arabiclexicon.hawramani.com/",
+            "https://huggingface.co/datasets/MohamedRashad/arabic-roots/tree/main",
+            "data/raw/arabic-roots.json (url field, all 56,606 rows Hawramani)"
+          ],
+          "checkedAt": "2026-12-17"
+        },
+        "printEdition": null,
+        "printEditionStatus": "not-stated-by-digital-source",
+        "editor": null,
+        "publisher": null,
+        "place": null,
+        "year": null,
+        "volumes": null,
+        "editionNote": "المصدر الرقمي مثبت بسلسلة كاملة (رابط مدخل Hawramani لكل سجل ← مجموعة HuggingFace)، لكن Hawramani لا يعلن طبعة مطبوعة ولا محققًا ولا ناشرًا لهذا الكتاب — صفحة الموقع تصف الكتاب ومؤلفه فقط، وتقول في لسان العرب صراحة إن المطبوع 15 أو 18 مجلدًا «depending on the edition». لذلك لا تُلصق طبعة مشهورة بنص لا يعلنها: المحقق والناشر والمكان والسنة والمجلدات null صريحة، والصفحة غير متاحة لأن النص الرقمي بلا خريطة صفحات (حقوله root/definition/book_name/url فقط)."
       },
       {
         "id": "SRC-DICT-MUHKAM",
@@ -91,7 +157,29 @@
         "registerBasis": "docs/SOURCE-REGISTRY.md §3.2: الطبعة/الناشر/التاريخ غير معروف من دليل القرص؛ لا استنتاج من اسم الكتاب، والصفحة null معلنة",
         "datingBasis": "وفاة المؤلف مثبتة في سجل المصادر؛ حدّ أقصى لتسجيل المدخل لا تاريخ نشأة المعنى",
         "datasetSourceId": "SRC-LEXICON-DATASET-HF",
-        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة",
+        "digitalSource": {
+          "proven": true,
+          "site": "The Arabic Lexicon — arabiclexicon.hawramani.com (Ikram Hawramani, since 2015)",
+          "hawramaniBook": 10,
+          "rawEntries": 6588,
+          "entryUrlPattern": "http://arabiclexicon.hawramani.com/<root>/?book=10",
+          "dataset": "MohamedRashad/arabic-roots (HuggingFace, GPL-3.0, train-00000-of-00001.parquet, 56,606 rows; every row carries its Hawramani entry URL)",
+          "evidence": [
+            "https://arabiclexicon.hawramani.com/",
+            "https://huggingface.co/datasets/MohamedRashad/arabic-roots/tree/main",
+            "data/raw/arabic-roots.json (url field, all 56,606 rows Hawramani)"
+          ],
+          "checkedAt": "2026-12-17"
+        },
+        "printEdition": null,
+        "printEditionStatus": "not-stated-by-digital-source",
+        "editor": null,
+        "publisher": null,
+        "place": null,
+        "year": null,
+        "volumes": null,
+        "editionNote": "المصدر الرقمي مثبت بسلسلة كاملة (رابط مدخل Hawramani لكل سجل ← مجموعة HuggingFace)، لكن Hawramani لا يعلن طبعة مطبوعة ولا محققًا ولا ناشرًا لهذا الكتاب — صفحة الموقع تصف الكتاب ومؤلفه فقط، وتقول في لسان العرب صراحة إن المطبوع 15 أو 18 مجلدًا «depending on the edition». لذلك لا تُلصق طبعة مشهورة بنص لا يعلنها: المحقق والناشر والمكان والسنة والمجلدات null صريحة، والصفحة غير متاحة لأن النص الرقمي بلا خريطة صفحات (حقوله root/definition/book_name/url فقط)."
       },
       {
         "id": "SRC-DICT-SIHAH",
@@ -110,7 +198,29 @@
         "registerBasis": "docs/SOURCE-REGISTRY.md §3.2: الطبعة/الناشر/التاريخ غير معروف من دليل القرص؛ لا استنتاج من اسم الكتاب، والصفحة null معلنة",
         "datingBasis": "وفاة المؤلف مثبتة في سجل المصادر؛ حدّ أقصى لتسجيل المدخل لا تاريخ نشأة المعنى",
         "datasetSourceId": "SRC-LEXICON-DATASET-HF",
-        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة",
+        "digitalSource": {
+          "proven": true,
+          "site": "The Arabic Lexicon — arabiclexicon.hawramani.com (Ikram Hawramani, since 2015)",
+          "hawramaniBook": 8,
+          "rawEntries": 5600,
+          "entryUrlPattern": "http://arabiclexicon.hawramani.com/<root>/?book=8",
+          "dataset": "MohamedRashad/arabic-roots (HuggingFace, GPL-3.0, train-00000-of-00001.parquet, 56,606 rows; every row carries its Hawramani entry URL)",
+          "evidence": [
+            "https://arabiclexicon.hawramani.com/",
+            "https://huggingface.co/datasets/MohamedRashad/arabic-roots/tree/main",
+            "data/raw/arabic-roots.json (url field, all 56,606 rows Hawramani)"
+          ],
+          "checkedAt": "2026-12-17"
+        },
+        "printEdition": null,
+        "printEditionStatus": "not-stated-by-digital-source",
+        "editor": null,
+        "publisher": null,
+        "place": null,
+        "year": null,
+        "volumes": null,
+        "editionNote": "المصدر الرقمي مثبت بسلسلة كاملة (رابط مدخل Hawramani لكل سجل ← مجموعة HuggingFace)، لكن Hawramani لا يعلن طبعة مطبوعة ولا محققًا ولا ناشرًا لهذا الكتاب — صفحة الموقع تصف الكتاب ومؤلفه فقط، وتقول في لسان العرب صراحة إن المطبوع 15 أو 18 مجلدًا «depending on the edition». لذلك لا تُلصق طبعة مشهورة بنص لا يعلنها: المحقق والناشر والمكان والسنة والمجلدات null صريحة، والصفحة غير متاحة لأن النص الرقمي بلا خريطة صفحات (حقوله root/definition/book_name/url فقط)."
       },
       {
         "id": "SRC-DICT-ASAS",
@@ -129,7 +239,29 @@
         "registerBasis": "docs/SOURCE-REGISTRY.md §3.2: الطبعة/الناشر/التاريخ غير معروف من دليل القرص؛ لا استنتاج من اسم الكتاب، والصفحة null معلنة",
         "datingBasis": "وفاة المؤلف مثبتة في سجل المصادر؛ حدّ أقصى لتسجيل المدخل لا تاريخ نشأة المعنى",
         "datasetSourceId": "SRC-LEXICON-DATASET-HF",
-        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة",
+        "digitalSource": {
+          "proven": true,
+          "site": "The Arabic Lexicon — arabiclexicon.hawramani.com (Ikram Hawramani, since 2015)",
+          "hawramaniBook": 11,
+          "rawEntries": 3729,
+          "entryUrlPattern": "http://arabiclexicon.hawramani.com/<root>/?book=11",
+          "dataset": "MohamedRashad/arabic-roots (HuggingFace, GPL-3.0, train-00000-of-00001.parquet, 56,606 rows; every row carries its Hawramani entry URL)",
+          "evidence": [
+            "https://arabiclexicon.hawramani.com/",
+            "https://huggingface.co/datasets/MohamedRashad/arabic-roots/tree/main",
+            "data/raw/arabic-roots.json (url field, all 56,606 rows Hawramani)"
+          ],
+          "checkedAt": "2026-12-17"
+        },
+        "printEdition": null,
+        "printEditionStatus": "not-stated-by-digital-source",
+        "editor": null,
+        "publisher": null,
+        "place": null,
+        "year": null,
+        "volumes": null,
+        "editionNote": "المصدر الرقمي مثبت بسلسلة كاملة (رابط مدخل Hawramani لكل سجل ← مجموعة HuggingFace)، لكن Hawramani لا يعلن طبعة مطبوعة ولا محققًا ولا ناشرًا لهذا الكتاب — صفحة الموقع تصف الكتاب ومؤلفه فقط، وتقول في لسان العرب صراحة إن المطبوع 15 أو 18 مجلدًا «depending on the edition». لذلك لا تُلصق طبعة مشهورة بنص لا يعلنها: المحقق والناشر والمكان والسنة والمجلدات null صريحة، والصفحة غير متاحة لأن النص الرقمي بلا خريطة صفحات (حقوله root/definition/book_name/url فقط)."
       },
       {
         "id": "SRC-DICT-QAMUS",
@@ -148,7 +280,29 @@
         "registerBasis": "docs/SOURCE-REGISTRY.md §3.2: الطبعة/الناشر/التاريخ غير معروف من دليل القرص؛ لا استنتاج من اسم الكتاب، والصفحة null معلنة",
         "datingBasis": "وفاة المؤلف مثبتة في سجل المصادر؛ حدّ أقصى لتسجيل المدخل لا تاريخ نشأة المعنى",
         "datasetSourceId": "SRC-LEXICON-DATASET-HF",
-        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة",
+        "digitalSource": {
+          "proven": true,
+          "site": "The Arabic Lexicon — arabiclexicon.hawramani.com (Ikram Hawramani, since 2015)",
+          "hawramaniBook": 21,
+          "rawEntries": 10325,
+          "entryUrlPattern": "http://arabiclexicon.hawramani.com/<root>/?book=21",
+          "dataset": "MohamedRashad/arabic-roots (HuggingFace, GPL-3.0, train-00000-of-00001.parquet, 56,606 rows; every row carries its Hawramani entry URL)",
+          "evidence": [
+            "https://arabiclexicon.hawramani.com/",
+            "https://huggingface.co/datasets/MohamedRashad/arabic-roots/tree/main",
+            "data/raw/arabic-roots.json (url field, all 56,606 rows Hawramani)"
+          ],
+          "checkedAt": "2026-12-17"
+        },
+        "printEdition": null,
+        "printEditionStatus": "not-stated-by-digital-source",
+        "editor": null,
+        "publisher": null,
+        "place": null,
+        "year": null,
+        "volumes": null,
+        "editionNote": "المصدر الرقمي مثبت بسلسلة كاملة (رابط مدخل Hawramani لكل سجل ← مجموعة HuggingFace)، لكن Hawramani لا يعلن طبعة مطبوعة ولا محققًا ولا ناشرًا لهذا الكتاب — صفحة الموقع تصف الكتاب ومؤلفه فقط، وتقول في لسان العرب صراحة إن المطبوع 15 أو 18 مجلدًا «depending on the edition». لذلك لا تُلصق طبعة مشهورة بنص لا يعلنها: المحقق والناشر والمكان والسنة والمجلدات null صريحة، والصفحة غير متاحة لأن النص الرقمي بلا خريطة صفحات (حقوله root/definition/book_name/url فقط)."
       },
       {
         "id": "SRC-DICT-AYN",
@@ -167,7 +321,29 @@
         "registerBasis": "docs/SOURCE-REGISTRY.md §3.2: الطبعة/الناشر/التاريخ غير معروف من دليل القرص؛ لا استنتاج من اسم الكتاب، والصفحة null معلنة",
         "datingBasis": "وفاة المؤلف مثبتة في سجل المصادر؛ حدّ أقصى لتسجيل المدخل لا تاريخ نشأة المعنى",
         "datasetSourceId": "SRC-LEXICON-DATASET-HF",
-        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة",
+        "digitalSource": {
+          "proven": true,
+          "site": "The Arabic Lexicon — arabiclexicon.hawramani.com (Ikram Hawramani, since 2015)",
+          "hawramaniBook": 5,
+          "rawEntries": 2723,
+          "entryUrlPattern": "http://arabiclexicon.hawramani.com/<root>/?book=5",
+          "dataset": "MohamedRashad/arabic-roots (HuggingFace, GPL-3.0, train-00000-of-00001.parquet, 56,606 rows; every row carries its Hawramani entry URL)",
+          "evidence": [
+            "https://arabiclexicon.hawramani.com/",
+            "https://huggingface.co/datasets/MohamedRashad/arabic-roots/tree/main",
+            "data/raw/arabic-roots.json (url field, all 56,606 rows Hawramani)"
+          ],
+          "checkedAt": "2026-12-17"
+        },
+        "printEdition": null,
+        "printEditionStatus": "not-stated-by-digital-source",
+        "editor": null,
+        "publisher": null,
+        "place": null,
+        "year": null,
+        "volumes": null,
+        "editionNote": "المصدر الرقمي مثبت بسلسلة كاملة (رابط مدخل Hawramani لكل سجل ← مجموعة HuggingFace)، لكن Hawramani لا يعلن طبعة مطبوعة ولا محققًا ولا ناشرًا لهذا الكتاب — صفحة الموقع تصف الكتاب ومؤلفه فقط، وتقول في لسان العرب صراحة إن المطبوع 15 أو 18 مجلدًا «depending on the edition». لذلك لا تُلصق طبعة مشهورة بنص لا يعلنها: المحقق والناشر والمكان والسنة والمجلدات null صريحة، والصفحة غير متاحة لأن النص الرقمي بلا خريطة صفحات (حقوله root/definition/book_name/url فقط)."
       },
       {
         "id": "SRC-DICT-ENGLISH",
@@ -186,7 +362,29 @@
         "registerBasis": "docs/SOURCE-REGISTRY.md + مادة Lane المعروفة: Arabic-English Lexicon, London 1863-93؛ الصفحة لكل مقتطف غير مثبتة فتبقى null",
         "datingBasis": "وفاة المؤلف مثبتة في سجل المصادر؛ حدّ أقصى لتسجيل المدخل لا تاريخ نشأة المعنى",
         "datasetSourceId": "SRC-LEXICON-DATASET-HF",
-        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة",
+        "digitalSource": {
+          "proven": true,
+          "site": "The Arabic Lexicon — arabiclexicon.hawramani.com (Ikram Hawramani, since 2015)",
+          "hawramaniBook": 50,
+          "rawEntries": 4953,
+          "entryUrlPattern": "http://arabiclexicon.hawramani.com/<root>/?book=50",
+          "dataset": "MohamedRashad/arabic-roots (HuggingFace, GPL-3.0, train-00000-of-00001.parquet, 56,606 rows; every row carries its Hawramani entry URL)",
+          "evidence": [
+            "https://arabiclexicon.hawramani.com/",
+            "https://huggingface.co/datasets/MohamedRashad/arabic-roots/tree/main",
+            "data/raw/arabic-roots.json (url field, all 56,606 rows Hawramani)"
+          ],
+          "checkedAt": "2026-12-17"
+        },
+        "printEdition": "Arabic-English Lexicon, London 1863-93, 8 parts (Lane-Poole completed VI-VIII); digital text Tufts/Perseus CC BY-SA 3.0 US via Hawramani",
+        "printEditionStatus": "proven",
+        "editor": null,
+        "publisher": null,
+        "place": null,
+        "year": null,
+        "volumes": null,
+        "editionNote": "الطبعة المطبوعة مثبتة بتصريح المصدر الرقمي نفسه (Hawramani: 8 parts, London, 1863-93؛ النص الرقمي Tufts/Perseus CC BY-SA 3.0 US)."
       }
     ],
     "roots": 9302,
@@ -339,224 +537,224 @@
       "file": "أ.json",
       "roots": 281,
       "entries": 1092,
-      "bytes": 1276983,
-      "sha256": "ba6aee5b36ee3f6f1a6ee6242b97acf4a190e79e5b1008ebba72d28db704ba08"
+      "bytes": 1290018,
+      "sha256": "b135a25685098bcdcb35f698d38fe97d7a37e5272e8c95906eae6baee5269d98"
     },
     {
       "letter": "ب",
       "file": "ب.json",
       "roots": 474,
       "entries": 1773,
-      "bytes": 2126910,
-      "sha256": "10863f116b6259e9c970e3c8dbbc9113e8ca6a1a32b41aeccd14933b86f09f44"
+      "bytes": 2139945,
+      "sha256": "b02e63465fbe0d85bfe69ac65ddb8e7ee782c63edf8584a58288ad3dde24af4a"
     },
     {
       "letter": "ت",
       "file": "ت.json",
       "roots": 191,
       "entries": 655,
-      "bytes": 784025,
-      "sha256": "4444f7d21dd525ba436995244e9eb98aea12169f22f449f1d99ef12fbc9fce7d"
+      "bytes": 797060,
+      "sha256": "903a1ada36f58a5e02d84bb3fbce90d78f066b9c6971e648555f22957cf71e87"
     },
     {
       "letter": "ث",
       "file": "ث.json",
       "roots": 153,
       "entries": 551,
-      "bytes": 711235,
-      "sha256": "79098508b1897157c70b7b8ad40c15738009a0faba0da844ba3113e966c9d941"
+      "bytes": 724270,
+      "sha256": "686008651656cace84923cf35a48165f7b58e17ab7eade78ed7d83f4ef66464c"
     },
     {
       "letter": "ج",
       "file": "ج.json",
       "roots": 439,
       "entries": 1568,
-      "bytes": 1889870,
-      "sha256": "3f2b4d6a35058a6cff6b8bb07f4cba13a7c6c7f5ff74d307a3a1639be7e26157"
+      "bytes": 1902905,
+      "sha256": "660fc43bb5ed69cb7953395a6b2b5ee069a6c0fa6ba584ce0dda2cee2bc258d0"
     },
     {
       "letter": "ح",
       "file": "ح.json",
       "roots": 461,
       "entries": 1701,
-      "bytes": 2000050,
-      "sha256": "4e6e3b8b760509f0dcc3b890f68e6fd8f70bd0b15bf07b1f64d6800c2aec9bdf"
+      "bytes": 2013085,
+      "sha256": "516e91ca2ce9521033a25d818553acebccaa08ae028c34c71f717032c425a684"
     },
     {
       "letter": "خ",
       "file": "خ.json",
       "roots": 399,
       "entries": 1431,
-      "bytes": 1626959,
-      "sha256": "8c596221c2e5affa43faf65e62eba639514a9c493d71533ed28877e4eaf0330d"
+      "bytes": 1639994,
+      "sha256": "2d4e66d9c5a41fa1bc91adb4c3557a74d98affc875692ed3ce80c014957f33d7"
     },
     {
       "letter": "د",
       "file": "د.json",
       "roots": 451,
       "entries": 1570,
-      "bytes": 1906419,
-      "sha256": "52ee4adc234dc37612090a612859c68cf9acce4a547d1815c5f81f17403c6847"
+      "bytes": 1919454,
+      "sha256": "f4aecff0c4e98b3c8a0aff28a5be90d92b84be6a201c09afb3ec25503889b5f6"
     },
     {
       "letter": "ذ",
       "file": "ذ.json",
       "roots": 126,
       "entries": 452,
-      "bytes": 532964,
-      "sha256": "edb22ecaeed74d1de72bae0aff1175dc87f8facbc45dae7ef9f9b2faa6a51bfa"
+      "bytes": 545999,
+      "sha256": "a326d69d4babcbafe67261f6ae8ec414466655a39d68dd339f48c3d394dd78bc"
     },
     {
       "letter": "ر",
       "file": "ر.json",
       "roots": 374,
       "entries": 1549,
-      "bytes": 1704447,
-      "sha256": "74e06b982337843b796567a3c11a97a1d3eb37e7ef9396e7d3c123b204076f17"
+      "bytes": 1717482,
+      "sha256": "1db91b4cf93e947566ab2fc43f04ff3e8e1288f17a5c013b4bbdbddf282d10e1"
     },
     {
       "letter": "ز",
       "file": "ز.json",
       "roots": 303,
       "entries": 1099,
-      "bytes": 1245551,
-      "sha256": "65466530a5a341efd45b83dc9e22d52f05ced3b2ce94b8656dd008c9015da1fd"
+      "bytes": 1258586,
+      "sha256": "d8785df18a9ed643aa575e7fa220ffacb2cfc206cad64969e61f5e36dea4b852"
     },
     {
       "letter": "س",
       "file": "س.json",
       "roots": 439,
       "entries": 1678,
-      "bytes": 2033601,
-      "sha256": "7b2915cb1f46cb75a0662bc8d3e0075c963e87b2c3d53825382fc8205067ab35"
+      "bytes": 2046636,
+      "sha256": "3e78c2ea1205a20c1192a4986bb9c028eb1befe9baf6cf36a3419e5eda0c646a"
     },
     {
       "letter": "ش",
       "file": "ش.json",
       "roots": 418,
       "entries": 1520,
-      "bytes": 1767526,
-      "sha256": "8c01aaaa39efd5b9d3c52658cafdff416fba54f4cd3ec4cf195e97120fb75dd8"
+      "bytes": 1780561,
+      "sha256": "a991077b00f2b46eb55e0370211ded1b86b17f127e748af15aabdc2c803cd21f"
     },
     {
       "letter": "ص",
       "file": "ص.json",
       "roots": 264,
       "entries": 995,
-      "bytes": 1169097,
-      "sha256": "f59973c9d06862ff4fbd70a5d3561a3741dd69edec52926653a90ebc25f867bd"
+      "bytes": 1182132,
+      "sha256": "a52a72e23266b3a7afc0ce7b64d19cc90ba8fbb34c60ecb927c924121ff3819e"
     },
     {
       "letter": "ض",
       "file": "ض.json",
       "roots": 197,
       "entries": 707,
-      "bytes": 851564,
-      "sha256": "31d05a3efe830e7a1d23c723281116cd3f5825c0cd8a387344cef6ed37d6c0dd"
+      "bytes": 864599,
+      "sha256": "bcbd55810754e3c727df61fbc39d6ed1e2258986202b5baf7bd385373018f228"
     },
     {
       "letter": "ط",
       "file": "ط.json",
       "roots": 250,
       "entries": 888,
-      "bytes": 1092883,
-      "sha256": "1de403b670a803d66908c96ff232e19ba245cb515b2387447e3b6641ea8c09c7"
+      "bytes": 1105918,
+      "sha256": "5bc9513dcdcfe67e5a4849d7d7a0595d9a1cc6c4df25eff78d29a1f6144c72a7"
     },
     {
       "letter": "ظ",
       "file": "ظ.json",
       "roots": 38,
       "entries": 130,
-      "bytes": 179380,
-      "sha256": "74f1af8e0d899d1cb192c462e3a81d0eaa8ecf85954ecbcb6462d2d615cb8875"
+      "bytes": 192415,
+      "sha256": "561b9de103aff3ef8de68ed9e38ebffc540f8cedcb79e038a15ce088a1ce5263"
     },
     {
       "letter": "ع",
       "file": "ع.json",
       "roots": 602,
       "entries": 2196,
-      "bytes": 2638637,
-      "sha256": "416f415cee2a5d63fc0e19160f89e9e6eaa4b5c05029b68a5256596a38b3dd16"
+      "bytes": 2651672,
+      "sha256": "5eab1b14f8ad6ea1e06297555ef43a8993bb6c0c2ed6c9d2b58db2b15ae9d6a0"
     },
     {
       "letter": "غ",
       "file": "غ.json",
       "roots": 224,
       "entries": 883,
-      "bytes": 1106587,
-      "sha256": "bfe7ada6a107a5eb01681af665c5b644ec43c7f6d10ba669e3513a3b222f2834"
+      "bytes": 1119622,
+      "sha256": "fd779469b1e325fe5c59e237d80d62e37363d9b6b608188c49b1c008970442a8"
     },
     {
       "letter": "ف",
       "file": "ف.json",
       "roots": 364,
       "entries": 1431,
-      "bytes": 1769259,
-      "sha256": "f46741bf0d3b93b540956dfb190c23de9ddb7e1ffa9fd8355d968e475b37062f"
+      "bytes": 1782294,
+      "sha256": "e918b49674b0923cb204526a5ee9db4bf416f6ff5ce9db3948d1f60b6719ba3b"
     },
     {
       "letter": "ق",
       "file": "ق.json",
       "roots": 548,
       "entries": 1940,
-      "bytes": 2376436,
-      "sha256": "8ad866a559a6f906dc3f367fa591425e61467c1ea18e2dc46c0e6a39867d2b85"
+      "bytes": 2389471,
+      "sha256": "8909805574256a3134141e10c2df7468fd3981cd221a2c1622a4222f59550f1f"
     },
     {
       "letter": "ك",
       "file": "ك.json",
       "roots": 405,
       "entries": 1465,
-      "bytes": 1745470,
-      "sha256": "899652ff740a9e2f900098a40f88bb8422ddaccbc04dad4268026f9fea4b2546"
+      "bytes": 1758505,
+      "sha256": "a75e1d5a2fd2db25a45af503045d66d4a29dabf8a727291398315948ee437944"
     },
     {
       "letter": "ل",
       "file": "ل.json",
       "roots": 300,
       "entries": 1180,
-      "bytes": 1345585,
-      "sha256": "9ba67a76aae727dcce4410e38819273b305efd0da01ade7c82a5bf7644a9e465"
+      "bytes": 1358620,
+      "sha256": "b894470fe05decf335ba52c0f9a223137b516c8f9c7518a2a11baf7a4165024b"
     },
     {
       "letter": "م",
       "file": "م.json",
       "roots": 343,
       "entries": 1377,
-      "bytes": 1590213,
-      "sha256": "07847abd9902cdd2e9c082f09c56726586617d9721c25b04d58010caccaded51"
+      "bytes": 1603248,
+      "sha256": "7c4053280956a876b2abb89634361aff7d630ebeba3c9dad58faed44704bbbb5"
     },
     {
       "letter": "ن",
       "file": "ن.json",
       "roots": 439,
       "entries": 1850,
-      "bytes": 2110764,
-      "sha256": "10666de12b0187a770e135a3064cf0849469942b5c33a19a5176a25e99b4bcc9"
+      "bytes": 2123799,
+      "sha256": "14f506f46a52ea626ae60125305a4ed283d7d23d0928eedd1ceec1078ef221b5"
     },
     {
       "letter": "ه",
       "file": "ه.json",
       "roots": 383,
       "entries": 1399,
-      "bytes": 1658281,
-      "sha256": "86307af74db53eea1355a764f5f2f4f03ebed2109ed3048e83092b3ff8d30e18"
+      "bytes": 1671316,
+      "sha256": "77477efc1d8bb9cd46625ade12a7943a7a8871c55b02219ff3562e7f3615058e"
     },
     {
       "letter": "و",
       "file": "و.json",
       "roots": 364,
       "entries": 1542,
-      "bytes": 1781415,
-      "sha256": "e0796a86055a94d7f4086f8e264ce07e7875c5c73b9ab11956f483b707580f9b"
+      "bytes": 1794450,
+      "sha256": "6be0c985a24574305ebd8e73b171392cf2384e6ee2163a79c4557a9ea25ed673"
     },
     {
       "letter": "ي",
       "file": "ي.json",
       "roots": 72,
       "entries": 262,
-      "bytes": 291344,
-      "sha256": "147c53b4912cbd0560914713af36385ff8ee4e4d794c70e0aa833c219abb8549"
+      "bytes": 304379,
+      "sha256": "1963ded471c2dfcfb89a3a35b2517d02cf36a9d68013bc05d2a8b7cbf4c4a368"
     }
   ]
 }
