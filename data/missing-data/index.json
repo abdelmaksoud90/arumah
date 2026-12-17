@@ -3,7 +3,7 @@
   "phase": 41,
   "name": "MISSING DATA CENTER",
   "schemaVersion": 1,
-  "builtAt": "2026-12-17T05:48:46.729Z",
+  "builtAt": "2026-12-17T07:31:51.214Z",
   "declaration": "مركز البيانات المفقودة: لوحة موحدة لكل فجوة مسجلة — جذور وكلمات ومعانٍ ومصادر وشواهد وصرف وتعارضات وغير موثق — بعدّها ومقامها وأولويتها والمصدر المطلوب ومعيار دخولها. لا فجوة تُملأ بلا مصدر معتمد مراجع، ولا غياب يُخفى.",
   "method": "كل فجوة عدّها من طبقتها المسجلة نفسها (اكتمال الجذور/جودة البيانات/الأدلة/الكلاسيكية/المعجمية/البحث المتقدم/التعارضات/المراجعة)؛ الأولوية معلنة بالقاعدة: عالٍ ما يمس هوية الجذر أو المعنى القرآني أو نوع شاهد كاملًا أو حسم نسبة، ومتوسط ما ينقص سجلًا قائمًا، ومنخفض ما هو تحسين عرض/اكتمال. الفجوات متداخلة بطبيعتها (الجذر العاري يظهر في أكثر من نوع) فلا يُجمع عدّها مجموعًا واحدًا. سجل اكتشاف صفر النتائج المحلي يُستورد للعرض والتصنيف فقط ولا يملأ شيئًا.",
   "types": [
@@ -394,9 +394,9 @@
     "id": "conflicts-open",
     "type": "conflicts",
     "label": "تعارضات مسجلة بلا حسم",
-    "count": 204,
+    "count": 44,
     "denominator": 234,
-    "pct": 87.18,
+    "pct": 18.8,
     "priority": "high",
     "sourceNeeded": "مصدر حسم مراجع يعرض الطرفين",
     "entryCriteria": "لا حسم صامت ولا إخفاء طرف؛ الحالة متنازع حتى الحسم الموثق",
@@ -587,15 +587,15 @@
    "data/zero-result"
   ],
   "sourceHashes": {
-   "data/root-completeness/index.json": "df0c6131338e1251787431d177a608dc70af08f155f616f6bdbe90decfed3f19",
-   "data/data-quality/index.json": "95967d82b6e8614d75ec52169a27ef2041eac3c814323a3a8a183e41b8c8ead6",
+   "data/root-completeness/index.json": "e46b6e963ace4e9b50bdb8cd06bba54ef3e1a578353995fd527110f733dfc7fb",
+   "data/data-quality/index.json": "e9552831aa0dff4c62df6cbad13823b8072a60d4200137ad99570263126044aa",
    "data/evidence/index.json": "229c3ad86de783366da713e29b228d2c8bfc3b29056a0eea2a4e4ee0a6a28983",
-   "data/classical/index.json": "8fbaf5b3b797c13f419e2fcacfc13ee4309ff349b7286a58b81acc7bf3c5467c",
-   "data/lexical/index.json": "f691cf372cf129821ee42f86bdad3875156b0c57957ee1116dcc8290bcfd2712",
-   "data/advanced-search/index.json": "b4b05b7adc22c827a5ea420274f060e833cc9d9a3f5e6dee2a0e95607121aea5",
-   "data/conflict/index.json": "4308ed42bfed4c9a2b906997af4e3e0072ed63942d370aae37bda3c47943549d",
-   "data/human-review/index.json": "446f943bb19cc68048f48ee28984905234e914553cafd73e25bd9e28f9808d3c",
-   "data/zero-result/index.json": "2c6d59d1ddce3159b17a33c1b5249958d48944f7cc7a97c3e42b8540d8b07f45"
+   "data/classical/index.json": "be294f559a42847466e4d1ac5ce883ed68436e9e30d7a3f2851c2573b4c96ebe",
+   "data/lexical/index.json": "b6da8ffb41f3f2b6f9a02171a7c1622d1c3a49dc4d60ee90e65d896fba9418b1",
+   "data/advanced-search/index.json": "ef0e197c5c94d069b18b17bbd01c3bee32265bf68fc7afd3fa2efb7a57504056",
+   "data/conflict/index.json": "8f3a0def1025be4db53badbe51339bed5c7bd7e8c7e12bdcd9e8d6b786207766",
+   "data/human-review/index.json": "ebfaaf7f38ba399074e1c8bb3664f8e0187cc988a0dba05d8340b2e26f8e8ab6",
+   "data/zero-result/index.json": "3f9a63c824988c5ea13b1c2b2f1a82a9d80bcaecaba865d45404acafcc2a187f"
   }
  }
 }

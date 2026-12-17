@@ -2,7 +2,7 @@
  "meta": {
   "phase": 59,
   "name": "العمل دون اتصال — Offline",
-  "builtAt": "2026-12-17T06:08:42.606Z",
+  "builtAt": "2026-12-17T07:52:00.686Z",
   "declaration": "دون اتصال جزئي صادق: precache صغير مقيس للأساسيات، وطبقات كسولة تُخزَّن بعد أول استعمال أو بحزم اختيارية بطلبك وبأحجام معلنة. لا ادعاء أن التطبيق كامل دون اتصال، ولا مزامنة ولا حساب.",
   "inventory": {
    "roots": 9302,
@@ -18,13 +18,13 @@
    "quranMismatch": 0
   },
   "precache": {
-   "cache": "arumah-static-v148",
+   "cache": "arumah-static-v149",
    "entries": [
     {
      "url": "index.html",
      "file": "index.html",
-     "bytes": 1837079,
-     "sha256": "146146b6b8d79db0ce067be619f7d4648f5c57c74ef6b6e676f4f21fb47bbad6"
+     "bytes": 1837726,
+     "sha256": "4b6d41132509eaf1b717563266aeed9e0e442801a1dc4e852ada05a8d3779d16"
     },
     {
      "url": "data/roots.json",
@@ -90,7 +90,7 @@
      "url": "data/offline/index.json",
      "file": "data/offline/index.json",
      "bytes": 40504,
-     "sha256": "2d627a201d0be35ea28aaaeee8a46c5e52421ce6798c34b1df2ed978b732e587"
+     "sha256": "0a03ff66ce92e891cca5a091dce54381dee4e7377e581a315dc6d5a80d55fc05"
     },
     {
      "url": "assets/offline.html",
@@ -100,9 +100,9 @@
     }
    ],
    "entryCount": 13,
-   "bytes": 3684591,
+   "bytes": 3685238,
    "uniqueFiles": 13,
-   "uniqueBytes": 3684591,
+   "uniqueBytes": 3685238,
    "note": "data/offline/index.json مرجع ذاتي: حجمه وبصمته داخل نفسه لا يثبتان بعد إعادة البناء، ويُحدَّث بـSWR؛ بلا تكرار ./؛ ملفات حرجة صغيرة مضافة (analyzer-lemmas/meanings-index/weights/offline-index) ضمن ميزانية معاد تأسيسها موثقة"
   },
   "runtime": {
@@ -129,7 +129,7 @@
     }
    ],
    "caches": [
-    "arumah-static-v148",
+    "arumah-static-v149",
     "arumah-fonts-v1",
     "arumah-packs-v1",
     "arumah-data-v1"
@@ -144,7 +144,7 @@
     {
      "layer": "academic-export",
      "files": 1,
-     "bytes": 13216,
+     "bytes": 13538,
      "precached": false
     },
     {
@@ -156,7 +156,7 @@
     {
      "layer": "admin-center",
      "files": 1,
-     "bytes": 8512,
+     "bytes": 8513,
      "precached": false
     },
     {
@@ -168,7 +168,7 @@
     {
      "layer": "adversarial",
      "files": 1,
-     "bytes": 51831,
+     "bytes": 52006,
      "precached": false
     },
     {
@@ -180,7 +180,7 @@
     {
      "layer": "analyzer-coverage.json",
      "files": 1,
-     "bytes": 28038,
+     "bytes": 28039,
      "precached": false
     },
     {
@@ -192,13 +192,13 @@
     {
      "layer": "anti-hallucination",
      "files": 1,
-     "bytes": 13165,
+     "bytes": 13318,
      "precached": false
     },
     {
      "layer": "api",
      "files": 2,
-     "bytes": 87811,
+     "bytes": 88002,
      "precached": false
     },
     {
@@ -216,7 +216,7 @@
     {
      "layer": "benchmark",
      "files": 1,
-     "bytes": 11288,
+     "bytes": 11286,
      "precached": false
     },
     {
@@ -228,7 +228,7 @@
     {
      "layer": "classical",
      "files": 1,
-     "bytes": 30591,
+     "bytes": 44435,
      "precached": false
     },
     {
@@ -245,8 +245,8 @@
     },
     {
      "layer": "conflict",
-     "files": 1,
-     "bytes": 391457,
+     "files": 2,
+     "bytes": 871926,
      "precached": false
     },
     {
@@ -258,7 +258,7 @@
     {
      "layer": "dashboard",
      "files": 1,
-     "bytes": 11463,
+     "bytes": 11464,
      "precached": false
     },
     {
@@ -306,7 +306,7 @@
     {
      "layer": "dictionary",
      "files": 29,
-     "bytes": 41336313,
+     "bytes": 41716533,
      "precached": false
     },
     {
@@ -330,13 +330,13 @@
     {
      "layer": "final-ai",
      "files": 1,
-     "bytes": 26327,
+     "bytes": 26421,
      "precached": false
     },
     {
      "layer": "final-benchmark",
      "files": 1,
-     "bytes": 20581,
+     "bytes": 20578,
      "precached": false
     },
     {
@@ -354,13 +354,13 @@
     {
      "layer": "final-gap-analysis",
      "files": 1,
-     "bytes": 23227,
+     "bytes": 23257,
      "precached": false
     },
     {
      "layer": "final-gate",
      "files": 1,
-     "bytes": 15794,
+     "bytes": 15816,
      "precached": false
     },
     {
@@ -390,7 +390,7 @@
     {
      "layer": "final-scientific",
      "files": 1,
-     "bytes": 9874,
+     "bytes": 9910,
      "precached": false
     },
     {
@@ -474,7 +474,7 @@
     {
      "layer": "missing-data",
      "files": 1,
-     "bytes": 22132,
+     "bytes": 22130,
      "precached": false
     },
     {
@@ -606,7 +606,7 @@
     {
      "layer": "versioned-data",
      "files": 1,
-     "bytes": 307155,
+     "bytes": 307326,
      "precached": false
     },
     {
@@ -634,8 +634,8 @@
      "precached": false
     }
    ],
-   "files": 1157,
-   "bytes": 313797350,
+   "files": 1158,
+   "bytes": 314673073,
    "note": "كل طبقات data عدا raw وoffline؛ لا تُحفظ مسبقًا عدا roots وword-index"
   },
   "packs": [
@@ -1167,119 +1167,119 @@
      },
      {
       "file": "data/dictionary/index.json",
-      "bytes": 22858
+      "bytes": 38098
      },
      {
       "file": "data/dictionary/أ.json",
-      "bytes": 1276983
+      "bytes": 1290018
      },
      {
       "file": "data/dictionary/ب.json",
-      "bytes": 2126910
+      "bytes": 2139945
      },
      {
       "file": "data/dictionary/ت.json",
-      "bytes": 784025
+      "bytes": 797060
      },
      {
       "file": "data/dictionary/ث.json",
-      "bytes": 711235
+      "bytes": 724270
      },
      {
       "file": "data/dictionary/ج.json",
-      "bytes": 1889870
+      "bytes": 1902905
      },
      {
       "file": "data/dictionary/ح.json",
-      "bytes": 2000050
+      "bytes": 2013085
      },
      {
       "file": "data/dictionary/خ.json",
-      "bytes": 1626959
+      "bytes": 1639994
      },
      {
       "file": "data/dictionary/د.json",
-      "bytes": 1906419
+      "bytes": 1919454
      },
      {
       "file": "data/dictionary/ذ.json",
-      "bytes": 532964
+      "bytes": 545999
      },
      {
       "file": "data/dictionary/ر.json",
-      "bytes": 1704447
+      "bytes": 1717482
      },
      {
       "file": "data/dictionary/ز.json",
-      "bytes": 1245551
+      "bytes": 1258586
      },
      {
       "file": "data/dictionary/س.json",
-      "bytes": 2033601
+      "bytes": 2046636
      },
      {
       "file": "data/dictionary/ش.json",
-      "bytes": 1767526
+      "bytes": 1780561
      },
      {
       "file": "data/dictionary/ص.json",
-      "bytes": 1169097
+      "bytes": 1182132
      },
      {
       "file": "data/dictionary/ض.json",
-      "bytes": 851564
+      "bytes": 864599
      },
      {
       "file": "data/dictionary/ط.json",
-      "bytes": 1092883
+      "bytes": 1105918
      },
      {
       "file": "data/dictionary/ظ.json",
-      "bytes": 179380
+      "bytes": 192415
      },
      {
       "file": "data/dictionary/ع.json",
-      "bytes": 2638637
+      "bytes": 2651672
      },
      {
       "file": "data/dictionary/غ.json",
-      "bytes": 1106587
+      "bytes": 1119622
      },
      {
       "file": "data/dictionary/ف.json",
-      "bytes": 1769259
+      "bytes": 1782294
      },
      {
       "file": "data/dictionary/ق.json",
-      "bytes": 2376436
+      "bytes": 2389471
      },
      {
       "file": "data/dictionary/ك.json",
-      "bytes": 1745470
+      "bytes": 1758505
      },
      {
       "file": "data/dictionary/ل.json",
-      "bytes": 1345585
+      "bytes": 1358620
      },
      {
       "file": "data/dictionary/م.json",
-      "bytes": 1590213
+      "bytes": 1603248
      },
      {
       "file": "data/dictionary/ن.json",
-      "bytes": 2110764
+      "bytes": 2123799
      },
      {
       "file": "data/dictionary/ه.json",
-      "bytes": 1658281
+      "bytes": 1671316
      },
      {
       "file": "data/dictionary/و.json",
-      "bytes": 1781415
+      "bytes": 1794450
      },
      {
       "file": "data/dictionary/ي.json",
-      "bytes": 291344
+      "bytes": 304379
      },
      {
       "file": "data/lexicons/index.json",
@@ -1399,7 +1399,7 @@
      }
     ],
     "fileCount": 87,
-    "bytes": 66804020
+    "bytes": 67184240
    },
    {
     "id": "evidence",
