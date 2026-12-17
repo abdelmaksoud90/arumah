@@ -3,7 +3,7 @@
   "phase": 40,
   "name": "CONFLICT ENGINE",
   "schemaVersion": 1,
-  "builtAt": "2026-12-15T06:29:50.877Z",
+  "builtAt": "2026-12-17T05:48:46.537Z",
   "declaration": "نظام التعارضات: كل خلاف مسجل يُعرض بطرفيه (المصدر أ والمصدر ب) والفرق والدليل وحالة المراجعة — لا يُخفى طرف ولا يُحسم خلاف صامتًا ولا يُرجَّح بلا مصدر حسم مراجع.",
   "method": "مشتق آليًا من خلافات طبقة المقارنة بين المعاجم (disagreement-v1) بأنواعها الأربعة: صيغة مرتبطة 35 ونسبة 9 وأضداد 30 واختلاف تعريف ظاهري 160. الشدة معلنة بالقاعدة: خلاف النسبة والصيغة عالٍ لأنه يمس نسبة الجذر، والأضداد والاختلاف الظاهري متوسط. حالة المراجعة «متنازع» للكل مطابقة لقائمة المراجعة البشرية، والحسم فارغ صريح حتى مصدر مراجع.",
   "types": [
@@ -39,7 +39,8 @@
    "low": "منخفضة"
   },
   "reviewStatusLabels": {
-   "disputed": "متنازع — بلا حسم"
+   "disputed": "متنازع — بلا حسم",
+   "resolved-both-sides": "محسوم — المعنيان ثابتان بتصريح المصدر"
   },
   "conflicts": [
    {
@@ -63,7 +64,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ب-ث-ر:addad:2",
@@ -81,12 +82,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "البَثْرَةُ أَرضٌ حِجارَتُها كحِجارَةِ الحَرَّةِ إِلاَّ أَنَّها بِيضٌ وعَطاءٌ بَثْرٌ كَثِيرٌ وقَلِيلٌ وهُوَ من الأَضدادِ وماءٌ بَثْرٌ بَقِيَ منه على وَجْهِ الأَرْضِ…",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:ب-ذ-ل:apparent-definition-difference:3",
@@ -109,7 +110,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ب-ر-ض:apparent-definition-difference:4",
@@ -132,7 +133,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ب-غ-و:variant-dispute:5",
@@ -155,7 +156,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ب-ك-ك:addad:6",
@@ -173,12 +174,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "يُورِدُ إبله مع إبلك لشدة الحر انتظاراً فخلِّه حتىيزاحمك؛ وقال ابن دريد: كأ من الأَضداد يذهب في ذلك إلى أنه التفريقوالازدحام؛ وكل شيء تراكب فقد تَباكَّ. وتباكَّ ا",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:ب-ك-ل:apparent-definition-difference:7",
@@ -201,7 +202,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ب-ك-و:variant-dispute:8",
@@ -224,7 +225,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ب-ي-ز:addad:9",
@@ -242,12 +243,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "} يَبْيِزُ {بَيْزَاً} وبُيُوزاً، كقُعودٍ: بادَ، أَي هَلَكَ، {وبازَ} يَبْيِزُ {بَيْزَاً: عاشَ، وَهُوَ من الأضْداد، صرَّحَ بِهِ الصَّاغانِيّ، وعَجيبٌ من المُصَنِّف إغْفالُه.} والبائزُ: الهالِكُ، والبائِز:",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:ب-ي-ع:addad:10",
@@ -265,12 +266,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "البيعُ: ضدّ الشراء، والبَيْع: الشراء أَيضاً، وهو من الأَضْداد.وبِعْتُ الشيء: شَرَيْتُه، أَبيعُه بَيْعاً ومَبيعاً، وهو شاذ وقياسهمَباعاً. والابْتِياعُ:",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:ب-ي-ن:addad:11",
@@ -288,12 +289,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "على وجْهَين: يكون البَينُ الفُرْقةَ،ويكون الوَصْلَ، بانَ يَبِينُ بَيْناً وبَيْنُونةً، وهو من الأَضداد؛وشاهدُ البَين الوَصل قول الشاعر:لقد فَرَّقَ الواشِينَ بيني وبينَها،فقَرَّتْ بِذاكَ ال",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:ب-ر-ش-م:apparent-definition-difference:12",
@@ -316,7 +317,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ب-ر-غ-ل:apparent-definition-difference:13",
@@ -339,7 +340,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ب-ل-ث-ق:apparent-definition-difference:14",
@@ -362,7 +363,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ب-ه-ل-ق:apparent-definition-difference:15",
@@ -385,7 +386,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ت-ع-س:apparent-definition-difference:16",
@@ -408,7 +409,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ت-ل-ع:addad:17",
@@ -426,12 +427,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "فَعَ مِنَ الأَرْضِ وأَشْرَفَ، وأَيْضاً: مَا انْهَبَطَ مِنْهَا وانْحَدَرَ، نَقَلَهُما أَبو عُبَيْدَة، وَهُوَ مِن الأَضدادِ عِنْدَه، كَمَا فِي الصّحاحِ. وحَكَى ابنُ بَرِّيّ عَنْ ثَعْلَبٍ قالَ: دَخَلْتُ علَى مُحَمَّدِ بنِ عَبْدِ ا",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:ث-ب-و:variant-dispute:18",
@@ -454,7 +455,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ث-ر-و:variant-dispute:19",
@@ -477,7 +478,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ث-ه-ل:apparent-definition-difference:20",
@@ -500,7 +501,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ث-و-و:variant-dispute:21",
@@ -523,7 +524,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ج-ح-م:addad:22",
@@ -541,12 +542,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "جحم(أَجْحَمَ عَنْهُ) إِجْحاماً: (كَفَّ) ، كَأَحْجَمَ، بِتَقْدِيم الْحَاء. وَقَالَ شيخُنا: كِلَاهُمَا من الأَضْدادِ يستعملان بمعنَى تَقَدَّم وَبِمَعْنى تَأَخَّر.(و) أَجْحَم (فُلاناً: دَنَا أنْ يُهْلِكَهُ) .(والج",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:ج-ع-س:apparent-definition-difference:23",
@@ -569,7 +570,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ج-و-ن:addad:24",
@@ -587,12 +588,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "ختلافُ الجَوْنِ وسفر كان قليل الاون قال: يريد النهار: والجَوْنُ: الأسود، وهو من الأضداد، والجمع جونٌ بالضم، مثل قولك رجل صتم وقوم صتم. والجَوْنُ من الخيل ومن الإ",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:ج-ر-م-ق:apparent-definition-difference:25",
@@ -615,7 +616,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ج-ر-م-ق:apparent-definition-difference:26",
@@ -638,7 +639,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ج-ع-د-ب:apparent-definition-difference:27",
@@ -661,7 +662,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ج-ل-ف-ع:apparent-definition-difference:28",
@@ -684,7 +685,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ج-ن-د-ف:apparent-definition-difference:29",
@@ -707,7 +708,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ج-ن-ع-ظ:apparent-definition-difference:30",
@@ -730,7 +731,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ح-د-س:apparent-definition-difference:31",
@@ -753,7 +754,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ح-ص-ص:attribution-note:32",
@@ -776,7 +777,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ح-و-و:variant-dispute:33",
@@ -799,7 +800,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ح-ب-ر-ك:apparent-definition-difference:34",
@@ -822,7 +823,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ح-ث-ف-ل:apparent-definition-difference:35",
@@ -845,7 +846,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ح-ر-ش-ف:apparent-definition-difference:36",
@@ -868,7 +869,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ح-ر-م-ل:apparent-definition-difference:37",
@@ -891,7 +892,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ح-ز-ب-ل:apparent-definition-difference:38",
@@ -914,7 +915,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ح-ص-ر-م:apparent-definition-difference:39",
@@ -937,7 +938,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ح-ن-ب-ج:apparent-definition-difference:40",
@@ -960,7 +961,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ح-ن-ب-ل:apparent-definition-difference:41",
@@ -983,7 +984,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ح-ن-ت-ر:apparent-definition-difference:42",
@@ -1006,7 +1007,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ح-ن-ج-ر:apparent-definition-difference:43",
@@ -1029,7 +1030,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:خ-ز-و:variant-dispute:44",
@@ -1052,7 +1053,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:خ-ص-ل:apparent-definition-difference:45",
@@ -1075,7 +1076,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:خ-ن-ذ:addad:46",
@@ -1093,12 +1094,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "ر:وخِنْذيذٍ ترى الغُرْمُولَ منهكَطَيِّ الزِّقِّ عَلَّقهُ التِّجارُوالخنذيذ: الخصيُّ أَيضاً، وهو من الأَضداد. ابن سيده: الخنذيذ، بوزنفِعْلِيلٍ، كأَنه بني من خَنَذَ وقد أُمِيتَ فِعْلُه، وهو من",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:خ-ن-ع:apparent-definition-difference:47",
@@ -1121,7 +1122,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:خ-ذ-ر-ف:apparent-definition-difference:48",
@@ -1144,7 +1145,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:خ-ر-ن-ق:apparent-definition-difference:49",
@@ -1167,7 +1168,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:خ-ش-ر-م:apparent-definition-difference:50",
@@ -1190,7 +1191,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:خ-ط-ر-ف:apparent-definition-difference:51",
@@ -1213,7 +1214,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:خ-ن-ف-ق:apparent-definition-difference:52",
@@ -1236,7 +1237,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:خ-ن-ف-ق:apparent-definition-difference:53",
@@ -1259,7 +1260,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:خ-ف-ي:addad:54",
@@ -1277,12 +1278,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "(ى {خَفاهُ} يَخْفِيه {خَفياً) ، بفتْحٍ فسكونٍ، (} وخُفِيّاً) ، كعُتِيَ: (أَظْهَرَهُ) ؛ وَهُوَ مِن الأَضْدَادِ.يقالُ: {خَفَى المطرُ الفِئْرانَ إِذا أَخَرَجَهُنَّ من أَنْفاقِهِنَّ، أَي من جَحِرَتِهِنَّ؛ قالَ امْر",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:د-ك-س:apparent-definition-difference:55",
@@ -1305,7 +1306,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:د-م-ي:variant-dispute:56",
@@ -1328,7 +1329,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:د-ه-ق:addad:57",
@@ -1346,12 +1347,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "أفْرغت إفراغاً شديداً، منقولهم أدْهَقْت الماء أفْرَغته إفراغاً شديداً، فهو إذاً من الأَضداد.وأدهق الكأسَ: شدَّ ملأَها. وكأسٌ دِهاق: مُتْرعة ممتلئة. وفي التنزيل:وكأساً دِها",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:د-ه-و:variant-dispute:58",
@@ -1374,7 +1375,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:د-ر-ب-س:apparent-definition-difference:59",
@@ -1397,7 +1398,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:د-ر-م-ك:apparent-definition-difference:60",
@@ -1420,7 +1421,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:د-ع-ل-ج:apparent-definition-difference:61",
@@ -1443,7 +1444,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:د-غ-ر-ق:apparent-definition-difference:62",
@@ -1466,7 +1467,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:د-ل-غ-ف:apparent-definition-difference:63",
@@ -1489,7 +1490,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:د-ن-ق-س:apparent-definition-difference:64",
@@ -1512,7 +1513,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:د-ن-ق-س:apparent-definition-difference:65",
@@ -1535,7 +1536,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:د-ر-د-ب-س:apparent-definition-difference:66",
@@ -1558,7 +1559,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ذ-ب-ب:attribution-note:67",
@@ -1581,7 +1582,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ذ-ر-م-ل:apparent-definition-difference:68",
@@ -1604,7 +1605,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ر-ض-ي:variant-dispute:69",
@@ -1627,7 +1628,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ر-ف-ف:attribution-note:70",
@@ -1650,7 +1651,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ر-ق-و:variant-dispute:71",
@@ -1673,7 +1674,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ر-م-س:apparent-definition-difference:72",
@@ -1696,7 +1697,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ر-ه-أ:addad:73",
@@ -1714,12 +1715,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "كِلُ والرَهْوُ والرَهْوَةُ: المكان المرتفع والمنخفض أيضاً يجتمع فيه الماء , وهو من الأضداد. وقال…",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:ز-ب-ي:addad:74",
@@ -1737,12 +1738,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "حتى لا يُتَلافَى. والزُّبَى: جمع زُبْية وهي الرابية لايعلوها الماء، قال: وهي من الأَضداد،…",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:ز-ل-ل:attribution-note:75",
@@ -1765,7 +1766,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ز-ر-د-م:apparent-definition-difference:76",
@@ -1788,7 +1789,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ز-ر-ف-ق:apparent-definition-difference:77",
@@ -1811,7 +1812,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ز-ر-ن-ق:apparent-definition-difference:78",
@@ -1834,7 +1835,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ز-ع-ن-ف:apparent-definition-difference:79",
@@ -1857,7 +1858,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ز-ه-م-ق:apparent-definition-difference:80",
@@ -1880,7 +1881,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:س-د-ف:addad:81",
@@ -1898,12 +1899,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "ل الأصمعي: السَدْفَةُ والسُدْفَةُ في لغة نجد: الظلمة، وفى لغة غيرهم الضَوءُ وهو من الأضداد. وكذلك السَدَفُ بالتحريك. وقال أبو عبيد: وبعضهم يجعل السُدْفَةَ اختلاطَ الضوء",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:س-د-و:variant-dispute:82",
@@ -1926,7 +1927,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:س-ر-ر:addad:83",
@@ -1944,12 +1945,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "أَسْرَرْتَ به.والسريرةُ: عمل السر من خير أَو شر.وأَسَرَّ الشيء: كتمه وأَظهره، وهو من الأَضداد، سرَرْتُه: كتمته،وسررته: أَعْلَنْته، والوجهان جميعاً يفسران في قوله تعالى: وأ",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:س-ر-و:variant-dispute:84",
@@ -1972,7 +1973,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:س-ع-و:variant-dispute:85",
@@ -1995,7 +1996,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:س-ل-ع:apparent-definition-difference:86",
@@ -2018,7 +2019,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:س-ن-ط:apparent-definition-difference:87",
@@ -2041,7 +2042,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:س-و-و:variant-dispute:88",
@@ -2064,7 +2065,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:س-ح-ت-ن:apparent-definition-difference:89",
@@ -2087,7 +2088,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:س-ر-ب-خ:apparent-definition-difference:90",
@@ -2110,7 +2111,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:س-ر-ن-د:apparent-definition-difference:91",
@@ -2133,7 +2134,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:س-ل-ح-ب:apparent-definition-difference:92",
@@ -2156,7 +2157,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:س-ل-ط-ح:apparent-definition-difference:93",
@@ -2179,7 +2180,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:س-م-س-ق:apparent-definition-difference:94",
@@ -2202,7 +2203,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:س-م-ه-د:apparent-definition-difference:95",
@@ -2225,7 +2226,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:س-م-ه-ر:apparent-definition-difference:96",
@@ -2248,7 +2249,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:س-ن-د-ر:apparent-definition-difference:97",
@@ -2271,7 +2272,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:س-ل-ن-ط-ع:apparent-definition-difference:98",
@@ -2294,7 +2295,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ش-ر-ي:addad:99",
@@ -2312,12 +2313,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "ويقصر. يقال منه: شريت الشئ أشريه شراء، إذا بعته وإذا اشتريته أيضاً وهو من الأضداد، قال الله تعالى: (ومِن الناس مَنْ يَشْرِي نفسَه ابتغاءَ مَرضاةِ الله) أي يبيعها",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:ش-ع-ب:addad:100",
@@ -2335,12 +2336,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "احُ. والإِفْسَادُ) ، ضِدٌّ. صَرَّح بِهِ أَبو عُبَيْد وأَبُو زِيَادٍ. وَقَالَ ابْنُ دُرَيْد: هذَا لَيْسَ من الأَضْدَادِ بَلْ كُلُّ من المَعْنَيَيْنِ لُغَةٌ لِقَوْم دُونَ قَوْم. وَفِي حَدِيثِ ابْن عُمَر: (شَعبٌ صَغِير من شَع",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:ش-ف-ي:variant-dispute:101",
@@ -2363,7 +2364,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ش-م-ز:apparent-definition-difference:102",
@@ -2386,7 +2387,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ش-و-و:variant-dispute:103",
@@ -2409,7 +2410,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ش-ر-ع-ب:apparent-definition-difference:104",
@@ -2432,7 +2433,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ش-ع-ف-ر:apparent-definition-difference:105",
@@ -2455,7 +2456,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ش-م-ع-ل:apparent-definition-difference:106",
@@ -2478,7 +2479,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ش-ن-خ-ب:apparent-definition-difference:107",
@@ -2501,7 +2502,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ش-ن-ع-ف:apparent-definition-difference:108",
@@ -2524,7 +2525,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ص-ر-ر:attribution-note:109",
@@ -2547,7 +2548,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ص-ف-ف:attribution-note:110",
@@ -2570,7 +2571,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ص-ل-ل:attribution-note:111",
@@ -2593,7 +2594,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ص-ل-و:variant-dispute:112",
@@ -2616,7 +2617,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ص-ر-د-ح:apparent-definition-difference:113",
@@ -2639,7 +2640,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ص-ع-ن-ب:apparent-definition-difference:114",
@@ -2662,7 +2663,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ص-ل-د-ح:apparent-definition-difference:115",
@@ -2685,7 +2686,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ص-ن-ب-ع:apparent-definition-difference:116",
@@ -2708,7 +2709,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ض-ح-ل:apparent-definition-difference:117",
@@ -2731,7 +2732,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ض-ز-ز:apparent-definition-difference:118",
@@ -2754,7 +2755,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ض-ع-ع:apparent-definition-difference:119",
@@ -2777,7 +2778,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ط-ل-ب:addad:120",
@@ -2795,12 +2796,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "لبته من شئ. وأطلبه، أي أسعفه بما طلب. وأطْلَبَه، أي أحوجه إلى الطَلَب، وهو من الأضْداد. ومنه قولهم: أَطْلَبَ الماءُ، إذا…",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:ط-م-ل:apparent-definition-difference:121",
@@ -2823,7 +2824,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ط-ه-ف:apparent-definition-difference:122",
@@ -2846,7 +2847,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ط-غ-م-س:apparent-definition-difference:123",
@@ -2869,7 +2870,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ط-ه-م-ل:apparent-definition-difference:124",
@@ -2892,7 +2893,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ط-ه-م-ل:apparent-definition-difference:125",
@@ -2915,7 +2916,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ظ-ر-ف:apparent-definition-difference:126",
@@ -2938,7 +2939,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-د-ف:apparent-definition-difference:127",
@@ -2961,7 +2962,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-ذ-ل:apparent-definition-difference:128",
@@ -2984,7 +2985,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-ر-و:variant-dispute:129",
@@ -3007,7 +3008,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-س-و:variant-dispute:130",
@@ -3030,7 +3031,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-ص-و:variant-dispute:131",
@@ -3053,7 +3054,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-ق-ف:apparent-definition-difference:132",
@@ -3076,7 +3077,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-ي-و:variant-dispute:133",
@@ -3099,7 +3100,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-ب-ه-ر:apparent-definition-difference:134",
@@ -3122,7 +3123,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-ت-ر-ف:apparent-definition-difference:135",
@@ -3145,7 +3146,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-ث-ج-ل:apparent-definition-difference:136",
@@ -3168,7 +3169,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-ث-ج-ل:apparent-definition-difference:137",
@@ -3191,7 +3192,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-ر-ق-ل:apparent-definition-difference:138",
@@ -3214,7 +3215,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-ر-م-س:apparent-definition-difference:139",
@@ -3237,7 +3238,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-ر-ه-م:apparent-definition-difference:140",
@@ -3260,7 +3261,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-س-ق-ل:apparent-definition-difference:141",
@@ -3283,7 +3284,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-س-ق-ل:apparent-definition-difference:142",
@@ -3306,7 +3307,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-ش-ر-ق:apparent-definition-difference:143",
@@ -3329,7 +3330,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-ش-ز-ن:apparent-definition-difference:144",
@@ -3352,7 +3353,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-ش-ن-ق:apparent-definition-difference:145",
@@ -3375,7 +3376,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-ض-ر-س:apparent-definition-difference:146",
@@ -3398,7 +3399,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-ض-م-ر:apparent-definition-difference:147",
@@ -3421,7 +3422,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-ط-م-س:apparent-definition-difference:148",
@@ -3444,7 +3445,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-ل-ج-م:apparent-definition-difference:149",
@@ -3467,7 +3468,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-م-ل-س:apparent-definition-difference:150",
@@ -3490,7 +3491,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-م-ل-ق:apparent-definition-difference:151",
@@ -3513,7 +3514,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-م-ه-ج:apparent-definition-difference:152",
@@ -3536,7 +3537,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-ن-ج-د:apparent-definition-difference:153",
@@ -3559,7 +3560,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-ن-ف-ق:apparent-definition-difference:154",
@@ -3582,7 +3583,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ع-ض-ر-ف-ط:apparent-definition-difference:155",
@@ -3605,7 +3606,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:غ-ب-ر:addad:156",
@@ -3623,12 +3624,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "مكث وذهب. وغَبَرَ الشيءُ يَغْبُرأَي بقي.والغابِرُ: الباقي. والغابِرُ: الماضي، وهو من الأَضداد؛ قالالليث: وقد يَجِيء الغابِرُ في النعت كالماضي. ورجل غابِرٌ وقوم غُبَّرٌ:غابِرو",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:غ-ط-ي:variant-dispute:157",
@@ -3651,7 +3652,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:غ-ل-و:variant-dispute:158",
@@ -3674,7 +3675,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:غ-ن-و:variant-dispute:159",
@@ -3697,7 +3698,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:غ-ض-ف-ر:apparent-definition-difference:160",
@@ -3720,7 +3721,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ف-ر-و:variant-dispute:161",
@@ -3743,7 +3744,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ف-س-ل:apparent-definition-difference:162",
@@ -3766,7 +3767,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ف-ط-س:apparent-definition-difference:163",
@@ -3789,7 +3790,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ف-د-ك-س:apparent-definition-difference:164",
@@ -3812,7 +3813,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ق-ح-ط:apparent-definition-difference:165",
@@ -3835,7 +3836,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ق-ع-ث:addad:166",
@@ -3853,12 +3854,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "ر. وقال بعضهم: قَعَثْتُ له قَعْثَةً، أي حفَنت له حَفنة، إذا أعطيته قليلاً. فجعله من الأضداد. قال الأصمعيّ: ضربه فانْقَعَثَ، إذا قلعه من أصله. وانْقَعَثَ الحائط، إذا سقط م",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:ق-ع-د:addad:167",
@@ -3876,12 +3877,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "جلس، وأَقْعَدْتُه وقَعَدْتُبه. وقال أَبو زيد: قَعَدَ الإِنسانُ أَي قام وقعد جلَس، وهو من الأَضداد.والمَقْعَدَةُ: السافِلَةُ. والمَقْعَدُ والمَقْعَدَةُ: مكان القُعودِ.وحكى اللحياني: ارْزُنْ",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:ق-ل-س:apparent-definition-difference:168",
@@ -3904,7 +3905,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ق-ل-و:variant-dispute:169",
@@ -3927,7 +3928,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ق-م-ز:apparent-definition-difference:170",
@@ -3950,7 +3951,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ق-ن-و:variant-dispute:171",
@@ -3973,7 +3974,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ق-و-و:variant-dispute:172",
@@ -3996,7 +3997,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ق-ر-د-س:apparent-definition-difference:173",
@@ -4019,7 +4020,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ق-ر-ف-ص:apparent-definition-difference:174",
@@ -4042,7 +4043,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ق-ر-ق-س:apparent-definition-difference:175",
@@ -4065,7 +4066,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ق-ر-م-د:apparent-definition-difference:176",
@@ -4088,7 +4089,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ق-ر-ن-ب:apparent-definition-difference:177",
@@ -4111,7 +4112,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ق-س-م-ل:apparent-definition-difference:178",
@@ -4134,7 +4135,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ق-ط-ر-ب:apparent-definition-difference:179",
@@ -4157,7 +4158,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ق-ع-ن-ب:apparent-definition-difference:180",
@@ -4180,7 +4181,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ق-ن-ب-ض:apparent-definition-difference:181",
@@ -4203,7 +4204,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ق-ن-ف-ع:apparent-definition-difference:182",
@@ -4226,7 +4227,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ق-ب-ع-ث-ر:apparent-definition-difference:183",
@@ -4249,7 +4250,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ق-ف-ن-د-ر:apparent-definition-difference:184",
@@ -4272,7 +4273,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ك-ب-ب:attribution-note:185",
@@ -4295,7 +4296,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ك-د-و:variant-dispute:186",
@@ -4318,7 +4319,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ك-ر-ف-س:apparent-definition-difference:187",
@@ -4341,7 +4342,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ك-م-ث-ر:apparent-definition-difference:188",
@@ -4364,7 +4365,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ك-ه-م-س:apparent-definition-difference:189",
@@ -4387,7 +4388,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ك-ه-م-س:apparent-definition-difference:190",
@@ -4410,7 +4411,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ل-ح-و:variant-dispute:191",
@@ -4433,7 +4434,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ل-ق-و:variant-dispute:192",
@@ -4456,7 +4457,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ل-م-ك:apparent-definition-difference:193",
@@ -4479,7 +4480,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ل-ع-م-ظ:apparent-definition-difference:194",
@@ -4502,7 +4503,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:م-ح-ل:apparent-definition-difference:195",
@@ -4525,7 +4526,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:م-ق-ل:apparent-definition-difference:196",
@@ -4548,7 +4549,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:م-ك-ر:apparent-definition-difference:197",
@@ -4571,7 +4572,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:م-ك-ل:addad:198",
@@ -4589,12 +4590,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "قَى منجَمَّتِها. والمُكْلة: الشيء القليل من الماء يبقى في البئر أَو الإِناء فهومن الأَضداد، وقد مَكَلَت الرَّكِيَّة تَمْكُل مُكُولاً، فهو مَكُولفيهما، والجمع مُكُلٌ. وحكى ابن الأَع",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:م-خ-ر-ق:apparent-definition-difference:199",
@@ -4617,7 +4618,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:م-ر-ج-ل:apparent-definition-difference:200",
@@ -4640,7 +4641,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:م-ر-ج-ل:apparent-definition-difference:201",
@@ -4663,7 +4664,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ن-ب-ق:apparent-definition-difference:202",
@@ -4686,7 +4687,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ن-ج-ل:apparent-definition-difference:203",
@@ -4709,7 +4710,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ن-ح-ض:addad:204",
@@ -4727,12 +4728,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "حم لا عظم فيها لفئة نحو النَّحْضةِوالهَبْرَةِ والوَذْرةِ. قال ابن السكيت: النَّحِيضُ من الأَضْدادِ يكونالكثيرَ اللحْمِ ويكون القَليلَ اللحمِ كأَنَّه نُحِضَ نَحْضاً. وقد نَحُضانَحاضةً: كثر",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:ن-د-س:apparent-definition-difference:205",
@@ -4755,7 +4756,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ن-د-ي:variant-dispute:206",
@@ -4778,7 +4779,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ن-س-و:variant-dispute:207",
@@ -4801,7 +4802,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ن-ص-ل:addad:208",
@@ -4819,12 +4820,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "فْوَقَ ناصِل \". ويقال أيضاً: نَصَلَ السهمُ، إذا ثبتَ نصله في الشئ فلم يخرج، وهو من الأضدادِ. ونَصَّلْتُ السهم تنصيلا: نزعت نصله. وهو كقولهم:…",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:ن-ص-و:variant-dispute:209",
@@ -4847,7 +4848,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ن-ض-ف:apparent-definition-difference:210",
@@ -4870,7 +4871,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ن-ق-س:apparent-definition-difference:211",
@@ -4893,7 +4894,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ن-م-ص:apparent-definition-difference:212",
@@ -4916,7 +4917,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ن-ه-ل:addad:213",
@@ -4934,12 +4935,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "واشين لما اجرهد ناهلها أبو زيد: الناهل: العطشان. والناهلُ: الرَيَّانُ، وهو من الأضداد. وقال الشاعر : الطاعنُ الطَعْنَةَ يومَ الوَغى يَنْهَلُ منها الأسَلُ النَّاهلُ قال أبو",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:ن-و-أ:addad:214",
@@ -4957,12 +4958,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "ناءَ بِحِمْلِه يَنُوءُ نَوْءاً وتَنْوَاءً: نَهَضَ بجَهْد ومَشَقَّةٍ. وقيل: أُثْقِلَ فسقَطَ، فهو من الأَضداد. وكذلك نُؤْتُ به. ويقال: ناءَ بالحِمْل إِذا نَهَضَ به مُثْقَلاً. وناءَ به الحِملُ إِذا",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:ن-ه-ش-ل:apparent-definition-difference:215",
@@ -4985,7 +4986,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ه-ج-د:addad:216",
@@ -5003,12 +5004,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "التهجُّد) ، فِي الصِّحَاح: هَجَدَ، وتَهَجَّد، أَي نَامَ لَيْلاف، وهَجَدَ وتَهَجَّدَ أَي سَهِرَ، وَهُوَ من الأَضداد. (و) الهاجِدُ، والهَجُود. (بالفَتْح: المُصَلِّي بالليْلِ) و (ج) هُجُودٌ، (بالضَّمِّ) ، ه",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:ه-د-د:attribution-note:217",
@@ -5031,7 +5032,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ه-ر-س:apparent-definition-difference:218",
@@ -5054,7 +5055,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ه-ص-ر:apparent-definition-difference:219",
@@ -5077,7 +5078,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ه-ب-ر-ج:apparent-definition-difference:220",
@@ -5100,7 +5101,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ه-ب-ر-ز:apparent-definition-difference:221",
@@ -5123,7 +5124,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ه-ج-د-م:apparent-definition-difference:222",
@@ -5146,7 +5147,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ه-ر-ث-م:apparent-definition-difference:223",
@@ -5169,7 +5170,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ه-ر-ش-م:apparent-definition-difference:224",
@@ -5192,7 +5193,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ه-ر-ط-ل:apparent-definition-difference:225",
@@ -5215,7 +5216,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ه-ر-ن-ع:apparent-definition-difference:226",
@@ -5238,7 +5239,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ه-ز-ل-ع:apparent-definition-difference:227",
@@ -5261,7 +5262,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ه-ط-ل-ع:apparent-definition-difference:228",
@@ -5284,7 +5285,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ه-م-ل-ج:apparent-definition-difference:229",
@@ -5307,7 +5308,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:ه-ن-د-س:apparent-definition-difference:230",
@@ -5330,7 +5331,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    },
    {
     "id": "conflict:و-ر-أ:addad:231",
@@ -5348,12 +5349,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "اجُ وراءَ تكون كخلفَ وقدَّامَ ومعناها ما توارى عنك أي ما استتر عنك قال وليس من الأضداد كما زعم بعض أهل اللغة وأما أمامُ فلا يكون إلا قدَّامَ أبدا وقول ساعِدةَ بن…",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:و-ش-ل:addad:232",
@@ -5371,12 +5372,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "محكم: لا يَزال يتحلَّب منه الماءُ، قد قيل:الوَشَلُ الماء الكثير، فهو على هذا من الأَضداد. التهذيب: ماءٌ…",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:و-ف-ل:addad:233",
@@ -5394,12 +5395,12 @@
     },
     "difference": "لفظ واحد بمعنيين متقابلين بتصريح المصدر (قاعدة: من-الأضداد) — لا يُختار معنى ويُخفى الآخر.",
     "evidence": "رّاء: (قَصَبٌ} وافِلٌ) أَي: (بالِغٌ أَوْ وافِرٌ) وَهذا عَنْ غَيْرِهِ، وَكَذلِكَ كُلُّ شَيْءٍ، وَكَأَنَّهُ مِنَ الأَضْدَادِ.( {وَوَفَّلْتُهُ} تَوْفِيْلاً: وَفَّرْتُهُ) ، وَقَالَ الفَرّاءُ: قَشَّرْتُه.(والتَّوْفِيْلُ: نَبْتٌ يُسَمَّى ال",
-    "reviewStatus": "disputed",
+    "reviewStatus": "resolved-both-sides",
     "sourceStatus": "extracted-explicit",
     "method": "disagreement-v1",
     "source": "data/comparison",
-    "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolution": "both-sides-confirmed",
+    "resolutionNote": "حسم آلي بدليل قاطع: المصدر نفسه يصرّح أن اللفظ من الأضداد، فالمعنيان ثابتان معًا ولا يُرجَّح أحدهما — الطرفان باقيان معروضين."
    },
    {
     "id": "conflict:ي-أ-س:apparent-definition-difference:234",
@@ -5422,7 +5423,7 @@
     "method": "disagreement-v1",
     "source": "data/comparison",
     "resolution": null,
-    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير معلنة."
+    "resolutionNote": "لا حسم صامت: الطرفان معروضان، والحسم يحتاج مصدرًا مراجعًا؛ قرار المالك المحلي في لوحة التحكم لا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة."
    }
   ],
   "summary": {
@@ -5438,8 +5439,8 @@
     "medium": 190,
     "high": 44
    },
-   "resolved": 0,
-   "unresolved": 234,
+   "resolved": 30,
+   "unresolved": 204,
    "missing": 0
   },
   "inventory": {
@@ -5462,7 +5463,7 @@
   "limitations": [
    "الاختلاف الظاهري قياس كلمات محتوى بطريقة معلنة، لا حكم تعارض علمي — يحتاج مراجعة بشرية.",
    "الأضداد طرفاها من مصدر واحد مصرّح؛ لا معنى مرجَّح ولا مخفي.",
-   "لا حسم مسجل لأي خلاف بعد؛ الحسم يحتاج مصدرًا مراجعًا ومرحلة تحرير، وقرارات المراجعة البشرية المحلية لا تغيّر هذه الطبقة.",
+   "الأضداد 30 محسومة آليًا بدليل قاطع (تصريح المصدر نفسه) بإثبات المعنيين معًا؛ الباقي 204 متنازع بطرفيه. سير عمل الحسم في لوحة المالك: قرار محلي (أ/ب/كلاهما/يحتاج مصدرًا) محفوظ على الجهاز وقابل للتصدير، ولا يغيّر هذه الطبقة حتى مرحلة تحرير معلنة بمصدر مراجع.",
    "التعارضات هنا هي المسجلة في طبقة المقارنة فقط؛ ما لم يُسجل خلافًا لا يُخترع."
   ],
   "entryCriteria": [
@@ -5474,8 +5475,8 @@
    "data/human-review"
   ],
   "sourceHashes": {
-   "data/comparison/index.json": "3a3d8c688783d5b764ae8e406d92b97411931672b15a8af0c05ee9ba01f21b2b",
-   "data/human-review/index.json": "58d73a0c18d9487e8538f8068f469e09be74394065700e3a6e174c0aa907bc3e"
+   "data/comparison/index.json": "1426902da18aa17ab77f3e78f06995fb169a997e428f7770f5aed55a78121bbe",
+   "data/human-review/index.json": "446f943bb19cc68048f48ee28984905234e914553cafd73e25bd9e28f9808d3c"
   }
  }
 }

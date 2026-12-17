@@ -3,7 +3,7 @@
   "phase": 73,
   "name": "Final UX Check",
   "schemaVersion": 1,
-  "builtAt": "2026-12-15T06:39:58.916Z",
+  "builtAt": "2026-12-17T05:54:32.406Z",
   "declaration": "مراجعة أخيرة لتجربة الاستخدام على السطح الحالي: سطح مكتب ولوحي وجوال وRTL وإمكانية وصول وتنقل وتصميم وحالات، مقيسة بنيويًا من الكود وسجلات المراحل، ولا إصلاح إلا المثبت. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -45,35 +45,35 @@
     "label": "الجوال",
     "count": 0,
     "pass": true,
-    "evidence": "viewport بعرض الجهاز وviewport-fit=cover، وقواعد min-height ‏49 كلها ≥44px فأهداف صغيرة 0، وsafe-area مستخدمة، وخط حقول ≥16px في سجل الجوال — الفحص اللمسي الفعلي على هاتف المستخدم"
+    "evidence": "viewport بعرض الجهاز وviewport-fit=cover، وقواعد min-height ‏67 كلها ≥44px فأهداف صغيرة 0، وsafe-area مستخدمة، وخط حقول ≥16px في سجل الجوال — الفحص اللمسي الفعلي على هاتف المستخدم"
    },
    {
     "id": "rtl",
     "label": "RTL",
     "count": 0,
     "pass": true,
-    "evidence": "html lang=ar dir=rtl، وتصريحات فيزيائية left/right في CSS ‏0، وخصائص منطقية 57، وbdi وdir=ltr/auto للمعزولات — عربي أولًا من اليمين لليسار"
+    "evidence": "html lang=ar dir=rtl، وتصريحات فيزيائية left/right في CSS ‏0، وخصائص منطقية 89، وbdi وdir=ltr/auto للمعزولات — عربي أولًا من اليمين لليسار"
    },
    {
     "id": "accessibility",
     "label": "إمكانية الوصول",
     "count": 0,
     "pass": true,
-    "evidence": "تباين فاشل 0 من 38 زوجًا (أدنى 5.33:1)، وأزرار 265 بلا اسم 0، وaria-live ‏119، ورابط تخطٍّ وحلقات focus-visible وforced-colors ‏1 وحركة مخفضة 2 — لا قارئ شاشة هنا فالدليل بنيوي"
+    "evidence": "تباين فاشل 0 من 42 زوجًا (أدنى 5.36:1)، وأزرار 267 بلا اسم 0، وaria-live ‏119، ورابط تخطٍّ وحلقات focus-visible وforced-colors ‏1 وحركة مخفضة 2 — لا قارئ شاشة هنا فالدليل بنيوي"
    },
    {
     "id": "nav-views",
     "label": "التنقل والعروض",
     "count": 65,
     "pass": true,
-    "evidence": "أزرار تنقل 59 وعروض 65 مخفية ابتداءً 65 ومعرّفات 802 بتكرار 0 — كل عرض بزر وكل زر بعرض، وعرض هذا الفحص نفسه كسول وtextContent فقط"
+    "evidence": "أزرار تنقل 59 وعروض 65 مخفية ابتداءً 65 ومعرّفات 809 بتكرار 0 — كل عرض بزر وكل زر بعرض، وعرض هذا الفحص نفسه كسول وtextContent فقط"
    },
    {
     "id": "design-dark",
     "label": "التصميم والوضع الداكن",
-    "count": 56,
+    "count": 70,
     "pass": true,
-    "evidence": "رموز تصميم 56 ومتغيرات غير معرفة 0، ووسائط داكن 13 مع رموز فاتح/داكن معًا، وطبقات بيانات 74 وأجنحة اختبار 79"
+    "evidence": "رموز تصميم 70 ومتغيرات غير معرفة 0، ووسائط داكن 13 مع رموز فاتح/داكن معًا، وطبقات بيانات 75 وأجنحة اختبار 79"
    },
    {
     "id": "states",
@@ -128,26 +128,26 @@
    ],
    "views": 65,
    "hiddenViews": 65,
-   "ids": 802,
+   "ids": 809,
    "duplicateIds": 0,
    "ariaLive": 119,
    "statusElements": 58,
    "errorElements": 58,
-   "buttons": 265,
+   "buttons": 267,
    "unnamedButtons": 0,
    "controls": 140,
    "breakpoints": 9,
    "darkMedia": 13,
    "reducedMotion": 2,
    "forcedColors": 1,
-   "minHeightRules": 49,
+   "minHeightRules": 67,
    "smallTargets": 0,
    "physical": 0,
-   "logical": 57,
-   "contrastPairs": 38,
+   "logical": 89,
+   "contrastPairs": 42,
    "contrastFailures": 0,
-   "minContrast": 5.33,
-   "designTokens": 56,
+   "minContrast": 5.36,
+   "designTokens": 70,
    "suites": 79,
    "runnerJobs": 81
   },
@@ -221,11 +221,11 @@
     "methodologyView"
    ],
    "navButtons": 59,
-   "dataLayers": 74
+   "dataLayers": 75
   },
   "local": {
-   "indexBytes": 1797666,
-   "indexSha256": "079e5c360d3e807011403185887d80cedaba4e48349f79ef43e74b0caa46c715"
+   "indexBytes": 1837079,
+   "indexSha256": "146146b6b8d79db0ce067be619f7d4648f5c57c74ef6b6e676f4f21fb47bbad6"
   },
   "limits": [
    "لا متصفح رسومي ولا قارئ شاشة في الصندوق؛ الدليل بنيوي من الكود وحساب تباين، والفحص الفعلي على هاتف المستخدم بعد تحققه والنشر",
