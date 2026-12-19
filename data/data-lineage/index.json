@@ -3,7 +3,7 @@
   "phase": 43,
   "name": "DATA LINEAGE",
   "schemaVersion": 1,
-  "builtAt": "2026-12-19T00:07:22.981Z",
+  "builtAt": "2026-12-19T04:56:40.907Z",
   "declaration": "سلسلة مصدر البيانات: كل طبقة منشورة متتبعة عبر الخام ← المحلَّل ← المطبَّع ← المنظَّم ← المُثرى ← المنشور، بمصدرها المسجل وسكربت بنائها وبصمة محتواها وحالة نشرها؛ والمرحلة غير الموثقة فجوة صريحة معلنة لا تُملأ بالتخمين، والخام نفسه مخزن لا يُنشر ولا يُمس نص المصحف فيه.",
   "method": "لكل مجلد/ملف في data عدا data-lineage نفسها: بصمة محتوى SHA256 على أسطر مرتبة «المسار\\0البايت\\0بصمة الملف» كما في Phase 42، والمصدر من بيانات الطبقة نفسها إن سُجل، وسكربت البناء من scripts/build-*.mjs إن وجد على القرص، وحالة النشر من مرحلة الإدخال (≤31 حية v80، بعدها محتجزة). إعادة الإنتاج تعيد حساب كل بصمة وعدّ من القرص وتقارن.",
   "publishState": {
@@ -103,20 +103,20 @@
      },
      {
       "path": "data/advanced-search/index.json",
-      "sha256": "1186ac1dc99517a330a844a1876d68a8d844c92f9fcb0a2fd57252de4d836a17"
+      "sha256": "296aa8ca98f6273ad56b781c23478d6e87975cc0fe7702e00403a83c2b3293cc"
      },
      {
       "path": "data/research-workspace/index.json",
-      "sha256": "da1db7dfe00a3b1873d9fd7c7cd04b904e9838eb8ba75c3ee3719dab88837781"
+      "sha256": "4ef069392a4c125ad23cc632d72d055d57826e4c287064beb56037fd24c320ba"
      },
      {
       "path": "data/analyzer-coverage.json",
-      "sha256": "568f17330fd3aafeaca2fdcac991663da4e412d5ecc9ac10740b0add537571ab"
+      "sha256": "33740a8d6207470c79e0186d89391df691475f67abab29fa8950df12c122cde7"
      }
     ],
     "files": 1,
     "bytes": 13538,
-    "contentHash": "409fcef86490151d34e4801c8e130bdb9ff8b8b81670fb2d1f3eabb23234ec14",
+    "contentHash": "1f6929b4751314472ce748c5aaa698a8a243249bbf75ab0df5bade81130dc97a",
     "publishState": "held-local-no-publish",
     "stages": [
      {
@@ -231,12 +231,12 @@
      {
       "id": "analyzer-coverage",
       "file": "data/analyzer-coverage.json",
-      "sha256": "568f17330fd3aafeaca2fdcac991663da4e412d5ecc9ac10740b0add537571ab"
+      "sha256": "33740a8d6207470c79e0186d89391df691475f67abab29fa8950df12c122cde7"
      }
     ],
     "files": 29,
     "bytes": 10111201,
-    "contentHash": "d033d42c3359d7b930226b265b6305e086612b1efdb9d0a4b92fcc04e2b7eac2",
+    "contentHash": "8c85c5afe418eeff32346d71be23f2e3b81fdff9f5a30098430254d1f0a50c75",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -309,8 +309,8 @@
     "buildScript": "scripts/test-analyzer-coverage.mjs",
     "source": null,
     "files": 1,
-    "bytes": 27849,
-    "contentHash": "0c07635cd1301dcf58798a19af7abeea2e726a7d3f8613e691a26062813eb530",
+    "bytes": 27826,
+    "contentHash": "ae33102f6c0407b69b7d679409ef7aa34554a6ec271bbc12ea9955f8a8899088",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -476,11 +476,11 @@
      },
      {
       "path": "data/grounded-assistant/index.json",
-      "sha256": "ff51be7b3df5d69deb8d441bd04329d7857cd89fcecb436bb768aefd896fde24"
+      "sha256": "86b146c0392109e9b72e7ed1ef1c9c8c5d3c677ea42e48ac8bba710b2c231104"
      },
      {
       "path": "data/academic-export/index.json",
-      "sha256": "8a8860a44f0b3081760d3d2d01fd3bf455ec30cb57c4810b3db24d62456d80fa"
+      "sha256": "b18972d89da6fe57f8a2969946fe92d954bc61b80815a2e88096d2669625a24c"
      },
      {
       "path": "data/evidence/index.json",
@@ -489,7 +489,7 @@
     ],
     "files": 1,
     "bytes": 13318,
-    "contentHash": "f1083053651471ca9f0fc6b94a1d407d36d1ef5219fcc13629443254a5df81b8",
+    "contentHash": "38b320cc2832f00b40bd5c96204575383cb5655c5ec7791aee4cdce7bedd7eb5",
     "publishState": "held-local-no-publish",
     "stages": [
      {
@@ -735,7 +735,7 @@
     ],
     "files": 2,
     "bytes": 871926,
-    "contentHash": "b7a94839547993f386260d12b07b9bc35edec48fc60903ee2def1106bb90bb35",
+    "contentHash": "e1894df5d8a61a3c5b262a3da53b4038c97b28b275184fb9a8cb8576c68e0518",
     "publishState": "held-local-no-publish",
     "stages": [
      {
@@ -901,7 +901,7 @@
      },
      {
       "path": "data/advanced-search/index.json",
-      "sha256": "1186ac1dc99517a330a844a1876d68a8d844c92f9fcb0a2fd57252de4d836a17"
+      "sha256": "296aa8ca98f6273ad56b781c23478d6e87975cc0fe7702e00403a83c2b3293cc"
      },
      {
       "path": "data/lexical/index.json",
@@ -933,7 +933,7 @@
      },
      {
       "path": "data/root-completeness/index.json",
-      "sha256": "9e1dfb8aaee02742d210d271deda1ca9df831d5107c49c7c003b77d660b633e1"
+      "sha256": "c2e04fc1731510a73f5b9c396433ce42c6439c186ed3d9fbec25067a0625f95f"
      },
      {
       "path": "data/derivatives/index.json",
@@ -946,7 +946,7 @@
     ],
     "files": 1,
     "bytes": 29121,
-    "contentHash": "db08c97b356b3616bf674ddbe6ceac5ee4a840f4ce73cd239a75f678b61ca967",
+    "contentHash": "c2c523647bf94a9acc05e7419c17c0becc57276dc6554d1633c95fc604c89cb9",
     "publishState": "held-local-no-publish",
     "stages": [
      {
@@ -1690,16 +1690,16 @@
      },
      {
       "path": "data/advanced-search/index.json",
-      "sha256": "1186ac1dc99517a330a844a1876d68a8d844c92f9fcb0a2fd57252de4d836a17"
+      "sha256": "296aa8ca98f6273ad56b781c23478d6e87975cc0fe7702e00403a83c2b3293cc"
      },
      {
       "path": "data/analyzer-coverage.json",
-      "sha256": "568f17330fd3aafeaca2fdcac991663da4e412d5ecc9ac10740b0add537571ab"
+      "sha256": "33740a8d6207470c79e0186d89391df691475f67abab29fa8950df12c122cde7"
      }
     ],
     "files": 1,
     "bytes": 7379,
-    "contentHash": "6173b3cec7eddceee39d9cbfe84301d44f21161aea26554091041dd15406861f",
+    "contentHash": "599a6bc95c5950da2d2efd35cf211548c210860789926db90fb2e8a31aa5f2b9",
     "publishState": "held-local-no-publish",
     "stages": [
      {
@@ -1851,7 +1851,7 @@
     ],
     "files": 1,
     "bytes": 190011,
-    "contentHash": "98b59c942bb94cae081a2ab9a056c47cdd53401ab2f4becc80a0974a34d7069c",
+    "contentHash": "f6746c6cbb80c8c0ba848ee666d125f47adc048aeb72ca3321436b1d809b698d",
     "publishState": "held-local-no-publish",
     "stages": [
      {
@@ -2442,7 +2442,7 @@
     ],
     "files": 1,
     "bytes": 22130,
-    "contentHash": "1662074b0d35315c9eaa4edd07fd5ca419fec7948c5d1e270aaf3515306c5744",
+    "contentHash": "93a8eb1b414c8b4f597764ffd9a473c55f265e50947969a0772d5c308b3b6c0f",
     "publishState": "held-local-no-publish",
     "stages": [
      {
@@ -2520,7 +2520,7 @@
      },
      {
       "file": "data/analyzer-coverage.json",
-      "sha256": "568f17330fd3aafeaca2fdcac991663da4e412d5ecc9ac10740b0add537571ab"
+      "sha256": "33740a8d6207470c79e0186d89391df691475f67abab29fa8950df12c122cde7"
      },
      {
       "file": "data/lexical/index.json",
@@ -2533,7 +2533,7 @@
     ],
     "files": 1,
     "bytes": 8987,
-    "contentHash": "60f6f6a14a59a6d14ae778488cda24637d942605538d5c346283ced3fe5e3c98",
+    "contentHash": "94c1d38c05d0b8dc22a8e9372fbc3dcc020ed19de6264da0b4df79da9e5d6f0f",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -2916,7 +2916,7 @@
      },
      {
       "path": "data/advanced-search/index.json",
-      "sha256": "1186ac1dc99517a330a844a1876d68a8d844c92f9fcb0a2fd57252de4d836a17"
+      "sha256": "296aa8ca98f6273ad56b781c23478d6e87975cc0fe7702e00403a83c2b3293cc"
      },
      {
       "path": "data/knowledge-graph/index.json",
@@ -2928,7 +2928,7 @@
      },
      {
       "path": "data/analyzer-coverage.json",
-      "sha256": "568f17330fd3aafeaca2fdcac991663da4e412d5ecc9ac10740b0add537571ab"
+      "sha256": "33740a8d6207470c79e0186d89391df691475f67abab29fa8950df12c122cde7"
      },
      {
       "path": "data/patterns.json",
@@ -2936,8 +2936,8 @@
      }
     ],
     "files": 1,
-    "bytes": 9043,
-    "contentHash": "400ca2e1e6bf8a69cb9c1086263e0501b3cb10efc964ccebcc51c2fc0b59cfeb",
+    "bytes": 9026,
+    "contentHash": "fc4e2f8c1cd29262afef096270b8a4296ec5c165b3f83cc553d6de7315e4afd1",
     "publishState": "held-local-no-publish",
     "stages": [
      {
@@ -3129,12 +3129,12 @@
      },
      {
       "path": "data/advanced-search/index.json",
-      "sha256": "1186ac1dc99517a330a844a1876d68a8d844c92f9fcb0a2fd57252de4d836a17"
+      "sha256": "296aa8ca98f6273ad56b781c23478d6e87975cc0fe7702e00403a83c2b3293cc"
      }
     ],
     "files": 29,
     "bytes": 722972,
-    "contentHash": "1abedc46d71ba33b9035487bd0558542150fff7763feaa5819b8b08b71a46f69",
+    "contentHash": "22e317cbc360dee0ab48562394e544a38e7003a0977a7f054cba86629126ab0f",
     "publishState": "held-local-no-publish",
     "stages": [
      {
@@ -3239,12 +3239,12 @@
      {
       "id": "analyzer-coverage",
       "file": "data/analyzer-coverage.json",
-      "sha256": "568f17330fd3aafeaca2fdcac991663da4e412d5ecc9ac10740b0add537571ab"
+      "sha256": "33740a8d6207470c79e0186d89391df691475f67abab29fa8950df12c122cde7"
      }
     ],
     "files": 1,
     "bytes": 11603,
-    "contentHash": "3d012a41178d4911be7ff1eb97a6af9f2f703c17563fe5c71bd3ae159408e271",
+    "contentHash": "bfd37f9b1eacb7ec50c0132a8b3330e6f4a68839f3e831864355cceff7cbbf01",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -3504,12 +3504,12 @@
      {
       "id": "analyzer-coverage",
       "file": "data/analyzer-coverage.json",
-      "sha256": "568f17330fd3aafeaca2fdcac991663da4e412d5ecc9ac10740b0add537571ab"
+      "sha256": "33740a8d6207470c79e0186d89391df691475f67abab29fa8950df12c122cde7"
      }
     ],
     "files": 1,
     "bytes": 15890,
-    "contentHash": "79b3788366f62f5df076d671ff62cedd85aa4a7fa740c9840d372a3a79db8504",
+    "contentHash": "95d76db61a88a848f2d18d6eba32df2a333515b15d1019243f38fc09bdd5e379",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -3592,7 +3592,7 @@
      },
      {
       "file": "data/nlp/index.json",
-      "sha256": "949d082f3bc1195ab8a8cf0d2c0f77064d9ffd049d561b5b113ea14def49d838"
+      "sha256": "ee71c3245474899c9ac25a440b64daa5eac9fbcf8d6efa70aefdb7707afdaf89"
      },
      {
       "file": "data/quran.json",
@@ -3600,12 +3600,12 @@
      },
      {
       "file": "data/analyzer-coverage.json",
-      "sha256": "568f17330fd3aafeaca2fdcac991663da4e412d5ecc9ac10740b0add537571ab"
+      "sha256": "33740a8d6207470c79e0186d89391df691475f67abab29fa8950df12c122cde7"
      }
     ],
     "files": 1,
     "bytes": 16870,
-    "contentHash": "08d0504e478f9ce9ca2e4c0c1777c269e594472060cdca0e31f331917f4ebf3f",
+    "contentHash": "db825eefd8b5256f1bdf90149363b0f8217b8291f7519cb73731924b9971f674",
     "publishState": "published-live-v80",
     "stages": [
      {
@@ -3759,8 +3759,8 @@
      "~/workspace/arumah-gates/phase*-gate.json"
     ],
     "files": 1,
-    "bytes": 307324,
-    "contentHash": "bc472001fafc86b4991b45a90b6ac30bd48ca1f4b783e9872de4f903946a1eb2",
+    "bytes": 307300,
+    "contentHash": "540a89be92d057960552fe6197a1e5b76a101aec646028dde1a0f02641beedd3",
     "publishState": "held-local-no-publish",
     "stages": [
      {
@@ -3932,12 +3932,12 @@
      {
       "id": "analyzer-coverage",
       "file": "data/analyzer-coverage.json",
-      "sha256": "568f17330fd3aafeaca2fdcac991663da4e412d5ecc9ac10740b0add537571ab"
+      "sha256": "33740a8d6207470c79e0186d89391df691475f67abab29fa8950df12c122cde7"
      }
     ],
     "files": 1,
     "bytes": 3405295,
-    "contentHash": "d2e76a7a2035a2dc42c863bcb6ed4b2e88bf9ad7e8769bc26967520b20a8c32a",
+    "contentHash": "34f036cd8d47ada2266c63c6f313c1b031d43c045c4752cb2845409a0dc72767",
     "publishState": "published-live-v80",
     "stages": [
      {

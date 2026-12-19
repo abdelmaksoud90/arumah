@@ -2,7 +2,7 @@
  "meta": {
   "phase": 59,
   "name": "العمل دون اتصال — Offline",
-  "builtAt": "2026-12-18T23:59:23.467Z",
+  "builtAt": "2026-12-19T04:56:42.106Z",
   "declaration": "دون اتصال جزئي صادق: precache صغير مقيس للأساسيات، وطبقات كسولة تُخزَّن بعد أول استعمال أو بحزم اختيارية بطلبك وبأحجام معلنة. لا ادعاء أن التطبيق كامل دون اتصال، ولا مزامنة ولا حساب.",
   "inventory": {
    "roots": 9302,
@@ -18,13 +18,13 @@
    "quranMismatch": 0
   },
   "precache": {
-   "cache": "arumah-static-v154",
+   "cache": "arumah-static-v155",
    "entries": [
     {
      "url": "index.html",
      "file": "index.html",
-     "bytes": 1853784,
-     "sha256": "aa49aea1e8dac55f1aa4137c4fba84405b3e3a400f9315e152cd179de11545e5"
+     "bytes": 1854141,
+     "sha256": "ddc4ebb15d5120bbe68382476a40febab51044ebcef423c4ad9c4af09b755495"
     },
     {
      "url": "data/roots.json",
@@ -49,6 +49,12 @@
      "file": "assets/manifest.json",
      "bytes": 547,
      "sha256": "bf1ada2d9a0f3fcb3e9f5d0dab5894bb65bff01b1c942cece49bfe747bae5382"
+    },
+    {
+     "url": "assets/boot-guard.js",
+     "file": "assets/boot-guard.js",
+     "bytes": 4634,
+     "sha256": "b0e311313c2bb0c409e4c949e3b3e3513fef8bde9d4b68ee1e9801532586d5d9"
     },
     {
      "url": "assets/icon-192.png",
@@ -89,8 +95,8 @@
     {
      "url": "data/offline/index.json",
      "file": "data/offline/index.json",
-     "bytes": 40504,
-     "sha256": "4a047881ff7e5ccd72b078e98d75d7a0f16fdce89dacd80e57b7a237f0aa6e0c"
+     "bytes": 40692,
+     "sha256": "a41abd0d0a9a838ffa47862462927422c6763ead378b83eff6ce7407a49d4f33"
     },
     {
      "url": "assets/offline.html",
@@ -99,10 +105,10 @@
      "sha256": "a1986b91b76b305253da61900b4cd86c15c6c0bea4d01f93739e9b8d89acb82e"
     }
    ],
-   "entryCount": 13,
-   "bytes": 3701296,
-   "uniqueFiles": 13,
-   "uniqueBytes": 3701296,
+   "entryCount": 14,
+   "bytes": 3706475,
+   "uniqueFiles": 14,
+   "uniqueBytes": 3706475,
    "note": "data/offline/index.json مرجع ذاتي: حجمه وبصمته داخل نفسه لا يثبتان بعد إعادة البناء، ويُحدَّث بـSWR؛ بلا تكرار ./؛ ملفات حرجة صغيرة مضافة (analyzer-lemmas/meanings-index/weights/offline-index) ضمن ميزانية معاد تأسيسها موثقة"
   },
   "runtime": {
@@ -129,7 +135,7 @@
     }
    ],
    "caches": [
-    "arumah-static-v154",
+    "arumah-static-v155",
     "arumah-fonts-v1",
     "arumah-packs-v1",
     "arumah-data-v1"
@@ -180,7 +186,7 @@
     {
      "layer": "analyzer-coverage.json",
      "files": 1,
-     "bytes": 27849,
+     "bytes": 27826,
      "precached": false
     },
     {
@@ -216,7 +222,7 @@
     {
      "layer": "benchmark",
      "files": 1,
-     "bytes": 11289,
+     "bytes": 11283,
      "precached": false
     },
     {
@@ -336,7 +342,7 @@
     {
      "layer": "final-benchmark",
      "files": 1,
-     "bytes": 20584,
+     "bytes": 20579,
      "precached": false
     },
     {
@@ -498,7 +504,7 @@
     {
      "layer": "performance",
      "files": 1,
-     "bytes": 17500,
+     "bytes": 18500,
      "precached": false
     },
     {
@@ -522,7 +528,7 @@
     {
      "layer": "research-workspace",
      "files": 1,
-     "bytes": 9043,
+     "bytes": 9026,
      "precached": false
     },
     {
@@ -606,7 +612,7 @@
     {
      "layer": "versioned-data",
      "files": 1,
-     "bytes": 307324,
+     "bytes": 307300,
      "precached": false
     },
     {
@@ -635,7 +641,7 @@
     }
    ],
    "files": 1158,
-   "bytes": 314673575,
+   "bytes": 314674500,
    "note": "كل طبقات data عدا raw وoffline؛ لا تُحفظ مسبقًا عدا roots وword-index"
   },
   "packs": [
