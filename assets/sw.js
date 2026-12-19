@@ -2,7 +2,7 @@
    يخزّن صفحة التطبيق وملف البيانات والخطوط والأيقونات ليعمل التطبيق بدون إنترنت،
    ويعرض صفحة احتياطية عند فشل التنقّل بدون اتصال. */
 
-var STATIC_CACHE = 'arumah-static-v154';
+var STATIC_CACHE = 'arumah-static-v155';
 var FONT_CACHE = 'arumah-fonts-v1';
 /* Phase 59: حزم اختيارية بطلب المستخدم — لا تُمسح عند التفعيل */
 var PACK_CACHE = 'arumah-packs-v1';
@@ -28,6 +28,7 @@ var PRECACHE_URLS = [
   appUrl('data/meanings/index.json'),
   appUrl('data/weights.json'),
   appUrl('assets/manifest.json'),
+  appUrl('assets/boot-guard.js'),
   appUrl('assets/icon-192.png'),
   appUrl('assets/icon-512.png'),
   appUrl('assets/icon-maskable-512.png'),

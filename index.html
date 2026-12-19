@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="manifest" href="assets/manifest.json" />
+    <!-- حارس الإقلاع: خارجي عشان يشتغل حتى لو CSP حبس الداخلي، وبيفتكر اللمسات المبكرة -->
+    <script src="assets/boot-guard.js"></script>
     <!-- Phase 55: بدء جلب بيانات الجذور بالتوازي مع تحليل الصفحة (نفس الرابط الذي يجلبه التطبيق عند الإقلاع) -->
     <link rel="preload" href="data/roots.json" as="fetch" crossorigin="anonymous" fetchpriority="high" />
     <meta name="theme-color" content="#0c2b26" media="(prefers-color-scheme: light)" />
@@ -24393,6 +24395,8 @@
               showLoadError();
             }
           });
+        /* حارس الإقلاع بيقرأ العلامة دي: كل الأزرار اتربطت فعلًا */
+        window.__ARUMAH_READY__ = true;
       })();
     </script>
     <script>
