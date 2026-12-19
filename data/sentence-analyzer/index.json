@@ -3,7 +3,7 @@
   "phase": 26,
   "name": "SENTENCE ANALYZER",
   "schemaVersion": 1,
-  "builtAt": "2026-12-17T07:31:06.055Z",
+  "builtAt": "2026-12-18T23:53:05.343Z",
   "declaration": "محلل جمل فوق محركات أرومة القائمة: تقطيع وتطبيع وجذر ولمّة ووزن وقسم كلام وصرف وتشكيل مسجل ومعنى موثق حيث سُجّل، كل حقل بحالته ومصدره وثقته المنهجية، والالتباس معلن بكل مرشحيه. الوظيفة النحوية والعلاقات التبعية غير مدعومة صراحة بصفر سجلات (Phase 24) فلا إعراب سياقي مخترع، وغير المعروف يبقى غير معروف بلا جذر قسري.",
   "method": "القياس على آيات المصحف الستة آلاف ومئتين وست وثلاثين بوصفها جمل اختبار: نص كل آية يدخل نواة المحلل المشحونة نفسها (analyzeText المستخرجة حرفيًا من index.html) بفهرس الكلمات وخريطة الألفاظ وبحث السجل المعجمي نفسه في الواجهة. دقة الجذر مقيسة على التوكنات ذات الجذر التي لصيغتها المطبعة سجل معجمي بجذر مسجل: مطابقة الجذر الأساسي لذلك الجذر. لا ذهب خارجي؛ الذهب المسجل للمحلل من ملف التغطية.",
   "sources": [
@@ -35,17 +35,17 @@
    {
     "id": "diacritization-index",
     "file": "data/diacritization/index.json",
-    "sha256": "92550c5aa4c3c97e284173db49e9267ad3ce3f7571e1a241907ef96a0e030313"
+    "sha256": "1abbc414edb99e2f27f7b9e250d40b9df44410ad5680595d6c0766b6fba8541e"
    },
    {
     "id": "lexical-index",
     "file": "data/lexical/index.json",
-    "sha256": "b6da8ffb41f3f2b6f9a02171a7c1622d1c3a49dc4d60ee90e65d896fba9418b1"
+    "sha256": "ebc445f284a02e2108704bc74698b20a1324bcf304ff952951aadd5975a58840"
    },
    {
     "id": "analyzer-coverage",
     "file": "data/analyzer-coverage.json",
-    "sha256": "984e35f8cb3af1eca11ad8d34d7998c57b80645433c3c5ab79dc03fc55f911e9"
+    "sha256": "568f17330fd3aafeaca2fdcac991663da4e412d5ecc9ac10740b0add537571ab"
    }
   ],
   "inventory": {
@@ -78,8 +78,8 @@
    "particleNoRootTokens": 16556,
    "unknownTokens": 832,
    "unknownTokensPct": 1.06,
-   "unknownDistinctForms": 206,
-   "ambiguousTokens": 14760,
+   "unknownDistinctForms": 204,
+   "ambiguousTokens": 14758,
    "ambiguousTokensPct": 18.86,
    "gold": {
     "correctDistinct": 14529,
@@ -90,7 +90,7 @@
     "particleOverrideDistinct": 0,
     "particleOverrideTokens": 0
    },
-   "coveragePct": 98.53
+   "coveragePct": 98.54
   },
   "completeness": {
    "root": {
@@ -98,15 +98,15 @@
     "pct": 70.24
    },
    "lemma": {
-    "tokens": 67759,
+    "tokens": 67761,
     "pct": 86.6
    },
    "pattern": {
-    "tokens": 44531,
+    "tokens": 44532,
     "pct": 56.91
    },
    "pos": {
-    "tokens": 77705,
+    "tokens": 77709,
     "pct": 99.31
    },
    "diac": {
@@ -136,28 +136,28 @@
   },
   "distinctCompleteness": {
    "root": {
-    "forms": 14186,
-    "pct": 96.76
+    "forms": 14188,
+    "pct": 96.77
    },
    "lemma": {
-    "forms": 12378,
+    "forms": 12379,
     "pct": 84.43
    },
    "pattern": {
-    "forms": 11809,
-    "pct": 80.55
+    "forms": 11812,
+    "pct": 80.57
    },
    "pos": {
-    "forms": 14444,
-    "pct": 98.52
+    "forms": 14447,
+    "pct": 98.54
    },
    "ambiguous": {
-    "forms": 973,
-    "pct": 6.64
+    "forms": 972,
+    "pct": 6.63
    },
    "unknown": {
-    "forms": 206,
-    "pct": 1.41
+    "forms": 204,
+    "pct": 1.39
    }
   },
   "features": [
@@ -215,31 +215,31 @@
     "id": "unknown",
     "label": "توكن بلا تحليل موثوق",
     "tokens": 832,
-    "distinct": 206
+    "distinct": 204
    },
    {
     "id": "ambiguous",
     "label": "توكن ملتبس بأكثر من مرشح",
-    "tokens": 14760,
-    "distinct": 973
+    "tokens": 14758,
+    "distinct": 972
    },
    {
     "id": "no-lemma",
     "label": "توكن بلا لمّة مسجلة",
-    "tokens": 10486,
-    "distinct": 2283
+    "tokens": 10484,
+    "distinct": 2282
    },
    {
     "id": "no-pattern",
     "label": "توكن بلا وزن مثبت",
-    "tokens": 33714,
-    "distinct": 2852
+    "tokens": 33713,
+    "distinct": 2849
    },
    {
     "id": "no-pos",
     "label": "توكن بلا قسم كلام",
-    "tokens": 540,
-    "distinct": 217
+    "tokens": 536,
+    "distinct": 214
    },
    {
     "id": "no-diac",

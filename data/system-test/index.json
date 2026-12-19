@@ -2,7 +2,7 @@
  "meta": {
   "phase": 65,
   "name": "Full System Test",
-  "builtAt": "2026-12-17T07:52:07.563Z",
+  "builtAt": "2026-12-18T23:53:36.021Z",
   "declaration": "رحلة كاملة 18 خطوة من فتح المنصة إلى الأداء، كل خطوة مقيسة من الكود والبيانات المحليين بدليلها؛ الاختبار بنيوي من الكود لتعذر المتصفح الرسومي في الصندوق، ولا ادعاء تجربة متصفح أو هاتف — الفحص البصري الفعلي على هاتف المستخدم بعد تحققه والنشر.",
   "publishState": {
    "liveVersion": "published-current",
@@ -12,8 +12,8 @@
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
   "local": {
-   "indexBytes": 1837726,
-   "indexSha256": "4b6d41132509eaf1b717563266aeed9e0e442801a1dc4e852ada05a8d3779d16",
+   "indexBytes": 1853784,
+   "indexSha256": "aa49aea1e8dac55f1aa4137c4fba84405b3e3a400f9315e152cd179de11545e5",
    "serviceWorker": "v124",
    "navButtons": 59,
    "views": 65,
@@ -153,8 +153,8 @@
    "dataLayers": 75,
    "layersWithIndex": 75,
    "layersWithoutIndex": [],
-   "suites": 79,
-   "runnerJobs": 81
+   "suites": 81,
+   "runnerJobs": 83
   },
   "inventory": {
    "roots": 9302,
@@ -162,7 +162,7 @@
    "verses": 6236,
    "ktb": 279,
    "alm": 728,
-   "coveragePct": 98.53,
+   "coveragePct": 98.54,
    "goldCorrect": 14529,
    "goldCovered": 14544,
    "wrong": 12,
@@ -202,7 +202,7 @@
     "id": "analyze",
     "label": "تحليل كلمة",
     "pass": true,
-    "evidence": "عرض المحلل، تغطية 98.53% وgold 14529/14544"
+    "evidence": "عرض المحلل، تغطية 98.54% وgold 14529/14544"
    },
    {
     "n": 6,
@@ -300,8 +300,8 @@
    "steps": 18,
    "passed": 18,
    "failed": 0,
-   "suites": 79,
-   "runnerJobs": 81
+   "suites": 81,
+   "runnerJobs": 83
   },
   "runner": {
    "file": "scripts/run-all-tests.mjs",

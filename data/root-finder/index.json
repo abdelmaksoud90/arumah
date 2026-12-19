@@ -3,7 +3,7 @@
   "phase": 27,
   "name": "ROOT FINDER",
   "schemaVersion": 1,
-  "builtAt": "2026-12-17T07:31:27.431Z",
+  "builtAt": "2026-12-18T23:52:40.962Z",
   "declaration": "باحث جذور فوق محركات أرومة القائمة: كلمة أو صيغة ← مرشحو جذر مرتبون بأدلتهم وشرحهم وثقتهم المنهجية، والبدائل معلنة لا مخفية عند الغموض. الحرف والضمير بلا جذر، والمجهول بلا جذر قسري، وروابط الصيغ الخلافية وملاحظات النسبة تظهر من سجل الجذر حيث وُجدت.",
   "method": "القياس بنواة المحلل المشحونة نفسها (analyzeText المستخرجة حرفيًا من index.html) على توكنات آيات المصحف وصيغها المطبعة المختلفة، بفهرس الكلمات وخريطة الألفاظ وبحث السجل المعجمي نفسه في الواجهة. الدقة على التوكنات/الصيغ ذات الجذر التي لصيغتها المطبعة سجل معجمي بجذر مسجل: مطابقة المرشح الأساسي لذلك الجذر، ووجوده بين أي مرشح. مرجع مسجل لا ذهب خارجي؛ الذهب المسجل للمحلل من ملف التغطية.",
   "sources": [
@@ -35,12 +35,12 @@
    {
     "id": "lexical-index",
     "file": "data/lexical/index.json",
-    "sha256": "b6da8ffb41f3f2b6f9a02171a7c1622d1c3a49dc4d60ee90e65d896fba9418b1"
+    "sha256": "ebc445f284a02e2108704bc74698b20a1324bcf304ff952951aadd5975a58840"
    },
    {
     "id": "analyzer-coverage",
     "file": "data/analyzer-coverage.json",
-    "sha256": "984e35f8cb3af1eca11ad8d34d7998c57b80645433c3c5ab79dc03fc55f911e9"
+    "sha256": "568f17330fd3aafeaca2fdcac991663da4e412d5ecc9ac10740b0add537571ab"
    }
   ],
   "inventory": {
@@ -77,10 +77,10 @@
    "anyCandidateMatchDistinctPct": 100,
    "unknownTokens": 832,
    "unknownTokensPct": 1.06,
-   "unknownDistinct": 206,
-   "ambiguousTokens": 14760,
+   "unknownDistinct": 204,
+   "ambiguousTokens": 14758,
    "ambiguousTokensPct": 18.86,
-   "ambiguousDistinct": 973,
+   "ambiguousDistinct": 972,
    "multiRootTokens": 2677,
    "multiRootTokensPct": 3.42,
    "multiRootDistinct": 335,
@@ -95,7 +95,7 @@
     "particleOverrideDistinct": 0,
     "particleOverrideTokens": 0
    },
-   "coveragePct": 98.53
+   "coveragePct": 98.54
   },
   "features": [
    {
@@ -152,13 +152,13 @@
     "id": "unknown",
     "label": "توكن بلا جذر محسوم",
     "tokens": 832,
-    "distinct": 206
+    "distinct": 204
    },
    {
     "id": "ambiguous",
     "label": "توكن بأكثر من مرشح",
-    "tokens": 14760,
-    "distinct": 973
+    "tokens": 14758,
+    "distinct": 972
    },
    {
     "id": "multi-root",
