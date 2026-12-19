@@ -3,7 +3,7 @@
   "phase": 79,
   "name": "Final Completeness Check",
   "schemaVersion": 1,
-  "builtAt": "2026-12-17T07:36:44.026Z",
+  "builtAt": "2026-12-18T23:53:44.194Z",
   "declaration": "فحص اكتمال نهائي: كل متطلب في الماستر بندًا بندًا في جدول Requirement | Implemented | Tested | Verified | Evidence، ولا بند مكتمل بدون الثلاثة. مراحل 0–78 مكتملة بأقسام تقرير وملفات بوابة وقرارات مسجلة؛ Phase 79 منفذة ومختبرة وتحققها ببوابتها؛ Phase 80 لم تبدأ وتشمل الحالة والتقرير النهائيين وبوابة الإصدار. الفجوات المعلنة في Phase 78 محمولة بلا إخفاء. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -19,7 +19,7 @@
    "quranMismatch": 0,
    "ktb": 279,
    "alm": 728,
-   "coveragePct": 98.53,
+   "coveragePct": 98.54,
    "goldCorrect": 14529,
    "goldCovered": 14544,
    "wrong": 12,
@@ -1189,7 +1189,7 @@
     "label": "gold والتغطية بلا تراجع",
     "count": 14529,
     "pass": true,
-    "evidence": "gold 14529/14544 وخاطئ 12/27 وتجاوز 0/0 والتغطية 98.53%"
+    "evidence": "gold 14529/14544 وخاطئ 12/27 وتجاوز 0/0 والتغطية 98.54%"
    },
    {
     "id": "quran-controls",
@@ -1203,7 +1203,7 @@
     "label": "قابلية الوصول والواجهة",
     "count": 65,
     "pass": true,
-    "evidence": "تنقل 59 زرًا بمجموعات 2/10/6/4/7/30 وعروض 65 ومعرّفات 809 بتكرار 0 وطبقات بيانات 75 وأجنحة 79؛ سجل كسول لا يُجلب عند الرئيسية ولا يُحفظ مسبقًا وعرضه بـtextContent فقط"
+    "evidence": "تنقل 59 زرًا بمجموعات 2/10/6/4/7/30 وعروض 65 ومعرّفات 809 بتكرار 0 وطبقات بيانات 75 وأجنحة 81؛ سجل كسول لا يُجلب عند الرئيسية ولا يُحفظ مسبقًا وعرضه بـtextContent فقط"
    },
    {
     "id": "fixes",
@@ -1231,7 +1231,7 @@
    "pending": 2,
    "masterPhases": 81,
    "masterLines": 2359,
-   "reportLines": 18393,
+   "reportLines": 18402,
    "navButtons": 59,
    "navGroups": 6,
    "groupCounts": [
@@ -1246,8 +1246,8 @@
    "ids": 809,
    "duplicateIds": 0,
    "dataLayers": 75,
-   "suites": 79,
-   "runnerJobs": 81
+   "suites": 81,
+   "runnerJobs": 83
   },
   "reachability": {
    "views": 65,

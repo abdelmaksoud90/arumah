@@ -3,7 +3,7 @@
   "phase": 73,
   "name": "Final UX Check",
   "schemaVersion": 1,
-  "builtAt": "2026-12-17T07:52:00.063Z",
+  "builtAt": "2026-12-18T23:53:48.609Z",
   "declaration": "مراجعة أخيرة لتجربة الاستخدام على السطح الحالي: سطح مكتب ولوحي وجوال وRTL وإمكانية وصول وتنقل وتصميم وحالات، مقيسة بنيويًا من الكود وسجلات المراحل، ولا إصلاح إلا المثبت. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -19,7 +19,7 @@
    "quranMismatch": 0,
    "ktb": 279,
    "alm": 728,
-   "coveragePct": 98.53,
+   "coveragePct": 98.54,
    "goldCorrect": 14529,
    "goldCovered": 14544,
    "wrong": 12,
@@ -73,7 +73,7 @@
     "label": "التصميم والوضع الداكن",
     "count": 70,
     "pass": true,
-    "evidence": "رموز تصميم 70 ومتغيرات غير معرفة 0، ووسائط داكن 13 مع رموز فاتح/داكن معًا، وطبقات بيانات 75 وأجنحة اختبار 79"
+    "evidence": "رموز تصميم 70 ومتغيرات غير معرفة 0، ووسائط داكن 13 مع رموز فاتح/داكن معًا، وطبقات بيانات 75 وأجنحة اختبار 81"
    },
    {
     "id": "states",
@@ -148,8 +148,8 @@
    "contrastFailures": 0,
    "minContrast": 5.36,
    "designTokens": 70,
-   "suites": 79,
-   "runnerJobs": 81
+   "suites": 81,
+   "runnerJobs": 83
   },
   "reachability": {
    "views": 65,
@@ -224,8 +224,8 @@
    "dataLayers": 75
   },
   "local": {
-   "indexBytes": 1837726,
-   "indexSha256": "4b6d41132509eaf1b717563266aeed9e0e442801a1dc4e852ada05a8d3779d16"
+   "indexBytes": 1853784,
+   "indexSha256": "aa49aea1e8dac55f1aa4137c4fba84405b3e3a400f9315e152cd179de11545e5"
   },
   "limits": [
    "لا متصفح رسومي ولا قارئ شاشة في الصندوق؛ الدليل بنيوي من الكود وحساب تباين، والفحص الفعلي على هاتف المستخدم بعد تحققه والنشر",

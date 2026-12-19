@@ -3,7 +3,7 @@
   "phase": 35,
   "name": "AI GROUNDED ASSISTANT",
   "schemaVersion": 1,
-  "builtAt": "2026-12-17T07:31:43.540Z",
+  "builtAt": "2026-12-18T23:53:07.691Z",
   "declaration": "مساعد مؤسس على بيانات أرومة باسترجاع قالبي غير توليدي — لا نموذج ذكاء اصطناعي ولا مفتاح ولا خادم؛ كل ادعاء بمصدر ودليل وثقة منهجية وتصنيف، والاستدلال التوليدي صفر، والغياب «لا توجد بيانات موثقة كافية.» لا دليل مسجل صريح.",
   "method": "تحليل سؤال حتمي بقواعد معلنة (قصد ومرجع جذر/كلمة/وزن/آية) ثم قوالب تنقل حقولًا مسجلة فقط؛ لا إعادة صياغة حرة ولا معرفة خارج الطبقات.",
   "classifications": [
@@ -185,7 +185,7 @@
     "particleOverrideDistinct": 0,
     "particleOverrideTokens": 0
    },
-   "coveragePct": 98.53,
+   "coveragePct": 98.54,
    "generativeInference": 0,
    "externalModel": 0
   },
@@ -211,7 +211,7 @@
    },
    {
     "path": "data/patterns.json",
-    "sha256": "70de8b7f9cb441f916c321092db815dd3996b7b7531f0ae1a1be4c3e577a151a"
+    "sha256": "345827d5ecf414cb7777d4fd6d5bbfd2b96394e56a8fa5caa3ea7334a9ea4a88"
    },
    {
     "path": "data/quran.json",
@@ -223,11 +223,11 @@
    },
    {
     "path": "data/advanced-search/index.json",
-    "sha256": "ef0e197c5c94d069b18b17bbd01c3bee32265bf68fc7afd3fa2efb7a57504056"
+    "sha256": "1186ac1dc99517a330a844a1876d68a8d844c92f9fcb0a2fd57252de4d836a17"
    },
    {
     "path": "data/analyzer-coverage.json",
-    "sha256": "984e35f8cb3af1eca11ad8d34d7998c57b80645433c3c5ab79dc03fc55f911e9"
+    "sha256": "568f17330fd3aafeaca2fdcac991663da4e412d5ecc9ac10740b0add537571ab"
    }
   ]
  }
