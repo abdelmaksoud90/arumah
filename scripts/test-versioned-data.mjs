@@ -13,13 +13,13 @@ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 check('meta',meta.phase===42&&meta.schemaVersion===1&&
  meta.datasetVersion==='arumah-data-phase42-2026-12-14');
 check('summary',meta.summary.layers===44&&meta.summary.files===1119&&
- meta.summary.bytes===312877158&&meta.summary.schemaVersioned===32&&
+ meta.summary.bytes===312876968&&meta.summary.schemaVersioned===32&&
  meta.summary.legacyUnversioned===12&&meta.summary.changelogEntries===24&&
  meta.summary.missingGateRecords===18);
 check('inventory',meta.inventory.roots===9302&&meta.inventory.records===30215&&
  meta.inventory.verses===6236&&meta.inventory.quranMismatch===0&&
  meta.inventory.ktbVerses===279&&meta.inventory.elmVerses===728&&
- meta.inventory.coveragePct===98.53&&meta.inventory.meanings===9290&&
+ meta.inventory.coveragePct===98.54&&meta.inventory.meanings===9290&&
  meta.inventory.senses===9380&&meta.inventory.evidence===85181&&
  meta.inventory.patterns===41);
 check('gold',meta.inventory.gold.correct===14529&&
@@ -52,7 +52,7 @@ for(const l of meta.layers){
  if(bytes!==l.bytes||sha(Buffer.from(canonical,'utf8'))!==l.contentHash)
   layerMismatches++;}
 check('all 1119 file hashes recomputed',filesSeen===1119&&fileMismatches===0);
-check('all 44 layer hashes recomputed',layerMismatches===0&&bytesSeen===312877158);
+check('all 44 layer hashes recomputed',layerMismatches===0&&bytesSeen===312876968);
 check('no duplicate file paths',seenPaths.size===1119);
 const datasetHash=sha(Buffer.from(meta.layers.map(l=>
  l.id+'\0'+l.bytes+'\0'+l.contentHash).join('\n'),'utf8'));
@@ -117,7 +117,7 @@ check('ui lazy',['versionedDataView','versionedDataBtn','البيانات الم
  'versionedExportBtn','versionedChangeExportBtn'].every(m=>html.includes(m))&&
  html.split("fetch('data/versioned-data/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v91 lazy',sw.includes('arumah-static-v149')&&!sw.includes('data/versioned-data'));}
+ check(f+' v91 lazy',sw.includes('arumah-static-v154')&&!sw.includes('data/versioned-data'));}
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  raw=read('data/raw/quran-text-simple.json').quran,
  wordIndex=read('data/word-index.json'),meanings=loadMeaningsData().meanings;

@@ -21,7 +21,7 @@ const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9302||records!==30215||
  Object.keys(quran.verses).length!==6236||mismatch||
  quran.byRoot['ك-ت-ب'].length!==279||quran.byRoot['ع-ل-م'].length!==728||
- coverage.analyzedDistinctPct!==98.53||
+ coverage.analyzedDistinctPct!==98.54||
  coverage.goldCorrectDistinct!==14529||
  coverage.goldCoveredDistinct!==14544||coverage.wrongDistinct!==12||
  coverage.goldParticleOverrideDistinct!==0)throw new Error('baseline differs');
@@ -64,7 +64,7 @@ const markers={
  safeArea:count(css,/safe-area-inset/g)>0,
  container860:css.includes('max-width: 860px'),
  swV122:['sw.js','assets/sw.js'].every(f=>
-  raw(f).toString('utf8').includes('arumah-static-v149')),
+  raw(f).toString('utf8').includes('arumah-static-v154')),
  registryLazyFetch:(html.match(/data\/final-ux/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-ux'),
  textContentOnly:!html.includes('finalUxResultEl.innerHTML')&&

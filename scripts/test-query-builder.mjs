@@ -151,7 +151,7 @@ check('root types sum', qb.inventory.rootTypes['3'] + qb.inventory.rootTypes['4'
   qb.inventory.rootTypes['5'] + qb.inventory.rootless === 30215);
 check('gold/coverage', qb.inventory.gold.correctDistinct === 14529 &&
   qb.inventory.gold.coveredDistinct === 14544 && qb.inventory.gold.wrongDistinct === 12 &&
-  qb.inventory.coveragePct === 98.53);
+  qb.inventory.coveragePct === 98.54);
 check('20 declared queries', qb.querySet.length === 20);
 for (const q of qb.querySet) {
   const hits = run(q.tree);
@@ -197,7 +197,7 @@ for (const marker of ['queryBuilderView', 'queryBuilderBtn', 'function openQuery
 check('lazy: one query-builder fetch site', html.split("fetch('data/query-builder/index.json')").length === 2);
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = fs.readFileSync(path.join(root, swFile), 'utf8');
-  check(swFile + ' v79, no precache', sw.includes('arumah-static-v149') &&
+  check(swFile + ' v79, no precache', sw.includes('arumah-static-v154') &&
     !sw.includes('data/query-builder'));
 }
 console.log(`test-query-builder: ${passed}/${passed + failed}`);

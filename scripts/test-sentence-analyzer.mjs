@@ -35,14 +35,14 @@ for (const marker of ['sentAnView', 'sentAnBtn', 'function openSentAn', 'functio
 }
 check('SW v77 both, sentence-analyzer not precached', ['sw.js', 'assets/sw.js'].every((f) => {
   const sw = fs.readFileSync(path.join(root, f), 'utf8');
-  return sw.includes('arumah-static-v149') && !sw.includes('data/sentence-analyzer');
+  return sw.includes('arumah-static-v154') && !sw.includes('data/sentence-analyzer');
 }));
 check('samples resolve to verse text', meta.samples.length === 3 &&
   meta.samples.every((s) => quran.verses[s.ref] === s.text && s.tokens.length > 0));
 check('gold recorded', meta.accuracy.gold.correctDistinct === 14529 &&
   meta.accuracy.gold.coveredDistinct === 14544 &&
   meta.accuracy.gold.wrongDistinct === 12 && meta.accuracy.gold.wrongTokens === 27 &&
-  meta.accuracy.gold.particleOverrideDistinct === 0 && meta.accuracy.coveragePct === 98.53);
+  meta.accuracy.gold.particleOverrideDistinct === 0 && meta.accuracy.coveragePct === 98.54);
 
 /* إعادة حساب مستقلة */
 const m = html.match(/\/\* ANALYZER-START \*\/([\s\S]*?)\/\* ANALYZER-END \*\//);

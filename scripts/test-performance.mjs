@@ -19,7 +19,7 @@ check('held v80/v108',meta.publishState.liveVersion==='published-current'&&
 check('inventory',meta.inventory.roots===9302&&meta.inventory.records===30215&&
  meta.inventory.verses===6236&&meta.inventory.quranMismatch===0&&
  meta.inventory.ktbVerses===279&&meta.inventory.elmVerses===728&&
- meta.inventory.coveragePct===98.53&&meta.inventory.meanings===9290&&
+ meta.inventory.coveragePct===98.54&&meta.inventory.meanings===9290&&
  meta.inventory.senses===9380&&meta.inventory.evidence===85181&&
  meta.inventory.patterns===41&&meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
@@ -78,7 +78,7 @@ check('navigation preload both sw',['sw.js','assets/sw.js'].every(f=>{
  const s=raw(f).toString('utf8');
  return s.includes('navigationPreload.enable()')&&
   s.includes('event.preloadResponse')&&
-  s.includes('arumah-static-v149');}));
+  s.includes('arumah-static-v154');}));
 check('registry lazy',!html.includes('data/performance')&&
  !sw.includes('data/performance'));
 check('summary exact',meta.summary.surfaces===8&&meta.summary.budgets===10&&

@@ -51,7 +51,7 @@ const steps=[
    lexical.lemmas===4284&&lexical.forms===16629&&ktb.forms.length>0,
    lexical.lemmas+' لمّة و'+lexical.forms+' صيغة، ولجذر كتب '+ktb.forms.length+' صيغ مسجلة'),
  S(5,'analyze','تحليل كلمة',
-   html.includes('id="analyzerView"')&&coverage.analyzedDistinctPct===98.53&&
+   html.includes('id="analyzerView"')&&coverage.analyzedDistinctPct===98.54&&
    coverage.goldCorrectDistinct===14529,
    'عرض المحلل، تغطية '+coverage.analyzedDistinctPct+'% وgold '+
    coverage.goldCorrectDistinct+'/'+coverage.goldCoveredDistinct),

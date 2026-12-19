@@ -17,7 +17,7 @@ check('held',meta.publishState.liveVersion==='published-current'&&
 check('inventory',meta.inventory.roots===9302&&
  meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.ktb===279&&meta.inventory.alm===728&&
- meta.inventory.coveragePct===98.53&&meta.inventory.goldCorrect===14529&&
+ meta.inventory.coveragePct===98.54&&meta.inventory.goldCorrect===14529&&
  meta.inventory.goldCovered===14544&&meta.inventory.wrong===12&&
  meta.inventory.override===0);
 check('local index measured',meta.local.indexBytes===Buffer.byteLength(html)&&
@@ -46,7 +46,7 @@ check('documents recomputed',docsOk&&meta.summary.bytes===bytes&&
  meta.summary.lines===lines&&meta.summary.brokenLinks===broken&&
  broken===0);
 check('readme facts',raw('README.md').includes('9,281')&&
- raw('README.md').includes('98.53%')&&
+ raw('README.md').includes('98.54%')&&
  raw('docs/API.md').includes('GET')&&
  raw('docs/TESTING.md').includes('run-all-tests'));
 const quran=read('data/quran.json'),wordIndex=read('data/word-index.json'),
@@ -63,7 +63,7 @@ check('controls',wordIndex['كتاب']==='ك-ت-ب'&&
 check('gold recomputed',coverage.goldCorrectDistinct===14529&&
  coverage.goldCoveredDistinct===14544&&coverage.wrongDistinct===12&&
  coverage.goldParticleOverrideDistinct===0&&
- coverage.analyzedDistinctPct===98.53);
+ coverage.analyzedDistinctPct===98.54);
 const layers=fs.readdirSync(path.join(root,'data'),{withFileTypes:true})
  .filter(d=>d.isDirectory()&&d.name!=='raw').map(d=>d.name).sort();
 check('layers recomputed',meta.reachability.dataLayers===layers.length&&
@@ -81,7 +81,7 @@ check('reachability',meta.reachability.views===viewIds.length&&
 const scriptFiles=fs.readdirSync(path.join(root,'scripts')).sort();
 const suites=scriptFiles.filter(f=>/^test-.*\.mjs$/.test(f));
 check('suites counted',meta.summary.suites===suites.length&&
- suites.length===79&&meta.summary.runnerJobs===suites.length+2&&
+ suites.length===81&&meta.summary.runnerJobs===suites.length+2&&
  suites.includes('test-documentation.mjs'));
 check('ui lazy',html.includes('id="documentationView"')&&
  html.includes("fetch('data/documentation/index.json')")&&
@@ -89,7 +89,7 @@ check('ui lazy',html.includes('id="documentationView"')&&
  html.includes('documentationView.hidden = view !== documentationView'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v149')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v154')&&
   !/PRECACHE_URLS[\s\S]*?data\/documentation/.test(sw));}
 check('limits declared',meta.limits.length===4&&
  meta.declaration.includes('المصحف حرفي'));

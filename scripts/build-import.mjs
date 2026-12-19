@@ -17,7 +17,7 @@ if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  ktb!==279||elm!==728||missing.inventory.records!==30215||
  missing.inventory.gold.correct!==14529||missing.inventory.gold.covered!==14544||
  missing.inventory.gold.wrong!==12||missing.inventory.gold.wrongTokens!==27||
- missing.inventory.coveragePct!==98.53||meanings.length!==9280)
+ missing.inventory.coveragePct!==98.54||meanings.length!==9280)
  throw new Error('baseline differs');
 const formats=[
  {id:'json',label:'JSON',support:'مصفوفة سجلات أو {records:[...]}',
@@ -120,7 +120,7 @@ const meta={phase:45,name:'IMPORT ENGINE',schemaVersion:1,
   note:'محلي فقط بلا نشر حتى تحقق المستخدم صباحًا'},
  summary,formats,schemas,aliases,cases,
  inventory:{roots:9302,records:30215,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9290,senses:9380,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.54,meanings:9290,senses:9380,
   evidence:85181,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  limitations:['التجهيز محلي في متصفح الجهاز بسقف 500 سجل؛ مسح بيانات المتصفح يمحوه، والتصدير هو الحفظ.',

@@ -127,9 +127,9 @@ check('sentence hints are labelled non-definitive',
 check('gold and coverage did not regress',
   coverage.summary.goldCorrectDistinct === 14529 &&
   coverage.summary.goldCoveredDistinct === 14544 &&
-  coverage.summary.analyzedDistinctPct === 98.53 &&
+  coverage.summary.analyzedDistinctPct === 98.54 &&
   grammar.meta.totals.goldCorrectDistinct === 14529 &&
-  grammar.meta.totals.analyzerCoveragePct === 98.53);
+  grammar.meta.totals.analyzerCoveragePct === 98.54);
 check('Qur’an controls unchanged',
   rawQuran.quran.length === 6236 &&
   roots.find((r) => r.letters.join('-') === 'ك-ت-ب')?.quranCount === 319);

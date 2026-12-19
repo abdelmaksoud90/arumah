@@ -16,7 +16,7 @@ check('held',meta.publishState.liveVersion==='published-current'&&
 check('inventory',meta.inventory.roots===9302&&
  meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktb===279&&
- meta.inventory.alm===728&&meta.inventory.coveragePct===98.53&&
+ meta.inventory.alm===728&&meta.inventory.coveragePct===98.54&&
  meta.inventory.goldCorrect===14529&&meta.inventory.goldCovered===14544&&
  meta.inventory.wrong===12&&meta.inventory.override===0);
 const files=fs.readdirSync(path.join(root,'scripts'))
@@ -54,7 +54,7 @@ check('ui lazy',html.includes('id="automatedTestingView"')&&
  html.includes('id="automatedTestingBtn"'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v149')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v154')&&
   !/PRECACHE_URLS[\s\S]*?data\/automated-testing/.test(sw));}
 const quran=read('data/quran.json'),rawQ=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(rawQ.map(x=>[x.chapter+':'+x.verse,x.text]));

@@ -17,7 +17,7 @@ check('held v80/v130',meta.publishState.liveVersion==='published-current'&&
 check('inventory',meta.inventory.roots===9302&&
  meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktb===279&&
- meta.inventory.alm===728&&meta.inventory.coveragePct===98.53&&
+ meta.inventory.alm===728&&meta.inventory.coveragePct===98.54&&
  meta.inventory.goldCorrect===14529&&meta.inventory.goldCovered===14544&&
  meta.inventory.wrong===12&&meta.inventory.override===0);
 check('rows 8/8 fixes 0',meta.rows.length===8&&
@@ -70,20 +70,20 @@ check('view wiring',html.includes(
  html.includes('!finalCompletenessView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v128 no precache',sw.includes('arumah-static-v149')&&
+ check(f+' v128 no precache',sw.includes('arumah-static-v154')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-completeness/.test(sw));}
 check('markers all',Object.values(meta.markers).every(Boolean));
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 const viewIds=[...html.matchAll(/<section[^>]*\bid="(\w+View)"/g)].map(m=>m[1]);
 const suites=fs.readdirSync(path.join(root,'scripts'))
  .filter(f=>/^test-.*\.mjs$/.test(f));
-check('nav59 views65 ids809 suites79',
+check('nav59 views65 ids809 suites80',
  meta.summary.navButtons===59&&meta.summary.views===65&&
  meta.summary.ids===809&&ids.length===809&&
  new Set(ids).size===809&&viewIds.length===65&&
  JSON.stringify(meta.summary.groupCounts)==='[2,10,6,4,7,30]'&&
- suites.length===79&&meta.summary.suites===79&&
- meta.summary.runnerJobs===81);
+ suites.length===81&&meta.summary.suites===81&&
+ meta.summary.runnerJobs===83);
 check('layers 75',meta.summary.dataLayers===75&&
  fs.readdirSync(path.join(root,'data'),{withFileTypes:true})
   .filter(d=>d.isDirectory()&&d.name!=='raw').length===75);

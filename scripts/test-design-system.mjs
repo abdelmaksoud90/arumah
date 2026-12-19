@@ -110,13 +110,13 @@ check('element rules present',meta.elementRules.button>0&&
 check('registry not fetched',!html.includes('data/design-system'));
 check('sw v100 lazy',['sw.js','assets/sw.js'].every(f=>{
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- return sw.includes('arumah-static-v149')&&!sw.includes('data/design-system');}));
+ return sw.includes('arumah-static-v154')&&!sw.includes('data/design-system');}));
 check('dark rtl viewport',html.includes('<html lang="ar" dir="rtl">')&&
  /<meta name="viewport" content="width=device-width/.test(html));
 check('inventory baseline',meta.inventory.roots===9302&&
  meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktbVerses===279&&
- meta.inventory.elmVerses===728&&meta.inventory.coveragePct===98.53&&
+ meta.inventory.elmVerses===728&&meta.inventory.coveragePct===98.54&&
  meta.inventory.meanings===9290&&meta.inventory.senses===9380&&
  meta.inventory.evidence===85181&&meta.inventory.patterns===41);
 check('gold unchanged',meta.inventory.gold.correct===14529&&

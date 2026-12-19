@@ -23,7 +23,7 @@ const hyph=r=>r.letters.join('-'),R=new Set(roots.map(hyph));
 const ktb=(quran.byRoot['ك-ت-ب']||[]).length,elm=(quran.byRoot['ع-ل-م']||[]).length;
 if(roots.length!==9302||Object.keys(quran.verses).length!==6236||quranMismatch||ktb!==279||elm!==728||
  inv.records!==30215||gold.correctDistinct!==14529||gold.coveredDistinct!==14544||
- gold.wrongDistinct!==12||gold.wrongTokens!==27||inv.coveragePct!==98.53||
+ gold.wrongDistinct!==12||gold.wrongTokens!==27||inv.coveragePct!==98.54||
  meanings.length!==9280||patterns.patterns.length!==41||evidence.records!==85181||
  semantic.senses!==9380||completeness.averageScore!==47.77)
  throw new Error('baseline differs');

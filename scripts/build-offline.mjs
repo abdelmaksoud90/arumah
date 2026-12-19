@@ -23,7 +23,7 @@ const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
  (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30215||
- coverage.analyzedDistinctPct!==98.53||
+ coverage.analyzedDistinctPct!==98.54||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
  throw new Error('baseline differs');
 /* جرد precache من نص sw.js نفسه */
@@ -138,8 +138,8 @@ const meta={
   fallbackRegistration:html.includes("register('assets/sw.js')")},
  offlinePage:{file:'assets/offline.html',bytes:size('assets/offline.html'),
   honestClaim:!offlineHtml.includes('سيعمل التطبيق كاملًا')},
- markers:{swV108:sw.includes('arumah-static-v149')&&
-   swA.includes('arumah-static-v149'),
+ markers:{swV108:sw.includes('arumah-static-v154')&&
+   swA.includes('arumah-static-v154'),
   offlineView:html.includes('id="offlineView"'),
   offlineLazy:html.includes("fetch('data/offline/index.json')"),
   precacheOfflineIndex:block.includes('data/offline/index.json'),

@@ -24,7 +24,7 @@ const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9302||records!==30215||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
  (quran.byRoot['ع-ل-م']||[]).length!==728||
- coverage.analyzedDistinctPct!==98.53||
+ coverage.analyzedDistinctPct!==98.54||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544||
  coverage.wrongDistinct!==12||coverage.goldParticleOverrideDistinct!==0)
  throw new Error('baseline differs');
@@ -87,7 +87,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV128:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v149')),
+  raw(f).includes('arumah-static-v154')),
  registryLazyFetch:(html.match(/data\/final-completeness/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-completeness'),
  textContentOnly:!html.includes('finalCompletenessResultEl.innerHTML')&&
@@ -115,7 +115,7 @@ const rows=[
   coverage.goldCorrectDistinct===14529&&
    coverage.goldCoveredDistinct===14544&&coverage.wrongDistinct===12&&
    coverage.goldParticleOverrideDistinct===0&&
-   coverage.analyzedDistinctPct===98.53,
+   coverage.analyzedDistinctPct===98.54,
   'gold '+coverage.goldCorrectDistinct+'/'+coverage.goldCoveredDistinct+
   ' وخاطئ '+coverage.wrongDistinct+'/27 وتجاوز '+
   coverage.goldParticleOverrideDistinct+'/0 والتغطية '+

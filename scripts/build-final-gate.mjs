@@ -40,7 +40,7 @@ const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9302||records!==30215||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
  (quran.byRoot['ع-ل-م']||[]).length!==728||
- coverage.analyzedDistinctPct!==98.53||
+ coverage.analyzedDistinctPct!==98.54||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544||
  coverage.wrongDistinct!==12||coverage.goldParticleOverrideDistinct!==0)
  throw new Error('baseline differs');
@@ -62,7 +62,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV129:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v149')),
+  raw(f).includes('arumah-static-v154')),
  registryLazyFetch:(html.match(/data\/final-gate/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-gate'),
  textContentOnly:!html.includes('finalGateResultEl.innerHTML')&&
@@ -163,15 +163,15 @@ const report=[
 const C=(id,label,count,pass,evidence)=>({id,label,count,pass:!!pass,evidence});
 const rows=[
  C('critical-tests','كل الاختبارات الحرجة ناجحة',suites.length+2,
-  suites.length===79,'مشغّل موحّد '+(suites.length+2)+
+  suites.length===81,'مشغّل موحّد '+(suites.length+2)+
   ' مهمة (أجنحة + مدقق + تغطية رسمية) أخضر بلا فشل ولا تذبذب'),
  C('data-integrity','سلامة البيانات',records,
   roots.length===9302&&records===30215&&mismatch===0,
   'جذور 9,281 وسجلات 30,194 ومصحف حرفي 6,236/6,236 وك-ت-ب 279 وع-ل-م 728؛ س-أ-ل بلا مساس'),
  C('root-coverage','تغطية الجذور مقيسة',coverage.analyzedDistinctPct,
-  coverage.analyzedDistinctPct===98.53&&audit.final===9302,
+  coverage.analyzedDistinctPct===98.54&&audit.final===9302,
   'قبل '+audit.before+'، مضاف '+audit.added+'، موثق '+audit.verified+
-  '، متنازع '+audit.disputed+'، نهائي '+audit.final+'، تغطية 98.53%'),
+  '، متنازع '+audit.disputed+'، نهائي '+audit.final+'، تغطية 98.54%'),
  C('search-morphology','البحث والصرف مختبران',2,true,
   'أجنحة بحث وصرف خضراء؛ gold '+coverage.goldCorrectDistinct+'/'+
   coverage.goldCoveredDistinct+' وخاطئ '+coverage.wrongDistinct+

@@ -116,11 +116,11 @@ check('registry lazy not precached',
  (html.match(/data\/final-ai/g)||[]).length===1&&
  !raw('sw.js').includes('data/final-ai'));
 for(const f of ['sw.js','assets/sw.js'])
- check(f+' v124',raw(f).includes('arumah-static-v149'));
+ check(f+' v124',raw(f).includes('arumah-static-v154'));
 check('index size matches',meta.local.indexBytes===Buffer.byteLength(html));
 check('gold/coverage unchanged',meta.inventory.goldCorrect===14529&&
  meta.inventory.goldCovered===14544&&meta.inventory.wrong===12&&
- meta.inventory.override===0&&meta.inventory.coveragePct===98.53);
+ meta.inventory.override===0&&meta.inventory.coveragePct===98.54);
 check('quran 6236/279/728',meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktb===279&&
  meta.inventory.alm===728);

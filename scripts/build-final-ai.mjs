@@ -25,7 +25,7 @@ let mismatch=0;for(const[r,t]of Object.entries(quran.verses))
 const records=30215;
 if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  quran.byRoot['ك-ت-ب'].length!==279||quran.byRoot['ع-ل-م'].length!==728||
- coverage.analyzedDistinctPct!==98.53||coverage.goldCorrectDistinct!==14529||
+ coverage.analyzedDistinctPct!==98.54||coverage.goldCorrectDistinct!==14529||
  coverage.goldCoveredDistinct!==14544||coverage.wrongDistinct!==12||
  coverage.goldParticleOverrideDistinct!==0)throw new Error('baseline differs');
 const a=html.indexOf('/* ASSISTANT-CORE-START */'),
@@ -123,7 +123,7 @@ const markers={
   html.includes('المقدمة المدعاة عن تكرار جذر'),
  wordRootIntent:html.includes("if (/(جذر كلمة|جذر الكلمة|ما جذر)/.test(nq)) {"),
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
- swV124:['sw.js','assets/sw.js'].every(f=>raw(f).includes('arumah-static-v149')),
+ swV124:['sw.js','assets/sw.js'].every(f=>raw(f).includes('arumah-static-v154')),
  registryLazyFetch:(html.match(/data\/final-ai/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-ai'),
  textContentOnly:!html.includes('finalAiResultEl.innerHTML')&&

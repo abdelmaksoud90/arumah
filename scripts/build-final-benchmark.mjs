@@ -32,7 +32,7 @@ const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
  (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30215||
- coverage.analyzedDistinctPct!==98.53||
+ coverage.analyzedDistinctPct!==98.54||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544||
  coverage.wrongDistinct!==12||coverage.goldParticleOverrideDistinct!==0)
  throw new Error('baseline differs');
@@ -194,7 +194,7 @@ const meanings=loadMeaningsData().meanings;
 const sal=meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
- swV125:['sw.js','assets/sw.js'].every(f=>raw(f).includes('arumah-static-v149')),
+ swV125:['sw.js','assets/sw.js'].every(f=>raw(f).includes('arumah-static-v154')),
  registryLazyFetch:(html.match(/data\/final-benchmark/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-benchmark'),
  textContentOnly:!html.includes('finalBenchmarkResultEl.innerHTML')&&
@@ -226,7 +226,7 @@ const rows=[
  C('gold','gold والتغطية بلا تراجع',coverage.goldCorrectDistinct,
   coverage.goldCorrectDistinct===14529&&coverage.goldCoveredDistinct===14544&&
    coverage.wrongDistinct===12&&coverage.goldParticleOverrideDistinct===0&&
-   coverage.analyzedDistinctPct===98.53,
+   coverage.analyzedDistinctPct===98.54,
   'gold '+coverage.goldCorrectDistinct+'/'+coverage.goldCoveredDistinct+' وخاطئ '+coverage.wrongDistinct+'/27 وتجاوز '+coverage.goldParticleOverrideDistinct+'/0 والتغطية '+coverage.analyzedDistinctPct+'%'),
  C('quran-controls','المصحف حرفي والضوابط',6236,
   mismatch===0&&wordIndex['كتاب']==='ك-ت-ب'&&wordIndex['يبكون']==='ب-ك-و'&&

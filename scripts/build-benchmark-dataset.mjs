@@ -19,7 +19,7 @@ const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
  (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30215||
- coverage.analyzedDistinctPct!==98.53||
+ coverage.analyzedDistinctPct!==98.54||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
  throw new Error('baseline differs');
 const rootLetters=new Map(roots.map(r=>[r.letters.join('-'),r.letters]));
@@ -137,7 +137,7 @@ const meta={phase:61,name:'Benchmark Dataset',schemaVersion:1,
   githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127',syncEntries:217,
   note:'محلي فقط بلا نشر حتى تحقق المستخدم صباحًا'},
  inventory:{roots:roots.length,records,verses:6236,quranMismatch:mismatch,
-  ktb:279,alm:728,coveragePct:98.53,goldCorrect:14529,
+  ktb:279,alm:728,coveragePct:98.54,goldCorrect:14529,
   goldCovered:14544,wrong:12,override:0},
  summary:{categories:cats.length,items:items.length,
   uniqueInputs:new Set(items.map(i=>i.input)).size,

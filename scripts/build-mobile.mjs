@@ -26,7 +26,7 @@ if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30215||
  lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==9380||
  evidence.records!==85181||patterns.canonicalPatterns!==41||
- coverage.analyzedDistinctPct!==98.53||
+ coverage.analyzedDistinctPct!==98.54||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
  throw new Error('baseline differs');
 const css=(html.match(/<style[^>]*>([\s\S]*?)<\/style>/)||[])[1];
@@ -177,7 +177,7 @@ const meta={phase:53,name:'Mobile',schemaVersion:1,
   'text-size-adjust:100% ضد تضخيم نص iOS الأفقي وإلغاء وميض اللمس الرمادي',
   'مربعات اختيار 20px وغلاف جداول max-width:100%'],
  inventory:{roots:9302,records:30215,verses:6236,quranMismatch:mismatch,
-  ktbVerses:279,elmVerses:728,coveragePct:98.53,meanings:9290,senses:9380,
+  ktbVerses:279,elmVerses:728,coveragePct:98.54,meanings:9290,senses:9380,
   evidence:85181,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  sourceHashes:{roots:sha('data/roots.json'),quran:sha('data/quran.json'),

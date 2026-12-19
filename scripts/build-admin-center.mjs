@@ -23,7 +23,7 @@ if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  ktb!==279||elm!==728||missing.inventory.records!==30215||
  missing.inventory.gold.correct!==14529||missing.inventory.gold.covered!==14544||
  missing.inventory.gold.wrong!==12||missing.inventory.gold.wrongTokens!==27||
- missing.inventory.coveragePct!==98.53)throw new Error('baseline differs');
+ missing.inventory.coveragePct!==98.54)throw new Error('baseline differs');
 const num=(o,...ks)=>{for(const k of ks)if(typeof o?.[k]==='number')return o[k];return null;};
 const sections=[
  {id:'roots',label:'الجذور',status:'recorded',count:roots.length,
@@ -88,7 +88,7 @@ const sections=[
   detail:'ملفات خام محفوظة لا تُنشر؛ نسخ بوابات محلية في مجلد البوابات؛ الرجوع يدوي موثق',
   source:'data/raw (جرد فقط) + phase backups'},
  {id:'health',label:'الصحة',status:'recorded',count:quality.summary.criticalViolations,
-  detail:'مخالفات حرجة؛ تغطية محلل 98.53%؛ gold 14529/14544؛ الحي v80 والمحلي محتجَز',
+  detail:'مخالفات حرجة؛ تغطية محلل 98.54%؛ gold 14529/14544؛ الحي v80 والمحلي محتجَز',
   source:'data/data-quality + coverage'}];
 const summary={sections:sections.length,
  recorded:sections.filter(s=>s.status==='recorded').length,
@@ -114,7 +114,7 @@ const meta={phase:44,name:'ADMIN CENTER',schemaVersion:1,
   note:'محلي فقط بلا نشر حتى تحقق المستخدم صباحًا'},
  summary,sections,
  inventory:{roots:9302,records:30215,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9290,senses:9380,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.54,meanings:9290,senses:9380,
   evidence:85181,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  localSettings:{storageKey:'arumah-admin-settings-v1',

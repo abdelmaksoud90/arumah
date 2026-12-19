@@ -9,11 +9,11 @@ const meta=read('data/data-quality/index.json').meta,inv=meta.inventory,sum=meta
 check('meta',meta.phase===38&&meta.dimensions.length===6&&meta.layers.length===8&&meta.rules.length===35);
 check('inventory',inv.roots===9302&&inv.records===30215&&inv.verses===6236&&inv.meanings===9290&&inv.senses===9380&&inv.evidence===85181&&inv.patterns===41&&inv.completenessAverage===47.77&&inv.hadithRecords===0&&inv.poetryRecords===521&&inv.proseRecords===2143);
 check('quran controls',inv.quranMismatch===0&&inv.ktbVerses===279&&inv.elmVerses===728);
-check('gold/coverage',inv.gold.correctDistinct===14529&&inv.gold.coveredDistinct===14544&&inv.gold.wrongDistinct===12&&inv.gold.wrongTokens===27&&inv.coveragePct===98.53);
+check('gold/coverage',inv.gold.correctDistinct===14529&&inv.gold.coveredDistinct===14544&&inv.gold.wrongDistinct===12&&inv.gold.wrongTokens===27&&inv.coveragePct===98.54);
 check('summary',sum.rules===35&&sum.passing+sum.queued===35&&sum.criticalViolations===0&&sum.fixedInPhase===0&&meta.issues.length===sum.queued);
 for(const s of meta.sources)check('source hash '+s.path,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,s.path))).digest('hex')===s.sha256);
 check('ui lazy',['dataQualityView','dataQualityBtn','جودة البيانات',"fetch('data/data-quality/index.json')",'function dataQualityFilter','function openDataQuality'].every(m=>html.includes(m))&&html.split("fetch('data/data-quality/index.json')").length===2);
-for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');check(f+' v89 lazy',sw.includes('arumah-static-v149')&&!sw.includes('data/data-quality'));}
+for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');check(f+' v89 lazy',sw.includes('arumah-static-v154')&&!sw.includes('data/data-quality'));}
 /* independent recomputation */
 const roots=read('data/roots.json'),quran=read('data/quran.json'),
  raw=read('data/raw/quran-text-simple.json').quran,wordIndex=read('data/word-index.json'),

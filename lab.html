@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<title>مختبر أرومة — حلّل كلمة أو جملة عربية فورًا</title>
+<meta name="description" content="مختبر أرومة: حلّل أي كلمة أو جملة عربية فورًا بلا تسجيل — الجذر والوزن والتقطيع والمعنى الموثّق ومقتطفات المعاجم، من قاموس فيه ٩٬٣٠٢ جذرًا. المجهول يبقى مجهولًا، ولا يُرسل نصك إلى أي خادم." />
+<link rel="canonical" href="https://arumah.vercel.app/lab.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="أرومة" />
+<meta property="og:title" content="مختبر أرومة — تحليل جذور عربية مباشر" />
+<meta property="og:description" content="مختبر أرومة: حلّل أي كلمة أو جملة عربية فورًا بلا تسجيل — الجذر والوزن والتقطيع والمعنى الموثّق ومقتطفات المعاجم، من قاموس فيه ٩٬٣٠٢ جذرًا. المجهول يبقى مجهولًا، ولا يُرسل نصك إلى أي خادم." />
+<meta property="og:url" content="https://arumah.vercel.app/lab.html" />
+<meta property="og:image" content="https://arumah.vercel.app/assets/icon-512.png" />
+<meta property="og:locale" content="ar_EG" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+<link rel="stylesheet" href="assets/about.css" />
+<link rel="stylesheet" href="assets/stages.css" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"مختبر أرومة","url":"https://arumah.vercel.app/lab.html","applicationCategory":"EducationalApplication","inLanguage":["ar","en"],"isAccessibleForFree":true,"author":{"@type":"Person","name":"Eng. Ahmed AbdelMaksoud","alternateName":"مهندس أحمد عبد المقصود"}}</script>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="topbar"><a class="brand" href="./">أرومة</a>
+    <div class="actions"><button type="button" class="btn" id="langBtn">English</button>
+    <a class="btn solid" href="./" data-i18n="tryApp">افتح أرومة كاملة</a></div></div>
+  <p class="kicker" data-i18n="kicker">تجربة مباشرة، بلا تسجيل وبلا حساب</p>
+  <h1 data-i18n="title">مختبر أرومة</h1>
+  <p class="motif">ك ـ ت ـ ب</p>
+  <p class="lead" data-i18n="lead">الصق كلمة أو جملة عربية، فيستخرج المحلّل نفسه الذي يعمل داخل أرومة جذر كل كلمة ووزنها وتقطيعها، ثم يعرض المعنى الموثّق ومقتطفات المعاجم.</p>
+  <nav class="navlinks"><a href="about.html" data-i18n="about">تعريف بأرومة</a><a href="methodology.html" data-i18n="method">المنهجية والدقة</a><a href="tools.html" data-i18n="tools">الأدوات</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="panel">
+    <label for="labInput" data-i18n="input">الكلمة أو الجملة</label>
+    <textarea id="labInput" data-i18n-ph="ph" placeholder="مثال: مكتبتي فيها كتاب ومكتوب وكاتب" lang="ar" dir="rtl"></textarea>
+    <div class="row">
+      <button type="button" class="btn dark solid" id="labGo" data-i18n="analyze">حلّل الآن</button>
+      <button type="button" class="btn dark" id="labShare" data-i18n="share">انسخ رابط هذه التجربة</button>
+      <button type="button" class="btn dark" id="labClear" data-i18n="clear">امسح</button>
+    </div>
+    <p class="meta" data-i18n="examples">أمثلة جاهزة — اضغط أي مثال:</p>
+    <div class="chips">
+      <button type="button" class="chip" data-example="مكتبتي فيها كتاب ومكتوب وكاتب" title="أربع كلمات من جذر واحد">مكتبتي فيها كتاب ومكتوب وكاتب</button>
+      <button type="button" class="chip" data-example="استخرج الباحثون معاني الكلمات من المعاجم القديمة" title="جملة كاملة">استخرج الباحثون معاني الكلمات من المعاجم القديمة</button>
+      <button type="button" class="chip" data-example="يبكون" title="خلاف معروض بطرفيه">يبكون</button>
+      <button type="button" class="chip" data-example="منا منّا" title="الشدة لا تضلّل">منا منّا</button>
+      <button type="button" class="chip" data-example="سأل الطالب معلمه" title="همزة أصلية">سأل الطالب معلمه</button>
+      <button type="button" class="chip" data-example="كمبيوتر" title="المجهول يبقى مجهولًا">كمبيوتر</button>
+    </div>
+    <p class="status" id="labStatus" role="status"></p>
+  </div>
+  <div id="labOut" aria-live="polite"></div>
+  <section><h2 data-i18n="how">كيف يقرأ المحلّل؟</h2>
+    <p data-i18n="howText">يبدأ من فهرس كلمات مسجّل في البيانات، فإن لم يجد الكلمة جرّب قواعد صرفية معلنة على جذور مسجّلة فقط.</p>
+    <p class="note">كل مثال في هذه الصفحة شُغِّل على المحلّل نفسه وقت بناء الصفحة، ولا يدخل مثال لا ينتج ما تدّعيه تسميته. الرابط المشترك يحمل النص في عنوانه فقط، فلا يحتاج خادمًا ولا حسابًا.</p>
+  </section>
+</main>
+<footer>
+  <p>Designed &amp; Developed by</p>
+  <p class="name">مهندس أحمد عبد المقصود</p>
+  <p>Eng. Ahmed AbdelMaksoud — Developer and Designer · صانع البرنامج كاملًا</p>
+  <p><a href="tel:+201202224118">01202224118</a></p>
+</footer>
+<script src="assets/analyzer-core.js"></script>
+<script src="assets/public-core.js"></script>
+<script src="assets/lab.js"></script>
+</body>
+</html>

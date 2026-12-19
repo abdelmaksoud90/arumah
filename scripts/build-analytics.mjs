@@ -26,7 +26,7 @@ const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  ktb!==279||elm!==728||records!==30215||lexical.lemmas!==4284||
  lexical.forms!==16629||semantic.senses!==9380||evidence.records!==85181||
- patterns.canonicalPatterns!==41||coverage.analyzedDistinctPct!==98.53||
+ patterns.canonicalPatterns!==41||coverage.analyzedDistinctPct!==98.54||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
  throw new Error('baseline differs');
 /* أشهر الجذور: quranCount المسجل، تعادل أبجدي بالعرض */
@@ -89,7 +89,7 @@ const meta={phase:49,name:'ANALYTICS',schemaVersion:1,
   eventTypes:['search','root','word','zero'],eventCap:500,
   dedupeMs:2000,clearable:true,exportable:true,sentAnywhere:false},
  inventory:{roots:9302,records:30215,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9290,senses:9380,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.54,meanings:9290,senses:9380,
   evidence:85181,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  sourceHashes:{roots:sha('data/roots.json'),quran:sha('data/quran.json'),

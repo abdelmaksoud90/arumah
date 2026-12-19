@@ -18,7 +18,7 @@ check('held v80/v103',meta.publishState.liveVersion==='published-current'&&
 check('inventory',meta.inventory.roots===9302&&meta.inventory.records===30215&&
  meta.inventory.verses===6236&&meta.inventory.quranMismatch===0&&
  meta.inventory.ktbVerses===279&&meta.inventory.elmVerses===728&&
- meta.inventory.coveragePct===98.53&&meta.inventory.gold.correct===14529&&
+ meta.inventory.coveragePct===98.54&&meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
  meta.inventory.gold.wrongTokens===27&&meta.inventory.gold.override===0);
 check('lang dir title',html.includes('<html lang="ar" dir="rtl">')&&
@@ -128,7 +128,7 @@ check('registry not fetched',!html.includes('data/accessibility'));
 const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
 const swA=fs.readFileSync(path.join(root,'assets/sw.js'),'utf8');
 check('sw v103 lazy',[sw,swA].every(s=>
- s.includes('arumah-static-v149')&&!s.includes('data/accessibility')));
+ s.includes('arumah-static-v154')&&!s.includes('data/accessibility')));
 check('homepage bytes',meta.summary.homepageBytes+0===Buffer.byteLength(html) /* Phase 55 preload delta */);
 const quran=read('data/quran.json'),raw=read('data/raw/quran-text-simple.json').quran;
 const rawMap=new Map(raw.map(x=>[x.chapter+':'+x.verse,x.text]));

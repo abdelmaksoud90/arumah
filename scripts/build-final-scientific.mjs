@@ -32,7 +32,7 @@ const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9302||records!==30215||
  Object.keys(quran.verses).length!==6236||mismatch||
  quran.byRoot['ك-ت-ب'].length!==279||quran.byRoot['ع-ل-م'].length!==728||
- coverage.analyzedDistinctPct!==98.53||
+ coverage.analyzedDistinctPct!==98.54||
  coverage.goldCorrectDistinct!==14529||
  coverage.goldCoveredDistinct!==14544||coverage.wrongDistinct!==12||
  coverage.goldParticleOverrideDistinct!==0)throw new Error('baseline differs');
@@ -71,7 +71,7 @@ const markers={
  draftLabel:html.includes('مسودة — لم تُراجَع'),
  unsupportedLabel:html.includes('لا مصدر موثق مرخّص بعد'),
  swV124:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v149')),
+  raw(f).includes('arumah-static-v154')),
  registryLazyFetch:(html.match(/data\/final-scientific/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-scientific'),
  textContentOnly:!html.includes('finalScientificResultEl.innerHTML')&&
@@ -106,7 +106,7 @@ const rows=[
   coverage.goldCorrectDistinct===14529,
   'أوزان مثبتة '+patterns.canonicalPatterns+' ووزن صارم غير مثبت معلن '+
   patterns.unattestedStrictPatterns+' لا يُعرض كمثبت، وروابط جذر×وزن '+
-  patterns.matrixEntries+'، وgold ‏14,529/14,544 وخاطئ 12/27 وتغطية 98.53% بلا تراجع'),
+  patterns.matrixEntries+'، وgold ‏14,529/14,544 وخاطئ 12/27 وتغطية 98.54% بلا تراجع'),
  C('derivations','الاشتقاقات',derivation.lemmaLinks,
   derivation.generatedFormsIncluded===false&&markers.generatedLabel,
   'روابط لمّات '+derivation.lemmaLinks+' وصيغ مباشرة '+

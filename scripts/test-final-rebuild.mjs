@@ -22,7 +22,7 @@ check('rebuild arithmetic',meta.rebuild.builders===61&&
 check('inventory',meta.inventory.roots===9302&&
  meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.ktb===279&&meta.inventory.alm===728&&
- meta.inventory.coveragePct===98.53&&meta.inventory.goldCorrect===14529&&
+ meta.inventory.coveragePct===98.54&&meta.inventory.goldCorrect===14529&&
  meta.inventory.goldCovered===14544&&meta.inventory.wrong===12&&
  meta.inventory.override===0);
 check('local index measured',meta.local.indexBytes===Buffer.byteLength(html)&&
@@ -54,7 +54,7 @@ check('controls',wordIndex['كتاب']==='ك-ت-ب'&&
 check('gold recomputed',coverage.goldCorrectDistinct===14529&&
  coverage.goldCoveredDistinct===14544&&coverage.wrongDistinct===12&&
  coverage.goldParticleOverrideDistinct===0&&
- coverage.analyzedDistinctPct===98.53);
+ coverage.analyzedDistinctPct===98.54);
 const viewIds=[...html.matchAll(/<section[^>]*\bid="(\w+View)"/g)].map(m=>m[1]);
 const navRegion=html.slice(html.indexOf('nav-actions'));
 const navHtml=navRegion.slice(0,navRegion.indexOf('</nav>'));
@@ -78,7 +78,7 @@ check('ui lazy',html.includes('id="finalRebuildView"')&&
  html.includes('finalRebuildView.hidden = view !== finalRebuildView'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v149')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v154')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-rebuild/.test(sw));}
 check('limits declared',meta.limits.length===4&&
  meta.declaration.includes('المصحف حرفي'));

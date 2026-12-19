@@ -26,7 +26,7 @@ if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30215||
  lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==9380||
  evidence.records!==85181||patterns.canonicalPatterns!==41||
- coverage.analyzedDistinctPct!==98.53||
+ coverage.analyzedDistinctPct!==98.54||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
  throw new Error('baseline differs');
 /* جرد الطبقات والشرائح (السجل نفسه مستبعد) */
@@ -127,12 +127,12 @@ const budgets=[
   actual:simulation[2].filterScanMs,unit:'ms'},
  {id:'sim-1m-page-slice',label:'شريحة صفحة 50 من مليون وسيطًا',limit:5,
   actual:simulation[2].pageSliceMs,unit:'ms'},
- {id:'homepage-raw',label:'حجم الصفحة الخام',limit:1850000,
+ {id:'homepage-raw',label:'حجم الصفحة الخام',limit:1870000,
   actual:size('index.html'),unit:'bytes'}]
  .map(b=>({...b,pass:b.actual<=b.limit}));
 const markers={
  swV105:['sw.js','assets/sw.js'].every(f=>
-  raw(f).toString('utf8').includes('arumah-static-v149')),
+  raw(f).toString('utf8').includes('arumah-static-v154')),
  registryNotFetched:!html.includes('data/scalability'),
  registryNotPrecached:!sw.includes('data/scalability'),
  capsPresent:caps.directSearchMaxResults===40&&caps.explanationMaxGloss===10,

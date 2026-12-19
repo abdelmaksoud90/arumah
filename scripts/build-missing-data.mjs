@@ -22,7 +22,7 @@ const inv=adv.inventory,gold=inv.gold;
 const ktb=(quran.byRoot['ك-ت-ب']||[]).length,elm=(quran.byRoot['ع-ل-م']||[]).length;
 if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||ktb!==279||elm!==728||
  inv.records!==30215||gold.correctDistinct!==14529||gold.coveredDistinct!==14544||
- gold.wrongDistinct!==12||gold.wrongTokens!==27||inv.coveragePct!==98.53||
+ gold.wrongDistinct!==12||gold.wrongTokens!==27||inv.coveragePct!==98.54||
  cf.summary.total!==234||hr.summary.total!==291||dq.summary.overallScore!==89.55||
  rc.averageScore!==47.77)throw new Error('baseline differs');
 const issue=id=>dq.issues.find(i=>i.id===id);
@@ -162,7 +162,7 @@ const meta={phase:41,name:'MISSING DATA CENTER',schemaVersion:1,
   declaredCases:zero.inventory.declaredCases,
   note:'الاستيراد محلي على الجهاز: يُقرأ سجل صفر النتائج أو ملف JSON مصدَّر منه ويُصنف بالسبب والمفقود للعرض فقط؛ لا إرسال ولا ملء آلي.'},
  inventory:{roots:9302,records:30215,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:9290,senses:9380,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.54,meanings:9290,senses:9380,
   evidence:85181,patterns:41,conflicts:234,reviewQueue:291,
   qualityScore:89.55,completenessAverage:47.77,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},

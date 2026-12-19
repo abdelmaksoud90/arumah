@@ -48,6 +48,19 @@ check('every nav button has handler reference',flat.every(id=>
 check('nav container aria',html.includes(
  '<nav class="browse-link-wrap nav-actions" aria-label="أقسام أرومة">'));
 check('internal hidden from clients',html.includes('.nav-dev,.owner-only{display:none!important}')&&html.includes('footer-link owner-only')&&!html.includes("q.get('owner')")&&html.includes('ownerLockBtn')&&html.includes('n>=7')&&html.includes('arumah-owner'));
+/* التحقق المستقل 2026-12-19: درجة اكتمال الجذر (قواعد الحساب
+   ومسارات الملفات) كانت ظاهرة للزائر العادي في صفحة الجذر،
+   وقسم الحديث والنقوش كان بيعلق — الرئيسية ظاهرة تحته وبلا
+   رجوع، وshowOnly ما تعرفوش ففضل مع التحقق في وقت واحد. */
+check('root completeness owner only',
+ html.includes('<div class="profile-section owner-only" id="rootCompletenessSection">')&&
+ html.includes('body.owner-mode .profile-section.owner-only{display:block!important}')&&
+ !html.includes('<div class="profile-section" id="rootCompletenessSection">'));
+check('hadith view in showOnly and has back button',
+ html.includes("var dynView = document.getElementById('hadithInscriptionView');")&&
+ html.includes('if (dynView && view !== dynView) dynView.hidden = true;')&&
+ html.includes("hiBack.id='hadithBackBtn'")&&
+ html.includes("var h=document.querySelector('.hero');if(h)h.hidden=true;"));
 check('install button separate hidden',
  /<button type="button" class="install-btn" id="installBtn" hidden>/.test(html)&&
  !flat.includes('installBtn'));
@@ -116,13 +129,13 @@ check('homepage weight recorded exact at phase78',
 check('ux-ui not fetched on homepage',!html.includes('data/ux-ui'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v99 no ux-ui precache',sw.includes('arumah-static-v149')&&
+ check(f+' v99 no ux-ui precache',sw.includes('arumah-static-v154')&&
   !sw.includes('data/ux-ui'));}
 /* خط الأساس والضوابط */
 check('inventory baseline',meta.inventory.roots===9302&&
  meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktbVerses===279&&
- meta.inventory.elmVerses===728&&meta.inventory.coveragePct===98.53&&
+ meta.inventory.elmVerses===728&&meta.inventory.coveragePct===98.54&&
  meta.inventory.meanings===9290&&meta.inventory.senses===9380&&
  meta.inventory.evidence===85181&&meta.inventory.patterns===41);
 check('gold unchanged',meta.inventory.gold.correct===14529&&

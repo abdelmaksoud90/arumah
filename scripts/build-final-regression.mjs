@@ -28,7 +28,7 @@ const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
  (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30215||
- coverage.analyzedDistinctPct!==98.53||
+ coverage.analyzedDistinctPct!==98.54||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544||
  coverage.wrongDistinct!==12||coverage.goldParticleOverrideDistinct!==0)
  throw new Error('baseline differs');
@@ -58,7 +58,7 @@ const baselines=[
    Object.keys(quran.verses).length-mismatch),
  B('ktb','ك-ت-ب في المصحف',279,(quran.byRoot['ك-ت-ب']||[]).length),
  B('alm','ع-ل-م في المصحف',728,(quran.byRoot['ع-ل-م']||[]).length),
- B('coverage','تغطية المحلل %',98.53,coverage.analyzedDistinctPct),
+ B('coverage','تغطية المحلل %',98.54,coverage.analyzedDistinctPct),
  B('gold-correct','gold صحيح',14529,coverage.goldCorrectDistinct),
  B('gold-covered','gold مغطى',14544,coverage.goldCoveredDistinct),
  B('wrong','خاطئ',12,coverage.wrongDistinct),
@@ -72,7 +72,7 @@ const baselines=[
  B('control-mnn','ضابط: منا ← م-ن-ن','م-ن-ن',wordIndex['منا']),
  B('control-sal','ضابط: س-أ-ل بنص المستخدم',true,
    meaningsRawText().includes('السؤال: طلبُ الشيءِ أو الخبر')),
- B('suites','أجنحة الاختبار',79,suites.length),
+ B('suites','أجنحة الاختبار',81,suites.length),
  B('nav-buttons','أزرار التنقل',59,navButtons),
  B('views','العروض',65,viewIds.length)];
 const failedBaselines=baselines.filter(b=>!b.pass);
@@ -94,7 +94,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV126:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v149')),
+  raw(f).includes('arumah-static-v154')),
  registryLazyFetch:(html.match(/data\/final-regression/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-regression'),
  textContentOnly:!html.includes('finalRegressionResultEl.innerHTML')&&
@@ -113,7 +113,7 @@ const rows=[
   ' ومصحف '+Object.keys(quran.verses).length+' حرفي '+
   (Object.keys(quran.verses).length-mismatch)+'/6236 وك-ت-ب 279 وع-ل-م 728'),
  C('runner-inventory','جرد المشغّل الموحّد الكامل',suites.length+2,
-  suites.length===79&&markers.runnerPresent&&
+  suites.length===81&&markers.runnerPresent&&
    markers.automatedRecordMatches,
   'أجنحة اختبار '+suites.length+' أبجديًا ثم المدقق ثم التغطية الرسمية بـ--json إلى مسار التقرير فقط = '+(suites.length+2)+
   ' مهمة؛ الفاشل يعاد مرة واحدة لكشف التذبذب ولا يُخفى فشله الأول، والخروج بصفر فقط إن خضرّ الكل بلا تذبذب'),
@@ -131,7 +131,7 @@ const rows=[
   coverage.goldCorrectDistinct===14529&&
    coverage.goldCoveredDistinct===14544&&coverage.wrongDistinct===12&&
    coverage.goldParticleOverrideDistinct===0&&
-   coverage.analyzedDistinctPct===98.53,
+   coverage.analyzedDistinctPct===98.54,
   'gold '+coverage.goldCorrectDistinct+'/'+coverage.goldCoveredDistinct+
   ' وخاطئ '+coverage.wrongDistinct+'/27 وتجاوز '+
   coverage.goldParticleOverrideDistinct+'/0 والتغطية '+

@@ -17,7 +17,7 @@ check('held state',meta.publishState.liveVersion==='published-current'&&
 check('inventory',meta.inventory.roots===9302&&
  meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktb===279&&
- meta.inventory.alm===728&&meta.inventory.coveragePct===98.53&&
+ meta.inventory.alm===728&&meta.inventory.coveragePct===98.54&&
  meta.inventory.goldCorrect===14529&&meta.inventory.goldCovered===14544);
 const ids=['ambiguous-roots','unknown-words','false-assumptions',
  'conflicting-sources','generated-forms','similar-roots',
@@ -122,7 +122,7 @@ check('view wiring',html.includes(
  html.includes('!adversarialView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v149')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v154')&&
   !/PRECACHE_URLS[\s\S]*?data\/adversarial/.test(sw));}
 check('summary exact',meta.summary.homepageBytes===size('index.html')&&
  meta.summary.navButtons===

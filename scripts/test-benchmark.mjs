@@ -14,7 +14,7 @@ check('honest declaration',meta.declaration.includes('لا رقم مخترع')&&
 check('inventory baseline',meta.inventory.roots===9302&&
  meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktb===279&&
- meta.inventory.alm===728&&meta.inventory.coveragePct===98.53&&
+ meta.inventory.alm===728&&meta.inventory.coveragePct===98.54&&
  meta.inventory.goldCorrect===14529&&meta.inventory.goldCovered===14544&&
  meta.inventory.wrong===12&&meta.inventory.override===0);
 check('held publish state',meta.publishState.liveVersion==='published-current'&&
@@ -38,7 +38,7 @@ check('root coverage recomputed',dim('root-coverage').roots===roots.length&&
  dim('root-coverage').quranicRootsLinked===
   Object.keys(quran.byRoot).length&&
  dim('root-coverage').completenessAverage===comp.averageScore);
-check('search recomputed',dim('search').coveragePct===98.53&&
+check('search recomputed',dim('search').coveragePct===98.54&&
  dim('search').wordIndexEntries===
   Object.keys(read('data/word-index.json')).length);
 check('dictionary recomputed',dim('dictionary-depth').entries===
@@ -73,7 +73,7 @@ check('view wiring',html.includes(
  html.includes('!benchmarkView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v109 no precache',sw.includes('arumah-static-v149')&&
+ check(f+' v109 no precache',sw.includes('arumah-static-v154')&&
   !/PRECACHE_URLS[\s\S]*?data\/benchmark/.test(sw));}
 check('summary homepage',meta.summary.homepageBytes===size('index.html')&&
  meta.summary.fetchedOnHomepage===false&&meta.summary.precached===false);

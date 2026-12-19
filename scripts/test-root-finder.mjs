@@ -44,12 +44,12 @@ for (const marker of ['rootFinderView', 'rootFinderBtn', 'function openRootFinde
 }
 check('SW v77 both, root-finder not precached', ['sw.js', 'assets/sw.js'].every((f) => {
   const sw = fs.readFileSync(path.join(root, f), 'utf8');
-  return sw.includes('arumah-static-v149') && !sw.includes('data/root-finder');
+  return sw.includes('arumah-static-v154') && !sw.includes('data/root-finder');
 }));
 check('gold recorded', meta.accuracy.gold.correctDistinct === 14529 &&
   meta.accuracy.gold.coveredDistinct === 14544 &&
   meta.accuracy.gold.wrongDistinct === 12 && meta.accuracy.gold.wrongTokens === 27 &&
-  meta.accuracy.gold.particleOverrideDistinct === 0 && meta.accuracy.coveragePct === 98.53);
+  meta.accuracy.gold.particleOverrideDistinct === 0 && meta.accuracy.coveragePct === 98.54);
 check('samples five', meta.samples.length === 5);
 
 /* إعادة حساب مستقلة */

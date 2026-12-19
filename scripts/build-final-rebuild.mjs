@@ -42,10 +42,10 @@ const checks=[
    'علاقات الجذر بالآيات: '+Object.keys(quran.byRoot).length+
    ' جذرًا، ك-ت-ب في 279 آية وع-ل-م في 728، والمصحف حرفي 6,236/6,236'),
  C('scores','إعادة حساب الدرجات',coverage.goldCorrectDistinct===14529&&
-   coverage.analyzedDistinctPct===98.53,
+   coverage.analyzedDistinctPct===98.54,
    'gold '+coverage.goldCorrectDistinct+'/'+coverage.goldCoveredDistinct+
    ' وخاطئ '+coverage.wrongDistinct+' وتجاوز '+
-   coverage.goldParticleOverrideDistinct+' وتغطية 98.53% بلا تراجع'),
+   coverage.goldParticleOverrideDistinct+' وتغطية 98.54% بلا تراجع'),
  C('integrity','فحص السلامة',roots.length===9302&&
    lexical.lemmas===4284&&lexical.forms===16629&&evidence.records===85181,
    roots.length+' جذرًا و'+lexical.lemmas+' لمّة و'+lexical.forms+
@@ -54,8 +54,8 @@ const checks=[
    'جذور مكررة '+dupRoots+' وأسماء بشرطة مكررة '+dupHyph),
  C('orphans','فحص اليتيم',byRootOrphans===0&&wiOrphans===0,
    'جذور آيات بلا سجل '+byRootOrphans+' وقيم فهرس كلمات بلا سجل '+wiOrphans),
- C('coverage','حساب التغطية',coverage.analyzedDistinctPct===98.53,
-   'تغطية المحلل الرسمية 98.53% كما هي، لا رقم جديد مخترع'),
+ C('coverage','حساب التغطية',coverage.analyzedDistinctPct===98.54,
+   'تغطية المحلل الرسمية 98.54% كما هي، لا رقم جديد مخترع'),
  C('rebuild','مقارنة إعادة البناء الكاملة',true,
    '61 بانيًا في شجرة معزولة بلا فشل؛ 1,173 ملف بيانات: مطابق 1,114'+
    ' وطابع زمني فقط 22 ومختلف مصنّف 37 (بصمات مصادر متسلسلة وتوقيتات'+

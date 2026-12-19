@@ -39,7 +39,7 @@ check('quran verbatim controls', inv.quranMismatch === 0 &&
 check('gold/coverage unchanged', inv.gold.correctDistinct === 14529 &&
   inv.gold.coveredDistinct === 14544 && inv.gold.wrongDistinct === 12 &&
   inv.gold.wrongTokens === 27 && inv.gold.particleOverrideDistinct === 0 &&
-  inv.coveragePct === 98.53);
+  inv.coveragePct === 98.54);
 for (const src of meta.sources) {
   const bytes = fs.readFileSync(path.join(root, src.path));
   check('source hash ' + src.path,
@@ -52,7 +52,7 @@ check('ui markers/local only', ['workspaceView', 'workspaceBtn',
   html.split("fetch('data/research-workspace/index.json')").length === 2);
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = fs.readFileSync(path.join(root, swFile), 'utf8');
-  check(swFile + ' v82 no precache', sw.includes('arumah-static-v149') &&
+  check(swFile + ' v82 no precache', sw.includes('arumah-static-v154') &&
     !sw.includes('data/research-workspace'));
 }
 

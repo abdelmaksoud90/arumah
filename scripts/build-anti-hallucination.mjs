@@ -17,7 +17,7 @@ const inv=advanced.meta.inventory,gold=inv.gold;
 const ktb=(quran.byRoot['ك-ت-ب']||[]).length,elm=(quran.byRoot['ع-ل-م']||[]).length;
 if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||ktb!==279||elm!==728||
  inv.records!==30215||gold.correctDistinct!==14529||gold.coveredDistinct!==14544||
- gold.wrongDistinct!==12||gold.wrongTokens!==27||inv.coveragePct!==98.53||
+ gold.wrongDistinct!==12||gold.wrongTokens!==27||inv.coveragePct!==98.54||
  assistant.inventory.evidence!==85181||exp.books.length!==9||
  exp.books.filter(b=>b.edition!==null).length!==1||exp.books.some(b=>b.volume!==null||b.page!==null))
  throw new Error('baseline differs');

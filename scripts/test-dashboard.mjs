@@ -49,7 +49,7 @@ check('master prompt eleven present',
   .every(id=>byId[id]));
 check('summary exact',meta.summary.indicators===18&&meta.summary.groups===4&&
  meta.summary.roots===9302&&meta.summary.records===30215&&
- meta.summary.evidence===85181&&meta.summary.coveragePct===98.53&&
+ meta.summary.evidence===85181&&meta.summary.coveragePct===98.54&&
  meta.summary.completenessAverage===47.77&&
  meta.summary.qualityScore===89.55&&meta.summary.conflicts===234&&
  meta.summary.conflictsResolved===190&&meta.summary.pendingReviews===291&&
@@ -69,7 +69,7 @@ check('held v80/v97',meta.publishState.liveVersion==='published-current'&&
 check('inventory baseline',meta.inventory.roots===9302&&
  meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktbVerses===279&&
- meta.inventory.elmVerses===728&&meta.inventory.coveragePct===98.53&&
+ meta.inventory.elmVerses===728&&meta.inventory.coveragePct===98.54&&
  meta.inventory.meanings===9290&&meta.inventory.senses===9380&&
  meta.inventory.evidence===85181&&meta.inventory.patterns===41);
 check('gold unchanged',meta.inventory.gold.correct===14529&&
@@ -93,7 +93,7 @@ check('ui lazy markers',['dashboardView','dashboardBtn','dashboardGroup',
  html.split("fetch('data/dashboard/index.json')").length===2);
 for(const f of ['sw.js','assets/sw.js']){
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v97 lazy',sw.includes('arumah-static-v149')&&
+ check(f+' v97 lazy',sw.includes('arumah-static-v154')&&
   !sw.includes('data/dashboard'));}
 const a=html.indexOf('/* DASHBOARD-CORE-START */'),
  b=html.indexOf('/* DASHBOARD-CORE-END */');

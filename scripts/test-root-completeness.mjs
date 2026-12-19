@@ -9,12 +9,12 @@ const meta=read('data/root-completeness/index.json').meta,inv=meta.inventory;
 check('meta',meta.phase===37&&meta.dimensions.length===10&&meta.tiers.length===5&&meta.shards.length===28);
 check('inventory',inv.roots===9302&&inv.records===30215&&inv.verses===6236&&inv.meanings===9290&&inv.senses===9380&&inv.evidence===85181&&inv.patterns===41&&inv.complete4===1619&&inv.bare===12&&inv.hadithRecords===0);
 check('quran controls',inv.quranMismatch===0&&inv.ktbVerses===279&&inv.elmVerses===728);
-check('gold/coverage',inv.gold.correctDistinct===14529&&inv.gold.coveredDistinct===14544&&inv.gold.wrongDistinct===12&&inv.gold.wrongTokens===27&&inv.coveragePct===98.53);
+check('gold/coverage',inv.gold.correctDistinct===14529&&inv.gold.coveredDistinct===14544&&inv.gold.wrongDistinct===12&&inv.gold.wrongTokens===27&&inv.coveragePct===98.54);
 const cs=meta.coverageStandard;
 check('coverage denominator union',cs.lisan345===9263&&cs.reviewedAdditions===11&&cs.zeroDecisionRoots===7&&cs.union===9302&&cs.present===9302&&cs.listCoveragePct===100&&cs.lexiconRoots===9290&&cs.derivativeRoots===1619&&cs.derivativeLemmas===4253);
 for(const s of meta.sources)check('source hash '+s.path,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,s.path))).digest('hex')===s.sha256);
 check('ui lazy',['rootCompletenessView','rootCompletenessBtn','اكتمال الجذور',"fetch('data/root-completeness/index.json')",'rootCompletenessSection','renderRootCompleteness(entry)'].every(m=>html.includes(m))&&html.split("fetch('data/root-completeness/index.json')").length===2);
-for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');check(f+' v89 lazy',sw.includes('arumah-static-v149')&&!sw.includes('data/root-completeness'));}
+for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');check(f+' v89 lazy',sw.includes('arumah-static-v154')&&!sw.includes('data/root-completeness'));}
 /* independent recomputation from recorded layers */
 const roots=read('data/roots.json'),quran=read('data/quran.json'),patterns=read('data/patterns.json');
 const shardRoots=dir=>{const m=new Map();

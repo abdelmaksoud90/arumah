@@ -139,12 +139,12 @@ for (const marker of ['advancedSearchView', 'advancedSearchBtn', 'function openA
 }
 check('SW v79 both, advanced-search not precached', ['sw.js', 'assets/sw.js'].every((f) => {
   const sw = fs.readFileSync(path.join(root, f), 'utf8');
-  return sw.includes('arumah-static-v149') && !sw.includes('data/advanced-search');
+  return sw.includes('arumah-static-v154') && !sw.includes('data/advanced-search');
 }));
 check('gold recorded', meta.inventory.gold.correctDistinct === 14529 &&
   meta.inventory.gold.coveredDistinct === 14544 &&
   meta.inventory.gold.wrongDistinct === 12 && meta.inventory.gold.wrongTokens === 27 &&
-  meta.inventory.gold.particleOverrideDistinct === 0 && meta.inventory.coveragePct === 98.53);
+  meta.inventory.gold.particleOverrideDistinct === 0 && meta.inventory.coveragePct === 98.54);
 check('inventory records', meta.inventory.records === 30215 &&
   meta.inventory.roots === 9302 && meta.inventory.lemmas === 4284 &&
   meta.inventory.forms === 16629 && source.length === 30215);

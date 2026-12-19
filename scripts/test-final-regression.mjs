@@ -18,7 +18,7 @@ check('held v80/v130',meta.publishState.liveVersion==='published-current'&&
 check('inventory',meta.inventory.roots===9302&&
  meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktb===279&&
- meta.inventory.alm===728&&meta.inventory.coveragePct===98.53&&
+ meta.inventory.alm===728&&meta.inventory.coveragePct===98.54&&
  meta.inventory.goldCorrect===14529&&meta.inventory.goldCovered===14544&&
  meta.inventory.wrong===12&&meta.inventory.override===0);
 check('rows 9/9 fixes 0',meta.rows.length===9&&
@@ -58,10 +58,10 @@ check('sal verbatim',meaningsRawText()
  .includes('السؤال: طلبُ الشيءِ أو الخبر'));
 const suites=fs.readdirSync(path.join(root,'scripts'))
  .filter(f=>/^test-.*\.mjs$/.test(f)).sort();
-check('runner inventory 79+2',suites.length===79&&
+check('runner inventory 80+2',suites.length===81&&
  suites.includes('test-final-regression.mjs')&&
- meta.summary.suites===79&&meta.summary.runnerJobs===81&&
- meta.runner.jobs===81&&meta.runner.file==='scripts/run-all-tests.mjs'&&
+ meta.summary.suites===81&&meta.summary.runnerJobs===83&&
+ meta.runner.jobs===83&&meta.runner.file==='scripts/run-all-tests.mjs'&&
  fs.existsSync(path.join(root,'scripts/run-all-tests.mjs')));
 check('actual run honest',meta.actualRun===null||
  (meta.actualRun.jobs===77&&meta.actualRun.passed===77&&
@@ -88,7 +88,7 @@ check('view wiring',html.includes(
  html.includes('!finalRegressionView.hidden'));
 for(const f of['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v128 no precache',sw.includes('arumah-static-v149')&&
+ check(f+' v128 no precache',sw.includes('arumah-static-v154')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-regression/.test(sw));}
 check('markers all',Object.values(meta.markers).every(Boolean));
 const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);

@@ -26,7 +26,7 @@ if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  missing.inventory.gold.covered!==14544||
  missing.inventory.gold.wrong!==12||
  missing.inventory.gold.wrongTokens!==27||
- missing.inventory.coveragePct!==98.53||meanings.length!==9280)
+ missing.inventory.coveragePct!==98.54||meanings.length!==9280)
  throw new Error('baseline differs');
 /* — بيان اللقطة الكاملة — */
 const excludedDirs=new Set(['.harness','.space-build',
@@ -139,7 +139,7 @@ const meta={phase:47,name:'BACKUP / RESTORE',schemaVersion:1,
   quran:sha('data/quran.json'),wordIndex:sha('data/word-index.json'),
   meanings:meaningsSha()},
  inventory:{roots:9302,records:30215,verses:6236,quranMismatch:mismatch,
-  ktbVerses:ktb,elmVerses:elm,coveragePct:98.53,meanings:317,senses:407,
+  ktbVerses:ktb,elmVerses:elm,coveragePct:98.54,meanings:317,senses:407,
   evidence:85181,patterns:41,
   gold:{correct:14529,covered:14544,wrong:12,wrongTokens:27,override:0}},
  limitations:['بيان اللقطة بصمات لا محتوى: الاستعادة تحتاج ملفات النسخة الاحتياطية نفسها، والبيان يكشف أي اختلاف.',

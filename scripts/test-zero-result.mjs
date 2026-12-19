@@ -80,7 +80,7 @@ check('unsupported evidence 2 zero',
   meta.inventory.unsupportedEvidenceTypes.length === 2);
 check('gold/coverage', meta.inventory.gold.correctDistinct === 14529 &&
   meta.inventory.gold.coveredDistinct === 14544 &&
-  meta.inventory.gold.wrongDistinct === 12 && meta.inventory.coveragePct === 98.53);
+  meta.inventory.gold.wrongDistinct === 12 && meta.inventory.coveragePct === 98.54);
 check('all 8 reasons used', new Set(meta.cases.map((c) => c.reason)).size === 8);
 check('6 surfaces', new Set(meta.cases.map((c) => c.surface)).size === 6);
 
@@ -166,7 +166,7 @@ check('lazy: one zero-result fetch site',
   html.split("fetch('data/zero-result/index.json')").length === 2);
 for (const swFile of ['sw.js', 'assets/sw.js']) {
   const sw = fs.readFileSync(path.join(root, swFile), 'utf8');
-  check(swFile + ' v80, no precache', sw.includes('arumah-static-v149') &&
+  check(swFile + ' v80, no precache', sw.includes('arumah-static-v154') &&
     !sw.includes('data/zero-result'));
 }
 console.log(`test-zero-result: ${passed}/${passed + failed}`);

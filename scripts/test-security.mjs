@@ -51,11 +51,11 @@ check('markers all true',Object.values(meta.markers).every(Boolean));
 check('held v80/v108',meta.publishState.liveVersion==='published-current'&&
  meta.publishState.localServiceWorker==='published-current'&&meta.publishState.held===false);
 check('sw v108 both',['sw.js','assets/sw.js'].every(f=>{
- const s=raw(f);return s.includes('arumah-static-v149')&&!s.includes('data/security');}));
+ const s=raw(f);return s.includes('arumah-static-v154')&&!s.includes('data/security');}));
 check('registry not fetched',!html.includes('data/security'));
 check('gold unchanged',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
- meta.inventory.coveragePct===98.53);
+ meta.inventory.coveragePct===98.54);
 const quran=read('data/quran.json');
 check('quran 6236/279/728',Object.keys(quran.verses).length===6236&&
  quran.byRoot['ك-ت-ب'].length===279&&quran.byRoot['ع-ل-م'].length===728);

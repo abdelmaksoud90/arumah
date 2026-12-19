@@ -17,7 +17,7 @@ let mismatch=0;for(const[r,t]of Object.entries(quran.verses))
  if(rawMap.get(r)!==t)mismatch++;
 if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  quran.byRoot['ك-ت-ب'].length!==279||quran.byRoot['ع-ل-م'].length!==728||
- coverage.analyzedDistinctPct!==98.53||coverage.goldCorrectDistinct!==14529||
+ coverage.analyzedDistinctPct!==98.54||coverage.goldCorrectDistinct!==14529||
  coverage.goldCoveredDistinct!==14544||coverage.wrongDistinct!==12||
  coverage.goldParticleOverrideDistinct!==0)throw new Error('baseline differs');
 const count=(s,re)=>(s.match(re)||[]).length;

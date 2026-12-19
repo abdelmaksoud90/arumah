@@ -1,0 +1,33 @@
+/* مراحل الواجهة العامة 2-4: فوق هوية about.css نفسها */
+.panel{background:var(--surface);border:1px solid var(--line);padding:20px;margin:28px 0}
+textarea,input[type=text],select{width:100%;font:inherit;font-size:18px;background:var(--sand);color:var(--text);border:1px solid var(--line);border-bottom:3px solid var(--brass);padding:12px 14px;border-radius:0}
+textarea{min-height:96px;resize:vertical;line-height:1.9}
+label{font-weight:700;display:block;margin:0 0 8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.btn.dark{color:var(--text);border-color:var(--brass-d)}
+.btn.dark.solid{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+button.btn{font:inherit}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{min-height:44px;padding:6px 14px;background:var(--sand-2);border:1px solid var(--line);color:var(--text);font:inherit;font-size:15px;cursor:pointer}
+.chip:hover{border-color:var(--brass-d)}
+.result{border:1px solid var(--line);background:var(--surface);padding:18px;margin:14px 0}
+.result h3{margin:0;font-size:26px}
+.root-big{font-family:"Noto Naskh Arabic",serif;font-size:30px;color:var(--brass-d);letter-spacing:.08em}
+.meta{color:var(--muted);font-size:14.5px}
+.tag{display:inline-block;border:1px solid var(--brass-d);color:var(--brass-d);padding:1px 10px;font-size:13.5px;margin-inline-end:6px}
+.tag.gen{border-color:#9a4a2f;color:#9a4a2f}
+@media(prefers-color-scheme:dark){.tag.gen{border-color:#e0956f;color:#e0956f}}
+blockquote{margin:10px 0;padding:12px 16px;background:var(--sand-2);border-inline-start:4px solid var(--brass);font-size:15.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:var(--sand-2)}
+.tablewrap{overflow-x:auto}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 0}
+.tabs button{min-height:48px;padding:8px 18px;font:inherit;font-weight:700;background:var(--sand-2);border:1px solid var(--line);color:var(--text);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.status{min-height:1.8em;color:var(--muted);overflow-wrap:anywhere}
+.cite{background:var(--sand-2);border:1px solid var(--line);padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.navlinks{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+.navlinks a{color:var(--brass);min-height:44px;display:inline-flex;align-items:center}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.big{font-size:20px;line-height:2}

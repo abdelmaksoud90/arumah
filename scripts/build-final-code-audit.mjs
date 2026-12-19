@@ -152,7 +152,7 @@ const rows=[
   audit.arrowFns+')؛ الأنواع ضمنية ومحروسة بالمدقق والأجنحة، '+
   'معلنة لا مُدّعاة كنظام أنواع'),
  C('tests','Tests — الاختبارات',audit.testSuites,
-  audit.testSuites===79,
+  audit.testSuites===81,
   audit.testSuites+' جناح اختبار ('+audit.testLines+
   ' سطرًا) بمشغّل موحّد واحد مع المدقق والتغطية الرسمية؛ '+
   'تعقيد مقيس: '+audit.functions+' دالة وسيطها '+

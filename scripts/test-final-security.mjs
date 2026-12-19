@@ -18,7 +18,7 @@ check('held',meta.publishState.liveVersion==='published-current'&&
 check('inventory',meta.inventory.roots===9302&&
  meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktb===279&&
- meta.inventory.alm===728&&meta.inventory.coveragePct===98.53&&
+ meta.inventory.alm===728&&meta.inventory.coveragePct===98.54&&
  meta.inventory.goldCorrect===14529&&meta.inventory.goldCovered===14544&&
  meta.inventory.wrong===12&&meta.inventory.override===0);
 check('local index measured',meta.local.indexBytes===Buffer.byteLength(html)&&
@@ -94,7 +94,7 @@ check('controls',wordIndex['كتاب']==='ك-ت-ب'&&
 check('gold recomputed',coverage.goldCorrectDistinct===14529&&
  coverage.goldCoveredDistinct===14544&&coverage.wrongDistinct===12&&
  coverage.goldParticleOverrideDistinct===0&&
- coverage.analyzedDistinctPct===98.53);
+ coverage.analyzedDistinctPct===98.54);
 const layers=fs.readdirSync(path.join(root,'data'),{withFileTypes:true})
  .filter(d=>d.isDirectory()&&d.name!=='raw').map(d=>d.name).sort();
 check('layers recomputed',meta.reachability.dataLayers===layers.length&&
@@ -110,7 +110,7 @@ check('reachability',meta.reachability.views===viewIds.length&&
 const suites=fs.readdirSync(path.join(root,'scripts'))
  .filter(f=>/^test-.*\.mjs$/.test(f)).sort();
 check('suites counted',meta.summary.suites===suites.length&&
- suites.length===79&&meta.summary.runnerJobs===suites.length+2&&
+ suites.length===81&&meta.summary.runnerJobs===suites.length+2&&
  suites.includes('test-final-security.mjs'));
 check('ui lazy',html.includes('id="finalSecurityView"')&&
  html.includes("fetch('data/final-security/index.json')")&&
@@ -118,7 +118,7 @@ check('ui lazy',html.includes('id="finalSecurityView"')&&
  html.includes('finalSecurityView.hidden = view !== finalSecurityView'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v149')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v154')&&
   !/PRECACHE_URLS[\s\S]*?data\/final-security/.test(sw));}
 check('limits declared',meta.limits.length===4&&
  meta.declaration.includes('المصحف حرفي'));

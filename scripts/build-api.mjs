@@ -22,7 +22,7 @@ const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
  (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30215||
- coverage.analyzedDistinctPct!==98.53||
+ coverage.analyzedDistinctPct!==98.54||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
  throw new Error('baseline differs');
 /* جرد كل طبقة JSON منشورة عدا data/raw وطبقة api نفسها */
@@ -111,7 +111,7 @@ const meta={phase:58,name:'API',builtAt:new Date().toISOString(),
  resources,layers,examples,
  markers:{catalogLinkInFooter:html.includes('data/api/openapi.json'),
   catalogNotPrecached:!sw.includes('data/api'),
-  noWriteClaim:true,swV107:sw.includes('arumah-static-v149')},
+  noWriteClaim:true,swV107:sw.includes('arumah-static-v154')},
  limitations:[
   'ليست API خادم: لا استعلام بمعلمات ولا تصفح خادمي؛ العميل يجلب الملف/الشريحة ويعالج محليًا',
   'بعض الطبقات كبيرة (عشرات الميجا): اجلب الفهرس والشريحة اللازمة فقط',

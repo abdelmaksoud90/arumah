@@ -18,7 +18,7 @@ const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
  (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30215||
- coverage.analyzedDistinctPct!==98.53||
+ coverage.analyzedDistinctPct!==98.54||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544||
  coverage.wrongDistinct!==12||coverage.goldParticleOverrideDistinct!==0)
  throw new Error('baseline differs');
@@ -64,7 +64,7 @@ const MAP={
  'test-ux-ui':'e2e','test-verification':'database',
  'test-versioned-data':'database','test-weights':'unit',
  'test-word-finder':'search','test-word-page':'e2e',
- 'test-zero-result':'search'};
+ 'test-zero-result':'search','test-public-about':'e2e','test-public-stages':'e2e'};
 const files=fs.readdirSync(path.join(root,'scripts'))
  .filter(f=>/^test-.*\.mjs$/.test(f)).sort();
 const suites=files.map(f=>{
@@ -85,7 +85,7 @@ const meta={phase:63,name:'Automated Testing',builtAt:new Date().toISOString(),
  publishState:{liveVersion:'published-current',localServiceWorker:'published-current',held:false,
   syncEntries:217,githubHead:'7703e0b2de4dccf4085eae4d5ecaab2aa4f81127'},
  inventory:{roots:roots.length,records,verses:Object.keys(quran.verses).length,
-  quranMismatch:mismatch,ktb:279,alm:728,coveragePct:98.53,
+  quranMismatch:mismatch,ktb:279,alm:728,coveragePct:98.54,
   goldCorrect:14529,goldCovered:14544,wrong:12,override:0},
  runner:{file:'scripts/run-all-tests.mjs',
   command:'node scripts/run-all-tests.mjs --json <مسار التقرير>',
