@@ -2494,7 +2494,7 @@
           /* v137 — تنقّل مدمج: مجموعات قابلة للطي وشبكة عمودين، لا حبوب عملاقة */
       .nav-actions{display:block;width:100%;max-width:var(--container);margin:18px auto 0;text-align:start}
       .nav-visible-label{font-size:var(--text-base);font-weight:var(--weight-bold);color:var(--text-strong);text-align:start;margin:26px auto 4px;max-width:var(--container)}
-      .nav-dev,.owner-only{display:none!important}body.owner-mode .nav-dev{display:block!important}body.owner-mode .owner-only{display:inline-flex!important}
+      .nav-dev,.owner-only{display:none!important}body.owner-mode .nav-dev{display:block!important}body.owner-mode .owner-only{display:inline-flex!important}body.owner-mode .profile-section.owner-only{display:block!important}
       /* Fix18-6: لا عنوان مجموعة فارغ — مجموعة بلا أزرار أو عنوان داخلي بلا عناصر بعده يُخفى */
       .nav-group:not(:has(.browse-btn)){display:none!important}
       .nav-grid>.nav-group-title:has(+ .nav-group-title),.nav-grid>.nav-group-title:last-child{display:none!important}
@@ -2979,7 +2979,7 @@
         <ul class="welcome-stats" aria-label="أرقام المنصة">
           <li><span id="welcomeRootsCount">٩٬٣٠٢</span>&nbsp;جذرًا</li>
           <li><span id="welcomeMeaningsCount">٩٬٢٨٠</span>&nbsp;مدخل معنى موثّق</li>
-          <li class="owner-only">٩٨٫٥٣٪ تغطية المحلّل</li>
+          <li class="owner-only">٩٨٫٥٤٪ تغطية المحلّل</li>
         </ul>
         <form class="welcome-search" id="welcomeSearchForm" role="search" aria-label="بحث سريع من شاشة الترحيب">
           <input id="welcomeSearchInput" type="search" inputmode="search" autocomplete="off" placeholder="ابحث عن جذر أو كلمة... مثال: مكتبة" aria-label="ابحث عن جذر أو كلمة" />
@@ -3324,7 +3324,7 @@
           <h3 class="section-title profile-title">ملف الجذر</h3>
           <div class="profile-card" id="rootProfile"></div>
         </div>
-        <div class="profile-section" id="rootCompletenessSection">
+        <div class="profile-section owner-only" id="rootCompletenessSection">
           <h3 class="section-title profile-title">درجة اكتمال الجذر</h3>
           <div class="profile-card" id="rootCompletenessCard"></div>
         </div>
@@ -3498,7 +3498,7 @@
           <h3 class="section-title">صيغ وردت في القرآن</h3>
           <p class="section-sub">كما وردت في الآيات، بعدد مراتها</p>
           <ul class="quran-words-list" id="rootQuranWords"></ul>
-          <p class="quran-words-note">أرقام الصيغ دي من مصدر صرفي بالرسم العثماني، وهي عدّ لمّات مش توكنات، فمش كلها بتفتح صفحة كلمة. ومجموع أعداد الصيغ قد لا يساوي إجمالي «ورد في القرآن كذا مرة» في أعلى الصفحة: الإجمالي عدّ مرات ورود الجذر بكل صيغه من مدوّنة الجذور، وأعداد الصيغ هنا من مصدر صرفي آخر — فأي فارق صغير بين المصدرين معلن لا مخفي. وعدد الآيات المميزة أقل من مرات الورود لأن الجذر قد يتكرر أكثر من مرة في الآية الواحدة.</p>
+          <p class="quran-words-note">أرقام الصيغ دي من مصدر صرفي بالرسم العثماني، وهي عدّ لمّات مش توكنات، فمش كلها بتفتح صفحة كلمة: الرقم جنب الصيغة بيعدّ اللمة كلها بتصاريفها والصيغة المعروضة أكثر رسومها ورودًا، بينما × في التشكيل بتعدّ الرسم المشكول نفسه وحده — لذلك «يَبْكُونَ» هنا (٥) وهناك ×٢، والرقمان صحيحان. ومجموع أعداد الصيغ قد لا يساوي إجمالي «ورد في القرآن كذا مرة» في أعلى الصفحة: الإجمالي عدّ مرات ورود الجذر بكل صيغه من مدوّنة الجذور، وأعداد الصيغ هنا من مصدر صرفي آخر — فأي فارق صغير بين المصدرين معلن لا مخفي. وعدد الآيات المميزة أقل من مرات الورود لأن الجذر قد يتكرر أكثر من مرة في الآية الواحدة.</p>
           <p class="quran-words-note">كما وردت في المصحف، وبعضها بأحرف زائدة</p>
         </div>
         <div id="quranVersesSection" hidden>
@@ -3662,7 +3662,7 @@
         <div class="analyzer-actions">
           <button type="button" class="download-btn" id="analyzerRunBtn">حلّل</button>
         </div>
-        <p class="analyzer-note owner-only" id="analyzerNote">تغطية التحليل: 98.53% من صيغ القرآن المختلفة — الجذر أو الحرف</p>
+        <p class="analyzer-note owner-only" id="analyzerNote">تغطية التحليل: 98.54% من صيغ القرآن المختلفة — الجذر أو الحرف</p>
         <p class="analyzer-status" id="analyzerStatus" hidden aria-live="polite">جارٍ تحميل فهرس الكلمات…</p>
         <p class="analyzer-error" id="analyzerError" hidden aria-live="polite"></p>
         <div id="analyzerResults" hidden>
@@ -4977,7 +4977,7 @@
           <div class="op-card"><b id="opMeanings">٩٬٢٨٠</b><span>مدخل معنى موثّق</span></div>
           <div class="op-card"><b>٩٬٢٩٠</b><span>جذر موثّق المعنى</span></div>
           <div class="op-card"><b>١٢</b><span>باقٍ بلا معنى موثّق</span></div>
-          <div class="op-card"><b>٩٨٫٥٣٪</b><span>تغطية المحلّل</span></div>
+          <div class="op-card"><b>٩٨٫٥٤٪</b><span>تغطية المحلّل</span></div>
           <div class="op-card"><b>١٤٬٥٢٩/١٤٬٥٤٤</b><span>الذهب</span></div>
           <div class="op-card"><b>٨٩٫٤٨</b><span>جودة البيانات /١٠٠</span></div>
           <div class="op-card"><b>٤٧٫٥٢</b><span>الاكتمال /١٠٠</span></div>
@@ -5017,6 +5017,10 @@
       <footer class="app-footer">
         <nav class="footer-links" aria-label="روابط التطبيق">
           <button type="button" class="footer-link" id="aboutLink">عن المشروع</button>
+          <a class="footer-link" href="about.html">تعريف بأرومة</a>
+          <a class="footer-link" href="lab.html">المختبر</a>
+          <a class="footer-link" href="methodology.html">المنهجية والدقة</a>
+          <a class="footer-link" href="tools.html">الأدوات</a>
           <button type="button" class="footer-link" id="sourcesLink">المصادر</button>
           <button type="button" class="footer-link" id="methodologyLink">المنهجية</button>
           <a class="footer-link owner-only" href="data/api/openapi.json" target="_blank" rel="noopener">واجهة البيانات API</a>
@@ -6306,6 +6310,12 @@
           aboutView.hidden = view !== aboutView;
           sourcesView.hidden = view !== sourcesView;
           methodologyView.hidden = view !== methodologyView;
+          /* قسم الحديث والنقوش يُبنى في سكربت متأخر، فما كانش
+             في القائمة دي وفضل ظاهر مع «التحقق» في وقت واحد
+             (التحقق المستقل 2026-12-19). أي عرض ديناميكي
+             يختفي هنا زي الباقي. */
+          var dynView = document.getElementById('hadithInscriptionView');
+          if (dynView && view !== dynView) dynView.hidden = true;
           if(view&&view.setAttribute)view.setAttribute('aria-busy','false');
           if(view===hero)markCurrentNav(null);
         }
@@ -11283,10 +11293,12 @@
            المطابق للمرشح حرفيًا، وإلا الأول أبجديًا. */
         function analyzerBuildRootIndex(roots) {
           var byKey = {};
+          var counts = {};
           (roots || []).forEach(function (d) {
             var letters = (d.letters && d.letters.length ? d.letters : String(d.root || '').split(''));
             if (!letters.length) return;
             var hyph = letters.join('-');
+            counts[hyph] = d.quranCount || 0;
             var key = analyzerRootKey(letters);
             if (!byKey[key]) byKey[key] = [];
             if (byKey[key].indexOf(hyph) === -1) byKey[key].push(hyph);
@@ -11313,7 +11325,10 @@
               if (!letters.length) return false;
               var list = byKey[analyzerRootKey(letters)];
               return !!list && list.indexOf(hyph) !== -1;
-            }
+            },
+            /* عدد ورود الجذر القرآني كما في roots.json — دليل
+               قاعدة الأجوف عند تنازع الواو والياء والهمزة. */
+            count: function (hyph) { return counts[hyph] || 0; }
           };
         }
         /* الجذر المعروض: الجذر المسجل كما هو، إلا إذا كان حرفه
@@ -12303,6 +12318,190 @@
           }
           return null;
         }
+        /* ——— قاعدة الأجوف (التحقق المستقل 2026-12-19) ———
+           «باع» كانت مجهولة و«وباعوه» بجذر غلط بثقة (ب-ع-و)،
+           و«سار/نام» بهمزة مخترعة. القاعدة محاكاة على المصحف
+           والمعجم والأدب، وكل حارس من سرقة حقيقية ظهرت فيها
+           (فراش، لبان، بنت، كلنا، ثابت، مساكين، فتاها).
+           الصيغ: ماضٍ كامل، اسم فاعل، «م»، مضارع بالألف أو
+           بواو/ياء مع لاحقة فعلية، وقصير (بعت) لا يعمل إلا
+           بلا تجريد مسجل. حسم الواو والياء والهمزة من
+           البيانات: لفظ الجذع، ثم مضارع مسجل، ثم العدد
+           القرآني فائزًا صريحًا. ما لم تحسمه (قادوا) مجهول،
+           لا جذر غلط بثقة. حدود معلنة: الرسم العاري الملتبس
+           (تبيع، يسار، شدت بلا شدة)، والقصير الذي سبقه
+           التجريد (عدت) أو جذر سالم بنفس الرسم (نمت). */
+        var ANALYZER_HOLLOW_PRON = ['هما', 'كما', 'ها', 'هم', 'هن', 'كم', 'كن', 'ني', 'نا', 'ه', 'ك'];
+        function analyzerHollowStem(orig, norm, bareWord, bareDoubled, wordIndex, lemmaMap, rootIndex, allowShort) {
+          if (!norm || !bareWord || !rootIndex || typeof rootIndex.has !== 'function') return null;
+          var keys = lemmaMap && lemmaMap.keys ? lemmaMap.keys : {};
+          function countOf(r) { return typeof rootIndex.count === 'function' ? rootIndex.count(r) : 0; }
+          function cons(c) { return !!c && 'اويءأإآؤئىة'.indexOf(c) === -1; }
+          function strong(sufs) {
+            return sufs.length > 0 && ['وا', 'و', 'تا', 'تم', 'تما', 'تن', 'ون', 'ين', 'ان'].indexOf(sufs[0]) !== -1;
+          }
+          /* منافس سالم بنفس الرسم: «فاعل» (ثابت/قانت/يشارك) أو
+             «فعال» (فراش/لبان/نحاس/نعال) بجذر له ورود قرآني.
+             اللواحق الفعلية الصريحة (وا/تا/ون…) تتجاوزه، وضمير
+             الكاف والهاء بلا سابقة لا يُقرأ حرف جذر (باعك). */
+          function competing(sufs, allowPronoun) {
+            if (strong(sufs)) return false;
+            for (var i = 0; i + 3 < norm.length; i++) {
+              var a = norm.charAt(i), b = norm.charAt(i + 2), c = norm.charAt(i + 3);
+              if (norm.charAt(i + 1) === 'ا' && cons(a) && cons(b) && cons(c) &&
+                  !(allowPronoun && (c === 'ك' || c === 'ه')) && countOf(a + '-' + b + '-' + c) > 0) return true;
+              b = norm.charAt(i + 1);
+              if (norm.charAt(i + 2) === 'ا' && cons(a) && cons(b) && cons(c) &&
+                  countOf(a + '-' + b + '-' + c) > 0) return true;
+            }
+            return false;
+          }
+          function matchSuffix(rest, groups) {
+            for (var i = 0; i < groups.length; i++) {
+              var s = groups[i][0], allowP = groups[i][1];
+              if (rest === s) return s ? [s] : [];
+              if (allowP && rest.indexOf(s) === 0) {
+                var r = rest.slice(s.length);
+                if (ANALYZER_HOLLOW_PRON.indexOf(r) !== -1) return s ? [s, r] : [r];
+                if (s === 'تم' && r.charAt(0) === 'و' && ANALYZER_HOLLOW_PRON.indexOf(r.slice(1)) !== -1) return [s, r];
+              }
+            }
+            return null;
+          }
+          function choose(c1, c2, stem, kind) {
+            var cands = ['و', 'ي', 'أ'].map(function (m) { return c1 + '-' + m + '-' + c2; })
+              .filter(function (r) { return rootIndex.has(r); });
+            var hollow = cands.filter(function (r) { return r.split('-')[1] !== 'أ'; });
+            if (!hollow.length) return null;
+            var recs = keys[stem] || null;
+            if (recs) {
+              var inRec = cands.filter(function (r) {
+                return recs.some(function (x) { return x[2] === r; });
+              });
+              if (kind === 'past' && !inRec.length) return null;
+              var verb = inRec.filter(function (r) {
+                return recs.some(function (x) { return x[2] === r && x[0].indexOf('فعل') !== -1; });
+              });
+              if (verb.length === 1) return { root: verb[0] };
+              if (!verb.length && kind === 'past' && inRec.length === 1) return { root: inRec[0] };
+            }
+            var imp = hollow.filter(function (r) {
+              var b = c1 + r.split('-')[1] + c2;
+              return ['ي', 'ت', 'ن'].some(function (p) {
+                var f = p + b;
+                return (wordIndex && wordIndex[f] === r) ||
+                  (keys[f] || []).some(function (x) { return x[2] === r && x[0].indexOf('فعل') !== -1; });
+              });
+            });
+            if (imp.length === 1) return { root: imp[0] };
+            var sorted = cands.slice().sort(function (a, b) { return countOf(b) - countOf(a); });
+            if (countOf(sorted[0]) >= 2 && (sorted.length === 1 || countOf(sorted[0]) > countOf(sorted[1])))
+              return { root: sorted[0] };
+            return { ambiguous: cands };
+          }
+          /* «فتاها/فتاه» من فتى المسجلة في الفهرس، لا فاء عطف
+             و«تاه»: باقٍ ينتهي بألف وصيغته بالياء في الفهرس
+             يحسم الكلمة لصاحبها قبل أي قاعدة أجوف. */
+          if (wordIndex) {
+            for (var pi = 0; pi < ANALYZER_HOLLOW_PRON.length; pi++) {
+              var pn = ANALYZER_HOLLOW_PRON[pi];
+              if (norm.length > pn.length + 1 && norm.slice(-pn.length) === pn) {
+                var rem = norm.slice(0, -pn.length);
+                if (rem.charAt(rem.length - 1) === 'ا' &&
+                    Object.prototype.hasOwnProperty.call(wordIndex, rem.slice(0, -1) + 'ي')) return null;
+              }
+            }
+          }
+          var whole = keys[norm] || null;
+          var tries = [];
+          function add(kind, pre, stemStart, stemLen, stem, c1, c2, sufs, weight) {
+            var ch = choose(c1, c2, stem, kind);
+            if (!ch) return;
+            if (whole && (!ch.root || !whole.some(function (x) { return x[2] === ch.root; }))) return;
+            if (ch.ambiguous && (!strong(sufs) || kind === 'short')) return;
+            tries.push({ kind: kind, pre: pre, stemStart: stemStart, stemLen: stemLen,
+              sufs: sufs, root: ch.root || null, ambiguous: ch.ambiguous || null, weight: weight });
+          }
+          function doubledIn(a, b) {
+            return (bareDoubled || []).some(function (d) { return d >= a && d < b; });
+          }
+          var pastGroups = [['وا', 0], ['و', 1], ['تا', 1], ['ت', 1], ['ا', 1], ['', 1]];
+          var pres = ['', 'ول', 'فل', 'و', 'ف', 'ل'];
+          var i, pre, r, sufs;
+          for (i = 0; i < pres.length; i++) {
+            pre = pres[i];
+            if (pre && norm.indexOf(pre) !== 0) continue;
+            r = norm.slice(pre.length);
+            if (r.length >= 3 && cons(r.charAt(0)) && r.charAt(1) === 'ا' && cons(r.charAt(2)) &&
+                bareWord.charAt(pre.length + 1) === 'ا') {
+              sufs = matchSuffix(r.slice(3), pastGroups);
+              if (sufs && bareWord.charAt(bareWord.length - 1) !== 'ة' &&
+                  !doubledIn(pre.length, pre.length + 3) &&
+                  !competing(sufs, !pre && sufs.length === 1 && ANALYZER_HOLLOW_PRON.indexOf(sufs[0]) !== -1) &&
+                  !(sufs[0] === 'ا' && String(orig || '').indexOf('ً') !== -1))
+                add('past', pre, pre.length, 3, r.slice(0, 3), r.charAt(0), r.charAt(2), sufs, 'فعل');
+            }
+          }
+          if (tries.length) return tries[0];
+          var npres = ['', 'وال', 'فال', 'بال', 'كال', 'ال', 'لل', 'و', 'ف', 'ب', 'ل', 'ك'];
+          for (i = 0; i < npres.length; i++) {
+            pre = npres[i];
+            if (pre && norm.indexOf(pre) !== 0) continue;
+            r = norm.slice(pre.length);
+            if (r.length >= 4 && cons(r.charAt(0)) && r.charAt(1) === 'ا' && r.charAt(2) === 'ئ' && cons(r.charAt(3))) {
+              sufs = matchSuffix(r.slice(4), [['ون', 0], ['ين', 0], ['ان', 0], ['ات', 1], ['', 1]]);
+              if (sufs) add('part', pre, pre.length, 4, r.charAt(0) + 'ا' + r.charAt(3), r.charAt(0), r.charAt(3), sufs, 'فاعل');
+            }
+            if (r.length >= 4 && r.charAt(0) === 'م' && cons(r.charAt(1)) && r.charAt(2) === 'ا' && cons(r.charAt(3)) &&
+                bareWord.charAt(pre.length + 2) === 'ا') {
+              sufs = matchSuffix(r.slice(4), [['ات', 1], ['ان', 1], ['', 1]]);
+              if (sufs) add('m', pre, pre.length, 4, r.slice(1, 4), r.charAt(1), r.charAt(3), sufs, 'مفعل');
+            }
+          }
+          if (tries.length) return tries[0];
+          var ipres = ['', 'وس', 'فس', 'و', 'ف', 'س', 'ل'];
+          for (i = 0; i < ipres.length; i++) {
+            pre = ipres[i];
+            if (pre && norm.indexOf(pre) !== 0) continue;
+            r = norm.slice(pre.length);
+            if (r.length >= 4 && 'يتن'.indexOf(r.charAt(0)) !== -1 && cons(r.charAt(1)) && r.charAt(2) === 'ا' &&
+                cons(r.charAt(3)) && bareWord.charAt(pre.length + 2) === 'ا') {
+              sufs = matchSuffix(r.slice(4), [['ون', 1], ['ين', 1], ['ان', 1], ['ن', 1], ['', 1]]);
+              if (sufs && bareWord.charAt(bareWord.length - 1) !== 'ة' && !competing(sufs, false) &&
+                  !doubledIn(pre.length, pre.length + 4))
+                add('impA', pre, pre.length, 4, r.slice(1, 4), r.charAt(1), r.charAt(3), sufs, 'يفعل (مضارع)');
+            }
+            if (r.length >= 4 && 'تن'.indexOf(r.charAt(0)) !== -1 && cons(r.charAt(1)) &&
+                'وي'.indexOf(r.charAt(2)) !== -1 && cons(r.charAt(3))) {
+              sufs = matchSuffix(r.slice(4), [['ون', 1], ['ين', 1], ['ان', 1], ['ن', 1]]);
+              var cand = r.charAt(1) + '-' + r.charAt(2) + '-' + r.charAt(3);
+              if (sufs && rootIndex.has(cand) && !(whole && !whole.some(function (x) { return x[2] === cand; })))
+                tries.push({ kind: 'impTN', pre: pre, stemStart: pre.length, stemLen: 4,
+                  sufs: sufs, root: cand, ambiguous: null, weight: 'يفعل (مضارع)' });
+            }
+          }
+          if (tries.length) return tries[0];
+          if (!allowShort) return null;
+          for (i = 0; i < pres.length; i++) {
+            pre = pres[i];
+            if (pre && norm.indexOf(pre) !== 0) continue;
+            r = norm.slice(pre.length);
+            if (r.length < 3 || !cons(r.charAt(0)) || !cons(r.charAt(1))) continue;
+            sufs = matchSuffix(r.slice(2), [['تما', 1], ['تم', 1], ['تن', 1], ['نا', 1], ['ت', 1]]);
+            if (!sufs) continue;
+            /* سالم بنفس الرسم (بنت/نمت/نبتها)، أو شدة في الجذع
+               (شدّت/نصّته)، أو مضعّف قبل ضمير (قصته)، أو جذر
+               سالم يبدأ بالسابقة نفسها (وجدتما/وصفنا/وطنت)،
+               أو اسم ينتهي بنون قبل «نا» — كلها تسبق القصير. */
+            if (sufs[0].charAt(0) === 'ت' && rootIndex.has(r.charAt(0) + '-' + r.charAt(1) + '-ت')) continue;
+            if (doubledIn(pre.length, pre.length + 2)) continue;
+            if (sufs[0] === 'ت' && sufs.length > 1 && countOf(r.charAt(0) + '-' + r.charAt(1) + '-' + r.charAt(1)) > 0) continue;
+            if (pre && countOf(pre.charAt(pre.length - 1) + '-' + r.charAt(0) + '-' + r.charAt(1)) > 0) continue;
+            if (sufs[0] === 'نا' && countOf(r.charAt(0) + '-' + r.charAt(1) + '-ن') > 0) continue;
+            add('short', pre, pre.length, 2, r.charAt(0) + 'ا' + r.charAt(1), r.charAt(0), r.charAt(1), sufs, 'فعل');
+          }
+          return tries[0] || null;
+        }
         function analyzerAnalyzeWord(pair, wordIndex, rootIndex, lemmaMap) {
           var orig = pair.orig;
           var norm = pair.norm;
@@ -12465,6 +12664,25 @@
               stripPath = yehStem.stripPath;
               return analyzerFinishWord(orig, norm, bareWord, bareDoubled, found, yehStem.display, via,
                 stripPath, false, yehStem.weight, lemmaMap, yehStem.combo, rootIndex);
+            }
+            /* قاعدة الأجوف — بعد الفهرس المباشر وقواعد الجذوع،
+               وقبل قبول التجريد: «بان/لام/كال» تجريدها يخترع
+               باءً ولامًا حرفي جر، أما الصيغة القصيرة (بعت) فلا
+               تعمل إلا إذا لم يجد التجريد شيئًا (كلنا/صرنا
+               للفهرس). الصيغة الفعلية التي لم تحسمها البيانات
+               (قادوا) ترجع مجهولة، لا بجذر غلط بثقة. */
+            var hollowStem = analyzerHollowStem(orig, norm, bareWord, bareDoubled, wordIndex, lemmaMap, rootIndex, !stripped);
+            if (hollowStem && hollowStem.ambiguous) {
+              return { orig: orig, norm: norm, kind: 'unknown', root: null, recorded: null,
+                weight: null, types: [], certain: false, via: null,
+                segmentation: emptySeg(), forwardWeight: null };
+            }
+            if (hollowStem && hollowStem.root) {
+              var hollowPath = { preLen: hollowStem.pre.length, sufLen: 0,
+                prefixes: hollowStem.pre ? [hollowStem.pre] : [], suffixes: hollowStem.sufs.slice() };
+              hollowStem.sufs.forEach(function (x) { hollowPath.sufLen += x.length; });
+              return analyzerFinishWord(orig, norm, bareWord, bareDoubled, hollowStem.root, hollowStem.root, 'rule',
+                hollowPath, false, hollowStem.weight, lemmaMap, null, rootIndex);
             }
             if (stripped) {
               found = stripped.root;
@@ -13506,11 +13724,11 @@
         var analyzerRootIndex = null;
         /* تغطية المحلل الصرفي المقاسة على صيغ القرآن المختلفة
            (scripts/test-analyzer-coverage.mjs →
-           data/analyzer-coverage.json): 98.53% من الصيغ
+           data/analyzer-coverage.json): 98.54% من الصيغ
            المختلفة حُلِّلت (جذر أو حرف). تُحدَّث يدويًا مع كل
            قياس جديد؛ والمدقق يقارنها بملف التغطية. إن نزلت عن
            95% عاد سطر «تحليل تقريبي» بدل الرقم الحقيقي. */
-        var ANALYZER_COVERAGE_PCT = 98.53;
+        var ANALYZER_COVERAGE_PCT = 98.54;
         var analyzerLemmasPromise = null;
         var analyzerLemmasData = null;
         /* جلب خريطة ألفاظ المحلل كسولًا مع فهرس الكلمات: تحسّن
@@ -24420,7 +24638,7 @@ var D={
 "فحص الذكاء الاصطناعي النهائي":"Final AI check","القياس المرجعي النهائي":"Final benchmark",
 "الانحدار الكامل النهائي":"Final full regression","تحليل الفجوات النهائي":"Final gap analysis",
 "الاكتمال النهائي":"Final completeness","البوابة النهائية":"Final gate","الأوزان":"Patterns",
-"التوثيق":"Documentation","عن المشروع":"About","المصادر":"Sources","المنهجية":"Methodology",
+"التوثيق":"Documentation","عن المشروع":"About","تعريف بأرومة":"About Arumah","الأدوات":"Tools","المنهجية والدقة":"Methodology","المختبر":"Lab","المصادر":"Sources","المنهجية":"Methodology",
 "أدوات متقدمة — للباحث والمطوّر":"Advanced tools — for researcher and developer",
 "لوحة التحكم":"Control panel","إغلاق":"Close","رجوع":"Back","رجوع إلى البحث":"Back to search",
 "رجوع إلى الحروف":"Back to letters","رجوع إلى الرئيسية":"Back to home","الرئيسية":"Home",
@@ -24517,6 +24735,10 @@ document.body.appendChild(audioBtn);
 /* Hadith + inscription section */
 var main=document.querySelector('main')||document.body;
 var sec=el('section','view close-gaps-view');sec.id='hadithInscriptionView';sec.hidden=true;
+var hiHead=el('div','view-head');var hiBack=el('button','back-btn','رجوع إلى الرئيسية');
+hiBack.type='button';hiBack.id='hadithBackBtn';
+hiBack.addEventListener('click',function(){sec.hidden=true;var h=document.querySelector('.hero');if(h)h.hidden=false;window.scrollTo(0,0);});
+hiHead.appendChild(hiBack);sec.appendChild(hiHead);
 sec.appendChild(el('h2','view-title','الحديث والنقوش'));
 sec.appendChild(el('p','view-sub','بداية موثقة صغيرة بمصادر مرخصة: حديثان من صحيح البخاري عبر ويكي مصدر العربية (CC BY-SA 4.0، الأصل ملك عام) ونقش النمارة بقراءة دوسو ١٩٠٥. لا درجات صحة مخترعة، والمواضع المتنازع عليها معلنة.'));
 var box=el('div','close-gaps-box');sec.appendChild(box);
@@ -24553,7 +24775,10 @@ if(litBtn&&litBtn.parentNode){
   litBtn.parentNode.insertBefore(b,litBtn.nextSibling);
   b.addEventListener('click',function(){
     document.querySelectorAll('.view').forEach(function(v){v.hidden=true;});
-    sec.hidden=false;loadHI();sec.scrollIntoView({behavior:'smooth'});
+    /* الرئيسية .hero مش .view، فكانت بتفضل ظاهرة تحت القسم
+       (البحث والتنقل ظاهرين، ومفيش رجوع) — التحقق المستقل. */
+    var h=document.querySelector('.hero');if(h)h.hidden=true;
+    sec.hidden=false;loadHI();window.scrollTo(0,0);
   });
 }
 /* Lemma candidates on root page */
