@@ -139,7 +139,7 @@ for (const marker of ['advancedSearchView', 'advancedSearchBtn', 'function openA
 }
 check('SW v79 both, advanced-search not precached', ['sw.js', 'assets/sw.js'].every((f) => {
   const sw = fs.readFileSync(path.join(root, f), 'utf8');
-  return sw.includes('arumah-static-v154') && !sw.includes('data/advanced-search');
+  return sw.includes('arumah-static-v155') && !sw.includes('data/advanced-search');
 }));
 check('gold recorded', meta.inventory.gold.correctDistinct === 14529 &&
   meta.inventory.gold.coveredDistinct === 14544 &&

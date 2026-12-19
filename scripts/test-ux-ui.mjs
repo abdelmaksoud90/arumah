@@ -129,7 +129,7 @@ check('homepage weight recorded exact at phase78',
 check('ux-ui not fetched on homepage',!html.includes('data/ux-ui'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v99 no ux-ui precache',sw.includes('arumah-static-v154')&&
+ check(f+' v99 no ux-ui precache',sw.includes('arumah-static-v155')&&
   !sw.includes('data/ux-ui'));}
 /* خط الأساس والضوابط */
 check('inventory baseline',meta.inventory.roots===9302&&

@@ -89,7 +89,7 @@ check('ui lazy',html.includes('id="documentationView"')&&
  html.includes('documentationView.hidden = view !== documentationView'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v154')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v155')&&
   !/PRECACHE_URLS[\s\S]*?data\/documentation/.test(sw));}
 check('limits declared',meta.limits.length===4&&
  meta.declaration.includes('المصحف حرفي'));

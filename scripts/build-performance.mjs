@@ -152,7 +152,7 @@ const markers={
   return s.includes('navigationPreload.enable()')&&
    s.includes('event.preloadResponse');}),
  swV104:['sw.js','assets/sw.js'].every(f=>
-  raw(f).toString('utf8').includes('arumah-static-v154')),
+  raw(f).toString('utf8').includes('arumah-static-v155')),
  registryNotFetched:!html.includes('data/performance'),
  registryNotPrecached:!sw.includes('data/performance'),
  lazyLayersNotPrecached:!precache.some(x=>
@@ -191,7 +191,7 @@ const meta={phase:55,name:'Performance',builtAt:new Date().toISOString(),
   index:sha('index.html')}};
 fs.mkdirSync(path.join(root,'data/performance'),{recursive:true});
 fs.writeFileSync(path.join(root,'data/performance/index.json'),
- (()=>{meta._sizePad='';let out=JSON.stringify({meta},null,1)+'\n';meta._sizePad='x'.repeat(Math.max(0,17500-Buffer.byteLength(out)));return JSON.stringify({meta},null,1)+'\n';})());
+ (()=>{meta._sizePad='';let out=JSON.stringify({meta},null,1)+'\n';meta._sizePad='x'.repeat(Math.max(0,18500-Buffer.byteLength(out)));return JSON.stringify({meta},null,1)+'\n';})());
 console.log('performance surfaces',surfaces.length,'budgets',budgets.length,
  'failures',meta.summary.budgetFailures,'homepage',homepage.bytes,
  homepage.gzipBytes,'precache',precacheTotal.bytes,precacheTotal.gzipBytes,

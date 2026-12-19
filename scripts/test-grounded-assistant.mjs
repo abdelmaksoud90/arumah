@@ -15,7 +15,7 @@ check('quran controls',inv.quranMismatch===0&&inv.ktbVerses===279&&inv.elmVerses
 check('gold/coverage',inv.gold.correctDistinct===14529&&inv.gold.coveredDistinct===14544&&inv.gold.wrongDistinct===12&&inv.gold.wrongTokens===27&&inv.coveragePct===98.54);
 for(const s of meta.sources)check('source hash '+s.path,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,s.path))).digest('hex')===s.sha256);
 check('ui lazy',['assistantView','assistantBtn','المساعد المؤسس على البيانات',"fetch('data/grounded-assistant/index.json')",'لا دليل مسجل'].every(m=>html.includes(m))&&html.split("fetch('data/grounded-assistant/index.json')").length===2);
-for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');check(f+' v84 lazy',sw.includes('arumah-static-v154')&&!sw.includes('data/grounded-assistant'));}
+for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');check(f+' v84 lazy',sw.includes('arumah-static-v155')&&!sw.includes('data/grounded-assistant'));}
 const a=html.indexOf('/* ASSISTANT-CORE-START */'),b=html.indexOf('/* ASSISTANT-CORE-END */');
 check('core markers',a>=0&&b>a);
 const ctx={console};vm.createContext(ctx);

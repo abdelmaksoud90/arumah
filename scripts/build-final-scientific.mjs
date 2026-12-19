@@ -71,7 +71,7 @@ const markers={
  draftLabel:html.includes('مسودة — لم تُراجَع'),
  unsupportedLabel:html.includes('لا مصدر موثق مرخّص بعد'),
  swV124:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v154')),
+  raw(f).includes('arumah-static-v155')),
  registryLazyFetch:(html.match(/data\/final-scientific/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-scientific'),
  textContentOnly:!html.includes('finalScientificResultEl.innerHTML')&&

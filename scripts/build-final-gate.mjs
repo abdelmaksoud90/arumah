@@ -62,7 +62,7 @@ const sal=meanings.meanings.find(m=>m.root==='س-أ-ل');
 const markers={
  salVerbatim:!!sal&&sal.summary.startsWith('السؤال: طلبُ الشيءِ أو الخبر'),
  swV129:['sw.js','assets/sw.js'].every(f=>
-  raw(f).includes('arumah-static-v154')),
+  raw(f).includes('arumah-static-v155')),
  registryLazyFetch:(html.match(/data\/final-gate/g)||[]).length===1,
  registryNotPrecached:!raw('sw.js').includes('data/final-gate'),
  textContentOnly:!html.includes('finalGateResultEl.innerHTML')&&

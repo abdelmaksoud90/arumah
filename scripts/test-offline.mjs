@@ -37,7 +37,7 @@ check('precache core only',block.includes('data/offline/index.json')&&
  !block.includes('data/evidence')&&!block.includes('data/lexicons')&&
  block.includes('data/roots.json')&&block.includes('data/word-index.json'));
 check('sw v108 both packs preserved',[sw,swA].every(s=>
- s.includes('arumah-static-v154')&&s.includes('arumah-packs-v1')&&
+ s.includes('arumah-static-v155')&&s.includes('arumah-packs-v1')&&
  s.includes('key !== PACK_CACHE')&&s.includes('skipWaiting')&&
  s.includes('clients.claim')&&s.includes('navigationPreload')));
 check('strategies declared',meta.runtime.strategies.length===4&&

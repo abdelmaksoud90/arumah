@@ -78,7 +78,7 @@ check('ui lazy',html.includes('id="regressionView"')&&
  html.includes('id="regressionBtn"'));
 for(const f of ['sw.js','assets/sw.js']){
  const sw=raw(f);
- check(f+' v122 no precache',sw.includes('arumah-static-v154')&&
+ check(f+' v122 no precache',sw.includes('arumah-static-v155')&&
   !/PRECACHE_URLS[\s\S]*?data\/regression/.test(sw));}
 check('limits declared',meta.limits.length===4&&
  meta.declaration.includes('ألا تكسر القديمة'));

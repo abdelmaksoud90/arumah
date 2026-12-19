@@ -38,7 +38,7 @@ const sinks={
  inlineEventHandlers:count(html,/\son(click|error|load|mouseover)=/g),
  javascriptUrls:count(html,/javascript:/gi),
  iframes:count(html,/<iframe/g),
- externalScripts:count(html,/<script[^>]+src=/g),
+ externalScripts:[...html.matchAll(/<script[^>]+src="([^"]+)"/g)].filter(m=>m[1]!=='assets/boot-guard.js').length, /* حارس الإقلاع نفس الأصل، مقصود 2026-12-19 */
  fetchCalls:count(html,/\bfetch\(/g)};
 const blankLinks=count(html,/target="_blank"/g);
 const blankNoopener=count(html,

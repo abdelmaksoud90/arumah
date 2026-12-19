@@ -111,7 +111,7 @@ const meta={phase:58,name:'API',builtAt:new Date().toISOString(),
  resources,layers,examples,
  markers:{catalogLinkInFooter:html.includes('data/api/openapi.json'),
   catalogNotPrecached:!sw.includes('data/api'),
-  noWriteClaim:true,swV107:sw.includes('arumah-static-v154')},
+  noWriteClaim:true,swV107:sw.includes('arumah-static-v155')},
  limitations:[
   'ليست API خادم: لا استعلام بمعلمات ولا تصفح خادمي؛ العميل يجلب الملف/الشريحة ويعالج محليًا',
   'بعض الطبقات كبيرة (عشرات الميجا): اجلب الفهرس والشريحة اللازمة فقط',

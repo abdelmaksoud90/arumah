@@ -143,7 +143,7 @@ const markers={
   return s.includes('navigationPreload.enable()')&&
    s.includes('event.preloadResponse');}),
  swV122:['sw.js','assets/sw.js'].every(f=>
-  raw(f).toString('utf8').includes('arumah-static-v154')),
+  raw(f).toString('utf8').includes('arumah-static-v155')),
  registryLazyFetch:(html.match(/data\/final-performance/g)||[]).length===1,
  registryNotPrecached:!sw.includes('data/final-performance'),
  lazyLayersNotPrecached:!precache.some(x=>
@@ -179,7 +179,7 @@ const rows=[
   ' وgzip ‏'+phase55.homepageGzipBytes+' فالنمو '+
   (homepage.bytes-phase55.homepageBytes)+' بايت من عروض المراحل المحتجزة، داخل الميزانية'),
  C('precache','الحفظ المسبق',precacheTotal.bytes,
-  precacheTotal.files===13&&precacheTotal.bytes<=3720000&&
+  precacheTotal.files===14&&precacheTotal.bytes<=3720000&&
   precacheTotal.gzipBytes<=750000,
   'حفظ مسبق '+precacheTotal.files+' ملفات و'+precacheTotal.bytes+
   ' بايت خامًا و'+precacheTotal.gzipBytes+' مضغوطًا؛ كان في Phase 55 ‏'+

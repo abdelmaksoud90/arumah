@@ -138,8 +138,8 @@ const meta={
   fallbackRegistration:html.includes("register('assets/sw.js')")},
  offlinePage:{file:'assets/offline.html',bytes:size('assets/offline.html'),
   honestClaim:!offlineHtml.includes('سيعمل التطبيق كاملًا')},
- markers:{swV108:sw.includes('arumah-static-v154')&&
-   swA.includes('arumah-static-v154'),
+ markers:{swV108:sw.includes('arumah-static-v155')&&
+   swA.includes('arumah-static-v155'),
   offlineView:html.includes('id="offlineView"'),
   offlineLazy:html.includes("fetch('data/offline/index.json')"),
   precacheOfflineIndex:block.includes('data/offline/index.json'),

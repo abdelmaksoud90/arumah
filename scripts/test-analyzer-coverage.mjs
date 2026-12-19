@@ -263,9 +263,9 @@ const summary = {
   uncoveredTokens: uncovered.reduce((s, u) => s + u.count, 0),
   wrongDistinct: wrong.length,
   wrongTokens: wrong.reduce((s, w) => s + w.count, 0),
-  elapsedMs: ms,
+  /* elapsedMs مش في الملف: زمن التشغيل بيغيّر بصمة الملف كل مرة ويكسر بصمات المصادر في الطبقات التابعة (2026-12-19) */
 };
-console.log(JSON.stringify(summary, null, 2));
+console.log(JSON.stringify({...summary, elapsedMs: ms}, null, 2));
 console.log('\n— أعلى 100 صيغة متكررة بلا جذر ولا حرف —');
 for (const u of uncovered.slice(0, 100)) {
   console.log(`${u.count}\t${u.form}\t(${u.norm})`);

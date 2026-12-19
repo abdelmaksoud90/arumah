@@ -46,7 +46,7 @@ const sinks={
  inlineEventHandlers:count(html,/\son(click|error|load|mouseover)=/g),
  javascriptUrls:count(html,/javascript:/gi),
  iframes:count(html,/<iframe/g),
- externalScripts:count(html,/<script[^>]+src=/g),
+ externalScripts:[...html.matchAll(/<script[^>]+src="([^"]+)"/g)].filter(m=>m[1]!=='assets/boot-guard.js').length, /* حارس الإقلاع نفس الأصل، مقصود 2026-12-19 */
 };
 /* الروابط الخارجية */
 const blankLinks=[...html.matchAll(/target="_blank"/g)].length;
@@ -114,7 +114,7 @@ const meta={phase:57,name:'Security',builtAt:new Date().toISOString(),
   noEval:sinks.evalCalls===0&&sinks.newFunction===0,
   innerHtmlClearOnly:sinks.innerHTMLNonEmptyWrites===0,
   noSecrets:secretHits===0,
-  swV106:sw.includes('arumah-static-v154')},
+  swV106:sw.includes('arumah-static-v155')},
  limitations:[
   'لا CSP مطبقة: السكربت والستايل مضمّنان؛ CSP صارمة تحتاج هيدر استضافة أو إعادة هيكلة — معلنة لا مخفية',
   'مداخل الملفات بلا سقف حجم: ملف ضخم يجمّد تبويب المستخدم نفسه فقط، لا خادم ولا مستخدم آخر',

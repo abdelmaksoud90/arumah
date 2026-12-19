@@ -19,7 +19,7 @@ for(const[p,h]of Object.entries(meta.sourceHashes))
  check('source hash '+p,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex')===h);
 check('ui lazy',['conflictView','conflictBtn','نظام التعارضات','تعارضات هذا الجذر',"fetch('data/conflict/index.json')",'function conflictFilter','function openConflict','function loadRootConflicts'].every(m=>html.includes(m))&&html.split("fetch('data/conflict/index.json')").length===3);
 for(const f of ['sw.js','assets/sw.js']){const sw=fs.readFileSync(path.join(root,f),'utf8');
- check(f+' v89 lazy',sw.includes('arumah-static-v154')&&!sw.includes('data/conflict'));}
+ check(f+' v89 lazy',sw.includes('arumah-static-v155')&&!sw.includes('data/conflict'));}
 /* independent recomputation */
 const shards=fs.readdirSync(path.join(root,'data/comparison')).filter(f=>f.endsWith('.json')&&f!=='index.json')
  .flatMap(f=>read(path.join('data/comparison',f)).roots||[]);
