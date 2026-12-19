@@ -3,7 +3,7 @@
   "phase": 23,
   "name": "NLP ENGINE",
   "schemaVersion": 1,
-  "builtAt": "2026-12-17T07:30:41.523Z",
+  "builtAt": "2026-12-18T23:52:17.622Z",
   "declaration": "خط معالجة قواعدي/بياناتي بالكامل فوق محركات أرومة القائمة (المحلل والصرف والسجل المعجمي) — لا نموذج خارجي ولا ذكاء اصطناعي، وكل رقم مقيس على مدونة المصحف أو الذهب المسجل، وما لا يُقاس لا يُدّعى.",
   "stages": [
    {
@@ -45,11 +45,11 @@
     "measured": {
      "distinctForms": 17619,
      "tokens": 78245,
-     "analyzedDistinct": 17360,
-     "analyzedDistinctPct": 98.53,
-     "withRootDistinct": 17001,
+     "analyzedDistinct": 17362,
+     "analyzedDistinctPct": 98.54,
+     "withRootDistinct": 17003,
      "particleDistinct": 359,
-     "uncoveredDistinct": 259,
+     "uncoveredDistinct": 257,
      "uncoveredTokens": 2308,
      "goldCovered": 14544,
      "goldCorrect": 14529,
@@ -158,7 +158,7 @@
    },
    {
     "label": "صيغة غير مغطاة (مجهولة بلا جذر مفروض)",
-    "distinct": 259,
+    "distinct": 257,
     "tokens": 2308
    },
    {
@@ -196,11 +196,11 @@
    },
    {
     "file": "data/analyzer-coverage.json",
-    "sha256": "984e35f8cb3af1eca11ad8d34d7998c57b80645433c3c5ab79dc03fc55f911e9"
+    "sha256": "568f17330fd3aafeaca2fdcac991663da4e412d5ecc9ac10740b0add537571ab"
    },
    {
     "file": "data/lexical/index.json",
-    "sha256": "b6da8ffb41f3f2b6f9a02171a7c1622d1c3a49dc4d60ee90e65d896fba9418b1"
+    "sha256": "ebc445f284a02e2108704bc74698b20a1324bcf304ff952951aadd5975a58840"
    },
    {
     "file": "data/word-index.json",

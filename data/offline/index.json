@@ -2,13 +2,13 @@
  "meta": {
   "phase": 59,
   "name": "العمل دون اتصال — Offline",
-  "builtAt": "2026-12-17T07:52:00.686Z",
+  "builtAt": "2026-12-18T23:59:23.467Z",
   "declaration": "دون اتصال جزئي صادق: precache صغير مقيس للأساسيات، وطبقات كسولة تُخزَّن بعد أول استعمال أو بحزم اختيارية بطلبك وبأحجام معلنة. لا ادعاء أن التطبيق كامل دون اتصال، ولا مزامنة ولا حساب.",
   "inventory": {
    "roots": 9302,
    "verses": 6236,
    "records": 30215,
-   "coveragePct": 98.53,
+   "coveragePct": 98.54,
    "goldCorrect": 14529,
    "goldCovered": 14544,
    "wrong": 12,
@@ -18,13 +18,13 @@
    "quranMismatch": 0
   },
   "precache": {
-   "cache": "arumah-static-v149",
+   "cache": "arumah-static-v154",
    "entries": [
     {
      "url": "index.html",
      "file": "index.html",
-     "bytes": 1837726,
-     "sha256": "4b6d41132509eaf1b717563266aeed9e0e442801a1dc4e852ada05a8d3779d16"
+     "bytes": 1853784,
+     "sha256": "aa49aea1e8dac55f1aa4137c4fba84405b3e3a400f9315e152cd179de11545e5"
     },
     {
      "url": "data/roots.json",
@@ -90,7 +90,7 @@
      "url": "data/offline/index.json",
      "file": "data/offline/index.json",
      "bytes": 40504,
-     "sha256": "0a03ff66ce92e891cca5a091dce54381dee4e7377e581a315dc6d5a80d55fc05"
+     "sha256": "4a047881ff7e5ccd72b078e98d75d7a0f16fdce89dacd80e57b7a237f0aa6e0c"
     },
     {
      "url": "assets/offline.html",
@@ -100,9 +100,9 @@
     }
    ],
    "entryCount": 13,
-   "bytes": 3685238,
+   "bytes": 3701296,
    "uniqueFiles": 13,
-   "uniqueBytes": 3685238,
+   "uniqueBytes": 3701296,
    "note": "data/offline/index.json مرجع ذاتي: حجمه وبصمته داخل نفسه لا يثبتان بعد إعادة البناء، ويُحدَّث بـSWR؛ بلا تكرار ./؛ ملفات حرجة صغيرة مضافة (analyzer-lemmas/meanings-index/weights/offline-index) ضمن ميزانية معاد تأسيسها موثقة"
   },
   "runtime": {
@@ -129,7 +129,7 @@
     }
    ],
    "caches": [
-    "arumah-static-v149",
+    "arumah-static-v154",
     "arumah-fonts-v1",
     "arumah-packs-v1",
     "arumah-data-v1"
@@ -180,7 +180,7 @@
     {
      "layer": "analyzer-coverage.json",
      "files": 1,
-     "bytes": 28039,
+     "bytes": 27849,
      "precached": false
     },
     {
@@ -204,7 +204,7 @@
     {
      "layer": "automated-testing",
      "files": 1,
-     "bytes": 27083,
+     "bytes": 27658,
      "precached": false
     },
     {
@@ -216,7 +216,7 @@
     {
      "layer": "benchmark",
      "files": 1,
-     "bytes": 11286,
+     "bytes": 11289,
      "precached": false
     },
     {
@@ -234,7 +234,7 @@
     {
      "layer": "code-cleanup",
      "files": 1,
-     "bytes": 16134,
+     "bytes": 16189,
      "precached": false
     },
     {
@@ -336,13 +336,13 @@
     {
      "layer": "final-benchmark",
      "files": 1,
-     "bytes": 20578,
+     "bytes": 20584,
      "precached": false
     },
     {
      "layer": "final-code-audit",
      "files": 1,
-     "bytes": 10112,
+     "bytes": 10167,
      "precached": false
     },
     {
@@ -606,7 +606,7 @@
     {
      "layer": "versioned-data",
      "files": 1,
-     "bytes": 307326,
+     "bytes": 307324,
      "precached": false
     },
     {
@@ -635,7 +635,7 @@
     }
    ],
    "files": 1158,
-   "bytes": 314673073,
+   "bytes": 314673575,
    "note": "كل طبقات data عدا raw وoffline؛ لا تُحفظ مسبقًا عدا roots وword-index"
   },
   "packs": [
