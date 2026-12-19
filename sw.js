@@ -2,7 +2,7 @@
    يخزّن صفحة التطبيق وملف البيانات والخطوط والأيقونات ليعمل التطبيق بدون إنترنت،
    ويعرض صفحة احتياطية عند فشل التنقّل بدون اتصال. */
 
-var STATIC_CACHE = 'arumah-static-v149';
+var STATIC_CACHE = 'arumah-static-v154';
 var FONT_CACHE = 'arumah-fonts-v1';
 /* Phase 59: حزم اختيارية بطلب المستخدم — لا تُمسح عند التفعيل */
 var PACK_CACHE = 'arumah-packs-v1';
@@ -99,7 +99,9 @@ self.addEventListener('fetch', function (event) {
       }).then(function (response) {
         if (response && response.ok) {
           var copy = response.clone();
-          caches.open(STATIC_CACHE).then(function (cache) { cache.put(appUrl('index.html'), copy); });
+          /* Stage 1: كل صفحة تُخزَّن بمفتاحها — about.html لا تكتب فوق index.html */
+          var key = /\/(index\.html)?$/.test(url.pathname) ? appUrl('index.html') : request;
+          caches.open(STATIC_CACHE).then(function (cache) { cache.put(key, copy); });
         }
         return response;
       }).catch(function () {
