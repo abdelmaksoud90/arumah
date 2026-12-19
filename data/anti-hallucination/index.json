@@ -3,7 +3,7 @@
   "phase": 36,
   "name": "AI ANTI-HALLUCINATION",
   "schemaVersion": 1,
-  "builtAt": "2026-12-17T07:46:08.761Z",
+  "builtAt": "2026-12-19T00:03:24.320Z",
   "declaration": "منع هلوسة حتمي بلا نموذج توليدي: ممنوع اختراع جذر أو معنى أو مصدر أو استشهاد أو آية أو حديث أو صفحة أو تكرار؛ عند غياب البيانات UNKNOWN / INSUFFICIENT EVIDENCE — «لا توجد بيانات موثقة كافية.» لا دليل مسجل.",
   "method": "تحقق من ادعاء منظم ضد طبقات مسجلة فقط (جذور/معانٍ/فهرس كلمات/مصحف حرفي/أوزان/كتب تسعة) + حارس إجابة مساعد يحجب غير المستوفي + تدقيق استشهادات على أسطح المساعد والتصدير والواجهة.",
   "unknownLabel": "UNKNOWN / INSUFFICIENT EVIDENCE — لا توجد بيانات موثقة كافية. لا دليل مسجل",
@@ -401,7 +401,7 @@
     "particleOverrideDistinct": 0,
     "particleOverrideTokens": 0
    },
-   "coveragePct": 98.53,
+   "coveragePct": 98.54,
    "generativeInference": 0,
    "externalModel": 0
   },
@@ -427,7 +427,7 @@
    },
    {
     "path": "data/patterns.json",
-    "sha256": "70de8b7f9cb441f916c321092db815dd3996b7b7531f0ae1a1be4c3e577a151a"
+    "sha256": "345827d5ecf414cb7777d4fd6d5bbfd2b96394e56a8fa5caa3ea7334a9ea4a88"
    },
    {
     "path": "data/quran.json",
@@ -439,11 +439,11 @@
    },
    {
     "path": "data/grounded-assistant/index.json",
-    "sha256": "66604e7fd1831488e6ca4e69caa9f3469cb8153c70cbd62fe91976e7226fe200"
+    "sha256": "ff51be7b3df5d69deb8d441bd04329d7857cd89fcecb436bb768aefd896fde24"
    },
    {
     "path": "data/academic-export/index.json",
-    "sha256": "7d0c45ff65f7d64e90de4d063feb4d8c8cd6de95e7ab7146b0857d71f0ccbc3f"
+    "sha256": "8a8860a44f0b3081760d3d2d01fd3bf455ec30cb57c4810b3db24d62456d80fa"
    },
    {
     "path": "data/evidence/index.json",

@@ -3,7 +3,7 @@
   "phase": 54,
   "name": "Accessibility",
   "schemaVersion": 1,
-  "builtAt": "2026-12-17T07:51:39.104Z",
+  "builtAt": "2026-12-18T23:53:48.857Z",
   "declaration": "تدقيق إمكانية وصول بنيوي ومقيس: لوحة مفاتيح وقارئ شاشة وتركيز وتباين WCAG من الرموز وتكبير خط وحركة مخفضة وHTML دلالي، بإصلاح المثبت فقط وبلا تغيير منطق أو بيانات.",
   "method": "بناء حتمي من index.html: حساب تباين 42 زوج رموز بمعادلة WCAG النسبية، وفحص تسميات الضوابط الثابتة (label for/تغليف/aria) وأسماء الأزرار والمعرّفات ومراجع aria-labelledby والمعالم والعناوين وtabindex وعلامات التركيز والحركة؛ أي زوج تحت 4.5:1 أو ضابط بلا تسمية يوقف البناء.",
   "publishState": {
@@ -28,7 +28,7 @@
    "headingsH1": 1,
    "landmarkNav": 3,
    "positiveTabindex": 0,
-   "homepageBytes": 1837726,
+   "homepageBytes": 1853784,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
@@ -574,7 +574,7 @@
    "quranMismatch": 0,
    "ktbVerses": 279,
    "elmVerses": 728,
-   "coveragePct": 98.53,
+   "coveragePct": 98.54,
    "meanings": 9290,
    "senses": 9380,
    "evidence": 85181,

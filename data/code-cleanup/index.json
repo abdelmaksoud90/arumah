@@ -3,7 +3,7 @@
   "phase": 69,
   "name": "Code Cleanup",
   "schemaVersion": 1,
-  "builtAt": "2026-12-17T07:51:48.283Z",
+  "builtAt": "2026-12-18T23:53:55.494Z",
   "declaration": "تنظيف كود مقيس بلا تغيير سلوك: حُذف المثبت فقط بالمسح — 5 استيرادات غير مستخدمة و10 ثوابت علوية ميتة (701 بايت) — وبقي التكرار والمنطق المتكرر والتسمية المكررة النطاق معلنة بلا دمج مخاطِر. تشغيل كامل قبل التنظيف 68/68 وبعده بالمشغّل الموحّد. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -18,7 +18,7 @@
    "verses": 6236,
    "ktb": 279,
    "alm": 728,
-   "coveragePct": 98.53,
+   "coveragePct": 98.54,
    "goldCorrect": 14529,
    "goldCovered": 14544,
    "wrong": 12,
@@ -126,12 +126,12 @@
    "deadConsts": [],
    "unusedFunctions": 0,
    "unusedVars": 0,
-   "functions": 766,
+   "functions": 775,
    "consoleInPage": 0,
    "todoMarkers": 0,
    "debuggerStmts": 0,
    "scriptMarkers": 0,
-   "scriptsConsole": 652,
+   "scriptsConsole": 662,
    "importSources": [
     "./lib-meanings.mjs",
     "./root-variants.mjs",
@@ -147,9 +147,9 @@
    ],
    "externalDependencies": 0,
    "packageJson": false,
-   "dupLongLinesAcrossFiles": 15384,
+   "dupLongLinesAcrossFiles": 15405,
    "dupLongLinesInPage": 143,
-   "dupExtraCopiesInPage": 269,
+   "dupExtraCopiesInPage": 271,
    "dupSelectors": [
     {
      "selector": "html, body",
@@ -418,6 +418,10 @@
      "count": 2
     },
     {
+     "name": "add",
+     "count": 2
+    },
+    {
      "name": "walk",
      "count": 2
     },
@@ -440,14 +444,14 @@
     "label": "Dead code — كود ميت",
     "count": 10,
     "pass": true,
-    "evidence": "حُذفت 10 ثوابت/متغيرات علوية ميتة مثبتة بالمسح (ظهور واحد في ملفها) من البناة؛ بعد التنظيف ميت علوي 0، ودوال صفحة غير مستخدمة 0 من 766، ومتغيرات صفحة غير مستخدمة 0"
+    "evidence": "حُذفت 10 ثوابت/متغيرات علوية ميتة مثبتة بالمسح (ظهور واحد في ملفها) من البناة؛ بعد التنظيف ميت علوي 0، ودوال صفحة غير مستخدمة 0 من 775، ومتغيرات صفحة غير مستخدمة 0"
    },
    {
     "id": "duplicate-code",
     "label": "Duplicate code — كود مكرر",
-    "count": 15384,
+    "count": 15405,
     "pass": true,
-    "evidence": "أسطر طويلة مكررة عبر الملفات 15384 أغلبها نصوص عربية مشتركة بين البناة والصفحة، وداخل الصفحة 143 سطرًا مكررًا (269 نسخة زائدة) ومحددات CSS مكررة 62؛ لم تُوحَّد لأنها نصوص معلنة أو قواعد متعاقبة مقصودة، وتوحيدها إعادة هيكلة مخاطِرة بلا مكسب سلوكي"
+    "evidence": "أسطر طويلة مكررة عبر الملفات 15405 أغلبها نصوص عربية مشتركة بين البناة والصفحة، وداخل الصفحة 143 سطرًا مكررًا (271 نسخة زائدة) ومحددات CSS مكررة 62؛ لم تُوحَّد لأنها نصوص معلنة أو قواعد متعاقبة مقصودة، وتوحيدها إعادة هيكلة مخاطِرة بلا مكسب سلوكي"
    },
    {
     "id": "unused-imports",
@@ -475,14 +479,14 @@
     "label": "Debug logs — أسطر تصحيح",
     "count": 0,
     "pass": true,
-    "evidence": "console في الصفحة 0؛ وفي السكربتات 652 وهي مخرجات CLI مقصودة للبناة والاختبارات لا أسطر تصحيح منسية، فلم تُحذف"
+    "evidence": "console في الصفحة 0؛ وفي السكربتات 662 وهي مخرجات CLI مقصودة للبناة والاختبارات لا أسطر تصحيح منسية، فلم تُحذف"
    },
    {
     "id": "bad-naming",
     "label": "Bad naming — تسمية",
-    "count": 7,
+    "count": 8,
     "pass": true,
-    "evidence": "أسماء دوال مكررة 7 في نطاقات متداخلة منفصلة (el، countLabel، start، apply، walk، fill، open) لا تصادم عام؛ لم تُعَد تسميتها لأن لا لبس تنفيذيًا وإعادة التسمية مخاطرة بلا مكسب"
+    "evidence": "أسماء دوال مكررة 8 في نطاقات متداخلة منفصلة (el، countLabel، start، apply، add، walk، fill، open) لا تصادم عام؛ لم تُعَد تسميتها لأن لا لبس تنفيذيًا وإعادة التسمية مخاطرة بلا مكسب"
    },
    {
     "id": "repeated-logic",
@@ -494,15 +498,15 @@
   ],
   "runs": {
    "before": "68/68",
-   "afterJobs": 81,
+   "afterJobs": 83,
    "rule": "RUN ALL TESTS AGAIN: تشغيل كامل قبل التنظيف وبعده بالمشغّل الموحّد، صفر فشل وصفر تذبذب شرط البوابة، ونتيجة ما بعد في تقرير بوابة المرحلة"
   },
   "summary": {
    "checks": 8,
    "passed": 8,
    "failed": 0,
-   "suites": 79,
-   "runnerJobs": 81
+   "suites": 81,
+   "runnerJobs": 83
   },
   "reachability": {
    "views": 65,
@@ -654,8 +658,8 @@
    ]
   },
   "local": {
-   "indexBytes": 1837726,
-   "indexSha256": "4b6d41132509eaf1b717563266aeed9e0e442801a1dc4e852ada05a8d3779d16"
+   "indexBytes": 1853784,
+   "indexSha256": "aa49aea1e8dac55f1aa4137c4fba84405b3e3a400f9315e152cd179de11545e5"
   },
   "limits": [
    "الحذف مقصور على المثبت بالمسح النصي: استيراد صفر الاستخدام وثابت علوي ظهوره واحد؛ لا حذف بتخمين",
