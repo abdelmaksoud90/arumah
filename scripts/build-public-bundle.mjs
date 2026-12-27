@@ -5,8 +5,10 @@
    from the generated public index instead of merely hidden with CSS. */
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const selfDir = path.dirname(new URL(import.meta.url).pathname);
+const root = path.resolve(path.basename(selfDir) === 'scripts' ? path.dirname(selfDir) : selfDir);
 const outArg = process.argv.indexOf('--out');
 const out = path.resolve(root, outArg >= 0 ? process.argv[outArg + 1] : 'dist-public');
 if (!out.startsWith(root + path.sep)) throw new Error('output must stay inside project');
@@ -648,7 +650,29 @@ write('about.html', simplifyPublicPage(read('about.html'), 'about'));
 write('methodology.html', simplifyPublicPage(read('methodology.html'), 'methodology'));
 write('lab.html', stripHtmlComments(read('lab.html')));
 write('tools.html', stripHtmlComments(read('tools.html')));
-for (const p of ['robots.txt','icon.webp']) copy(p); /* sitemap.xml generated with root pages below */
+copy('robots.txt'); /* sitemap.xml generated with root pages below */
+/* Icons are binary and the snapshot push to GitHub is UTF-8 only, so the
+   current icon files never reach the Vercel build root (ENOENT icon.webp
+   broke production builds 2026-12-27). They ship as text in
+   icons.base64.json, which is the production reference: written here
+   byte-identical after a sha256 integrity check, and never overwritten
+   by a source-tree binary — the repository still carries a stale
+   pre-redesign assets/icon-192.png that broke the next build when a
+   drift check compared against it. Drift between the local source icons
+   and the embedded copy is guarded locally in test-public-stages.mjs,
+   where the source tree is canonical. */
+{
+  const icons = JSON.parse(read('icons.base64.json'));
+  for (const [p, entry] of Object.entries(icons)) {
+    const bytes = Buffer.from(entry.base64, 'base64');
+    if (createHash('sha256').update(bytes).digest('hex') !== entry.sha256) {
+      throw new Error(`icon integrity: ${p} in icons.base64.json fails its sha256`);
+    }
+    const d = path.join(out, p);
+    fs.mkdirSync(path.dirname(d), { recursive: true });
+    fs.writeFileSync(d, bytes);
+  }
+}
 
 /* Service worker: same behaviour, public cache name without version leak in
    page copy; precache only allowlisted public files. */
@@ -657,10 +681,11 @@ let sw = read('sw.js')
   .replace(/data\/weights\.json/g, 'data/pattern-counts.json');
 write('sw.js', stripJsComments(sw));
 
+/* Icon PNGs are deliberately absent here: written from icons.base64.json
+   above, so a stale binary in the source tree cannot overwrite them. */
 for (const p of [
   'assets/boot-guard.js','assets/manifest.json','assets/offline.html',
-  'assets/icon-192.png','assets/icon-512.png','assets/icon-maskable-512.png',
-  'assets/apple-touch-icon.png','assets/about.css','assets/about.js',
+  'assets/about.css','assets/about.js',
   'assets/analyzer-core.js','assets/lab.js','assets/tools.js','assets/stages.css',
   'assets/public-core.js','assets/copy.js'
 ]) if (fs.existsSync(path.join(root, p))) {

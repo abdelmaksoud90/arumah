@@ -58,3 +58,7 @@ data/versioned-data/
 ~/
 *.muse-github-snapshot-sync.json
 *.muse-github-snapshot-sync.json.tmp-*
+
+# Icon binaries ship embedded in icons.base64.json; repo copies are stale
+icon.webp
+assets/*.png
