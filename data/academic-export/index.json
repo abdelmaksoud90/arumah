@@ -3,7 +3,7 @@
   "phase": 34,
   "name": "ACADEMIC EXPORT",
   "schemaVersion": 1,
-  "builtAt": "2026-12-19T04:43:03.026Z",
+  "builtAt": "2026-12-27T05:36:05.539Z",
   "declaration": "تصدير أكاديمي من حقول مسجلة فقط — استشهادات وقائمة مراجع وحواشٍ عربية RTL بـUTF-8؛ الطبعة والمجلد والصفحة وسنة النشر غير المسجلة تبقى صريحة الغياب ولا تُخترع، وPDF بطباعة المتصفح معلنًا.",
   "method": "نواة تصدير نقية تحوّل عناصر موحدة (جذر/كلمة/كتاب/آية/عنصر أو استشهاد مساحة بحث) إلى تسع صيغ، مع تحقق محللات وذهاب وعودة في الاختبارات.",
   "formats": [
@@ -219,7 +219,7 @@
     "volume": null,
     "page": null,
     "locationStatus": "الطبعة مثبتة بسجل المصادر؛ المجلد والصفحة لكل مقتطف غير مسجلين",
-    "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة"
+    "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ النص الرقمي CC BY-SA 3.0؛ الطبعة المطبوعة مثبتة (London 1863-93)"
    }
   ],
   "cases": [
@@ -275,7 +275,7 @@
    "entityTypes": 6,
    "meanings": 9290,
    "senses": 9380,
-   "evidence": 85181,
+   "evidence": 85153,
    "patterns": 41,
    "workspaceCaps": {
     "collections": 100,
@@ -306,7 +306,7 @@
     "particleOverrideDistinct": 0,
     "particleOverrideTokens": 0
    },
-   "coveragePct": 98.54
+   "coveragePct": 98.69
   },
   "limitations": [
    "طبعة Lane وحدها مثبتة في سجل المصادر وتُصدَّر كما سُجلت؛ طبعات المعاجم العربية الثمانية غير معلنة من مصدرها الرقمي، والمجلد والصفحة غير مسجلين لأي كتاب — تظهر «غير مسجل» ولا تُستكمل من الذاكرة.",
@@ -330,19 +330,19 @@
    },
    {
     "path": "data/dictionary/index.json",
-    "sha256": "330fadf56f78f3b5d62e62234e64d075ca16afc1a27d65aea2f860a16d73260a"
+    "sha256": "75b7a14cc43fb34d1be559fc39356d55da9e185aced06400f0e03e0834a0d643"
    },
    {
     "path": "data/advanced-search/index.json",
-    "sha256": "296aa8ca98f6273ad56b781c23478d6e87975cc0fe7702e00403a83c2b3293cc"
+    "sha256": "9a614b62a0d4e813aca450ffe53a42852f1f2c725c9bd2e021d3f09c1b66c810"
    },
    {
     "path": "data/research-workspace/index.json",
-    "sha256": "4ef069392a4c125ad23cc632d72d055d57826e4c287064beb56037fd24c320ba"
+    "sha256": "c1e8e88adb9b44a7dfba6d8f6532196a95688c991389fa2f7d1276a756861439"
    },
    {
     "path": "data/analyzer-coverage.json",
-    "sha256": "33740a8d6207470c79e0186d89391df691475f67abab29fa8950df12c122cde7"
+    "sha256": "d8eb064a375b8ac974b563ca0016b49c93ec206a4107b650f77f854695a42ac4"
    }
   ]
  }

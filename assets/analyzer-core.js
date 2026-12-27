@@ -181,7 +181,7 @@
            تجريد: بما، فيما، مما، ممن، فما، فلولا، أفمن، أما، عما،
            إنما، أينما، حينما، بينما، عندما، قبلما. كلها غائبة عن
            الفهرس — فلا تُزاحم جذرًا مسجلًا. */
-        var ANALYZER_PARTICLE_COMPOUNDS = ['بما', 'فيما', 'مما', 'ممن', 'فما', 'فلولا', 'افمن',
+        var ANALYZER_PARTICLE_COMPOUNDS = ['بما', 'فيما', 'مما', 'ممن', 'فما', 'فلولا', 'افمن', 'لقد', 'فلقد', 'فقد',
           'اما', 'عما', 'انما', 'اينما', 'حينما', 'بينما', 'عندما', 'قبلما'];
         var ANALYZER_PRONOUN_SUFFIXES = ['هما', 'هم', 'هن', 'كما', 'كم', 'كن', 'نا', 'ني', 'ي', 'ك', 'ه', 'ها'];
         /* أسس حرفية تقبل لاحقة ضمير فعلًا (حروف جر وإنّ وأخواتها):
@@ -191,6 +191,11 @@
            باءً + ني. تُستعمل في ضابط الإنقاذ بالألفاظ فقط. */
         var ANALYZER_PRONOUN_TAKING_BASES = ['في', 'من', 'علي', 'الي', 'عن', 'ب', 'ل', 'ك',
           'ان', 'لعل', 'ليت', 'لكن'];
+        var ANALYZER_LOANWORDS='انترنت لابتوب فيديو تليفون كاميرا بلكونه جراج موتور ماوس كارتون مكرونه كافيه بوفيه فاتوره ترام مترو ليزر درون بوست ترند زوم اكونت كلاود نيون فيشه سينما فيسبوك منيو سيلفي لايك بنك صابون'.split(' ');
+        function analyzerIsLoanword(w){
+          var s = w.replace(/^(?:وال|فال|ال|و|ف)/, '');
+          return ANALYZER_LOANWORDS.indexOf(w) !== -1 || ANALYZER_LOANWORDS.indexOf(s) !== -1;
+        }
         function analyzerIsParticle(word) {
           var w = word;
           if (w.charAt(0) === 'و') w = w.slice(1);
@@ -260,9 +265,9 @@
            شدة؛ الاسم بلا شدة هو المعروض، والشدة يُعرفها
            المطابِق الصارم من حروف الكلمة نفسها. */
         var ANALYZER_WEIGHTS = [
-          'استفعال', 'استفعل', 'مستفعل', 'فاعلون', 'فاعلين', 'مفعولة', 'مفاعيل', 'مفاعلة',
+          'استفعال', 'استفعل', 'مستفعل', 'متفاعل', 'فاعلون', 'فاعلين', 'مفعولة', 'مفاعيل', 'مفاعلة',
           'افتعال', 'انفعال', 'أفعلاء', 'يستفعل', 'يتفاعل', 'يتفعّل', 'يفاعل', 'تفاعل',
-          'انفعل', 'افتعل', 'فاعلة', 'مفعول', 'فعالة', 'مفعال', 'مفعلة', 'أفعال', 'فعلان',
+          'انفعل', 'افتعل', 'فاعلة', 'مفعول', 'فعالة', 'مفعال', 'مفعلة', 'متفعل', 'مفتعل', 'أفعال', 'فعلان',
           'فواعل', 'فعائل', 'أفاعل', 'مفاعل', 'تفعيل', 'يفتعل', 'ينفعل', 'تفعلل',
           'فاعل', 'يفعل (مضارع)', 'أفعل', 'فعيل', 'فعال', 'فعول',
           'مفعل', 'تفعل', 'فعلة', 'فعلل', 'فعل'
@@ -714,6 +719,7 @@
           for (var ci = 0; ci < combos.length; ci++) {
             for (var wi = 0; wi < ANALYZER_WEIGHTS.length; wi++) {
               var weightName = ANALYZER_WEIGHTS[wi];
+              if (weightName === 'مفتعل' && combos[ci].suffixes.length) continue;
               /* للمطابقة يُجرَّد الاسم من الوصف بين قوسين
                  («يفعل (مضارع)» → «يفعل»)، أما الاسم الكامل
                  فيبقى كما هو للنوع والعرض — فبدون هذا التجريد
@@ -771,7 +777,7 @@
           'فاعلة', 'فاعلون', 'فاعلين', 'مفعول', 'مفعولة', 'مفعّل', 'فعيل', 'فعال',
           'فعالة', 'فعّال', 'فعول', 'مفعال', 'مفعل', 'مفعلة', 'أفعال', 'فعلان',
           'فواعل', 'فعائل', 'مفاعيل', 'أفاعل', 'مفاعل', 'مفاعلة',
-          'استفعال', 'افتعال', 'تفعيل', 'انفعال', 'أفعلاء', 'تفعل', 'فعلة',
+          'استفعال', 'افتعال', 'تفعيل', 'انفعال', 'أفعلاء', 'تفعل', 'فعلة', 'متفاعل', 'متفعّل', 'مفتعل', 'منفعل',
           'يستفعل', 'يفتعل', 'يتفعّل', 'يتفاعل', 'ينفعل', 'فعلل', 'تفعلل'
         ];
         var ANALYZER_VOWELS = ['ا', 'و', 'ي'];
@@ -1028,7 +1034,7 @@
         var ANALYZER_NOUN_WEIGHTS = ['فاعل', 'فاعلة', 'فاعلون', 'فاعلين', 'مفعول', 'مفعولة', 'مفعّل',
           'فعيل', 'فعال', 'فعالة', 'فعّال', 'فعول', 'مفعال', 'مفعل', 'مفعلة', 'أفعال', 'فعلان',
           'فواعل', 'فعائل', 'مفاعيل', 'أفاعل', 'مفاعل', 'مفاعلة', 'استفعال', 'افتعال', 'تفعيل',
-          'انفعال', 'أفعلاء', 'مستفعل', 'فعلة'];
+          'انفعال', 'أفعلاء', 'مستفعل', 'فعلة', 'متفاعل', 'متفعّل', 'مفتعل', 'منفعل'];
         function analyzerWeightToTypes(weight) {
           if (!weight) return [];
           if (weight === 'فعل' || weight === 'أفعل' || weight === 'فعلل') return ['فعل', 'اسم'];
@@ -1153,6 +1159,61 @@
             stripPath, false, null, lemmaMap, null, rootIndex);
           a.maybeParticle = true;
           return a;
+        }
+        /* لفظ معجمي مسجل قبل التجريد: الكلمة نفسها أو بعد سابقة/لاحقة
+           واحدة في خريطة الألفاظ بجذر واحد لا لبس فيه — فيتقدم على
+           تجريد يسرق حروف الجذر («سلام» س+ل+ام ← أ-م-م). الأطول
+           (الأقل تجريدًا) أولًا؛ مفتاح متعدد الجذور يوقف البحث. */
+        function analyzerLemmaLight(norm, lemmaMap, bareWord, bareDoubled) {
+          if (!lemmaMap || !lemmaMap.keys || (bareDoubled && bareDoubled.length)) return null;
+          var cand = {}; cand[norm] = ['', ''];
+          var PRES = ['وال', 'بال', 'كال', 'فال', 'لل', 'ال', 'و', 'ف', 'ب', 'ل', 'ك', 'س'];
+          for (var round = 0; round < 2; round++) {
+            Object.keys(cand).forEach(function (k) {
+              PRES.forEach(function (p) {
+                if (k.indexOf(p) === 0 && k.length > p.length + 2 && !cand[k.slice(p.length)])
+                  cand[k.slice(p.length)] = [cand[k][0] + p, cand[k][1]];
+              });
+            });
+          }
+          Object.keys(cand).forEach(function (k) {
+            var v = cand[k];
+            ['ات', 'ون', 'ين', 'ان', 'ها', 'هم', 'هن', 'كم', 'كن', 'نا', 'ني', 'وا', 'تم', 'تن', 'ي', 'ك', 'ه', 'ا'].forEach(function (suf) {
+              if (k.length > suf.length + 2 && k.slice(-suf.length) === suf && !cand[k.slice(0, -suf.length)])
+                cand[k.slice(0, -suf.length)] = [v[0], suf + v[1]];
+            });
+          });
+          /* بلا سابقة أولًا («فاعلون» فاعل لا اعلون)، ثم الأطول. */
+          var keys = Object.keys(cand).sort(function (a, b) {
+            return (cand[a][0] ? 1 : 0) - (cand[b][0] ? 1 : 0) ||
+              cand[a][0].length - cand[b][0].length || b.length - a.length;
+          });
+          for (var i = 0; i < keys.length; i++) {
+            var recs = lemmaMap.keys[keys[i]];
+            if (!recs) continue;
+            var roots = [];
+            recs.forEach(function (r) { if (roots.indexOf(r[2]) === -1) roots.push(r[2]); });
+            if (roots.length !== 1) return null;
+            var suf = cand[keys[i]][1];
+            /* «تبيعون» فعل لا اسم «تبيع» ت-ب-ع. */
+            if ((suf === 'ون' || suf === 'ين') && 'تينأ'.indexOf(keys[i].charAt(0)) !== -1 &&
+                !recs.some(function (r) { return String(r[0]).indexOf('فعل') !== -1; })) continue;
+            /* جذع قصير مع لاحقة/سابقتين: «أذلك» لا اذل+ك،
+               «سلاسل» لا اسل، «ببابل» لا ابل — التجريد/القاعدة أولى. */
+            if ((suf || cand[keys[i]][0].length >= 2) && keys[i].length < 4 &&
+                !(['وا', 'ون', 'ين', 'نا', 'تم', 'تن'].indexOf(suf) !== -1 &&
+                  'تينأ'.indexOf(keys[i].charAt(0)) === -1 &&
+                  recs.some(function (r) { return String(r[0]).indexOf('فعل') !== -1; }))) continue;
+            /* همزة الرسم تحسم المتجانسات: «الأنهار» لا انهار ه-و-ر،
+               «آثار» لا أثار ث-و-ر، «أيمان» (قسم) لا إيمان أ-م-ن. */
+            var bareStem = bareWord ? bareWord.slice(cand[keys[i]][0].length) : '';
+            if (bareStem.indexOf('آ') === 0 && keys[i].charAt(0) === 'ا') continue;
+            if (bareStem.indexOf('أي') === 0 && keys[i].indexOf('اي') === 0) continue;
+            if (bareStem.indexOf('أ') === 0 && recs.some(function (r) {
+              return ['انفعل', 'افتعل', 'استفعل'].indexOf(r[1]) !== -1; })) continue;
+            return { root: roots[0], key: keys[i], pre: cand[keys[i]][0], suf: suf };
+          }
+          return null;
         }
         /* ——— تحليل كلمة واحدة كاملًا ——— */
         /* تعيد تحليلًا واحدًا:
@@ -1615,6 +1676,11 @@
           function emptySeg() {
             return { prefixes: [], stem: bareWord, suffixes: [] };
           }
+          if (analyzerIsLoanword(norm)) {
+            return { orig: orig, norm: norm, kind: 'unknown', root: null, recorded: null,
+              weight: null, types: ['دخيل'], certain: false, via: 'loanword',
+              segmentation: emptySeg(), forwardWeight: null };
+          }
           /* (٠) ضمير منفصل — بلا جذر ولا حرف؛ إلا أن يُنقَذ بالألفاظ
              (وهَنَ/وَهْنٍ: و + هن، واللفظ «وهن» كلمة حقيقية بجذر و-ه-ن) */
           if (analyzerIsPronoun(norm)) {
@@ -1678,6 +1744,13 @@
             found = directRoot;
             via = 'index';
           } else {
+            var lemLight = analyzerLemmaLight(norm, lemmaMap, bareWord, bareDoubled);
+            if (lemLight) {
+              return analyzerFinishWord(orig, norm, bareWord, bareDoubled, lemLight.root, lemLight.root, 'lemma',
+                { preLen: lemLight.pre.length, sufLen: lemLight.suf.length,
+                  prefixes: lemLight.pre ? [lemLight.pre] : [], suffixes: lemLight.suf ? [lemLight.suf] : [],
+                  remainder: lemLight.key }, false, null, lemmaMap, null, rootIndex);
+            }
             var stripped = analyzerStripLookup(norm, wordIndex);
             /* (٢أ) قاعدة «اة» على الجذع — تحكم الكلمة المنتهية
                بـ«اة»: يُحلَّل جذعها بعد تجريد السوابق؛ فإن أعطى
@@ -1775,6 +1848,30 @@
                 hollowPath, false, hollowStem.weight, lemmaMap, null, rootIndex);
             }
             if (stripped) {
+              /* حارس سرقة التجريد: سابقتان من حرف واحد وباقٍ قصير
+                 («سلام» س+ل+ام) أو وزن مزيد صريح بلا سابقة يخالف
+                 التجريد («متعاون» متفاعل لا متع+اون) — يُلغى
+                 التجريد ويحسم القواعدي، وإلا مجهول معلن لا جذر
+                 واثق غلط. «ال» في السوابق تحمي «وباليد». */
+              var singles = stripped.prefixes.filter(function (p) { return p.length === 1; }).length;
+              var guardRule = analyzerRuleBased(norm, rootIndex, bareWord);
+              var guardRuleGood = guardRule && (!guardRule.combo.pre || guardRule.combo.pre.length >= 2 ||
+                (lemmaMap && lemmaMap.keys && (lemmaMap.keys[guardRule.combo.rest] || []).some(function (r) {
+                  return r[2] === guardRule.recorded; })));
+              if (singles >= 2 && stripped.remainder.length <= 3 &&
+                  stripped.prefixes.indexOf('ال') === -1 &&
+                  !guardRuleGood) {
+                return { orig: orig, norm: norm, kind: 'unknown', root: null, recorded: null,
+                  weight: null, types: [], certain: false, via: null,
+                  segmentation: emptySeg(), forwardWeight: null };
+              }
+              if ((singles >= 2 && stripped.remainder.length <= 3 && guardRuleGood) ||
+                  (guardRule && !guardRule.combo.pre && guardRule.recorded !== stripped.root &&
+                   guardRule.weight === 'متفاعل')) {
+                stripped = null;
+              }
+            }
+            if (stripped) {
               found = stripped.root;
               via = 'strip';
               stripPath = { preLen: 0, sufLen: 0, prefixes: stripped.prefixes, suffixes: stripped.suffixes, remainder: stripped.remainder };
@@ -1869,7 +1966,7 @@
           var stemNorm;
           var stemBare;
           var stemDoubled;
-          if (via === 'rule' || via === 'rescue') {
+          if (via === 'rule' || via === 'rescue' || via === 'lemma') {
             /* مسارا rule وrescue: التقطيع من مسار البحث نفسه
                (stripPath) لا من التحسين — فمرشَّح الإنقاذ (ثمن ←
                ثمنا، كلا ← كلاهما) هو التقطيع الصحيح. */
@@ -1981,7 +2078,13 @@
              يغطيه توسيع آ في analyzerExpandBare. */
           var strictW = analyzerStrictWeightBare(stemBare, stemDoubled, recorded);
           var weight = strictW || lemmaPattern ||
-            ((forwardWeight === 'فعلل' || forwardWeight === 'تفعلل') ? forwardWeight : null);
+            ((forwardWeight === 'فعلل' || forwardWeight === 'تفعلل' || forwardWeight === 'متفعل')
+              ? (forwardWeight === 'متفعل' ? 'متفعّل' : forwardWeight) : null);
+          if (!weight && via === 'lemma' && rootIndex) {
+            var rbW = analyzerRuleBased(norm, rootIndex, bareWord);
+            if (rbW && rbW.recorded === recorded) weight = rbW.weight;
+          }
+          if (via === 'lemma' && weight && seg.suffixes[0] === 'ة' && weight.slice(-1) !== 'ة') weight += 'ة';
           /* النوع: اتحاد نوع اللفظ المعجمي ونوع الوزن — فاللفظ
              قد يحدد وجهًا واحدًا (كتب: فعل) والوزن يبيح وجهين
              (فعل: فعل واسم) فيُعرض الوجهان معًا كما أمر المستخدم
@@ -1992,7 +2095,7 @@
           weightTypes.forEach(function (t) {
             if (types.indexOf(t) === -1) types.push(t);
           });
-          var certain = !!weight && types.length > 0;
+          var certain = !!weight && types.length > 0 && via !== 'rule';
           return { orig: orig, norm: norm, kind: 'root', root: display, recorded: recorded,
             weight: weight, types: types, certain: certain, via: via,
             segmentation: seg, forwardWeight: forwardWeight || null };
@@ -2152,9 +2255,9 @@
           var isVerb = pos.indexOf('verb') !== -1 || pos.indexOf('past-verb') !== -1 || pos.indexOf('present-verb') !== -1;
           var isNominal = pos.some(function (c) { return ['noun','adjective','proper-noun','active-participle','passive-participle','verbal-noun','place-noun','instrument-noun'].indexOf(c) !== -1; });
           var orig = String(a.orig || '').replace(/[ۖ-ۭـ]/g, '');
-          var finalMark = '';
+          var lastVowelMark = '';
           for (var i = orig.length - 1; i >= 0; i--) {
-            if ('ًٌٍَُِْ'.indexOf(orig.charAt(i)) !== -1) { finalMark = orig.charAt(i); break; }
+            if ('ًٌٍَُِْ'.indexOf(orig.charAt(i)) !== -1) { lastVowelMark = orig.charAt(i); break; }
             if (/[\u0621-\u064A]/.test(orig.charAt(i))) break;
           }
           var F = {};
@@ -2195,7 +2298,7 @@
           else if (isVerb && ['يستفعل','يفتعل','يتفعّل','يتفاعل','ينفعل','يفعل','يفاعل','يفعّل'].indexOf(pattern) !== -1) { tense = 'مضارع'; tenseEv = 'وزن مضارع: ' + pattern; }
           else if (isVerb && suffixes.some(function (x) { return ['ت','نا','تم','تن','وا'].indexOf(x) !== -1; })) { tense = 'ماضٍ'; tenseEv = 'ضمير رفع متصل بالفعل في اللواحق'; }
           else if (isVerb && /^[يتنأ]/.test(stem) && /(ون|ين|ان)$/.test(a.norm)) { tense = 'مضارع'; tenseEv = 'حرف مضارعة ونهاية إعرابية في الصيغة'; }
-          else if (isVerb && pattern === 'فعل' && finalMark === 'َ') { tense = 'ماضٍ'; tenseEv = 'وزن فعل وفتحة آخر الرسم المشكول'; }
+          else if (isVerb && pattern === 'فعل' && lastVowelMark === 'َ') { tense = 'ماضٍ'; tenseEv = 'وزن فعل وفتحة آخر الرسم المشكول'; }
           else if (prefixes.indexOf('س') !== -1 || a.norm.indexOf('سوف') === 0) { tense = 'مستقبل'; tenseEv = 'سين/سوف الاستقبال'; }
           F.tense = morphFeature(tense, pos.indexOf('past-verb') !== -1 || pos.indexOf('present-verb') !== -1 ? 'source-backed' : 'rule-based', tenseEv, tense ? 80 : 0);
           var voice = null, voiceEv = '';
@@ -2204,23 +2307,23 @@
           else if (isVerb && /^يُ/.test(orig) && /َ[^ً-ٟ]*ُ$/.test(orig)) { voice = 'مبني للمجهول'; voiceEv = 'صيغة مضارع مبني للمجهول في الرسم المشكول'; }
           F.voice = morphFeature(voice, 'rule-based', voiceEv, voice ? 84 : 0);
           var caseVal = null, caseEv = '';
-          if (isNominal && !isVerb && (finalMark === 'ُ' || finalMark === 'ٌ')) { caseVal = 'مرفوع'; caseEv = 'علامة الرفع في آخر الرسم المشكول'; }
-          else if (isNominal && !isVerb && (finalMark === 'َ' || finalMark === 'ً')) { caseVal = 'منصوب'; caseEv = 'علامة النصب في آخر الرسم المشكول'; }
-          else if (isNominal && !isVerb && (finalMark === 'ِ' || finalMark === 'ٍ')) { caseVal = 'مجرور'; caseEv = 'علامة الجر في آخر الرسم المشكول'; }
+          if (isNominal && !isVerb && (lastVowelMark === 'ُ' || lastVowelMark === 'ٌ')) { caseVal = 'مرفوع'; caseEv = 'علامة الرفع في آخر الرسم المشكول'; }
+          else if (isNominal && !isVerb && (lastVowelMark === 'َ' || lastVowelMark === 'ً')) { caseVal = 'منصوب'; caseEv = 'علامة النصب في آخر الرسم المشكول'; }
+          else if (isNominal && !isVerb && (lastVowelMark === 'ِ' || lastVowelMark === 'ٍ')) { caseVal = 'مجرور'; caseEv = 'علامة الجر في آخر الرسم المشكول'; }
           else if (isNominal && suffix === 'ون') { caseVal = 'مرفوع'; caseEv = '«ون» علامة رفع جمع المذكر السالم'; }
           else if (isNominal && suffix === 'ان') { caseVal = 'مرفوع'; caseEv = '«ان» علامة رفع المثنى'; }
           else if (isNominal && suffix === 'ين') { caseVal = 'منصوب أو مجرور (غير محسوم)'; caseEv = '«ين» للنصب والجر معًا'; }
           else if (isNominal && prefixes.some(function (p) { return ['ب','ل','ك'].indexOf(p) !== -1; })) { caseVal = 'مجرور'; caseEv = 'حرف جر سابق في التقطيع'; }
           F.case = morphFeature(caseVal, 'rule-based', caseEv, caseVal && caseVal.indexOf('غير محسوم') === -1 ? 86 : 55);
           var mood = null, moodEv = '';
-          if (isVerb && tense === 'مضارع' && finalMark === 'ُ') { mood = 'مرفوع'; moodEv = 'ضمة آخر المضارع'; }
-          else if (isVerb && tense === 'مضارع' && finalMark === 'َ') { mood = 'منصوب'; moodEv = 'فتحة آخر المضارع'; }
-          else if (isVerb && tense === 'مضارع' && finalMark === 'ْ') { mood = 'مجزوم أو أمر (غير محسوم)'; moodEv = 'سكون آخر الفعل بلا سياق'; }
+          if (isVerb && tense === 'مضارع' && lastVowelMark === 'ُ') { mood = 'مرفوع'; moodEv = 'ضمة آخر المضارع'; }
+          else if (isVerb && tense === 'مضارع' && lastVowelMark === 'َ') { mood = 'منصوب'; moodEv = 'فتحة آخر المضارع'; }
+          else if (isVerb && tense === 'مضارع' && lastVowelMark === 'ْ') { mood = 'مجزوم أو أمر (غير محسوم)'; moodEv = 'سكون آخر الفعل بلا سياق'; }
           else if (isVerb && (suffix === 'ون' || /ون$/.test(a.norm))) { mood = 'مرفوع'; moodEv = 'ثبوت النون'; }
           F.mood = morphFeature(mood, 'rule-based', moodEv, mood && mood.indexOf('غير محسوم') === -1 ? 84 : 50);
           var definiteness = null, defEv = '';
           if (prefixes.some(function (p) { return /ال$/.test(p); }) || a.norm === 'الله' || a.norm === 'لله') { definiteness = 'معرفة'; defEv = 'أداة التعريف «ال» في التقطيع/الرسم'; }
-          else if (finalMark && 'ًٌٍ'.indexOf(finalMark) !== -1) { definiteness = 'نكرة'; defEv = 'تنوين في آخر الرسم المشكول'; }
+          else if (lastVowelMark && 'ًٌٍ'.indexOf(lastVowelMark) !== -1) { definiteness = 'نكرة'; defEv = 'تنوين في آخر الرسم المشكول'; }
           else if (pos.indexOf('proper-noun') !== -1) { definiteness = 'معرفة'; defEv = 'قسم كلام مسجل: علم'; }
           else if (isNominal && (['ها','هم','هن','كم','كن','نا','ه'].indexOf(suffix) !== -1 || (suffix === 'ي' && /ة$/.test(stem)))) { definiteness = 'معرفة'; defEv = 'إضافة إلى ضمير «' + suffix + '»'; }
           F.definiteness = morphFeature(definiteness, pos.indexOf('proper-noun') !== -1 ? 'source-backed' : 'rule-based', defEv, definiteness ? 86 : 0);
@@ -2506,7 +2609,7 @@
               var matching = lemmaMap.keys[stemNorm].filter(function (r) { return r[2] === a.recorded; });
               if (matching.length) { primaryLemma = stemNorm; lemmaEvidence = 'خريطة ألفاظ المشتقات على الجذع'; }
             }
-            var baseScore = a.via === 'index' ? 84 : a.via === 'strip' ? 78 : a.via === 'rescue' ? 74 : a.via === 'rule' ? 70 : 66;
+            var baseScore = a.via === 'index' ? 84 : a.via === 'lemma' ? 82 : a.via === 'strip' ? 78 : a.via === 'rescue' ? 74 : a.via === 'rule' ? 70 : 66;
             if (lexicalExact && lexical.root === a.recorded) baseScore += 6;
             if (primaryLemma) baseScore += 2;
             if (a.weight) baseScore += 2;
@@ -2522,7 +2625,7 @@
               status: 'primary', method: a.via === 'rule' ? 'rule-based' : 'source-backed',
               evidence: [
                 { field: 'root', method: a.via === 'rule' ? 'rule-based' : 'source-backed',
-                  source: a.via === 'index' ? 'فهرس الصيغ/خريطة الرسم/متغير الجذر' : a.via === 'strip' ? 'تجريد السوابق واللواحق ثم فهرس الصيغ' : a.via === 'rescue' ? 'إنقاذ بالألفاظ المعجمية' : 'مطابقة وزن قواعدي مع جذر مسجل',
+                  source: a.via === 'index' ? 'فهرس الصيغ/خريطة الرسم/متغير الجذر' : a.via === 'lemma' ? 'لفظ معجمي مسجل في خريطة الألفاظ' : a.via === 'strip' ? 'تجريد السوابق واللواحق ثم فهرس الصيغ' : a.via === 'rescue' ? 'إنقاذ بالألفاظ المعجمية' : 'مطابقة وزن قواعدي مع جذر مسجل',
                   detail: 'الجذر المسجل ' + a.recorded + ' عبر مسار ' + (a.via || 'غير مسمى') },
                 { field: 'pattern', method: a.weight ? 'rule-based' : 'unknown',
                   source: a.weight ? 'المطابق الصارم/لفظ المشتقات' : 'لا وزن مثبت',

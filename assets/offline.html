@@ -66,21 +66,22 @@
         line-height: 1.9;
         color: var(--muted);
       }
-      button {
+      .retry {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         margin-top: 26px;
-        appearance: none;
         border: 1px solid var(--line);
         background: var(--surface);
         color: var(--text-strong);
-        font: inherit;
         font-size: 16px;
         font-weight: 700;
         min-height: 52px;
         padding: 0 30px;
         border-radius: 999px;
-        cursor: pointer;
+        text-decoration: none;
       }
-      button:active { transform: scale(.98); }
+      .retry:active { transform: scale(.98); }
     </style>
   </head>
   <body>
@@ -88,7 +89,8 @@
       <div class="mark" aria-hidden="true"><span></span><span></span><span></span></div>
       <h1>لا يوجد اتصال بالإنترنت</h1>
       <p>يبدو أن الاتصال انقطع قبل أن تصل نسخة «أرومة» المحفوظة على جهازك. تحقق من الاتصال ثم حاول مرة أخرى — وبعد أول زيارة ناجحة تعمل الأساسيات المحفوظة على جهازك دون اتصال، وباقي الأقسام بحسب ما خزّنته من صفحة «دون اتصال».</p>
-      <button type="button" onclick="location.reload()">حاول مرة أخرى</button>
+      <!-- رابط لا onclick: CSP فيها script-src-attr 'none' فالمعالج المضمن ميت في الإنتاج -->
+      <a class="retry" href="../index.html">حاول مرة أخرى</a>
     </main>
   </body>
 </html>
