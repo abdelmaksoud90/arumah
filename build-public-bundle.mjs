@@ -741,20 +741,49 @@ write('LICENSES.txt', [
     for (const m of outJson('data/meanings/' + f).meanings || []) meaningByRoot.set(m.root, m);
   }
   const presenceByRoot = new Map();
+  const entriesByRoot = new Map();
+  const crossRefsByRoot = new Map();
   for (const f of fs.readdirSync(path.join(out, 'data/dictionary'))) {
     if (f === 'index.json') continue;
     for (const r of outJson('data/dictionary/' + f).roots || []) {
       presenceByRoot.set(r.root, [...new Set((r.entries || []).map(e => e.bookId).filter(Boolean))]);
+      entriesByRoot.set(r.root, r.entries || []);
+      crossRefsByRoot.set(r.root, r.rootCrossReferences || []);
     }
   }
-  const quranByRoot = outJson('data/quran.json').byRoot || {};
+  /* Cycle 3 (2026-12-27): root pages were thin (~250 unique chars).
+     Enrich them only from the sanitized bundle data itself: verbatim
+     attributed lexicon excerpts, attested Qur'anic lemmas, sample verse
+     text copied untouched from the data, recorded cross-references and
+     same-prefix roots. Nothing invented, no internal surface, no inline
+     script/style. */
+  const excerptsByRoot = new Map();
+  for (const f of fs.readdirSync(path.join(out, 'data/lexicons'))) {
+    if (f === 'index.json') continue;
+    for (const r of outJson('data/lexicons/' + f)) excerptsByRoot.set(r.root, r.excerpts || []);
+  }
+  const lemmasByRoot = new Map();
+  for (const f of fs.readdirSync(path.join(out, 'data/derivatives'))) {
+    if (f === 'index.json') continue;
+    for (const r of outJson('data/derivatives/' + f)) lemmasByRoot.set(r.root, r.lemmas || []);
+  }
+  const quranData = outJson('data/quran.json');
+  const quranByRoot = quranData.byRoot || {};
+  const quranVerses = quranData.verses || {};
+  const INTERNAL_TEXT = /gold\.|SRC-[A-Z]|Phase \d|hawramani|huggingface|ownerPanel|dashboard|analytics|benchmark/i;
+  const normText = s => String(s || '').replace(/\s+/g, '').replace(/…$/, '');
   const slugOf = r => (r.letters || []).join('-');
   const sorted = [...roots].sort((a, b) => slugOf(a).localeCompare(slugOf(b), 'ar'));
   const byLetter = new Map();
+  const byPrefix = new Map();
+  const rootSlugSet = new Set(sorted.map(slugOf));
   for (const r of sorted) {
     const L = r.letters[0];
     if (!byLetter.has(L)) byLetter.set(L, []);
     byLetter.get(L).push(r);
+    const prefix = r.letters.slice(0, 2).join('-');
+    if (!byPrefix.has(prefix)) byPrefix.set(prefix, []);
+    byPrefix.get(prefix).push(slugOf(r));
   }
   const SITE = 'https://arumah.vercel.app';
   const footer = `<footer><p class="name">مهندس أحمد عبد المقصود</p>` +
@@ -780,8 +809,29 @@ write('LICENSES.txt', [
     const books = presenceByRoot.get(slug) || [];
     const gloss = r.gloss || '';
     const summary = m ? clip(m.summary, 420) : '';
-    const desc = clip(gloss || summary ||
+    /* Up to 3 verbatim excerpts from distinct named lexicons, Lane last,
+       skipping any that merely repeat the meaning quote already shown. */
+    const quoteNorm = normText(m && m.quote);
+    const pickedExcerpts = [];
+    const seenBooks = new Set();
+    const excerptPool = [...(excerptsByRoot.get(slug) || [])]
+      .sort((a, b) => (a.book === 'المعجم العربي الإنجليزي') - (b.book === 'المعجم العربي الإنجليزي'));
+    for (const e of excerptPool) {
+      if (pickedExcerpts.length >= 3) break;
+      const text = String(e.text || '').trim();
+      if (!e.book || seenBooks.has(e.book) || text.length < 40) continue;
+      if (INTERNAL_TEXT.test(text) || INTERNAL_TEXT.test(e.book)) continue;
+      const exNorm = normText(text);
+      if (quoteNorm.length >= 20 &&
+          (exNorm.includes(quoteNorm.slice(0, 50)) || quoteNorm.includes(exNorm.slice(0, 50)))) continue;
+      seenBooks.add(e.book);
+      pickedExcerpts.push({ book: e.book, text: clip(text, 400) });
+    }
+    let desc = clip(gloss || summary ||
       `الجذر ${slug} في أرومة: معناه من المعاجم المسمّاة وآياته ومشتقاته.`, 160);
+    if (desc.length < 90 && pickedExcerpts.length) {
+      desc = clip(desc + ' — ' + pickedExcerpts[0].text, 160);
+    }
     const canonical = `${SITE}/root/${encodeURIComponent(slug)}.html`;
     const noMeaning = !m && !gloss;
     if (noMeaning) noindexPages++; else sitemapUrls.push([canonical, '0.6']);
@@ -803,9 +853,97 @@ write('LICENSES.txt', [
       body += `</section>`;
     }
     if (noMeaning) body += `<section><div class="limits"><p>لا مدخل معنى مسجل لهذا الجذر في المعاجم التسعة المعتمدة عندنا — لا يُخترع له معنى بلا مصدر. صفحة الجذر في أرومة تعرض ما هو مسجل عنه.</p></div></section>`;
-    if (books.length) body += `<section><h2>حضوره في المعاجم</h2><p>حاضر في ${arNum(books.length)} من المعاجم التسعة: ${esc(books.join('، '))}.</p></section>`;
-    const verseCount = (quranByRoot[slug] || []).length;
-    if (verseCount) body += `<section><h2>في القرآن</h2><p>يرد هذا الجذر في ${arNum(verseCount)} آية بحسب عدّ أرومة، وآياته بنصها الحرفي في صفحة الجذر.</p></section>`;
+    if (pickedExcerpts.length) {
+      body += `<section><h2>من نصوص المعاجم</h2>` + pickedExcerpts.map(e =>
+        `<div class="card"><h3>${esc(e.book)}</h3><p>${esc(e.text)}</p></div>`).join('') +
+        `<p class="note">مقتطفات حرفية منقولة من مصادرها الرقمية الموثّقة، ولا تُنسب لها صفحة مطبوعة؛ نصوصها كاملة في صفحة الجذر.</p></section>`;
+    }
+    if (Array.isArray(r.forms) && r.forms.length) {
+      body += `<section><h2>مشتقاته الموثّقة</h2><ul>` + r.forms.map(f =>
+        `<li><b>${esc(f.word)}</b> — ${esc(f.type)}${f.pattern ? '، وزن ' + esc(f.pattern) : ''}` +
+        `${f.meaning ? ': ' + esc(f.meaning) : ''}</li>`).join('') + `</ul>`;
+      if (Array.isArray(r.senses) && r.senses.length) {
+        body += `<h3>معانيه المسجلة</h3><ul>` + r.senses.map(s =>
+          `<li>${esc(s.text)} <span class="note">(${esc(s.source || 'مسودة — لم تُراجَع')})</span></li>`).join('') + `</ul>`;
+      }
+      body += `</section>`;
+    } else {
+      const lemmas = (lemmasByRoot.get(slug) || []).slice(0, 8);
+      if (lemmas.length) {
+        body += `<section><h2>ألفاظه الواردة في القرآن</h2><ul>` + lemmas.map(l =>
+          `<li><b>${esc(l.word)}</b>${l.pos ? ' — ' + esc(l.pos) : ''}` +
+          `${l.pattern ? '، وزن ' + esc(l.pattern) : ''}` +
+          `${l.count ? '؛ ورد ' + arNum(l.count) + ' مرة' : ''}` +
+          `${l.firstVerse ? '، أول موضع ' + esc(l.firstVerse.split(':').map(arNum).join(':')) : ''}</li>`).join('') +
+          `</ul><p class="note">ألفاظ موثّقة من المدوّنة القرآنية بعدّها وأول مواضعها.</p></section>`;
+      }
+    }
+    if (books.length) {
+      const headwords = (entriesByRoot.get(slug) || [])
+        .filter(e => e.bookId && e.headword)
+        .map(e => [e.bookId, e.headword]);
+      const distinctHeadwords = new Set(headwords.map(([, h]) => h));
+      body += `<section><h2>حضوره في المعاجم</h2><p>حاضر في ${arNum(books.length)} من المعاجم التسعة: ${esc(books.join('، '))}.</p>` +
+        (distinctHeadwords.size > 1
+          ? `<p>صيغة مدخله في المعاجم: ${headwords.slice(0, 9).map(([b, h]) => esc(b) + ' «' + esc(h) + '»').join(' · ')}.</p>`
+          : '') + `</section>`;
+    }
+    const verseRefs = quranByRoot[slug] || [];
+    const verseCount = verseRefs.length;
+    if (verseCount) {
+      const samples = [];
+      for (const ref of verseRefs.slice(0, 24)) {
+        if (samples.length >= 3) break;
+        const text = quranVerses[ref];
+        if (text && text.length <= 340) samples.push([ref, text]);
+      }
+      body += `<section><h2>في القرآن</h2><p>يرد هذا الجذر في ${arNum(verseCount)} آية بحسب عدّ أرومة، وآياته بنصها الحرفي في صفحة الجذر.</p>` +
+        (samples.length ? `<h3>من آياته</h3>` + samples.map(([ref, text]) =>
+          `<div class="card"><p>${esc(text)}</p>` +
+          `<p class="note">الآية ${esc(ref.split(':').map(arNum).join(':'))} — نصها حرفي كما في بيانات المصحف.</p></div>`).join('') : '') +
+        `</section>`;
+    }
+    {
+      const KIND_LABEL = {
+        synonym: 'مرادف مسجل', antonym: 'ضد مسجل', addad: 'من الأضداد',
+        hypernym: 'أعمّ منه', hyponym: 'أخصّ منه',
+        'variant-dispute': 'صيغة مرتبطة', 'related-attribution': 'صيغة مرتبطة',
+        'attribution-note': 'ملاحظة نسبة',
+        'near-meaning': 'معنى قريب (تصنيف تحريري)'
+      };
+      const KIND_ORDER = Object.keys(KIND_LABEL);
+      const seenTargets = new Set();
+      const related = (crossRefsByRoot.get(slug) || [])
+        .filter(x => x.targetRoot && x.targetRoot !== slug &&
+          rootSlugSet.has(x.targetRoot) && KIND_LABEL[x.kind] &&
+          !seenTargets.has(x.targetRoot) && seenTargets.add(x.targetRoot))
+        .sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind))
+        .slice(0, 6);
+      const prefixGroup = byPrefix.get(r.letters.slice(0, 2).join('-')) || [];
+      const selfAt = prefixGroup.indexOf(slug);
+      const neighbours = [];
+      for (let d = 1; neighbours.length < 8 && (selfAt - d >= 0 || selfAt + d < prefixGroup.length); d++) {
+        if (selfAt + d < prefixGroup.length) neighbours.push(prefixGroup[selfAt + d]);
+        if (neighbours.length < 8 && selfAt - d >= 0) neighbours.push(prefixGroup[selfAt - d]);
+      }
+      const neighbourLinks = neighbours
+        .filter(s => s !== (prev && slugOf(prev)) && s !== (next && slugOf(next)))
+        .slice(0, 8);
+      if (related.length || neighbourLinks.length) {
+        body += `<section><h2>جذور ذات صلة</h2>`;
+        if (related.length) {
+          body += `<ul>` + related.map(x =>
+            `<li><a href="${encodeURIComponent(x.targetRoot)}.html">الجذر ${esc(x.targetRoot)}</a> — ${KIND_LABEL[x.kind]}</li>`).join('') + `</ul>` +
+            (related.some(x => x.kind === 'near-meaning')
+              ? `<p class="note">«معنى قريب» تصنيف تحريري في أرومة بالحقول المشتركة، لا ترادف مدّعى؛ وبقية الروابط مسجلة بمصادرها في صفحة الجذر.</p>` : '');
+        }
+        if (neighbourLinks.length) {
+          body += `<p>جذور تبدأ بـ«${esc(r.letters[0] + r.letters[1])}»: ` +
+            neighbourLinks.map(s => `<a href="${encodeURIComponent(s)}.html">${esc(s)}</a>`).join(' · ') + `</p>`;
+        }
+        body += `</section>`;
+      }
+    }
     const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'DefinedTerm',
       name: 'الجذر ' + slug, description: clip(desc, 200), url: canonical,
       inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'أرومة — مرجع جذور العربية', url: SITE + '/' } })
@@ -849,6 +987,80 @@ write('LICENSES.txt', [
     sitemapUrls.map(([loc, pr]) => `  <url><loc>${loc}</loc><priority>${pr}</priority></url>`).join('\n') +
     `\n</urlset>\n`);
   console.log(JSON.stringify({ rootPages, letterPages: byLetter.size, noindexPages, sitemapUrls: sitemapUrls.length }));
+}
+
+/* Structural compression of the shipped roots.json (cycle 3 perf):
+   columnar v2 — roots joined, kind digit per root, sparse pairs for
+   tier/quranCount/verseCount/quranWords, x for the few rich records.
+   letters/kind/basic-tier are derived by the client decoder
+   (decodeRootsData in index.html + assets/public-core.js), never
+   stored. Runs AFTER the discovery pages above, which read the
+   sanitized array form, and BEFORE the offline size recompute below,
+   so declared precache bytes describe the compact file. verseCount
+   is derived here from the bundle's own quran.json byRoot (exact,
+   same source as the root pages) so the profile chip resolves
+   without fetching the whole mushaf. Round-trip is verified here:
+   decode(encode(records)) must reproduce every record field-for-field
+   (plus verseCount), or the build fails instead of shipping loss. */
+{
+  const rootsPath = path.join(out, 'data/roots.json');
+  const records = JSON.parse(fs.readFileSync(rootsPath, 'utf8'));
+  const byRoot = JSON.parse(fs.readFileSync(path.join(out, 'data/quran.json'), 'utf8')).byRoot || {};
+  const EXTRA = ['gloss', 'forms', 'senses', 'examples', 'timeline', 'variants', 'attributionNotes'];
+  const compact = {
+    v: 2,
+    r: records.map(r => r.root).join('|'),
+    k: records.map(r => r.kind ? String([...r.root].length) : '0').join(''),
+    t: records.map((r, i) => r.tier !== 'basic' ? [i, r.tier] : null).filter(Boolean),
+    q: records.map((r, i) => r.quranCount != null ? [i, r.quranCount] : null).filter(Boolean),
+    vc: records.map((r, i) => {
+      const c = (byRoot[(r.letters || []).join('-')] || []).length;
+      return c ? [i, c] : null;
+    }).filter(Boolean),
+    w: records.map((r, i) => r.quranWords
+      ? [i, r.quranWords.map(x => x.form + ':' + x.count).join(',')] : null).filter(Boolean),
+    x: {}
+  };
+  records.forEach((r, i) => {
+    const extra = {};
+    for (const key of EXTRA) if (r[key] !== undefined) extra[key] = r[key];
+    const known = new Set(['root', 'letters', 'tier', 'kind', 'quranCount', 'quranWords', ...EXTRA]);
+    for (const key of Object.keys(r)) {
+      if (!known.has(key)) throw new Error('roots compact: unhandled field ' + key + ' on ' + r.root);
+    }
+    if (Object.keys(extra).length) compact.x[i] = extra;
+  });
+  /* Round-trip verification with the client decoder's logic. */
+  const KIND = { '3': 'ثلاثي', '4': 'رباعي', '5': 'خماسي' };
+  const decoded = compact.r.split('|').map((root, i) => {
+    const d = { root, letters: root.split(''), tier: 'basic' };
+    if (KIND[compact.k.charAt(i)]) d.kind = KIND[compact.k.charAt(i)];
+    return d;
+  });
+  for (const [i, v] of compact.t) decoded[i].tier = v;
+  for (const [i, v] of compact.q) decoded[i].quranCount = v;
+  for (const [i, v] of compact.vc) decoded[i].verseCount = v;
+  for (const [i, v] of compact.w) {
+    decoded[i].quranWords = v.split(',').map(w => {
+      const sep = w.lastIndexOf(':');
+      return { form: w.slice(0, sep), count: Number(w.slice(sep + 1)) };
+    });
+  }
+  for (const [i, extra] of Object.entries(compact.x)) Object.assign(decoded[i], extra);
+  const sortKeys = o => JSON.stringify(Object.keys(o).sort().map(k => [k, o[k]]));
+  records.forEach((r, i) => {
+    const d = { ...decoded[i] };
+    const vc = d.verseCount;
+    delete d.verseCount;
+    if (sortKeys(d) !== sortKeys(r)) {
+      throw new Error('roots compact round-trip mismatch on ' + r.root);
+    }
+    const expectedVc = (byRoot[(r.letters || []).join('-')] || []).length;
+    if ((vc || 0) !== expectedVc) throw new Error('roots compact verseCount mismatch on ' + r.root);
+  });
+  fs.writeFileSync(rootsPath, JSON.stringify(compact));
+  console.log(JSON.stringify({ rootsCompact: records.length,
+    rootsBytes: fs.statSync(rootsPath).size }));
 }
 
 /* Offline sizes must describe the bundle actually shipped, not the

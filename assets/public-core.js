@@ -32,9 +32,37 @@
     var b = document.getElementById('langBtn');
     if (b) b.addEventListener('click', function () { lang = lang === 'en' ? 'ar' : 'en'; applyLang(); if (onChange) onChange(); });
   }
+  /* فكّ صيغة roots.json المضغوطة بنيويًا في حزمة الزائر (v2
+     عمودية) — نسخة هذا الملف من مفكّك index.html نفسه؛ الصيغة
+     المصدرية (مصفوفة) تمر كما هي. */
+  function decodeRootsData(data) {
+    if (Array.isArray(data)) return data;
+    if (!data || data.v !== 2 || typeof data.r !== 'string') return data;
+    var KIND = { '3': 'ثلاثي', '4': 'رباعي', '5': 'خماسي' };
+    var roots = data.r.split('|').map(function (root, i) {
+      var d = { root: root, letters: root.split(''), tier: 'basic' };
+      var k = (data.k || '').charAt(i);
+      if (KIND[k]) d.kind = KIND[k];
+      return d;
+    });
+    (data.t || []).forEach(function (p) { roots[p[0]].tier = p[1]; });
+    (data.q || []).forEach(function (p) { roots[p[0]].quranCount = p[1]; });
+    (data.vc || []).forEach(function (p) { roots[p[0]].verseCount = p[1]; });
+    (data.w || []).forEach(function (p) {
+      roots[p[0]].quranWords = p[1].split(',').map(function (w) {
+        var sep = w.lastIndexOf(':');
+        return { form: w.slice(0, sep), count: Number(w.slice(sep + 1)) };
+      });
+    });
+    Object.keys(data.x || {}).forEach(function (i) {
+      var extra = data.x[i];
+      Object.keys(extra).forEach(function (key) { roots[i][key] = extra[key]; });
+    });
+    return roots;
+  }
   var engine = null;
   function loadEngine() {
-    if (!engine) engine = Promise.all([get('data/roots.json'), get('data/word-index.json'), get('data/analyzer-lemmas.json')])
+    if (!engine) engine = Promise.all([get('data/roots.json').then(decodeRootsData), get('data/word-index.json'), get('data/analyzer-lemmas.json')])
       .then(function (a) { return { roots: a[0], wi: a[1], lm: a[2], ri: analyzerBuildRootIndex(a[0]),
         byRoot: Object.fromEntries(a[0].map(function (r) { return [r.letters.join('-'), r]; })) }; });
     return engine;
