@@ -91,6 +91,8 @@ const code = [
   'var derivativesIndexData = null;',
   'var derivativesIndexPromise = null;',
   'var derivativeFiles = {};',
+  extractFunction(html, 'decodeLexiconsIndex'),
+  extractFunction(html, 'decodeLexiconShard'),
   extractFunction(html, 'loadLexiconsIndex'),
   extractFunction(html, 'loadLexiconFile'),
   extractFunction(html, 'loadDerivativesIndex'),

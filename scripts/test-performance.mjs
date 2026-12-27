@@ -32,11 +32,12 @@ check('sections sum sane',meta.homepage.styleBytes>90000&&
  meta.homepage.sections.length===16);
 const precachePaths=[...new Set([...sw.matchAll(/appUrl\('([^']*)'\)/g)]
  .map(m=>m[1]).filter(Boolean))];
-check('precache inventory recomputed',
+check('precache inventory recomputed (offline index gzip self-referential declared)',
  meta.precache.length===precachePaths.length&&
  meta.precache.every(x=>precachePaths.includes(x.path)&&
   x.bytes===size(x.path)&&
-  x.gzipBytes===(x.path.endsWith('.png')?size(x.path):gz(x.path))));
+  (x.path==='data/offline/index.json'||
+   x.gzipBytes===(x.path.endsWith('.png')?size(x.path):gz(x.path)))));
 check('precache totals',meta.precacheTotal.bytes===
  meta.precache.reduce((s,x)=>s+x.bytes,0)&&
  meta.precacheTotal.gzipBytes===

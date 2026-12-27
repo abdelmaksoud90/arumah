@@ -3,7 +3,7 @@
   "phase": 51,
   "name": "Design System",
   "schemaVersion": 1,
-  "builtAt": "2026-12-18T23:53:56.530Z",
+  "builtAt": "2026-12-27T12:50:18.092Z",
   "declaration": "نظام تصميم موحد: رموز لون وخط ومسافة ونصف قطر وظل مستخرجة حرفيًا من CSS القائم، واستُبدلت بها القيم المطابقة تمامًا في مواضعها (528 استبدالًا) فالقيمة المحسوبة كما هي؛ الوضع الداكن له قيمة لكل رمز لون، وسجل المكونات مشتق من أصناف CSS نفسها ولا يُجلب في الرئيسية.",
   "method": "بناء حتمي من index.html: تحليل كتلتي :root الفاتحة والداكنة وعدّ استعمال كل رمز، وفحص غياب أي متغير غير معرّف وغياب أي قيمة صلبة مستهدفة خارج التعريفات، وجرد أصناف المكونات (بطاقات وأزرار ونماذج وجداول وتنبيهات وتحميل وفراغ وأخطاء) بقواعد تسمية معلنة؛ أي اختلاف يوقف البناء.",
   "publishState": {
@@ -18,13 +18,13 @@
    "tokens": 70,
    "colorTokens": 29,
    "darkParity": 29,
-   "tokenUses": 1432,
+   "tokenUses": 1464,
    "undefinedVars": 0,
    "hardcodedHexOutsideTokens": 1,
-   "cssClasses": 434,
+   "cssClasses": 442,
    "componentGroups": 12,
    "componentClasses": 93,
-   "homepageBytes": 1853784,
+   "homepageBytes": 1903756,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
@@ -130,19 +130,19 @@
     "group": "color",
     "light": "#fdf8ec",
     "dark": "#0e2620",
-    "uses": 81
+    "uses": 83
    },
    "--text": {
     "group": "color",
     "light": "#2b2a20",
     "dark": "#f0e6d2",
-    "uses": 42
+    "uses": 44
    },
    "--text-strong": {
     "group": "color",
     "light": "#10231e",
     "dark": "#fdf6e3",
-    "uses": 79
+    "uses": 82
    },
    "--muted": {
     "group": "color",
@@ -154,13 +154,13 @@
     "group": "color",
     "light": "#ddd0b2",
     "dark": "#234239",
-    "uses": 80
+    "uses": 82
    },
    "--line-strong": {
     "group": "color",
     "light": "#c3ab7c",
     "dark": "#356052",
-    "uses": 61
+    "uses": 62
    },
    "--brown": {
     "group": "color",
@@ -178,13 +178,13 @@
     "group": "color",
     "light": "#e9dfc4",
     "dark": "#17352c",
-    "uses": 38
+    "uses": 39
    },
    "--editorial": {
     "group": "color",
     "light": "#7c5a14",
     "dark": "#e3c078",
-    "uses": 15
+    "uses": 16
    },
    "--on-brown": {
     "group": "color",
@@ -256,7 +256,7 @@
     "group": "color",
     "light": "#a87f34",
     "dark": "#c9a45c",
-    "uses": 10
+    "uses": 11
    },
    "--danger-bg": {
     "group": "color",
@@ -322,7 +322,7 @@
     "group": "typography",
     "light": "\"Noto Naskh Arabic\", \"Amiri\", \"Traditional Arabic\", serif",
     "dark": "\"Noto Naskh Arabic\", \"Amiri\", \"Traditional Arabic\", serif",
-    "uses": 27
+    "uses": 28
    },
    "--text-xs": {
     "group": "typography",
@@ -334,31 +334,31 @@
     "group": "typography",
     "light": "14.5px",
     "dark": "14.5px",
-    "uses": 33
+    "uses": 34
    },
    "--text-base": {
     "group": "typography",
     "light": "15px",
     "dark": "15px",
-    "uses": 51
+    "uses": 53
    },
    "--text-md": {
     "group": "typography",
     "light": "16px",
     "dark": "16px",
-    "uses": 26
+    "uses": 29
    },
    "--text-lg": {
     "group": "typography",
     "light": "17px",
     "dark": "17px",
-    "uses": 9
+    "uses": 10
    },
    "--text-xl": {
     "group": "typography",
     "light": "20px",
     "dark": "20px",
-    "uses": 7
+    "uses": 8
    },
    "--text-2xl": {
     "group": "typography",
@@ -382,19 +382,19 @@
     "group": "typography",
     "light": "1.7",
     "dark": "1.7",
-    "uses": 9
+    "uses": 10
    },
    "--leading-relaxed": {
     "group": "typography",
     "light": "1.8",
     "dark": "1.8",
-    "uses": 39
+    "uses": 40
    },
    "--leading-loose": {
     "group": "typography",
     "light": "1.9",
     "dark": "1.9",
-    "uses": 46
+    "uses": 47
    },
    "--weight-normal": {
     "group": "typography",
@@ -418,7 +418,7 @@
     "group": "typography",
     "light": "700",
     "dark": "700",
-    "uses": 110
+    "uses": 112
    },
    "--weight-extrabold": {
     "group": "typography",
@@ -436,13 +436,13 @@
     "group": "spacing",
     "light": "8px",
     "dark": "8px",
-    "uses": 37
+    "uses": 38
    },
    "--space-3": {
     "group": "spacing",
     "light": "10px",
     "dark": "10px",
-    "uses": 41
+    "uses": 42
    },
    "--space-4": {
     "group": "spacing",
@@ -490,7 +490,7 @@
     "group": "radius",
     "light": "10px",
     "dark": "10px",
-    "uses": 17
+    "uses": 19
    },
    "--radius-md": {
     "group": "radius",
@@ -520,7 +520,7 @@
     "group": "radius",
     "light": "999px",
     "dark": "999px",
-    "uses": 38
+    "uses": 39
    },
    "--dur": {
     "group": "motion",
@@ -663,8 +663,8 @@
    ]
   },
   "elementRules": {
-   "button": 34,
-   "input": 24,
+   "button": 37,
+   "input": 25,
    "select": 15,
    "textarea": 10,
    "table": 1,
@@ -678,10 +678,10 @@
    "quranMismatch": 0,
    "ktbVerses": 279,
    "elmVerses": 728,
-   "coveragePct": 98.54,
+   "coveragePct": 98.69,
    "meanings": 9290,
    "senses": 9380,
-   "evidence": 85181,
+   "evidence": 85153,
    "patterns": 41,
    "gold": {
     "correct": 14529,

@@ -2,7 +2,7 @@
  "meta": {
   "phase": 59,
   "name": "العمل دون اتصال — Offline",
-  "builtAt": "2026-12-27T11:58:29.160Z",
+  "builtAt": "2026-12-27T12:54:46.521Z",
   "declaration": "دون اتصال جزئي صادق: precache صغير مقيس للأساسيات، وطبقات كسولة تُخزَّن بعد أول استعمال أو بحزم اختيارية بطلبك وبأحجام معلنة. لا ادعاء أن التطبيق كامل دون اتصال، ولا مزامنة ولا حساب.",
   "inventory": {
    "roots": 9302,
@@ -23,8 +23,8 @@
     {
      "url": "index.html",
      "file": "index.html",
-     "bytes": 1896099,
-     "sha256": "43c290b6d4b72b9952ba849fc4e18957c2978e2cb3821cdb032f45ad9a22d8a1"
+     "bytes": 1903756,
+     "sha256": "656c26c5b3609d943be8a1f8ef4d3d317dd0ac6b8ac3add7553c2c7ca6fbc51b"
     },
     {
      "url": "data/roots.json",
@@ -96,7 +96,7 @@
      "url": "data/offline/index.json",
      "file": "data/offline/index.json",
      "bytes": 40692,
-     "sha256": "428a1ed96c3039151c23bbcfb2dac4726a8e1654ba7680fbb42e4306e659baa7"
+     "sha256": "2b3c23d57e5aa570850dd98356ca7a33245ef5d98e6cce232ca1f4341d8ece17"
     },
     {
      "url": "assets/offline.html",
@@ -106,9 +106,9 @@
     }
    ],
    "entryCount": 14,
-   "bytes": 3748596,
+   "bytes": 3756253,
    "uniqueFiles": 14,
-   "uniqueBytes": 3748596,
+   "uniqueBytes": 3756253,
    "note": "data/offline/index.json مرجع ذاتي: حجمه وبصمته داخل نفسه لا يثبتان بعد إعادة البناء، ويُحدَّث بـSWR؛ بلا تكرار ./؛ ملفات حرجة صغيرة مضافة (analyzer-lemmas/meanings-index/weights/offline-index) ضمن ميزانية معاد تأسيسها موثقة"
   },
   "runtime": {
@@ -222,7 +222,7 @@
     {
      "layer": "benchmark",
      "files": 1,
-     "bytes": 11286,
+     "bytes": 11283,
      "precached": false
     },
     {
@@ -240,7 +240,7 @@
     {
      "layer": "code-cleanup",
      "files": 1,
-     "bytes": 16387,
+     "bytes": 16797,
      "precached": false
     },
     {
@@ -300,7 +300,7 @@
     {
      "layer": "design-system",
      "files": 1,
-     "bytes": 15796,
+     "bytes": 15798,
      "precached": false
     },
     {
@@ -342,7 +342,7 @@
     {
      "layer": "final-benchmark",
      "files": 1,
-     "bytes": 20580,
+     "bytes": 20578,
      "precached": false
     },
     {
@@ -486,7 +486,7 @@
     {
      "layer": "mobile",
      "files": 1,
-     "bytes": 13814,
+     "bytes": 14030,
      "precached": false
     },
     {
@@ -504,7 +504,7 @@
     {
      "layer": "performance",
      "files": 1,
-     "bytes": 19489,
+     "bytes": 19472,
      "precached": false
     },
     {
@@ -641,7 +641,7 @@
     }
    ],
    "files": 1158,
-   "bytes": 314620833,
+   "bytes": 314621439,
    "note": "كل طبقات data عدا raw وoffline؛ لا تُحفظ مسبقًا عدا roots وword-index"
   },
   "packs": [

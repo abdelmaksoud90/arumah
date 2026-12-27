@@ -2,7 +2,7 @@
  "meta": {
   "phase": 58,
   "name": "API",
-  "builtAt": "2026-12-27T11:58:29.675Z",
+  "builtAt": "2026-12-27T12:55:01.624Z",
   "apiVersion": "1.0.0",
   "kind": "static-json-catalog",
   "inventory": {
@@ -28,7 +28,7 @@
   "summary": {
    "layers": 82,
    "files": 1157,
-   "bytes": 314573523,
+   "bytes": 314574129,
    "resources": 7,
    "examples": 4,
    "methods": [
@@ -177,7 +177,7 @@
      "name": "Accessibility",
      "version": 1
     },
-    "indexSha256": "b278d7f3fc83e6dbeb55014ad3ce0beaf8199f1ccdd4bb389140e2d854be2f51"
+    "indexSha256": "bdd5455b49790e264208857c3182cb54ec4f43ca97b3276b14c8426af950df30"
    },
    {
     "id": "admin-center",
@@ -240,7 +240,7 @@
      "name": "Adversarial Testing",
      "version": 1
     },
-    "indexSha256": "c22c934ff5eeca10a63d417a8a6130c961c41761290071325efb71fbf45b8781"
+    "indexSha256": "ec4b4b00647d2deab4b17e96a954d64fa99cb4c98a3f7571c406a423f3afdf8e"
    },
    {
     "id": "analytics",
@@ -371,7 +371,7 @@
     "id": "benchmark",
     "category": "other",
     "files": 1,
-    "bytes": 11286,
+    "bytes": 11283,
     "endpoint": "/data/benchmark/index.json",
     "filePattern": [
      "/data/benchmark/index.json"
@@ -385,7 +385,7 @@
      "name": "Benchmark",
      "version": 1
     },
-    "indexSha256": "ff11a9024bd046168706874463850f1525c8bace2db243cb45361872b617112b"
+    "indexSha256": "f5c20c82b2975ca950f1a9a979844ebead619cba00b71c755b367209af84efc2"
    },
    {
     "id": "benchmark-dataset",
@@ -405,7 +405,7 @@
      "name": "Benchmark Dataset",
      "version": 1
     },
-    "indexSha256": "f1353ca8258e9334e685dd9def9ffafbfd5d4e6dd9466389f04994e6bab62d1a"
+    "indexSha256": "3d49a2e61151d119e02154a73ecb4f74751c62d9fb6b30e91cb7f034b01a4aaa"
    },
    {
     "id": "classical",
@@ -431,7 +431,7 @@
     "id": "code-cleanup",
     "category": "other",
     "files": 1,
-    "bytes": 16387,
+    "bytes": 16797,
     "endpoint": "/data/code-cleanup/index.json",
     "filePattern": [
      "/data/code-cleanup/index.json"
@@ -445,7 +445,7 @@
      "name": "Code Cleanup",
      "version": 1
     },
-    "indexSha256": "4fc9bbabd006acb2d89881d412d650b0b35262faad5c5848eebbf2cb1891d181"
+    "indexSha256": "aa8f6fcc087e64b23598fb3a9e8093a1d7e2311e63d14d729a799f38aa0cc691"
    },
    {
     "id": "comparison",
@@ -635,7 +635,7 @@
     "id": "design-system",
     "category": "other",
     "files": 1,
-    "bytes": 15796,
+    "bytes": 15798,
     "endpoint": "/data/design-system/index.json",
     "filePattern": [
      "/data/design-system/index.json"
@@ -649,7 +649,7 @@
      "name": "Design System",
      "version": 1
     },
-    "indexSha256": "efd58a74683438cee08b32c1cab0cbaf1c71a77f7d9852aad1e3101ce0b2b9a1"
+    "indexSha256": "eebf20b480f487b4e419ddb014ad037326226a49c94fb4ba50f363b7cb70dbfe"
    },
    {
     "id": "diacritization",
@@ -710,7 +710,7 @@
      "name": "Documentation",
      "version": 1
     },
-    "indexSha256": "6600ccd0036480901c77e0fc8ec2de0612b9f1bdc2105d02c1f0c993d3b6e3a9"
+    "indexSha256": "21a22c7e812d4bf9910b6df0c1d7ad1eef660fef87a833cb01c11dc0c0fcc9c5"
    },
    {
     "id": "evidence",
@@ -772,13 +772,13 @@
      "name": "Final AI Check",
      "version": 1
     },
-    "indexSha256": "e80da29ef6b6cd5345199d2c0ee9df19aa9ca6fb088f335c9769e39931e32c68"
+    "indexSha256": "60f94766cccd06872f8985ecfc3d1d534cdcb2fe2bbe57d134b1cf72728dab8e"
    },
    {
     "id": "final-benchmark",
     "category": "other",
     "files": 1,
-    "bytes": 20580,
+    "bytes": 20578,
     "endpoint": "/data/final-benchmark/index.json",
     "filePattern": [
      "/data/final-benchmark/index.json"
@@ -792,7 +792,7 @@
      "name": "Final Benchmark",
      "version": 1
     },
-    "indexSha256": "a8bd5c421aa748a7ae43f82546494d1f25014ff1b2e2d225c7843709ae3ee994"
+    "indexSha256": "63fd0a57d489bd34004ad2a9a48d0f1cdf1da65f85dd419ff7e937b171f0bf33"
    },
    {
     "id": "final-code-audit",
@@ -812,7 +812,7 @@
      "name": "Final Code Audit",
      "version": 1
     },
-    "indexSha256": "2535820961b0d428c35178793af561ba2c9f96f513b44a02798b67ace8d3eda1"
+    "indexSha256": "81358449ccaeb40bfc7db430383a26acf6ed13e85ca1dd9f7a0bac852016d8c0"
    },
    {
     "id": "final-completeness",
@@ -832,7 +832,7 @@
      "name": "Final Completeness Check",
      "version": 1
     },
-    "indexSha256": "6bf853cc5afd47284ca6d879d87e994ec838a6c29e779c88ada444bae09e9047"
+    "indexSha256": "2f6b33bf24ec05a1dfd49a2301c0ef0b8376d094aee7090d51f7972396a7a9b5"
    },
    {
     "id": "final-gap-analysis",
@@ -852,7 +852,7 @@
      "name": "Final Gap Analysis",
      "version": 1
     },
-    "indexSha256": "ead6280524363a7e88eb580c3488c71d86a76773b10a204182510e8232cb45e7"
+    "indexSha256": "1e6ff62c76b98f27ed29631bead688079d2ee934d6cb233a640beedc3754b917"
    },
    {
     "id": "final-gate",
@@ -872,7 +872,7 @@
      "name": "Final Gate",
      "version": 1
     },
-    "indexSha256": "22d4b27ee1bb23ead47bc4c0b440afaeabf2401ba226a2211b0db6fb40d5775e"
+    "indexSha256": "224f330f94e61de1ad505ac001ecfb6724f3ac8684c2b121257e27b7517fd48c"
    },
    {
     "id": "final-performance",
@@ -892,7 +892,7 @@
      "name": "Final Performance Check",
      "version": 1
     },
-    "indexSha256": "709006ac4b8ee5caed003881f369e4ca97ebd87cbdea19dcb05b3cab0b186c54"
+    "indexSha256": "b1ccd53efe0e0dbcc3d28131124bb4eac46c577106ae7559f1e0396ad208aa6a"
    },
    {
     "id": "final-rebuild",
@@ -912,7 +912,7 @@
      "name": "Final Data Rebuild",
      "version": 1
     },
-    "indexSha256": "88aeb446fa62ab2ff7de49f5f1d0a652e616d0d0548da83c59e547af69f97fe6"
+    "indexSha256": "269c1b90fcf61831b1dfff76e36a7c3041c4b001cf2fd155b5824b63514ba316"
    },
    {
     "id": "final-regression",
@@ -932,7 +932,7 @@
      "name": "Final Full Regression",
      "version": 1
     },
-    "indexSha256": "f7ffe7b0f02031cf8a5d47c371e345708644a4cf3e77379452197544f74fe7ff"
+    "indexSha256": "8c19d668b515ec9d05919133ea439d86095adbb68b97c155767428300512c4aa"
    },
    {
     "id": "final-root-audit",
@@ -952,7 +952,7 @@
      "name": "Final Root Audit",
      "version": 1
     },
-    "indexSha256": "4ebadfb5cc77b68a93fdfaf4174878f0f8c7729202a872bed44e2d64980c2ae3"
+    "indexSha256": "742da3d1472de7c01abe1959b82d0747c341ce89e57c6f38828764682076f4c0"
    },
    {
     "id": "final-scientific",
@@ -972,7 +972,7 @@
      "name": "Final Scientific Check",
      "version": 1
     },
-    "indexSha256": "582b4585ee0e776d20347a426e4f71593c55769165f474528fe2e39f8a022dd7"
+    "indexSha256": "70a705b0f363dabfe0d9228ce92b4c96f4973586857ab6a524b978f092c10711"
    },
    {
     "id": "final-security",
@@ -992,7 +992,7 @@
      "name": "Final Security Check",
      "version": 1
     },
-    "indexSha256": "7b09de0ec52944deffc9424ca1d820f91a624224c703d54aee38a95a8f6dc04b"
+    "indexSha256": "a2eff98d76471cd48995a856328b826da3ab3c64dce7df1fde497afe1d2e3078"
    },
    {
     "id": "final-ux",
@@ -1012,7 +1012,7 @@
      "name": "Final UX Check",
      "version": 1
     },
-    "indexSha256": "eae8b09bd2f5e04d7208694f4eca7ca5f4890e0f1f2f974eb807e423cad08cbe"
+    "indexSha256": "f8e9b642ec0b28ca56eaa02661570db6b9bc42e35bec19bca18c5dc928be8489"
    },
    {
     "id": "grammar",
@@ -1282,7 +1282,7 @@
     "id": "mobile",
     "category": "other",
     "files": 1,
-    "bytes": 13814,
+    "bytes": 14030,
     "endpoint": "/data/mobile/index.json",
     "filePattern": [
      "/data/mobile/index.json"
@@ -1296,7 +1296,7 @@
      "name": "Mobile",
      "version": 1
     },
-    "indexSha256": "bd872d62a275c8c18d3c096561d5b15c136daf18bc6daff60df9397e601a0235"
+    "indexSha256": "ee024a407301ace88027989f0e023f76cee54b31379dbd47535599fe2ecdebd7"
    },
    {
     "id": "nlp",
@@ -1336,7 +1336,7 @@
      "name": "العمل دون اتصال — Offline",
      "version": "phase-59"
     },
-    "indexSha256": "6894bde2d08523a9996f65552c5b51ac7d0428aa115f648e50cc86699b7619e2"
+    "indexSha256": "bc8fd40de5c8bd5863a930fdf426bda43eb827aa130cbb0135c8e192d660e4c0"
    },
    {
     "id": "patterns",
@@ -1366,7 +1366,7 @@
     "id": "performance",
     "category": "other",
     "files": 1,
-    "bytes": 19489,
+    "bytes": 19472,
     "endpoint": "/data/performance/index.json",
     "filePattern": [
      "/data/performance/index.json"
@@ -1380,7 +1380,7 @@
      "name": "Performance",
      "version": "phase-55"
     },
-    "indexSha256": "b04dbd242cf369f5368cccbafc5900c0dc96d7cc156e97c15ed23c90e1d88e47"
+    "indexSha256": "19ec290053b356764e0cc1adaa005c7618c1bc2570ec2da466b8468829c54237"
    },
    {
     "id": "query-builder",
@@ -1441,7 +1441,7 @@
      "name": "Regression Testing",
      "version": "phase-64"
     },
-    "indexSha256": "e0b722b7b4ffcfb2e51b1dd84dd77cf8a712fa2093d0622ce743601bd1f1d24b"
+    "indexSha256": "54ad50da0c9067134d246c63a7515f6e6dd21c1d0da2d685fe1a06dfe175f628"
    },
    {
     "id": "research-workspace",
@@ -1573,7 +1573,7 @@
      "name": "RTL System",
      "version": 1
     },
-    "indexSha256": "827267a7f65ed29a2e3ad00a37fdc82b7452f8ccf194c9dbe2c6dfe66d90a1be"
+    "indexSha256": "cfde3f5a152805d432e6e00f8bb5db772ddd0170470305795a839918066881e9"
    },
    {
     "id": "scalability",
@@ -1593,7 +1593,7 @@
      "name": "Scalability",
      "version": "phase-56"
     },
-    "indexSha256": "18c11c37c6769b960f248a4b81879f848fed3676389b748721151f679d20c7e6"
+    "indexSha256": "39f6619fa61da6d0294c9ad0d5930b4521ff762260713c51bba1d8d36b8e6abb"
    },
    {
     "id": "security",
@@ -1694,7 +1694,7 @@
      "name": "Full System Test",
      "version": "phase-65"
     },
-    "indexSha256": "54ec3ce9611ef9d5c405f5fb7cfb89d3624b713038eded3878ecbbf5419203f5"
+    "indexSha256": "0d7193b5af35989dbf2b4e8f0ec70d5f36bfbc2a74997dd662ec60a00fed1932"
    },
    {
     "id": "ux-ui",
@@ -1714,7 +1714,7 @@
      "name": "UX/UI",
      "version": 1
     },
-    "indexSha256": "db87dbf97119be122cf1db1fbf02db714ed9641c189c671b619cafd355b765bf"
+    "indexSha256": "8f36f5f23397d4376cd98a3e044cea2aa9a9d9f79991dcb3f14eae1b6ef591fb"
    },
    {
     "id": "verification",

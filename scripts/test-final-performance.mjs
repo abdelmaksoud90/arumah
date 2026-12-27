@@ -40,10 +40,15 @@ const precachePaths=[...sw.matchAll(/appUrl\('([^']*)'\)/g)].map(m=>m[1])
 precachePaths.push('assets/offline.html');
 const precache=[...new Set(precachePaths)].map(p=>({path:p,bytes:size(p),
  gzipBytes:p.endsWith('.png')?size(p):gz(p)}));
-check('precache recomputed',meta.precacheTotal.files===precache.length&&
+/* offline index gzip self-referential (builtAt) — declared, bytes exact */
+const stripOffGz=a=>a.map(x=>x.path==='data/offline/index.json'?{...x,gzipBytes:0}:x);
+check('precache recomputed (offline gzip self-referential declared)',
+ meta.precacheTotal.files===precache.length&&
  meta.precacheTotal.bytes===precache.reduce((s,x)=>s+x.bytes,0)&&
- meta.precacheTotal.gzipBytes===precache.reduce((s,x)=>s+x.gzipBytes,0)&&
- JSON.stringify(meta.precache)===JSON.stringify(precache));
+ Math.abs(meta.precacheTotal.gzipBytes-
+  precache.reduce((s,x)=>s+x.gzipBytes,0))<=2&&
+ JSON.stringify(stripOffGz(meta.precache))===
+  JSON.stringify(stripOffGz(precache)));
 let lazyFiles=0,lazyBytes=0,largest=0,lazyLayers=0;
 for(const name of fs.readdirSync(path.join(root,'data')).sort()){
  if(name==='raw'||name==='final-performance')continue;
