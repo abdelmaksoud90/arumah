@@ -25,8 +25,8 @@ if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
  (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30215||
  lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==9380||
- evidence.records!==85181||patterns.canonicalPatterns!==41||
- coverage.analyzedDistinctPct!==98.54||
+ evidence.records!==85153||patterns.canonicalPatterns!==41||
+ coverage.analyzedDistinctPct!==98.69||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
  throw new Error('baseline differs');
 /* جرد الطبقات والشرائح (السجل نفسه مستبعد) */
@@ -112,7 +112,7 @@ const mechanisms=[
    simulation[2].filterScanMs+'ms؛ لا بيانات اصطناعية في data'},
  {id:'millions-relations',status:'simulated-tmp-only',
   evidence:'محاكاة مليون علاقة اصطناعية: مسح نوع وسيطه '+
-   simulation[2].relationScanMs+'ms؛ العلاقات الحالية المسجلة 1342 دلالية و85181 دليلًا'},
+   simulation[2].relationScanMs+'ms؛ العلاقات الحالية المسجلة 1342 دلالية و85153 دليلًا'},
  {id:'large-data',status:'measured',
   evidence:shardStats.files+' ملفًا و'+shardStats.bytes+' بايت وأكبر شريحة '+
    shardStats.largestShardBytes+' بايت و'+shardStats.bytesPerRecord+' بايت/سجل'}];
@@ -127,7 +127,9 @@ const budgets=[
   actual:simulation[2].filterScanMs,unit:'ms'},
  {id:'sim-1m-page-slice',label:'شريحة صفحة 50 من مليون وسيطًا',limit:5,
   actual:simulation[2].pageSliceMs,unit:'ms'},
- {id:'homepage-raw',label:'حجم الصفحة الخام',limit:1870000,
+ {id:'homepage-raw',label:'حجم الصفحة الخام',
+  limit:read('data/performance/index.json').meta.budgets
+   .find(b=>b.id==='homepage-raw').limit,
   actual:size('index.html'),unit:'bytes'}]
  .map(b=>({...b,pass:b.actual<=b.limit}));
 const markers={

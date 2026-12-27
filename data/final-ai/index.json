@@ -3,7 +3,7 @@
   "phase": 75,
   "name": "Final AI Check",
   "schemaVersion": 1,
-  "builtAt": "2026-12-19T04:11:04.198Z",
+  "builtAt": "2026-12-27T11:56:21.284Z",
   "exactPhrase": "لا توجد بيانات موثقة كافية.",
   "declaration": "اختبار أخير للمساعد المؤسس ومنع الهلوسة بتنفيذ النواة الفعلية ضد المجهول والملتبس والمتعارض وغياب الأدلة والمقدمات الخاطئة؛ كل ادعاء بمصدر ودليل وتصنيف، وعند النقص «لا توجد بيانات موثقة كافية.» بلا توليد ولا نموذج خارجي. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.",
   "publishState": {
@@ -20,7 +20,7 @@
    "quranMismatch": 0,
    "ktb": 279,
    "alm": 728,
-   "coveragePct": 98.54,
+   "coveragePct": 98.69,
    "goldCorrect": 14529,
    "goldCovered": 14544,
    "wrong": 12,
@@ -831,7 +831,7 @@
     "label": "غياب الأدلة",
     "count": 5,
     "pass": true,
-    "evidence": "جذر عارٍ وحديث وشعر وصفحة ومصدر غير مسجل كلها UNKNOWN بالعبارة الحرفية؛ الأدلة المسجلة 85181 وغير المحلول 0 وحديث/نقش صفر صريح وشعر/نثر مسجلان"
+    "evidence": "جذر عارٍ وحديث وشعر وصفحة ومصدر غير مسجل كلها UNKNOWN بالعبارة الحرفية؛ الأدلة المسجلة 85153 وغير المحلول 0 وحديث/نقش صفر صريح وشعر/نثر مسجلان"
    },
    {
     "id": "false-premises",
@@ -907,7 +907,7 @@
    "structuredPassed": 17,
    "conflicts": 234,
    "resolvedConflicts": 190,
-   "evidence": 85181,
+   "evidence": 85153,
    "generativeInference": 0,
    "externalModel": 0,
    "navButtons": 59,
@@ -921,7 +921,7 @@
     30
    ],
    "views": 65,
-   "ids": 809,
+   "ids": 812,
    "duplicateIds": 0,
    "suites": 81,
    "runnerJobs": 83
@@ -999,8 +999,8 @@
    "dataLayers": 75
   },
   "local": {
-   "indexBytes": 1854141,
-   "indexSha256": "ddc4ebb15d5120bbe68382476a40febab51044ebcef423c4ad9c4af09b755495"
+   "indexBytes": 1896099,
+   "indexSha256": "43c290b6d4b72b9952ba849fc4e18957c2978e2cb3821cdb032f45ad9a22d8a1"
   },
   "limits": [
    "المساعد استرجاع قالبي حتمي لا نموذج لغة؛ صياغة خارج القواعد المعلنة تعود UNKNOWN بدل فهم متخيل",

@@ -3,7 +3,7 @@
   "phase": 54,
   "name": "Accessibility",
   "schemaVersion": 1,
-  "builtAt": "2026-12-19T04:09:53.633Z",
+  "builtAt": "2026-12-27T11:55:50.841Z",
   "declaration": "تدقيق إمكانية وصول بنيوي ومقيس: لوحة مفاتيح وقارئ شاشة وتركيز وتباين WCAG من الرموز وتكبير خط وحركة مخفضة وHTML دلالي، بإصلاح المثبت فقط وبلا تغيير منطق أو بيانات.",
   "method": "بناء حتمي من index.html: حساب تباين 42 زوج رموز بمعادلة WCAG النسبية، وفحص تسميات الضوابط الثابتة (label for/تغليف/aria) وأسماء الأزرار والمعرّفات ومراجع aria-labelledby والمعالم والعناوين وtabindex وعلامات التركيز والحركة؛ أي زوج تحت 4.5:1 أو ضابط بلا تسمية يوقف البناء.",
   "publishState": {
@@ -18,7 +18,7 @@
    "surfaces": 7,
    "controls": 140,
    "unlabeled": 0,
-   "buttons": 266,
+   "buttons": 267,
    "unnamedButtons": 0,
    "contrastPairs": 42,
    "contrastFailures": 0,
@@ -28,7 +28,7 @@
    "headingsH1": 1,
    "landmarkNav": 3,
    "positiveTabindex": 0,
-   "homepageBytes": 1854141,
+   "homepageBytes": 1896099,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
@@ -54,9 +54,9 @@
    "selects": 52,
    "textareas": 14,
    "unlabeled": 0,
-   "buttons": 266,
+   "buttons": 267,
    "unnamedButtons": 0,
-   "ids": 807,
+   "ids": 810,
    "duplicateIds": 0,
    "missingLabelledByRefs": 0,
    "headings": {
@@ -82,7 +82,7 @@
     "dynamicLabel": 23
    },
    "keyboard": {
-    "nativeButtons": 266,
+    "nativeButtons": 267,
     "nativeControls": 140,
     "keydownHandlers": 12,
     "escapeHandlers": 7,
@@ -574,10 +574,10 @@
    "quranMismatch": 0,
    "ktbVerses": 279,
    "elmVerses": 728,
-   "coveragePct": 98.54,
+   "coveragePct": 98.69,
    "meanings": 9290,
    "senses": 9380,
-   "evidence": 85181,
+   "evidence": 85153,
    "patterns": 41,
    "gold": {
     "correct": 14529,

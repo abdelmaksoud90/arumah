@@ -64,6 +64,7 @@ if (exists('tools.html')) {
   }
   const vercel = j('vercel.json');
   ok(vercel.buildCommand === 'node build-public-bundle.mjs', 'public build command');
+  ok(read('build-public-bundle.mjs') === read('scripts/build-public-bundle.mjs'), 'bundle builder copies identical');
   ok(vercel.outputDirectory === 'dist-public', 'public output directory');
   const forbiddenPaths = ['docs/','scripts/','audits/','AGENTS.md','space.json','README.md',
     'data/api/','data/admin-center/','data/analytics/','data/human-review/','data/missing-data/',

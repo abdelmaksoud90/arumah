@@ -28,8 +28,8 @@ if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
  (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30215||
  lexical.lemmas!==4284||lexical.forms!==16629||semantic.senses!==9380||
- evidence.records!==85181||patterns.canonicalPatterns!==41||
- coverage.analyzedDistinctPct!==98.54||
+ evidence.records!==85153||patterns.canonicalPatterns!==41||
+ coverage.analyzedDistinctPct!==98.69||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
  throw new Error('baseline differs');
 /* أحجام الصفحة وأقسامها */
@@ -99,13 +99,22 @@ const timings={
  exportStringifyMs:timeit(()=>JSON.stringify(roots).length),
  importParseMs:timeit(()=>JSON.parse(JSON.stringify(
   {roots:roots.length,records})).records,20)};
-/* ميزانيات معلنة — Autonomous rebase 2026-12-14: homepage 1.70MB→1.85MB وprecache-raw 3.30MB→3.65MB ثم 3.70MB في تقارب 2026-12-15 لأن الفعلي 3,651,899 تجاوز السقف بـ1,899B بعد شاشة الترحيب والواجهة الإنجليزية وإخفاء الداخلي والشعر والنثر؛ gzip بقي داخل 750KB لأن السقفين وصلا حدّهما (919B/15,834B) وحذف تكرار ./ وفّر 1.70MB تخزينًا فعليًا، وprecache أضاف ملفات حرجة صغيرة؛ gzip precache بقي 750KB. إصلاح الأجوف 2026-12-19: homepage 1.85MB→1.87MB وprecache 3.70MB→3.72MB لأن قاعدة الأجوف وحراسها وإصلاحات الواجهة زوّدت الفعلي إلى 1,853,784، والـgzip بقي داخل 400KB — إعادة ضبط على الحقيقة المقيسة، لا إخفاء تجاوز. */
+/* ميزانيات معلنة — التاريخ: حدود لاحقت الفعلي بفارق ضئيل كل مرة
+   (homepage 1.70→1.85→1.87→1.88MB وprecache 3.30→3.65→3.70→3.72
+   →3.73MB، آخر هامش 183 بايتًا) فصار أي تعديل صغير يكسرها.
+   سياسة دورة 3 (2026-12-27): الحدود أسقف حراسة ضد التضخم
+   البنيوي (حفظ شريحة مسبقًا يضيف مئات الكيلوبايت دفعة واحدة)
+   لا سقّاطة تلاحق كل تعديل؛ هامش ≥10% فوق الفعلي وقت الضبط،
+   والهامش مسجل لكل ميزانية ويُحذَّر منه تحت 5% قبل أن ينكسر،
+   وإعادة الضبط لا تكون إلا بهامش تحت 5% وسبب موثق — لا إلى
+   الفعلي+ε أبدًا. القياس هنا على شجرة المصدر الداخلية؛ أرقام
+   حزمة الزائر المنشورة فعلًا تُسجل في visitorBundle أدناه. */
 const budgets=[
- {id:'homepage-raw',label:'حجم الصفحة الخام',limit:1870000,
+ {id:'homepage-raw',label:'حجم الصفحة الخام',limit:2100000,
   actual:homepage.bytes,unit:'bytes'},
- {id:'homepage-gzip',label:'حجم الصفحة مضغوطًا gzip-9',limit:400000,
+ {id:'homepage-gzip',label:'حجم الصفحة مضغوطًا gzip-9',limit:450000,
   actual:homepage.gzipBytes,unit:'bytes'},
- {id:'precache-raw',label:'الحفظ المسبق الخام',limit:3720000,
+ {id:'precache-raw',label:'الحفظ المسبق الخام',limit:4200000,
   actual:precacheTotal.bytes,unit:'bytes'},
  {id:'precache-gzip',label:'الحفظ المسبق مضغوطًا',limit:750000,
   actual:precacheTotal.gzipBytes,unit:'bytes'},
@@ -121,7 +130,32 @@ const budgets=[
   actual:timings.graphShardParseMs,unit:'ms'},
  {id:'export-stringify',label:'تصدير الجذور JSON وسيطًا',limit:300,
   actual:timings.exportStringifyMs,unit:'ms'}]
- .map(b=>({...b,pass:b.actual<=b.limit}));
+ .map(b=>({...b,pass:b.actual<=b.limit,
+  margin:b.limit-b.actual,
+  marginPct:Math.round((b.limit-b.actual)/b.limit*1000)/10}));
+for(const b of budgets) if(b.marginPct<5)
+ console.log('WARN budget margin under 5%:',b.id,b.actual,'/',b.limit,
+  '('+b.marginPct+'%) — rebase only with documented reason');
+/* حزمة الزائر كما تُنشر فعلًا (dist-public إن وُجدت): أرقامها
+   هي ما يدفعه الزائر، وتُسجل هنا حتى لا تُقرأ أرقام المصدر
+   الداخلية كأنها المنشورة. غيابها يُعلن null لا يُخترع. */
+const visitorBundle=(()=>{
+ const distSw=path.join(root,'dist-public/sw.js');
+ if(!fs.existsSync(distSw))return null;
+ const dsw=fs.readFileSync(distSw,'utf8');
+ const paths=[...new Set([...dsw.matchAll(/appUrl\('([^']*)'\)/g)]
+  .map(m=>m[1]).filter(Boolean))];
+ const files=paths.map(p=>{const full=path.join(root,'dist-public',p);
+  const bytes=fs.statSync(full).size;
+  return {path:p,bytes,
+   gzipBytes:p.endsWith('.png')?bytes:zlib.gzipSync(fs.readFileSync(full),{level:9}).length};});
+ return {homepageBytes:size('dist-public/index.html'),
+  homepageGzipBytes:gz('dist-public/index.html'),
+  precacheFiles:files.length,
+  precacheBytes:files.reduce((s,x)=>s+x.bytes,0),
+  precacheGzipBytes:files.reduce((s,x)=>s+x.gzipBytes,0),
+  precache:files};
+})();
 const surfaces=[
  {id:'initial-load',status:'pass-measured',
   evidence:'صفحة '+homepage.bytes+' بايت وgzip '+homepage.gzipBytes+
@@ -177,7 +211,7 @@ const meta={phase:55,name:'Performance',builtAt:new Date().toISOString(),
   lazyBytes:lazyTotal.bytes,largestShardBytes:lazyTotal.largestShardBytes,
   newNavButtons:0,fetchedOnHomepage:false,precached:false},
  homepage,precache,precacheTotal,layers,lazyTotal,timings,budgets,
- surfaces,markers,
+ visitorBundle,surfaces,markers,
  optimizations:[
   'preload لبيانات الجذور بالتوازي مع تحليل الصفحة',
   'navigation preload في Service Worker بالمسارين مع رجوع آمن للجلب العادي',

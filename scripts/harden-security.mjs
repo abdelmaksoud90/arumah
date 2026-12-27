@@ -11,13 +11,15 @@ function blocks(html, tag) {
   let m; while ((m = re.exec(html))) out.push(m[1]);
   return out;
 }
-const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const offline = fs.readFileSync(path.join(root, 'assets/offline.html'), 'utf8');
-const scripts = blocks(index, 'script');
+const publicMode = process.argv.includes('--public');
+const index = fs.readFileSync(path.join(root, publicMode ? 'dist-public/index.html' : 'index.html'), 'utf8');
+const offline = fs.readFileSync(path.join(root, publicMode ? 'dist-public/assets/offline.html' : 'assets/offline.html'), 'utf8');
+const extraPages = publicMode ? ['about.html','methodology.html','lab.html','tools.html'].map(f => fs.readFileSync(path.join(root, 'dist-public', f), 'utf8')) : [];
+const scripts = [...blocks(index, 'script'), ...extraPages.flatMap(h => blocks(h, 'script'))];
 /* نمط صفحة الطباعة في تصدير PDF: مستند about:blank يرث CSP الصفحة الأم */
 const pdfStyle = 'body{font-family:serif;line-height:2;margin:2cm;white-space:pre-wrap}';
 const styles = [...blocks(index, 'style').filter(s => !s.includes('font-family:serif;line-height:2')),
-  ...blocks(offline, 'style'), pdfStyle];
+  ...extraPages.flatMap(h => blocks(h, 'style')), ...blocks(offline, 'style'), pdfStyle];
 const scriptHashes = [...new Set(scripts.map(hash))];
 const styleHashes = [...new Set(styles.map(hash))];
 const csp = [
@@ -41,6 +43,7 @@ const csp = [
   `upgrade-insecure-requests`,
 ].join('; ');
 const vercel = {
+  ...(publicMode ? { buildCommand: 'node build-public-bundle.mjs', outputDirectory: 'dist-public', framework: null, installCommand: '' } : {}),
   headers: [{
     source: '/(.*)',
     headers: [

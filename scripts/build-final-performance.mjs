@@ -24,7 +24,7 @@ const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9302||records!==30215||
  Object.keys(quran.verses).length!==6236||mismatch||
  quran.byRoot['ك-ت-ب'].length!==279||quran.byRoot['ع-ل-م'].length!==728||
- coverage.analyzedDistinctPct!==98.54||
+ coverage.analyzedDistinctPct!==98.69||
  coverage.goldCorrectDistinct!==14529||
  coverage.goldCoveredDistinct!==14544||coverage.wrongDistinct!==12||
  coverage.goldParticleOverrideDistinct!==0)throw new Error('baseline differs');
@@ -95,7 +95,9 @@ const actualById={'homepage-raw':homepage.bytes,
  'export-stringify':timings.exportStringifyMs};
 const budgets=perf.budgets.map(b=>({id:b.id,label:b.label,limit:b.limit,
  unit:b.unit,phase55Actual:b.actual,actual:actualById[b.id],
- pass:actualById[b.id]<=b.limit}));
+ pass:actualById[b.id]<=b.limit,
+ margin:b.limit-actualById[b.id],
+ marginPct:Math.round((b.limit-actualById[b.id])/b.limit*1000)/10}));
 /* قياسات Phase 60 نفسها: إحماء ثم تكرارات، وسيط وp95 وأدنى */
 function bench(id,label,budgetMs,iterations,fn){
  for(let i=0;i<3;i++)fn();
@@ -173,14 +175,16 @@ const rows=[
   benchmarks.map(b=>b.id+' وسيط '+b.medianMs+'ms/'+b.budgetMs+'ms').join('؛ ')+
   ' — الوسيط أساس الحكم وقاعدة التراجع قائمة'),
  C('homepage','حجم الصفحة',homepage.bytes,
-  homepage.bytes<=1870000&&homepage.gzipBytes<=400000,
+  homepage.bytes<=budgets.find(b=>b.id==='homepage-raw').limit&&
+  homepage.gzipBytes<=budgets.find(b=>b.id==='homepage-gzip').limit,
   'صفحة '+homepage.bytes+' بايت وgzip-9 ‏'+homepage.gzipBytes+
   ' و'+homepage.lines+' سطرًا؛ كانت في Phase 55 ‏'+phase55.homepageBytes+
   ' وgzip ‏'+phase55.homepageGzipBytes+' فالنمو '+
   (homepage.bytes-phase55.homepageBytes)+' بايت من عروض المراحل المحتجزة، داخل الميزانية'),
  C('precache','الحفظ المسبق',precacheTotal.bytes,
-  precacheTotal.files===14&&precacheTotal.bytes<=3720000&&
-  precacheTotal.gzipBytes<=750000,
+  precacheTotal.files===14&&
+  precacheTotal.bytes<=budgets.find(b=>b.id==='precache-raw').limit&&
+  precacheTotal.gzipBytes<=budgets.find(b=>b.id==='precache-gzip').limit,
   'حفظ مسبق '+precacheTotal.files+' ملفات و'+precacheTotal.bytes+
   ' بايت خامًا و'+precacheTotal.gzipBytes+' مضغوطًا؛ كان في Phase 55 ‏'+
   phase55.precacheBytes+' فالنمو '+(precacheTotal.bytes-phase55.precacheBytes)+

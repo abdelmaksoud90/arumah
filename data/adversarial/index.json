@@ -3,7 +3,7 @@
   "phase": 62,
   "name": "Adversarial Testing",
   "schemaVersion": 1,
-  "builtAt": "2026-12-19T04:10:00.740Z",
+  "builtAt": "2026-12-27T11:55:52.916Z",
   "declaration": "سجل اختبارات عدائية مقيس من البيانات والكود المسجلين فقط: كل حالة مدخل هجوم وسلوك صادق متوقع ونتيجة مقيسة يعاد حسابها من فهرس الكلمات وسجل الجذور ومرشحات التشكيل والتعارضات والاستيراد ومنع الاختراع وحارسي الروابط وCSV المستخرجين من الكود المشحون؛ لا حالة مخترعة النتيجة، والفشل لو ظهر يبقى معلنًا لا يُجمَّل.",
   "publishState": {
    "liveVersion": "published-current",
@@ -20,7 +20,7 @@
    "quranMismatch": 0,
    "ktb": 279,
    "alm": 728,
-   "coveragePct": 98.54,
+   "coveragePct": 98.69,
    "goldCorrect": 14529,
    "goldCovered": 14544,
    "wrong": 12,
@@ -31,7 +31,7 @@
    "cases": 118,
    "passed": 118,
    "failed": 0,
-   "homepageBytes": 1854141,
+   "homepageBytes": 1896099,
    "navButtons": 62,
    "views": 53,
    "fetchedOnHomepage": false,
@@ -798,7 +798,7 @@
     "category": "injection",
     "input": "<script>alert(1)</script>",
     "expected": "لا تنفيذ ولا سجل: يُعرض نصًا أو يُحجب بالحارس",
-    "measured": "غائب كسجل؛ innerHTML تفريغ فقط (124 كتابة كلها فارغة: true)",
+    "measured": "غائب كسجل؛ innerHTML تفريغ فقط (130 كتابة كلها فارغة: true)",
     "pass": true,
     "source": "index.html (safeExternalHref/csvCell/innerHTML)"
    },
@@ -807,7 +807,7 @@
     "category": "injection",
     "input": "<img src=x onerror=alert(1)>",
     "expected": "لا تنفيذ ولا سجل: يُعرض نصًا أو يُحجب بالحارس",
-    "measured": "غائب كسجل؛ innerHTML تفريغ فقط (124 كتابة كلها فارغة: true)",
+    "measured": "غائب كسجل؛ innerHTML تفريغ فقط (130 كتابة كلها فارغة: true)",
     "pass": true,
     "source": "index.html (safeExternalHref/csvCell/innerHTML)"
    },
@@ -834,7 +834,7 @@
     "category": "injection",
     "input": "' OR 1=1 --",
     "expected": "لا تنفيذ ولا سجل: يُعرض نصًا أو يُحجب بالحارس",
-    "measured": "غائب كسجل؛ innerHTML تفريغ فقط (124 كتابة كلها فارغة: true)",
+    "measured": "غائب كسجل؛ innerHTML تفريغ فقط (130 كتابة كلها فارغة: true)",
     "pass": true,
     "source": "index.html (safeExternalHref/csvCell/innerHTML)"
    },
@@ -843,7 +843,7 @@
     "category": "injection",
     "input": "${7*7} {{7*7}}",
     "expected": "لا تنفيذ ولا سجل: يُعرض نصًا أو يُحجب بالحارس",
-    "measured": "غائب كسجل؛ innerHTML تفريغ فقط (124 كتابة كلها فارغة: true)",
+    "measured": "غائب كسجل؛ innerHTML تفريغ فقط (130 كتابة كلها فارغة: true)",
     "pass": true,
     "source": "index.html (safeExternalHref/csvCell/innerHTML)"
    },

@@ -3,7 +3,7 @@
   "phase": 69,
   "name": "Code Cleanup",
   "schemaVersion": 1,
-  "builtAt": "2026-12-19T04:50:46.651Z",
+  "builtAt": "2026-12-27T11:56:05.223Z",
   "declaration": "تنظيف كود مقيس بلا تغيير سلوك: حُذف المثبت فقط بالمسح — 5 استيرادات غير مستخدمة و10 ثوابت علوية ميتة (701 بايت) — وبقي التكرار والمنطق المتكرر والتسمية المكررة النطاق معلنة بلا دمج مخاطِر. تشغيل كامل قبل التنظيف 68/68 وبعده بالمشغّل الموحّد. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -18,7 +18,7 @@
    "verses": 6236,
    "ktb": 279,
    "alm": 728,
-   "coveragePct": 98.54,
+   "coveragePct": 98.69,
    "goldCorrect": 14529,
    "goldCovered": 14544,
    "wrong": 12,
@@ -126,12 +126,12 @@
    "deadConsts": [],
    "unusedFunctions": 0,
    "unusedVars": 0,
-   "functions": 775,
+   "functions": 790,
    "consoleInPage": 0,
    "todoMarkers": 0,
    "debuggerStmts": 0,
    "scriptMarkers": 0,
-   "scriptsConsole": 662,
+   "scriptsConsole": 666,
    "importSources": [
     "./lib-meanings.mjs",
     "./root-variants.mjs",
@@ -147,9 +147,9 @@
    ],
    "externalDependencies": 0,
    "packageJson": false,
-   "dupLongLinesAcrossFiles": 15406,
-   "dupLongLinesInPage": 143,
-   "dupExtraCopiesInPage": 271,
+   "dupLongLinesAcrossFiles": 15408,
+   "dupLongLinesInPage": 144,
+   "dupExtraCopiesInPage": 277,
    "dupSelectors": [
     {
      "selector": "html, body",
@@ -185,7 +185,7 @@
     },
     {
      "selector": ".chips",
-     "count": 3
+     "count": 4
     },
     {
      "selector": ".chip",
@@ -237,6 +237,10 @@
     },
     {
      "selector": ".letter-tile",
+     "count": 2
+    },
+    {
+     "selector": ".sentence-word",
      "count": 2
     },
     {
@@ -316,10 +320,6 @@
      "count": 2
     },
     {
-     "selector": ".section-nav",
-     "count": 2
-    },
-    {
      "selector": ".toast",
      "count": 2
     },
@@ -388,11 +388,23 @@
      "count": 2
     },
     {
+     "selector": ".hero h1",
+     "count": 2
+    },
+    {
+     "selector": ".hero .search-wrap",
+     "count": 2
+    },
+    {
      "selector": ".hero .search input",
      "count": 2
     },
     {
      "selector": ".hero .search button",
+     "count": 2
+    },
+    {
+     "selector": ".hero .root-examples",
      "count": 2
     },
     {
@@ -406,11 +418,11 @@
      "count": 2
     },
     {
-     "name": "countLabel",
-     "count": 2
+     "name": "start",
+     "count": 3
     },
     {
-     "name": "start",
+     "name": "countLabel",
      "count": 2
     },
     {
@@ -434,7 +446,7 @@
      "count": 2
     }
    ],
-   "guardRepeats": 23,
+   "guardRepeats": 26,
    "fetchThenRepeats": 19,
    "trailingWhitespace": 2
   },
@@ -444,14 +456,14 @@
     "label": "Dead code — كود ميت",
     "count": 10,
     "pass": true,
-    "evidence": "حُذفت 10 ثوابت/متغيرات علوية ميتة مثبتة بالمسح (ظهور واحد في ملفها) من البناة؛ بعد التنظيف ميت علوي 0، ودوال صفحة غير مستخدمة 0 من 775، ومتغيرات صفحة غير مستخدمة 0"
+    "evidence": "حُذفت 10 ثوابت/متغيرات علوية ميتة مثبتة بالمسح (ظهور واحد في ملفها) من البناة؛ بعد التنظيف ميت علوي 0، ودوال صفحة غير مستخدمة 0 من 790، ومتغيرات صفحة غير مستخدمة 0"
    },
    {
     "id": "duplicate-code",
     "label": "Duplicate code — كود مكرر",
-    "count": 15406,
+    "count": 15408,
     "pass": true,
-    "evidence": "أسطر طويلة مكررة عبر الملفات 15406 أغلبها نصوص عربية مشتركة بين البناة والصفحة، وداخل الصفحة 143 سطرًا مكررًا (271 نسخة زائدة) ومحددات CSS مكررة 62؛ لم تُوحَّد لأنها نصوص معلنة أو قواعد متعاقبة مقصودة، وتوحيدها إعادة هيكلة مخاطِرة بلا مكسب سلوكي"
+    "evidence": "أسطر طويلة مكررة عبر الملفات 15408 أغلبها نصوص عربية مشتركة بين البناة والصفحة، وداخل الصفحة 144 سطرًا مكررًا (277 نسخة زائدة) ومحددات CSS مكررة 65؛ لم تُوحَّد لأنها نصوص معلنة أو قواعد متعاقبة مقصودة، وتوحيدها إعادة هيكلة مخاطِرة بلا مكسب سلوكي"
    },
    {
     "id": "unused-imports",
@@ -479,21 +491,21 @@
     "label": "Debug logs — أسطر تصحيح",
     "count": 0,
     "pass": true,
-    "evidence": "console في الصفحة 0؛ وفي السكربتات 662 وهي مخرجات CLI مقصودة للبناة والاختبارات لا أسطر تصحيح منسية، فلم تُحذف"
+    "evidence": "console في الصفحة 0؛ وفي السكربتات 666 وهي مخرجات CLI مقصودة للبناة والاختبارات لا أسطر تصحيح منسية، فلم تُحذف"
    },
    {
     "id": "bad-naming",
     "label": "Bad naming — تسمية",
     "count": 8,
     "pass": true,
-    "evidence": "أسماء دوال مكررة 8 في نطاقات متداخلة منفصلة (el، countLabel، start، apply، add، walk، fill، open) لا تصادم عام؛ لم تُعَد تسميتها لأن لا لبس تنفيذيًا وإعادة التسمية مخاطرة بلا مكسب"
+    "evidence": "أسماء دوال مكررة 8 في نطاقات متداخلة منفصلة (el، start، countLabel، apply، add، walk، fill، open) لا تصادم عام؛ لم تُعَد تسميتها لأن لا لبس تنفيذيًا وإعادة التسمية مخاطرة بلا مكسب"
    },
    {
     "id": "repeated-logic",
     "label": "Repeated logic — منطق متكرر",
-    "count": 23,
+    "count": 26,
     "pass": true,
-    "evidence": "حارس الجذر الحالي مكرر 23 مرة وسلسلة fetch مكررة 19 مرة في إغلاقات عروض منفصلة؛ دمجها في مساعد مشترك إعادة هيكلة للصفحة الواحدة مخاطِرة، فأُعلنت ولم تُدمج بلا تغيير سلوك"
+    "evidence": "حارس الجذر الحالي مكرر 26 مرة وسلسلة fetch مكررة 19 مرة في إغلاقات عروض منفصلة؛ دمجها في مساعد مشترك إعادة هيكلة للصفحة الواحدة مخاطِرة، فأُعلنت ولم تُدمج بلا تغيير سلوك"
    }
   ],
   "runs": {
@@ -658,8 +670,8 @@
    ]
   },
   "local": {
-   "indexBytes": 1854141,
-   "indexSha256": "ddc4ebb15d5120bbe68382476a40febab51044ebcef423c4ad9c4af09b755495"
+   "indexBytes": 1896099,
+   "indexSha256": "43c290b6d4b72b9952ba849fc4e18957c2978e2cb3821cdb032f45ad9a22d8a1"
   },
   "limits": [
    "الحذف مقصور على المثبت بالمسح النصي: استيراد صفر الاستخدام وثابت علوي ظهوره واحد؛ لا حذف بتخمين",

@@ -2,7 +2,7 @@
  "meta": {
   "phase": 57,
   "name": "Security",
-  "builtAt": "2026-12-19T04:11:25.004Z",
+  "builtAt": "2026-12-27T11:56:07.492Z",
   "inventory": {
    "roots": 9302,
    "records": 30215,
@@ -10,10 +10,10 @@
    "quranMismatch": 0,
    "ktbVerses": 279,
    "elmVerses": 728,
-   "coveragePct": 98.54,
+   "coveragePct": 98.69,
    "meanings": 9290,
    "senses": 9380,
-   "evidence": 85181,
+   "evidence": 85153,
    "patterns": 41,
    "gold": {
     "correct": 14529,
@@ -30,13 +30,13 @@
    "present": 7,
    "fixes": 2,
    "secretHits": 0,
-   "scannedFiles": 180,
+   "scannedFiles": 181,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
   },
   "sinks": {
-   "innerHTMLWrites": 124,
+   "innerHTMLWrites": 130,
    "innerHTMLNonEmptyWrites": 0,
    "insertAdjacentHTML": 0,
    "documentWrite": 1,
@@ -44,7 +44,7 @@
    "evalCalls": 0,
    "newFunction": 0,
    "outerHTMLWrites": 0,
-   "textContentUses": 330,
+   "textContentUses": 334,
    "createElementUses": 51,
    "objectAssign": 0,
    "postMessage": 0,
@@ -103,7 +103,7 @@
    {
     "id": "xss",
     "status": "present-measured",
-    "evidence": "innerHTML كتابات 124 كلها تفريغ، غير الفارغة 0؛ textContent ×330؛ eval 0"
+    "evidence": "innerHTML كتابات 130 كلها تفريغ، غير الفارغة 0؛ textContent ×334؛ eval 0"
    },
    {
     "id": "csrf",
@@ -123,7 +123,7 @@
    {
     "id": "secrets",
     "status": "present-measured",
-    "evidence": "مسح 180 ملفًا منشورًا بأنماط مفاتيح معروفة: إصابات 0"
+    "evidence": "مسح 181 ملفًا منشورًا بأنماط مفاتيح معروفة: إصابات 0"
    },
    {
     "id": "rate-limiting",

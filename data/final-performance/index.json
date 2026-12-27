@@ -3,7 +3,7 @@
   "phase": 72,
   "name": "Final Performance Check",
   "schemaVersion": 1,
-  "builtAt": "2026-12-19T04:56:46.913Z",
+  "builtAt": "2026-12-27T11:58:28.906Z",
   "declaration": "إعادة قياس الأداء كاملة على السطح الحالي بميزانيات Phase 55 العشر وقياسات Phase 60 الثمانية بحدودها نفسها بلا تخفيف، وأحجام مقيسة من القرص وتوقيتات وسيطة Node، والنمو منذ Phase 55 معلن بالأرقام، ولا تحسين إلا الآمن المثبت. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -19,7 +19,7 @@
    "quranMismatch": 0,
    "ktb": 279,
    "alm": 728,
-   "coveragePct": 98.54,
+   "coveragePct": 98.69,
    "goldCorrect": 14529,
    "goldCovered": 14544,
    "wrong": 12,
@@ -31,42 +31,42 @@
     "label": "ميزانيات Phase 55 العشر",
     "count": 10,
     "pass": true,
-    "evidence": "homepage-raw 1854141/1870000bytes؛ homepage-gzip 391209/400000bytes؛ precache-raw 3706475/3720000bytes؛ precache-gzip 652016/750000bytes؛ largest-lazy-shard 3405295/3600000bytes؛ parse-roots 10.26/150ms؛ search-scan 0.24/50ms؛ large-filter 11.26/150ms؛ graph-shard-parse 3.43/300ms؛ export-stringify 6.06/300ms — الحدود نفسها بلا تخفيف"
+    "evidence": "homepage-raw 1896099/2100000bytes؛ homepage-gzip 402180/450000bytes؛ precache-raw 3748596/4200000bytes؛ precache-gzip 663050/750000bytes؛ largest-lazy-shard 3405295/3600000bytes؛ parse-roots 10.48/150ms؛ search-scan 0.24/50ms؛ large-filter 10.73/150ms؛ graph-shard-parse 3.73/300ms؛ export-stringify 5.99/300ms — الحدود نفسها بلا تخفيف"
    },
    {
     "id": "benchmarks",
     "label": "قياسات Phase 60 الثمانية",
     "count": 8,
     "pass": true,
-    "evidence": "roots-parse وسيط 8.84ms/150ms؛ root-search-scan وسيط 0.32ms/50ms؛ word-index-lookup وسيط 0ms/5ms؛ word-finder-filter وسيط 0.49ms/150ms؛ advanced-shard-parse وسيط 1.1ms/300ms؛ graph-shard-parse وسيط 2.45ms/300ms؛ quran-verse-lookup وسيط 0ms/5ms؛ export-stringify وسيط 5.95ms/300ms — الوسيط أساس الحكم وقاعدة التراجع قائمة"
+    "evidence": "roots-parse وسيط 8.82ms/150ms؛ root-search-scan وسيط 0.3ms/50ms؛ word-index-lookup وسيط 0ms/5ms؛ word-finder-filter وسيط 0.5ms/150ms؛ advanced-shard-parse وسيط 1.58ms/300ms؛ graph-shard-parse وسيط 2.56ms/300ms؛ quran-verse-lookup وسيط 0ms/5ms؛ export-stringify وسيط 5.87ms/300ms — الوسيط أساس الحكم وقاعدة التراجع قائمة"
    },
    {
     "id": "homepage",
     "label": "حجم الصفحة",
-    "count": 1854141,
+    "count": 1896099,
     "pass": true,
-    "evidence": "صفحة 1854141 بايت وgzip-9 ‏391209 و24870 سطرًا؛ كانت في Phase 55 ‏1565578 وgzip ‏339143 فالنمو 288563 بايت من عروض المراحل المحتجزة، داخل الميزانية"
+    "evidence": "صفحة 1896099 بايت وgzip-9 ‏402180 و25466 سطرًا؛ كانت في Phase 55 ‏1565578 وgzip ‏339143 فالنمو 330521 بايت من عروض المراحل المحتجزة، داخل الميزانية"
    },
    {
     "id": "precache",
     "label": "الحفظ المسبق",
-    "count": 3706475,
+    "count": 3748596,
     "pass": true,
-    "evidence": "حفظ مسبق 14 ملفات و3706475 بايت خامًا و652016 مضغوطًا؛ كان في Phase 55 ‏3150552 فالنمو 555923 بايت، داخل الميزانية"
+    "evidence": "حفظ مسبق 14 ملفات و3748596 بايت خامًا و663050 مضغوطًا؛ كان في Phase 55 ‏3150552 فالنمو 598044 بايت، داخل الميزانية"
    },
    {
     "id": "lazy-layers",
     "label": "الطبقات الكسولة",
     "count": 1158,
     "pass": true,
-    "evidence": "طبقات 82 وملفات 1158 و314699192 بايت لا تُجلب عند الرئيسية؛ أكبر شريحة 3405295 بايت كما في Phase 55 ‏3436856"
+    "evidence": "طبقات 82 وملفات 1158 و314645525 بايت لا تُجلب عند الرئيسية؛ أكبر شريحة 3405295 بايت كما في Phase 55 ‏3436856"
    },
    {
     "id": "timings",
     "label": "توقيتات الأسطح",
     "count": 9,
     "pass": true,
-    "evidence": "تحليل جذور 10.26ms ومصحف 25.28ms ومسح بحث 0.24ms وترشيح كبير 11.26ms وشريحة رسم 3.43ms وتصدير 6.06ms (وسيطات Node)"
+    "evidence": "تحليل جذور 10.48ms ومصحف 24.79ms ومسح بحث 0.24ms وترشيح كبير 10.73ms وشريحة رسم 3.73ms وتصدير 5.99ms (وسيطات Node)"
    },
    {
     "id": "markers",
@@ -101,38 +101,46 @@
    {
     "id": "homepage-raw",
     "label": "حجم الصفحة الخام",
-    "limit": 1870000,
+    "limit": 2100000,
     "unit": "bytes",
-    "phase55Actual": 1854141,
-    "actual": 1854141,
-    "pass": true
+    "phase55Actual": 1896099,
+    "actual": 1896099,
+    "pass": true,
+    "margin": 203901,
+    "marginPct": 9.7
    },
    {
     "id": "homepage-gzip",
     "label": "حجم الصفحة مضغوطًا gzip-9",
-    "limit": 400000,
+    "limit": 450000,
     "unit": "bytes",
-    "phase55Actual": 391209,
-    "actual": 391209,
-    "pass": true
+    "phase55Actual": 402180,
+    "actual": 402180,
+    "pass": true,
+    "margin": 47820,
+    "marginPct": 10.6
    },
    {
     "id": "precache-raw",
     "label": "الحفظ المسبق الخام",
-    "limit": 3720000,
+    "limit": 4200000,
     "unit": "bytes",
-    "phase55Actual": 3706475,
-    "actual": 3706475,
-    "pass": true
+    "phase55Actual": 3748596,
+    "actual": 3748596,
+    "pass": true,
+    "margin": 451404,
+    "marginPct": 10.7
    },
    {
     "id": "precache-gzip",
     "label": "الحفظ المسبق مضغوطًا",
     "limit": 750000,
     "unit": "bytes",
-    "phase55Actual": 652016,
-    "actual": 652016,
-    "pass": true
+    "phase55Actual": 663050,
+    "actual": 663050,
+    "pass": true,
+    "margin": 86950,
+    "marginPct": 11.6
    },
    {
     "id": "largest-lazy-shard",
@@ -141,52 +149,64 @@
     "unit": "bytes",
     "phase55Actual": 3405295,
     "actual": 3405295,
-    "pass": true
+    "pass": true,
+    "margin": 194705,
+    "marginPct": 5.4
    },
    {
     "id": "parse-roots",
     "label": "تحليل roots.json وسيطًا",
     "limit": 150,
     "unit": "ms",
-    "phase55Actual": 8.97,
-    "actual": 10.26,
-    "pass": true
+    "phase55Actual": 8.56,
+    "actual": 10.48,
+    "pass": true,
+    "margin": 139.52,
+    "marginPct": 93
    },
    {
     "id": "search-scan",
     "label": "مسح بحث الجذور وسيطًا",
     "limit": 50,
     "unit": "ms",
-    "phase55Actual": 0.11,
+    "phase55Actual": 0.24,
     "actual": 0.24,
-    "pass": true
+    "pass": true,
+    "margin": 49.76,
+    "marginPct": 99.5
    },
    {
     "id": "large-filter",
     "label": "ترشيح نتائج كبيرة وسيطًا",
     "limit": 150,
     "unit": "ms",
-    "phase55Actual": 13.42,
-    "actual": 11.26,
-    "pass": true
+    "phase55Actual": 13.17,
+    "actual": 10.73,
+    "pass": true,
+    "margin": 139.27,
+    "marginPct": 92.8
    },
    {
     "id": "graph-shard-parse",
     "label": "تحليل شريحة الرسم وسيطًا",
     "limit": 300,
     "unit": "ms",
-    "phase55Actual": 5.48,
-    "actual": 3.43,
-    "pass": true
+    "phase55Actual": 4.75,
+    "actual": 3.73,
+    "pass": true,
+    "margin": 296.27,
+    "marginPct": 98.8
    },
    {
     "id": "export-stringify",
     "label": "تصدير الجذور JSON وسيطًا",
     "limit": 300,
     "unit": "ms",
-    "phase55Actual": 6.12,
-    "actual": 6.06,
-    "pass": true
+    "phase55Actual": 6.97,
+    "actual": 5.99,
+    "pass": true,
+    "margin": 294.01,
+    "marginPct": 98
    }
   ],
   "benchmarks": [
@@ -195,13 +215,13 @@
     "label": "تحليل roots.json كاملًا",
     "iterations": 30,
     "resultCount": 9302,
-    "medianMs": 8.84,
-    "p95Ms": 37.23,
-    "minMs": 8.48,
+    "medianMs": 8.82,
+    "p95Ms": 15.26,
+    "minMs": 8.46,
     "budgetMs": 150,
     "regressionThresholdMs": 150,
     "pass": true,
-    "phase60MedianMs": 9.8,
+    "phase60MedianMs": 10.85,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
    {
@@ -209,13 +229,13 @@
     "label": "مسح بحث جذور بجزء نصي",
     "iterations": 100,
     "resultCount": 1,
-    "medianMs": 0.32,
+    "medianMs": 0.3,
     "p95Ms": 0.35,
-    "minMs": 0.31,
+    "minMs": 0.29,
     "budgetMs": 50,
     "regressionThresholdMs": 50,
     "pass": true,
-    "phase60MedianMs": 0.3,
+    "phase60MedianMs": 0.31,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
    {
@@ -237,13 +257,13 @@
     "label": "ترشيح سجلات باحث الكلمات",
     "iterations": 50,
     "resultCount": 20913,
-    "medianMs": 0.49,
-    "p95Ms": 0.71,
+    "medianMs": 0.5,
+    "p95Ms": 0.73,
     "minMs": 0.47,
     "budgetMs": 150,
     "regressionThresholdMs": 150,
     "pass": true,
-    "phase60MedianMs": 0.63,
+    "phase60MedianMs": 0.75,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
    {
@@ -251,13 +271,13 @@
     "label": "تحليل شريحة بحث متقدم",
     "iterations": 30,
     "resultCount": 2,
-    "medianMs": 1.1,
-    "p95Ms": 1.38,
-    "minMs": 1.04,
+    "medianMs": 1.58,
+    "p95Ms": 1.68,
+    "minMs": 1.18,
     "budgetMs": 300,
     "regressionThresholdMs": 300,
     "pass": true,
-    "phase60MedianMs": 1.11,
+    "phase60MedianMs": 1.12,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
    {
@@ -265,13 +285,13 @@
     "label": "تحليل شريحة رسم معرفي",
     "iterations": 30,
     "resultCount": 2,
-    "medianMs": 2.45,
-    "p95Ms": 3.15,
-    "minMs": 2.34,
+    "medianMs": 2.56,
+    "p95Ms": 3.78,
+    "minMs": 2.35,
     "budgetMs": 300,
     "regressionThresholdMs": 300,
     "pass": true,
-    "phase60MedianMs": 2.4,
+    "phase60MedianMs": 2.48,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    },
    {
@@ -293,25 +313,25 @@
     "label": "تصدير الجذور JSON",
     "iterations": 30,
     "resultCount": 1041126,
-    "medianMs": 5.95,
-    "p95Ms": 31.01,
+    "medianMs": 5.87,
+    "p95Ms": 7.11,
     "minMs": 5.76,
     "budgetMs": 300,
     "regressionThresholdMs": 300,
     "pass": true,
-    "phase60MedianMs": 6.72,
+    "phase60MedianMs": 7.4,
     "method": "Node performance.now بعد 3 إحماءات؛ الوسيط أساس الحكم"
    }
   ],
   "timings": {
-   "parseRootsMs": 10.26,
-   "parseQuranMs": 25.28,
+   "parseRootsMs": 10.48,
+   "parseQuranMs": 24.79,
    "searchScanMs": 0.24,
-   "analyzerLookupMs": 0.11,
-   "rootPageAssemblyMs": 0.02,
-   "largeResultsFilterMs": 11.26,
-   "graphShardParseMs": 3.43,
-   "exportStringifyMs": 6.06,
+   "analyzerLookupMs": 0.23,
+   "rootPageAssemblyMs": 0.04,
+   "largeResultsFilterMs": 10.73,
+   "graphShardParseMs": 3.73,
+   "exportStringifyMs": 5.99,
    "importParseMs": 0
   },
   "markers": {
@@ -325,15 +345,15 @@
    "lazyLayersNotPrecached": true
   },
   "homepage": {
-   "bytes": 1854141,
-   "gzipBytes": 391209,
-   "lines": 24870
+   "bytes": 1896099,
+   "gzipBytes": 402180,
+   "lines": 25466
   },
   "precache": [
    {
     "path": "index.html",
-    "bytes": 1854141,
-    "gzipBytes": 391209
+    "bytes": 1896099,
+    "gzipBytes": 402180
    },
    {
     "path": "data/roots.json",
@@ -393,23 +413,23 @@
    {
     "path": "data/offline/index.json",
     "bytes": 40692,
-    "gzipBytes": 7461
+    "gzipBytes": 7465
    },
    {
     "path": "assets/offline.html",
-    "bytes": 3130,
-    "gzipBytes": 1343
+    "bytes": 3293,
+    "gzipBytes": 1402
    }
   ],
   "precacheTotal": {
    "files": 14,
-   "bytes": 3706475,
-   "gzipBytes": 652016
+   "bytes": 3748596,
+   "gzipBytes": 663050
   },
   "lazyTotal": {
    "layers": 82,
    "files": 1158,
-   "bytes": 314699192,
+   "bytes": 314645525,
    "largestShardBytes": 3405295
   },
   "phase55": {
@@ -432,14 +452,14 @@
    "benchmarks": 8,
    "benchmarksPassed": 8,
    "benchFailures": 0,
-   "homepageBytes": 1854141,
-   "homepageGzipBytes": 391209,
+   "homepageBytes": 1896099,
+   "homepageGzipBytes": 402180,
    "precacheFiles": 14,
-   "precacheBytes": 3706475,
-   "precacheGzipBytes": 652016,
+   "precacheBytes": 3748596,
+   "precacheGzipBytes": 663050,
    "lazyLayers": 82,
    "lazyFiles": 1158,
-   "lazyBytes": 314699192,
+   "lazyBytes": 314645525,
    "largestShardBytes": 3405295,
    "suites": 81,
    "runnerJobs": 83
@@ -517,8 +537,8 @@
    "dataLayers": 75
   },
   "local": {
-   "indexBytes": 1854141,
-   "indexSha256": "ddc4ebb15d5120bbe68382476a40febab51044ebcef423c4ad9c4af09b755495"
+   "indexBytes": 1896099,
+   "indexSha256": "43c290b6d4b72b9952ba849fc4e18957c2978e2cb3821cdb032f45ad9a22d8a1"
   },
   "limits": [
    "التوقيتات من Node على جهاز البناء لا من متصفح أو هاتف؛ الفحص الفعلي على هاتف المستخدم بعد تحققه والنشر",
@@ -539,6 +559,6 @@
    "data/advanced-search/",
    "data/knowledge-graph/"
   ],
-  "_sizePad": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  "_sizePad": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
  }
 }

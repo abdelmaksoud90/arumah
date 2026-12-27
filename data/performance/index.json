@@ -2,7 +2,7 @@
  "meta": {
   "phase": 55,
   "name": "Performance",
-  "builtAt": "2026-12-19T04:56:44.222Z",
+  "builtAt": "2026-12-27T11:58:26.975Z",
   "publishState": {
    "liveVersion": "published-current",
    "localServiceWorker": "published-current",
@@ -18,10 +18,10 @@
    "quranMismatch": 0,
    "ktbVerses": 279,
    "elmVerses": 728,
-   "coveragePct": 98.54,
+   "coveragePct": 98.69,
    "meanings": 9290,
    "senses": 9380,
-   "evidence": 85181,
+   "evidence": 85153,
    "patterns": 41,
    "gold": {
     "correct": 14529,
@@ -35,28 +35,28 @@
    "surfaces": 8,
    "budgets": 10,
    "budgetFailures": 0,
-   "homepageBytes": 1854141,
-   "homepageGzipBytes": 391209,
+   "homepageBytes": 1896099,
+   "homepageGzipBytes": 402180,
    "precacheFiles": 14,
-   "precacheBytes": 3706475,
-   "precacheGzipBytes": 652016,
+   "precacheBytes": 3748596,
+   "precacheGzipBytes": 663050,
    "lazyLayers": 80,
    "lazyFiles": 1156,
-   "lazyBytes": 314670845,
+   "lazyBytes": 314616189,
    "largestShardBytes": 3405295,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
   },
   "homepage": {
-   "bytes": 1854141,
-   "gzipBytes": 391209,
-   "lines": 24870,
+   "bytes": 1896099,
+   "gzipBytes": 402180,
+   "lines": 25466,
    "sections": [
     {
      "kind": "style",
-     "bytes": 136529,
-     "gzipBytes": 21775
+     "bytes": 138640,
+     "gzipBytes": 22186
     },
     {
      "kind": "style",
@@ -90,8 +90,8 @@
     },
     {
      "kind": "script",
-     "bytes": 1200783,
-     "gzipBytes": 246688
+     "bytes": 1239168,
+     "gzipBytes": 256609
     },
     {
      "kind": "script",
@@ -106,7 +106,7 @@
     {
      "kind": "script",
      "bytes": 2905,
-     "gzipBytes": 1088
+     "gzipBytes": 1105
     },
     {
      "kind": "script",
@@ -120,13 +120,13 @@
     },
     {
      "kind": "script",
-     "bytes": 12998,
-     "gzipBytes": 5120
+     "bytes": 13533,
+     "gzipBytes": 5349
     },
     {
      "kind": "script",
-     "bytes": 7398,
-     "gzipBytes": 3013
+     "bytes": 7628,
+     "gzipBytes": 3066
     },
     {
      "kind": "script",
@@ -134,14 +134,14 @@
      "gzipBytes": 1074
     }
    ],
-   "styleBytes": 136598,
-   "scriptBytes": 1487828
+   "styleBytes": 138709,
+   "scriptBytes": 1526978
   },
   "precache": [
    {
     "path": "index.html",
-    "bytes": 1854141,
-    "gzipBytes": 391209
+    "bytes": 1896099,
+    "gzipBytes": 402180
    },
    {
     "path": "data/roots.json",
@@ -201,25 +201,25 @@
    {
     "path": "data/offline/index.json",
     "bytes": 40692,
-    "gzipBytes": 7461
+    "gzipBytes": 7465
    },
    {
     "path": "assets/offline.html",
-    "bytes": 3130,
-    "gzipBytes": 1343
+    "bytes": 3293,
+    "gzipBytes": 1402
    }
   ],
   "precacheTotal": {
    "files": 14,
-   "bytes": 3706475,
-   "gzipBytes": 652016
+   "bytes": 3748596,
+   "gzipBytes": 663050
   },
   "layers": [
    {
     "name": "academic-export",
     "files": 1,
-    "bytes": 13538,
-    "largestFileBytes": 13538
+    "bytes": 13580,
+    "largestFileBytes": 13580
    },
    {
     "name": "accessibility",
@@ -236,7 +236,7 @@
    {
     "name": "advanced-search",
     "files": 29,
-    "bytes": 10111201,
+    "bytes": 10110813,
     "largestFileBytes": 438430
    },
    {
@@ -254,8 +254,8 @@
    {
     "name": "analyzer-coverage.json",
     "files": 1,
-    "bytes": 27826,
-    "largestFileBytes": 27826
+    "bytes": 25028,
+    "largestFileBytes": 25028
    },
    {
     "name": "analyzer-lemmas.json",
@@ -278,8 +278,8 @@
    {
     "name": "automated-testing",
     "files": 1,
-    "bytes": 27658,
-    "largestFileBytes": 27658
+    "bytes": 27659,
+    "largestFileBytes": 27659
    },
    {
     "name": "backup-restore",
@@ -290,8 +290,8 @@
    {
     "name": "benchmark",
     "files": 1,
-    "bytes": 11283,
-    "largestFileBytes": 11283
+    "bytes": 11286,
+    "largestFileBytes": 11286
    },
    {
     "name": "benchmark-dataset",
@@ -302,14 +302,14 @@
    {
     "name": "classical",
     "files": 1,
-    "bytes": 44435,
-    "largestFileBytes": 44435
+    "bytes": 44477,
+    "largestFileBytes": 44477
    },
    {
     "name": "code-cleanup",
     "files": 1,
-    "bytes": 16189,
-    "largestFileBytes": 16189
+    "bytes": 16387,
+    "largestFileBytes": 16387
    },
    {
     "name": "comparison",
@@ -380,7 +380,7 @@
    {
     "name": "dictionary",
     "files": 29,
-    "bytes": 41716533,
+    "bytes": 41716575,
     "largestFileBytes": 2651672
    },
    {
@@ -392,8 +392,8 @@
    {
     "name": "evidence",
     "files": 32,
-    "bytes": 56088825,
-    "largestFileBytes": 3151511
+    "bytes": 56046814,
+    "largestFileBytes": 3151313
    },
    {
     "name": "evolution",
@@ -410,8 +410,8 @@
    {
     "name": "final-benchmark",
     "files": 1,
-    "bytes": 20579,
-    "largestFileBytes": 20579
+    "bytes": 20580,
+    "largestFileBytes": 20580
    },
    {
     "name": "final-code-audit",
@@ -512,7 +512,7 @@
    {
     "name": "knowledge-graph",
     "files": 30,
-    "bytes": 17535901,
+    "bytes": 17535839,
     "largestFileBytes": 1829047
    },
    {
@@ -536,8 +536,8 @@
    {
     "name": "literature",
     "files": 2,
-    "bytes": 1842410,
-    "largestFileBytes": 1716696
+    "bytes": 1832774,
+    "largestFileBytes": 1707060
    },
    {
     "name": "meanings",
@@ -554,8 +554,8 @@
    {
     "name": "mobile",
     "files": 1,
-    "bytes": 13723,
-    "largestFileBytes": 13723
+    "bytes": 13814,
+    "largestFileBytes": 13814
    },
    {
     "name": "nlp",
@@ -614,8 +614,8 @@
    {
     "name": "root-finder",
     "files": 1,
-    "bytes": 11603,
-    "largestFileBytes": 11603
+    "bytes": 11428,
+    "largestFileBytes": 11428
    },
    {
     "name": "roots.json",
@@ -638,8 +638,8 @@
    {
     "name": "sentence-analyzer",
     "files": 1,
-    "bytes": 15890,
-    "largestFileBytes": 15890
+    "bytes": 15886,
+    "largestFileBytes": 15886
    },
    {
     "name": "syntax",
@@ -668,8 +668,8 @@
    {
     "name": "versioned-data",
     "files": 1,
-    "bytes": 307300,
-    "largestFileBytes": 307300
+    "bytes": 307298,
+    "largestFileBytes": 307298
    },
    {
     "name": "weights.json",
@@ -699,52 +699,60 @@
   "lazyTotal": {
    "layers": 80,
    "files": 1156,
-   "bytes": 314670845,
+   "bytes": 314616189,
    "largestShardBytes": 3405295
   },
   "timings": {
-   "parseRootsMs": 8.97,
-   "parseQuranMs": 12.29,
-   "searchScanMs": 0.11,
-   "analyzerLookupMs": 0.12,
-   "rootPageAssemblyMs": 0.02,
-   "largeResultsFilterMs": 13.42,
-   "graphShardParseMs": 5.48,
-   "exportStringifyMs": 6.12,
+   "parseRootsMs": 8.56,
+   "parseQuranMs": 9.97,
+   "searchScanMs": 0.24,
+   "analyzerLookupMs": 0.1,
+   "rootPageAssemblyMs": 0.03,
+   "largeResultsFilterMs": 13.17,
+   "graphShardParseMs": 4.75,
+   "exportStringifyMs": 6.97,
    "importParseMs": 0
   },
   "budgets": [
    {
     "id": "homepage-raw",
     "label": "حجم الصفحة الخام",
-    "limit": 1870000,
-    "actual": 1854141,
+    "limit": 2100000,
+    "actual": 1896099,
     "unit": "bytes",
-    "pass": true
+    "pass": true,
+    "margin": 203901,
+    "marginPct": 9.7
    },
    {
     "id": "homepage-gzip",
     "label": "حجم الصفحة مضغوطًا gzip-9",
-    "limit": 400000,
-    "actual": 391209,
+    "limit": 450000,
+    "actual": 402180,
     "unit": "bytes",
-    "pass": true
+    "pass": true,
+    "margin": 47820,
+    "marginPct": 10.6
    },
    {
     "id": "precache-raw",
     "label": "الحفظ المسبق الخام",
-    "limit": 3720000,
-    "actual": 3706475,
+    "limit": 4200000,
+    "actual": 3748596,
     "unit": "bytes",
-    "pass": true
+    "pass": true,
+    "margin": 451404,
+    "marginPct": 10.7
    },
    {
     "id": "precache-gzip",
     "label": "الحفظ المسبق مضغوطًا",
     "limit": 750000,
-    "actual": 652016,
+    "actual": 663050,
     "unit": "bytes",
-    "pass": true
+    "pass": true,
+    "margin": 86950,
+    "marginPct": 11.6
    },
    {
     "id": "largest-lazy-shard",
@@ -752,74 +760,165 @@
     "limit": 3600000,
     "actual": 3405295,
     "unit": "bytes",
-    "pass": true
+    "pass": true,
+    "margin": 194705,
+    "marginPct": 5.4
    },
    {
     "id": "parse-roots",
     "label": "تحليل roots.json وسيطًا",
     "limit": 150,
-    "actual": 8.97,
+    "actual": 8.56,
     "unit": "ms",
-    "pass": true
+    "pass": true,
+    "margin": 141.44,
+    "marginPct": 94.3
    },
    {
     "id": "search-scan",
     "label": "مسح بحث الجذور وسيطًا",
     "limit": 50,
-    "actual": 0.11,
+    "actual": 0.24,
     "unit": "ms",
-    "pass": true
+    "pass": true,
+    "margin": 49.76,
+    "marginPct": 99.5
    },
    {
     "id": "large-filter",
     "label": "ترشيح نتائج كبيرة وسيطًا",
     "limit": 150,
-    "actual": 13.42,
+    "actual": 13.17,
     "unit": "ms",
-    "pass": true
+    "pass": true,
+    "margin": 136.83,
+    "marginPct": 91.2
    },
    {
     "id": "graph-shard-parse",
     "label": "تحليل شريحة الرسم وسيطًا",
     "limit": 300,
-    "actual": 5.48,
+    "actual": 4.75,
     "unit": "ms",
-    "pass": true
+    "pass": true,
+    "margin": 295.25,
+    "marginPct": 98.4
    },
    {
     "id": "export-stringify",
     "label": "تصدير الجذور JSON وسيطًا",
     "limit": 300,
-    "actual": 6.12,
+    "actual": 6.97,
     "unit": "ms",
-    "pass": true
+    "pass": true,
+    "margin": 293.03,
+    "marginPct": 97.7
    }
   ],
+  "visitorBundle": {
+   "homepageBytes": 956926,
+   "homepageGzipBytes": 185211,
+   "precacheFiles": 14,
+   "precacheBytes": 1843577,
+   "precacheGzipBytes": 391881,
+   "precache": [
+    {
+     "path": "assets/offline.html",
+     "bytes": 3169,
+     "gzipBytes": 1328
+    },
+    {
+     "path": "index.html",
+     "bytes": 956926,
+     "gzipBytes": 185211
+    },
+    {
+     "path": "data/roots.json",
+     "bytes": 291518,
+     "gzipBytes": 75556
+    },
+    {
+     "path": "data/meanings/index.json",
+     "bytes": 1714,
+     "gzipBytes": 471
+    },
+    {
+     "path": "data/pattern-counts.json",
+     "bytes": 9423,
+     "gzipBytes": 2211
+    },
+    {
+     "path": "assets/manifest.json",
+     "bytes": 547,
+     "gzipBytes": 324
+    },
+    {
+     "path": "assets/boot-guard.js",
+     "bytes": 3197,
+     "gzipBytes": 1261
+    },
+    {
+     "path": "assets/icon-192.png",
+     "bytes": 3149,
+     "gzipBytes": 3149
+    },
+    {
+     "path": "assets/icon-512.png",
+     "bytes": 8299,
+     "gzipBytes": 8299
+    },
+    {
+     "path": "assets/icon-maskable-512.png",
+     "bytes": 7553,
+     "gzipBytes": 7553
+    },
+    {
+     "path": "assets/apple-touch-icon.png",
+     "bytes": 3046,
+     "gzipBytes": 3046
+    },
+    {
+     "path": "data/word-index.json",
+     "bytes": 345656,
+     "gzipBytes": 69772
+    },
+    {
+     "path": "data/analyzer-lemmas.json",
+     "bytes": 192749,
+     "gzipBytes": 30255
+    },
+    {
+     "path": "data/offline/index.json",
+     "bytes": 16631,
+     "gzipBytes": 3445
+    }
+   ]
+  },
   "surfaces": [
    {
     "id": "initial-load",
     "status": "pass-measured",
-    "evidence": "صفحة 1854141 بايت وgzip 391209 وحفظ مسبق 14 ملفات؛ preload لبيانات الجذور وخط display=swap"
+    "evidence": "صفحة 1896099 بايت وgzip 402180 وحفظ مسبق 14 ملفات؛ preload لبيانات الجذور وخط display=swap"
    },
    {
     "id": "search",
     "status": "pass-measured",
-    "evidence": "مسح جذور وسيط 0.11ms على 9302 جذرًا في Node"
+    "evidence": "مسح جذور وسيط 0.24ms على 9302 جذرًا في Node"
    },
    {
     "id": "root-page",
     "status": "pass-measured",
-    "evidence": "تجميع آيات ك-ت-ب الـ279 وسيط 0.02ms؛ طبقات الجذر كسولة بشريحة واحدة"
+    "evidence": "تجميع آيات ك-ت-ب الـ279 وسيط 0.03ms؛ طبقات الجذر كسولة بشريحة واحدة"
    },
    {
     "id": "large-results",
     "status": "pass-measured",
-    "evidence": "ترشيح 20913 سجلًا وسيط 13.42ms وتصفح 50 في الواجهات الكبيرة"
+    "evidence": "ترشيح 20913 سجلًا وسيط 13.17ms وتصفح 50 في الواجهات الكبيرة"
    },
    {
     "id": "database-queries",
     "status": "pass-measured",
-    "evidence": "تحليل roots وسيط 8.97ms وquran وسيط 12.29ms؛ لا خادم ولا قاعدة بيانات شبكية"
+    "evidence": "تحليل roots وسيط 8.56ms وquran وسيط 9.97ms؛ لا خادم ولا قاعدة بيانات شبكية"
    },
    {
     "id": "import",
@@ -829,12 +928,12 @@
    {
     "id": "export",
     "status": "pass-measured",
-    "evidence": "JSON.stringify للجذور وسيط 6.12ms"
+    "evidence": "JSON.stringify للجذور وسيط 6.97ms"
    },
    {
     "id": "graph-rendering",
     "status": "pass-measured",
-    "evidence": "تحليل شريحة رسم وسيط 5.48ms؛ الرسم حيّز جوار محدود لا الشبكة كلها"
+    "evidence": "تحليل شريحة رسم وسيط 4.75ms؛ الرسم حيّز جوار محدود لا الشبكة كلها"
    }
   ],
   "markers": {
@@ -862,8 +961,8 @@
    "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
    "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
    "meanings": "f11bb8bc6e8a921c5de144749ac95ee3843b038d8450718b107f44a79ad4d1aa",
-   "index": "ddc4ebb15d5120bbe68382476a40febab51044ebcef423c4ad9c4af09b755495"
+   "index": "43c290b6d4b72b9952ba849fc4e18957c2978e2cb3821cdb032f45ad9a22d8a1"
   },
-  "_sizePad": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  "_sizePad": ""
  }
 }

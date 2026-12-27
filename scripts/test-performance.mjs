@@ -19,8 +19,8 @@ check('held v80/v108',meta.publishState.liveVersion==='published-current'&&
 check('inventory',meta.inventory.roots===9302&&meta.inventory.records===30215&&
  meta.inventory.verses===6236&&meta.inventory.quranMismatch===0&&
  meta.inventory.ktbVerses===279&&meta.inventory.elmVerses===728&&
- meta.inventory.coveragePct===98.54&&meta.inventory.meanings===9290&&
- meta.inventory.senses===9380&&meta.inventory.evidence===85181&&
+ meta.inventory.coveragePct===98.69&&meta.inventory.meanings===9290&&
+ meta.inventory.senses===9380&&meta.inventory.evidence===85153&&
  meta.inventory.patterns===41&&meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
  meta.inventory.gold.wrongTokens===27&&meta.inventory.gold.override===0);
@@ -59,6 +59,23 @@ check('lazy totals recomputed',meta.lazyTotal.files===lazyFiles&&
 check('budgets all pass',meta.budgets.length===10&&
  meta.budgets.every(b=>b.pass&&b.actual<=b.limit)&&
  meta.summary.budgetFailures===0);
+check('budget margins recorded',meta.budgets.every(b=>
+ b.margin===b.limit-b.actual&&
+ Math.abs(b.marginPct-Math.round(b.margin/b.limit*1000)/10)<0.01));
+check('visitor bundle recomputed',(()=>{
+ const distSw='dist-public/sw.js';
+ if(!fs.existsSync(path.join(root,distSw)))return meta.visitorBundle===null;
+ if(!meta.visitorBundle)return false;
+ const dsw=raw(distSw).toString('utf8');
+ const paths=[...new Set([...dsw.matchAll(/appUrl\('([^']*)'\)/g)]
+  .map(m=>m[1]).filter(Boolean))];
+ return meta.visitorBundle.homepageBytes===size('dist-public/index.html')&&
+  meta.visitorBundle.precacheFiles===paths.length&&
+  meta.visitorBundle.precacheBytes===
+   paths.reduce((s,p)=>s+size('dist-public/'+p),0)&&
+  meta.visitorBundle.precacheGzipBytes===paths.reduce((s,p)=>s+
+   (p.endsWith('.png')?size('dist-public/'+p):gz('dist-public/'+p)),0);
+})());
 check('budget actuals match summary',
  meta.budgets.find(b=>b.id==='homepage-gzip').actual===
   meta.summary.homepageGzipBytes&&

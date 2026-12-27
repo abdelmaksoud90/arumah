@@ -2,7 +2,7 @@
  "meta": {
   "phase": 65,
   "name": "Full System Test",
-  "builtAt": "2026-12-19T04:10:59.476Z",
+  "builtAt": "2026-12-27T11:56:07.785Z",
   "declaration": "رحلة كاملة 18 خطوة من فتح المنصة إلى الأداء، كل خطوة مقيسة من الكود والبيانات المحليين بدليلها؛ الاختبار بنيوي من الكود لتعذر المتصفح الرسومي في الصندوق، ولا ادعاء تجربة متصفح أو هاتف — الفحص البصري الفعلي على هاتف المستخدم بعد تحققه والنشر.",
   "publishState": {
    "liveVersion": "published-current",
@@ -12,8 +12,8 @@
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
   "local": {
-   "indexBytes": 1854141,
-   "indexSha256": "ddc4ebb15d5120bbe68382476a40febab51044ebcef423c4ad9c4af09b755495",
+   "indexBytes": 1896099,
+   "indexSha256": "43c290b6d4b72b9952ba849fc4e18957c2978e2cb3821cdb032f45ad9a22d8a1",
    "serviceWorker": "v124",
    "navButtons": 59,
    "views": 65,
@@ -162,7 +162,7 @@
    "verses": 6236,
    "ktb": 279,
    "alm": 728,
-   "coveragePct": 98.54,
+   "coveragePct": 98.69,
    "goldCorrect": 14529,
    "goldCovered": 14544,
    "wrong": 12,
@@ -202,7 +202,7 @@
     "id": "analyze",
     "label": "تحليل كلمة",
     "pass": true,
-    "evidence": "عرض المحلل، تغطية 98.54% وgold 14529/14544"
+    "evidence": "عرض المحلل، تغطية 98.69% وgold 14529/14544"
    },
    {
     "n": 6,
@@ -237,7 +237,7 @@
     "id": "evidence",
     "label": "عرض الشواهد",
     "pass": true,
-    "evidence": "85181 شاهدًا: قرآني 44056 ومعجمي 38461 وحديث/نقش صفر صريح وشعر/نثر مسجلان"
+    "evidence": "85153 شاهدًا: قرآني 44056 ومعجمي 38461 وحديث/نقش صفر صريح وشعر/نثر مسجلان"
    },
    {
     "n": 11,
@@ -251,7 +251,7 @@
     "id": "knowledge-graph",
     "label": "فتح رسم المعرفة",
     "pass": true,
-    "evidence": "عرض رسم المعرفة: 140394 عقدة"
+    "evidence": "عرض رسم المعرفة: 140366 عقدة"
    },
    {
     "n": 13,

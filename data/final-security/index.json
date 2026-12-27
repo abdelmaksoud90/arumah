@@ -3,7 +3,7 @@
   "phase": 71,
   "name": "Final Security Check",
   "schemaVersion": 1,
-  "builtAt": "2026-12-19T04:11:27.165Z",
+  "builtAt": "2026-12-27T11:56:33.134Z",
   "declaration": "إعادة مسح الأمان كاملة على السطح الحالي بكل ما أضيف منذ Phase 57: أسرار ومصارف XSS وحقن وروابط وتخزين واستيراد مقيسة من الكود والملفات، وغير المنطبق والجزئي معلنان، ولا إصلاح إلا المثبت. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -19,7 +19,7 @@
    "quranMismatch": 0,
    "ktb": 279,
    "alm": 728,
-   "coveragePct": 98.54,
+   "coveragePct": 98.69,
    "goldCorrect": 14529,
    "goldCovered": 14544,
    "wrong": 12,
@@ -31,14 +31,14 @@
     "label": "الأسرار",
     "count": 0,
     "pass": true,
-    "evidence": "مسح 197 ملفًا منشورًا (صفحة وSW وREADME ووثائق وسكربتات) بأنماط مفاتيح معروفة: إصابات 0؛ كان المسح في Phase 57 على 180 ملفًا"
+    "evidence": "مسح 198 ملفًا منشورًا (صفحة وSW وREADME ووثائق وسكربتات) بأنماط مفاتيح معروفة: إصابات 0؛ كان المسح في Phase 57 على 181 ملفًا"
    },
    {
     "id": "xss-sinks",
     "label": "مصارف XSS",
     "count": 0,
     "pass": true,
-    "evidence": "innerHTML كتابات 124 كلها تفريغ وغير الفارغة 0؛ textContent ×330؛ eval/new Function/insertAdjacentHTML/outerHTML/معالجات مضمّنة/javascript:/iframes/سكربتات خارجية كلها صفر؛ document.write ×1 بمحتوى مهرَّب ×1"
+    "evidence": "innerHTML كتابات 130 كلها تفريغ وغير الفارغة 0؛ textContent ×334؛ eval/new Function/insertAdjacentHTML/outerHTML/معالجات مضمّنة/javascript:/iframes/سكربتات خارجية كلها صفر؛ document.write ×1 بمحتوى مهرَّب ×1"
    },
    {
     "id": "external-links",
@@ -112,7 +112,7 @@
    }
   ],
   "sinks": {
-   "innerHTMLWrites": 124,
+   "innerHTMLWrites": 130,
    "innerHTMLNonEmptyWrites": 0,
    "insertAdjacentHTML": 0,
    "documentWrite": 1,
@@ -120,7 +120,7 @@
    "evalCalls": 0,
    "newFunction": 0,
    "outerHTMLWrites": 0,
-   "textContentUses": 330,
+   "textContentUses": 334,
    "createElementUses": 51,
    "objectAssign": 0,
    "postMessage": 0,
@@ -161,12 +161,12 @@
    "passed": 12,
    "failed": 0,
    "secretHits": 0,
-   "scannedFiles": 197,
+   "scannedFiles": 198,
    "fixes": 0,
    "innerHTMLNonEmptyWrites": 0,
    "suites": 81,
    "runnerJobs": 83,
-   "phase57ScannedFiles": 180,
+   "phase57ScannedFiles": 181,
    "phase57SecretHits": 0
   },
   "reachability": {
@@ -319,8 +319,8 @@
    ]
   },
   "local": {
-   "indexBytes": 1854141,
-   "indexSha256": "ddc4ebb15d5120bbe68382476a40febab51044ebcef423c4ad9c4af09b755495"
+   "indexBytes": 1896099,
+   "indexSha256": "43c290b6d4b72b9952ba849fc4e18957c2978e2cb3821cdb032f45ad9a22d8a1"
   },
   "limits": [
    "لا CSP مطبقة: السكربت والستايل مضمّنان؛ CSP صارمة تحتاج هيدر استضافة أو إعادة هيكلة — معلنة لا مخفية",

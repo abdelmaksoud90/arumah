@@ -2,7 +2,7 @@
  "meta": {
   "phase": 64,
   "name": "Regression Testing",
-  "builtAt": "2026-12-19T04:10:16.044Z",
+  "builtAt": "2026-12-27T11:56:06.667Z",
   "declaration": "خطوط أساس ذهبية مقيسة من البيانات والكود المحليين مقابل الحي v80: كل ميزة جديدة يجب ألا تكسر القديمة، والانحراف الوحيد المعلن هو طبقات المراحل 32–77 المحتجزة بلا نشر حتى تحقق المستخدم؛ أي كسر في خط أساس فشل صريح لا يُخفى.",
   "publishState": {
    "liveVersion": "published-current",
@@ -21,13 +21,13 @@
    "note": "قيس الحي مباشرة: الصفحة وبصمتها وSW وعرض الانحدار غائب حيًا كما هو متوقع قبل النشر"
   },
   "local": {
-   "indexBytes": 1854141,
-   "indexSha256": "ddc4ebb15d5120bbe68382476a40febab51044ebcef423c4ad9c4af09b755495",
+   "indexBytes": 1896099,
+   "indexSha256": "43c290b6d4b72b9952ba849fc4e18957c2978e2cb3821cdb032f45ad9a22d8a1",
    "serviceWorker": "v124",
    "navButtons": 59,
    "views": 65,
    "dataLayers": 75,
-   "driftBytes": 638081,
+   "driftBytes": 680039,
    "driftExplanation": "الفرق كله عروض وطبقات المراحل 32–77 المحتجزة محليًا بلا نشر؛ خطوط الأساس الذهبية أدناه تثبت أن القديم لم ينكسر"
   },
   "inventory": {
@@ -37,7 +37,7 @@
    "quranMismatch": 0,
    "ktb": 279,
    "alm": 728,
-   "coveragePct": 98.54,
+   "coveragePct": 98.69,
    "goldCorrect": 14529,
    "goldCovered": 14544,
    "wrong": 12,
@@ -103,8 +103,8 @@
    {
     "id": "coverage",
     "label": "تغطية المحلل %",
-    "expected": 98.54,
-    "actual": 98.54,
+    "expected": 98.69,
+    "actual": 98.69,
     "pass": true
    },
    {
