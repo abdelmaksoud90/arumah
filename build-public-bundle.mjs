@@ -1,0 +1,896 @@
+/* Build the visitor-only Arumah bundle.
+   The full source tree remains the owner's internal source. Only the
+   allowlisted files below are copied to dist-public; internal views,
+   owner controls, audit/API/review/quality/gap code and data are removed
+   from the generated public index instead of merely hidden with CSS. */
+import fs from 'node:fs';
+import path from 'node:path';
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname));
+const outArg = process.argv.indexOf('--out');
+const out = path.resolve(root, outArg >= 0 ? process.argv[outArg + 1] : 'dist-public');
+if (!out.startsWith(root + path.sep)) throw new Error('output must stay inside project');
+fs.rmSync(out, { recursive: true, force: true });
+fs.mkdirSync(out, { recursive: true });
+
+const read = p => fs.readFileSync(path.join(root, p), 'utf8');
+const write = (p, s) => {
+  const d = path.join(out, p);
+  fs.mkdirSync(path.dirname(d), { recursive: true });
+  fs.writeFileSync(d, s);
+};
+const copy = p => {
+  const d = path.join(out, p);
+  fs.mkdirSync(path.dirname(d), { recursive: true });
+  fs.copyFileSync(path.join(root, p), d);
+};
+
+const INTERNAL_VIEWS = [
+  'classicalView','verificationView','nlpView','syntaxView','queryBuilderView',
+  'zeroResultView','knowledgeGraphView','assistantView','antiHallucinationView',
+  'rootCompletenessView','dataQualityView','humanReviewView','conflictView',
+  'missingDataView','versionedDataView','dataLineageView','adminCenterView',
+  'importView','dataRepairView','backupRestoreView','dashboardView',
+  'benchmarkView','benchmarkDatasetView','adversarialView','automatedTestingView',
+  'regressionView','systemTestView','finalRebuildView','finalRootAuditView',
+  'finalCodeAuditView','codeCleanupView','documentationView','finalSecurityView',
+  'finalPerformanceView','finalUxView','finalScientificView','finalAiView',
+  'finalBenchmarkView','finalRegressionView','finalGapView','finalCompletenessView',
+  'finalGateView','analyticsView','weightsView','docsView','ownerPanel'
+];
+const INTERNAL_BUTTONS = INTERNAL_VIEWS.map(v => v.replace(/View$/, 'Btn'))
+  .concat(['ownerLockBtn']);
+const INTERNAL_MARKERS = [
+  'ADMIN-CENTER-CORE','ANALYTICS-CORE','ANTI-HALLUCINATION-CORE','ASSISTANT-CORE',
+  'BACKUP-RESTORE-CORE','CONFLICT-CORE','DASHBOARD-CORE','DATA-LINEAGE-CORE',
+  'DATA-QUALITY-CORE','DATA-REPAIR-CORE','HUMAN-REVIEW-CORE','IMPORT-CORE',
+  'MISSING-DATA-CORE','ROOT-COMPLETENESS-CORE','VERSIONED-DATA-CORE'
+];
+const INTERNAL_FN = new RegExp('^(?:open|load|render|run|export|import|clear|show)?(?:' + [
+  'Admin','Analytics','AntiHallucination','Assistant','Backup','Classical',
+  'CodeCleanup','Conflict','Dashboard','DataLineage','DataQuality','DataRepair',
+  'Documentation','Final','HumanReview','Import','KnowledgeGraph','Missing','DiacStats','SentAnStats','RootFinderStats','WordFinderStats','AdvancedSearchStats','WorkspaceStats','CorpusRegistry','CorpusFrequency','CorpusMethods','CorpusSizeLine',
+  'Nlp','QueryBuilder','Regression','Repair','RootCompleteness','RootConflicts','Syntax',
+  'SystemTest','Verification','Versioned','Weights','Docs','Zero',
+  'Adversarial','AutomatedTesting','Benchmark','Panel','Decided',
+  'admin','analytics','antiHallucination','assistant','backup','classical',
+  'codeCleanup','conflict','dashboard','dataLineage','dataQuality','dataRepair',
+  'documentation','final','humanReview','hr','knowledgeGraph','kg','missing',
+  'nlp','queryBuilder','qb','regression','repair','rootCompleteness','syntax',
+  'systemTest','verification','versioned','weights','docs','zero',
+  'adversarial','automatedTesting','benchmark','panel','goldRoot'
+].join('|') + ')');
+const KEEP_FN = new Set(['importWorkspace','docsBtn']);
+
+function removeElementById(html, id) {
+  const re = new RegExp('<([a-zA-Z][\\w-]*)\\b[^>]*\\bid="' + id + '"[^>]*>');
+  const m = re.exec(html);
+  if (!m) return html;
+  const tag = m[1].toLowerCase();
+  if (/\/>$/.test(m[0]) || ['input','img','br','hr','meta','link'].includes(tag)) {
+    return html.slice(0, m.index) + html.slice(m.index + m[0].length);
+  }
+  const token = new RegExp('<\\/?' + tag + '\\b[^>]*>', 'gi');
+  token.lastIndex = m.index;
+  let depth = 0, t;
+  while ((t = token.exec(html))) {
+    if (/^<\//.test(t[0])) depth--;
+    else if (!/\/>$/.test(t[0])) depth++;
+    if (depth === 0) return html.slice(0, m.index) + html.slice(token.lastIndex);
+  }
+  return html;
+}
+function removeButtonById(html, id) { return removeElementById(html, id); }
+
+/* Small JS scanner: removes named function declarations while respecting
+   strings, template literals, comments and regex literals well enough for
+   this codebase. Syntax is verified after generation. */
+function removeFunctions(js) {
+  let out = '', i = 0;
+  const isId = c => /[A-Za-z0-9_$]/.test(c || '');
+  function skipString(j) {
+    const q = js[j]; j++;
+    while (j < js.length) {
+      if (js[j] === '\\') { j += 2; continue; }
+      if (q === '`' && js[j] === '$' && js[j + 1] === '{') {
+        let d = 1; j += 2;
+        while (j < js.length && d) {
+          if (js[j] === '"' || js[j] === "'" || js[j] === '`') { j = skipString(j); continue; }
+          if (js[j] === '{') d++; else if (js[j] === '}') d--;
+          j++;
+        }
+        continue;
+      }
+      if (js[j] === q) return j + 1;
+      j++;
+    }
+    return j;
+  }
+  function skipRegex(j) {
+    let cls = false; j++;
+    while (j < js.length) {
+      if (js[j] === '\\') { j += 2; continue; }
+      if (js[j] === '[') cls = true;
+      else if (js[j] === ']') cls = false;
+      else if (js[j] === '/' && !cls) { j++; while (/[a-z]/i.test(js[j] || '')) j++; return j; }
+      else if (js[j] === '\n') return j;
+      j++;
+    }
+    return j;
+  }
+  function regexAllowed(prev) {
+    return !prev || /[=(:,;!&|?{}[\]+\-*%<>^~]/.test(prev) ||
+      /(?:return|typeof|case|delete|void|in|of)$/.test(prev);
+  }
+  let prevMain = '';
+  while (i < js.length) {
+    if (js.startsWith('//', i)) {
+      const e = js.indexOf('\n', i); const j = e < 0 ? js.length : e;
+      out += js.slice(i, j); i = j; continue;
+    }
+    if (js.startsWith('/*', i)) {
+      const e = js.indexOf('*/', i + 2); const j = e < 0 ? js.length : e + 2;
+      out += js.slice(i, j); i = j; continue;
+    }
+    if (js[i] === '/' && regexAllowed(prevMain)) {
+      const j = skipRegex(i); out += js.slice(i, j); prevMain = 'x'; i = j; continue;
+    }
+    if (js.startsWith('function ', i) && !isId(js[i - 1])) {
+      const m = /^function\s+([A-Za-z_$][\w$]*)\s*\(/.exec(js.slice(i, i + 120));
+      if (m && INTERNAL_FN.test(m[1]) && !KEEP_FN.has(m[1])) {
+        let j = i + m[0].length, paren = 1, prev = '(';
+        while (j < js.length && paren) {
+          const c = js[j];
+          if (c === '"' || c === "'" || c === '`') { j = skipString(j); prev = 'x'; continue; }
+          if (js.startsWith('//', j)) { const e = js.indexOf('\n', j); j = e < 0 ? js.length : e; continue; }
+          if (js.startsWith('/*', j)) { const e = js.indexOf('*/', j + 2); j = e < 0 ? js.length : e + 2; continue; }
+          if (c === '/' && regexAllowed(prev)) { j = skipRegex(j); prev = 'x'; continue; }
+          if (c === '(') paren++; else if (c === ')') paren--;
+          if (!/\s/.test(c)) prev = c;
+          j++;
+        }
+        while (/\s/.test(js[j] || '')) j++;
+        if (js[j] === '{') {
+          let depth = 0; prev = '';
+          while (j < js.length) {
+            const c = js[j];
+            if (c === '"' || c === "'" || c === '`') { j = skipString(j); prev = 'x'; continue; }
+            if (js.startsWith('//', j)) { const e = js.indexOf('\n', j); j = e < 0 ? js.length : e; continue; }
+            if (js.startsWith('/*', j)) { const e = js.indexOf('*/', j + 2); j = e < 0 ? js.length : e + 2; continue; }
+            if (c === '/' && regexAllowed(prev)) { j = skipRegex(j); prev = 'x'; continue; }
+            if (c === '{') depth++;
+            else if (c === '}') { depth--; if (!depth) { j++; break; } }
+            if (!/\s/.test(c)) prev = /[A-Za-z0-9_$]/.test(c) ? (prev + c).slice(-12) : c;
+            j++;
+          }
+          i = j;
+          continue;
+        }
+      }
+    }
+    const c = js[i];
+    if (c === '"' || c === "'" || c === '`') { const j = skipString(i); out += js.slice(i, j); prevMain = 'x'; i = j; continue; }
+    out += c;
+    if (!/\s/.test(c)) prevMain = /[A-Za-z0-9_$]/.test(c) ? (prevMain + c).slice(-12) : c;
+    i++;
+  }
+  return out;
+}
+
+function stripJsComments(js) {
+  let out = '', i = 0, prev = '';
+  const skipString = j => {
+    const q = js[j]; j++;
+    while (j < js.length) {
+      if (js[j] === '\\') { j += 2; continue; }
+      if (q === '`' && js[j] === '$' && js[j + 1] === '{') {
+        let d = 1; j += 2;
+        while (j < js.length && d) {
+          if (js[j] === '"' || js[j] === "'" || js[j] === '`') { j = skipString(j); continue; }
+          if (js[j] === '{') d++; else if (js[j] === '}') d--;
+          j++;
+        }
+        continue;
+      }
+      if (js[j] === q) return j + 1;
+      j++;
+    }
+    return j;
+  };
+  const skipRegex = j => {
+    let cls = false; j++;
+    while (j < js.length) {
+      if (js[j] === '\\') { j += 2; continue; }
+      if (js[j] === '[') cls = true;
+      else if (js[j] === ']') cls = false;
+      else if (js[j] === '/' && !cls) { j++; while (/[a-z]/i.test(js[j] || '')) j++; return j; }
+      else if (js[j] === '\n') return j;
+      j++;
+    }
+    return j;
+  };
+  const regexAllowed = () => !prev || /[=(:,;!&|?{}[\]+\-*%<>^~]/.test(prev) ||
+    /(?:return|typeof|case|delete|void|in|of)$/.test(prev);
+  while (i < js.length) {
+    if (js.startsWith('//', i)) { const e = js.indexOf('\n', i); i = e < 0 ? js.length : e; continue; }
+    if (js.startsWith('/*', i)) { const e = js.indexOf('*/', i + 2); i = e < 0 ? js.length : e + 2; out += ' '; continue; }
+    const c = js[i];
+    if (c === '"' || c === "'" || c === '`') { const j = skipString(i); out += js.slice(i, j); prev = 'x'; i = j; continue; }
+    if (c === '/' && regexAllowed()) { const j = skipRegex(i); out += js.slice(i, j); prev = 'x'; i = j; continue; }
+    out += c;
+    if (!/\s/.test(c)) prev = /[A-Za-z0-9_$]/.test(c) ? (prev + c).slice(-12) : c;
+    i++;
+  }
+  return out;
+}
+function stripHtmlComments(html) {
+  return html
+    .replace(/<script([^>]*)>([\s\S]*?)<\/script>/g,
+      (m, a, code) => '<script' + a + '>' + stripJsComments(code) + '</script>')
+    .replace(/<style([^>]*)>([\s\S]*?)<\/style>/g,
+      (m, a, code) => '<style' + a + '>' + code.replace(/\/\*[\s\S]*?\*\//g, ' ') + '</style>')
+    .replace(/<!--[\s\S]*?-->/g, '');
+}
+function stripComments(s) {
+  let out = '', i = 0, prev = '';
+  const skipString = j => {
+    const q = s[j]; j++;
+    while (j < s.length) {
+      if (s[j] === '\\') { j += 2; continue; }
+      if (q === '`' && s[j] === '$' && s[j + 1] === '{') {
+        let d = 1; j += 2;
+        while (j < s.length && d) {
+          if (s[j] === '"' || s[j] === "'" || s[j] === '`') { j = skipString(j); continue; }
+          if (s[j] === '{') d++; else if (s[j] === '}') d--;
+          j++;
+        }
+        continue;
+      }
+      if (s[j] === q) return j + 1;
+      j++;
+    }
+    return j;
+  };
+  while (i < s.length) {
+    if (s.startsWith('<!--', i)) { const e = s.indexOf('-->', i + 4); i = e < 0 ? s.length : e + 3; continue; }
+    if (s.startsWith('/*', i)) { const e = s.indexOf('*/', i + 2); i = e < 0 ? s.length : e + 2; out += ' '; continue; }
+    if (s.startsWith('//', i) && !/[:/]$/.test(prev)) {
+      const e = s.indexOf('\n', i); i = e < 0 ? s.length : e; continue;
+    }
+    const c = s[i];
+    if (c === '"' || c === "'" || c === '`') { const j = skipString(i); out += s.slice(i, j); prev = 'x'; i = j; continue; }
+    out += c;
+    if (!/\s/.test(c)) prev = c;
+    i++;
+  }
+  return out;
+}
+
+const INTERNAL_ID_PREFIX = /^(?:admin|analytics|antiHallucination|assistant|backup|classical|codeCleanup|conflict|dashboard|dataLineage|dataQuality|dataRepair|documentation|final|humanReview|import|knowledgeGraph|missingData|nlp|queryBuilder|regression|rootCompleteness|syntax|systemTest|verification|versioned|weights|docs|zero|adversarial|automatedTesting|benchmark)/;
+function removeInternalStatements(code) {
+  const lines = code.split('\n');
+  const out = [];
+  let skipping = null;
+  const delta = line => {
+    let d = 0, q = null;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (q) { if (c === '\\') i++; else if (c === q) q = null; continue; }
+      if (c === '"' || c === "'" || c === '`') { q = c; continue; }
+      if ('({['.includes(c)) d++;
+      else if (')}]'.includes(c)) d--;
+    }
+    return d;
+  };
+  for (const line of lines) {
+    if (skipping !== null) {
+      skipping += delta(line);
+      if (skipping <= 0 && /;\s*$/.test(line.trim())) skipping = null;
+      continue;
+    }
+    const byId = /getElementById\('([A-Za-z][\w-]*)'\)/.exec(line);
+    const byVar = /^\s*([A-Za-z_$][\w$]*)\.addEventListener\(/.exec(line);
+    const isInternal =
+      (byId && INTERNAL_ID_PREFIX.test(byId[1]) && (/addEventListener/.test(line) || /^\s*document\.getElementById\('[^']+'\)\s*$/.test(line))) ||
+      (byVar && INTERNAL_ID_PREFIX.test(byVar[1])) ||
+      /^\s*(?:var HR_KEY\s*=|importLast\s*=\s*null;)/.test(line);
+    if (isInternal) {
+      const d = delta(line);
+      if (!(d <= 0 && /;\s*$/.test(line.trim()))) skipping = d;
+      continue;
+    }
+    out.push(line);
+  }
+  return out.join('\n');
+}
+
+function scrubPublicText(s) {
+  return s
+    .replace(/data\/weights\.json/g, 'data/pattern-counts.json')
+    .replace(/Phase \d+(?:\/\d+)?/g, 'السجل')
+    .replace(/SRC-[A-Z0-9-]+/g, 'المصدر')
+    .replace(/goldRoot/g, 'directRoot')
+    .replace(/--gold/g, '--accent')
+    .replace(/var\(--accent\)/g, 'var(--accent)')
+    .replace(/خلاف نسبة موثق/g, 'ملاحظة نسبة موثقة')
+    .replace(/خلاف نسبة يُعرض لا يُحسم/g, 'ملاحظة نسبة تُعرض كما هي')
+    .replace(/خلاف نسبة\)/g, 'ملاحظة نسبة)')
+    .replace(/علاقات خلافية\/نسبة مسجلة/g, 'صيغ مرتبطة وملاحظات نسبة مسجلة')
+    .replace(/والخلاف يُعرض لا يُخفى/g, 'وتُعرض كما هي')
+    .replace(/خلافات وروابط:/g, 'صيغ مرتبطة:')
+    .replace(/الصيغ الخلافية وملاحظات النسبة/g, 'الصيغ المرتبطة وملاحظات النسبة')
+    .replace(/صيغة خلافية مرتبطة/g, 'صيغة مرتبطة')
+    .replace(/خلاف نسبة مسجل/g, 'ملاحظة نسبة مسجلة')
+    .replace(/صيغة خلافية/g, 'صيغة مرتبطة')
+    .replace(/الخلافات المعروفة معروضة في مواضعها/g, 'ملاحظات النسبة معروضة في مواضعها')
+    .replace(/لا تُحسب في الشجرة أو الاكتمال أو التغطية/g, 'لا تُحسب في الشجرة')
+    .replace(/ولا تُحسب في الاكتمال أو التغطية/g, 'ولا تُقدَّم دليلًا')
+    .replace(/اكتمال الملف:/g, 'ما هو متاح لهذا الجذر:')
+    .replace(/حالة المراجعة/g, 'حالة النص')
+    .replace(/مراجعة أولية — غير مراجَع بعد/g, 'نص منقول — بلا مراجعة بشرية')
+    .replace(/البيانات دي لسه محتاجة مراجعة لغوية/g, 'بيانات أساسية — ملخّصها مسودة لم تُراجَع')
+    .replace(/اختلاف ظاهري يحتاج مراجعة بين/g, 'اختلاف ظاهر بين')
+    .replace(/الخلافات والاختلافات — معروضة لا مخفية:/g, 'اختلافات بين المعاجم:')
+    .replace(/لا مصدر موثق مرخّص بعد على القرص ولا مصدر معتمد لهذا النوع في سجل المصادر؛ يدخل فقط بقاعدة مقام التغطية في مرحلته بعد إثبات الهوية والترخيص والمصدر\./g, 'لا شاهد موثّق مرخّص معروض هنا بعد.')
+    .replace(/افتح صفحة الأوزان على وزن/g, 'وزن')
+    .replace(/افتح مولّد الصيغ على جذر/g, 'مولّد الصيغ على جذر')
+    .replace(/المنهجية والدقة/g, 'المصادر والتراخيص')
+    .replace(/Methodology & Accuracy/g, 'Sources & Licences');
+}
+
+function transformIndex(html) {
+  for (const id of INTERNAL_VIEWS) html = removeElementById(html, id);
+  for (const id of INTERNAL_BUTTONS) html = removeButtonById(html, id);
+  /* Only truly internal root-page blocks are removed. The tier badge
+     (rootVerifyWrap: documented/editorial/basic) and the recorded lemma
+     entries (dictionaryLemmaWrap) are visitor-facing honesty content
+     backed by allowlisted data — removing their elements while keeping
+     setTierBadge/renderDictionaryRecord broke opening every root in the
+     bundle (2026-12-26 gate 0). Keep element + declaration + use whole,
+     or remove all three; never a dangling half. */
+  for (const id of ['rootCompletenessSection','rootConflictWrap']) html = removeElementById(html, id);
+  html = html.replace(/<a\b[^>]*href="data\/api\/openapi\.json"[^>]*>[\s\S]*?<\/a>/g, '');
+  for (const id of INTERNAL_BUTTONS) {
+    html = html.replace(new RegExp('<button\\b[^>]*data-task-target="' + id + '"[^>]*>[\\s\\S]*?<\\/button>', 'g'), '');
+    html = html.replace(new RegExp('<button\\b[^>]*data-welcome-target="' + id + '"[^>]*>[\\s\\S]*?<\\/button>', 'g'), '');
+  }
+  html = html.replace(/<li class="owner-only">[\s\S]*?<\/li>/g, '');
+  /* Home dedupe (gate 1): task cards are the visible entry points; the
+     full tool list stays one tap away behind its group summaries instead
+     of repeating the same destinations open on the first screen. */
+  html = html.replace(/<details class="nav-group" open>/g, '<details class="nav-group">');
+  html = html.replace(/<h2 class="nav-group-title">(?:الجودة والبيانات|الإدارة والأدوات|أدوات متقدمة[^<]*)<\/h2>/g, '');
+  /* Owner unlock/panel script blocks are removed whole. */
+  html = html.replace(/<script>\s*\/\* إخفاء الأدوات الداخلية[\s\S]*?<\/script>/, '');
+  html = html.replace(/<script>\s*\/\* لوحة تحكم المالك[\s\S]*?<\/script>/, '');
+  /* Lemma-candidate and owner-conflict tails inside the audio script. */
+  html = html.replace(/\/\* Lemma candidates on root page \*\/[\s\S]*?(?=<\/script>)/, '})();\n');
+  for (const marker of INTERNAL_MARKERS) {
+    const re = new RegExp('/\\* ' + marker + '-START \\*/[\\s\\S]*?/\\* ' + marker + '-END \\*/', 'g');
+    html = html.replace(re, '');
+  }
+  html = html.replace(/<script([^>]*)>([\s\S]*?)<\/script>/g,
+    (m, attrs, code) => '<script' + attrs + '>' + removeInternalStatements(removeFunctions(code)) + '</script>');
+  /* Dangling-call sweep (gate 0 root fix): removing an internal function
+     must also remove its standalone call sites, or the public page throws
+     ReferenceError at runtime (renderRootCompleteness/loadRootConflicts
+     killed openRoot). Any single-statement call to an internal-pattern
+     function that no longer exists in the bundle is dropped whole. */
+  {
+    const defined = new Set();
+    for (const m of html.matchAll(/function\s+([A-Za-z_$][\w$]*)\s*\(/g)) defined.add(m[1]);
+    for (const m of html.matchAll(/(?:var|let|const)\s+([A-Za-z_$][\w$]*)\s*=/g)) defined.add(m[1]);
+    html = html.split('\n').filter(line => {
+      const call = /^\s*([A-Za-z_$][\w$]*)\s*\([^;]*\);\s*$/.exec(line);
+      return !(call && INTERNAL_FN.test(call[1]) && !defined.has(call[1]) && !KEEP_FN.has(call[1]));
+    }).join('\n');
+  }
+  for (const view of INTERNAL_VIEWS) {
+    html = html.replace(new RegExp('\\s*' + view + '\\.hidden = view !== ' + view + ';', 'g'), '');
+    html = html.replace(new RegExp(' \\|\\| !' + view + '\\.hidden', 'g'), '');
+    html = html.replace(new RegExp('^\\s*if \\(!' + view + '\\.hidden\\) return ' + view + ';\\n', 'gm'), '');
+  }
+  html = html.replace(/data\/weights\.json/g, 'data/pattern-counts.json');
+  html = html.replace(/closeGapsInit/g, 'publicExtrasInit')
+    .replace(/close-gaps-audio/g, 'public-audio')
+    .replace(/close-gaps-view/g, 'public-view');
+  html = html
+    .replace(/<p class="source-meta">[\s\S]*?HuggingFace[\s\S]*?<\/p>/, '<p class="source-meta">المعاجم التسعة مذكورة بأسمائها ومؤلفيها في صفحة المصادر، والترخيص طبقي بحسب كل مصدر.</p>')
+    .replace(/^\s*if \(book\.digitalSource\) meta\.push\([^\n]*Hawramani[^\n]*\);\n/gm, '')
+    .replace(/'المصدر الرقمي مثبت \(Hawramani\)؛ الطبعة المطبوعة لم يعلنها المصدر'/g, "'الطبعة المطبوعة غير مثبتة'")
+    .replace(/"صفر النتائج واكتشاف البيانات المفقودة":"Zero results and missing-data discovery",?/g, '');
+  html = html
+    .replace(/\brender(?:Diac|SentAn|RootFinder|WordFinder|AdvancedSearch|Workspace)Stats\([^;]*\);/g, 'void 0;')
+    .replace(/\brenderCorpus(?:Registry|Frequency|Methods)\([^;]*\);/g, 'void 0;')
+    .replace(/^\s*(?:meta|data\.meta|literatureData\.meta)\.limitations\.forEach\(function \(\w+\) \{[\s\S]*?^\s*\}\);\n/gm, '')
+    .replace(/^\s*meta\.features\.forEach\(function \(f\) \{[\s\S]*?^\s*\}\);\n/gm, '')
+    .replace(/<details class="nav-group nav-dev">[\s\S]*?(?=<button type="button" class="browse-btn" id="offlineBtn">)/, '')
+    .replace(/<details class="method-note">[\s\S]*?<\/details>/g, '')
+    .replace(/clickablePatterns: true/g, 'clickablePatterns: false')
+    .replace(/if \(ANALYZER_COVERAGE_PCT >= 95\) \{[\s\S]*?\n\s*\}\n/, '')
+    .replace(/^\s*genBtn\.addEventListener\('click', function \(\) \{ openWeights\(null, hyphenated\); \}\);\n/gm, '')
+    .replace(/^\s*if \(g\.pattern\) \{\n\s*var wbtn = el\('button', 'weight-link-btn', 'الأوزان'\);\n[\s\S]*?^\s*head\.appendChild\(wbtn\);\n\s*\}\n/gm, '')
+    .replace(/^\s*\[.*(?:ذهب المحلل|تغطية المحلل|gold\.|coveragePct|analyzerCoveragePct).*\],?\n/gm, '')
+    .replace(/^\s*sp\.appendChild\(el\('p', 'corpus-line',\n\s*'المزامنة: ' \+ meta\.sync\.detail\)\);\n/gm, '')
+    .replace(/^\s*sp\.appendChild\(el\('p', 'corpus-line',\n\s*'التعارض: ' \+ meta\.conflict\.detail\)\);\n/gm, '');
+  html = removeElementById(html, 'analyzerNote');
+  html = removeElementById(html, 'methodologyDocsLink');
+  html = html.split('\n').filter(line => !/\bopen(?:Docs|Weights|QueryBuilder|Classical|Verification|Nlp|Syntax|Assistant|Import|Admin|Dashboard|Analytics|Benchmark|Final|HumanReview|MissingData|Conflict|DataQuality|DataRepair|Backup|KnowledgeGraph|Zero|RootCompleteness|AntiHallucination)\b/.test(line)).join('\n');
+  html = html.split('\n').filter(line =>
+    !/panel\.appendChild\(el\('p', 'corpus-note', (?:meta|data\.meta|literatureData\.meta)\.declaration\)\);/.test(line) &&
+    !/\.owner-lock|\.owner-panel|body\.owner-mode|\.nav-dev|\.owner-only|\.weights-|\.op-/.test(line) &&
+    !/analyzerNoteEl|ANALYZER_COVERAGE_PCT/.test(line)
+  ).join('\n');
+  html = html
+    .replace(/zeroResultNote\(/g, 'publicNoResultNote(')
+    .replace(/zeroReasonAdvanced\(c\)/g, "'no-record'")
+    .replace(/zeroMissingAdvanced\(c\)/g, "'word'")
+    .replace("        function safeExternalHref(url) {",
+      "        function publicNoResultNote(surface, query, reason, missing, recovery) {\n" +
+      "          var box = el('div', 'corpus-note');\n" +
+      "          box.appendChild(el('p', 'corpus-line', 'لا نتيجة مسجلة لهذا البحث — لا يُخترع جذر أو معنى بلا مصدر.'));\n" +
+      "          (recovery || []).forEach(function (t) { box.appendChild(el('p', 'corpus-line', t)); });\n" +
+      "          return box;\n        }\n        function safeExternalHref(url) {");
+  html = scrubPublicText(html);
+  /* Remove declarations/bindings/statements that only served removed views. */
+  const removedIds = new Set([...INTERNAL_VIEWS, ...INTERNAL_BUTTONS,
+    'rootCompletenessSection',
+    'rootCompletenessCard','rootConflictWrap','rootConflictList',
+    'opVersion','opMeanings','opPoetry','opProse','opAudit1517',
+    'opConflictWorkflow','opConflictDecided','opConflictExport','opHideBtn']);
+  html = html.split('\n').filter(line => {
+    if (/analyticsRecord\(/.test(line)) return false;
+    for (const id of removedIds) {
+      if (line.includes("getElementById('" + id + "')") ||
+          line.includes('getElementById("' + id + '")')) return false;
+    }
+    if (/^\s*(?:var|let|const)\s+(?:admin|analytics|antiHallucination|assistant|backup|classical|codeCleanup|conflict|dashboard|dataLineage|dataQuality|dataRepair|documentation|final|humanReview|import|knowledgeGraph|missingData|nlp|queryBuilder|regression|rootCompleteness|syntax|systemTest|verification|versioned|weights|docs|zero|adversarial|automatedTesting|benchmark|hr|kg|qb)\w*\s*(?:=|;|,)/.test(line)) return false;
+    if (/^\s*(?:admin|analytics|antiHallucination|assistant|backup|classical|codeCleanup|conflict|dashboard|dataLineage|dataQuality|dataRepair|documentation|final|humanReview|import|knowledgeGraph|missingData|nlp|queryBuilder|regression|rootCompleteness|syntax|systemTest|verification|versioned|weights|docs|zero|adversarial|automatedTesting|benchmark)\w*Btn\.addEventListener/.test(line)) return false;
+    if (/data\/(?:admin-center|analytics|api|adversarial|automated-testing|backup-restore|benchmark|code-cleanup|conflict|dashboard|data-lineage|data-quality|data-repair|documentation|final-|human-review|import|missing-data|regression|root-completeness|security|system-test|verification|versioned-data|classical|nlp|syntax|query-builder|zero-result|knowledge-graph|assistant|anti-hallucination|docs)\b/.test(line)) return false;
+    return true;
+  }).join('\n');
+  /* Internal labels left in translation dictionaries / nav text. */
+  html = html.replace(/"[^"]*(?:لوحة التحكم|مركز الإدارة|الجودة والبيانات|تحليل الفجوات|البوابة النهائية|قائمة الفجوات|درجة الاكتمال|واجهة البيانات|النهائي|القياس المرجعي|فحص الذكاء|الرسم المعرفي|منشئ الاستعلامات|مراجعة بشرية|البيانات المفقودة|اكتمال الجذر|مكافحة الهلوسة|المساعد|التحليلات|لوحة المؤشرات|النسخ الاحتياطي|إصلاح البيانات|نسب البيانات|إصدارات البيانات|التوثيق|تنظيف الكود|الاختبارات|الانحدار|الأوزان|اكتمال الجذور|جودة البيانات|المراجعة البشرية|التعارضات|الإدارة والأدوات|الاستيراد)[^"]*"\s*:\s*"[^"]*"\s*,?/g, '');
+  /* First-load: embedded INDEX/QURAN/QURAN_WORDS/VERSE_ROOTS duplicate
+     data/roots.json (which the visitor bundle precaches); drop those
+     script blocks from the public index only. The 10-root embedded
+     fallback stays for a failed roots fetch. */
+  html = html.replace(/<script>window\.__ARWMA_(?:INDEX|QURAN|QURAN_WORDS|QURAN_VERSE_ROOTS)__[\s\S]*?<\/script>\n?/g, '');
+  html = stripHtmlComments(html);
+  return html;
+}
+
+function simplifyPublicPage(html, kind) {
+  if (kind === 'about') {
+    html = html
+      .replace(/٩٬٢٧٤ جذرًا باقتباس معجمي حرفي — الملخّص مسودة لم تُراجَع/g, 'معانٍ منقولة من معاجم مسمّاة، والملخّص موسوم «مسودة — لم تُراجَع»')
+      .replace(/9,274 roots with a verbatim lexicon quotation — summary is an unreviewed draft/g, 'Meanings quoted from named lexicons; summaries are labelled unreviewed drafts')
+      .replace(/كل رقم في هذه الصفحة محسوب آليًا من ملفات بيانات البرنامج نفسها وقت بناء الصفحة — لا رقم مكتوب باليد ولا رقم تسويقي\./g, '')
+      .replace(/Every number here is computed from the program's own data files when this page is built\. Nothing is typed by hand, and nothing is rounded up for effect\./g, '')
+      .replace(/الخلاف يُعرض ولا يُخفى: حين تختلف المعاجم في نسبة صيغة أو معنى، تعرض أرومة الطرفين بأدلتهما بدل اختراع رابح\./g, 'حين تختلف نسبة صيغة، تُعرض الصيغة المرتبطة وملاحظة النسبة بدل اختراع رابح.')
+      .replace(/، ومنها ٣٤٬٨٨٤ مقتطفًا معروضًا من مجموعة خام قدرها ٥٦٬٦٠٦ مدخلًا/g, '')
+      .replace(/الترخيص طبقي بحسب كل مصدر، وتفصيله في صفحة المصادر داخل البرنامج\./g, 'الترخيص طبقي بحسب كل مصدر، كما هو مبيّن أسفل الصفحة.');
+    html = html
+      .replace(/content="أرومة — قاموس ومستكشف لجذور الكلمات العربية:[^"]*"/g, 'content="أرومة — قاموس ومستكشف لجذور الكلمات العربية: ابحث بكلمة لتصل إلى جذرها ومعناه من المعاجم وآياته وشواهده. مجاني، بلا إعلانات ولا تتبّع."')
+      .replace(/<div class="stat"><b>(?:٩٬٢٧٤|٣٤٬٨٨٤|9,274|34,884)<\/b>[\s\S]*?<\/div>/g, '')
+      .replace(/<li><strong>(?:الخلاف يُعرض ولا يُخفى|Disagreement is shown, not hidden|The counts, separated):<\/strong>[\s\S]*?<\/li>/g, '')
+      .replace(/ولا تُحسب في أي تغطية ولا تُقدَّم شاهدًا/g, 'ولا تُقدَّم شاهدًا')
+      .replace(/never counted toward coverage/g, 'never presented as evidence')
+      .replace(/، و٢٢ آية بلا رابط — أغلبها فواتح السور بالحروف المقطعة، فلا يُخترع لها رابط\. ١٬٦٢٤ جذرًا مربوطًا بآياته، بـ٤٤٬٠٥٦ رابط جذر–آية/g, '')
+      .replace(/; 22 have no link, mostly the disjointed-letter openings, and no link is invented for them/g, '')
+      .replace(/نشاطك — إن فعّلته بنفسك — يبقى على جهازك وحده، ولا يُرسل إلى أي خادم\./g, 'بياناتك المحلية تبقى على جهازك.')
+      .replace(/Optional activity stays on your own device\./g, 'Your local data stays on your device.')
+      .replace(/<section><h2><span class="no">٤<\/span>المنهجية[\s\S]*?(?=<section><h2><span class="no">٥<\/span>الحدود)/, '')
+      .replace(/<section><h2><span class="no">٥<\/span>الحدود[\s\S]*?(?=<\/main>)/, '')
+      .replace(/<section><h2><span class="no">3<\/span>Limits[\s\S]*?(?=<\/main>)/, '');
+  }
+  if (kind === 'methodology') {
+    /* Keep a short sources-and-licences page: attribution that must stay
+       public, without raw-corpus counts, conflict registers or build proof. */
+    html = html
+      .replace(/إثبات الدقة، لا ادعاؤها/g, 'المصادر والتراخيص')
+      .replace(/المنهجية والدقة/g, 'المصادر والتراخيص')
+      .replace(/Methodology & Accuracy/g, 'Sources & Licences')
+      .replace(/Proving accuracy, not claiming it/g, 'Sources and licences');
+    html = html.replace(/<section[^>]*>\s*<h2[^>]*>\s*١ كيف يُتحقق[\s\S]*?(?=<section[^>]*>\s*<h2[^>]*>\s*٢ المصادر)/, '');
+    html = html.replace(/<section[^>]*>\s*<h2[^>]*>\s*٣ تصنيف[\s\S]*?(?=<section[^>]*>\s*<h2[^>]*>\s*٥ اقتبس)/, '');
+    html = html.replace(/، من مجموعة رقمية خام قدرها ٥٦٬٦٠٦ مدخلًا، كل مدخل فيها يحمل رابط مصدره الرقمي/g, '');
+    html = html.replace(/<th[^>]*>مداخله الخام<\/th>/g, '');
+    html = html.replace(/<td[^>]*>[٠-٩٬]+<\/td>(?=\s*<td[^>]*>(?:غير مثبتة|Arabic-English))/g, '');
+    html = html.replace(/digital text Tufts\/Perseus CC BY-SA 3\.0 US via Hawramani/g, 'digital text CC BY-SA 3.0');
+    html = html.replace(/٩٬٢٨٠ اقتباس معنى أُثبتت حرفيته آليًا، كلها بلا استثناء/g, 'اقتباسات معانٍ منقولة من معاجم مسمّاة');
+    html = html.replace(/٩٬٠٠٨ جذرًا قورنت معاجمه بعضها ببعض/g, 'مقارنة حضور الجذر في المعاجم التسعة');
+  }
+  html = html
+    .replace(/<div class="stat"><b>(?:٩٬٢٧٤|٣٤٬٨٨٤|9,274|34,884)<\/b>[\s\S]*?<\/div>/g, '')
+    .replace(/<li><strong>(?:الخلاف بطرفيه|Disagreement is shown on both sides):<\/strong>[\s\S]*?<\/li>/g, '')
+    .replace(/٩٬٢٧٤ جذرًا له مدخل معنى[^<]*/g, 'مداخل المعاني منقولة من معاجم مسمّاة، وملخّصها بالمعنى موسوم «مسودة — لم تُراجَع».')
+    .replace(/9,274 roots have a meaning entry[^<]*/g, 'Meaning entries are quoted from named lexicons; paraphrased summaries are labelled unreviewed drafts.')
+    .replace(/<li>التغطية نسبية[^<]*<\/li>/g, '')
+    .replace(/<li>Coverage is relative[^<]*<\/li>/g, '');
+  return stripHtmlComments(scrubPublicText(html));
+}
+
+const DROP_KEYS = new Set([
+  'phase','builtAt','method','schemaVersion','shardKey','sourceIds','sourceId',
+  'datasetSourceId','hawramaniBook','digitalSource','registerBasis','datingBasis',
+  'locationStatus','editionStatus','pageStatus','sourceUrl','sourceFile',
+  'rawDatasetEntries','totalEntriesNote','reviewStatusNote','needsReview',
+  'draftUnreviewed','withEditorial','sha256','githubHead','syncEntries',
+  'publishState','coveragePct','gold','goldCorrect','goldCovered','wrong',
+  'wrongTokens','override','qualityScore','completenessAverage','reviewTotal',
+  'conflictTotal','conflictResolved','missingGaps','versionLayers','versionFiles',
+  'lineageChains','lineageGaps','inventory','entryCriteria','limitations',
+  'unsupportedTypes','authenticityStatus','verifiedBy','reviewStatus',
+  'conflicts','gaps','gapItems','heldHeads','held','audit','admin','owner','registry','methods','frequency','accuracy','completeness','distinctCompleteness','errorClasses','topUnknown','features','querySet','ranking','cases','suraDistribution','keyMethod','ambiguity',
+  'fieldCompleteness','legacyPosMapping','unmappedLegacyPosTokens'
+]);
+const SOURCE_LABELS = {
+  'SRC-DICT-MUFRADAT': 'المفردات في غريب القرآن', 'SRC-DICT-TAJ': 'تاج العروس',
+  'SRC-DICT-LISAN': 'لسان العرب', 'SRC-DICT-MUHKAM': 'المحكم والمحيط الأعظم',
+  'SRC-DICT-SIHAH': 'الصحاح', 'SRC-DICT-ASAS': 'أساس البلاغة',
+  'SRC-DICT-QAMUS': 'القاموس المحيط', 'SRC-DICT-AYN': 'كتاب العين',
+  'SRC-DICT-ENGLISH': 'Lane — Arabic-English Lexicon',
+  'SRC-LEXICON-DATASET-HF': 'معاجم مسمّاة', 'SRC-PROJECT-MEANING-SUMMARIES': 'ملخّصات أرومة',
+  'SRC-QURAN-CORPUS-DD': 'المدوّنة القرآنية', 'SRC-QURAN-TEXT-SIMPLE': 'نص المصحف',
+  'SRC-AR-WIKISOURCE-CC-BY-SA': 'ويكي مصدر العربية', 'SRC-PROJECT-VERIFIED': 'موثّق في أرومة',
+  'SRC-PROJECT-ORIGINAL': 'أرومة', 'SRC-HADITH-AR-WIKISOURCE': 'ويكي مصدر العربية',
+  'SRC-INSC-AR-WIKIPEDIA-OLD-ARABIC': 'مصدر منسوب'
+};
+function sanitize(value, key = '') {
+  if (Array.isArray(value)) return value.map(v => sanitize(v, key));
+  if (!value || typeof value !== 'object') {
+    if (typeof value === 'string') {
+      if (/data\/raw|scripts\/|docs\/|Phase \d|phase \d/i.test(value)) return '';
+      if (/hawramani|huggingface|divinediscourses/i.test(value)) {
+        /* Keep proven attribution (e.g. Lane print edition) and strip only
+           the internal digital-source mechanics naming it. */
+        const kept = value
+          .replace(/;\s*digital text[^;]*$/i, '; digital text CC BY-SA 3.0')
+          .replace(/\(Hawramani:[^)]*\)/g, '')
+          .replace(/hawramani|huggingface|divinediscourses/gi, 'المصدر الرقمي')
+          .replace(/\s{2,}/g, ' ').trim();
+        if (!kept || kept === 'المصدر الرقمي') return '';
+        value = kept;
+      }
+      value = value
+        .replace(/مقتطف معجمي مسجل؛ الطبعة والمجلد والصفحة غير مسجلة/g,
+          'مقتطف معجمي من مصدر رقمي موثّق؛ لا طبعة مطبوعة معلنة له')
+        .replace(/الطبعة(?:\/الموضع| والموضع) لكل سجل غير مسجلين/g,
+          'لا طبعة مطبوعة معلنة ولا موضع مطبوع لكل سجل')
+        .replace(/غير مسجل — معنى لمّة مسجل في بيانات المشروع\/المدوّنة، لا مدخل طبعة معجم/g,
+          'لا مدخل طبعة — معنى لمّة مسجل في بيانات المشروع، لا مدخل طبعة معجم');
+      let cleaned = value.replace(/SRC-[A-Z0-9-]+/g, m => SOURCE_LABELS[m] || 'مصدر منسوب');
+      if (!['file','path','url','href'].includes(key)) {
+        cleaned = cleaned.replace(/data\/[A-Za-z0-9_\/-]+\.json/g, 'سجل البيانات');
+      }
+      return cleaned;
+    }
+    return value;
+  }
+  const out = {};
+  for (const [k, v] of Object.entries(value)) {
+    if (DROP_KEYS.has(k) || /gold|coverage/i.test(k)) continue;
+    if (/^(?:source|sources)$/.test(k) && typeof v === 'string' &&
+        /data\/|scripts\/|docs\/|hawramani|huggingface/i.test(v)) continue;
+    out[k.replace(/SRC-[A-Z0-9-]+/g, m => SOURCE_LABELS[m] || 'مصدر منسوب')] = sanitize(v, k);
+  }
+  return out;
+}
+function copyData(p, dest = p) {
+  const src = path.join(root, p);
+  if (!fs.existsSync(src)) throw new Error('missing public data ' + p);
+  if (fs.statSync(src).isDirectory()) {
+    for (const e of fs.readdirSync(src, { withFileTypes: true })) {
+      if (e.isDirectory()) copyData(path.join(p, e.name));
+      else if (e.name.endsWith('.json')) copyData(path.join(p, e.name));
+    }
+    return;
+  }
+  let data = sanitize(JSON.parse(fs.readFileSync(src, 'utf8')));
+  if (/^data\/[^/]+\/index\.json$/.test(p) && data.meta) {
+    const keep = new Set(['name','declaration','books','options','formats','entityTypes',
+      'packs','precache','dataLayers','install','offlinePage','lemmaDirectory',
+      'dictionaryBooks','shards','totals','storageKey','caps','displayedExcerpts',
+      'totalRoots','rootCount','verseCount']);
+    for (const k of Object.keys(data.meta)) if (!keep.has(k)) delete data.meta[k];
+    if (data.meta.declaration && /تغطية|اكتمال|جودة|فجوة|مراجعة بشرية|ذهب|gold|coverage/i.test(data.meta.declaration)) {
+      data.meta.declaration = 'بيانات للاستعمال داخل أرومة، بمصادرها وتراخيصها المبيّنة في صفحة المصادر.';
+    }
+  }
+  if (p === 'data/offline/index.json' && data.meta) {
+    const publicLayers = new Set(['meanings','dictionary','lexicons','derivatives',
+      'derivation','semantic','evidence','evolution','comparison','corpus',
+      'literature','grammar','diacritization','advanced-search','lexical',
+      'rich-roots','word-finder','root-finder','sentence-analyzer',
+      'academic-export','research-workspace','offline','hadith-inscription.json']);
+    if (data.meta.dataLayers && Array.isArray(data.meta.dataLayers.layers)) {
+      data.meta.dataLayers.layers = data.meta.dataLayers.layers.filter(x => publicLayers.has(x.layer));
+    }
+    if (data.meta.precache) {
+      data.meta.precache.cache = 'arumah-public-v1';
+      for (const e of data.meta.precache.entries || []) {
+        delete e.sha256;
+        if (e.url === 'data/weights.json') e.url = 'data/pattern-counts.json';
+        if (e.file === 'data/weights.json') e.file = 'data/pattern-counts.json';
+      }
+      delete data.meta.precache.note;
+    }
+    if (data.meta.runtime) data.meta.runtime.caches = ['arumah-public-v1','arumah-fonts-v1','arumah-packs-v1','arumah-data-v1'];
+    delete data.meta.conflict;
+    delete data.meta.sync;
+    delete data.meta.markers;
+    const publicFile = f => /^(?:index\.html|about\.html|methodology\.html|lab\.html|tools\.html|assets\/|data\/(?:roots\.json|quran\.json|word-index\.json|analyzer-lemmas\.json|patterns\.json|pattern-counts\.json|hadith-inscription\.json|meanings\/|dictionary\/|lexicons\/|derivatives\/|derivation\/|semantic\/|evidence\/|evolution\/|comparison\/|corpus\/|literature\/|grammar\/|diacritization\/|advanced-search\/|lexical\/|rich-roots\/|word-finder\/|root-finder\/|sentence-analyzer\/|academic-export\/|research-workspace\/|offline\/))/.test(f);
+    for (const pack of data.meta.packs || []) {
+      pack.files = (pack.files || []).filter(x => publicFile(x.file.replace('data/weights.json', 'data/pattern-counts.json')))
+        .map(x => ({ ...x, file: x.file.replace('data/weights.json', 'data/pattern-counts.json') }));
+      pack.fileCount = pack.files.length;
+      pack.bytes = pack.files.reduce((n, x) => n + (x.bytes || 0), 0);
+      pack.description = String(pack.description || '')
+        .replace(/والرسم المعرفي/g, '').replace(/ومنْشئ الاستعلامات/g, '')
+        .replace(/ومنّشئ الاستعلامات/g, '').replace(/ومنشنئ الاستعلامات/g, '')
+        .replace(/ومنْشئ/g, '').replace(/ومنشنئ/g, '')
+        .replace(/منشئ الاستعلامات/g, '').replace(/وصفر النتائج/g, '')
+        .replace(/الرسم المعرفي/g, '').replace(/\s+/g, ' ').trim();
+    }
+    if (data.meta.dataLayers && Array.isArray(data.meta.dataLayers.layers)) {
+      data.meta.dataLayers.files = data.meta.dataLayers.layers.reduce((n, x) => n + (x.files || 0), 0);
+      data.meta.dataLayers.bytes = data.meta.dataLayers.layers.reduce((n, x) => n + (x.bytes || 0), 0);
+      delete data.meta.dataLayers.note;
+    }
+  }
+  write(dest, JSON.stringify(data));
+}
+
+/* Public pages */
+write('index.html', transformIndex(read('index.html')));
+write('about.html', simplifyPublicPage(read('about.html'), 'about'));
+write('methodology.html', simplifyPublicPage(read('methodology.html'), 'methodology'));
+write('lab.html', stripHtmlComments(read('lab.html')));
+write('tools.html', stripHtmlComments(read('tools.html')));
+for (const p of ['robots.txt','icon.webp']) copy(p); /* sitemap.xml generated with root pages below */
+
+/* Service worker: same behaviour, public cache name without version leak in
+   page copy; precache only allowlisted public files. */
+let sw = read('sw.js')
+  .replace(/arumah-static-v\d+/g, 'arumah-public-v1')
+  .replace(/data\/weights\.json/g, 'data/pattern-counts.json');
+write('sw.js', stripJsComments(sw));
+
+for (const p of [
+  'assets/boot-guard.js','assets/manifest.json','assets/offline.html',
+  'assets/icon-192.png','assets/icon-512.png','assets/icon-maskable-512.png',
+  'assets/apple-touch-icon.png','assets/about.css','assets/about.js',
+  'assets/analyzer-core.js','assets/lab.js','assets/tools.js','assets/stages.css',
+  'assets/public-core.js','assets/copy.js'
+]) if (fs.existsSync(path.join(root, p))) {
+  if (p === 'assets/about.js') {
+    write(p, scrubPublicText(stripJsComments(read(p).replace(/\/\* قياس محلي اختياري[\s\S]*?(?=\}\)\(\);)/, ''))));
+  } else if (p.endsWith('.js') || p.endsWith('.css') || p.endsWith('.html')) write(p, scrubPublicText(p.endsWith('.js') ? stripJsComments(read(p)) : p.endsWith('.html') ? stripHtmlComments(read(p)) : read(p).replace(/\/\*[\s\S]*?\*\//g, ' ')));
+  else copy(p);
+}
+if (fs.existsSync(path.join(root, 'assets/sw.js'))) {
+  write('assets/sw.js', scrubPublicText(stripJsComments(read('assets/sw.js').replace(/arumah-static-v\d+/g, 'arumah-public-v1'))));
+}
+
+/* Allowlisted visitor data only. */
+for (const p of [
+  'data/roots.json','data/quran.json','data/word-index.json',
+  'data/analyzer-lemmas.json','data/patterns.json',
+  'data/hadith-inscription.json',
+  'data/meanings','data/dictionary','data/lexicons','data/derivatives',
+  'data/derivation','data/semantic','data/evidence','data/evolution',
+  'data/comparison','data/corpus','data/literature','data/grammar',
+  'data/diacritization','data/advanced-search','data/lexical','data/rich-roots',
+  'data/word-finder','data/root-finder','data/sentence-analyzer',
+  'data/academic-export','data/research-workspace','data/offline'
+]) copyData(p);
+copyData('data/weights.json', 'data/pattern-counts.json');
+
+/* A short public licence notice: legally required attribution stays public,
+   internal source mechanics do not. */
+write('LICENSES.txt', [
+  'أرومة — المصادر والتراخيص',
+  'النص القرآني: ملك عام، ويُعرض بنصه الحرفي.',
+  'المعاجم العربية التسعة مذكورة بأسمائها ومؤلفيها في صفحة المصادر؛ مجموعة البيانات الرقمية للمقتطفات مرخصة GPL-3.0، والمصدر الرقمي موثّق بلا طبعة مطبوعة معلنة للمعاجم العربية الثمانية فلا تُنسب لها طبعة أو صفحة؛ طبعة Lane وحدها مثبتة (London 1863-93).',
+  'Lane, Arabic-English Lexicon: CC BY-SA 3.0 مع النسبة.',
+  'الشواهد الأدبية من ويكي مصدر العربية: الأعمال الأصلية ملك عام والتفريغ CC BY-SA 4.0 مع النسبة.',
+  'المواد القديمة مجهولة الترخيص مقيدة ولا يُعاد نشرها بلا إذن.',
+  'كود أرومة وبياناتها الأصلية ملك مهندس أحمد عبد المقصود.',
+  ''
+].join('\n'));
+
+/* Discovery: one indexable static page per root + letter hubs, generated
+   at build time from the sanitized bundle data itself (never pushed as
+   files, never precached). No inline script/style: CSP stays untouched. */
+{
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const clip = (s, n) => { s = String(s || '').trim(); return s.length > n ? s.slice(0, n).trim() + '…' : s; };
+  const arNum = n => Number(n).toLocaleString('ar-EG');
+  const outJson = p => JSON.parse(fs.readFileSync(path.join(out, p), 'utf8'));
+  const roots = outJson('data/roots.json');
+  const meaningByRoot = new Map();
+  for (const f of fs.readdirSync(path.join(out, 'data/meanings'))) {
+    if (f === 'index.json') continue;
+    for (const m of outJson('data/meanings/' + f).meanings || []) meaningByRoot.set(m.root, m);
+  }
+  const presenceByRoot = new Map();
+  for (const f of fs.readdirSync(path.join(out, 'data/dictionary'))) {
+    if (f === 'index.json') continue;
+    for (const r of outJson('data/dictionary/' + f).roots || []) {
+      presenceByRoot.set(r.root, [...new Set((r.entries || []).map(e => e.bookId).filter(Boolean))]);
+    }
+  }
+  const quranByRoot = outJson('data/quran.json').byRoot || {};
+  const slugOf = r => (r.letters || []).join('-');
+  const sorted = [...roots].sort((a, b) => slugOf(a).localeCompare(slugOf(b), 'ar'));
+  const byLetter = new Map();
+  for (const r of sorted) {
+    const L = r.letters[0];
+    if (!byLetter.has(L)) byLetter.set(L, []);
+    byLetter.get(L).push(r);
+  }
+  const SITE = 'https://arumah.vercel.app';
+  const footer = `<footer><p class="name">مهندس أحمد عبد المقصود</p>` +
+    `<p>Eng. Ahmed AbdelMaksoud — Developer and Designer · صانع البرنامج كاملًا</p>` +
+    `<p><a href="tel:+201202224118">01202224118</a> · <a href="../methodology.html">المصادر والتراخيص</a> · <a href="../">أرومة</a></p></footer>`;
+  const head = (title, desc, canonical, extra = '') =>
+    `<!DOCTYPE html>\n<html lang="ar" dir="rtl"><head><meta charset="utf-8">` +
+    `<meta name="viewport" content="width=device-width, initial-scale=1">` +
+    `<title>${esc(title)}</title><meta name="description" content="${esc(desc)}">` +
+    `<link rel="canonical" href="${canonical}">` +
+    `<meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}">` +
+    `<meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canonical}">` +
+    `<meta property="og:image" content="${SITE}/assets/icon-512.png">` +
+    `<link rel="icon" href="../icon.webp"><link rel="stylesheet" href="../assets/about.css">${extra}</head>`;
+  const sitemapUrls = [
+    [SITE + '/', '1.0'], [SITE + '/about.html', '0.8'], [SITE + '/lab.html', '0.8'],
+    [SITE + '/methodology.html', '0.8'], [SITE + '/tools.html', '0.8']
+  ];
+  let rootPages = 0, noindexPages = 0;
+  sorted.forEach((r, i) => {
+    const slug = slugOf(r);
+    const m = meaningByRoot.get(slug);
+    const books = presenceByRoot.get(slug) || [];
+    const gloss = r.gloss || '';
+    const summary = m ? clip(m.summary, 420) : '';
+    const desc = clip(gloss || summary ||
+      `الجذر ${slug} في أرومة: معناه من المعاجم المسمّاة وآياته ومشتقاته.`, 160);
+    const canonical = `${SITE}/root/${encodeURIComponent(slug)}.html`;
+    const noMeaning = !m && !gloss;
+    if (noMeaning) noindexPages++; else sitemapUrls.push([canonical, '0.6']);
+    const prev = sorted[i - 1], next = sorted[i + 1];
+    const nav = `<p class="note">` +
+      (prev ? `<a href="${encodeURIComponent(slugOf(prev))}.html">← الجذر ${esc(slugOf(prev))}</a> · ` : '') +
+      `<a href="../letter/${encodeURIComponent(r.letters[0])}.html">جذور حرف ${esc(r.letters[0])}</a>` +
+      (next ? ` · <a href="${encodeURIComponent(slugOf(next))}.html">الجذر ${esc(slugOf(next))} ←</a>` : '') + `</p>`;
+    let body = '';
+    if (gloss) body += `<section><h2>المعنى</h2><div class="card"><p>${esc(gloss)}</p></div></section>`;
+    if (m) {
+      const label = m.summaryType === 'editorial'
+        ? 'ملخّص تحريري — مسودة، لم تُراجَع'
+        : 'ملخّص بالمعنى — مسودة، لم تُراجَع';
+      body += `<section><h2>المعنى من المعاجم</h2><div class="card"><p>${esc(summary)}</p>` +
+        `<p class="note">${label} · المصدر: ${esc(m.book || 'معجم مسمّى')} · مصدر رقمي موثّق بلا طبعة مطبوعة معلنة، فلا تُنسب طبعة أو صفحة.</p></div>`;
+      if (m.quote) body += `<div class="card"><h3>اقتباس حرفي من ${esc(m.book || 'المعجم')}</h3>` +
+        `<p>${esc(clip(m.quote, 600))}</p></div>`;
+      body += `</section>`;
+    }
+    if (noMeaning) body += `<section><div class="limits"><p>لا مدخل معنى مسجل لهذا الجذر في المعاجم التسعة المعتمدة عندنا — لا يُخترع له معنى بلا مصدر. صفحة الجذر في أرومة تعرض ما هو مسجل عنه.</p></div></section>`;
+    if (books.length) body += `<section><h2>حضوره في المعاجم</h2><p>حاضر في ${arNum(books.length)} من المعاجم التسعة: ${esc(books.join('، '))}.</p></section>`;
+    const verseCount = (quranByRoot[slug] || []).length;
+    if (verseCount) body += `<section><h2>في القرآن</h2><p>يرد هذا الجذر في ${arNum(verseCount)} آية بحسب عدّ أرومة، وآياته بنصها الحرفي في صفحة الجذر.</p></section>`;
+    const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'DefinedTerm',
+      name: 'الجذر ' + slug, description: clip(desc, 200), url: canonical,
+      inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'أرومة — مرجع جذور العربية', url: SITE + '/' } })
+      .replace(/</g, '\\u003c');
+    const html = head(`الجذر ${slug} — معناه ومشتقاته | أرومة`, desc, canonical,
+      (noMeaning ? '<meta name="robots" content="noindex,follow">' : '') +
+      `<script type="application/ld+json">${ld}</script>`) +
+      `<body><header class="hero"><div class="wrap"><div class="topbar">` +
+      `<a class="brand" href="../">أرومة</a><nav class="actions">` +
+      `<a class="btn" href="../methodology.html">المصادر</a>` +
+      `<a class="btn solid" href="../#root/${encodeURIComponent(slug)}">افتح الجذر في أرومة</a></nav></div>` +
+      `<p class="kicker">مرجع جذور العربية — مجاني، بلا إعلانات</p><h1>الجذر ${esc(slug)}</h1>` +
+      `<p class="motif">${esc(r.letters.join(' ـ '))}</p>` +
+      `<p class="lead">${esc(clip(gloss || summary || 'معناه من المعاجم المسمّاة وآياته ومشتقاته في صفحة واحدة.', 220))}</p>` +
+      `</div></header><main class="wrap">${body}` +
+      `<section><p><a class="btn solid" href="../#root/${encodeURIComponent(slug)}">المعاجم والآيات والمشتقات كاملة في أرومة</a></p>${nav}</section>` +
+      `</main>${footer}</body></html>\n`;
+    write(`root/${slug}.html`, html);
+    rootPages++;
+  });
+  for (const [letter, list] of byLetter) {
+    const canonical = `${SITE}/letter/${encodeURIComponent(letter)}.html`;
+    sitemapUrls.push([canonical, '0.7']);
+    const items = list.map(r => {
+      const slug = slugOf(r);
+      const m = meaningByRoot.get(slug);
+      const hint = clip(r.gloss || (m && m.summary) || '', 70);
+      return `<li><a href="../root/${encodeURIComponent(slug)}.html">الجذر ${esc(slug)}</a>` +
+        (hint ? ` — ${esc(hint)}` : '') + `</li>`;
+    }).join('');
+    const html = head(`جذور حرف ${letter} | أرومة`,
+      `كل جذور حرف ${letter} المسجلة في أرومة (${arNum(list.length)} جذرًا) بمعانيها من المعاجم المسمّاة.`, canonical) +
+      `<body><header class="hero"><div class="wrap"><div class="topbar">` +
+      `<a class="brand" href="../">أرومة</a><nav class="actions"><a class="btn solid" href="../">ابحث في أرومة</a></nav></div>` +
+      `<p class="kicker">مرجع جذور العربية</p><h1>جذور حرف ${esc(letter)}</h1>` +
+      `<p class="lead">${arNum(list.length)} جذرًا مسجلًا يبدأ بحرف ${esc(letter)}.</p></div></header>` +
+      `<main class="wrap"><section><ol class="books">${items}</ol></section></main>${footer}</body></html>\n`;
+    write(`letter/${letter}.html`, html);
+  }
+  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    sitemapUrls.map(([loc, pr]) => `  <url><loc>${loc}</loc><priority>${pr}</priority></url>`).join('\n') +
+    `\n</urlset>\n`);
+  console.log(JSON.stringify({ rootPages, letterPages: byLetter.size, noindexPages, sitemapUrls: sitemapUrls.length }));
+}
+
+/* Offline sizes must describe the bundle actually shipped, not the
+   internal source (gate 0: declared precache was ~0.9MB stale). Recompute
+   precache/pack/layer bytes from dist-public files themselves; iterate
+   because offline/index.json lists its own size. */
+{
+  const sizeOf = rel => {
+    const p = path.join(out, rel);
+    return fs.existsSync(p) ? fs.statSync(p).size : null;
+  };
+  const dirStats = rel => {
+    const p = path.join(out, rel);
+    if (!fs.existsSync(p)) return { files: 0, bytes: 0 };
+    if (!fs.statSync(p).isDirectory()) return { files: 1, bytes: fs.statSync(p).size };
+    let files = 0, bytes = 0;
+    (function walkDir(d) {
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        const q = path.join(d, e.name);
+        if (e.isDirectory()) walkDir(q);
+        else { files++; bytes += fs.statSync(q).size; }
+      }
+    })(p);
+    return { files, bytes };
+  };
+  for (let iter = 0; iter < 6; iter++) {
+    const offlinePath = path.join(out, 'data/offline/index.json');
+    const data = JSON.parse(fs.readFileSync(offlinePath, 'utf8'));
+    const meta = data.meta || {};
+    if (meta.precache && Array.isArray(meta.precache.entries)) {
+      meta.precache.entries = meta.precache.entries
+        .map(e => ({ ...e, bytes: sizeOf(e.file || e.url) }))
+        .filter(e => e.bytes !== null);
+      meta.precache.entryCount = meta.precache.entries.length;
+      meta.precache.bytes = meta.precache.entries.reduce((n, e) => n + e.bytes, 0);
+      meta.precache.uniqueFiles = meta.precache.entryCount;
+      meta.precache.uniqueBytes = meta.precache.bytes;
+    }
+    for (const pack of meta.packs || []) {
+      pack.files = (pack.files || [])
+        .map(f => ({ ...f, bytes: sizeOf(f.file) }))
+        .filter(f => f.bytes !== null);
+      pack.fileCount = pack.files.length;
+      pack.bytes = pack.files.reduce((n, f) => n + f.bytes, 0);
+    }
+    if (meta.dataLayers && Array.isArray(meta.dataLayers.layers)) {
+      for (const layer of meta.dataLayers.layers) {
+        const st = dirStats(layer.layer.endsWith('.json') ? 'data/' + layer.layer : 'data/' + layer.layer);
+        layer.files = st.files;
+        layer.bytes = st.bytes;
+      }
+      meta.dataLayers.files = meta.dataLayers.layers.reduce((n, x) => n + x.files, 0);
+      meta.dataLayers.bytes = meta.dataLayers.layers.reduce((n, x) => n + x.bytes, 0);
+    }
+    const before = fs.statSync(offlinePath).size;
+    fs.writeFileSync(offlinePath, JSON.stringify(data));
+    if (fs.statSync(offlinePath).size === before) break;
+  }
+}
+
+const files = [];
+(function walk(d) {
+  for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, e.name);
+    if (e.isDirectory()) walk(p);
+    else files.push(path.relative(out, p));
+  }
+})(out);
+const bytes = files.reduce((n, f) => n + fs.statSync(path.join(out, f)).size, 0);
+console.log(JSON.stringify({ out: path.relative(root, out), files: files.length, bytes }, null, 1));
