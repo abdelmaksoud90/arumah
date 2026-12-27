@@ -18,18 +18,18 @@
     <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <title>أرومة — قاموس جذور الكلمات العربية</title>
-    <meta name="description" content="أرومة — قاموس ومستكشف جذور الكلمات العربية: ٩٬٣٠٢ جذر بمعانيها الموثقة ومشتقاتها وصيغها في القرآن الكريم وآياتها، مع محلل صرفي وبحث بالكلمة والجملة. مجاني وبدون إعلانات، ويعمل دون اتصال." />
+    <meta name="description" content="أرومة — قاموس ومستكشف جذور الكلمات العربية: ابحث بكلمة أو جذر أو جملة لتصل إلى اقتباس معجمي حرفي حيث وُجد، وملخّص موسوم «مسودة — لم تُراجَع»، ومشتقات وآيات. مجاني وبدون إعلانات، ويعمل دون اتصال." />
     <link rel="canonical" href="https://arumah.vercel.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="أرومة" />
     <meta property="og:title" content="أرومة — قاموس جذور الكلمات العربية" />
-    <meta property="og:description" content="أرومة — قاموس ومستكشف جذور الكلمات العربية: ٩٬٣٠٢ جذر بمعانيها الموثقة ومشتقاتها وصيغها في القرآن الكريم وآياتها، مع محلل صرفي وبحث بالكلمة والجملة. مجاني وبدون إعلانات، ويعمل دون اتصال." />
+    <meta property="og:description" content="أرومة — قاموس ومستكشف جذور الكلمات العربية: ابحث بكلمة أو جذر أو جملة لتصل إلى اقتباس معجمي حرفي حيث وُجد، وملخّص موسوم «مسودة — لم تُراجَع»، ومشتقات وآيات. مجاني وبدون إعلانات، ويعمل دون اتصال." />
     <meta property="og:url" content="https://arumah.vercel.app/" />
     <meta property="og:image" content="https://arumah.vercel.app/assets/icon-512.png" />
     <meta property="og:locale" content="ar_EG" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="أرومة — قاموس جذور الكلمات العربية" />
-    <meta name="twitter:description" content="أرومة — قاموس ومستكشف جذور الكلمات العربية: ٩٬٣٠٢ جذر بمعانيها الموثقة ومشتقاتها وصيغها في القرآن الكريم وآياتها، مع محلل صرفي وبحث بالكلمة والجملة. مجاني وبدون إعلانات، ويعمل دون اتصال." />
+    <meta name="twitter:description" content="أرومة — قاموس ومستكشف جذور الكلمات العربية: ابحث بكلمة أو جذر أو جملة لتصل إلى اقتباس معجمي حرفي حيث وُجد، وملخّص موسوم «مسودة — لم تُراجَع»، ومشتقات وآيات. مجاني وبدون إعلانات، ويعمل دون اتصال." />
     <meta name="twitter:image" content="https://arumah.vercel.app/assets/icon-512.png" />
     <!-- Autonomous §5: لا خطوط خارجية. مكدّس خطوط عربية محلية قوي؛
          استضافة ذاتية بملفات خط ثنائية غير متاحة عبر مسار النشر النصي الحالي (معلن في docs). -->
@@ -2514,7 +2514,7 @@
       .task-card{border-radius:var(--radius-xl);padding:var(--space-6);min-height:92px}
       .chips{gap:var(--space-2)}
       .chip{min-height:44px;padding:var(--space-2) var(--space-7);border-radius:var(--radius-pill);font-size:var(--text-md)}
-      footer,.site-footer{text-align:center;line-height:var(--leading-loose)}
+      footer{text-align:center;line-height:var(--leading-loose)}
       @media(max-width:400px){.nav-grid{grid-template-columns:1fr 1fr;gap:6px;padding-inline:var(--space-2)}.browse-btn{font-size:var(--text-base);padding:var(--space-2) var(--space-3)}}
 
       /* شاشة الترحيب + اعتماد الصانع 2026-12-15 */
@@ -2952,6 +2952,23 @@
       .section-nav::-webkit-scrollbar, .dict-tabs::-webkit-scrollbar { display: none; }
 
       @media print { body{padding-bottom:0;background:#fff} .lang-toggle, .close-gaps-audio, .back-to-top { display: none !important; } }
+
+      body.has-results .hero{padding-top:26px}
+      body.has-results .hero .mark{display:none}
+      body.has-results .hero h1{font-size:clamp(42px,8vw,60px)}
+      body.has-results .hero .root-examples,body.has-results .hero .index-intro,body.has-results .hero .index-grid{display:none}
+      .result-meaning{display:block;margin-top:10px;font-size:var(--text-base);color:var(--text);line-height:var(--leading-relaxed);text-align:start}
+      .result-meaning .meaning-label{color:var(--editorial);font-weight:var(--weight-bold)}
+      .root-summary{margin-top:18px;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-inline-start:3px solid var(--gold);border-radius:var(--radius-sm)}
+      .root-summary-meaning{margin:0;font-size:var(--text-xl);line-height:var(--leading-loose);color:var(--text-strong)}
+      .root-summary-actions{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:14px}
+      .root-summary-actions button,.sentence-word-open{min-height:44px;padding:0 16px;border-radius:var(--radius-pill);font:inherit;font-weight:var(--weight-bold);cursor:pointer;border:1px solid var(--line-strong);background:var(--brown-soft);color:var(--text-strong)}
+      .sentence-breakdown{display:flex;flex-direction:column;gap:var(--space-3)}
+      .hero .sentence-breakdown .section-title{color:var(--ink-text)}
+      .sentence-word-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 16px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:var(--radius-sm);text-align:start}
+      .sentence-word{font-family:var(--font-display);font-size:var(--text-xl);color:var(--text-strong)}
+      .sentence-word-open{margin-inline-start:auto}
+      .root-view [id$="Section"]{scroll-margin-top:72px}
       /* ── جوال ── */
       @media (max-width: 700px) {
         .hero { padding-top: 72px; }
@@ -2977,14 +2994,14 @@
         <div class="mark" aria-hidden="true"><span></span><span></span><span></span></div>
         <h2 class="welcome-title" id="welcomeTitle">أرومة</h2>
         <p class="welcome-tagline">قاموس جذور الكلمات العربية</p>
-        <p class="welcome-intro" id="welcomeIntro">أهلًا بك في «أرومة» — ابحث عن جذر أو كلمة لتصل إلى معناه الموثّق من كبرى المعاجم العربية، ومشتقاته وآياته، في مكان واحد هادئ يعمل حتى دون اتصال.</p>
+        <p class="welcome-intro" id="welcomeIntro">أهلًا بك في «أرومة» — ابحث عن جذر أو كلمة لتصل إلى اقتباسه المعجمي الحرفي حيث وُجد وملخّصه الموسوم «مسودة — لم تُراجَع»، ومشتقاته وآياته، في مكان واحد هادئ يعمل حتى دون اتصال.</p>
         <ul class="welcome-stats" aria-label="أرقام المنصة">
           <li><span id="welcomeRootsCount">٩٬٣٠٢</span>&nbsp;جذرًا</li>
-          <li><span id="welcomeMeaningsCount">٩٬٢٨٠</span>&nbsp;مدخل معنى موثّق</li>
-          <li class="owner-only">٩٨٫٥٤٪ تغطية المحلّل</li>
+          <li><span id="welcomeMeaningsCount">٩٬٢٨٠</span>&nbsp;مدخل معنى باقتباس حرفي — ملخّصه مسودة</li>
+          <li class="owner-only">٩٨٫٦٩٪ تغطية المحلّل</li>
         </ul>
         <form class="welcome-search" id="welcomeSearchForm" role="search" aria-label="بحث سريع من شاشة الترحيب">
-          <input id="welcomeSearchInput" type="search" inputmode="search" autocomplete="off" placeholder="ابحث عن جذر أو كلمة... مثال: مكتبة" aria-label="ابحث عن جذر أو كلمة" />
+          <input id="welcomeSearchInput" type="search" inputmode="search" autocomplete="off" placeholder="ابحث عن جذر أو كلمة أو جملة..." aria-label="ابحث عن جذر أو كلمة أو جملة" />
           <button type="submit">بحث</button>
         </form>
         <div class="welcome-shortcuts" role="group" aria-label="اختصارات البدء">
@@ -3016,7 +3033,7 @@
             <span class="search-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.8-3.8"></path></svg>
             </span>
-            <input id="searchInput" type="search" inputmode="search" autocomplete="off" placeholder="ابحث عن جذر أو كلمة... مثال: مكتبة" aria-label="ابحث عن جذر أو كلمة" />
+            <input id="searchInput" type="search" inputmode="search" autocomplete="off" placeholder="ابحث عن جذر أو كلمة أو جملة... مثال: مكتبة" aria-label="ابحث عن جذر أو كلمة أو جملة" />
             <button type="submit">بحث</button>
           </form>
         </div>
@@ -3317,6 +3334,17 @@
           <span class="verify-badge is-pending" id="rootVerifyBadge">مراجعة أولية</span>
           <p class="verify-note" id="rootVerifyNote">البيانات دي لسه محتاجة مراجعة لغوية</p>
         </div>
+<!-- ملخص أول شاشة: معنى صادق وقفز فوري للأقسام. -->
+<div class="root-summary" id="rootSummary">
+  <p class="root-summary-meaning" id="rootSummaryMeaning">جارٍ تحميل معنى الجذر…</p>
+  <div class="root-summary-actions">
+    <button type="button" data-section-target="meaningsSection">المعاني</button>
+    <button type="button" data-section-target="lexiconsSection">المعاجم</button>
+    <button type="button" data-section-target="quranVersesSection">الآيات</button>
+    <button type="button" data-section-target="derivativesSection">المشتقات</button>
+    <button type="button" id="copyRootLinkBtn">انسخ رابط الجذر</button>
+  </div>
+</div>
         <!-- ملف الجذر (Phase 8 — Root Profile Engine): نظرة شاملة
              وتصنيف صرفي وتكرار واكتمال وأوزان وطبقات لم تُوثَّق
              بعد — من البيانات الموجودة فقط، بلا أي محتوى مخترع.
@@ -3445,7 +3473,7 @@
         <!-- المعاجم — بداية: اقتباسات حرفية من معاجم عربية (نقل آلي موثّق من المصادر، ليست مراجعة بشرية) -->
         <div id="lexiconsSection" hidden>
           <h3 class="section-title">المعاجم</h3>
-          <p class="section-sub">مداخل معجمية منظمة بالترتيب الحاكم — النقل الحرفي مميز عن الملخص، والطبعة والمجلد والصفحة «غير مسجل» حيث لا دليل</p>
+          <p class="section-sub">مداخل بالترتيب الحاكم — النقل الحرفي مميز عن الملخص، ومصدر رقمي موثّق بلا طبعة مطبوعة معلنة</p>
           <p class="lexicons-badge-wrap"><span class="meta-pill">موثّق من المصادر</span></p>
           <p class="verses-loading" id="lexiconsLoading" hidden>جارٍ تحميل المعاجم…</p>
           <div id="dictionarySummary" hidden></div>
@@ -3664,7 +3692,7 @@
         <div class="analyzer-actions">
           <button type="button" class="download-btn" id="analyzerRunBtn">حلّل</button>
         </div>
-        <p class="analyzer-note owner-only" id="analyzerNote">تغطية التحليل: 98.54% من صيغ القرآن المختلفة — الجذر أو الحرف</p>
+        <p class="analyzer-note owner-only" id="analyzerNote">تغطية التحليل: 98.69% من صيغ القرآن المختلفة — الجذر أو الحرف</p>
         <p class="analyzer-status" id="analyzerStatus" hidden aria-live="polite">جارٍ تحميل فهرس الكلمات…</p>
         <p class="analyzer-error" id="analyzerError" hidden aria-live="polite"></p>
         <div id="analyzerResults" hidden>
@@ -4155,7 +4183,7 @@
           </button>
         </div>
         <h2 class="view-title" id="academicExportTitle">التصدير الأكاديمي</h2>
-        <p class="view-sub">استشهادات وقائمة مراجع وحواشٍ عربية RTL بـUTF-8 للجذور والكلمات والكتب المعجمية والآيات وعناصر مساحة البحث…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>استشهادات وقائمة مراجع وحواشٍ عربية RTL بـUTF-8 للجذور والكلمات والكتب المعجمية والآيات وعناصر مساحة البحث — بصيغ PDF بطباعة المتصفح وDOCX وTXT وCSV وJSON وBibTeX وRIS وCSL-JSON واستشهاد عربي نصي. الحقول مسجلة فقط؛ الطبعة والمجلد والصفحة وسنة النشر غير المسجلة تظهر «غير مسجل» ولا تُخترع</p></details>
+        <p class="view-sub">استشهادات وقائمة مراجع وحواشٍ عربية RTL بـUTF-8 للجذور والكلمات والكتب المعجمية والآيات وعناصر مساحة البحث…</p><details class="method-note"><summary>المنهجية والحدود</summary><p>استشهادات وقائمة مراجع وحواشٍ عربية RTL بـUTF-8 للجذور والكلمات والكتب المعجمية والآيات وعناصر مساحة البحث — بصيغ PDF بطباعة المتصفح وDOCX وTXT وCSV وJSON وBibTeX وRIS وCSL-JSON واستشهاد عربي نصي. الحقول مسجلة فقط؛ المصدر الرقمي موثّق بلا طبعة مطبوعة معلنة (عدا Lane بطبعتها المثبتة)، فلا تُنسب طبعة أو صفحة بلا دليل</p></details>
         <p class="analyzer-status" id="academicExportStatus" hidden aria-live="polite">جارٍ تحميل سجل التصدير الأكاديمي…</p>
         <p class="analyzer-error" id="academicExportError" hidden aria-live="polite"></p>
         <div class="corpus-panel">
@@ -4979,7 +5007,7 @@
           <div class="op-card"><b id="opMeanings">٩٬٢٨٠</b><span>مدخل معنى موثّق</span></div>
           <div class="op-card"><b>٩٬٢٩٠</b><span>جذر موثّق المعنى</span></div>
           <div class="op-card"><b>١٢</b><span>باقٍ بلا معنى موثّق</span></div>
-          <div class="op-card"><b>٩٨٫٥٤٪</b><span>تغطية المحلّل</span></div>
+          <div class="op-card"><b>٩٨٫٦٩٪</b><span>تغطية المحلّل</span></div>
           <div class="op-card"><b>١٤٬٥٢٩/١٤٬٥٤٤</b><span>الذهب</span></div>
           <div class="op-card"><b>٨٩٫٤٨</b><span>جودة البيانات /١٠٠</span></div>
           <div class="op-card"><b>٤٧٫٥٢</b><span>الاكتمال /١٠٠</span></div>
@@ -5017,7 +5045,7 @@
         </div>
       </section>
       <footer class="app-footer">
-        <nav class="footer-links" aria-label="روابط التطبيق">
+<nav class="footer-links" aria-label="روابط التطبيق"><details><summary>روابط</summary><div class="footer-links">
           <button type="button" class="footer-link" id="aboutLink">عن المشروع</button>
           <a class="footer-link" href="about.html">تعريف بأرومة</a>
           <a class="footer-link" href="lab.html">المختبر</a>
@@ -5028,7 +5056,7 @@
           <a class="footer-link owner-only" href="data/api/openapi.json" target="_blank" rel="noopener">واجهة البيانات API</a>
           <button type="button" class="owner-lock" id="ownerLockBtn" aria-label="لوحة التحكم" title="لوحة التحكم"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg></button>
         <button type="button" class="footer-link" id="welcomeLink">شاشة الترحيب</button>
-        </nav>
+        </div></details></nav>
         <div class="owner-credit">
           <p class="owner-role">Designed &amp; Developed by</p>
           <p class="owner-name">مهندس أحمد عبد المقصود</p>
@@ -5732,7 +5760,9 @@
         function tierForMeaningsEntry(m) {
           if (!m) return 'basic';
           if (m.summaryType === 'editorial') return 'editorial';
-          if (m.quote && m.book && m.source) return 'documented';
+          /* النقل الحرفي + اسم الكتاب يكفيان للتوثيق؛ رابط المصدر
+             الرقمي داخلي ويُحذف من الحزمة العامة فلا يُشترط. */
+          if (m.quote && m.book) return 'documented';
           return 'editorial';
         }
         function rootTier(entry) {
@@ -5773,8 +5803,22 @@
               badge.className = 'tier-badge' + (tier === 'documented' ? ' is-documented' : ' is-muted');
               badge.removeAttribute('data-tier-pending');
               badge.hidden = false;
-            });
-          });
+      /* ملخّص المعنى على البطاقة بوسمه الصادق؛ لا مدخل = لا معنى مخترع. */
+      var card = badge.closest ? badge.closest('.result-card') : null;
+      var slot = card && card.querySelector('[data-meaning-pending]');
+      if (slot && entry && entry.summary && String(entry.summary).trim()) {
+        var summary = String(entry.summary).trim();
+        if (summary.length > 180) summary = summary.slice(0, 180).replace(/\s+\S*$/, '') + '…';
+        slot.innerHTML = '';
+        slot.appendChild(el('span', 'meaning-label',
+          (entry.summaryType === 'editorial' ? 'ملخّص تحريري — لم يُراجَع: ' : 'ملخّص بالمعنى — مسودة، لم تُراجَع: ')));
+        slot.appendChild(document.createTextNode(summary +
+          (entry.book ? ' (من ' + entry.book + ')' : '')));
+        slot.removeAttribute('data-meaning-pending');
+        slot.hidden = false;
+      }
+    });
+  });
         }
         /* بطاقة جذر واحدة — تُستخدم في نتائج البحث وقوائم التصفح.
            الجذر الأساسي يظهر بحروفه ونوعه ووسم «بيانات أساسية»،
@@ -5791,6 +5835,12 @@
           if (isBasicData(d)) {
             head.appendChild(el('span', 'result-gloss', (d.kind || '') + ' · بيانات أساسية'));
             card.appendChild(head);
+            if (withTier) {
+              var meaningSlot = el('span', 'result-meaning');
+              meaningSlot.setAttribute('data-meaning-pending', (d.letters || []).join('-'));
+              meaningSlot.hidden = true;
+              card.appendChild(meaningSlot);
+            }
           } else {
             head.appendChild(el('span', 'result-gloss', d.gloss));
             card.appendChild(head);
@@ -5814,23 +5864,107 @@
            [{entry, tag}] أو null إن لم ينطبق الشرط (لا بطاقة 100،
            أو R غائب، أو R هو جذر بطاقة الـ100 نفسها). */
         function searchReorder(direct, hundredEntry, rEntry, rRoot) {
-          if (!hundredEntry || !rRoot) return null;
+          if (!rRoot) return null;
           /* مقارنة بالصيغة المشرَّطة: data.root بلا شرطات («كتب»)
-             وR بشرطات («ك-ت-ب») — مقارنة النصين مباشرة تخطئ
-             دائمًا وتعيد الترتيب حتى لجذر واحد. */
-          if (hundredEntry.data.letters.join('-') === rRoot) return null;
+             وR بشرطات («ك-ت-ب») — مقارنة النصين مباشرة تخطئ دائمًا.
+             بلا بطاقة 100 أيضًا: «حب/شر/حق» مطابقات حروف ضعيفة
+             (30/80) كانت تحجب جذر الكلمة الحقيقي فتتصدر بطاقة
+             غلط بثقة — بطاقة R أولًا دائمًا متى عُرفت. */
+          if (hundredEntry && hundredEntry.data.letters.join('-') === rRoot) return null;
+          if (!rEntry && !hundredEntry) return null;
           var out = [];
           if (rEntry) out.push({ entry: rEntry, tag: 'جذر كلمتك' });
-          out.push({ entry: hundredEntry, tag: 'حروف الجذر مطابقة للرسم فقط — الكلمة نفسها من ' + rRoot });
+          if (hundredEntry) out.push({ entry: hundredEntry, tag: 'حروف الجذر مطابقة للرسم فقط — الكلمة نفسها من ' + rRoot });
           direct.forEach(function (item) {
             if (item.entry !== hundredEntry && item.entry !== rEntry) out.push({ entry: item.entry, tag: null });
           });
           return out;
         }
+        /* بحث الجملة من الصندوق الرئيسي: نفس محلّل «حلّل نص». */
+var sentenceBreakdownToken = 0;
+function renderSentenceBreakdown(query) {
+  var token = ++sentenceBreakdownToken;
+  var loading = el('p', 'results-note', 'جارٍ تفكيك الجملة…');
+  resultsEl.appendChild(loading);
+  Promise.all([loadWordIndex().catch(function () { return null; }),
+               loadAnalyzerLemmas().catch(function () { return null; })])
+    .then(function (loaded) {
+      if (token !== sentenceBreakdownToken || input.value !== query) return;
+      resultsEl.innerHTML = '';
+      if (!loaded[0]) {
+        resultsEl.appendChild(el('p', 'no-results-text',
+          'تعذّر تحميل فهرس الكلمات — تحقق من الاتصال.'));
+        return;
+      }
+      buildAnalyzerRootIndex();
+      var result = analyzeText(query.trim(), loaded[0], analyzerRootIndex, loaded[1]);
+      var wrap = el('div', 'sentence-breakdown');
+      wrap.appendChild(el('h3', 'section-title', 'جذور كلمات الجملة'));
+      wrap.appendChild(el('p', 'results-note',
+        'الحرف بلا جذر، وما لم يُعرف بقي مجهولًا بلا اختراع.'));
+      result.analyses.forEach(function (a) {
+        var row = el('div', 'sentence-word-row');
+        row.appendChild(el('span', 'sentence-word', a.orig));
+        if (a.kind === 'root' && a.recorded) {
+          row.appendChild(el('span', null,
+            'الجذر: ' + a.recorded + (a.weight ? ' · الوزن: ' + a.weight : '')));
+          var entry = hyphenatedToEntry && hyphenatedToEntry[a.recorded];
+          if (entry) {
+            var btn = el('button', 'sentence-word-open', 'افتح الجذر');
+            btn.type = 'button';
+            btn.addEventListener('click', (function (e) {
+              return function () { openRoot(e); };
+            })(entry));
+            row.appendChild(btn);
+          }
+        } else if (a.kind === 'particle') {
+          var pStem = a.segmentation && a.segmentation.stem;
+          var pSuf = a.segmentation && a.segmentation.suffixes;
+          row.appendChild(el('span', null, (pStem && pSuf && pSuf.length)
+            ? 'حرف «' + (pStem === 'علي' ? 'على' : pStem === 'الي' ? 'إلى' : pStem) +
+              '» + ضمير «' + pSuf.join('') + '» — لا جذر له'
+            : 'حرف — لا جذر له'));
+        } else {
+          row.appendChild(el('span', null, 'لا جذر مسجل لهذه الكلمة'));
+        }
+        wrap.appendChild(row);
+      });
+      var seenRoot = {};
+      result.roots.forEach(function (g) {
+        var key = g.recorded || g.root;
+        if (!key || seenRoot[key]) return;
+        seenRoot[key] = true;
+        var entry = hyphenatedToEntry && hyphenatedToEntry[key];
+        if (entry) wrap.appendChild(rootCard(entry, 3, true));
+      });
+      var versesBtn = el('button', 'analyzer-fallback-btn', 'ابحث عن الجملة في الآيات');
+      versesBtn.type = 'button';
+      versesBtn.addEventListener('click', function () {
+        sentenceInput.value = query.trim();
+        openSentence();
+        runSentenceSearch();
+      });
+      wrap.appendChild(versesBtn);
+      resultsEl.appendChild(wrap);
+      fillTierBadges();
+    })
+    .catch(function (err) {
+      if (token !== sentenceBreakdownToken) return;
+      resultsEl.innerHTML = '';
+      resultsEl.appendChild(el('p', 'no-results-text',
+        'تعذّر تفكيك الجملة — تحقق من الاتصال.'));
+    });
+}
         function renderResults(query) {
           resultsEl.innerHTML = '';
           var q = compact(query);
+          /* الترويسة تنكمش بعد البحث. */
+          document.body.classList.toggle('has-results', !!q);
           if (!q || !ROOTS) return;
+          /* جملة: تفكيك لجذور، عدا مطابقة جذر بعينه. */
+          if (!wordIsSingleWord(query) && !ROOTS.some(function (entry) {
+            return entry.rootCompact === q;
+          })) { renderSentenceBreakdown(query); return; }
           /* زر «صفحة الكلمة» (المرحلة 3): يظهر حين يكتب المستخدم
              كلمة واحدة (بلا مسافات) — سواء وُجدت نتائج أم لا — ويفتح
              صفحة الكلمة للكلمة المكتوبة كما هي. لا يظهر مع جملة
@@ -5898,14 +6032,10 @@
           if (!direct.length && !gloss.length) {
             var box = el('div', 'no-results');
             box.appendChild(el('p', 'no-results-title', 'مفيش نتائج'));
-            /* §73-ب (sync-scoped-failopen + text-restore): الكلمة
-               الواحدة تُبنى بلا شرائح وبالنص المصحَّح من أول
-               لحظة — صفر وميض — والشرائح تُضاف في
-               maybeWordRootFallback بس لما النوع مش حرف
-               (أو عند فشل الفهرس). الجمل كما هي بالشرائح
-               المتزامنة. */
             var single73 = wordIsSingleWord(query);
-            box.appendChild(el('p', 'no-results-text', single73
+            box.appendChild(el('p', 'no-results-text', analyzerIsLoanword(analyzerNormalize(query.trim()))
+              ? '«' + query.trim() + '» دخيل حديث — لا جذر عربي مسجل له.'
+              : single73
               ? 'لم نجد جذرًا يطابق «' + query.trim() + '».'
               : 'لم نجد جذرًا يطابق «' + query.trim() + '». ربما تقصد أحد هذه الجذور:'));
             if (!single73) {
@@ -5941,10 +6071,11 @@
              على البطاقة بس. */
           var MAX_RESULTS = 40;
           var display = direct.slice(0, MAX_RESULTS).map(function (item) { return { entry: item.entry, tag: null }; });
-          if (wordIsSingleWord(query)) {
+          var searchNote = null;
+          if (wordIsSingleWord(query) && direct.length) {
             var hundredItem = null;
             for (var hi = 0; hi < direct.length; hi++) { if (direct[hi].s === 100) { hundredItem = direct[hi]; break; } }
-            if (hundredItem) {
+            {
               if (!analyzerRootIndex) buildAnalyzerRootIndex();
               if (wordIndexData) {
                 try {
@@ -5955,8 +6086,15 @@
                   var rr3 = wordPageResolveWord(query.trim(), query.trim());
                   if (rr3.root) {
                     var rEntry = hyphenatedToEntry ? hyphenatedToEntry[rr3.root] : null;
-                    var reordered = searchReorder(direct.slice(0, MAX_RESULTS), hundredItem.entry, rEntry, rr3.root);
+                    var reordered = searchReorder(direct.slice(0, MAX_RESULTS),
+                      hundredItem ? hundredItem.entry : null, rEntry, rr3.root);
                     if (reordered) display = reordered.slice(0, MAX_RESULTS);
+                  } else if (rr3.kind === 'particle') {
+                    searchNote='«' + query.trim() + '» حرف — لا جذر له. البطاقات التالية مطابقة حروف فقط.';
+                  }else if(rr3.via==='loanword'){
+                    searchNote='دخيل حديث — لا جذر مسجل له. التالي مطابقة حروف.';
+                  } else if (!hundredItem) {
+                    searchNote='لا جذر مسجل لهذه الكلمة — البطاقات التالية مطابقة حروف فقط، ليست جذرًا مؤكدًا.';
                   }
                 } catch (e) { /* بلا إعادة ترتيب عند أي خطأ */ }
               } else {
@@ -5975,6 +6113,7 @@
               }
             }
           }
+          if (searchNote) resultsEl.appendChild(el('p', 'results-note', searchNote));
           display.forEach(function (it) {
             var card = rootCard(it.entry, 3, true);
             if (it.tag) card.appendChild(el('span', 'result-tag', it.tag));
@@ -6142,7 +6281,7 @@
           var kids = noResultsBox.children || [];
           for (var i = 0; i < kids.length; i++) {
             if (kids[i].className === 'suggestions') return;
-            if (kids[i].className === 'no-results-text') {
+            if (kids[i].className === 'no-results-text' && !analyzerIsLoanword(analyzerNormalize(query.trim()))) {
               kids[i].textContent = 'لم نجد جذرًا يطابق «' + query.trim() + '». ربما تقصد أحد هذه الجذور:';
             }
           }
@@ -6195,6 +6334,7 @@
                  والاقتراحات من الصفحة تمامًا — النهاية بطاقة
                  الجذر وحدها. */
               if (noResultsBox.parentNode === resultsEl) resultsEl.removeChild(noResultsBox);
+              fillTierBadges();
             }).catch(function () {
               if (loading && loading.parentNode) loading.parentNode.removeChild(loading);
               if (token === searchWordRootToken && input.value === query) {
@@ -6213,7 +6353,22 @@
         function markCurrentNav(btn){document.querySelectorAll('[aria-current="page"]').forEach(function(b){b.removeAttribute('aria-current');});if(btn)btn.setAttribute('aria-current','page');}
         document.querySelectorAll('[data-task-target]').forEach(function(card){card.addEventListener('click',function(){var t=document.getElementById(card.getAttribute('data-task-target'));markCurrentNav(card);if(t)t.click();});});
         document.querySelectorAll('.browse-btn').forEach(function(b){b.addEventListener('click',function(){markCurrentNav(b);});});
-        document.querySelectorAll('[data-section-target]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-section-target]').forEach(function(x){x.removeAttribute('aria-current');});b.setAttribute('aria-current','true');var el2=document.getElementById(b.getAttribute('data-section-target'));if(el2&&!el2.hidden)el2.scrollIntoView({behavior:'smooth',block:'start'});else showToast('هذا القسم غير متاح لهذا الجذر بعد');});});
+        document.querySelectorAll('[data-section-target]').forEach(function(b){b.addEventListener('click',function(){
+          document.querySelectorAll('[data-section-target]').forEach(function(x){x.removeAttribute('aria-current');});
+          b.setAttribute('aria-current','true');
+          var targetId=b.getAttribute('data-section-target');
+          /* بدائل ظاهرة وانتظار الأقسام الكسولة. */
+          var FALLBACK={meaningsSection:'verifiedSensesSection',derivativesSection:'formsSection'};
+          var tries=0;
+          (function go(){
+            var el2=document.getElementById(targetId);
+            if(el2&&!el2.hidden){el2.scrollIntoView({behavior:'smooth',block:'start'});return;}
+            var fb=FALLBACK[targetId]&&document.getElementById(FALLBACK[targetId]);
+            if(fb&&!fb.hidden&&(targetId==='meaningsSection'||tries>=25)){fb.scrollIntoView({behavior:'smooth',block:'start'});return;}
+            if(++tries<25){setTimeout(go,200);return;}
+            showToast('هذا القسم غير متاح لهذا الجذر بعد');
+          })();
+        });});
         function buildDictTabs(listEl){
           if(!listEl||listEl.childNodes.length<2)return;
           var old=listEl.parentNode.querySelector('.dict-tabs');if(old)old.remove();
@@ -6246,6 +6401,10 @@
           if (view !== wordView && !wordView.hidden && location.hash.indexOf('#word/') === 0) {
             try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* تجاهل */ }
           }
+          if (view !== rootView && !rootView.hidden && location.hash.indexOf('#root/') === 0) {
+            try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* تجاهل */ }
+          }
+          if (view !== rootView) document.title = 'أرومة — قاموس جذور الكلمات العربية';
           hero.hidden = view !== hero;
           rootView.hidden = view !== rootView;
           wordView.hidden = view !== wordView;
@@ -6506,11 +6665,18 @@
            التطبيق قبل الجلب إن كان للجذر قسم آيات أصلًا */
         var quranVerseRoots = null;
         function rootHasVerses(hyphenated) {
-          if (!quranVerseRoots) {
+          if(!quranVerseRoots||!Object.keys(quranVerseRoots).length){
             quranVerseRoots = {};
             (window.__ARWMA_QURAN_VERSE_ROOTS__ || '').split('|').forEach(function (r) {
               if (r) quranVerseRoots[r] = true;
             });
+            if (!Object.keys(quranVerseRoots).length && typeof ROOTS !== 'undefined' && ROOTS && ROOTS.length) {
+              ROOTS.forEach(function (it) {
+                if (it.data && it.data.quranCount) {
+                  quranVerseRoots[(it.data.letters || []).join('-')] = true;
+                }
+              });
+            }
           }
           return !!quranVerseRoots[hyphenated];
         }
@@ -7389,7 +7555,7 @@
           var method;
           if (entry.k === 'dictionary-attestation') {
             uncertainty = death
-              ? 'الطبعة والمجلد والصفحة غير مسجلة؛ المقتطف قد ينقل عن مصادر أقدم'
+              ? 'مصدر رقمي موثّق بلا طبعة مطبوعة معلنة؛ المقتطف قد ينقل عن مصادر أقدم'
               : 'المؤلف/الوفاة والطبعة غير مثبتة في سجل المصادر لهذا الكتاب';
             method = 'مقتطف data/lexicons كما هو + تأريخ سجل المصادر';
           } else if (entry.k === 'quran-attestation') {
@@ -7399,7 +7565,7 @@
             uncertainty = 'الموضع والسياق غير مربوطين بعد';
             method = 'عدّ المدوّنة المسجل كما هو';
           } else if (entry.k === 'documented-meaning') {
-            uncertainty = 'الطبعة والمجلد والصفحة غير مسجلة؛ الملخص بالمعنى لا لفظ المعجم';
+            uncertainty = 'مصدر رقمي موثّق بلا طبعة مطبوعة معلنة؛ الملخص بالمعنى لا لفظ المعجم';
             method = 'ملخص بالمعنى من اقتباس الكتاب المسمى في data/meanings';
           } else if (entry.k === 'editorial-meaning') {
             uncertainty = 'صياغة تحريرية لم تُراجَع كشاهد تاريخي مستقل';
@@ -7841,8 +8007,7 @@
           meta.push(book.authorDeath ? 'وفاة المؤلف: ' + book.authorDeath : 'غير مؤرخ في سجل المصادر');
           meta.push(book.printEdition ? 'الطبعة: ' + book.printEdition : 'الطبعة المطبوعة: لم يعلنها المصدر الرقمي');
           if (book.digitalSource) meta.push('المصدر الرقمي المثبت: Hawramani كتاب ' + book.digitalSource.hawramaniBook + ' عبر MohamedRashad/arabic-roots');
-          meta.push('المجلد: غير مسجل');
-          meta.push('الصفحة: غير مسجل');
+          meta.push(book.printEdition ? 'لا صفحة مثبتة لهذا المقتطف' : 'لا تُنسب طبعة أو صفحة بلا دليل');
           card.appendChild(el('p', 'dictionary-meta', meta.join(' · ')));
           if (entry.definition) {
             var def = el('p', 'dictionary-definition');
@@ -7895,7 +8060,7 @@
             (lemmaEntry.vocalizedForm || lemmaEntry.lemma) + ' — لمّة ' + lemmaEntry.root));
           card.appendChild(el('p', 'dictionary-meta',
             'الوزن: ' + (lemmaEntry.pattern || 'غير مسجل') +
-            ' · الطبعة: غير مسجل · المجلد: غير مسجل · الصفحة: غير مسجل'));
+            ' · مصدر رقمي موثّق بلا طبعة مطبوعة معلنة'));
           var p = el('p', 'dictionary-example');
           p.appendChild(el('span', 'dictionary-label', 'معنى لمّة مسجل: '));
           p.appendChild(document.createTextNode(lemmaEntry.meaning));
@@ -7927,10 +8092,22 @@
           lemmaList.innerHTML = '';
           xrefList.innerHTML = '';
           var c = record.completeness || {};
-          var present = (c.booksPresent || []).map(function (id) {
+          /* بلا ميتا اكتمال: حضور المعاجم من المداخل نفسها. */
+          var presentIds = c.booksPresent || [];
+          var missingIds = c.booksMissing || [];
+          if (!c.booksPresent) {
+            var seenBook = {};
+            (record.entries || []).forEach(function (entry) {
+              if (entry.bookId && !seenBook[entry.bookId]) { seenBook[entry.bookId] = true; presentIds.push(entry.bookId); }
+            });
+            (meta.books || []).forEach(function (b) {
+              if (!seenBook[b.id]) missingIds.push(b.id);
+            });
+          }
+          var present = presentIds.map(function (id) {
             return booksById[id] ? booksById[id].short : id;
           });
-          var missing = (c.booksMissing || []).map(function (id) {
+          var missing = missingIds.map(function (id) {
             return booksById[id] ? booksById[id].short : id;
           });
           var lines = [];
@@ -7939,10 +8116,10 @@
               ' من 9 معاجم (' + present.join('، ') + ').');
             if (missing.length) lines.push('بلا مدخل مسجل في بياناتنا الحالية من: ' + missing.join('، ') +
               ' — غياب المدخل هنا لا يعني غيابه من الكتاب نفسه.');
-            lines.push('تعريفات مستخرجة بقاعدة صريحة: ' + (c.definitionsExtracted || 0) +
-              ' · شواهد/أمثلة بعلامة صريحة: ' + (c.examples || 0) +
-              ' · إحالات نصية: ' + (c.textualCrossReferences || 0) +
-              ' · الطبعة والمجلد والصفحة: غير مسجل لأي مدخل.');
+            lines.push('تعريفات مستخرجة بقاعدة صريحة: ' + (c.definitionsExtracted != null ? c.definitionsExtracted : record.entries.filter(function (entry) { return !!entry.definition; }).length) +
+              ' · شواهد/أمثلة بعلامة صريحة: ' + (c.examples != null ? c.examples : record.entries.reduce(function (n, entry) { return n + (entry.examples || []).length; }, 0)) +
+              ' · إحالات نصية: ' + (c.textualCrossReferences != null ? c.textualCrossReferences : record.entries.reduce(function (n, entry) { return n + (entry.crossReferences || []).length; }, 0)) +
+              ' · المصدر الرقمي موثّق بلا طبعة مطبوعة معلنة لأي مدخل.');
           } else {
             lines.push(record.emptyNote || 'لا مدخل معجم مسجل لهذا الجذر في بيانات المعاجم الحالية.');
           }
@@ -7971,7 +8148,7 @@
               (DICTIONARY_RELATION_LABELS[xr.kind] || xr.kind) + ': ' + xr.targetText));
             if (xr.targetRoot) p.appendChild(dictionaryRootButton(xr.targetRoot));
             if (xr.note) p.appendChild(el('span', null, ' — ' + xr.note));
-            (xr.sources || []).forEach(function (src) {
+            (Array.isArray(xr.sources) ? xr.sources : []).forEach(function (src) {
               if (src && src.evidenceSnippet) {
                 p.appendChild(el('span', null, ' · الدليل: «' + src.evidenceSnippet + '»'));
               }
@@ -8294,7 +8471,7 @@
                 evidenceSourceLabel(meta, e.provenance[0]) + ' — مدخل «' +
                 (e.location.headword || record.root) + '»');
               var metaLine = 'الموضع المسجل: مقتطف رقم ' + e.location.excerptIndex +
-                ' · الطبعة: غير مسجل · المجلد: غير مسجل · الصفحة: غير مسجل' +
+                ' · مصدر رقمي موثّق بلا طبعة مطبوعة معلنة' +
                 (e.datingAuthorDeath ? ' · وفاة المؤلف: ' + e.datingAuthorDeath : ' · غير مؤرخ في سجل المصادر') +
                 (e.quoteRef.truncated ? ' · مقتطف مقصوص عند 400 حرف' : ' · مقتطف كما هو مسجل') +
                 ' · بصمة المقتطف: ' + e.quoteRef.textSha256.slice(0, 12) + '…';
@@ -8815,7 +8992,7 @@
                 ' — التفاصيل في قسم «صيغ مرتبطة وملاحظات نسبة».'));
             }
             sourcesList.appendChild(sourceCard('حدود النسبة',
-              'الطبعة والمجلد والصفحة غير مسجلة في بياناتنا الحالية — النسبة على مستوى الكتاب والمصدر، وتُستكمل في مراحل التوثيق.'));
+              'مصدر رقمي موثّق بلا طبعة مطبوعة معلنة — النسبة للكتاب ومصدره الرقمي، ولا طبعة أو صفحة بلا دليل. Lane وحدها مثبتة الطبعة.'));
           }
           render();
           function update(fn) {
@@ -8864,9 +9041,23 @@
             }
           };
         }
-        function openRoot(entry) {
+        function openRoot(entry, opts) {
           var d = entry.data;
           var isBasic = isBasicData(d);
+          /* رابط عميق لكل جذر (#root/ك-ت-ب) للرجوع والمشاركة. */
+          var rootHyphenated = (d.letters || []).join('-');
+          if (!(opts && opts.fromHash)) {
+            var rootHash = '#root/' + encodeURIComponent(rootHyphenated);
+            if (location.hash !== rootHash) {
+              try { history.pushState(null, '', rootHash); } catch (e) { /* تجاهل */ }
+            }
+          }
+          document.title = rootHyphenated + ' — أرومة، قاموس جذور الكلمات العربية';
+          /* ملخص أول شاشة — يُحدَّث مع حسم المعاني/المقتبس أدناه */
+          function setRootSummary(text) {
+            var slot = document.getElementById('rootSummaryMeaning');
+            if (slot && currentRootEntry && currentRootEntry.data === d) slot.textContent = text;
+          }
           /* المعنى المقتبس (المرحلة 2): يُحسم بعد جلب المعاجم —
              وإن عُرض يُخفى بانر «بيانات أساسية» حتى لو حُسمت
              المعاني أولًا. */
@@ -8896,6 +9087,9 @@
             meta.appendChild(el('span', 'meta-pill', 'ورد في القرآن ' + arabicCount(d.quranCount, COUNT_FORMS.time)));
             meta.appendChild(el('span', 'meta-pill', 'المصدر: المدوّنة القرآنية'));
           }
+          setRootSummary(isBasic
+            ? 'جارٍ تحميل المعنى…'
+            : (d.gloss || 'لا شرح مختصر مسجل — المعاني أدناه.'));
           /* البانر: للجذر الأساسي يُحسم بعد جلب المعاني — إن كان
              له مدخل في data/meanings يظهر بانر «موثّقة من
              المعاجم» بشكل مختلف، وإلا يظهر بانر «بيانات أساسية»
@@ -9006,6 +9200,7 @@
               if (!mdata || !mdata.meanings) {
                 mnSection.hidden = true;
                 profile.setMeaning('unknown');
+                if (!quotedShown) setRootSummary('تعذّر تحميل معنى هذا الجذر الآن.');
                 /* بانر «بيانات أساسية» يظهر فقط إن لم يُعرض معنى
                    مقتبس (المرحلة 2) — المقتبس يُخفي البانر ولو
                    حُسمت المعاني قبل المعاجم. */
@@ -9019,6 +9214,7 @@
               if (!found) {
                 mnSection.hidden = true;
                 profile.setMeaning(null);
+                if (!quotedShown) setRootSummary('لا مدخل معنى مسجل لهذا الجذر — لا معنى مخترعًا.');
                 if (quotedShown) { basicNoticeEl.hidden = true; documentedNoticeEl.hidden = true; } else { basicNoticeEl.hidden = false; documentedNoticeEl.hidden = true; }
                 setTierBadge('basic'); return;
               }
@@ -9031,6 +9227,12 @@
               document.getElementById('documentedNoticeText').textContent = 'لهذا الجذر معنى موثّق من المعاجم في قسم «المعاني» أدناه — نقل حرفي وملخّص ' + (found.summaryType === 'editorial' ? 'تحريري' : 'بالمعنى') + '.';
               renderMeaning(found, mnList);
               profile.setMeaning(found);
+              if (found.summary && String(found.summary).trim()) {
+                setRootSummary((found.summaryType === 'editorial'
+                  ? 'ملخّص تحريري — لم يُراجَع: ' : 'ملخّص بالمعنى — مسودة، لم تُراجَع: ') +
+                  String(found.summary).trim() +
+                  (found.book ? ' (من ' + found.book + ')' : ''));
+              }
             });
           }
           document.getElementById('formsSection').hidden = isBasic;
@@ -9393,7 +9595,11 @@
                     }
                   }
                   if (!hasEdited) quotedShown = renderQuotedMeaning(extractQuotedMeaning(found.excerpts));
-                  if (quotedShown) profile.setQuoted(document.getElementById('quotedMeaningBook').textContent);
+                  if (quotedShown) {
+                    profile.setQuoted(document.getElementById('quotedMeaningBook').textContent);
+                    setRootSummary('معنى مقتبس من ' + document.getElementById('quotedMeaningBook').textContent +
+                      ': ' + document.getElementById('quotedMeaningText').textContent);
+                  }
                 });
               }
             });
@@ -11093,7 +11299,7 @@
            تجريد: بما، فيما، مما، ممن، فما، فلولا، أفمن، أما، عما،
            إنما، أينما، حينما، بينما، عندما، قبلما. كلها غائبة عن
            الفهرس — فلا تُزاحم جذرًا مسجلًا. */
-        var ANALYZER_PARTICLE_COMPOUNDS = ['بما', 'فيما', 'مما', 'ممن', 'فما', 'فلولا', 'افمن',
+        var ANALYZER_PARTICLE_COMPOUNDS = ['بما', 'فيما', 'مما', 'ممن', 'فما', 'فلولا', 'افمن', 'لقد', 'فلقد', 'فقد',
           'اما', 'عما', 'انما', 'اينما', 'حينما', 'بينما', 'عندما', 'قبلما'];
         var ANALYZER_PRONOUN_SUFFIXES = ['هما', 'هم', 'هن', 'كما', 'كم', 'كن', 'نا', 'ني', 'ي', 'ك', 'ه', 'ها'];
         /* أسس حرفية تقبل لاحقة ضمير فعلًا (حروف جر وإنّ وأخواتها):
@@ -11103,6 +11309,11 @@
            باءً + ني. تُستعمل في ضابط الإنقاذ بالألفاظ فقط. */
         var ANALYZER_PRONOUN_TAKING_BASES = ['في', 'من', 'علي', 'الي', 'عن', 'ب', 'ل', 'ك',
           'ان', 'لعل', 'ليت', 'لكن'];
+        var ANALYZER_LOANWORDS='انترنت لابتوب فيديو تليفون كاميرا بلكونه جراج موتور ماوس كارتون مكرونه كافيه بوفيه فاتوره ترام مترو ليزر درون بوست ترند زوم اكونت كلاود نيون فيشه سينما فيسبوك منيو سيلفي لايك بنك صابون'.split(' ');
+        function analyzerIsLoanword(w){
+          var s = w.replace(/^(?:وال|فال|ال|و|ف)/, '');
+          return ANALYZER_LOANWORDS.indexOf(w) !== -1 || ANALYZER_LOANWORDS.indexOf(s) !== -1;
+        }
         function analyzerIsParticle(word) {
           var w = word;
           if (w.charAt(0) === 'و') w = w.slice(1);
@@ -11172,9 +11383,9 @@
            شدة؛ الاسم بلا شدة هو المعروض، والشدة يُعرفها
            المطابِق الصارم من حروف الكلمة نفسها. */
         var ANALYZER_WEIGHTS = [
-          'استفعال', 'استفعل', 'مستفعل', 'فاعلون', 'فاعلين', 'مفعولة', 'مفاعيل', 'مفاعلة',
+          'استفعال', 'استفعل', 'مستفعل', 'متفاعل', 'فاعلون', 'فاعلين', 'مفعولة', 'مفاعيل', 'مفاعلة',
           'افتعال', 'انفعال', 'أفعلاء', 'يستفعل', 'يتفاعل', 'يتفعّل', 'يفاعل', 'تفاعل',
-          'انفعل', 'افتعل', 'فاعلة', 'مفعول', 'فعالة', 'مفعال', 'مفعلة', 'أفعال', 'فعلان',
+          'انفعل', 'افتعل', 'فاعلة', 'مفعول', 'فعالة', 'مفعال', 'مفعلة', 'متفعل', 'مفتعل', 'أفعال', 'فعلان',
           'فواعل', 'فعائل', 'أفاعل', 'مفاعل', 'تفعيل', 'يفتعل', 'ينفعل', 'تفعلل',
           'فاعل', 'يفعل (مضارع)', 'أفعل', 'فعيل', 'فعال', 'فعول',
           'مفعل', 'تفعل', 'فعلة', 'فعلل', 'فعل'
@@ -11626,6 +11837,7 @@
           for (var ci = 0; ci < combos.length; ci++) {
             for (var wi = 0; wi < ANALYZER_WEIGHTS.length; wi++) {
               var weightName = ANALYZER_WEIGHTS[wi];
+              if (weightName === 'مفتعل' && combos[ci].suffixes.length) continue;
               /* للمطابقة يُجرَّد الاسم من الوصف بين قوسين
                  («يفعل (مضارع)» → «يفعل»)، أما الاسم الكامل
                  فيبقى كما هو للنوع والعرض — فبدون هذا التجريد
@@ -11683,7 +11895,7 @@
           'فاعلة', 'فاعلون', 'فاعلين', 'مفعول', 'مفعولة', 'مفعّل', 'فعيل', 'فعال',
           'فعالة', 'فعّال', 'فعول', 'مفعال', 'مفعل', 'مفعلة', 'أفعال', 'فعلان',
           'فواعل', 'فعائل', 'مفاعيل', 'أفاعل', 'مفاعل', 'مفاعلة',
-          'استفعال', 'افتعال', 'تفعيل', 'انفعال', 'أفعلاء', 'تفعل', 'فعلة',
+          'استفعال', 'افتعال', 'تفعيل', 'انفعال', 'أفعلاء', 'تفعل', 'فعلة', 'متفاعل', 'متفعّل', 'مفتعل', 'منفعل',
           'يستفعل', 'يفتعل', 'يتفعّل', 'يتفاعل', 'ينفعل', 'فعلل', 'تفعلل'
         ];
         var ANALYZER_VOWELS = ['ا', 'و', 'ي'];
@@ -11940,7 +12152,7 @@
         var ANALYZER_NOUN_WEIGHTS = ['فاعل', 'فاعلة', 'فاعلون', 'فاعلين', 'مفعول', 'مفعولة', 'مفعّل',
           'فعيل', 'فعال', 'فعالة', 'فعّال', 'فعول', 'مفعال', 'مفعل', 'مفعلة', 'أفعال', 'فعلان',
           'فواعل', 'فعائل', 'مفاعيل', 'أفاعل', 'مفاعل', 'مفاعلة', 'استفعال', 'افتعال', 'تفعيل',
-          'انفعال', 'أفعلاء', 'مستفعل', 'فعلة'];
+          'انفعال', 'أفعلاء', 'مستفعل', 'فعلة', 'متفاعل', 'متفعّل', 'مفتعل', 'منفعل'];
         function analyzerWeightToTypes(weight) {
           if (!weight) return [];
           if (weight === 'فعل' || weight === 'أفعل' || weight === 'فعلل') return ['فعل', 'اسم'];
@@ -12065,6 +12277,61 @@
             stripPath, false, null, lemmaMap, null, rootIndex);
           a.maybeParticle = true;
           return a;
+        }
+        /* لفظ معجمي مسجل قبل التجريد: الكلمة نفسها أو بعد سابقة/لاحقة
+           واحدة في خريطة الألفاظ بجذر واحد لا لبس فيه — فيتقدم على
+           تجريد يسرق حروف الجذر («سلام» س+ل+ام ← أ-م-م). الأطول
+           (الأقل تجريدًا) أولًا؛ مفتاح متعدد الجذور يوقف البحث. */
+        function analyzerLemmaLight(norm, lemmaMap, bareWord, bareDoubled) {
+          if (!lemmaMap || !lemmaMap.keys || (bareDoubled && bareDoubled.length)) return null;
+          var cand = {}; cand[norm] = ['', ''];
+          var PRES = ['وال', 'بال', 'كال', 'فال', 'لل', 'ال', 'و', 'ف', 'ب', 'ل', 'ك', 'س'];
+          for (var round = 0; round < 2; round++) {
+            Object.keys(cand).forEach(function (k) {
+              PRES.forEach(function (p) {
+                if (k.indexOf(p) === 0 && k.length > p.length + 2 && !cand[k.slice(p.length)])
+                  cand[k.slice(p.length)] = [cand[k][0] + p, cand[k][1]];
+              });
+            });
+          }
+          Object.keys(cand).forEach(function (k) {
+            var v = cand[k];
+            ['ات', 'ون', 'ين', 'ان', 'ها', 'هم', 'هن', 'كم', 'كن', 'نا', 'ني', 'وا', 'تم', 'تن', 'ي', 'ك', 'ه', 'ا'].forEach(function (suf) {
+              if (k.length > suf.length + 2 && k.slice(-suf.length) === suf && !cand[k.slice(0, -suf.length)])
+                cand[k.slice(0, -suf.length)] = [v[0], suf + v[1]];
+            });
+          });
+          /* بلا سابقة أولًا («فاعلون» فاعل لا اعلون)، ثم الأطول. */
+          var keys = Object.keys(cand).sort(function (a, b) {
+            return (cand[a][0] ? 1 : 0) - (cand[b][0] ? 1 : 0) ||
+              cand[a][0].length - cand[b][0].length || b.length - a.length;
+          });
+          for (var i = 0; i < keys.length; i++) {
+            var recs = lemmaMap.keys[keys[i]];
+            if (!recs) continue;
+            var roots = [];
+            recs.forEach(function (r) { if (roots.indexOf(r[2]) === -1) roots.push(r[2]); });
+            if (roots.length !== 1) return null;
+            var suf = cand[keys[i]][1];
+            /* «تبيعون» فعل لا اسم «تبيع» ت-ب-ع. */
+            if ((suf === 'ون' || suf === 'ين') && 'تينأ'.indexOf(keys[i].charAt(0)) !== -1 &&
+                !recs.some(function (r) { return String(r[0]).indexOf('فعل') !== -1; })) continue;
+            /* جذع قصير مع لاحقة/سابقتين: «أذلك» لا اذل+ك،
+               «سلاسل» لا اسل، «ببابل» لا ابل — التجريد/القاعدة أولى. */
+            if ((suf || cand[keys[i]][0].length >= 2) && keys[i].length < 4 &&
+                !(['وا', 'ون', 'ين', 'نا', 'تم', 'تن'].indexOf(suf) !== -1 &&
+                  'تينأ'.indexOf(keys[i].charAt(0)) === -1 &&
+                  recs.some(function (r) { return String(r[0]).indexOf('فعل') !== -1; }))) continue;
+            /* همزة الرسم تحسم المتجانسات: «الأنهار» لا انهار ه-و-ر،
+               «آثار» لا أثار ث-و-ر، «أيمان» (قسم) لا إيمان أ-م-ن. */
+            var bareStem = bareWord ? bareWord.slice(cand[keys[i]][0].length) : '';
+            if (bareStem.indexOf('آ') === 0 && keys[i].charAt(0) === 'ا') continue;
+            if (bareStem.indexOf('أي') === 0 && keys[i].indexOf('اي') === 0) continue;
+            if (bareStem.indexOf('أ') === 0 && recs.some(function (r) {
+              return ['انفعل', 'افتعل', 'استفعل'].indexOf(r[1]) !== -1; })) continue;
+            return { root: roots[0], key: keys[i], pre: cand[keys[i]][0], suf: suf };
+          }
+          return null;
         }
         /* ——— تحليل كلمة واحدة كاملًا ——— */
         /* تعيد تحليلًا واحدًا:
@@ -12527,6 +12794,11 @@
           function emptySeg() {
             return { prefixes: [], stem: bareWord, suffixes: [] };
           }
+          if (analyzerIsLoanword(norm)) {
+            return { orig: orig, norm: norm, kind: 'unknown', root: null, recorded: null,
+              weight: null, types: ['دخيل'], certain: false, via: 'loanword',
+              segmentation: emptySeg(), forwardWeight: null };
+          }
           /* (٠) ضمير منفصل — بلا جذر ولا حرف؛ إلا أن يُنقَذ بالألفاظ
              (وهَنَ/وَهْنٍ: و + هن، واللفظ «وهن» كلمة حقيقية بجذر و-ه-ن) */
           if (analyzerIsPronoun(norm)) {
@@ -12590,6 +12862,13 @@
             found = directRoot;
             via = 'index';
           } else {
+            var lemLight = analyzerLemmaLight(norm, lemmaMap, bareWord, bareDoubled);
+            if (lemLight) {
+              return analyzerFinishWord(orig, norm, bareWord, bareDoubled, lemLight.root, lemLight.root, 'lemma',
+                { preLen: lemLight.pre.length, sufLen: lemLight.suf.length,
+                  prefixes: lemLight.pre ? [lemLight.pre] : [], suffixes: lemLight.suf ? [lemLight.suf] : [],
+                  remainder: lemLight.key }, false, null, lemmaMap, null, rootIndex);
+            }
             var stripped = analyzerStripLookup(norm, wordIndex);
             /* (٢أ) قاعدة «اة» على الجذع — تحكم الكلمة المنتهية
                بـ«اة»: يُحلَّل جذعها بعد تجريد السوابق؛ فإن أعطى
@@ -12687,6 +12966,30 @@
                 hollowPath, false, hollowStem.weight, lemmaMap, null, rootIndex);
             }
             if (stripped) {
+              /* حارس سرقة التجريد: سابقتان من حرف واحد وباقٍ قصير
+                 («سلام» س+ل+ام) أو وزن مزيد صريح بلا سابقة يخالف
+                 التجريد («متعاون» متفاعل لا متع+اون) — يُلغى
+                 التجريد ويحسم القواعدي، وإلا مجهول معلن لا جذر
+                 واثق غلط. «ال» في السوابق تحمي «وباليد». */
+              var singles = stripped.prefixes.filter(function (p) { return p.length === 1; }).length;
+              var guardRule = analyzerRuleBased(norm, rootIndex, bareWord);
+              var guardRuleGood = guardRule && (!guardRule.combo.pre || guardRule.combo.pre.length >= 2 ||
+                (lemmaMap && lemmaMap.keys && (lemmaMap.keys[guardRule.combo.rest] || []).some(function (r) {
+                  return r[2] === guardRule.recorded; })));
+              if (singles >= 2 && stripped.remainder.length <= 3 &&
+                  stripped.prefixes.indexOf('ال') === -1 &&
+                  !guardRuleGood) {
+                return { orig: orig, norm: norm, kind: 'unknown', root: null, recorded: null,
+                  weight: null, types: [], certain: false, via: null,
+                  segmentation: emptySeg(), forwardWeight: null };
+              }
+              if ((singles >= 2 && stripped.remainder.length <= 3 && guardRuleGood) ||
+                  (guardRule && !guardRule.combo.pre && guardRule.recorded !== stripped.root &&
+                   guardRule.weight === 'متفاعل')) {
+                stripped = null;
+              }
+            }
+            if (stripped) {
               found = stripped.root;
               via = 'strip';
               stripPath = { preLen: 0, sufLen: 0, prefixes: stripped.prefixes, suffixes: stripped.suffixes, remainder: stripped.remainder };
@@ -12781,7 +13084,7 @@
           var stemNorm;
           var stemBare;
           var stemDoubled;
-          if (via === 'rule' || via === 'rescue') {
+          if (via === 'rule' || via === 'rescue' || via === 'lemma') {
             /* مسارا rule وrescue: التقطيع من مسار البحث نفسه
                (stripPath) لا من التحسين — فمرشَّح الإنقاذ (ثمن ←
                ثمنا، كلا ← كلاهما) هو التقطيع الصحيح. */
@@ -12893,7 +13196,13 @@
              يغطيه توسيع آ في analyzerExpandBare. */
           var strictW = analyzerStrictWeightBare(stemBare, stemDoubled, recorded);
           var weight = strictW || lemmaPattern ||
-            ((forwardWeight === 'فعلل' || forwardWeight === 'تفعلل') ? forwardWeight : null);
+            ((forwardWeight === 'فعلل' || forwardWeight === 'تفعلل' || forwardWeight === 'متفعل')
+              ? (forwardWeight === 'متفعل' ? 'متفعّل' : forwardWeight) : null);
+          if (!weight && via === 'lemma' && rootIndex) {
+            var rbW = analyzerRuleBased(norm, rootIndex, bareWord);
+            if (rbW && rbW.recorded === recorded) weight = rbW.weight;
+          }
+          if (via === 'lemma' && weight && seg.suffixes[0] === 'ة' && weight.slice(-1) !== 'ة') weight += 'ة';
           /* النوع: اتحاد نوع اللفظ المعجمي ونوع الوزن — فاللفظ
              قد يحدد وجهًا واحدًا (كتب: فعل) والوزن يبيح وجهين
              (فعل: فعل واسم) فيُعرض الوجهان معًا كما أمر المستخدم
@@ -12904,7 +13213,7 @@
           weightTypes.forEach(function (t) {
             if (types.indexOf(t) === -1) types.push(t);
           });
-          var certain = !!weight && types.length > 0;
+          var certain = !!weight && types.length > 0 && via !== 'rule';
           return { orig: orig, norm: norm, kind: 'root', root: display, recorded: recorded,
             weight: weight, types: types, certain: certain, via: via,
             segmentation: seg, forwardWeight: forwardWeight || null };
@@ -13064,9 +13373,9 @@
           var isVerb = pos.indexOf('verb') !== -1 || pos.indexOf('past-verb') !== -1 || pos.indexOf('present-verb') !== -1;
           var isNominal = pos.some(function (c) { return ['noun','adjective','proper-noun','active-participle','passive-participle','verbal-noun','place-noun','instrument-noun'].indexOf(c) !== -1; });
           var orig = String(a.orig || '').replace(/[ۖ-ۭـ]/g, '');
-          var finalMark = '';
+          var lastVowelMark = '';
           for (var i = orig.length - 1; i >= 0; i--) {
-            if ('ًٌٍَُِْ'.indexOf(orig.charAt(i)) !== -1) { finalMark = orig.charAt(i); break; }
+            if ('ًٌٍَُِْ'.indexOf(orig.charAt(i)) !== -1) { lastVowelMark = orig.charAt(i); break; }
             if (/[\u0621-\u064A]/.test(orig.charAt(i))) break;
           }
           var F = {};
@@ -13107,7 +13416,7 @@
           else if (isVerb && ['يستفعل','يفتعل','يتفعّل','يتفاعل','ينفعل','يفعل','يفاعل','يفعّل'].indexOf(pattern) !== -1) { tense = 'مضارع'; tenseEv = 'وزن مضارع: ' + pattern; }
           else if (isVerb && suffixes.some(function (x) { return ['ت','نا','تم','تن','وا'].indexOf(x) !== -1; })) { tense = 'ماضٍ'; tenseEv = 'ضمير رفع متصل بالفعل في اللواحق'; }
           else if (isVerb && /^[يتنأ]/.test(stem) && /(ون|ين|ان)$/.test(a.norm)) { tense = 'مضارع'; tenseEv = 'حرف مضارعة ونهاية إعرابية في الصيغة'; }
-          else if (isVerb && pattern === 'فعل' && finalMark === 'َ') { tense = 'ماضٍ'; tenseEv = 'وزن فعل وفتحة آخر الرسم المشكول'; }
+          else if (isVerb && pattern === 'فعل' && lastVowelMark === 'َ') { tense = 'ماضٍ'; tenseEv = 'وزن فعل وفتحة آخر الرسم المشكول'; }
           else if (prefixes.indexOf('س') !== -1 || a.norm.indexOf('سوف') === 0) { tense = 'مستقبل'; tenseEv = 'سين/سوف الاستقبال'; }
           F.tense = morphFeature(tense, pos.indexOf('past-verb') !== -1 || pos.indexOf('present-verb') !== -1 ? 'source-backed' : 'rule-based', tenseEv, tense ? 80 : 0);
           var voice = null, voiceEv = '';
@@ -13116,23 +13425,23 @@
           else if (isVerb && /^يُ/.test(orig) && /َ[^ً-ٟ]*ُ$/.test(orig)) { voice = 'مبني للمجهول'; voiceEv = 'صيغة مضارع مبني للمجهول في الرسم المشكول'; }
           F.voice = morphFeature(voice, 'rule-based', voiceEv, voice ? 84 : 0);
           var caseVal = null, caseEv = '';
-          if (isNominal && !isVerb && (finalMark === 'ُ' || finalMark === 'ٌ')) { caseVal = 'مرفوع'; caseEv = 'علامة الرفع في آخر الرسم المشكول'; }
-          else if (isNominal && !isVerb && (finalMark === 'َ' || finalMark === 'ً')) { caseVal = 'منصوب'; caseEv = 'علامة النصب في آخر الرسم المشكول'; }
-          else if (isNominal && !isVerb && (finalMark === 'ِ' || finalMark === 'ٍ')) { caseVal = 'مجرور'; caseEv = 'علامة الجر في آخر الرسم المشكول'; }
+          if (isNominal && !isVerb && (lastVowelMark === 'ُ' || lastVowelMark === 'ٌ')) { caseVal = 'مرفوع'; caseEv = 'علامة الرفع في آخر الرسم المشكول'; }
+          else if (isNominal && !isVerb && (lastVowelMark === 'َ' || lastVowelMark === 'ً')) { caseVal = 'منصوب'; caseEv = 'علامة النصب في آخر الرسم المشكول'; }
+          else if (isNominal && !isVerb && (lastVowelMark === 'ِ' || lastVowelMark === 'ٍ')) { caseVal = 'مجرور'; caseEv = 'علامة الجر في آخر الرسم المشكول'; }
           else if (isNominal && suffix === 'ون') { caseVal = 'مرفوع'; caseEv = '«ون» علامة رفع جمع المذكر السالم'; }
           else if (isNominal && suffix === 'ان') { caseVal = 'مرفوع'; caseEv = '«ان» علامة رفع المثنى'; }
           else if (isNominal && suffix === 'ين') { caseVal = 'منصوب أو مجرور (غير محسوم)'; caseEv = '«ين» للنصب والجر معًا'; }
           else if (isNominal && prefixes.some(function (p) { return ['ب','ل','ك'].indexOf(p) !== -1; })) { caseVal = 'مجرور'; caseEv = 'حرف جر سابق في التقطيع'; }
           F.case = morphFeature(caseVal, 'rule-based', caseEv, caseVal && caseVal.indexOf('غير محسوم') === -1 ? 86 : 55);
           var mood = null, moodEv = '';
-          if (isVerb && tense === 'مضارع' && finalMark === 'ُ') { mood = 'مرفوع'; moodEv = 'ضمة آخر المضارع'; }
-          else if (isVerb && tense === 'مضارع' && finalMark === 'َ') { mood = 'منصوب'; moodEv = 'فتحة آخر المضارع'; }
-          else if (isVerb && tense === 'مضارع' && finalMark === 'ْ') { mood = 'مجزوم أو أمر (غير محسوم)'; moodEv = 'سكون آخر الفعل بلا سياق'; }
+          if (isVerb && tense === 'مضارع' && lastVowelMark === 'ُ') { mood = 'مرفوع'; moodEv = 'ضمة آخر المضارع'; }
+          else if (isVerb && tense === 'مضارع' && lastVowelMark === 'َ') { mood = 'منصوب'; moodEv = 'فتحة آخر المضارع'; }
+          else if (isVerb && tense === 'مضارع' && lastVowelMark === 'ْ') { mood = 'مجزوم أو أمر (غير محسوم)'; moodEv = 'سكون آخر الفعل بلا سياق'; }
           else if (isVerb && (suffix === 'ون' || /ون$/.test(a.norm))) { mood = 'مرفوع'; moodEv = 'ثبوت النون'; }
           F.mood = morphFeature(mood, 'rule-based', moodEv, mood && mood.indexOf('غير محسوم') === -1 ? 84 : 50);
           var definiteness = null, defEv = '';
           if (prefixes.some(function (p) { return /ال$/.test(p); }) || a.norm === 'الله' || a.norm === 'لله') { definiteness = 'معرفة'; defEv = 'أداة التعريف «ال» في التقطيع/الرسم'; }
-          else if (finalMark && 'ًٌٍ'.indexOf(finalMark) !== -1) { definiteness = 'نكرة'; defEv = 'تنوين في آخر الرسم المشكول'; }
+          else if (lastVowelMark && 'ًٌٍ'.indexOf(lastVowelMark) !== -1) { definiteness = 'نكرة'; defEv = 'تنوين في آخر الرسم المشكول'; }
           else if (pos.indexOf('proper-noun') !== -1) { definiteness = 'معرفة'; defEv = 'قسم كلام مسجل: علم'; }
           else if (isNominal && (['ها','هم','هن','كم','كن','نا','ه'].indexOf(suffix) !== -1 || (suffix === 'ي' && /ة$/.test(stem)))) { definiteness = 'معرفة'; defEv = 'إضافة إلى ضمير «' + suffix + '»'; }
           F.definiteness = morphFeature(definiteness, pos.indexOf('proper-noun') !== -1 ? 'source-backed' : 'rule-based', defEv, definiteness ? 86 : 0);
@@ -13418,7 +13727,7 @@
               var matching = lemmaMap.keys[stemNorm].filter(function (r) { return r[2] === a.recorded; });
               if (matching.length) { primaryLemma = stemNorm; lemmaEvidence = 'خريطة ألفاظ المشتقات على الجذع'; }
             }
-            var baseScore = a.via === 'index' ? 84 : a.via === 'strip' ? 78 : a.via === 'rescue' ? 74 : a.via === 'rule' ? 70 : 66;
+            var baseScore = a.via === 'index' ? 84 : a.via === 'lemma' ? 82 : a.via === 'strip' ? 78 : a.via === 'rescue' ? 74 : a.via === 'rule' ? 70 : 66;
             if (lexicalExact && lexical.root === a.recorded) baseScore += 6;
             if (primaryLemma) baseScore += 2;
             if (a.weight) baseScore += 2;
@@ -13434,7 +13743,7 @@
               status: 'primary', method: a.via === 'rule' ? 'rule-based' : 'source-backed',
               evidence: [
                 { field: 'root', method: a.via === 'rule' ? 'rule-based' : 'source-backed',
-                  source: a.via === 'index' ? 'فهرس الصيغ/خريطة الرسم/متغير الجذر' : a.via === 'strip' ? 'تجريد السوابق واللواحق ثم فهرس الصيغ' : a.via === 'rescue' ? 'إنقاذ بالألفاظ المعجمية' : 'مطابقة وزن قواعدي مع جذر مسجل',
+                  source: a.via === 'index' ? 'فهرس الصيغ/خريطة الرسم/متغير الجذر' : a.via === 'lemma' ? 'لفظ معجمي مسجل في خريطة الألفاظ' : a.via === 'strip' ? 'تجريد السوابق واللواحق ثم فهرس الصيغ' : a.via === 'rescue' ? 'إنقاذ بالألفاظ المعجمية' : 'مطابقة وزن قواعدي مع جذر مسجل',
                   detail: 'الجذر المسجل ' + a.recorded + ' عبر مسار ' + (a.via || 'غير مسمى') },
                 { field: 'pattern', method: a.weight ? 'rule-based' : 'unknown',
                   source: a.weight ? 'المطابق الصارم/لفظ المشتقات' : 'لا وزن مثبت',
@@ -13726,11 +14035,11 @@
         var analyzerRootIndex = null;
         /* تغطية المحلل الصرفي المقاسة على صيغ القرآن المختلفة
            (scripts/test-analyzer-coverage.mjs →
-           data/analyzer-coverage.json): 98.54% من الصيغ
+           data/analyzer-coverage.json): 98.69% من الصيغ
            المختلفة حُلِّلت (جذر أو حرف). تُحدَّث يدويًا مع كل
            قياس جديد؛ والمدقق يقارنها بملف التغطية. إن نزلت عن
            95% عاد سطر «تحليل تقريبي» بدل الرقم الحقيقي. */
-        var ANALYZER_COVERAGE_PCT = 98.54;
+        var ANALYZER_COVERAGE_PCT = 98.69;
         var analyzerLemmasPromise = null;
         var analyzerLemmasData = null;
         /* جلب خريطة ألفاظ المحلل كسولًا مع فهرس الكلمات: تحسّن
@@ -18361,8 +18670,8 @@
             workspace: 'عنصر مساحة بحث', citation: 'استشهاد' }[type] || type;
         }
         function exportEditionNote(item) {
-          return item.edition ? 'الطبعة المثبتة: ' + item.edition + '؛ المجلد والصفحة: غير مسجل'
-            : 'الطبعة والمجلد والصفحة: غير مسجل';
+          return item.edition ? 'الطبعة المثبتة: ' + item.edition + '؛ لا صفحة مثبتة لهذا المقتطف'
+            : 'مصدر رقمي موثّق؛ لا طبعة مطبوعة معلنة له، فلا تُنسب طبعة أو صفحة';
         }
         function exportPlainLine(item) {
           var parts = [];
@@ -18392,7 +18701,7 @@
             lines.push((i + 1) + '. ' + exportTypeLabel(item.type) + ' — ' +
               (item.source || 'مصدر غير مسجل') +
               (item.note ? '؛ ' + item.note : '') +
-              '؛ ' + exportEditionNote(item) + ' — غير المسجل لا يُخترع.');
+              '؛ ' + exportEditionNote(item) + '.');
           });
           return lines.join('\n') + '\n';
         }
@@ -18445,7 +18754,7 @@
           });
         }
         function exportCsvCell(v) {
-          var s = v == null ? 'غير مسجل' : String(v);
+          var s = v == null ? '' : String(v);
           if (/[",\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
           return s;
         }
@@ -18454,6 +18763,7 @@
             'edition', 'volume', 'page', 'quote', 'note', 'url'];
           var lines = [cols.join(',')];
           exportNormalizeItems(items).forEach(function (item) {
+            if (!item.note) item.note = exportEditionNote(item);
             lines.push(cols.map(function (c) { return exportCsvCell(item[c]); }).join(','));
           });
           return '﻿' + lines.join('\n') + '\n';
@@ -20207,7 +20517,7 @@
             }
           }
           if (an.kind === 'root') return { root: an.recorded, via: 'c', key: null, weight: an.weight, kind: an.kind };
-          return { root: null, via: 'c', key: null, weight: an.weight, kind: an.kind };
+          return{root:null,via:an.via||'c',key:null,weight:an.weight,kind:an.kind};
         }
         /* خريطة العدّ: صيغة مطبعة ← {count, verses, firstLit,
            firstOrig} — تُبنى مرة واحدة من data/quran.json كله
@@ -20844,9 +21154,8 @@
               return function () {
                 var entry = hyphenatedToEntry && hyphenatedToEntry[root];
                 if (!entry) return;
-                /* مغادرة لصفحة الجذر بإدخال جديد بلا هاش — فرجوع
-                   المتصفح يعود لصفحة الكلمة لا لما قبلها. */
-                try { history.pushState(null, '', location.pathname + location.search); } catch (e) { /* تجاهل */ }
+                /* openRoot يدفع هاش الجذر — فرجوع المتصفح يعود
+                   لصفحة الكلمة لا لما قبلها. */
                 openRoot(entry);
               };
             })(resolved.root));
@@ -20856,7 +21165,6 @@
               return function () {
                 var entry = hyphenatedToEntry && hyphenatedToEntry[root];
                 if (!entry) return;
-                try { history.pushState(null, '', location.pathname + location.search); } catch (e) { /* تجاهل */ }
                 openRoot(entry);
                 /* قسم المعاجم يُجلب كسولًا — يُنتظَر ظهوره (حتى
                    5 ثوانٍ) ثم يُمرَّر إليه؛ وبلا معاجم يبقى المستخدم
@@ -20985,29 +21293,54 @@
               wordTitleEl.textContent = raw;
             });
         }
-        function wordHandleHash() {
-          if (wordHashSetting) { wordHashSetting = false; return; }
-          var h = location.hash || '';
-          if (h.indexOf('#word/') === 0) {
-            var w = '';
-            try { w = decodeURIComponent(h.slice(6)); } catch (e) { w = h.slice(6); }
-            if (!w) return;
-            /* حدثا هاش متلاحقين لنفس الكلمة (دفع ثم تغيّر) لا
-               يعيدا العرض — الصفحة المعروضة هي نفس الكلمة. */
-            if (!wordView.hidden && wordCurrentNorm && sentenceNormalize(w) === wordCurrentNorm) return;
-            openWordPage(w, { fromHash: true });
-            return;
-          }
-          if (!wordView.hidden) wordRestoreReturn();
-        }
-        function wordCheckInitialHash() {
-          var h = location.hash || '';
-          if (h.indexOf('#word/') === 0) {
-            var w = '';
-            try { w = decodeURIComponent(h.slice(6)); } catch (e) { w = h.slice(6); }
-            if (w) openWordPage(w, { fromHash: true });
-          }
-        }
+var rootDeepLink = false;
+function rootEntryForHash(h) {
+  var key = '';
+  try { key = decodeURIComponent(h.slice(6)); } catch (e) { key = h.slice(6); }
+  key = key.trim().replace(/\s+/g, '-');
+  if (!key || !ROOTS) return null;
+  if (!analyzerRootIndex) buildAnalyzerRootIndex();
+  return (hyphenatedToEntry && hyphenatedToEntry[key]) || null;
+}
+function wordHandleHash() {
+  if (wordHashSetting) { wordHashSetting = false; return; }
+  var h = location.hash || '';
+  if (h.indexOf('#root/') === 0) {
+    var entry = rootEntryForHash(h);
+    if (!entry) { showToast('لا جذر مسجل بهذا الرابط'); showHome(false); return; }
+    if (!rootView.hidden && currentRootEntry === entry) return;
+    rootDeepLink = false;
+    openRoot(entry, { fromHash: true });
+    return;
+  }
+  if (h.indexOf('#word/') === 0) {
+    var w = '';
+    try { w = decodeURIComponent(h.slice(6)); } catch (e) { w = h.slice(6); }
+    if (!w) return;
+    /* حدثا هاش متلاحقين لنفس الكلمة (دفع ثم تغيّر) لا
+       يعيدا العرض — الصفحة المعروضة هي نفس الكلمة. */
+    if (!wordView.hidden && wordCurrentNorm && sentenceNormalize(w) === wordCurrentNorm) return;
+    openWordPage(w, { fromHash: true });
+    return;
+  }
+  if (!wordView.hidden) { wordRestoreReturn(); return; }
+  /* رجوع من صفحة جذر: البحث ونتائجه كما كانا في الصفحة */
+  if (!rootView.hidden) showHome(false);
+}
+function wordCheckInitialHash() {
+  var h = location.hash || '';
+  if (h.indexOf('#root/') === 0) {
+    var entry = rootEntryForHash(h);
+    if (entry) { rootDeepLink = true; openRoot(entry, { fromHash: true }); }
+    else showToast('لا جذر مسجل بهذا الرابط');
+    return;
+  }
+  if (h.indexOf('#word/') === 0) {
+    var w = '';
+    try { w = decodeURIComponent(h.slice(6)); } catch (e) { w = h.slice(6); }
+    if (w) openWordPage(w, { fromHash: true });
+  }
+}
         /* WORDPAGE-END */
         chips.forEach(function (chip) {
           chip.addEventListener('click', function () {
@@ -21029,7 +21362,22 @@
           analyticsRecord('search', input.value.trim(), 'main');
           renderResults(input.value);
         });
-        backBtn.addEventListener('click', closeRoot);
+        backBtn.addEventListener('click', function () {
+          /* رابط مباشر: عودة داخلية؛ تنقل داخلي: رجوع المتصفح. */
+          if (!rootDeepLink && location.hash.indexOf('#root/') === 0) history.back();
+          else { rootDeepLink = false; closeRoot(); }
+        });
+        document.getElementById('copyRootLinkBtn').addEventListener('click', function () {
+          var url = location.origin + location.pathname + location.hash;
+          function done() { showToast('نُسخ الرابط'); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, function () {
+              showToast('انسخ الرابط من شريط العنوان');
+            });
+          } else {
+            showToast('انسخ الرابط من شريط العنوان');
+          }
+        });
         browseBtn.addEventListener('click', openBrowse);
         letterBackBtn.addEventListener('click', openBrowse);
         compareBtn.addEventListener('click', openCompare);
@@ -24507,8 +24855,8 @@
         var overlay = document.getElementById('welcomeOverlay');
         if (!overlay) return;
         var lastFocus = null;
-        function seen() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
-        function markSeen() { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+        function seen() {try {return localStorage.getItem(KEY)==='1';} catch(e) {return false;}}
+        function markSeen() {try {localStorage.setItem(KEY,'1');} catch(e) {}}
         function open() {
           lastFocus = document.activeElement;
           overlay.hidden = false;
@@ -24557,7 +24905,7 @@
             if (el && n) el.textContent = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '٬');
           }).catch(function () {});
         } catch (e) {}
-        if (!seen()) open();
+        if (!seen()&&!location.hash)open();
       })();
     </script>
 <script>
@@ -24606,8 +24954,8 @@ var D={
 "تخطَّ إلى المحتوى":"Skip to content","بحث":"Search","ابحث":"Search",
 "ابحث عن جذر أو كلمة... مثال: مكتبة":"Search a root or word... e.g. مكتبة",
 "ابحث عن جذر أو كلمة":"Search a root or word","بحث عن جذر":"Root search",
-"أهلًا بك في «أرومة» — ابحث عن جذر أو كلمة لتصل إلى معناه الموثّق من كبرى المعاجم العربية، ومشتقاته وآياته، في مكان واحد هادئ يعمل حتى دون اتصال.":"Welcome to Arumah — search a root or word to reach its documented meaning from the great Arabic dictionaries, its derivatives and verses, in one calm place that works offline.",
-"جذرًا":"roots","مدخل معنى موثّق":"documented meaning entries","أرقام المنصة":"Platform numbers",
+"أهلًا بك في «أرومة» — ابحث عن جذر أو كلمة لتصل إلى اقتباسه المعجمي الحرفي حيث وُجد وملخّصه الموسوم «مسودة — لم تُراجَع»، ومشتقاته وآياته، في مكان واحد هادئ يعمل حتى دون اتصال.":"Welcome to Arumah — search a root or word to reach its verbatim lexicon quotation where one exists, its summary labelled an unreviewed draft, its derivatives and verses, in one calm place that works offline.",
+"جذرًا":"roots","مدخل معنى موثّق":"documented meaning entries","مدخل معنى باقتباس حرفي — ملخّصه مسودة":"meaning entries with a verbatim quotation — summary is a draft","أرقام المنصة":"Platform numbers",
 "بحث سريع من شاشة الترحيب":"Quick search from welcome screen","اختصارات البدء":"Start shortcuts",
 "تصفّح الجذور":"Browse roots","حلّل كلمة":"Analyze a word","قارن جذرين":"Compare two roots",
 "بحث متقدم":"Advanced search","ابدأ الاستكشاف":"Start exploring","تخطّي":"Skip",
@@ -24722,20 +25070,23 @@ window.__arumahI18n={dict:D,getLang:function(){return lang;}};
 function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
 /* Audio: Web Speech API, device voices, no external service */
 var audioBtn=el('button','close-gaps-audio','استمع');
-audioBtn.type='button';audioBtn.setAttribute('aria-label','استمع للنص المحدد أو عنوان الصفحة');
-audioBtn.style.cssText='position:fixed;inset-inline-start:14px;bottom:76px;z-index:60;min-height:44px;padding:10px 18px;border-radius:999px;cursor:pointer';
+audioBtn.type='button';audioBtn.setAttribute('aria-label','استمع للنص المحدد أو ملخص الجذر');
+/* داخل صفحة الجذر لا شريط ثابت فوق كل شاشة يغطي المحتوى */
+audioBtn.style.cssText='min-height:44px;padding:10px 18px;border-radius:999px;cursor:pointer';
 audioBtn.addEventListener('click',function(){
   if(!('speechSynthesis' in window)){audioBtn.textContent='الصوت غير متاح على هذا الجهاز';return;}
   var sel=String(window.getSelection&&window.getSelection()||'').trim();
   var title=(document.getElementById('rootTitle')||{}).textContent||document.title;
-  var text=sel||title;
+  var summary=(document.getElementById('rootSummaryMeaning')||{}).textContent||'';
+  var text=sel||(title+'۔ '+summary);
   speechSynthesis.cancel();
   var u=new SpeechSynthesisUtterance(text);u.lang='ar';
   var v=speechSynthesis.getVoices().filter(function(x){return /^ar/i.test(x.lang);})[0];
   if(v)u.voice=v;
   speechSynthesis.speak(u);
 });
-document.body.appendChild(audioBtn);
+var summaryActions=document.querySelector('.root-summary-actions');
+if(summaryActions)summaryActions.appendChild(audioBtn);
 /* Hadith + inscription section */
 var main=document.querySelector('main')||document.body;
 var sec=el('section','view close-gaps-view');sec.id='hadithInscriptionView';sec.hidden=true;
@@ -24757,7 +25108,7 @@ function loadHI(){
       var c=el('article','card');
       c.appendChild(el('h4',null,h.collection+' — '+h.kitab+' — رقم المصدر '+h.sourceNumber));
       c.appendChild(el('p',null,h.text));
-      c.appendChild(el('p','evidence-note',h.attribution+' الطبعة والمجلد والصفحة: غير مسجلة.'));
+      c.appendChild(el('p','evidence-note',h.attribution+' مصدر رقمي موثّق بلا طبعة مطبوعة معلنة.'));
       box.appendChild(c);
     });
     box.appendChild(el('h3',null,'النقوش'));
