@@ -6,7 +6,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname));
+const selfDir = path.dirname(new URL(import.meta.url).pathname);
+const root = path.resolve(path.basename(selfDir) === 'scripts' ? path.dirname(selfDir) : selfDir);
 const outArg = process.argv.indexOf('--out');
 const out = path.resolve(root, outArg >= 0 ? process.argv[outArg + 1] : 'dist-public');
 if (!out.startsWith(root + path.sep)) throw new Error('output must stay inside project');
@@ -648,7 +649,25 @@ write('about.html', simplifyPublicPage(read('about.html'), 'about'));
 write('methodology.html', simplifyPublicPage(read('methodology.html'), 'methodology'));
 write('lab.html', stripHtmlComments(read('lab.html')));
 write('tools.html', stripHtmlComments(read('tools.html')));
-for (const p of ['robots.txt','icon.webp']) copy(p); /* sitemap.xml generated with root pages below */
+copy('robots.txt'); /* sitemap.xml generated with root pages below */
+/* Icons are binary and the snapshot push to GitHub is UTF-8 only, so the
+   icon files never reach the Vercel build root (ENOENT icon.webp broke
+   production builds 2026-12-27). They ship as text in icons.base64.json
+   and are written here byte-identical; a local source file, when present,
+   must match the embedded copy or the build stops instead of drifting. */
+{
+  const icons = JSON.parse(read('icons.base64.json'));
+  for (const [p, entry] of Object.entries(icons)) {
+    const bytes = Buffer.from(entry.base64, 'base64');
+    const src = path.join(root, p);
+    if (fs.existsSync(src) && !fs.readFileSync(src).equals(bytes)) {
+      throw new Error(`icon drift: ${p} differs from icons.base64.json — regenerate it`);
+    }
+    const d = path.join(out, p);
+    fs.mkdirSync(path.dirname(d), { recursive: true });
+    fs.writeFileSync(d, bytes);
+  }
+}
 
 /* Service worker: same behaviour, public cache name without version leak in
    page copy; precache only allowlisted public files. */
