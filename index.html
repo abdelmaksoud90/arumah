@@ -2626,9 +2626,10 @@
       .corpus-view { max-width: 1040px; }
 
       /* ── شريط الحبر: العنوان والبحث ── */
+      /* CYCLE4-UX: أول تجربة — البحث أقرب لأول شاشة بلا حذف مسار */
       .hero {
         width: 100%; max-width: none; margin: 0; text-align: center;
-        padding: 52px 0 0; color: var(--ink-text);
+        padding: 36px 0 0; color: var(--ink-text);
         background:
           radial-gradient(860px 400px at 50% -120px, color-mix(in srgb, var(--brass) 20%, transparent), transparent 65%),
           repeating-linear-gradient(180deg, transparent 0 33px, color-mix(in srgb, var(--brass) 5%, transparent) 33px 34px),
@@ -2643,7 +2644,7 @@
       }
       .hero h1 {
         font-family: var(--font-display); color: var(--ink-text);
-        font-size: clamp(72px, 12vw, 112px); line-height: 1.25; text-align: center;
+        font-size: clamp(64px, 9vw, 88px); line-height: 1.25; text-align: center;
         font-weight: var(--weight-bold); margin-block: 0;
       }
       .hero .tagline {
@@ -2654,7 +2655,7 @@
       .hero .tagline::before, .hero .tagline::after {
         content: ""; height: 1px; width: 56px; background: var(--brass); opacity: .65;
       }
-      .hero .search-wrap { width: min(100% - 40px, 680px); margin-top: 28px; }
+      .hero .search-wrap { width: min(100% - 40px, 680px); margin-top: 20px; }
       .hero .search {
         background: transparent; border: 0; border-radius: 0; box-shadow: none;
         border-bottom: 2px solid var(--brass); padding: 0 2px 10px;
@@ -2972,16 +2973,34 @@
       .root-view [id$="Section"]{scroll-margin-top:140px}
       /* ── جوال ── */
       @media (max-width: 700px) {
-        .hero { padding-top: 34px; }
-        .hero h1 { font-size: clamp(62px, 17vw, 80px); }
-        .hero .search-wrap { margin-top: 22px; }
-        .hero .root-examples { margin-top: 20px; padding-bottom: 32px; }
+        /* CYCLE4-UX: بحث أعلى، مهام بعمودين مدمجة، ترحيب داخل الشاشة */
+        .hero { padding-top: 16px; }
+        .hero h1 { font-size: clamp(46px, 13vw, 58px); }
+        .hero .search-wrap { margin-top: 14px; }
+        .hero .root-examples { margin-top: 14px; padding-bottom: 18px; }
         .chips { grid-template-columns: 1fr 1fr; }
         .hero .search button { min-width: 80px; padding: 0 18px; }
-        .hero .index-grid, .nav-grid { grid-template-columns: 1fr; }
-        .task-card { min-height: 76px; padding-top: 15px; padding-bottom: 13px; }
-        .hero .index-intro { font-size: var(--text-xl); padding-top: 30px; }
-        .welcome-card { padding: 32px 22px; }
+        .nav-grid { grid-template-columns: 1fr; }
+        .hero .index-grid { grid-template-columns: 1fr 1fr; gap: 0 18px; padding-top: 8px; }
+        .task-card { min-height: 64px; padding-top: 10px; padding-bottom: 8px; padding-inline-start: 34px; padding-inline-end: 18px; }
+        .task-card::before { top: 12px; font-size: var(--text-md); }
+        .task-card::after { top: 13px; font-size: var(--text-md); }
+        .task-card strong { font-size: 19px; }
+        .task-card span { font-size: var(--text-sm); }
+        .hero .index-intro { font-size: var(--text-lg); padding-top: 16px; line-height: var(--leading-normal); }
+        .welcome-overlay { padding: 12px; }
+        .welcome-card { padding: 18px 18px 16px; }
+        .welcome-title { font-size: 46px; line-height: 1.2; }
+        .welcome-tagline { font-size: 18px; margin-top: 2px; }
+        .welcome-intro { margin-top: 8px; font-size: var(--text-base); line-height: 1.75; }
+        .welcome-stats { margin-top: 12px; padding: 8px 2px; font-size: var(--text-md); }
+        .welcome-stats li { min-height: 44px; padding: 4px 10px; }
+        .welcome-search { margin-top: 14px; }
+        .welcome-search input, .welcome-search button { min-height: 48px; }
+        .welcome-shortcuts { margin-top: 10px; }
+        .welcome-shortcuts button { min-height: 44px; }
+        .welcome-actions { margin-top: 14px; }
+        .welcome-card .owner-credit { margin-top: 14px; padding-top: 10px; }
         .page > section:not(.hero) { padding-top: 30px; }
       }
       @media (max-width: 380px) {
@@ -3006,7 +3025,7 @@
           <li class="owner-only">٩٨٫٦٩٪ تغطية المحلّل</li>
         </ul>
         <form class="welcome-search" id="welcomeSearchForm" role="search" aria-label="بحث سريع من شاشة الترحيب">
-          <input id="welcomeSearchInput" type="search" inputmode="search" autocomplete="off" placeholder="ابحث عن جذر أو كلمة أو جملة..." aria-label="ابحث عن جذر أو كلمة أو جملة" />
+          <input id="welcomeSearchInput" type="search" inputmode="search" autocomplete="off" placeholder="جذر أو كلمة أو جملة…" aria-label="ابحث عن جذر أو كلمة أو جملة" />
           <button type="submit">بحث</button>
         </form>
         <div class="welcome-shortcuts" role="group" aria-label="اختصارات البدء">
@@ -3038,7 +3057,7 @@
             <span class="search-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.8-3.8"></path></svg>
             </span>
-            <input id="searchInput" type="search" inputmode="search" autocomplete="off" placeholder="ابحث عن جذر أو كلمة أو جملة... مثال: مكتبة" aria-label="ابحث عن جذر أو كلمة أو جملة" />
+            <!-- CYCLE4-UX: placeholder أقصر يظهر كاملًا على الجوال --><input id="searchInput" type="search" inputmode="search" autocomplete="off" placeholder="جذر أو كلمة أو جملة…" aria-label="ابحث عن جذر أو كلمة أو جملة" />
             <button type="submit">بحث</button>
           </form>
         </div>
@@ -5811,10 +5830,15 @@
         var summary = String(entry.summary).trim();
         if (summary.length > 180) summary = summary.slice(0, 180).replace(/\s+\S*$/, '') + '…';
         slot.innerHTML = '';
-        slot.appendChild(el('span', 'meaning-label',
-          (entry.summaryType === 'editorial' ? 'ملخّص تحريري — لم يُراجَع: ' : 'ملخّص بالمعنى — مسودة، لم تُراجَع: ')));
+        /* CYCLE4-CITE: a summary occurring verbatim inside the attributed
+           quote is a verbatim quotation, not a draft (132 roots). */
+        var verbatimSummary = !!(entry.quote &&
+          String(entry.quote).trim().indexOf(String(entry.summary).trim()) !== -1);
+        slot.appendChild(el('span', 'meaning-label', verbatimSummary
+          ? 'نقل حرفي من ' + (entry.book || 'المعجم') + ': '
+          : (entry.summaryType === 'editorial' ? 'ملخّص تحريري — لم يُراجَع: ' : 'ملخّص بالمعنى — مسودة، لم تُراجَع: ')));
         slot.appendChild(document.createTextNode(summary +
-          (entry.book ? ' (من ' + entry.book + ')' : '')));
+          (!verbatimSummary && entry.book ? ' (من ' + entry.book + ')' : '')));
         slot.removeAttribute('data-meaning-pending');
         slot.hidden = false;
       }
@@ -6752,11 +6776,43 @@ function renderSentenceBreakdown(query) {
         var lexiconsIndexData = null;
         var lexiconsIndexPromise = null;
         var lexiconFiles = {};
+        /* CYCLE4-PERF: صيغة حزمة الزائر v2 — الفهرس {v,meta,missing}
+           فقط (ملف الجذر مشتق: أول حرفين «ك-ت.json») والشريحة
+           عمودية {v,b:أسماء الكتب,r:جذور مفصولة,e:رقم كتاب لكل
+           مقتطف,t:النصوص}. الصيغة القديمة (فهرس roots كامل وشريحة
+           مصفوفة) تمر كما هي لزائر عائد بكاش قديم. */
+        function decodeLexiconsIndex(data) {
+          if (!data || typeof data !== 'object') return data;
+          if (data.roots && typeof data.roots === 'object') return data;
+          if (data.v !== 2 || !Array.isArray(data.missing)) return data;
+          if (!ROOTS || !ROOTS.length) throw new Error('lexicons index: roots not loaded');
+          var missing = {};
+          data.missing.forEach(function (r) { missing[r] = true; });
+          var roots = {};
+          ROOTS.forEach(function (entry) {
+            var letters = entry.data.letters || entry.data.root.split('');
+            var hyph = letters.join('-');
+            if (!missing[hyph]) roots[hyph] = letters.slice(0, 2).join('-') + '.json';
+          });
+          return { meta: data.meta || {}, roots: roots };
+        }
+        function decodeLexiconShard(data) {
+          if (Array.isArray(data)) return data;
+          if (!data || data.v !== 2) return data;
+          var pos = 0;
+          return data.r.split('|').map(function (root, i) {
+            var excerpts = (data.e[i] || '').split('').map(function (digit) {
+              return { text: data.t[pos++], book: data.b[Number(digit)] };
+            });
+            return { root: root, excerpts: excerpts };
+          });
+        }
         function loadLexiconsIndex() {
           if (lexiconsIndexData) return Promise.resolve(lexiconsIndexData);
           if (lexiconsIndexPromise) return lexiconsIndexPromise;
           lexiconsIndexPromise = fetch('data/lexicons/index.json')
             .then(function (res) { if (!res.ok) throw new Error('lexicons index load failed'); return res.json(); })
+            .then(decodeLexiconsIndex)
             .then(function (data) {
               if (!data || !data.roots || typeof data.roots !== 'object') throw new Error('lexicons index invalid');
               lexiconsIndexData = data;
@@ -6765,16 +6821,27 @@ function renderSentenceBreakdown(query) {
             .catch(function () { lexiconsIndexPromise = null; return null; });
           return lexiconsIndexPromise;
         }
-        function loadLexiconFile(file) {
+        function loadLexiconFile(file, rootHyphenated) {
           if (lexiconFiles[file]) return Promise.resolve(lexiconFiles[file]);
-          return fetch('data/lexicons/' + file)
-            .then(function (res) { if (!res.ok) throw new Error('lexicon file load failed'); return res.json(); })
-            .then(function (data) {
-              if (!Array.isArray(data)) throw new Error('lexicon file invalid');
-              lexiconFiles[file] = data;
-              return data;
-            })
-            .catch(function () { return null; });
+          function fetchFile(name) {
+            return fetch('data/lexicons/' + name)
+              .then(function (res) { if (!res.ok) throw new Error('lexicon file load failed'); return res.json(); })
+              .then(decodeLexiconShard)
+              .then(function (data) {
+                if (!Array.isArray(data)) throw new Error('lexicon file invalid');
+                lexiconFiles[name] = data;
+                return data;
+              });
+          }
+          return fetchFile(file).catch(function () {
+            /* CYCLE4-PERF: فهرس قديم من الكاش يشير لملف الحرف
+               الكامل الذي لم يعد على الخادم — جرّب شريحة الحرفين. */
+            var bucket = rootHyphenated
+              ? rootHyphenated.split('-').slice(0, 2).join('-') + '.json' : null;
+            if (!bucket || bucket === file) return null;
+            if (lexiconFiles[bucket]) return lexiconFiles[bucket];
+            return fetchFile(bucket).catch(function () { return null; });
+          });
         }
         /* المعنى المقتبس (المرحلة 2): أول مقتبس عربي من ملف
            المعاجم المحمّل أصلًا في صفحة الجذر (data/lexicons) —
@@ -9294,10 +9361,15 @@ function renderSentenceBreakdown(query) {
               renderMeaning(found, mnList);
               profile.setMeaning(found);
               if (found.summary && String(found.summary).trim()) {
-                setRootSummary((found.summaryType === 'editorial'
-                  ? 'ملخّص تحريري — لم يُراجَع: ' : 'ملخّص بالمعنى — مسودة، لم تُراجَع: ') +
+                /* CYCLE4-CITE: verbatim-in-quote summary needs no draft label. */
+                var verbatimSummary = !!(found.quote &&
+                  String(found.quote).trim().indexOf(String(found.summary).trim()) !== -1);
+                setRootSummary((verbatimSummary
+                  ? 'نقل حرفي من ' + (found.book || 'المعجم') + ': '
+                  : found.summaryType === 'editorial'
+                    ? 'ملخّص تحريري — لم يُراجَع: ' : 'ملخّص بالمعنى — مسودة، لم تُراجَع: ') +
                   String(found.summary).trim() +
-                  (found.book ? ' (من ' + found.book + ')' : ''));
+                  (!verbatimSummary && found.book ? ' (من ' + found.book + ')' : ''));
               }
             });
           }
@@ -9662,7 +9734,7 @@ function renderSentenceBreakdown(query) {
             }
             lxSection.hidden = false;
             lxLoading.hidden = false;
-            loadLexiconFile(file).then(function (entries) {
+            loadLexiconFile(file, rootHyphenated).then(function (entries) { /* CYCLE4-PERF */
               if (!currentRootEntry || currentRootEntry.data !== d) return;
               lxLoading.hidden = true;
               if (!entries) { lxSection.hidden = true; profile.setLexicons('unknown'); return; }
@@ -10007,7 +10079,7 @@ function renderSentenceBreakdown(query) {
           var lexP = loadLexiconsIndex().then(function (idx) {
             var file = idx && idx.roots ? idx.roots[hyph] : null;
             if (!file) return null;
-            return loadLexiconFile(file).then(function (entries) {
+            return loadLexiconFile(file, hyph).then(function (entries) { /* CYCLE4-PERF */
               if (!entries) return null;
               for (var i = 0; i < entries.length; i++) {
                 if (entries[i].root === hyph) return entries[i];
@@ -10216,9 +10288,15 @@ function renderSentenceBreakdown(query) {
             card.appendChild(el('p', 'sense-text', 'محتاج مراجعة'));
           } else {
             var isEditorial = m.summaryType === 'editorial';
-            card.appendChild(el('span', 'quote-label' + (isEditorial ? ' editorial' : ''), isEditorial ? 'ملخّص تحريري:' : 'ملخّص بالمعنى:'));
+            /* CYCLE4-CITE: verbatim-in-quote summary is labelled as the
+               attributed quotation it is, with no draft chip. */
+            var verbatimSummary = !!(m.quote &&
+              String(m.quote).trim().indexOf(String(m.summary).trim()) !== -1);
+            card.appendChild(el('span', 'quote-label' + (isEditorial ? ' editorial' : ''),
+              verbatimSummary ? 'نقل حرفي من ' + (m.book || 'المعجم') + ':'
+                : isEditorial ? 'ملخّص تحريري:' : 'ملخّص بالمعنى:'));
             card.appendChild(el('p', 'sense-text', m.summary));
-            if (m.reviewStatus === 'draft-unreviewed') card.appendChild(el('span', 'quote-label', 'مسودة — لم تُراجَع تحريريًا'));
+            if (!verbatimSummary && m.reviewStatus === 'draft-unreviewed') card.appendChild(el('span', 'quote-label', 'مسودة — لم تُراجَع تحريريًا'));
           }
           if (m.quote && String(m.quote).trim()) {
             var toggle = el('button', 'verses-more-btn');
@@ -11425,7 +11503,17 @@ function renderSentenceBreakdown(query) {
           'دوسيه فايل فيزا كاش دولار يورو كابتن كوتش اوفسايد ماتش ستاد فيتامين بروتين كالسيوم انسولين بنسلين اسبرين فيروس بكتيريا هرمون اوبرا باليه جيتار بيانو درامز كارت سيناريو دكتور يوتيوبر بلوجر سناب ريتويت ديسلايك فولو بلوك ستوري ريلز '+
           'شوكولاته كاكاو فانيليا كراميل دونات كرواسون وافل سموزي موكا ديكور اكسسوار مكياج روج شامبو سشوار بوتاجاز انتريه نيش كومودينو اباجوره بلوزه كرافته جوانتي بيزنس ماركتنج اونلاين اوفلاين ديليفري اوردر كوبون براند ستايل موضه '+
           'ابديت داونلود لينك باسورد يوزر بروفايل سكرين تاتش وايرلس فلاش ميتنج دايت كيتو جيم كارديو يوجا كلينك روشته اوبر تروسيكل فيسبا ليموزين سيدان اوتوماتيك مانيوال فرامل كلاكس دبرياج فتيس كاوتش جنط كورس دبلومه ماجستير دكتوراه '+
-          'بكالوريوس ليسانس سيمنار سكشن بروسيسور مونيتور بروجيكتور راوتر مودم سمارت').split(' ');
+          'بكالوريوس ليسانس سيمنار سكشن بروسيسور مونيتور بروجيكتور راوتر مودم سمارت '+
+          /* CYCLE4-UX: +64 دخيلًا حديثًا (توكتوك/بلايستيشن/انستاباي…)
+             مفحوصًا ضد فهرس الصيغ واللمّات ومطبَّعات المصحف 14,661:
+             صفر تصادم. مستبعد بتصادم: تنس/بانيه/شراب/سفره/رجيم/
+             لاتيه/سبا؛ ومتنازع معرّب قديم خارجها كالعادة (كوبري/
+             جزمه/شبشب/طربوش/اوضه/دولاب/كنبه/صالون/باشا/استاذ/
+             كشكول/بطاريه/قهوه/فندق) وهودي الملتبسة (هوديّ/هودي). */
+          'توكتوك بلايستيشن ديسكورد كانفا فوتوشوب انستاباي بيجاما جينز سنيكرز اسكواش جولف كاراتيه جودو تايكوندو بيلاتس زومبا سونار كبسوله اوميجا كرياتين '+
+          'ناجتس هامبرجر ايسكريم تشيزكيك شاورما كريب تابليت جيمنج ستيم سلاك نوتيشن بريمير كريديت ماستركارد سمارتفون ايربودز هيدسيت '+
+          'ماسكرا ايلاينر فاونديشن كونسيلر بلاشر هايلايتر تريندنج فايرال ميمز ريل انفلونسر فلوجر شورتس ستريم كاشير دليفري '+
+          'جاكوزي ساونا مساج باديكير مانيكير كيراتين انترفيو ليدر سينيور جونيور كارد').split(' ');
         function analyzerIsLoanword(w){
           /* تجريد ال التعريف ومركّباتها؛ واو/فاء العطف فقط لباقٍ
              طويل (≥5) حتى لا تُسرق كلمة عربية قصيرة (فروج ≠ ف+روج،
@@ -14277,11 +14365,29 @@ function renderSentenceBreakdown(query) {
         /* جلب فهرس الكلمات كسولًا: عند فتح صفحة المحلل لأول مرة فقط،
            لا مع الصفحة الرئيسية. يُحفظ الوعد لإعادة الاستخدام؛ وعند
            الفشل يُصفَّر ليُعاد الجلب عند الفتح التالي. */
+        /* CYCLE4-PERF: صيغة حزمة الزائر v2 لفهرس الكلمات — مجمّع
+           بالجذر {v,r:جذور مفصولة,w:لكل جذر كلماته مفصولة بترميز
+           بادئة «عدد الحروف المشتركة مع السابقة+الباقي»}. الصيغة
+           القديمة (كلمة←جذر) تمر كما هي لزائر عائد بكاش قديم. */
+        function decodeWordIndex(data) {
+          if (!data || data.v !== 2 || typeof data.r !== 'string' || !Array.isArray(data.w)) return data;
+          var out = {};
+          data.r.split('|').forEach(function (root, i) {
+            var prev = '';
+            (data.w[i] ? data.w[i].split('|') : []).forEach(function (code) {
+              var word = prev.slice(0, Number(code.charAt(0))) + code.slice(1);
+              out[word] = root;
+              prev = word;
+            });
+          });
+          return out;
+        }
         function loadWordIndex() {
           if (wordIndexData) return Promise.resolve(wordIndexData);
           if (wordIndexPromise) return wordIndexPromise;
           wordIndexPromise = fetch('data/word-index.json')
             .then(function (res) { if (!res.ok) throw new Error('word index load failed'); return res.json(); })
+            .then(decodeWordIndex)
             .then(function (data) {
               if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('word index invalid');
               wordIndexData = data;
@@ -20236,7 +20342,7 @@ function renderSentenceBreakdown(query) {
             loadMeanings(),
             fetch('data/patterns.json').then(function (r) { return r.json(); }),
             fetch('data/quran.json').then(function (r) { return r.json(); }),
-            fetch('data/word-index.json').then(function (r) { return r.json(); }),
+            fetch('data/word-index.json').then(function (r) { return r.json(); }).then(decodeWordIndex), /* CYCLE4-PERF */
             fetch('data/conflict/index.json').then(function (r) { return r.json(); }),
             loadLiterature()
           ]).then(function (a) {

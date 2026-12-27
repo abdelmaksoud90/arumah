@@ -60,9 +60,35 @@
     });
     return roots;
   }
+  /* CYCLE4-PERF: مفكّكا فهرس الكلمات وشريحة المعاجم v2 — نسختا
+     هذا الملف من مفكّكي index.html؛ الصيغ القديمة تمر كما هي. */
+  function decodeWordIndex(data) {
+    if (!data || data.v !== 2 || typeof data.r !== 'string' || !Array.isArray(data.w)) return data;
+    var out = {};
+    data.r.split('|').forEach(function (root, i) {
+      var prev = '';
+      (data.w[i] ? data.w[i].split('|') : []).forEach(function (code) {
+        var word = prev.slice(0, Number(code.charAt(0))) + code.slice(1);
+        out[word] = root;
+        prev = word;
+      });
+    });
+    return out;
+  }
+  function decodeLexiconShard(data) {
+    if (Array.isArray(data)) return data;
+    if (!data || data.v !== 2) return data;
+    var pos = 0;
+    return data.r.split('|').map(function (root, i) {
+      var excerpts = (data.e[i] || '').split('').map(function (digit) {
+        return { text: data.t[pos++], book: data.b[Number(digit)] };
+      });
+      return { root: root, excerpts: excerpts };
+    });
+  }
   var engine = null;
   function loadEngine() {
-    if (!engine) engine = Promise.all([get('data/roots.json').then(decodeRootsData), get('data/word-index.json'), get('data/analyzer-lemmas.json')])
+    if (!engine) engine = Promise.all([get('data/roots.json').then(decodeRootsData), get('data/word-index.json').then(decodeWordIndex), get('data/analyzer-lemmas.json')])
       .then(function (a) { return { roots: a[0], wi: a[1], lm: a[2], ri: analyzerBuildRootIndex(a[0]),
         byRoot: Object.fromEntries(a[0].map(function (r) { return [r.letters.join('-'), r]; })) }; });
     return engine;
@@ -70,9 +96,15 @@
   /* أدلة جذر: مدخل المعنى + مقتطفات المعاجم، شارد الحرف الأول فقط */
   function rootEvidence(root) {
     var letter = root.split('-')[0];
+    /* CYCLE4-PERF: شريحة الحرفين أولًا، وملف الحرف الكامل احتياطي
+       لكاش قديم؛ المفكّك يقبل الصيغتين. */
+    var bucket = root.split('-').slice(0, 2).join('-');
     return Promise.all([
       get('data/meanings/' + encodeURIComponent(letter) + '.json').catch(function () { return { meanings: [] }; }),
-      get('data/lexicons/' + encodeURIComponent(letter) + '.json').catch(function () { return []; })
+      get('data/lexicons/' + encodeURIComponent(bucket) + '.json').then(decodeLexiconShard)
+        .catch(function () {
+          return get('data/lexicons/' + encodeURIComponent(letter) + '.json').then(decodeLexiconShard);
+        }).catch(function () { return []; })
     ]).then(function (a) {
       return { meaning: a[0].meanings.find(function (e) { return e.root === root; }) || null,
         excerpts: ((a[1].find(function (e) { return e.root === root; }) || {}).excerpts) || [] };

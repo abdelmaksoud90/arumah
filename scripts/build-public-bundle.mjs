@@ -757,6 +757,20 @@ write('LICENSES.txt', [
      text copied untouched from the data, recorded cross-references and
      same-prefix roots. Nothing invented, no internal surface, no inline
      script/style. */
+  /* CYCLE4-CITE: citation metadata from the bundle's own dictionary
+     index (proven digital source; only Lane has a proven print
+     edition, London 1863-93, and no page is ever invented). */
+  const bookMetaByName = new Map(
+    (outJson('data/dictionary/index.json').meta.books || []).map(b => [b.book, b]));
+  const LANE_BOOK = 'المعجم العربي الإنجليزي';
+  const laneEditionProven = !!((bookMetaByName.get(LANE_BOOK) || {}).printEdition || '')
+    .includes('London 1863-93');
+  const bookHeading = book => book === LANE_BOOK && laneEditionProven
+    ? 'المعجم العربي الإنجليزي — Lane, Arabic-English Lexicon (London 1863-93)'
+    : book;
+  const citeNote = book => book === LANE_BOOK && laneEditionProven
+    ? 'نقل حرفي من Lane, Arabic-English Lexicon، طبعة London 1863-93 المثبتة؛ النص الرقمي CC BY-SA 3.0 مع النسبة، ولا تُنسب صفحة.'
+    : 'نقل حرفي من مصدر رقمي موثّق (مجموعة البيانات GPL-3.0 مع النسبة) بلا طبعة مطبوعة معلنة، فلا تُنسب طبعة أو صفحة.';
   const excerptsByRoot = new Map();
   for (const f of fs.readdirSync(path.join(out, 'data/lexicons'))) {
     if (f === 'index.json') continue;
@@ -827,7 +841,14 @@ write('LICENSES.txt', [
       seenBooks.add(e.book);
       pickedExcerpts.push({ book: e.book, text: clip(text, 400) });
     }
-    let desc = clip(gloss || summary ||
+    /* CYCLE4-CITE: when the summary text itself occurs verbatim inside
+       the attributed quote, it is a verbatim quotation, not a draft:
+       shown once as such, with no draft label (132 roots). */
+    const verbatimSummary = !!(m && m.quote && m.summary &&
+      String(m.quote).trim().includes(String(m.summary).trim()));
+    let desc = clip(gloss ||
+      (verbatimSummary ? `نقل حرفي من ${m.book}: ${summary}` :
+        summary ? `ملخّص بالمعنى لم يُراجَع: ${summary}` : '') ||
       `الجذر ${slug} في أرومة: معناه من المعاجم المسمّاة وآياته ومشتقاته.`, 160);
     if (desc.length < 90 && pickedExcerpts.length) {
       desc = clip(desc + ' — ' + pickedExcerpts[0].text, 160);
@@ -843,20 +864,25 @@ write('LICENSES.txt', [
     let body = '';
     if (gloss) body += `<section><h2>المعنى</h2><div class="card"><p>${esc(gloss)}</p></div></section>`;
     if (m) {
+      /* CYCLE4-CITE: draft label stays on the paraphrase summary only;
+         the verbatim quote carries its own full citation note. */
       const label = m.summaryType === 'editorial'
         ? 'ملخّص تحريري — مسودة، لم تُراجَع'
         : 'ملخّص بالمعنى — مسودة، لم تُراجَع';
-      body += `<section><h2>المعنى من المعاجم</h2><div class="card"><p>${esc(summary)}</p>` +
-        `<p class="note">${label} · المصدر: ${esc(m.book || 'معجم مسمّى')} · مصدر رقمي موثّق بلا طبعة مطبوعة معلنة، فلا تُنسب طبعة أو صفحة.</p></div>`;
-      if (m.quote) body += `<div class="card"><h3>اقتباس حرفي من ${esc(m.book || 'المعجم')}</h3>` +
-        `<p>${esc(clip(m.quote, 600))}</p></div>`;
+      body += `<section><h2>المعنى من المعاجم</h2>`;
+      if (!verbatimSummary) body += `<div class="card"><p>${esc(summary)}</p>` +
+        `<p class="note">${label} · المصدر: ${esc(m.book || 'معجم مسمّى')}.</p></div>`;
+      if (m.quote) body += `<div class="card"><h3>اقتباس حرفي من ${esc(bookHeading(m.book || 'المعجم'))}</h3>` +
+        `<p>${esc(clip(m.quote, 600))}</p><p class="note">${esc(citeNote(m.book))}</p></div>`;
       body += `</section>`;
     }
     if (noMeaning) body += `<section><div class="limits"><p>لا مدخل معنى مسجل لهذا الجذر في المعاجم التسعة المعتمدة عندنا — لا يُخترع له معنى بلا مصدر. صفحة الجذر في أرومة تعرض ما هو مسجل عنه.</p></div></section>`;
     if (pickedExcerpts.length) {
+      /* CYCLE4-CITE: Lane excerpts carry the proven edition in the
+         heading; the licence/attribution note names GPL-3.0/CC BY-SA. */
       body += `<section><h2>من نصوص المعاجم</h2>` + pickedExcerpts.map(e =>
-        `<div class="card"><h3>${esc(e.book)}</h3><p>${esc(e.text)}</p></div>`).join('') +
-        `<p class="note">مقتطفات حرفية منقولة من مصادرها الرقمية الموثّقة، ولا تُنسب لها صفحة مطبوعة؛ نصوصها كاملة في صفحة الجذر.</p></section>`;
+        `<div class="card"><h3>${esc(bookHeading(e.book))}</h3><p>${esc(e.text)}</p></div>`).join('') +
+        `<p class="note">مقتطفات حرفية منقولة من مصادرها الرقمية الموثّقة مع النسبة (مجموعة البيانات GPL-3.0؛ نص Lane الرقمي CC BY-SA 3.0)، ولا تُنسب لها طبعة مطبوعة أو صفحة إلا طبعة Lane المثبتة في عنوانها؛ نصوصها كاملة في صفحة الجذر.</p></section>`;
     }
     if (Array.isArray(r.forms) && r.forms.length) {
       body += `<section><h2>مشتقاته الموثّقة</h2><ul>` + r.forms.map(f =>
@@ -944,8 +970,11 @@ write('LICENSES.txt', [
         body += `</section>`;
       }
     }
+    /* CYCLE4-CITE: structured data gains language + term code; its
+       description is the same honestly labelled desc as the meta tag. */
     const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'DefinedTerm',
-      name: 'الجذر ' + slug, description: clip(desc, 200), url: canonical,
+      name: 'الجذر ' + slug, termCode: slug, inLanguage: 'ar',
+      description: clip(desc, 200), url: canonical,
       inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'أرومة — مرجع جذور العربية', url: SITE + '/' } })
       .replace(/</g, '\\u003c');
     const html = head(`الجذر ${slug} — معناه ومشتقاته | أرومة`, desc, canonical,
@@ -957,8 +986,19 @@ write('LICENSES.txt', [
       `<a class="btn solid" href="../#root/${encodeURIComponent(slug)}">افتح الجذر في أرومة</a></nav></div>` +
       `<p class="kicker">مرجع جذور العربية — مجاني، بلا إعلانات</p><h1>الجذر ${esc(slug)}</h1>` +
       `<p class="motif">${esc(r.letters.join(' ـ '))}</p>` +
-      `<p class="lead">${esc(clip(gloss || summary || 'معناه من المعاجم المسمّاة وآياته ومشتقاته في صفحة واحدة.', 220))}</p>` +
+      `<p class="lead">${esc(clip(gloss ||
+        (verbatimSummary ? summary :
+          summary ? 'ملخّص بالمعنى لم يُراجَع: ' + summary : '') ||
+        'معناه من المعاجم المسمّاة وآياته ومشتقاته في صفحة واحدة.', 220))}</p>` +
       `</div></header><main class="wrap">${body}` +
+      /* CYCLE4-CITE: a ready-to-copy citation line per root page. */
+      `<section><h2>للاستشهاد</h2><p>أرومة، «الجذر ${esc(slug)}»، ` +
+      `arumah.vercel.app/root/${esc(slug)}.html — ` +
+      (noMeaning
+        ? 'لا نص معنى حرفي مسجل لهذا الجذر عندنا، فلا يُستشهد بمعنى منسوب إليه من هذه الصفحة'
+        : 'يُستشهد بالنص الحرفي المنسوب لمعجمه أعلاه' +
+          (m && !verbatimSummary ? '؛ الملخّص بالمعنى لم يُراجَع فلا يُستشهد به وحده' : '')) +
+      `. <a href="../methodology.html">المصادر والتراخيص</a>.</p></section>` +
       `<section><p><a class="btn solid" href="../#root/${encodeURIComponent(slug)}">المعاجم والآيات والمشتقات كاملة في أرومة</a></p>${nav}</section>` +
       `</main>${footer}</body></html>\n`;
     write(`root/${slug}.html`, html);
@@ -980,7 +1020,8 @@ write('LICENSES.txt', [
       `<a class="brand" href="../">أرومة</a><nav class="actions"><a class="btn solid" href="../">ابحث في أرومة</a></nav></div>` +
       `<p class="kicker">مرجع جذور العربية</p><h1>جذور حرف ${esc(letter)}</h1>` +
       `<p class="lead">${arNum(list.length)} جذرًا مسجلًا يبدأ بحرف ${esc(letter)}.</p></div></header>` +
-      `<main class="wrap"><section><ol class="books">${items}</ol></section></main>${footer}</body></html>\n`;
+      /* CYCLE4-CITE: hints beside roots are unreviewed paraphrases. */
+      `<main class="wrap"><section><p class="note">المعنى المختصر بجانب كل جذر ملخّص بالمعنى لم يُراجَع؛ النص الحرفي المنسوب لمعجمه في صفحة الجذر.</p><ol class="books">${items}</ol></section></main>${footer}</body></html>\n`;
     write(`letter/${letter}.html`, html);
   }
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
@@ -1061,6 +1102,150 @@ write('LICENSES.txt', [
   fs.writeFileSync(rootsPath, JSON.stringify(compact));
   console.log(JSON.stringify({ rootsCompact: records.length,
     rootsBytes: fs.statSync(rootsPath).size }));
+}
+
+/* CYCLE4-PERF: structural compression of lexicons + word-index in the
+   visitor bundle only (source data untouched). Lexicons: the index
+   was root -> letter-file for 9,290 roots although the file is
+   derivable, and each letter shard repeated the 9 book names and
+   JSON keys for 34,884 excerpts. Now the index is {v,meta,missing}
+   (the 12 roots without lexicons; file = first two letters,
+   e.g. ك-ت.json), shards are split by first two letters (662
+   buckets, median ~27KB raw instead of a ~900KB letter file) and
+   columnar {v,b:books,r:roots joined,e:book digit per excerpt,
+   t:texts}. Word-index: grouped by root {v,r:roots joined,w:words
+   per root front-coded "shared-prefix-length+suffix"}. Decoders
+   (index.html + assets/public-core.js) also accept the old formats
+   for a returning visitor with a stale cache. Runs AFTER discovery
+   pages (which read the letter shards) and roots compaction, and
+   BEFORE the offline size recompute; the dictionaries pack file
+   list is rewritten to the bucket files so the recompute keeps it
+   whole. Every record is round-trip verified here, or the build
+   fails instead of shipping loss. */
+{
+  const lexDir = path.join(out, 'data/lexicons');
+  const lexIndex = JSON.parse(fs.readFileSync(path.join(lexDir, 'index.json'), 'utf8'));
+  const rootsCompact = JSON.parse(fs.readFileSync(path.join(out, 'data/roots.json'), 'utf8'));
+  const allRoots = rootsCompact.r.split('|').map(r => r.split('').join('-'));
+  const missing = allRoots.filter(r => !(r in lexIndex.roots));
+  const rebuilt = {};
+  for (const r of allRoots) {
+    if (!missing.includes(r)) rebuilt[r] = r.split('-').slice(0, 2).join('-') + '.json';
+  }
+  if (Object.keys(rebuilt).length !== Object.keys(lexIndex.roots).length ||
+      Object.keys(lexIndex.roots).some(r => !(r in rebuilt))) {
+    throw new Error('lexicons compact: index roots not derivable from roots+missing');
+  }
+  const buckets = new Map();
+  let excerptTotal = 0;
+  for (const f of fs.readdirSync(lexDir)) {
+    if (f === 'index.json') continue;
+    const records = JSON.parse(fs.readFileSync(path.join(lexDir, f), 'utf8'));
+    for (const rec of records) {
+      if (Object.keys(rec).sort().join() !== 'excerpts,root') {
+        throw new Error('lexicons compact: unhandled record field on ' + rec.root);
+      }
+      for (const ex of rec.excerpts) {
+        if (Object.keys(ex).sort().join() !== 'book,text') {
+          throw new Error('lexicons compact: unhandled excerpt field on ' + rec.root);
+        }
+        excerptTotal++;
+      }
+      const key = rec.root.split('-').slice(0, 2).join('-');
+      if (rebuilt[rec.root] !== key + '.json') {
+        throw new Error('lexicons compact: shard root not in index ' + rec.root);
+      }
+      if (!buckets.has(key)) buckets.set(key, []);
+      buckets.get(key).push(rec);
+    }
+    fs.rmSync(path.join(lexDir, f));
+  }
+  if (excerptTotal !== (lexIndex.meta || {}).displayedExcerpts) {
+    throw new Error('lexicons compact: excerpt count ' + excerptTotal +
+      ' != displayedExcerpts ' + (lexIndex.meta || {}).displayedExcerpts);
+  }
+  let lexiconBytes = 0;
+  for (const [key, records] of buckets) {
+    const books = [...new Set(records.flatMap(r => r.excerpts.map(e => e.book)))];
+    if (books.length > 10) throw new Error('lexicons compact: >10 books in ' + key);
+    const bookIndex = new Map(books.map((b, i) => [b, i]));
+    const compact = {
+      v: 2, b: books,
+      r: records.map(r => r.root).join('|'),
+      e: records.map(r => r.excerpts.map(e => bookIndex.get(e.book)).join('')),
+      t: records.flatMap(r => r.excerpts.map(e => e.text))
+    };
+    let pos = 0;
+    const decoded = compact.r.split('|').map((root, i) => ({
+      root,
+      excerpts: compact.e[i].split('').map(d => ({ text: compact.t[pos++], book: compact.b[Number(d)] }))
+    }));
+    if (JSON.stringify(decoded) !== JSON.stringify(records)) {
+      throw new Error('lexicons compact round-trip mismatch in ' + key);
+    }
+    const text = JSON.stringify(compact);
+    lexiconBytes += Buffer.byteLength(text);
+    fs.writeFileSync(path.join(lexDir, key + '.json'), text);
+  }
+  fs.writeFileSync(path.join(lexDir, 'index.json'),
+    JSON.stringify({ v: 2, meta: lexIndex.meta, missing }));
+  const wordPath = path.join(out, 'data/word-index.json');
+  const wordIndex = JSON.parse(fs.readFileSync(wordPath, 'utf8'));
+  const wordsByRoot = new Map();
+  for (const [word, root] of Object.entries(wordIndex)) {
+    if (word.includes('|') || root.includes('|')) {
+      throw new Error('word-index compact: separator in ' + word);
+    }
+    if (!wordsByRoot.has(root)) wordsByRoot.set(root, []);
+    wordsByRoot.get(root).push(word);
+  }
+  const frontCode = words => {
+    let prev = '';
+    return words.map(w => {
+      let p = 0;
+      while (p < prev.length && p < w.length && prev[p] === w[p]) p++;
+      p = Math.min(p, 9);
+      const code = p + w.slice(p);
+      prev = w;
+      return code;
+    }).join('|');
+  };
+  const wordCompact = {
+    v: 2,
+    r: [...wordsByRoot.keys()].join('|'),
+    w: [...wordsByRoot.values()].map(frontCode)
+  };
+  const decodedWords = {};
+  wordCompact.r.split('|').forEach((root, i) => {
+    let prev = '';
+    wordCompact.w[i].split('|').forEach(code => {
+      const word = prev.slice(0, Number(code[0])) + code.slice(1);
+      decodedWords[word] = root;
+      prev = word;
+    });
+  });
+  if (Object.keys(decodedWords).length !== Object.keys(wordIndex).length ||
+      Object.entries(wordIndex).some(([w, r]) => decodedWords[w] !== r)) {
+    throw new Error('word-index compact round-trip mismatch');
+  }
+  fs.writeFileSync(wordPath, JSON.stringify(wordCompact));
+  const offlinePath = path.join(out, 'data/offline/index.json');
+  const offline = JSON.parse(fs.readFileSync(offlinePath, 'utf8'));
+  const bucketFiles = [...buckets.keys()].sort()
+    .map(k => ({ file: 'data/lexicons/' + k + '.json', bytes: 0 }));
+  const isLetterShard = f => /^data\/lexicons\/[^/]+\.json$/.test(f.file) &&
+    f.file !== 'data/lexicons/index.json';
+  for (const pack of (offline.meta || {}).packs || []) {
+    if (!(pack.files || []).some(isLetterShard)) continue;
+    pack.files = pack.files.filter(f => !isLetterShard(f));
+    const at = pack.files.findIndex(f => f.file === 'data/lexicons/index.json');
+    pack.files.splice(at >= 0 ? at + 1 : pack.files.length, 0,
+      ...bucketFiles.map(f => ({ ...f })));
+  }
+  fs.writeFileSync(offlinePath, JSON.stringify(offline));
+  console.log(JSON.stringify({ lexiconBuckets: buckets.size, lexiconBytes,
+    lexiconMissing: missing.length, wordIndexRoots: wordsByRoot.size,
+    wordIndexBytes: fs.statSync(wordPath).size }));
 }
 
 /* Offline sizes must describe the bundle actually shipped, not the
