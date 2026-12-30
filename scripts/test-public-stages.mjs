@@ -87,14 +87,19 @@ if (exists('tools.html')) {
     ok(!/hawramani|huggingface|data\/raw|githubHead|syncEntries|coveragePct|goldCorrect|qualityScore|completenessAverage|reviewTotal|conflictTotal|missingGaps/.test(text), 'public data meta scan ' + f);
   }
   const pubIndex = read('dist-public/index.html');
+  /* Cycle 5: inline script/style extracted to hashed assets; checks
+     that scan code read document + extracted assets together. */
+  const pubAssets = files.filter(f => /^assets\/app-[0-9a-f]+\.(?:js|css)$/.test(f))
+    .map(f => read('dist-public/' + f)).join('\n');
+  const pubCode = pubIndex + '\n' + pubAssets;
   ok(pubIndex.includes('مهندس أحمد عبد المقصود') && pubIndex.includes('٠١٢٠٢٢٢٤١١٨'), 'public owner credit kept');
   ok(exists('dist-public/LICENSES.txt') && read('dist-public/LICENSES.txt').includes('GPL-3.0'), 'public licences kept');
   /* Gate 0 (2026-12-26): the bundle itself must open roots. Static halves
      of the killer: tier badge kept whole, internal root-page calls gone,
      offline retry works under CSP, offline sizes describe this bundle,
      no quality meta in public lexical data. */
-  ok(pubIndex.includes('id="rootVerifyBadge"') && pubIndex.includes("getElementById('rootVerifyBadge')"), 'public tier badge whole');
-  ok(!/loadRootConflicts|renderRootCompleteness\(|conflictCard|تعارض مسجل لهذا الجذر/.test(pubIndex), 'public no dangling internal root calls');
+  ok(pubIndex.includes('id="rootVerifyBadge"') && pubCode.includes("getElementById('rootVerifyBadge')"), 'public tier badge whole');
+  ok(!/loadRootConflicts|renderRootCompleteness\(|conflictCard|تعارض مسجل لهذا الجذر/.test(pubCode), 'public no dangling internal root calls');
   ok(!/\son\w+=/.test(read('dist-public/assets/offline.html')), 'public offline retry no inline handler');
   ok(!/fieldCompleteness|legacyPosMapping/.test(read('dist-public/data/lexical/index.json')), 'public lexical no quality meta');
   {
@@ -130,11 +135,11 @@ if (exists('tools.html')) {
       'citation Lane edition survives bundle');
     ok(!/الطبعة والمجلد والصفحة: غير مسجل|الطبعة: غير مسجل/.test(pubIndex),
       'citation no edition غير مسجل in public index');
-    ok(pubIndex.includes('مصدر رقمي موثّق بلا طبعة مطبوعة معلنة'),
+    ok(pubCode.includes('مصدر رقمي موثّق بلا طبعة مطبوعة معلنة'),
       'citation honest digital-source wording');
-    ok(!/__ARWMA_(?:INDEX|QURAN|QURAN_WORDS|QURAN_VERSE_ROOTS)__\s*=/.test(pubIndex),
+    ok(!/__ARWMA_(?:INDEX|QURAN|QURAN_WORDS|QURAN_VERSE_ROOTS)__\s*=/.test(pubCode),
       'first-load duplicated embedded data stripped');
-    ok(pubIndex.includes('__ARWMA_ROOTS__'), 'first-load 10-root fallback kept');
+    ok(pubCode.includes('__ARWMA_ROOTS__'), 'first-load 10-root fallback kept');
     ok(an('انترنت').analyses[0].root == null && an('لابتوب').analyses[0].root == null &&
        an('فيديو').analyses[0].root == null, 'analyzer loanwords not stolen');
     ok(an('ولات').analyses[0].root === 'ل-و-ت', 'analyzer ولات gold root');

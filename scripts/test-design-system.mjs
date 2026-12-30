@@ -60,7 +60,7 @@ check('summary exact',meta.summary.tokens===70&&
  meta.summary.colorTokens===29&&meta.summary.darkParity===29&&
  meta.summary.undefinedVars===0&&
  meta.summary.hardcodedHexOutsideTokens===1&&
- meta.summary.cssClasses===434&&meta.summary.componentGroups===12&&
+ meta.summary.cssClasses===442&&meta.summary.componentGroups===12&&
  meta.summary.newNavButtons===0&&meta.summary.fetchedOnHomepage===false&&
  meta.summary.precached===false);
 /* إعادة عدّ الاستعمالات */
@@ -89,7 +89,7 @@ check('no targeted literals outside tokens',
 /* المكونات إعادة حساب */
 const classes=[...new Set([...css.matchAll(/\.([A-Za-z][\w-]*)/g)]
  .map(m=>m[1]))].sort();
-check('css classes recorded 434 current exact',meta.summary.cssClasses===434&&classes.length===434);
+check('css classes recorded 442 current exact',meta.summary.cssClasses===442&&classes.length===442);
 const defs={cards:c=>c.endsWith('-card'),buttons:c=>c.endsWith('-btn'),
  forms:c=>c.endsWith('-form')||c.endsWith('-input'),
  tables:c=>c.includes('table'),
@@ -116,9 +116,9 @@ check('dark rtl viewport',html.includes('<html lang="ar" dir="rtl">')&&
 check('inventory baseline',meta.inventory.roots===9302&&
  meta.inventory.records===30215&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktbVerses===279&&
- meta.inventory.elmVerses===728&&meta.inventory.coveragePct===98.54&&
+ meta.inventory.elmVerses===728&&meta.inventory.coveragePct===98.69&&
  meta.inventory.meanings===9290&&meta.inventory.senses===9380&&
- meta.inventory.evidence===85181&&meta.inventory.patterns===41);
+ meta.inventory.evidence===85153&&meta.inventory.patterns===41);
 check('gold unchanged',meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
  meta.inventory.gold.wrongTokens===27&&meta.inventory.gold.override===0);

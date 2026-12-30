@@ -2,7 +2,7 @@
  "meta": {
   "phase": 56,
   "name": "Scalability",
-  "builtAt": "2026-12-27T12:54:41.484Z",
+  "builtAt": "2026-12-30T15:28:29.227Z",
   "publishState": {
    "liveVersion": "published-current",
    "localServiceWorker": "published-current",
@@ -37,7 +37,7 @@
    "budgetFailures": 0,
    "layers": 80,
    "files": 1156,
-   "bytes": 314616812,
+   "bytes": 314617014,
    "largestShardBytes": 3405295,
    "simulationScales": 3,
    "newNavButtons": 0,
@@ -47,7 +47,7 @@
   "shardStats": {
    "layers": 80,
    "files": 1156,
-   "bytes": 314616812,
+   "bytes": 314617014,
    "largestShardBytes": 3405295,
    "medianShardBytes": 34627,
    "shardsOver1MB": 104,
@@ -174,9 +174,9 @@
    {
     "name": "benchmark",
     "files": 1,
-    "bytes": 11283,
-    "largestFileBytes": 11283,
-    "medianFileBytes": 11283
+    "bytes": 11286,
+    "largestFileBytes": 11286,
+    "medianFileBytes": 11286
    },
    {
     "name": "benchmark-dataset",
@@ -195,9 +195,9 @@
    {
     "name": "code-cleanup",
     "files": 1,
-    "bytes": 16797,
-    "largestFileBytes": 16797,
-    "medianFileBytes": 16797
+    "bytes": 16936,
+    "largestFileBytes": 16936,
+    "medianFileBytes": 16936
    },
    {
     "name": "comparison",
@@ -314,9 +314,9 @@
    {
     "name": "final-benchmark",
     "files": 1,
-    "bytes": 20578,
-    "largestFileBytes": 20578,
-    "medianFileBytes": 20578
+    "bytes": 20580,
+    "largestFileBytes": 20580,
+    "medianFileBytes": 20580
    },
    {
     "name": "final-code-audit",
@@ -461,9 +461,9 @@
    {
     "name": "literature",
     "files": 2,
-    "bytes": 1832774,
-    "largestFileBytes": 1707060,
-    "medianFileBytes": 1707060
+    "bytes": 1832773,
+    "largestFileBytes": 1707059,
+    "medianFileBytes": 1707059
    },
    {
     "name": "meanings",
@@ -482,9 +482,9 @@
    {
     "name": "mobile",
     "files": 1,
-    "bytes": 14030,
-    "largestFileBytes": 14030,
-    "medianFileBytes": 14030
+    "bytes": 14089,
+    "largestFileBytes": 14089,
+    "medianFileBytes": 14089
    },
    {
     "name": "nlp",
@@ -682,10 +682,10 @@
    {
     "syntheticWords": 100000,
     "syntheticRelations": 100000,
-    "indexBuildMs": 22.34,
-    "lookup10kMs": 2.49,
-    "filterScanMs": 1.34,
-    "relationScanMs": 1.65,
+    "indexBuildMs": 21.25,
+    "lookup10kMs": 2.26,
+    "filterScanMs": 1.4,
+    "relationScanMs": 1.53,
     "pageSliceMs": 0,
     "jsonBytes": 4155261,
     "heapDeltaMB": 1.1
@@ -693,21 +693,21 @@
    {
     "syntheticWords": 500000,
     "syntheticRelations": 500000,
-    "indexBuildMs": 214.78,
-    "lookup10kMs": 5.68,
-    "filterScanMs": 5.87,
-    "relationScanMs": 9.4,
+    "indexBuildMs": 243.47,
+    "lookup10kMs": 2.75,
+    "filterScanMs": 6.03,
+    "relationScanMs": 9.42,
     "pageSliceMs": 0,
     "jsonBytes": 21666291,
-    "heapDeltaMB": 74.3
+    "heapDeltaMB": 74.2
    },
    {
     "syntheticWords": 1000000,
     "syntheticRelations": 1000000,
-    "indexBuildMs": 517.86,
-    "lookup10kMs": 4.62,
-    "filterScanMs": 11.78,
-    "relationScanMs": 17.51,
+    "indexBuildMs": 492.08,
+    "lookup10kMs": 3.06,
+    "filterScanMs": 12.26,
+    "relationScanMs": 18.08,
     "pageSliceMs": 0,
     "jsonBytes": 43554801,
     "heapDeltaMB": 247.8
@@ -717,28 +717,28 @@
    {
     "multiple": 2,
     "records": 60430,
-    "projectedBytes": 629233624,
+    "projectedBytes": 629234028,
     "projectedLargestShardBytes": 6810590,
     "note": "إسقاط خطي بلا إعادة تقسيم شرائح"
    },
    {
     "multiple": 5,
     "records": 151075,
-    "projectedBytes": 1573084060,
+    "projectedBytes": 1573085070,
     "projectedLargestShardBytes": 17026475,
     "note": "إسقاط خطي بلا إعادة تقسيم شرائح"
    },
    {
     "multiple": 10,
     "records": 302150,
-    "projectedBytes": 3146168120,
+    "projectedBytes": 3146170140,
     "projectedLargestShardBytes": 34052950,
     "note": "إسقاط خطي بلا إعادة تقسيم شرائح"
    },
    {
     "multiple": 33,
     "records": 997095,
-    "projectedBytes": 10382354796,
+    "projectedBytes": 10382361462,
     "projectedLargestShardBytes": 112374735,
     "note": "نحو مليون سجل"
    }
@@ -772,17 +772,17 @@
    {
     "id": "millions-words",
     "status": "simulated-tmp-only",
-    "evidence": "محاكاة مليون كلمة اصطناعية في /tmp: فهرس 517.86ms وبحث 10k ‏4.62ms ومسح ترشيح 11.78ms؛ لا بيانات اصطناعية في data"
+    "evidence": "محاكاة مليون كلمة اصطناعية في /tmp: فهرس 492.08ms وبحث 10k ‏3.06ms ومسح ترشيح 12.26ms؛ لا بيانات اصطناعية في data"
    },
    {
     "id": "millions-relations",
     "status": "simulated-tmp-only",
-    "evidence": "محاكاة مليون علاقة اصطناعية: مسح نوع وسيطه 17.51ms؛ العلاقات الحالية المسجلة 1342 دلالية و85153 دليلًا"
+    "evidence": "محاكاة مليون علاقة اصطناعية: مسح نوع وسيطه 18.08ms؛ العلاقات الحالية المسجلة 1342 دلالية و85153 دليلًا"
    },
    {
     "id": "large-data",
     "status": "measured",
-    "evidence": "1156 ملفًا و314616812 بايت وأكبر شريحة 3405295 بايت و10413 بايت/سجل"
+    "evidence": "1156 ملفًا و314617014 بايت وأكبر شريحة 3405295 بايت و10413 بايت/سجل"
    }
   ],
   "budgets": [
@@ -806,7 +806,7 @@
     "id": "sim-1m-lookup10k",
     "label": "بحث 10k في مليون اصطناعي وسيطًا",
     "limit": 50,
-    "actual": 4.62,
+    "actual": 3.06,
     "unit": "ms",
     "pass": true
    },
@@ -814,7 +814,7 @@
     "id": "sim-1m-filter",
     "label": "مسح ترشيح مليون اصطناعي وسيطًا",
     "limit": 500,
-    "actual": 11.78,
+    "actual": 12.26,
     "unit": "ms",
     "pass": true
    },
@@ -830,7 +830,7 @@
     "id": "homepage-raw",
     "label": "حجم الصفحة الخام",
     "limit": 2100000,
-    "actual": 1903756,
+    "actual": 1906777,
     "unit": "bytes",
     "pass": true
    }
@@ -844,11 +844,11 @@
    "simulationTmpOnly": true
   },
   "bottlenecks": [
-   "الصفحة ملف واحد 1903756 بايت؛ نمو الواجهات يرفعه خطيًا وتقسيمه بنيوي",
+   "الصفحة ملف واحد 1906777 بايت؛ نمو الواجهات يرفعه خطيًا وتقسيمه بنيوي",
    "أكبر شريحة 3405295 بايت؛ عند نمو ×5 بلا إعادة تقسيم تتجاوز 17MB",
-   "لا Worker: الترشيح الكبير على الخيط الرئيسي؛ مسح مليون اصطناعي 11.78ms في Node وأبطأ على هاتف",
+   "لا Worker: الترشيح الكبير على الخيط الرئيسي؛ مسح مليون اصطناعي 12.26ms في Node وأبطأ على هاتف",
    "الاستضافة ثابتة: لا خادم ولا قاعدة؛ كل نمو يدفع ثمنه تحميل شرائح وكاش جهاز",
-   "إسقاط ×33 نحو مليون سجل = 10382354796 بايت بلا إعادة تقسيم — غير عملي كتحميل كامل، والكسول وحده يبقيه ممكنًا"
+   "إسقاط ×33 نحو مليون سجل = 10382361462 بايت بلا إعادة تقسيم — غير عملي كتحميل كامل، والكسول وحده يبقيه ممكنًا"
   ],
   "limitations": [
    "المحاكاة اصطناعية في /tmp بأشكال مبسطة لا بيانات عربية حقيقية؛ توقيتات Node لا هاتف",
@@ -859,7 +859,7 @@
    "roots": "2bf0c448a1351bd505c1e8686a394d29c0a3feee7df62108655fa9830c88b135",
    "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
    "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
-   "index": "656c26c5b3609d943be8a1f8ef4d3d317dd0ac6b8ac3add7553c2c7ca6fbc51b"
+   "index": "4fb567e3397ea8915671ff30d25e64c45fce7b38b0771965bd038da555364b6d"
   },
   "_sizePad": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
  }

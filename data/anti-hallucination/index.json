@@ -3,7 +3,7 @@
   "phase": 36,
   "name": "AI ANTI-HALLUCINATION",
   "schemaVersion": 1,
-  "builtAt": "2026-12-19T04:43:03.205Z",
+  "builtAt": "2026-12-30T15:12:07.528Z",
   "declaration": "منع هلوسة حتمي بلا نموذج توليدي: ممنوع اختراع جذر أو معنى أو مصدر أو استشهاد أو آية أو حديث أو صفحة أو تكرار؛ عند غياب البيانات UNKNOWN / INSUFFICIENT EVIDENCE — «لا توجد بيانات موثقة كافية.» لا دليل مسجل.",
   "method": "تحقق من ادعاء منظم ضد طبقات مسجلة فقط (جذور/معانٍ/فهرس كلمات/مصحف حرفي/أوزان/كتب تسعة) + حارس إجابة مساعد يحجب غير المستوفي + تدقيق استشهادات على أسطح المساعد والتصدير والواجهة.",
   "unknownLabel": "UNKNOWN / INSUFFICIENT EVIDENCE — لا توجد بيانات موثقة كافية. لا دليل مسجل",
@@ -381,13 +381,13 @@
    "verses": 6236,
    "meanings": 9290,
    "senses": 9380,
-   "evidence": 85181,
+   "evidence": 85153,
    "patterns": 41,
    "books": 9,
    "booksWithPage": 0,
    "hadithRecords": 0,
-   "poetryRecords": 521,
-   "proseRecords": 2143,
+   "poetryRecords": 518,
+   "proseRecords": 2118,
    "inscriptionRecords": 0,
    "assistantCases": 16,
    "quranMismatch": 0,
@@ -401,7 +401,7 @@
     "particleOverrideDistinct": 0,
     "particleOverrideTokens": 0
    },
-   "coveragePct": 98.54,
+   "coveragePct": 98.69,
    "generativeInference": 0,
    "externalModel": 0
   },
@@ -439,15 +439,15 @@
    },
    {
     "path": "data/grounded-assistant/index.json",
-    "sha256": "86b146c0392109e9b72e7ed1ef1c9c8c5d3c677ea42e48ac8bba710b2c231104"
+    "sha256": "50d8c1b87b4270be928baa3f701ae3820fd17aee5b0b79233efe01c10ca567b4"
    },
    {
     "path": "data/academic-export/index.json",
-    "sha256": "b18972d89da6fe57f8a2969946fe92d954bc61b80815a2e88096d2669625a24c"
+    "sha256": "35502468b775654acb7285bc5c63464e8c11958f545c72f71a2e09c3261cf733"
    },
    {
     "path": "data/evidence/index.json",
-    "sha256": "229c3ad86de783366da713e29b228d2c8bfc3b29056a0eea2a4e4ee0a6a28983"
+    "sha256": "3a0177ba020000ca9fef5faa6a6732b8b943d48bc3a432b0b5d800a52a9d9282"
    }
   ]
  }

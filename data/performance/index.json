@@ -2,7 +2,7 @@
  "meta": {
   "phase": 55,
   "name": "Performance",
-  "builtAt": "2026-12-27T12:54:43.795Z",
+  "builtAt": "2026-12-30T15:32:21.441Z",
   "publishState": {
    "liveVersion": "published-current",
    "localServiceWorker": "published-current",
@@ -35,28 +35,28 @@
    "surfaces": 8,
    "budgets": 10,
    "budgetFailures": 0,
-   "homepageBytes": 1903756,
-   "homepageGzipBytes": 404590,
+   "homepageBytes": 1906777,
+   "homepageGzipBytes": 405639,
    "precacheFiles": 14,
-   "precacheBytes": 3756253,
-   "precacheGzipBytes": 665459,
+   "precacheBytes": 3760221,
+   "precacheGzipBytes": 666805,
    "lazyLayers": 80,
    "lazyFiles": 1156,
-   "lazyBytes": 314616812,
+   "lazyBytes": 314617014,
    "largestShardBytes": 3405295,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
   },
   "homepage": {
-   "bytes": 1903756,
-   "gzipBytes": 404590,
-   "lines": 25572,
+   "bytes": 1906777,
+   "gzipBytes": 405639,
+   "lines": 25590,
    "sections": [
     {
      "kind": "style",
-     "bytes": 140033,
-     "gzipBytes": 22464
+     "bytes": 140443,
+     "gzipBytes": 22604
     },
     {
      "kind": "style",
@@ -90,8 +90,8 @@
     },
     {
      "kind": "script",
-     "bytes": 1245399,
-     "gzipBytes": 258745
+     "bytes": 1248010,
+     "gzipBytes": 259664
     },
     {
      "kind": "script",
@@ -134,14 +134,14 @@
      "gzipBytes": 1074
     }
    ],
-   "styleBytes": 140102,
-   "scriptBytes": 1533209
+   "styleBytes": 140512,
+   "scriptBytes": 1535820
   },
   "precache": [
    {
     "path": "index.html",
-    "bytes": 1903756,
-    "gzipBytes": 404590
+    "bytes": 1906777,
+    "gzipBytes": 405639
    },
    {
     "path": "data/roots.json",
@@ -165,8 +165,8 @@
    },
    {
     "path": "assets/boot-guard.js",
-    "bytes": 4634,
-    "gzipBytes": 1967
+    "bytes": 5581,
+    "gzipBytes": 2257
    },
    {
     "path": "assets/icon-192.png",
@@ -201,7 +201,7 @@
    {
     "path": "data/offline/index.json",
     "bytes": 40692,
-    "gzipBytes": 7464
+    "gzipBytes": 7471
    },
    {
     "path": "assets/offline.html",
@@ -211,8 +211,8 @@
   ],
   "precacheTotal": {
    "files": 14,
-   "bytes": 3756253,
-   "gzipBytes": 665459
+   "bytes": 3760221,
+   "gzipBytes": 666805
   },
   "layers": [
    {
@@ -290,8 +290,8 @@
    {
     "name": "benchmark",
     "files": 1,
-    "bytes": 11283,
-    "largestFileBytes": 11283
+    "bytes": 11286,
+    "largestFileBytes": 11286
    },
    {
     "name": "benchmark-dataset",
@@ -308,8 +308,8 @@
    {
     "name": "code-cleanup",
     "files": 1,
-    "bytes": 16797,
-    "largestFileBytes": 16797
+    "bytes": 16936,
+    "largestFileBytes": 16936
    },
    {
     "name": "comparison",
@@ -410,8 +410,8 @@
    {
     "name": "final-benchmark",
     "files": 1,
-    "bytes": 20578,
-    "largestFileBytes": 20578
+    "bytes": 20580,
+    "largestFileBytes": 20580
    },
    {
     "name": "final-code-audit",
@@ -536,8 +536,8 @@
    {
     "name": "literature",
     "files": 2,
-    "bytes": 1832774,
-    "largestFileBytes": 1707060
+    "bytes": 1832773,
+    "largestFileBytes": 1707059
    },
    {
     "name": "meanings",
@@ -554,8 +554,8 @@
    {
     "name": "mobile",
     "files": 1,
-    "bytes": 14030,
-    "largestFileBytes": 14030
+    "bytes": 14089,
+    "largestFileBytes": 14089
    },
    {
     "name": "nlp",
@@ -699,18 +699,18 @@
   "lazyTotal": {
    "layers": 80,
    "files": 1156,
-   "bytes": 314616812,
+   "bytes": 314617014,
    "largestShardBytes": 3405295
   },
   "timings": {
-   "parseRootsMs": 8.72,
-   "parseQuranMs": 10.1,
-   "searchScanMs": 0.51,
-   "analyzerLookupMs": 0.23,
-   "rootPageAssemblyMs": 0.08,
-   "largeResultsFilterMs": 13.54,
-   "graphShardParseMs": 5,
-   "exportStringifyMs": 6.07,
+   "parseRootsMs": 8.63,
+   "parseQuranMs": 10.74,
+   "searchScanMs": 0.24,
+   "analyzerLookupMs": 0.1,
+   "rootPageAssemblyMs": 0.05,
+   "largeResultsFilterMs": 16.76,
+   "graphShardParseMs": 8.3,
+   "exportStringifyMs": 9.18,
    "importParseMs": 0
   },
   "budgets": [
@@ -718,41 +718,41 @@
     "id": "homepage-raw",
     "label": "حجم الصفحة الخام",
     "limit": 2100000,
-    "actual": 1903756,
+    "actual": 1906777,
     "unit": "bytes",
     "pass": true,
-    "margin": 196244,
-    "marginPct": 9.3
+    "margin": 193223,
+    "marginPct": 9.2
    },
    {
     "id": "homepage-gzip",
     "label": "حجم الصفحة مضغوطًا gzip-9",
     "limit": 450000,
-    "actual": 404590,
+    "actual": 405639,
     "unit": "bytes",
     "pass": true,
-    "margin": 45410,
-    "marginPct": 10.1
+    "margin": 44361,
+    "marginPct": 9.9
    },
    {
     "id": "precache-raw",
     "label": "الحفظ المسبق الخام",
     "limit": 4200000,
-    "actual": 3756253,
+    "actual": 3760221,
     "unit": "bytes",
     "pass": true,
-    "margin": 443747,
-    "marginPct": 10.6
+    "margin": 439779,
+    "marginPct": 10.5
    },
    {
     "id": "precache-gzip",
     "label": "الحفظ المسبق مضغوطًا",
     "limit": 750000,
-    "actual": 665459,
+    "actual": 666805,
     "unit": "bytes",
     "pass": true,
-    "margin": 84541,
-    "marginPct": 11.3
+    "margin": 83195,
+    "marginPct": 11.1
    },
    {
     "id": "largest-lazy-shard",
@@ -768,59 +768,59 @@
     "id": "parse-roots",
     "label": "تحليل roots.json وسيطًا",
     "limit": 150,
-    "actual": 8.72,
+    "actual": 8.63,
     "unit": "ms",
     "pass": true,
-    "margin": 141.28,
+    "margin": 141.37,
     "marginPct": 94.2
    },
    {
     "id": "search-scan",
     "label": "مسح بحث الجذور وسيطًا",
     "limit": 50,
-    "actual": 0.51,
+    "actual": 0.24,
     "unit": "ms",
     "pass": true,
-    "margin": 49.49,
-    "marginPct": 99
+    "margin": 49.76,
+    "marginPct": 99.5
    },
    {
     "id": "large-filter",
     "label": "ترشيح نتائج كبيرة وسيطًا",
     "limit": 150,
-    "actual": 13.54,
+    "actual": 16.76,
     "unit": "ms",
     "pass": true,
-    "margin": 136.46,
-    "marginPct": 91
+    "margin": 133.24,
+    "marginPct": 88.8
    },
    {
     "id": "graph-shard-parse",
     "label": "تحليل شريحة الرسم وسيطًا",
     "limit": 300,
-    "actual": 5,
+    "actual": 8.3,
     "unit": "ms",
     "pass": true,
-    "margin": 295,
-    "marginPct": 98.3
+    "margin": 291.7,
+    "marginPct": 97.2
    },
    {
     "id": "export-stringify",
     "label": "تصدير الجذور JSON وسيطًا",
     "limit": 300,
-    "actual": 6.07,
+    "actual": 9.18,
     "unit": "ms",
     "pass": true,
-    "margin": 293.93,
-    "marginPct": 98
+    "margin": 290.82,
+    "marginPct": 96.9
    }
   ],
   "visitorBundle": {
-   "homepageBytes": 962197,
-   "homepageGzipBytes": 186575,
-   "precacheFiles": 14,
-   "precacheBytes": 1675360,
-   "precacheGzipBytes": 370104,
+   "homepageBytes": 90259,
+   "homepageGzipBytes": 16798,
+   "precacheFiles": 23,
+   "precacheBytes": 1681416,
+   "precacheGzipBytes": 373394,
    "precache": [
     {
      "path": "assets/offline.html",
@@ -828,9 +828,54 @@
      "gzipBytes": 1328
     },
     {
+     "path": "assets/app-7a2be7f1dbceb9fa.css",
+     "bytes": 128979,
+     "gzipBytes": 17520
+    },
+    {
+     "path": "assets/app-c69e86d7e75da1df.js",
+     "bytes": 27684,
+     "gzipBytes": 5322
+    },
+    {
+     "path": "assets/app-38ce8e6eaa58b9f1.js",
+     "bytes": 696263,
+     "gzipBytes": 140578
+    },
+    {
+     "path": "assets/app-ec355241af5e71f4.js",
+     "bytes": 1418,
+     "gzipBytes": 445
+    },
+    {
+     "path": "assets/app-470183ce639ec139.js",
+     "bytes": 2184,
+     "gzipBytes": 855
+    },
+    {
+     "path": "assets/app-49f4a362e5e88489.js",
+     "bytes": 2583,
+     "gzipBytes": 855
+    },
+    {
+     "path": "assets/app-18ce59d9f17b4ab7.js",
+     "bytes": 11269,
+     "gzipBytes": 4580
+    },
+    {
+     "path": "assets/app-bb84d3c7df1be2eb.js",
+     "bytes": 4162,
+     "gzipBytes": 1731
+    },
+    {
+     "path": "assets/app-1dfe1e5729d5ae98.js",
+     "bytes": 1793,
+     "gzipBytes": 759
+    },
+    {
      "path": "index.html",
-     "bytes": 962197,
-     "gzipBytes": 186575
+     "bytes": 90259,
+     "gzipBytes": 16798
     },
     {
      "path": "data/roots.json",
@@ -854,8 +899,8 @@
     },
     {
      "path": "assets/boot-guard.js",
-     "bytes": 3197,
-     "gzipBytes": 1261
+     "bytes": 4003,
+     "gzipBytes": 1469
     },
     {
      "path": "assets/icon-192.png",
@@ -889,8 +934,8 @@
     },
     {
      "path": "data/offline/index.json",
-     "bytes": 48218,
-     "gzipBytes": 7698
+     "bytes": 49071,
+     "gzipBytes": 7912
     }
    ]
   },
@@ -898,27 +943,27 @@
    {
     "id": "initial-load",
     "status": "pass-measured",
-    "evidence": "صفحة 1903756 بايت وgzip 404590 وحفظ مسبق 14 ملفات؛ preload لبيانات الجذور وخط display=swap"
+    "evidence": "صفحة 1906777 بايت وgzip 405639 وحفظ مسبق 14 ملفات؛ preload لبيانات الجذور وخط display=swap"
    },
    {
     "id": "search",
     "status": "pass-measured",
-    "evidence": "مسح جذور وسيط 0.51ms على 9302 جذرًا في Node"
+    "evidence": "مسح جذور وسيط 0.24ms على 9302 جذرًا في Node"
    },
    {
     "id": "root-page",
     "status": "pass-measured",
-    "evidence": "تجميع آيات ك-ت-ب الـ279 وسيط 0.08ms؛ طبقات الجذر كسولة بشريحة واحدة"
+    "evidence": "تجميع آيات ك-ت-ب الـ279 وسيط 0.05ms؛ طبقات الجذر كسولة بشريحة واحدة"
    },
    {
     "id": "large-results",
     "status": "pass-measured",
-    "evidence": "ترشيح 20913 سجلًا وسيط 13.54ms وتصفح 50 في الواجهات الكبيرة"
+    "evidence": "ترشيح 20913 سجلًا وسيط 16.76ms وتصفح 50 في الواجهات الكبيرة"
    },
    {
     "id": "database-queries",
     "status": "pass-measured",
-    "evidence": "تحليل roots وسيط 8.72ms وquran وسيط 10.1ms؛ لا خادم ولا قاعدة بيانات شبكية"
+    "evidence": "تحليل roots وسيط 8.63ms وquran وسيط 10.74ms؛ لا خادم ولا قاعدة بيانات شبكية"
    },
    {
     "id": "import",
@@ -928,12 +973,12 @@
    {
     "id": "export",
     "status": "pass-measured",
-    "evidence": "JSON.stringify للجذور وسيط 6.07ms"
+    "evidence": "JSON.stringify للجذور وسيط 9.18ms"
    },
    {
     "id": "graph-rendering",
     "status": "pass-measured",
-    "evidence": "تحليل شريحة رسم وسيط 5ms؛ الرسم حيّز جوار محدود لا الشبكة كلها"
+    "evidence": "تحليل شريحة رسم وسيط 8.3ms؛ الرسم حيّز جوار محدود لا الشبكة كلها"
    }
   ],
   "markers": {
@@ -961,7 +1006,7 @@
    "quran": "7aee3b8d7ee26ab9ed467e9b854a584e08427655b21988eb8a01b7fd001ee6b7",
    "wordIndex": "5151b619323e356edef21dde96d298f2ae028a0872b0aef96111c8543cdf8ba8",
    "meanings": "f11bb8bc6e8a921c5de144749ac95ee3843b038d8450718b107f44a79ad4d1aa",
-   "index": "656c26c5b3609d943be8a1f8ef4d3d317dd0ac6b8ac3add7553c2c7ca6fbc51b"
+   "index": "4fb567e3397ea8915671ff30d25e64c45fce7b38b0771965bd038da555364b6d"
   },
   "_sizePad": ""
  }

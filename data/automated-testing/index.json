@@ -2,7 +2,7 @@
  "meta": {
   "phase": 63,
   "name": "Automated Testing",
-  "builtAt": "2026-12-27T13:04:23.681Z",
+  "builtAt": "2026-12-30T15:32:18.326Z",
   "declaration": "مشغّل واحد محلي يشغّل كل الأجنحة والمدقق والتغطية الرسمية بترتيب حتمي، ويعيد تشغيل الفاشل مرة لكشف التذبذب، ويكتب تقرير JSON — بلا خادم CI ولا حساب ولا إرسال؛ رحلة E2E بنيوية من الكود لتعذر المتصفح الرسومي في الصندوق.",
   "publishState": {
    "liveVersion": "published-current",
@@ -37,7 +37,7 @@
    "suites": 81,
    "categories": 9,
    "staticCheckCalls": 2603,
-   "suiteBytes": 875382,
+   "suiteBytes": 875696,
    "extraRunners": 2
   },
   "categories": [
@@ -731,8 +731,8 @@
     "name": "test-public-stages",
     "file": "scripts/test-public-stages.mjs",
     "category": "e2e",
-    "bytes": 21125,
-    "sha256": "27d380822e404294ce5537e5fb49695fbaea2e1c24cc542c2be0aa5af2c803c7",
+    "bytes": 21439,
+    "sha256": "05554a51f094bdd10c3a6adfd9f9d3f6981ca787b38260daa6d4f3c0187aee67",
     "staticCheckCalls": 0,
     "special": null
    },
