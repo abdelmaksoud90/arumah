@@ -2,7 +2,7 @@
  "meta": {
   "phase": 59,
   "name": "العمل دون اتصال — Offline",
-  "builtAt": "2026-12-30T15:32:24.916Z",
+  "builtAt": "2026-12-30T16:23:04.385Z",
   "declaration": "دون اتصال جزئي صادق: precache صغير مقيس للأساسيات، وطبقات كسولة تُخزَّن بعد أول استعمال أو بحزم اختيارية بطلبك وبأحجام معلنة. لا ادعاء أن التطبيق كامل دون اتصال، ولا مزامنة ولا حساب.",
   "inventory": {
    "roots": 9302,
@@ -23,8 +23,8 @@
     {
      "url": "index.html",
      "file": "index.html",
-     "bytes": 1906777,
-     "sha256": "4fb567e3397ea8915671ff30d25e64c45fce7b38b0771965bd038da555364b6d"
+     "bytes": 1910476,
+     "sha256": "2f1a83b6375543fbd070904cc6668b0e82f7bd8c4dee92cbfdf8c96faed0b763"
     },
     {
      "url": "data/roots.json",
@@ -96,7 +96,7 @@
      "url": "data/offline/index.json",
      "file": "data/offline/index.json",
      "bytes": 40692,
-     "sha256": "95e18e225fe56936a60335f6fd816a7d83a013bb1140b46e585d9528902f1767"
+     "sha256": "ac605525a31c9cdc26eb418460bd972723ffd8ef84e85427cdf22d709b31583c"
     },
     {
      "url": "assets/offline.html",
@@ -106,9 +106,9 @@
     }
    ],
    "entryCount": 14,
-   "bytes": 3760221,
+   "bytes": 3763920,
    "uniqueFiles": 14,
-   "uniqueBytes": 3760221,
+   "uniqueBytes": 3763920,
    "note": "data/offline/index.json مرجع ذاتي: حجمه وبصمته داخل نفسه لا يثبتان بعد إعادة البناء، ويُحدَّث بـSWR؛ بلا تكرار ./؛ ملفات حرجة صغيرة مضافة (analyzer-lemmas/meanings-index/weights/offline-index) ضمن ميزانية معاد تأسيسها موثقة"
   },
   "runtime": {
@@ -342,7 +342,7 @@
     {
      "layer": "final-benchmark",
      "files": 1,
-     "bytes": 20580,
+     "bytes": 20578,
      "precached": false
     },
     {
@@ -504,7 +504,7 @@
     {
      "layer": "performance",
      "files": 1,
-     "bytes": 20415,
+     "bytes": 19693,
      "precached": false
     },
     {
@@ -641,7 +641,7 @@
     }
    ],
    "files": 1158,
-   "bytes": 314622584,
+   "bytes": 314621860,
    "note": "كل طبقات data عدا raw وoffline؛ لا تُحفظ مسبقًا عدا roots وword-index"
   },
   "packs": [

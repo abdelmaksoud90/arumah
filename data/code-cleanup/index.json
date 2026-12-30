@@ -3,7 +3,7 @@
   "phase": 69,
   "name": "Code Cleanup",
   "schemaVersion": 1,
-  "builtAt": "2026-12-30T15:28:12.038Z",
+  "builtAt": "2026-12-30T16:17:31.399Z",
   "declaration": "تنظيف كود مقيس بلا تغيير سلوك: حُذف المثبت فقط بالمسح — 5 استيرادات غير مستخدمة و10 ثوابت علوية ميتة (701 بايت) — وبقي التكرار والمنطق المتكرر والتسمية المكررة النطاق معلنة بلا دمج مخاطِر. تشغيل كامل قبل التنظيف 68/68 وبعده بالمشغّل الموحّد. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -131,7 +131,7 @@
    "todoMarkers": 0,
    "debuggerStmts": 0,
    "scriptMarkers": 0,
-   "scriptsConsole": 667,
+   "scriptsConsole": 668,
    "importSources": [
     "./lib-meanings.mjs",
     "./root-variants.mjs",
@@ -523,7 +523,7 @@
     "label": "Debug logs — أسطر تصحيح",
     "count": 0,
     "pass": true,
-    "evidence": "console في الصفحة 0؛ وفي السكربتات 667 وهي مخرجات CLI مقصودة للبناة والاختبارات لا أسطر تصحيح منسية، فلم تُحذف"
+    "evidence": "console في الصفحة 0؛ وفي السكربتات 668 وهي مخرجات CLI مقصودة للبناة والاختبارات لا أسطر تصحيح منسية، فلم تُحذف"
    },
    {
     "id": "bad-naming",
@@ -702,8 +702,8 @@
    ]
   },
   "local": {
-   "indexBytes": 1906777,
-   "indexSha256": "4fb567e3397ea8915671ff30d25e64c45fce7b38b0771965bd038da555364b6d"
+   "indexBytes": 1910476,
+   "indexSha256": "2f1a83b6375543fbd070904cc6668b0e82f7bd8c4dee92cbfdf8c96faed0b763"
   },
   "limits": [
    "الحذف مقصور على المثبت بالمسح النصي: استيراد صفر الاستخدام وثابت علوي ظهوره واحد؛ لا حذف بتخمين",

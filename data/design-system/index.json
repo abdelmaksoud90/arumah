@@ -3,7 +3,7 @@
   "phase": 51,
   "name": "Design System",
   "schemaVersion": 1,
-  "builtAt": "2026-12-30T15:32:12.661Z",
+  "builtAt": "2026-12-30T16:17:31.653Z",
   "declaration": "نظام تصميم موحد: رموز لون وخط ومسافة ونصف قطر وظل مستخرجة حرفيًا من CSS القائم، واستُبدلت بها القيم المطابقة تمامًا في مواضعها (528 استبدالًا) فالقيمة المحسوبة كما هي؛ الوضع الداكن له قيمة لكل رمز لون، وسجل المكونات مشتق من أصناف CSS نفسها ولا يُجلب في الرئيسية.",
   "method": "بناء حتمي من index.html: تحليل كتلتي :root الفاتحة والداكنة وعدّ استعمال كل رمز، وفحص غياب أي متغير غير معرّف وغياب أي قيمة صلبة مستهدفة خارج التعريفات، وجرد أصناف المكونات (بطاقات وأزرار ونماذج وجداول وتنبيهات وتحميل وفراغ وأخطاء) بقواعد تسمية معلنة؛ أي اختلاف يوقف البناء.",
   "publishState": {
@@ -18,13 +18,13 @@
    "tokens": 70,
    "colorTokens": 29,
    "darkParity": 29,
-   "tokenUses": 1464,
+   "tokenUses": 1468,
    "undefinedVars": 0,
    "hardcodedHexOutsideTokens": 1,
    "cssClasses": 442,
    "componentGroups": 12,
    "componentClasses": 93,
-   "homepageBytes": 1906777,
+   "homepageBytes": 1910476,
    "newNavButtons": 0,
    "fetchedOnHomepage": false,
    "precached": false
@@ -142,13 +142,13 @@
     "group": "color",
     "light": "#10231e",
     "dark": "#fdf6e3",
-    "uses": 82
+    "uses": 84
    },
    "--muted": {
     "group": "color",
     "light": "#63503c",
     "dark": "#c9b995",
-    "uses": 95
+    "uses": 96
    },
    "--line": {
     "group": "color",
@@ -160,7 +160,7 @@
     "group": "color",
     "light": "#c3ab7c",
     "dark": "#356052",
-    "uses": 62
+    "uses": 63
    },
    "--brown": {
     "group": "color",

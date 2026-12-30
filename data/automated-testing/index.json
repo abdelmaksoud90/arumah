@@ -2,7 +2,7 @@
  "meta": {
   "phase": 63,
   "name": "Automated Testing",
-  "builtAt": "2026-12-30T15:32:18.326Z",
+  "builtAt": "2026-12-30T16:17:22.571Z",
   "declaration": "مشغّل واحد محلي يشغّل كل الأجنحة والمدقق والتغطية الرسمية بترتيب حتمي، ويعيد تشغيل الفاشل مرة لكشف التذبذب، ويكتب تقرير JSON — بلا خادم CI ولا حساب ولا إرسال؛ رحلة E2E بنيوية من الكود لتعذر المتصفح الرسومي في الصندوق.",
   "publishState": {
    "liveVersion": "published-current",
@@ -36,8 +36,8 @@
   "summary": {
    "suites": 81,
    "categories": 9,
-   "staticCheckCalls": 2603,
-   "suiteBytes": 875696,
+   "staticCheckCalls": 2606,
+   "suiteBytes": 877167,
    "extraRunners": 2
   },
   "categories": [
@@ -263,9 +263,9 @@
     "name": "test-analyzer",
     "file": "scripts/test-analyzer.mjs",
     "category": "search",
-    "bytes": 65153,
-    "sha256": "991362c9ac08c9278b12f9deb10ee5ad01b4d53462d51ebf505de35bfeb044cc",
-    "staticCheckCalls": 188,
+    "bytes": 66624,
+    "sha256": "6a7cfda725209369bf567bfe00c7bd8280d8e9558062b4bdc9d749a47d03efa1",
+    "staticCheckCalls": 191,
     "special": null
    },
    {
