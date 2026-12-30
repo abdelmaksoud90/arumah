@@ -5,6 +5,7 @@
    from the generated public index instead of merely hidden with CSS. */
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { createHash } from 'node:crypto';
 
 const selfDir = path.dirname(new URL(import.meta.url).pathname);
@@ -644,8 +645,80 @@ function copyData(p, dest = p) {
   write(dest, JSON.stringify(data));
 }
 
+/* Cycle 5 perf (2026-12-30): extract the public index's inline CSS/JS
+   to content-hashed external files, visitor bundle only (source
+   index.html untouched). Invariants this preserves:
+   - defer scripts in <head> download in parallel with the document
+     and execute in document order after parsing, before
+     DOMContentLoaded, so boot-guard still sees __ARUMAH_READY__ on
+     DCL and replays early taps; each block stays its own file, so
+     fault isolation between blocks is exactly as inline.
+   - hashed names: /assets/* is HTTP-cached a day + SWR a week, so a
+     stable name could pair new HTML with stale JS (the dead-button
+     family); a changed block gets a new URL, unchanged blocks stay
+     cached across publishes and repeat visits re-download only the
+     document.
+   - CSP unchanged: script-src/style-src already allow 'self'; the
+     index's inline hashes drop to zero.
+   - the generated SWs (root + assets fallback) get the extracted
+     files injected into PRECACHE_URLS below, and the offline meta
+     lists them; source sw.js is untouched because source tests
+     inventory its precache against source files, where these
+     bundle-only files do not exist.
+   Total first-load gzip is ~unchanged; the win is the document
+   itself (~962KB -> ~89KB raw), parallel download and earlier
+   render. */
+const extractedAssets = [];
+function extractInlineAssets(html) {
+  const assetName = (code, ext) =>
+    'assets/app-' + createHash('sha256').update(code, 'utf8').digest('hex').slice(0, 16) + ext;
+  const style = /<style>([\s\S]*?)<\/style>/.exec(html);
+  if (!style || style.index > html.indexOf('</head>')) {
+    throw new Error('extract: head <style> not found');
+  }
+  const css = style[1].endsWith('\n') ? style[1] : style[1] + '\n';
+  const cssFile = assetName(css, '.css');
+  write(cssFile, css);
+  extractedAssets.push(cssFile);
+  html = html.slice(0, style.index) +
+    '<link rel="stylesheet" href="' + cssFile + '" />' +
+    html.slice(style.index + style[0].length);
+  const tags = [];
+  html = html.replace(/<script>([\s\S]*?)<\/script>\n?/g, (m, code) => {
+    const js = code.endsWith('\n') ? code : code + '\n';
+    new vm.Script(js); /* syntax check: fail the build, not the visitor */
+    const file = assetName(js, '.js');
+    if (!extractedAssets.includes(file)) { write(file, js); extractedAssets.push(file); }
+    tags.push('<script defer src="' + file + '"></script>');
+    return '';
+  });
+  if (!tags.length) throw new Error('extract: no inline scripts found');
+  if (/<script>/.test(html) || /<style>/.test(html)) {
+    throw new Error('extract: inline script/style remains in public index');
+  }
+  const anchor = '<script src="assets/boot-guard.js"></script>';
+  if (!html.includes(anchor)) throw new Error('extract: boot-guard anchor not found');
+  return html.replace(anchor, anchor + '\n    ' + tags.join('\n    '));
+}
+function injectPrecache(swText) {
+  const anchor = 'var PRECACHE_URLS = [';
+  if (!swText.includes(anchor)) throw new Error('extract: PRECACHE_URLS anchor not found');
+  const entries = extractedAssets.map(f => "\n  appUrl('" + f + "'),").join('');
+  return swText.replace(anchor, anchor + entries);
+}
+
 /* Public pages */
-write('index.html', transformIndex(read('index.html')));
+/* CYCLE5-SEO: static letter-page links in the homepage footer so a
+   crawler reaches every letter/root page without relying on sitemap. */
+{
+  const letters = 'أبتثجحخدذرزسشصضطظعغفقكلمنهوي'.split('');
+  const nav = '<nav aria-label="تصفح الجذور بالحرف"><p>تصفح الجذور بالحرف: ' +
+    letters.map(l => `<a href="letter/${encodeURIComponent(l)}.html">${l}</a>`).join(' · ') +
+    '</p></nav>';
+  const html = extractInlineAssets(transformIndex(read('index.html')));
+  if (!html.includes('</footer>')) throw new Error('letter nav: footer anchor missing');
+  write('index.html', html.replace('</footer>', nav + '</footer>'));
+}
 write('about.html', simplifyPublicPage(read('about.html'), 'about'));
 write('methodology.html', simplifyPublicPage(read('methodology.html'), 'methodology'));
 write('lab.html', stripHtmlComments(read('lab.html')));
@@ -679,7 +752,7 @@ copy('robots.txt'); /* sitemap.xml generated with root pages below */
 let sw = read('sw.js')
   .replace(/arumah-static-v\d+/g, 'arumah-public-v1')
   .replace(/data\/weights\.json/g, 'data/pattern-counts.json');
-write('sw.js', stripJsComments(sw));
+write('sw.js', stripJsComments(injectPrecache(sw)));
 
 /* Icon PNGs are deliberately absent here: written from icons.base64.json
    above, so a stale binary in the source tree cannot overwrite them. */
@@ -695,7 +768,7 @@ for (const p of [
   else copy(p);
 }
 if (fs.existsSync(path.join(root, 'assets/sw.js'))) {
-  write('assets/sw.js', scrubPublicText(stripJsComments(read('assets/sw.js').replace(/arumah-static-v\d+/g, 'arumah-public-v1'))));
+  write('assets/sw.js', scrubPublicText(stripJsComments(injectPrecache(read('assets/sw.js').replace(/arumah-static-v\d+/g, 'arumah-public-v1')))));
 }
 
 /* Allowlisted visitor data only. */
@@ -810,6 +883,9 @@ write('LICENSES.txt', [
     `<link rel="canonical" href="${canonical}">` +
     `<meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}">` +
     `<meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canonical}">` +
+    `<meta property="og:locale" content="ar_EG"><meta property="og:site_name" content="أرومة">` +
+    `<meta name="twitter:card" content="summary"><meta name="twitter:title" content="${esc(title)}">` +
+    `<meta name="twitter:description" content="${esc(desc)}">` +
     `<meta property="og:image" content="${SITE}/assets/icon-512.png">` +
     `<link rel="icon" href="../icon.webp"><link rel="stylesheet" href="../assets/about.css">${extra}</head>`;
   const sitemapUrls = [
@@ -844,10 +920,18 @@ write('LICENSES.txt', [
     /* CYCLE4-CITE: when the summary text itself occurs verbatim inside
        the attributed quote, it is a verbatim quotation, not a draft:
        shown once as such, with no draft label (132 roots). */
+    /* CYCLE5-CITE-A: normalized match (diacritics/tatweel/punct/space
+       stripped) — summary is the quote's own text, shown once verbatim. */
+    const normLoose = s => String(s || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[^\u0621-\u064A]/g, '');
     const verbatimSummary = !!(m && m.quote && m.summary &&
-      String(m.quote).trim().includes(String(m.summary).trim()));
+      (String(m.quote).trim().includes(String(m.summary).trim()) ||
+       (normLoose(m.summary).length >= 8 &&
+        normLoose(m.quote).includes(normLoose(m.summary)))));
+    /* CYCLE5-CITE-B: search/OG/JSON-LD surface is the attributed
+       verbatim quote; the draft summary stays labelled in the body. */
     let desc = clip(gloss ||
-      (verbatimSummary ? `نقل حرفي من ${m.book}: ${summary}` :
+      (m && m.quote ? `نقل حرفي من ${m.book}: ${clip(m.quote, 130)}` :
         summary ? `ملخّص بالمعنى لم يُراجَع: ${summary}` : '') ||
       `الجذر ${slug} في أرومة: معناه من المعاجم المسمّاة وآياته ومشتقاته.`, 160);
     if (desc.length < 90 && pickedExcerpts.length) {
@@ -862,7 +946,7 @@ write('LICENSES.txt', [
       `<a href="../letter/${encodeURIComponent(r.letters[0])}.html">جذور حرف ${esc(r.letters[0])}</a>` +
       (next ? ` · <a href="${encodeURIComponent(slugOf(next))}.html">الجذر ${esc(slugOf(next))} ←</a>` : '') + `</p>`;
     let body = '';
-    if (gloss) body += `<section><h2>المعنى</h2><div class="card"><p>${esc(gloss)}</p></div></section>`;
+    if (gloss) body += `<section><h2>المعنى</h2><div class="card"><p>${esc(gloss)}</p><p class="note">صياغة تحريرية مختصرة — مسودة، لم تُراجَع؛ النص الحرفي المنسوب لمعجمه أسفل.</p></div></section>`;
     if (m) {
       /* CYCLE4-CITE: draft label stays on the paraphrase summary only;
          the verbatim quote carries its own full citation note. */
@@ -979,7 +1063,11 @@ write('LICENSES.txt', [
       .replace(/</g, '\\u003c');
     const html = head(`الجذر ${slug} — معناه ومشتقاته | أرومة`, desc, canonical,
       (noMeaning ? '<meta name="robots" content="noindex,follow">' : '') +
-      `<script type="application/ld+json">${ld}</script>`) +
+      `<script type="application/ld+json">${ld}</script>` +
+      `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'أرومة', item: SITE + '/' },
+        { '@type': 'ListItem', position: 2, name: 'جذور حرف ' + r.letters[0], item: `${SITE}/letter/${encodeURIComponent(r.letters[0])}.html` },
+        { '@type': 'ListItem', position: 3, name: 'الجذر ' + slug, item: canonical }] }).replace(/</g, '\\u003c')}</script>`) +
       `<body><header class="hero"><div class="wrap"><div class="topbar">` +
       `<a class="brand" href="../">أرومة</a><nav class="actions">` +
       `<a class="btn" href="../methodology.html">المصادر</a>` +
@@ -987,7 +1075,7 @@ write('LICENSES.txt', [
       `<p class="kicker">مرجع جذور العربية — مجاني، بلا إعلانات</p><h1>الجذر ${esc(slug)}</h1>` +
       `<p class="motif">${esc(r.letters.join(' ـ '))}</p>` +
       `<p class="lead">${esc(clip(gloss ||
-        (verbatimSummary ? summary :
+        (m && m.quote ? `نقل حرفي من ${m.book}: ${clip(m.quote, 190)}` :
           summary ? 'ملخّص بالمعنى لم يُراجَع: ' + summary : '') ||
         'معناه من المعاجم المسمّاة وآياته ومشتقاته في صفحة واحدة.', 220))}</p>` +
       `</div></header><main class="wrap">${body}` +
@@ -1014,8 +1102,13 @@ write('LICENSES.txt', [
       return `<li><a href="../root/${encodeURIComponent(slug)}.html">الجذر ${esc(slug)}</a>` +
         (hint ? ` — ${esc(hint)}` : '') + `</li>`;
     }).join('');
+    const letterLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage',
+      name: 'جذور حرف ' + letter, inLanguage: 'ar', url: canonical,
+      description: `كل جذور حرف ${letter} المسجلة في أرومة (${list.length} جذرًا) بمعانيها من المعاجم المسمّاة.`,
+      isPartOf: { '@type': 'WebSite', name: 'أرومة', url: SITE + '/' } }).replace(/</g, '\\u003c');
     const html = head(`جذور حرف ${letter} | أرومة`,
-      `كل جذور حرف ${letter} المسجلة في أرومة (${arNum(list.length)} جذرًا) بمعانيها من المعاجم المسمّاة.`, canonical) +
+      `كل جذور حرف ${letter} المسجلة في أرومة (${arNum(list.length)} جذرًا) بمعانيها من المعاجم المسمّاة.`, canonical,
+      `<script type="application/ld+json">${letterLd}</script>`) +
       `<body><header class="hero"><div class="wrap"><div class="topbar">` +
       `<a class="brand" href="../">أرومة</a><nav class="actions"><a class="btn solid" href="../">ابحث في أرومة</a></nav></div>` +
       `<p class="kicker">مرجع جذور العربية</p><h1>جذور حرف ${esc(letter)}</h1>` +
@@ -1276,6 +1369,13 @@ write('LICENSES.txt', [
     const data = JSON.parse(fs.readFileSync(offlinePath, 'utf8'));
     const meta = data.meta || {};
     if (meta.precache && Array.isArray(meta.precache.entries)) {
+      /* Extracted app CSS/JS are precached by the generated SWs, so
+         the declared precache must list them too (cycle 5 perf). */
+      for (const f of extractedAssets) {
+        if (!meta.precache.entries.some(e => (e.file || e.url) === f)) {
+          meta.precache.entries.push({ url: f, file: f, bytes: 0 });
+        }
+      }
       meta.precache.entries = meta.precache.entries
         .map(e => ({ ...e, bytes: sizeOf(e.file || e.url) }))
         .filter(e => e.bytes !== null);

@@ -10,6 +10,7 @@
       واحدة، من غير مساس بحزم عدم الاتصال ولا بيانات المستخدم. */
 (function () {
   var pending = null;
+  var pendingSearch = null;
   var note = null;
   function showNote(text) {
     if (!document.body) return;
@@ -44,7 +45,29 @@
     showNote('جارٍ تجهيز أرومة… هيفتح القسم أول ما تجهز');
   }, true);
 
+  /* CYCLE5: an early search submit (deferred app script not ready yet)
+     must not reload/lose the query — queue and replay it on ready. */
+  document.addEventListener('submit', function (e) {
+    if (window.__ARUMAH_READY__) return;
+    if (!e.target || e.target.id !== 'searchForm') return;
+    e.preventDefault();
+    var input = document.getElementById('searchInput');
+    pendingSearch = input ? input.value : '';
+    showNote('جارٍ تجهيز أرومة… هيتنفذ بحثك أول ما تجهز');
+  }, true);
+
   function replay() {
+    if (pendingSearch != null) {
+      var q = pendingSearch; pendingSearch = null; hideNote();
+      var input = document.getElementById('searchInput');
+      var form = document.getElementById('searchForm');
+      if (input && form) {
+        input.value = q;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        form.requestSubmit();
+      }
+      return;
+    }
     if (!pending) { hideNote(); return; }
     var id = pending; pending = null; hideNote();
     var btn = document.getElementById(id);
