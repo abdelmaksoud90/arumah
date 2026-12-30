@@ -667,8 +667,114 @@ function copyData(p, dest = p) {
      bundle-only files do not exist.
    Total first-load gzip is ~unchanged; the win is the document
    itself (~962KB -> ~89KB raw), parallel download and earlier
-   render. */
+   render.
+   Cycle 6 perf (2026-12-30): the JS blocks merge into ONE hashed
+   file and JS/CSS get line-edge whitespace trimmed, cutting total
+   first-load gzip and 7 requests.
+   - Order preserved; each block is wrapped in try/catch that
+     rethrows asynchronously, so a runtime fault in one block still
+     cannot kill later blocks (isolation as separate files) while
+     the error still surfaces in the console. Blocks must be IIFEs
+     or a window.* assignment (asserted below): top-level
+     let/const/function would change scope inside try, so a future
+     block of another shape fails the build for re-review.
+   - Trim removes only spaces/tabs at line starts/ends outside
+     strings/templates/regexes (scanner mirrors stripJsComments);
+     newlines stay, so ASI and line numbers are unchanged. The
+     build asserts whitespace-insensitive canonical equality and
+     equal line count per block, plus vm.Script syntax.
+   - CSS: same line-edge trim, blank lines dropped; verbatim if
+     comments or backslash-newline appear. Canonical equality
+     (whitespace-free outside strings) asserted.
+   - Declared cost: any block change re-downloads the whole JS
+     file on repeat visits (was: only the changed block);
+     unchanged repeat visits still download only the document. */
 const extractedAssets = [];
+/* One scanner, two modes: 'trim' drops line-edge spaces/tabs,
+   'canon' drops all whitespace outside strings/regexes/comments
+   (equivalence check for the trim). */
+function jsScan(js, mode) {
+  let out = '', i = 0, prev = '', lineStart = true;
+  const skipString = j => {
+    const q = js[j]; j++;
+    while (j < js.length) {
+      if (js[j] === '\\') { j += 2; continue; }
+      if (q === '`' && js[j] === '$' && js[j + 1] === '{') {
+        let d = 1; j += 2;
+        while (j < js.length && d) {
+          if (js[j] === '"' || js[j] === "'" || js[j] === '`') { j = skipString(j); continue; }
+          if (js[j] === '{') d++; else if (js[j] === '}') d--;
+          j++;
+        }
+        continue;
+      }
+      if (js[j] === q) return j + 1;
+      j++;
+    }
+    return j;
+  };
+  const skipRegex = j => {
+    let cls = false; j++;
+    while (j < js.length) {
+      if (js[j] === '\\') { j += 2; continue; }
+      if (js[j] === '[') cls = true;
+      else if (js[j] === ']') cls = false;
+      else if (js[j] === '/' && !cls) { j++; while (/[a-z]/i.test(js[j] || '')) j++; return j; }
+      else if (js[j] === '\n') return j;
+      j++;
+    }
+    return j;
+  };
+  const regexAllowed = () => !prev || /[=(:,;!&|?{}\[\]+\-*%<>^~]/.test(prev) ||
+    /(?:return|typeof|case|delete|void|in|of)$/.test(prev);
+  while (i < js.length) {
+    const c = js[i];
+    if (c === '\n') { if (mode === 'trim') out += c; i++; lineStart = true; continue; }
+    if (c === ' ' || c === '\t' || c === '\r') {
+      let j = i; while (js[j] === ' ' || js[j] === '\t' || js[j] === '\r') j++;
+      const edge = lineStart || js[j] === '\n' || j >= js.length;
+      if (mode === 'trim' && !edge) out += js.slice(i, j);
+      i = j; continue;
+    }
+    lineStart = false;
+    if (js.startsWith('//', i)) {
+      const e = js.indexOf('\n', i), end = e < 0 ? js.length : e;
+      if (mode === 'trim') out += js.slice(i, end);
+      i = end; continue;
+    }
+    if (js.startsWith('/*', i)) {
+      const e = js.indexOf('*/', i + 2), end = e < 0 ? js.length : e + 2;
+      if (mode === 'trim') out += js.slice(i, end);
+      i = end; continue;
+    }
+    if (c === '"' || c === "'" || c === '`') {
+      const j = skipString(i); out += js.slice(i, j); prev = 'x'; i = j; continue;
+    }
+    if (c === '/' && regexAllowed()) {
+      const j = skipRegex(i); out += js.slice(i, j); prev = 'x'; i = j; continue;
+    }
+    out += c;
+    prev = /[A-Za-z0-9_$]/.test(c) ? (prev + c).slice(-12) : c;
+    i++;
+  }
+  return out;
+}
+function trimCss(css) {
+  if (/\/\*|\\\n/.test(css)) return css; /* shape we do not trim */
+  const canon = s => {
+    let out = '', q = '';
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i];
+      if (q) { out += c; if (c === '\\') out += s[++i] || ''; else if (c === q) q = ''; continue; }
+      if (c === '"' || c === "'") { q = c; out += c; continue; }
+      if (!/\s/.test(c)) out += c;
+    }
+    return out;
+  };
+  const trimmed = css.split('\n').map(l => l.trim()).filter(Boolean).join('\n') + '\n';
+  if (canon(css) !== canon(trimmed)) throw new Error('extract: CSS trim changed canonical form');
+  return trimmed;
+}
 function extractInlineAssets(html) {
   const assetName = (code, ext) =>
     'assets/app-' + createHash('sha256').update(code, 'utf8').digest('hex').slice(0, 16) + ext;
@@ -676,29 +782,40 @@ function extractInlineAssets(html) {
   if (!style || style.index > html.indexOf('</head>')) {
     throw new Error('extract: head <style> not found');
   }
-  const css = style[1].endsWith('\n') ? style[1] : style[1] + '\n';
+  const css = trimCss(style[1].endsWith('\n') ? style[1] : style[1] + '\n');
   const cssFile = assetName(css, '.css');
   write(cssFile, css);
   extractedAssets.push(cssFile);
   html = html.slice(0, style.index) +
     '<link rel="stylesheet" href="' + cssFile + '" />' +
     html.slice(style.index + style[0].length);
-  const tags = [];
+  const blocks = [];
   html = html.replace(/<script>([\s\S]*?)<\/script>\n?/g, (m, code) => {
     const js = code.endsWith('\n') ? code : code + '\n';
     new vm.Script(js); /* syntax check: fail the build, not the visitor */
-    const file = assetName(js, '.js');
-    if (!extractedAssets.includes(file)) { write(file, js); extractedAssets.push(file); }
-    tags.push('<script defer src="' + file + '"></script>');
+    if (!/^\s*(?:\(|window\.)/.test(js)) {
+      throw new Error('extract: script block is not an IIFE/window assignment; merge isolation needs re-review');
+    }
+    const trimmed = jsScan(js, 'trim');
+    if (jsScan(js, 'canon') !== jsScan(trimmed, 'canon') ||
+        js.split('\n').length !== trimmed.split('\n').length) {
+      throw new Error('extract: JS trim changed canonical form');
+    }
+    blocks.push('try{\n' + trimmed + '}catch(e){setTimeout(function(){throw e;},0);}\n');
     return '';
   });
-  if (!tags.length) throw new Error('extract: no inline scripts found');
+  if (!blocks.length) throw new Error('extract: no inline scripts found');
   if (/<script>/.test(html) || /<style>/.test(html)) {
     throw new Error('extract: inline script/style remains in public index');
   }
+  const merged = blocks.join('');
+  new vm.Script(merged);
+  const jsFile = assetName(merged, '.js');
+  write(jsFile, merged);
+  extractedAssets.push(jsFile);
   const anchor = '<script src="assets/boot-guard.js"></script>';
   if (!html.includes(anchor)) throw new Error('extract: boot-guard anchor not found');
-  return html.replace(anchor, anchor + '\n    ' + tags.join('\n    '));
+  return html.replace(anchor, anchor + '\n    <script defer src="' + jsFile + '"></script>');
 }
 function injectPrecache(swText) {
   const anchor = 'var PRECACHE_URLS = [';
@@ -712,8 +829,15 @@ function injectPrecache(swText) {
    crawler reaches every letter/root page without relying on sitemap. */
 {
   const letters = 'أبتثجحخدذرزسشصضطظعغفقكلمنهوي'.split('');
+  /* CYCLE6-SEO: the ten roots with documented forms/senses also get a
+     static homepage entry, so crawler and reader reach real root
+     pages directly, not only through letter hubs. */
+  const richRoots = ['ك-ت-ب', 'ع-ل-م', 'ح-ك-م', 'ر-ح-م', 'س-ف-ر',
+    'ق-ل-م', 'د-ر-س', 'ف-ت-ح', 'ن-ص-ر', 'ش-ر-ب'];
   const nav = '<nav aria-label="تصفح الجذور بالحرف"><p>تصفح الجذور بالحرف: ' +
     letters.map(l => `<a href="letter/${encodeURIComponent(l)}.html">${l}</a>`).join(' · ') +
+    '</p><p>جذور بمشتقات موثّقة: ' +
+    richRoots.map(s => `<a href="root/${encodeURIComponent(s)}.html">الجذر ${s}</a>`).join(' · ') +
     '</p></nav>';
   const html = extractInlineAssets(transformIndex(read('index.html')));
   if (!html.includes('</footer>')) throw new Error('letter nav: footer anchor missing');
@@ -902,8 +1026,39 @@ write('LICENSES.txt', [
     /* Up to 3 verbatim excerpts from distinct named lexicons, Lane last,
        skipping any that merely repeat the meaning quote already shown. */
     const quoteNorm = normText(m && m.quote);
+    /* CYCLE5-CITE-A: normalized match (diacritics/tatweel/punct/space
+       stripped) — summary is the quote's own text, shown once verbatim. */
+    const normLoose = s => String(s || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[^\u0621-\u064A]/g, '');
+    const verbatimSummary = !!(m && m.quote && m.summary &&
+      (String(m.quote).trim().includes(String(m.summary).trim()) ||
+       (normLoose(m.summary).length >= 8 &&
+        normLoose(m.quote).includes(normLoose(m.summary)))));
+    /* CYCLE6-CITE: the displayed summary may also occur verbatim
+       (normalized) inside a named lexicon excerpt that this page
+       actually displays (clip 400). Then the attributed excerpt is
+       the citation and the draft summary card is not shown at all;
+       every other summary keeps its «مسودة — لم تُراجَع» label. */
+    const summaryNorm = normLoose(summary.replace(/…$/, ''));
+    let verbatimExcerpt = null;
+    if (!verbatimSummary && summaryNorm.length >= 8) {
+      for (const e of excerptsByRoot.get(slug) || []) {
+        const text = String(e.text || '').trim();
+        if (!e.book || text.length < 40) continue;
+        if (INTERNAL_TEXT.test(text) || INTERNAL_TEXT.test(e.book)) continue;
+        if (normLoose(clip(text, 400)).includes(summaryNorm)) {
+          verbatimExcerpt = { book: e.book, text: clip(text, 400) };
+          break;
+        }
+      }
+    }
+    const summaryIsVerbatim = verbatimSummary || !!verbatimExcerpt;
     const pickedExcerpts = [];
     const seenBooks = new Set();
+    if (verbatimExcerpt) {
+      seenBooks.add(verbatimExcerpt.book);
+      pickedExcerpts.push(verbatimExcerpt);
+    }
     const excerptPool = [...(excerptsByRoot.get(slug) || [])]
       .sort((a, b) => (a.book === 'المعجم العربي الإنجليزي') - (b.book === 'المعجم العربي الإنجليزي'));
     for (const e of excerptPool) {
@@ -917,17 +1072,6 @@ write('LICENSES.txt', [
       seenBooks.add(e.book);
       pickedExcerpts.push({ book: e.book, text: clip(text, 400) });
     }
-    /* CYCLE4-CITE: when the summary text itself occurs verbatim inside
-       the attributed quote, it is a verbatim quotation, not a draft:
-       shown once as such, with no draft label (132 roots). */
-    /* CYCLE5-CITE-A: normalized match (diacritics/tatweel/punct/space
-       stripped) — summary is the quote's own text, shown once verbatim. */
-    const normLoose = s => String(s || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '')
-      .replace(/[^\u0621-\u064A]/g, '');
-    const verbatimSummary = !!(m && m.quote && m.summary &&
-      (String(m.quote).trim().includes(String(m.summary).trim()) ||
-       (normLoose(m.summary).length >= 8 &&
-        normLoose(m.quote).includes(normLoose(m.summary)))));
     /* CYCLE5-CITE-B: search/OG/JSON-LD surface is the attributed
        verbatim quote; the draft summary stays labelled in the body. */
     let desc = clip(gloss ||
@@ -954,7 +1098,7 @@ write('LICENSES.txt', [
         ? 'ملخّص تحريري — مسودة، لم تُراجَع'
         : 'ملخّص بالمعنى — مسودة، لم تُراجَع';
       body += `<section><h2>المعنى من المعاجم</h2>`;
-      if (!verbatimSummary) body += `<div class="card"><p>${esc(summary)}</p>` +
+      if (!summaryIsVerbatim) body += `<div class="card"><p>${esc(summary)}</p>` +
         `<p class="note">${label} · المصدر: ${esc(m.book || 'معجم مسمّى')}.</p></div>`;
       if (m.quote) body += `<div class="card"><h3>اقتباس حرفي من ${esc(bookHeading(m.book || 'المعجم'))}</h3>` +
         `<p>${esc(clip(m.quote, 600))}</p><p class="note">${esc(citeNote(m.book))}</p></div>`;
@@ -1054,11 +1198,21 @@ write('LICENSES.txt', [
         body += `</section>`;
       }
     }
+    /* CYCLE6-CITE: the citation names the actual quoted book and its
+       proven licence/edition status only — never an invented print
+       edition or page (Lane London 1863-93 alone is proven). */
+    const citeBook = (verbatimExcerpt && verbatimExcerpt.book) ||
+      (m && m.quote && m.book) || (pickedExcerpts[0] && pickedExcerpts[0].book) || '';
+    const citationText = citeBook
+      ? `النص الحرفي من ${bookHeading(citeBook)} أعلاه — ${citeNote(citeBook).replace(/\.$/, '')}`
+      : '';
     /* CYCLE4-CITE: structured data gains language + term code; its
        description is the same honestly labelled desc as the meta tag. */
     const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'DefinedTerm',
       name: 'الجذر ' + slug, termCode: slug, inLanguage: 'ar',
       description: clip(desc, 200), url: canonical,
+      ...(citationText ? { citation: citationText } : {}),
+      isPartOf: { '@type': 'WebSite', name: 'أرومة', url: SITE + '/' },
       inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'أرومة — مرجع جذور العربية', url: SITE + '/' } })
       .replace(/</g, '\\u003c');
     const html = head(`الجذر ${slug} — معناه ومشتقاته | أرومة`, desc, canonical,
@@ -1082,10 +1236,10 @@ write('LICENSES.txt', [
       /* CYCLE4-CITE: a ready-to-copy citation line per root page. */
       `<section><h2>للاستشهاد</h2><p>أرومة، «الجذر ${esc(slug)}»، ` +
       `arumah.vercel.app/root/${esc(slug)}.html — ` +
-      (noMeaning
+      (noMeaning || !citationText
         ? 'لا نص معنى حرفي مسجل لهذا الجذر عندنا، فلا يُستشهد بمعنى منسوب إليه من هذه الصفحة'
-        : 'يُستشهد بالنص الحرفي المنسوب لمعجمه أعلاه' +
-          (m && !verbatimSummary ? '؛ الملخّص بالمعنى لم يُراجَع فلا يُستشهد به وحده' : '')) +
+        : 'يُستشهد بـ' + esc(citationText) +
+          (m && !summaryIsVerbatim ? '؛ الملخّص بالمعنى لم يُراجَع فلا يُستشهد به وحده' : '')) +
       `. <a href="../methodology.html">المصادر والتراخيص</a>.</p></section>` +
       `<section><p><a class="btn solid" href="../#root/${encodeURIComponent(slug)}">المعاجم والآيات والمشتقات كاملة في أرومة</a></p>${nav}</section>` +
       `</main>${footer}</body></html>\n`;
@@ -1098,23 +1252,37 @@ write('LICENSES.txt', [
     const items = list.map(r => {
       const slug = slugOf(r);
       const m = meaningByRoot.get(slug);
-      const hint = clip(r.gloss || (m && m.summary) || '', 70);
+      /* CYCLE6-CITE: the hint is the attributed verbatim quote where
+         one exists, not the unreviewed paraphrase summary. */
+      const hint = clip((m && m.quote) || r.gloss || (m && m.summary) || '', 70);
       return `<li><a href="../root/${encodeURIComponent(slug)}.html">الجذر ${esc(slug)}</a>` +
         (hint ? ` — ${esc(hint)}` : '') + `</li>`;
     }).join('');
     const letterLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'CollectionPage',
       name: 'جذور حرف ' + letter, inLanguage: 'ar', url: canonical,
       description: `كل جذور حرف ${letter} المسجلة في أرومة (${list.length} جذرًا) بمعانيها من المعاجم المسمّاة.`,
+      mainEntity: { '@type': 'ItemList', numberOfItems: list.length },
       isPartOf: { '@type': 'WebSite', name: 'أرومة', url: SITE + '/' } }).replace(/</g, '\\u003c');
+    const letterKeys = [...byLetter.keys()];
+    const letterAt = letterKeys.indexOf(letter);
+    const prevLetter = letterKeys[letterAt - 1], nextLetter = letterKeys[letterAt + 1];
+    const letterNav = `<p class="note">` +
+      (prevLetter ? `<a href="${encodeURIComponent(prevLetter)}.html">← جذور حرف ${esc(prevLetter)}</a> · ` : '') +
+      `<a href="../">أرومة</a>` +
+      (nextLetter ? ` · <a href="${encodeURIComponent(nextLetter)}.html">جذور حرف ${esc(nextLetter)} ←</a>` : '') + `</p>`;
     const html = head(`جذور حرف ${letter} | أرومة`,
       `كل جذور حرف ${letter} المسجلة في أرومة (${arNum(list.length)} جذرًا) بمعانيها من المعاجم المسمّاة.`, canonical,
-      `<script type="application/ld+json">${letterLd}</script>`) +
+      `<script type="application/ld+json">${letterLd}</script>` +
+      `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'أرومة', item: SITE + '/' },
+        { '@type': 'ListItem', position: 2, name: 'جذور حرف ' + letter, item: canonical }] }).replace(/</g, '\\u003c')}</script>`) +
       `<body><header class="hero"><div class="wrap"><div class="topbar">` +
-      `<a class="brand" href="../">أرومة</a><nav class="actions"><a class="btn solid" href="../">ابحث في أرومة</a></nav></div>` +
+      `<a class="brand" href="../">أرومة</a><nav class="actions">` +
+      `<a class="btn" href="../methodology.html">المصادر</a>` +
+      `<a class="btn solid" href="../">ابحث في أرومة</a></nav></div>` +
       `<p class="kicker">مرجع جذور العربية</p><h1>جذور حرف ${esc(letter)}</h1>` +
       `<p class="lead">${arNum(list.length)} جذرًا مسجلًا يبدأ بحرف ${esc(letter)}.</p></div></header>` +
-      /* CYCLE4-CITE: hints beside roots are unreviewed paraphrases. */
-      `<main class="wrap"><section><p class="note">المعنى المختصر بجانب كل جذر ملخّص بالمعنى لم يُراجَع؛ النص الحرفي المنسوب لمعجمه في صفحة الجذر.</p><ol class="books">${items}</ol></section></main>${footer}</body></html>\n`;
+      `<main class="wrap"><section><p class="note">المعنى المختصر بجانب كل جذر نقل حرفي مقتضب من معجم مسمّى حيث وُجد اقتباس، وإلا صياغة أو ملخّص لم يُراجَع؛ النص الكامل ونسبته وترخيصه في صفحة الجذر.</p><ol class="books">${items}</ol>${letterNav}</section></main>${footer}</body></html>\n`;
     write(`letter/${letter}.html`, html);
   }
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
