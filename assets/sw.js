@@ -23,7 +23,7 @@ var OFFLINE_URL = appUrl('assets/offline.html');
 /* Fix18-3: الأساسيات فقط تحجب التثبيت؛ الباقي يُخزَّن في الخلفية بعد التفعيل
    (نفس الملفات في النهاية، وruntime cache يكمّل أي نقص) */
 var PRECACHE_URLS = [
-  appUrl('index.html'),
+  appUrl(''),
   appUrl('data/roots.json'),
   appUrl('data/meanings/index.json'),
   appUrl('data/weights.json'),
@@ -100,13 +100,13 @@ self.addEventListener('fetch', function (event) {
         if (response && response.ok) {
           var copy = response.clone();
           /* Stage 1: كل صفحة تُخزَّن بمفتاحها — about.html لا تكتب فوق index.html */
-          var key = /\/(index\.html)?$/.test(url.pathname) ? appUrl('index.html') : request;
+          var key = /\/(index\.html)?$/.test(url.pathname) ? appUrl('') : request;
           caches.open(STATIC_CACHE).then(function (cache) { cache.put(key, copy); });
         }
         return response;
       }).catch(function () {
         return caches.match(request, { ignoreSearch: true }).then(function (cached) {
-          return cached || caches.match(appUrl('index.html'));
+          return cached || caches.match(appUrl(''));
         }).then(function (cached) {
           return cached || caches.match(OFFLINE_URL);
         });

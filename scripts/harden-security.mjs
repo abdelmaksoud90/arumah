@@ -66,6 +66,30 @@ const vercel = {
     headers: [
       { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' },
     ],
+  }, {
+    /* Cycle 7: content-hashed assets (app-*, boot-guard-*) never change
+       under their name, so they are immutable for a year; the SW script
+       itself always revalidates so updates land immediately. These
+       rules must live here because this script regenerates vercel.json. */
+    source: '/assets/app-(.*)',
+    headers: [
+      { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+    ],
+  }, {
+    source: '/assets/boot-guard-(.*)',
+    headers: [
+      { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+    ],
+  }, {
+    source: '/sw.js',
+    headers: [
+      { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' },
+    ],
+  }, {
+    source: '/assets/sw.js',
+    headers: [
+      { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' },
+    ],
   }],
 };
 fs.writeFileSync(path.join(root, 'vercel.json'), JSON.stringify(vercel, null, 2) + '\n');

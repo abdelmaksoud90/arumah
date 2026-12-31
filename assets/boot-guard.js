@@ -87,7 +87,12 @@
     var jobs = [];
     if (window.caches) {
       jobs.push(caches.keys().then(function (keys) {
-        return Promise.all(keys.filter(function (k) { return k.indexOf('arumah-static-') === 0; })
+        return Promise.all(keys.filter(function (k) {
+          /* ذاكرة الصفحات باسمها في المصدر (arumah-static-*) وفي الحزمة
+             العامة (arumah-public-*)؛ حزم عدم الاتصال والبيانات والخطوط
+             (arumah-packs-/data-/fonts-) لا تُمسّ */
+          return k.indexOf('arumah-static-') === 0 || k.indexOf('arumah-public-') === 0;
+        })
           .map(function (k) { return caches.delete(k); }));
       }).catch(function () { /* الكاش مش متاح */ }));
     }

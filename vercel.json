@@ -9,7 +9,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; script-src 'self' 'sha256-1Zv4d+FsSnaTk46BSI66HqL3bTeTa93bKxbZR3PiLAY=' 'sha256-sWtRqUXGVnrmxDLmYTu6kXAE9J2BfN/+w5lJqMUuAlc=' 'sha256-NoyWMge7iP1h4YLH0RHaJVjf2i9ECd8FDtehLrhNaeo=' 'sha256-qTU8nVnYxEHocPCQ4kD+R19Bs6TMs3ujirgvKRI0Wq4='; script-src-attr 'none'; style-src 'self' 'sha256-DVG4W+e1tWC/at+5B/AXUOkKx1qeoapNiH9pac/zgB8=' 'sha256-hl4rO+mEKkyGGsxGnobiAzbnMjFTQatJr/x7XIQN65E='; style-src-attr 'none'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; child-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+          "value": "default-src 'none'; script-src 'self' 'sha256-OGBLYL8JaOVtFcskmL+FSk68OXhPVuwJ1eiUJIqCoKE=' 'sha256-1Zv4d+FsSnaTk46BSI66HqL3bTeTa93bKxbZR3PiLAY=' 'sha256-sWtRqUXGVnrmxDLmYTu6kXAE9J2BfN/+w5lJqMUuAlc=' 'sha256-NoyWMge7iP1h4YLH0RHaJVjf2i9ECd8FDtehLrhNaeo=' 'sha256-qTU8nVnYxEHocPCQ4kD+R19Bs6TMs3ujirgvKRI0Wq4='; script-src-attr 'none'; style-src 'self' 'sha256-DVG4W+e1tWC/at+5B/AXUOkKx1qeoapNiH9pac/zgB8=' 'sha256-hl4rO+mEKkyGGsxGnobiAzbnMjFTQatJr/x7XIQN65E='; style-src-attr 'none'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' blob:; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; child-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
         },
         {
           "key": "X-Content-Type-Options",
@@ -59,6 +59,42 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/assets/app-(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/boot-guard-(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/assets/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     }

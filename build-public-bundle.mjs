@@ -688,7 +688,31 @@ function copyData(p, dest = p) {
      (whitespace-free outside strings) asserted.
    - Declared cost: any block change re-downloads the whole JS
      file on repeat visits (was: only the changed block);
-     unchanged repeat visits still download only the document. */
+     unchanged repeat visits still download only the document.
+   Cycle 7 perf/boot (2026-12-31): conservative whitespace minify
+   of the merged JS and the CSS (no renaming, no code removal,
+   strings/templates/regexes verbatim), boot-guard content-hashed
+   like the other assets, and the SW precaches './' instead of
+   'index.html' so first-visit precache revalidates the document
+   the visitor just downloaded instead of downloading it twice.
+   - JS minify is token-based: the build re-tokenizes the output
+     and asserts the exact token sequence of the input, plus
+     vm.Script syntax. Separators are kept wherever removing
+     them could merge tokens or change ASI/restricted
+     productions (return/yield/async newline, ++/--, word-word,
+     statement-boundary newlines). A regex token containing a
+     newline fails the build (scanner misclassification guard).
+   - CSS minify removes only whitespace that cannot carry
+     meaning in our subset: runs collapse to one space, space
+     around {};,>~ and after ':' goes, final ';' before '}'
+     goes. Descendant space (before ':' '.' '#' '[' '*') and
+     calc() '+'/'-' spacing are never touched. Canonical
+     (whitespace-free outside strings) equality asserted.
+   - boot-guard ships hashed (immutable cache header in
+     vercel.json) so a returning visitor can never pair a new
+     page with a day-old guard; the unhashed name stays as an
+     identical alias for old cached pages and the offline meta,
+     but the new index and the SW precache use the hashed name. */
 const extractedAssets = [];
 /* One scanner, two modes: 'trim' drops line-edge spaces/tabs,
    'canon' drops all whitespace outside strings/regexes/comments
@@ -775,6 +799,148 @@ function trimCss(css) {
   if (canon(css) !== canon(trimmed)) throw new Error('extract: CSS trim changed canonical form');
   return trimmed;
 }
+
+/* Cycle 7: token-based JS whitespace minifier (see header comment). */
+function jsTokens(js) {
+  const toks = [];
+  let i = 0, ws = '';
+  const wordCh = c => /[\p{L}\p{M}\p{N}_$\u200c\u200d]/u.test(c);
+  const skipString = j => {
+    const q = js[j]; j++;
+    while (j < js.length) {
+      if (js[j] === '\\') { j += 2; continue; }
+      if (q === '`' && js[j] === '$' && js[j + 1] === '{') {
+        let d = 1; j += 2;
+        while (j < js.length && d) {
+          if (js[j] === '"' || js[j] === "'" || js[j] === '`') { j = skipString(j); continue; }
+          if (js[j] === '{') d++; else if (js[j] === '}') d--;
+          j++;
+        }
+        continue;
+      }
+      if (js[j] === q) return j + 1;
+      j++;
+    }
+    return j;
+  };
+  const skipRegex = j => {
+    let cls = false; j++;
+    while (j < js.length) {
+      if (js[j] === '\\') { j += 2; continue; }
+      if (js[j] === '[') cls = true;
+      else if (js[j] === ']') cls = false;
+      else if (js[j] === '/' && !cls) { j++; while (/[a-z]/i.test(js[j] || '')) j++; return j; }
+      else if (js[j] === '\n') return j;
+      j++;
+    }
+    return j;
+  };
+  const regexAllowed = () => {
+    const p = toks[toks.length - 1];
+    if (!p) return true;
+    if (p.type === 'punct') return ![')', ']', '++', '--'].includes(p.text);
+    if (p.type === 'word') return /^(return|typeof|case|delete|void|in|of|instanceof|new|yield|await|else|do)$/.test(p.text);
+    return false;
+  };
+  const puncts = ['>>>=', '**=', '&&=', '||=', '??=', '...', '===', '!==', '>>>', '<<=', '>>=',
+    '**', '=>', '==', '!=', '<=', '>=', '&&', '||', '??', '++', '--', '+=', '-=', '*=', '/=',
+    '%=', '&=', '|=', '^=', '<<', '>>'];
+  while (i < js.length) {
+    const c = js[i];
+    if (/\s/.test(c)) { ws += c; i++; continue; }
+    if (js.startsWith('//', i)) { const e = js.indexOf('\n', i); i = e < 0 ? js.length : e; continue; }
+    if (js.startsWith('/*', i)) {
+      const e = js.indexOf('*/', i + 2), end = e < 0 ? js.length : e + 2;
+      if (js.slice(i, end).includes('\n')) ws += '\n'; else ws += ' ';
+      i = end; continue;
+    }
+    let type, j;
+    if (c === '"' || c === "'" || c === '`') { type = 'string'; j = skipString(i); }
+    else if (c === '/' && regexAllowed()) {
+      type = 'regex'; j = skipRegex(i);
+      if (js.slice(i, j).includes('\n')) throw new Error('extract: regex token spans newline; minify needs re-review');
+    } else if (/[0-9]/.test(c) || (c === '.' && /[0-9]/.test(js[i + 1] || ''))) {
+      type = 'number';
+      const m = /^(?:0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|(?:\d[\d_]*)?(?:\.\d[\d_]*)?(?:[eE][+-]?\d[\d_]*)?n?|\d[\d_]*n)/.exec(js.slice(i));
+      j = i + (m ? m[0].length : 1);
+    } else if (wordCh(c)) { type = 'word'; j = i; while (j < js.length && wordCh(js[j])) j++; }
+    else if (c === '?' && js[i + 1] === '.' && !/[0-9]/.test(js[i + 2] || '')) { type = 'punct'; j = i + 2; }
+    else {
+      type = 'punct';
+      const p = puncts.find(p => js.startsWith(p, i));
+      j = i + (p ? p.length : 1);
+    }
+    toks.push({ type, text: js.slice(i, j), ws });
+    ws = ''; i = j;
+  }
+  return toks;
+}
+function minifyJs(js) {
+  const toks = jsTokens(js);
+  const wordLike = t => ['word', 'number', 'string', 'regex'].includes(t.type);
+  const canEnd = t => wordLike(t) || [')', ']', '}', '++', '--'].includes(t.text);
+  let out = '';
+  for (let k = 0; k < toks.length; k++) {
+    const t = toks[k], a = toks[k - 1];
+    if (a) {
+      const hadNl = t.ws.includes('\n');
+      let sep = '';
+      if (hadNl && a.type === 'word' && /^(return|throw|break|continue|yield|async)$/.test(a.text)) sep = '\n';
+      else if (hadNl && (a.text === '++' || a.text === '--' || t.text === '++' || t.text === '--')) sep = '\n';
+      else if (hadNl && a.type === 'word' && a.text === 'let' && t.text === '[') sep = '\n';
+      else if (hadNl && a.type === 'word' && a.text === 'static' && t.text === '{') sep = '\n';
+      else if (hadNl && canEnd(a) && (wordLike(t) || t.text === '{') &&
+               !(t.type === 'word' && /^(else|catch|finally|while|instanceof|in|of)$/.test(t.text)) &&
+               !(a.type === 'word' && /^(else|do|try|finally)$/.test(a.text))) sep = '\n';
+      else if ((a.type === 'word' || a.type === 'number') &&
+               (t.type === 'word' || t.type === 'number')) sep = ' ';
+      else if (a.type === 'regex' && t.type === 'word') sep = ' '; /* flags */
+      else if (a.text.endsWith('+') && t.text.startsWith('+')) sep = ' ';
+      else if (a.text.endsWith('-') && t.text.startsWith('-')) sep = ' ';
+      else if (a.text.endsWith('/') && (t.text.startsWith('/') || t.text.startsWith('*'))) sep = ' ';
+      else if (a.text.endsWith('<') && t.text.startsWith('!')) sep = ' ';
+      else if (a.text === '?' && t.text.startsWith('.')) sep = ' ';
+      else if (a.type === 'number' && t.text === '.') sep = ' ';
+      out += sep;
+    }
+    out += t.text;
+  }
+  out += '\n';
+  const again = jsTokens(out);
+  if (again.length !== toks.length || again.some((t, k) => t.text !== toks[k].text)) {
+    throw new Error('extract: JS minify changed token sequence');
+  }
+  new vm.Script(out);
+  return out;
+}
+/* Cycle 7: CSS whitespace minifier, safe subset (see header comment). */
+function minifyCss(css) {
+  if (/\/\*|\\\n/.test(css)) return css; /* shape we do not minify */
+  const canon = s => {
+    let out = '', q = '';
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i];
+      if (q) { out += c; if (c === '\\') out += s[++i] || ''; else if (c === q) q = ''; continue; }
+      if (c === '"' || c === "'") { q = c; out += c; continue; }
+      if (!/\s/.test(c)) out += c;
+    }
+    return out;
+  };
+  const parts = css.split(/("[^"]*"|'[^']*')/);
+  const min = parts.map(p => {
+    if (p.startsWith('"') || p.startsWith("'")) return p;
+    return p.replace(/\s+/g, ' ')
+      .replace(/ ([{};,>~])/g, '$1')
+      .replace(/([{};:,>~]) /g, '$1')
+      .replace(/;}/g, '}');
+  }).join('').trim() + '\n';
+  if (canon(css).replace(/;}/g, '}') !== canon(min)) {
+    throw new Error('extract: CSS minify changed canonical form');
+  }
+  return min;
+}
+let bootGuardFile = null;
+let bootGuardContent = null;
 function extractInlineAssets(html) {
   const assetName = (code, ext) =>
     'assets/app-' + createHash('sha256').update(code, 'utf8').digest('hex').slice(0, 16) + ext;
@@ -782,7 +948,7 @@ function extractInlineAssets(html) {
   if (!style || style.index > html.indexOf('</head>')) {
     throw new Error('extract: head <style> not found');
   }
-  const css = trimCss(style[1].endsWith('\n') ? style[1] : style[1] + '\n');
+  const css = minifyCss(trimCss(style[1].endsWith('\n') ? style[1] : style[1] + '\n'));
   const cssFile = assetName(css, '.css');
   write(cssFile, css);
   extractedAssets.push(cssFile);
@@ -808,20 +974,35 @@ function extractInlineAssets(html) {
   if (/<script>/.test(html) || /<style>/.test(html)) {
     throw new Error('extract: inline script/style remains in public index');
   }
-  const merged = blocks.join('');
-  new vm.Script(merged);
+  const merged = minifyJs(blocks.join(''));
   const jsFile = assetName(merged, '.js');
   write(jsFile, merged);
   extractedAssets.push(jsFile);
+  /* Cycle 7: boot-guard content-hashed like app assets (immutable
+     header in vercel.json); unhashed alias written below. */
+  bootGuardContent = minifyJs(scrubPublicText(stripJsComments(read('assets/boot-guard.js'))));
+  bootGuardFile = 'assets/boot-guard-' +
+    createHash('sha256').update(bootGuardContent, 'utf8').digest('hex').slice(0, 16) + '.js';
+  write(bootGuardFile, bootGuardContent);
+  extractedAssets.push(bootGuardFile);
   const anchor = '<script src="assets/boot-guard.js"></script>';
   if (!html.includes(anchor)) throw new Error('extract: boot-guard anchor not found');
-  return html.replace(anchor, anchor + '\n    <script defer src="' + jsFile + '"></script>');
+  return html.replace(anchor, '<script src="' + bootGuardFile + '"></script>' +
+    '\n    <script defer src="' + jsFile + '"></script>');
 }
 function injectPrecache(swText) {
   const anchor = 'var PRECACHE_URLS = [';
   if (!swText.includes(anchor)) throw new Error('extract: PRECACHE_URLS anchor not found');
-  const entries = extractedAssets.map(f => "\n  appUrl('" + f + "'),").join('');
-  return swText.replace(anchor, anchor + entries);
+  const entries = extractedAssets.filter(f => f !== bootGuardFile)
+    .map(f => "\n  appUrl('" + f + "'),").join('');
+  let out = swText.replace(anchor, anchor + entries);
+  if (bootGuardFile) {
+    if (!out.includes("appUrl('assets/boot-guard.js')")) {
+      throw new Error('extract: SW boot-guard precache entry not found');
+    }
+    out = out.replace("appUrl('assets/boot-guard.js')", "appUrl('" + bootGuardFile + "')");
+  }
+  return out;
 }
 
 /* Public pages */
@@ -841,7 +1022,22 @@ function injectPrecache(swText) {
     '</p></nav>';
   const html = extractInlineAssets(transformIndex(read('index.html')));
   if (!html.includes('</footer>')) throw new Error('letter nav: footer anchor missing');
-  write('index.html', html.replace('</footer>', nav + '</footer>'));
+  /* CYCLE7-SEO: the homepage was the only public page with no JSON-LD
+     (root/letter/about/lab/tools/methodology all carry it) while it is
+     absent from search results. Real facts only, same author form as
+     the methodology/tools builders; no SearchAction is invented. */
+  const homeLd = '<script type="application/ld+json">' + JSON.stringify({
+    '@context': 'https://schema.org', '@graph': [
+      { '@type': 'WebSite', name: 'أرومة', url: 'https://arumah.vercel.app/',
+        inLanguage: 'ar', isAccessibleForFree: true,
+        description: 'أرومة — قاموس ومستكشف جذور الكلمات العربية: ابحث بكلمة أو جذر أو جملة لتصل إلى اقتباس معجمي حرفي حيث وُجد، وملخّص موسوم «مسودة — لم تُراجَع»، ومشتقات وآيات. مجاني وبدون إعلانات، ويعمل دون اتصال.',
+        author: { '@type': 'Person', name: 'Eng. Ahmed AbdelMaksoud', alternateName: 'مهندس أحمد عبد المقصود' } },
+      { '@type': 'DefinedTermSet', name: 'أرومة — مرجع جذور العربية',
+        url: 'https://arumah.vercel.app/', inLanguage: 'ar' }] })
+    .replace(/</g, '\\u003c') + '</script>';
+  if (!html.includes('</head>')) throw new Error('homepage JSON-LD: head anchor missing');
+  write('index.html', html.replace('</head>', homeLd + '</head>')
+    .replace('</footer>', nav + '</footer>'));
 }
 write('about.html', simplifyPublicPage(read('about.html'), 'about'));
 write('methodology.html', simplifyPublicPage(read('methodology.html'), 'methodology'));
@@ -886,7 +1082,9 @@ for (const p of [
   'assets/analyzer-core.js','assets/lab.js','assets/tools.js','assets/stages.css',
   'assets/public-core.js','assets/copy.js'
 ]) if (fs.existsSync(path.join(root, p))) {
-  if (p === 'assets/about.js') {
+  if (p === 'assets/boot-guard.js' && bootGuardContent) {
+    write(p, bootGuardContent); /* alias for old cached pages/offline meta */
+  } else if (p === 'assets/about.js') {
     write(p, scrubPublicText(stripJsComments(read(p).replace(/\/\* قياس محلي اختياري[\s\S]*?(?=\}\)\(\);)/, ''))));
   } else if (p.endsWith('.js') || p.endsWith('.css') || p.endsWith('.html')) write(p, scrubPublicText(p.endsWith('.js') ? stripJsComments(read(p)) : p.endsWith('.html') ? stripHtmlComments(read(p)) : read(p).replace(/\/\*[\s\S]*?\*\//g, ' ')));
   else copy(p);
@@ -1017,6 +1215,7 @@ write('LICENSES.txt', [
     [SITE + '/methodology.html', '0.8'], [SITE + '/tools.html', '0.8']
   ];
   let rootPages = 0, noindexPages = 0;
+  const provenSummaryByRoot = new Set(); /* CYCLE7-CITE: for letter hints */
   sorted.forEach((r, i) => {
     const slug = slugOf(r);
     const m = meaningByRoot.get(slug);
@@ -1027,8 +1226,12 @@ write('LICENSES.txt', [
        skipping any that merely repeat the meaning quote already shown. */
     const quoteNorm = normText(m && m.quote);
     /* CYCLE5-CITE-A: normalized match (diacritics/tatweel/punct/space
-       stripped) — summary is the quote's own text, shown once verbatim. */
+       stripped) — summary is the quote's own text, shown once verbatim.
+       CYCLE7-CITE: orthographic variants of the same word also fold
+       (أإآٱ/ا، ة/ه، ى/ي، ؤ/و، ئ/ي) — spelling, never a different word. */
     const normLoose = s => String(s || '').replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+      .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
       .replace(/[^\u0621-\u064A]/g, '');
     const verbatimSummary = !!(m && m.quote && m.summary &&
       (String(m.quote).trim().includes(String(m.summary).trim()) ||
@@ -1052,12 +1255,57 @@ write('LICENSES.txt', [
         }
       }
     }
-    const summaryIsVerbatim = verbatimSummary || !!verbatimExcerpt;
+    /* CYCLE7-CITE: a summary assembled clause by clause from named
+       lexicons is proven when EVERY clause (split on . ؛ ،, each at
+       least 8 normalized letters, no clause dropped) occurs verbatim
+       (normalized as above) inside text this page actually displays:
+       the attributed quote (clip 600) or a forced excerpt (clip 400,
+       at most 3). Then those attributed texts are the citation and
+       the draft card is not shown; any unproven clause keeps the
+       «مسودة — لم تُراجَع» label on the whole summary. Summaries
+       carrying digits/Latin are excluded here: normalization strips
+       them, so it cannot prove them. */
+    const provingExcerpts = [];
+    const provingBooks = [];
+    if (!verbatimSummary && !verbatimExcerpt && summary &&
+        !/[0-9٠-٩A-Za-z]/.test(summary)) {
+      const parts = summary.replace(/…$/, '').split(/[.؛،\n]/)
+        .filter(p => normLoose(p));
+      if (parts.length >= 2 && parts.every(p => normLoose(p).length >= 8)) {
+        const need = new Set(parts.keys());
+        if (m && m.quote) {
+          const qn = normLoose(clip(m.quote, 600));
+          for (const i of [...need]) if (qn.includes(normLoose(parts[i]))) need.delete(i);
+          if (need.size < parts.length && m.book) provingBooks.push(m.book);
+        }
+        for (const e of excerptsByRoot.get(slug) || []) {
+          if (!need.size || provingExcerpts.length >= 3) break;
+          const text = String(e.text || '').trim();
+          if (!e.book || text.length < 40) continue;
+          if (INTERNAL_TEXT.test(text) || INTERNAL_TEXT.test(e.book)) continue;
+          const en = normLoose(clip(text, 400));
+          const hit = [...need].filter(i => en.includes(normLoose(parts[i])));
+          if (hit.length) {
+            hit.forEach(i => need.delete(i));
+            provingExcerpts.push({ book: e.book, text: clip(text, 400) });
+            if (!provingBooks.includes(e.book)) provingBooks.push(e.book);
+          }
+        }
+        if (need.size) { provingExcerpts.length = 0; provingBooks.length = 0; }
+      }
+    }
+    const clauseProven = provingBooks.length > 0;
+    const summaryIsVerbatim = verbatimSummary || !!verbatimExcerpt || clauseProven;
+    if (summaryIsVerbatim) provenSummaryByRoot.add(slug);
     const pickedExcerpts = [];
     const seenBooks = new Set();
     if (verbatimExcerpt) {
       seenBooks.add(verbatimExcerpt.book);
       pickedExcerpts.push(verbatimExcerpt);
+    }
+    for (const e of provingExcerpts) {
+      seenBooks.add(e.book);
+      pickedExcerpts.push(e);
     }
     const excerptPool = [...(excerptsByRoot.get(slug) || [])]
       .sort((a, b) => (a.book === 'المعجم العربي الإنجليزي') - (b.book === 'المعجم العربي الإنجليزي'));
@@ -1076,6 +1324,8 @@ write('LICENSES.txt', [
        verbatim quote; the draft summary stays labelled in the body. */
     let desc = clip(gloss ||
       (m && m.quote ? `نقل حرفي من ${m.book}: ${clip(m.quote, 130)}` :
+        summaryIsVerbatim && summary
+          ? `معناه منقول حرفيًا من ${(provingBooks.length ? provingBooks : [verbatimExcerpt.book]).join(' و')}: ${summary}` :
         summary ? `ملخّص بالمعنى لم يُراجَع: ${summary}` : '') ||
       `الجذر ${slug} في أرومة: معناه من المعاجم المسمّاة وآياته ومشتقاته.`, 160);
     if (desc.length < 90 && pickedExcerpts.length) {
@@ -1201,10 +1451,14 @@ write('LICENSES.txt', [
     /* CYCLE6-CITE: the citation names the actual quoted book and its
        proven licence/edition status only — never an invented print
        edition or page (Lane London 1863-93 alone is proven). */
-    const citeBook = (verbatimExcerpt && verbatimExcerpt.book) ||
-      (m && m.quote && m.book) || (pickedExcerpts[0] && pickedExcerpts[0].book) || '';
-    const citationText = citeBook
-      ? `النص الحرفي من ${bookHeading(citeBook)} أعلاه — ${citeNote(citeBook).replace(/\.$/, '')}`
+    /* CYCLE7-CITE: a clause-proven summary cites every proving book. */
+    const citeBooks = clauseProven ? provingBooks
+      : [(verbatimExcerpt && verbatimExcerpt.book) ||
+        (m && m.quote && m.book) || (pickedExcerpts[0] && pickedExcerpts[0].book) || '']
+        .filter(Boolean);
+    const citationText = citeBooks.length
+      ? `النص الحرفي من ${citeBooks.map(bookHeading).join(' و')} أعلاه — ` +
+        [...new Set(citeBooks.map(b => citeNote(b).replace(/\.$/, '')))].join('؛ ')
       : '';
     /* CYCLE4-CITE: structured data gains language + term code; its
        description is the same honestly labelled desc as the meta tag. */
@@ -1230,6 +1484,8 @@ write('LICENSES.txt', [
       `<p class="motif">${esc(r.letters.join(' ـ '))}</p>` +
       `<p class="lead">${esc(clip(gloss ||
         (m && m.quote ? `نقل حرفي من ${m.book}: ${clip(m.quote, 190)}` :
+          summaryIsVerbatim && summary
+            ? `معناه منقول حرفيًا من ${(provingBooks.length ? provingBooks : [verbatimExcerpt.book]).join(' و')}: ${summary}` :
           summary ? 'ملخّص بالمعنى لم يُراجَع: ' + summary : '') ||
         'معناه من المعاجم المسمّاة وآياته ومشتقاته في صفحة واحدة.', 220))}</p>` +
       `</div></header><main class="wrap">${body}` +
@@ -1253,8 +1509,11 @@ write('LICENSES.txt', [
       const slug = slugOf(r);
       const m = meaningByRoot.get(slug);
       /* CYCLE6-CITE: the hint is the attributed verbatim quote where
-         one exists, not the unreviewed paraphrase summary. */
-      const hint = clip((m && m.quote) || r.gloss || (m && m.summary) || '', 70);
+         one exists, not the unreviewed paraphrase summary.
+         CYCLE7-CITE: a clause-proven summary is verbatim too. */
+      const hint = clip((m && m.quote) ||
+        (provenSummaryByRoot.has(slug) && m && m.summary) ||
+        r.gloss || (m && m.summary) || '', 70);
       return `<li><a href="../root/${encodeURIComponent(slug)}.html">الجذر ${esc(slug)}</a>` +
         (hint ? ` — ${esc(hint)}` : '') + `</li>`;
     }).join('');
@@ -1282,7 +1541,7 @@ write('LICENSES.txt', [
       `<a class="btn solid" href="../">ابحث في أرومة</a></nav></div>` +
       `<p class="kicker">مرجع جذور العربية</p><h1>جذور حرف ${esc(letter)}</h1>` +
       `<p class="lead">${arNum(list.length)} جذرًا مسجلًا يبدأ بحرف ${esc(letter)}.</p></div></header>` +
-      `<main class="wrap"><section><p class="note">المعنى المختصر بجانب كل جذر نقل حرفي مقتضب من معجم مسمّى حيث وُجد اقتباس، وإلا صياغة أو ملخّص لم يُراجَع؛ النص الكامل ونسبته وترخيصه في صفحة الجذر.</p><ol class="books">${items}</ol>${letterNav}</section></main>${footer}</body></html>\n`;
+      `<main class="wrap"><section><p class="note">المعنى المختصر بجانب كل جذر نقل حرفي مقتضب من معجم مسمّى حيث وُجد اقتباس أو ثبتت جُمل الملخّص حرفيًا في معاجم مسمّاة، وإلا صياغة أو ملخّص لم يُراجَع؛ النص الكامل ونسبته وترخيصه في صفحة الجذر.</p><ol class="books">${items}</ol>${letterNav}</section></main>${footer}</body></html>\n`;
     write(`letter/${letter}.html`, html);
   }
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
