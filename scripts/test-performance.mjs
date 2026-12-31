@@ -16,11 +16,11 @@ check('held v80/v108',meta.publishState.liveVersion==='published-current'&&
  meta.publishState.localServiceWorker==='published-current'&&
  meta.publishState.held===false&&meta.publishState.syncEntries===217&&
  meta.publishState.githubHead==='7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
-check('inventory',meta.inventory.roots===9302&&meta.inventory.records===30215&&
+check('inventory',meta.inventory.roots===9359&&meta.inventory.records===30272&&
  meta.inventory.verses===6236&&meta.inventory.quranMismatch===0&&
  meta.inventory.ktbVerses===279&&meta.inventory.elmVerses===728&&
- meta.inventory.coveragePct===98.69&&meta.inventory.meanings===9290&&
- meta.inventory.senses===9380&&meta.inventory.evidence===85153&&
+ meta.inventory.coveragePct===98.69&&meta.inventory.meanings===9347&&
+ meta.inventory.senses===9437&&meta.inventory.evidence===85243&&
  meta.inventory.patterns===41&&meta.inventory.gold.correct===14529&&
  meta.inventory.gold.covered===14544&&meta.inventory.gold.wrong===12&&
  meta.inventory.gold.wrongTokens===27&&meta.inventory.gold.override===0);

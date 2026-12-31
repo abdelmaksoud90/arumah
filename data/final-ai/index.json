@@ -3,7 +3,7 @@
   "phase": 75,
   "name": "Final AI Check",
   "schemaVersion": 1,
-  "builtAt": "2026-12-31T02:27:11.100Z",
+  "builtAt": "2026-12-31T04:14:04.565Z",
   "exactPhrase": "لا توجد بيانات موثقة كافية.",
   "declaration": "اختبار أخير للمساعد المؤسس ومنع الهلوسة بتنفيذ النواة الفعلية ضد المجهول والملتبس والمتعارض وغياب الأدلة والمقدمات الخاطئة؛ كل ادعاء بمصدر ودليل وتصنيف، وعند النقص «لا توجد بيانات موثقة كافية.» بلا توليد ولا نموذج خارجي. المصحف حرفي وس-أ-ل بنص صاحب العمل بلا مساس.",
   "publishState": {
@@ -14,8 +14,8 @@
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
   "inventory": {
-   "roots": 9302,
-   "records": 30215,
+   "roots": 9359,
+   "records": 30272,
    "verses": 6236,
    "quranMismatch": 0,
    "ktb": 279,
@@ -42,7 +42,7 @@
      {
       "classification": "UNKNOWN",
       "source": "طبقات أرومة المسجلة المفحوصة",
-      "evidence": "data/roots.json: 9302 جذرًا",
+      "evidence": "data/roots.json: 9359 جذرًا",
       "confidence": "unknown",
       "exact": true
      }
@@ -831,7 +831,7 @@
     "label": "غياب الأدلة",
     "count": 5,
     "pass": true,
-    "evidence": "جذر عارٍ وحديث وشعر وصفحة ومصدر غير مسجل كلها UNKNOWN بالعبارة الحرفية؛ الأدلة المسجلة 85153 وغير المحلول 0 وحديث/نقش صفر صريح وشعر/نثر مسجلان"
+    "evidence": "جذر عارٍ وحديث وشعر وصفحة ومصدر غير مسجل كلها UNKNOWN بالعبارة الحرفية؛ الأدلة المسجلة 85243 وغير المحلول 0 وحديث/نقش صفر صريح وشعر/نثر مسجلان"
    },
    {
     "id": "false-premises",
@@ -907,7 +907,7 @@
    "structuredPassed": 17,
    "conflicts": 234,
    "resolvedConflicts": 190,
-   "evidence": 85153,
+   "evidence": 85243,
    "generativeInference": 0,
    "externalModel": 0,
    "navButtons": 59,
@@ -921,7 +921,7 @@
     30
    ],
    "views": 65,
-   "ids": 812,
+   "ids": 814,
    "duplicateIds": 0,
    "suites": 81,
    "runnerJobs": 83
@@ -996,11 +996,11 @@
     "methodologyView"
    ],
    "navButtons": 59,
-   "dataLayers": 75
+   "dataLayers": 76
   },
   "local": {
-   "indexBytes": 1919458,
-   "indexSha256": "0caa551f6e3fb21c61d3641f851577bce08bb1b7c7b75bc2f3f931667dc7f773"
+   "indexBytes": 1925191,
+   "indexSha256": "6e9c3863e5b0ccd8b17b106e4eaa91099c4118c1a2123ee6b54c29fa79cf2ce7"
   },
   "limits": [
    "المساعد استرجاع قالبي حتمي لا نموذج لغة؛ صياغة خارج القواعد المعلنة تعود UNKNOWN بدل فهم متخيل",

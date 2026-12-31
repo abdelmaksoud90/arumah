@@ -3,7 +3,7 @@
   "phase": 66,
   "name": "Final Data Rebuild",
   "schemaVersion": 1,
-  "builtAt": "2026-12-31T02:27:28.175Z",
+  "builtAt": "2026-12-31T04:13:48.054Z",
   "declaration": "إعادة بناء نهائية في شجرة معزولة لا في الحية: كل باني أعيد تشغيله من مصادره وقورن مخرجه بالحالي ملفًا ملفًا. المطابق لا يُمسّ، والطابع الزمني وحده ليس محتوى، والمختلف صُنّف بصمات متسلسلة وتوقيتات وجرودًا قديمة معلنة — ولا يُطبّق على البيانات إلا مثبت، فالمطبّق صفر لأن المحتوى العلمي مطابق. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -13,8 +13,8 @@
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
   "inventory": {
-   "roots": 9302,
-   "records": 30215,
+   "roots": 9359,
+   "records": 30272,
    "verses": 6236,
    "ktb": 279,
    "alm": 728,
@@ -66,7 +66,7 @@
     "id": "integrity",
     "label": "فحص السلامة",
     "pass": true,
-    "evidence": "9302 جذرًا و4284 لمّة و16629 صيغة و85153 شاهدًا (حديث/نقش صفر صريح وشعر/نثر مسجلان)"
+    "evidence": "9359 جذرًا و4284 لمّة و16629 صيغة و85243 شاهدًا (حديث/نقش صفر صريح وشعر/نثر مسجلان)"
    },
    {
     "id": "duplicates",
@@ -170,7 +170,7 @@
     "methodologyView"
    ],
    "navButtons": 59,
-   "dataLayers": 75,
+   "dataLayers": 76,
    "layers": [
     "academic-export",
     "accessibility",
@@ -219,6 +219,7 @@
     "human-review",
     "import",
     "knowledge-graph",
+    "layers",
     "lemma-candidates",
     "lexical",
     "lexicons",
@@ -250,8 +251,8 @@
    ]
   },
   "local": {
-   "indexBytes": 1919458,
-   "indexSha256": "0caa551f6e3fb21c61d3641f851577bce08bb1b7c7b75bc2f3f931667dc7f773"
+   "indexBytes": 1925191,
+   "indexSha256": "6e9c3863e5b0ccd8b17b106e4eaa91099c4118c1a2123ee6b54c29fa79cf2ce7"
   },
   "limits": [
    "إعادة البناء في شجرة معزولة على هذا الجهاز؛ لا نشر ولا تطبيق على البيانات الحية في هذه المرحلة",

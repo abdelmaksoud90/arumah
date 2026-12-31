@@ -3,7 +3,7 @@
   "phase": 69,
   "name": "Code Cleanup",
   "schemaVersion": 1,
-  "builtAt": "2026-12-31T02:27:06.731Z",
+  "builtAt": "2026-12-31T04:14:00.679Z",
   "declaration": "تنظيف كود مقيس بلا تغيير سلوك: حُذف المثبت فقط بالمسح — 5 استيرادات غير مستخدمة و10 ثوابت علوية ميتة (701 بايت) — وبقي التكرار والمنطق المتكرر والتسمية المكررة النطاق معلنة بلا دمج مخاطِر. تشغيل كامل قبل التنظيف 68/68 وبعده بالمشغّل الموحّد. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -13,8 +13,8 @@
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
   "inventory": {
-   "roots": 9302,
-   "records": 30215,
+   "roots": 9359,
+   "records": 30272,
    "verses": 6236,
    "ktb": 279,
    "alm": 728,
@@ -126,7 +126,7 @@
    "deadConsts": [],
    "unusedFunctions": 0,
    "unusedVars": 0,
-   "functions": 794,
+   "functions": 797,
    "consoleInPage": 0,
    "todoMarkers": 0,
    "debuggerStmts": 0,
@@ -147,7 +147,7 @@
    ],
    "externalDependencies": 0,
    "packageJson": false,
-   "dupLongLinesAcrossFiles": 15408,
+   "dupLongLinesAcrossFiles": 15409,
    "dupLongLinesInPage": 145,
    "dupExtraCopiesInPage": 278,
    "dupSelectors": [
@@ -217,6 +217,10 @@
     },
     {
      "selector": ".quoted-link",
+     "count": 2
+    },
+    {
+     "selector": ".layers-section",
      "count": 2
     },
     {
@@ -488,14 +492,14 @@
     "label": "Dead code — كود ميت",
     "count": 10,
     "pass": true,
-    "evidence": "حُذفت 10 ثوابت/متغيرات علوية ميتة مثبتة بالمسح (ظهور واحد في ملفها) من البناة؛ بعد التنظيف ميت علوي 0، ودوال صفحة غير مستخدمة 0 من 794، ومتغيرات صفحة غير مستخدمة 0"
+    "evidence": "حُذفت 10 ثوابت/متغيرات علوية ميتة مثبتة بالمسح (ظهور واحد في ملفها) من البناة؛ بعد التنظيف ميت علوي 0، ودوال صفحة غير مستخدمة 0 من 797، ومتغيرات صفحة غير مستخدمة 0"
    },
    {
     "id": "duplicate-code",
     "label": "Duplicate code — كود مكرر",
-    "count": 15408,
+    "count": 15409,
     "pass": true,
-    "evidence": "أسطر طويلة مكررة عبر الملفات 15408 أغلبها نصوص عربية مشتركة بين البناة والصفحة، وداخل الصفحة 145 سطرًا مكررًا (278 نسخة زائدة) ومحددات CSS مكررة 73؛ لم تُوحَّد لأنها نصوص معلنة أو قواعد متعاقبة مقصودة، وتوحيدها إعادة هيكلة مخاطِرة بلا مكسب سلوكي"
+    "evidence": "أسطر طويلة مكررة عبر الملفات 15409 أغلبها نصوص عربية مشتركة بين البناة والصفحة، وداخل الصفحة 145 سطرًا مكررًا (278 نسخة زائدة) ومحددات CSS مكررة 74؛ لم تُوحَّد لأنها نصوص معلنة أو قواعد متعاقبة مقصودة، وتوحيدها إعادة هيكلة مخاطِرة بلا مكسب سلوكي"
    },
    {
     "id": "unused-imports",
@@ -622,7 +626,7 @@
     "methodologyView"
    ],
    "navButtons": 59,
-   "dataLayers": 75,
+   "dataLayers": 76,
    "layers": [
     "academic-export",
     "accessibility",
@@ -671,6 +675,7 @@
     "human-review",
     "import",
     "knowledge-graph",
+    "layers",
     "lemma-candidates",
     "lexical",
     "lexicons",
@@ -702,8 +707,8 @@
    ]
   },
   "local": {
-   "indexBytes": 1919458,
-   "indexSha256": "0caa551f6e3fb21c61d3641f851577bce08bb1b7c7b75bc2f3f931667dc7f773"
+   "indexBytes": 1925191,
+   "indexSha256": "6e9c3863e5b0ccd8b17b106e4eaa91099c4118c1a2123ee6b54c29fa79cf2ce7"
   },
   "limits": [
    "الحذف مقصور على المثبت بالمسح النصي: استيراد صفر الاستخدام وثابت علوي ظهوره واحد؛ لا حذف بتخمين",

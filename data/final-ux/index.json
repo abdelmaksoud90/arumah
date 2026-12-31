@@ -3,7 +3,7 @@
   "phase": 73,
   "name": "Final UX Check",
   "schemaVersion": 1,
-  "builtAt": "2026-12-31T02:27:32.014Z",
+  "builtAt": "2026-12-31T04:14:03.268Z",
   "declaration": "مراجعة أخيرة لتجربة الاستخدام على السطح الحالي: سطح مكتب ولوحي وجوال وRTL وإمكانية وصول وتنقل وتصميم وحالات، مقيسة بنيويًا من الكود وسجلات المراحل، ولا إصلاح إلا المثبت. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -13,8 +13,8 @@
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
   "inventory": {
-   "roots": 9302,
-   "records": 30215,
+   "roots": 9359,
+   "records": 30272,
    "verses": 6236,
    "quranMismatch": 0,
    "ktb": 279,
@@ -45,42 +45,42 @@
     "label": "الجوال",
     "count": 0,
     "pass": true,
-    "evidence": "viewport بعرض الجهاز وviewport-fit=cover، وقواعد min-height ‏72 كلها ≥44px فأهداف صغيرة 0، وsafe-area مستخدمة، وخط حقول ≥16px في سجل الجوال — الفحص اللمسي الفعلي على هاتف المستخدم"
+    "evidence": "viewport بعرض الجهاز وviewport-fit=cover، وقواعد min-height ‏74 كلها ≥44px فأهداف صغيرة 0، وsafe-area مستخدمة، وخط حقول ≥16px في سجل الجوال — الفحص اللمسي الفعلي على هاتف المستخدم"
    },
    {
     "id": "rtl",
     "label": "RTL",
     "count": 0,
     "pass": true,
-    "evidence": "html lang=ar dir=rtl، وتصريحات فيزيائية left/right في CSS ‏0، وخصائص منطقية 95، وbdi وdir=ltr/auto للمعزولات — عربي أولًا من اليمين لليسار"
+    "evidence": "html lang=ar dir=rtl، وتصريحات فيزيائية left/right في CSS ‏0، وخصائص منطقية 97، وbdi وdir=ltr/auto للمعزولات — عربي أولًا من اليمين لليسار"
    },
    {
     "id": "accessibility",
     "label": "إمكانية الوصول",
     "count": 0,
     "pass": true,
-    "evidence": "تباين فاشل 0 من 42 زوجًا (أدنى 5.36:1)، وأزرار 268 بلا اسم 0، وaria-live ‏119، ورابط تخطٍّ وحلقات focus-visible وforced-colors ‏1 وحركة مخفضة 2 — لا قارئ شاشة هنا فالدليل بنيوي"
+    "evidence": "تباين فاشل 0 من 42 زوجًا (أدنى 5.36:1)، وأزرار 271 بلا اسم 0، وaria-live ‏120، ورابط تخطٍّ وحلقات focus-visible وforced-colors ‏1 وحركة مخفضة 2 — لا قارئ شاشة هنا فالدليل بنيوي"
    },
    {
     "id": "nav-views",
     "label": "التنقل والعروض",
     "count": 65,
     "pass": true,
-    "evidence": "أزرار تنقل 59 وعروض 65 مخفية ابتداءً 65 ومعرّفات 812 بتكرار 0 — كل عرض بزر وكل زر بعرض، وعرض هذا الفحص نفسه كسول وtextContent فقط"
+    "evidence": "أزرار تنقل 59 وعروض 65 مخفية ابتداءً 65 ومعرّفات 814 بتكرار 0 — كل عرض بزر وكل زر بعرض، وعرض هذا الفحص نفسه كسول وtextContent فقط"
    },
    {
     "id": "design-dark",
     "label": "التصميم والوضع الداكن",
     "count": 70,
     "pass": true,
-    "evidence": "رموز تصميم 70 ومتغيرات غير معرفة 0، ووسائط داكن 13 مع رموز فاتح/داكن معًا، وطبقات بيانات 75 وأجنحة اختبار 81"
+    "evidence": "رموز تصميم 70 ومتغيرات غير معرفة 0، ووسائط داكن 13 مع رموز فاتح/داكن معًا، وطبقات بيانات 76 وأجنحة اختبار 81"
    },
    {
     "id": "states",
     "label": "حالات التحميل والخطأ",
     "count": 58,
     "pass": true,
-    "evidence": "عناصر حالة 58 وخطأ 58 وaria-live ‏119 — كل عرض كسول بحالة تحميل وخطأ معلنة لقارئ الشاشة، بلا صمت عند فشل الجلب"
+    "evidence": "عناصر حالة 58 وخطأ 58 وaria-live ‏120 — كل عرض كسول بحالة تحميل وخطأ معلنة لقارئ الشاشة، بلا صمت عند فشل الجلب"
    },
    {
     "id": "fixes",
@@ -128,22 +128,22 @@
    ],
    "views": 65,
    "hiddenViews": 65,
-   "ids": 812,
+   "ids": 814,
    "duplicateIds": 0,
-   "ariaLive": 119,
+   "ariaLive": 120,
    "statusElements": 58,
    "errorElements": 58,
-   "buttons": 268,
+   "buttons": 271,
    "unnamedButtons": 0,
    "controls": 140,
    "breakpoints": 9,
    "darkMedia": 13,
    "reducedMotion": 2,
    "forcedColors": 1,
-   "minHeightRules": 72,
+   "minHeightRules": 74,
    "smallTargets": 0,
    "physical": 0,
-   "logical": 95,
+   "logical": 97,
    "contrastPairs": 42,
    "contrastFailures": 0,
    "minContrast": 5.36,
@@ -221,11 +221,11 @@
     "methodologyView"
    ],
    "navButtons": 59,
-   "dataLayers": 75
+   "dataLayers": 76
   },
   "local": {
-   "indexBytes": 1919458,
-   "indexSha256": "0caa551f6e3fb21c61d3641f851577bce08bb1b7c7b75bc2f3f931667dc7f773"
+   "indexBytes": 1925191,
+   "indexSha256": "6e9c3863e5b0ccd8b17b106e4eaa91099c4118c1a2123ee6b54c29fa79cf2ce7"
   },
   "limits": [
    "لا متصفح رسومي ولا قارئ شاشة في الصندوق؛ الدليل بنيوي من الكود وحساب تباين، والفحص الفعلي على هاتف المستخدم بعد تحققه والنشر",

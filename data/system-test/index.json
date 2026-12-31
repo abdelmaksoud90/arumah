@@ -2,7 +2,7 @@
  "meta": {
   "phase": 65,
   "name": "Full System Test",
-  "builtAt": "2026-12-31T02:27:36.905Z",
+  "builtAt": "2026-12-31T04:13:47.848Z",
   "declaration": "رحلة كاملة 18 خطوة من فتح المنصة إلى الأداء، كل خطوة مقيسة من الكود والبيانات المحليين بدليلها؛ الاختبار بنيوي من الكود لتعذر المتصفح الرسومي في الصندوق، ولا ادعاء تجربة متصفح أو هاتف — الفحص البصري الفعلي على هاتف المستخدم بعد تحققه والنشر.",
   "publishState": {
    "liveVersion": "published-current",
@@ -12,12 +12,12 @@
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
   "local": {
-   "indexBytes": 1919458,
-   "indexSha256": "0caa551f6e3fb21c61d3641f851577bce08bb1b7c7b75bc2f3f931667dc7f773",
+   "indexBytes": 1925191,
+   "indexSha256": "6e9c3863e5b0ccd8b17b106e4eaa91099c4118c1a2123ee6b54c29fa79cf2ce7",
    "serviceWorker": "v124",
    "navButtons": 59,
    "views": 65,
-   "dataLayers": 75
+   "dataLayers": 76
   },
   "reachability": {
    "views": 65,
@@ -150,15 +150,15 @@
     "weightsBtn",
     "docsBtn"
    ],
-   "dataLayers": 75,
-   "layersWithIndex": 75,
+   "dataLayers": 76,
+   "layersWithIndex": 76,
    "layersWithoutIndex": [],
    "suites": 81,
    "runnerJobs": 83
   },
   "inventory": {
-   "roots": 9302,
-   "records": 30215,
+   "roots": 9359,
+   "records": 30272,
    "verses": 6236,
    "ktb": 279,
    "alm": 728,
@@ -174,7 +174,7 @@
     "id": "open",
     "label": "فتح المنصة",
     "pass": true,
-    "evidence": "قسم hero وحقل بحث في الصفحة، و9302 جذرًا في data/roots.json"
+    "evidence": "قسم hero وحقل بحث في الصفحة، و9359 جذرًا في data/roots.json"
    },
    {
     "n": 2,
@@ -216,42 +216,42 @@
     "id": "derivation",
     "label": "عرض الاشتقاق",
     "pass": true,
-    "evidence": "طبقة الاشتقاق: 9302 جذرًا، منها 1619 بلمّات"
+    "evidence": "طبقة الاشتقاق: 9359 جذرًا، منها 1619 بلمّات"
    },
    {
     "n": 8,
     "id": "meanings",
     "label": "عرض المعاني",
     "pass": true,
-    "evidence": "9380 معنى مفصلًا و40 معنى محوريًا، ولجذر كتب 3 معانٍ مسجلة"
+    "evidence": "9437 معنى مفصلًا و40 معنى محوريًا، ولجذر كتب 3 معانٍ مسجلة"
    },
    {
     "n": 9,
     "id": "dictionaries",
     "label": "عرض المعاجم",
     "pass": true,
-    "evidence": "9 كتب و34884 مدخلًا معجميًا"
+    "evidence": "9 كتب و34974 مدخلًا معجميًا"
    },
    {
     "n": 10,
     "id": "evidence",
     "label": "عرض الشواهد",
     "pass": true,
-    "evidence": "85153 شاهدًا: قرآني 44056 ومعجمي 38461 وحديث/نقش صفر صريح وشعر/نثر مسجلان"
+    "evidence": "85243 شاهدًا: قرآني 44056 ومعجمي 38551 وحديث/نقش صفر صريح وشعر/نثر مسجلان"
    },
    {
     "n": 11,
     "id": "semantic-map",
     "label": "فتح الخريطة الدلالية",
     "pass": true,
-    "evidence": "الخريطة الدلالية في الواجهة على 9380 معنى و40 محورًا"
+    "evidence": "الخريطة الدلالية في الواجهة على 9437 معنى و40 محورًا"
    },
    {
     "n": 12,
     "id": "knowledge-graph",
     "label": "فتح رسم المعرفة",
     "pass": true,
-    "evidence": "عرض رسم المعرفة: 140366 عقدة"
+    "evidence": "عرض رسم المعرفة: 140627 عقدة"
    },
    {
     "n": 13,

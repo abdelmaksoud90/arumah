@@ -18,8 +18,8 @@ check('held',meta.publishState.liveVersion==='published-current'&&
  meta.publishState.localServiceWorker==='published-current'&&
  meta.publishState.held===false&&meta.publishState.syncEntries===217&&
  meta.publishState.githubHead==='7703e0b2de4dccf4085eae4d5ecaab2aa4f81127');
-check('inventory',meta.inventory.roots===9302&&
- meta.inventory.records===30215&&meta.inventory.verses===6236&&
+check('inventory',meta.inventory.roots===9359&&
+ meta.inventory.records===30272&&meta.inventory.verses===6236&&
  meta.inventory.quranMismatch===0&&meta.inventory.ktb===279&&
  meta.inventory.alm===728&&meta.inventory.coveragePct===98.69&&
  meta.inventory.goldCorrect===14529&&meta.inventory.goldCovered===14544&&
@@ -124,7 +124,7 @@ check('gold recomputed',coverage.goldCorrectDistinct===14529&&
 const layers=fs.readdirSync(path.join(root,'data'),{withFileTypes:true})
  .filter(d=>d.isDirectory()&&d.name!=='raw').map(d=>d.name).sort();
 check('layers recomputed',meta.reachability.dataLayers===layers.length&&
- layers.length===75&&layers.includes('final-performance'));
+ layers.length===76&&layers.includes('final-performance'));
 const viewIds=[...html.matchAll(/<section[^>]*\bid="(\w+View)"/g)].map(m=>m[1]);
 const navRegion=html.slice(html.indexOf('nav-actions'));
 const navHtml=navRegion.slice(0,navRegion.indexOf('</nav>'));

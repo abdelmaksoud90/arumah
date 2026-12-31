@@ -3,7 +3,7 @@
   "phase": 71,
   "name": "Final Security Check",
   "schemaVersion": 1,
-  "builtAt": "2026-12-31T02:27:31.223Z",
+  "builtAt": "2026-12-31T04:14:01.196Z",
   "declaration": "إعادة مسح الأمان كاملة على السطح الحالي بكل ما أضيف منذ Phase 57: أسرار ومصارف XSS وحقن وروابط وتخزين واستيراد مقيسة من الكود والملفات، وغير المنطبق والجزئي معلنان، ولا إصلاح إلا المثبت. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -13,8 +13,8 @@
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
   "inventory": {
-   "roots": 9302,
-   "records": 30215,
+   "roots": 9359,
+   "records": 30272,
    "verses": 6236,
    "quranMismatch": 0,
    "ktb": 279,
@@ -38,7 +38,7 @@
     "label": "مصارف XSS",
     "count": 0,
     "pass": true,
-    "evidence": "innerHTML كتابات 130 كلها تفريغ وغير الفارغة 0؛ textContent ×334؛ eval/new Function/insertAdjacentHTML/outerHTML/معالجات مضمّنة/javascript:/iframes/سكربتات خارجية كلها صفر؛ document.write ×1 بمحتوى مهرَّب ×1"
+    "evidence": "innerHTML كتابات 132 كلها تفريغ وغير الفارغة 0؛ textContent ×334؛ eval/new Function/insertAdjacentHTML/outerHTML/معالجات مضمّنة/javascript:/iframes/سكربتات خارجية كلها صفر؛ document.write ×1 بمحتوى مهرَّب ×1"
    },
    {
     "id": "external-links",
@@ -78,16 +78,16 @@
    {
     "id": "api-surface",
     "label": "سطح واجهة البيانات",
-    "count": 91,
+    "count": 92,
     "pass": true,
-    "evidence": "fetch ×91 لملفات JSON ثابتة محلية فقط؛ API ثابتة GET/HEAD بلا كتابة ولا مفاتيح ولا مصادقة مدعاة (Phase 58)"
+    "evidence": "fetch ×92 لملفات JSON ثابتة محلية فقط؛ API ثابتة GET/HEAD بلا كتابة ولا مفاتيح ولا مصادقة مدعاة (Phase 58)"
    },
    {
     "id": "new-surfaces",
     "label": "الأسطح الجديدة منذ Phase 57",
     "count": 65,
     "pass": true,
-    "evidence": "عروض 65 وأزرار تنقل 59 وطبقات بيانات 75 وأجنحة اختبار 81 — كلها داخل إعادة المسح، وعرض فحص الأمان نفسه textContent فقط وكسول"
+    "evidence": "عروض 65 وأزرار تنقل 59 وطبقات بيانات 76 وأجنحة اختبار 81 — كلها داخل إعادة المسح، وعرض فحص الأمان نفسه textContent فقط وكسول"
    },
    {
     "id": "not-applicable",
@@ -112,7 +112,7 @@
    }
   ],
   "sinks": {
-   "innerHTMLWrites": 130,
+   "innerHTMLWrites": 132,
    "innerHTMLNonEmptyWrites": 0,
    "insertAdjacentHTML": 0,
    "documentWrite": 1,
@@ -128,7 +128,7 @@
    "javascriptUrls": 0,
    "iframes": 0,
    "externalScripts": 0,
-   "fetchCalls": 91
+   "fetchCalls": 92
   },
   "links": {
    "blankLinks": 3,
@@ -239,7 +239,7 @@
     "methodologyView"
    ],
    "navButtons": 59,
-   "dataLayers": 75,
+   "dataLayers": 76,
    "layers": [
     "academic-export",
     "accessibility",
@@ -288,6 +288,7 @@
     "human-review",
     "import",
     "knowledge-graph",
+    "layers",
     "lemma-candidates",
     "lexical",
     "lexicons",
@@ -319,8 +320,8 @@
    ]
   },
   "local": {
-   "indexBytes": 1919458,
-   "indexSha256": "0caa551f6e3fb21c61d3641f851577bce08bb1b7c7b75bc2f3f931667dc7f773"
+   "indexBytes": 1925191,
+   "indexSha256": "6e9c3863e5b0ccd8b17b106e4eaa91099c4118c1a2123ee6b54c29fa79cf2ce7"
   },
   "limits": [
    "لا CSP مطبقة: السكربت والستايل مضمّنان؛ CSP صارمة تحتاج هيدر استضافة أو إعادة هيكلة — معلنة لا مخفية",

@@ -3,7 +3,7 @@
   "phase": 67,
   "name": "Final Root Audit",
   "schemaVersion": 1,
-  "builtAt": "2026-12-31T02:27:29.233Z",
+  "builtAt": "2026-12-31T04:13:48.253Z",
   "declaration": "تدقيق جذور نهائي من البيانات المسجلة وبوابات الاكتشاف/التوسع فقط: قبل ومكتشف ومضاف ومكرر ومرفوض ومتنازع وموثق ونهائي، كل رقم بعدّه ومصدره. لا جذر ولا معنى يُخترع لملء فجوة: العاري والمتنازع والمحتجَز يبقون معلنين حتى مصدر معتمد مراجع. المصحف حرفي وس-أ-ل بنص المستخدم بلا مساس.",
   "publishState": {
    "liveVersion": "published-current",
@@ -13,8 +13,8 @@
    "githubHead": "7703e0b2de4dccf4085eae4d5ecaab2aa4f81127"
   },
   "inventory": {
-   "roots": 9302,
-   "records": 30215,
+   "roots": 9359,
+   "records": 30272,
    "verses": 6236,
    "ktb": 279,
    "alm": 728,
@@ -34,26 +34,26 @@
    "heldReaudit": {
     "original": 3479,
     "acceptedExpansion2": 21,
-    "heldNow": 3458,
-    "newAccepted": 0,
-    "rule": ">=3 Arabic governing books + consonantal + verb family, not variant/particle/proper/loan"
+    "heldNow": 3401,
+    "newAccepted": 57,
+    "rule": "two independent witnesses (owner decision 2026-12-31): governing book + takmila/ubab/muhit, consonantal + verb family, not variant/particle/proper/loan; variant 1111, proper 932, loan 144, weak 852, absent 362"
    },
    "disputed": 234,
    "verified": 10,
-   "basic": 9292,
-   "final": 9302,
+   "basic": 9349,
+   "final": 9359,
    "byLength": {
-    "3": 6560,
-    "4": 2559,
+    "3": 6594,
+    "4": 2582,
     "5": 183
    },
    "bare": 12,
-   "lexiconRoots": 9290,
+   "lexiconRoots": 9347,
    "complete4": 1619,
-   "meanings": 9290,
+   "meanings": 9347,
    "quranByRoot": 1624,
    "wordIndexKeys": 13988,
-   "averageCompleteness": 47.77
+   "averageCompleteness": 47.7
   },
   "rows": [
    {
@@ -82,7 +82,7 @@
     "label": "DUPLICATES — مكرر",
     "count": 0,
     "pass": true,
-    "evidence": "جذور مكررة 0 وأسماء بشرطة مكررة 0 من 9302 سجلًا؛ الصيغ ذات الحرف الضعيف الأخير مربوطة بالجذر الموجود مع عرض الخلاف لا مكررة"
+    "evidence": "جذور مكررة 0 وأسماء بشرطة مكررة 0 من 9359 سجلًا؛ الصيغ ذات الحرف الضعيف الأخير مربوطة بالجذر الموجود مع عرض الخلاف لا مكررة"
    },
    {
     "id": "rejected",
@@ -103,14 +103,14 @@
     "label": "VERIFIED — موثّق",
     "count": 10,
     "pass": true,
-    "evidence": "عشرة جذور موثقة بطبقة verified: ح-ك-م، د-ر-س، ر-ح-م، س-ف-ر، ش-ر-ب، ع-ل-م، ف-ت-ح، ق-ل-م، ك-ت-ب، ن-ص-ر؛ وبقية 9292 بطبقة basic مسجلة، ومعانٍ موثقة الملخص 9290 جذرًا و9380 حسوس"
+    "evidence": "عشرة جذور موثقة بطبقة verified: ح-ك-م، د-ر-س، ر-ح-م، س-ف-ر، ش-ر-ب، ع-ل-م، ف-ت-ح، ق-ل-م، ك-ت-ب، ن-ص-ر؛ وبقية 9349 بطبقة basic مسجلة، ومعانٍ موثقة الملخص 9347 جذرًا و9437 حسوس"
    },
    {
     "id": "final",
     "label": "FINAL — النهائي الحالي",
-    "count": 9302,
+    "count": 9359,
     "pass": true,
-    "evidence": "9302 جذرًا (ثلاثي 6560 ورباعي 2559 وخماسي 183)، 4284 لمّة و16629 صيغة و85153 شاهدًا؛ عارٍ بلا مقتطف معجمي 12 معلن لا يُملأ بلا مصدر، وتغطية المحلل 98.69% وgold ‏14,529/14,544"
+    "evidence": "9359 جذرًا (ثلاثي 6594 ورباعي 2582 وخماسي 183)، 4284 لمّة و16629 صيغة و85243 شاهدًا؛ عارٍ بلا مقتطف معجمي 12 معلن لا يُملأ بلا مصدر، وتغطية المحلل 98.69% وgold ‏14,529/14,544"
    }
   ],
   "summary": {
@@ -190,7 +190,7 @@
     "methodologyView"
    ],
    "navButtons": 59,
-   "dataLayers": 75,
+   "dataLayers": 76,
    "layers": [
     "academic-export",
     "accessibility",
@@ -239,6 +239,7 @@
     "human-review",
     "import",
     "knowledge-graph",
+    "layers",
     "lemma-candidates",
     "lexical",
     "lexicons",
@@ -270,8 +271,8 @@
    ]
   },
   "local": {
-   "indexBytes": 1919458,
-   "indexSha256": "0caa551f6e3fb21c61d3641f851577bce08bb1b7c7b75bc2f3f931667dc7f773"
+   "indexBytes": 1925191,
+   "indexSha256": "6e9c3863e5b0ccd8b17b106e4eaa91099c4118c1a2123ee6b54c29fa79cf2ce7"
   },
   "limits": [
    "الأرقام التاريخية (قبل/مكتشف/مرفوض) من بوابات Phase 6/7 المسجلة، والحالية معاد حسابها من البيانات؛ لا حكم خارجي جديد",

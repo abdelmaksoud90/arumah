@@ -3,7 +3,7 @@
     "phase": 17,
     "name": "DICTIONARY SYSTEM",
     "schemaVersion": 1,
-    "builtAt": "2026-12-18T22:48:55.805Z",
+    "builtAt": "2026-12-31T03:37:32.778Z",
     "shardKey": "first root letter",
     "governingOrder": [
       "المفردات في غريب القرآن",
@@ -362,7 +362,7 @@
         "registerBasis": "docs/SOURCE-REGISTRY.md + مادة Lane المعروفة: Arabic-English Lexicon, London 1863-93؛ الصفحة لكل مقتطف غير مثبتة فتبقى null",
         "datingBasis": "وفاة المؤلف مثبتة في سجل المصادر؛ حدّ أقصى لتسجيل المدخل لا تاريخ نشأة المعنى",
         "datasetSourceId": "SRC-LEXICON-DATASET-HF",
-        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ النص الرقمي CC BY-SA 3.0؛ الطبعة المطبوعة مثبتة (London 1863-93)",
+        "datasetLicense": "GPL-3.0 لمجموعة البيانات الرقمية؛ طبعة الكتاب نفسها غير معروفة",
         "digitalSource": {
           "proven": true,
           "site": "The Arabic Lexicon — arabiclexicon.hawramani.com (Ikram Hawramani, since 2015)",
@@ -387,23 +387,23 @@
         "editionNote": "الطبعة المطبوعة مثبتة بتصريح المصدر الرقمي نفسه (Hawramani: 8 parts, London, 1863-93؛ النص الرقمي Tufts/Perseus CC BY-SA 3.0 US)."
       }
     ],
-    "roots": 9302,
-    "rootsWithEntries": 9290,
+    "roots": 9359,
+    "rootsWithEntries": 9347,
     "rootsWithoutEntries": 12,
-    "entries": 34884,
-    "definitionsExtracted": 5123,
-    "entriesWithoutDefinition": 29761,
+    "entries": 34974,
+    "definitionsExtracted": 5128,
+    "entriesWithoutDefinition": 29846,
     "examples": 3577,
     "entriesWithExamples": 3196,
     "textualCrossReferences": 824,
     "textualCrossReferencesResolved": 294,
     "textualCrossReferencesUnresolved": 530,
-    "rootCrossReferences": 15217,
+    "rootCrossReferences": 15252,
     "lemmaEntries": 60,
-    "senses": 9380,
-    "sensesAttachedToEntry": 9201,
+    "senses": 9437,
+    "sensesAttachedToEntry": 9258,
     "sensesUnassigned": 179,
-    "truncatedExcerpts": 21761,
+    "truncatedExcerpts": 21776,
     "editionKnown": 0,
     "volumeKnown": 0,
     "pageKnown": 0,
@@ -420,9 +420,9 @@
       "SRC-DICT-TAJ": {
         "book": "تاج العروس لمرتضى الزبيدي",
         "short": "تاج العروس",
-        "entries": 8888,
-        "roots": 8888,
-        "definitions": 321,
+        "entries": 8945,
+        "roots": 8945,
+        "definitions": 325,
         "examples": 780,
         "crossReferences": 0
       },
@@ -438,8 +438,8 @@
       "SRC-DICT-MUHKAM": {
         "book": "المحكم والمحيط الأعظم لابن سيده الأندلسي",
         "short": "المحكم والمحيط الأعظم",
-        "entries": 5484,
-        "roots": 5484,
+        "entries": 5486,
+        "roots": 5486,
         "definitions": 7,
         "examples": 359,
         "crossReferences": 0
@@ -447,8 +447,8 @@
       "SRC-DICT-SIHAH": {
         "book": "تاج اللغة وصِحاح العربية للجوهري",
         "short": "تاج اللغة وصحاح العربية",
-        "entries": 4323,
-        "roots": 4323,
+        "entries": 4326,
+        "roots": 4326,
         "definitions": 0,
         "examples": 1003,
         "crossReferences": 1
@@ -465,8 +465,8 @@
       "SRC-DICT-QAMUS": {
         "book": "القاموس المحيط للفيروزآبادي",
         "short": "القاموس المحيط",
-        "entries": 1662,
-        "roots": 1662,
+        "entries": 1686,
+        "roots": 1686,
         "definitions": 1,
         "examples": 5,
         "crossReferences": 0
@@ -483,15 +483,15 @@
       "SRC-DICT-ENGLISH": {
         "book": "المعجم العربي الإنجليزي",
         "short": "المعجم العربي الإنجليزي",
-        "entries": 4077,
-        "roots": 4077,
-        "definitions": 40,
+        "entries": 4081,
+        "roots": 4081,
+        "definitions": 41,
         "examples": 0,
         "crossReferences": 821
       }
     },
     "relationCounts": {
-      "near-meaning": 14640,
+      "near-meaning": 14675,
       "antonym": 396,
       "addad": 30,
       "hypernym": 23,
@@ -502,14 +502,14 @@
       "attribution-note": 9
     },
     "fieldCompleteness": {
-      "dictionary": 34884,
+      "dictionary": 34974,
       "edition": 0,
       "volume": 0,
       "page": 0,
-      "entry": 34884,
-      "definitionExtracted": 5123,
-      "evidenceExcerptRef": 34884,
-      "references": 16041
+      "entry": 34974,
+      "definitionExtracted": 5128,
+      "evidenceExcerptRef": 34974,
+      "references": 16076
     },
     "extractionRules": {
       "definition": "quoted-definition-prefix-v1: أول «رأس: معنى» في المقتطف حتى أول وقف، بحد 160 حرفًا؛ شريحة حرفية من المقتطف لا تلخيص",
@@ -543,10 +543,10 @@
     {
       "letter": "ب",
       "file": "ب.json",
-      "roots": 474,
-      "entries": 1773,
-      "bytes": 2139945,
-      "sha256": "b02e63465fbe0d85bfe69ac65ddb8e7ee782c63edf8584a58288ad3dde24af4a"
+      "roots": 477,
+      "entries": 1777,
+      "bytes": 2145612,
+      "sha256": "3cb330811c14f50b4bf2f4d2f09ba2d00f4b0090dceaf9bd3e71a7ef37bba82d"
     },
     {
       "letter": "ت",
@@ -559,18 +559,18 @@
     {
       "letter": "ث",
       "file": "ث.json",
-      "roots": 153,
-      "entries": 551,
-      "bytes": 724270,
-      "sha256": "686008651656cace84923cf35a48165f7b58e17ab7eade78ed7d83f4ef66464c"
+      "roots": 155,
+      "entries": 553,
+      "bytes": 727754,
+      "sha256": "ee48a7c9c7aa8744d46725d39276b1b0643ad59d0aecfa352cc36517c797679c"
     },
     {
       "letter": "ج",
       "file": "ج.json",
-      "roots": 439,
-      "entries": 1568,
-      "bytes": 1902905,
-      "sha256": "660fc43bb5ed69cb7953395a6b2b5ee069a6c0fa6ba584ce0dda2cee2bc258d0"
+      "roots": 444,
+      "entries": 1575,
+      "bytes": 1916012,
+      "sha256": "e876e3a153a55a222b7ea781b1624ee1a545fe37492c45767344cd3222a4435c"
     },
     {
       "letter": "ح",
@@ -583,66 +583,66 @@
     {
       "letter": "خ",
       "file": "خ.json",
-      "roots": 399,
-      "entries": 1431,
-      "bytes": 1639994,
-      "sha256": "2d4e66d9c5a41fa1bc91adb4c3557a74d98affc875692ed3ce80c014957f33d7"
+      "roots": 401,
+      "entries": 1434,
+      "bytes": 1644230,
+      "sha256": "4b88917125eb41bd7c3cbb458ad24a5b0ed6a5eb34270b8c9864c28edd67b99f"
     },
     {
       "letter": "د",
       "file": "د.json",
-      "roots": 451,
-      "entries": 1570,
-      "bytes": 1919454,
-      "sha256": "f4aecff0c4e98b3c8a0aff28a5be90d92b84be6a201c09afb3ec25503889b5f6"
+      "roots": 455,
+      "entries": 1575,
+      "bytes": 1927520,
+      "sha256": "98146e60ade0425027e8fcef15752228a162f4d8422b5b407d243df4d919f520"
     },
     {
       "letter": "ذ",
       "file": "ذ.json",
-      "roots": 126,
-      "entries": 452,
-      "bytes": 545999,
-      "sha256": "a326d69d4babcbafe67261f6ae8ec414466655a39d68dd339f48c3d394dd78bc"
+      "roots": 128,
+      "entries": 455,
+      "bytes": 550252,
+      "sha256": "f5c03833d71cb981bd2adbe2184c241553d91fb2918c9db7b7771a0c06e8c1b9"
     },
     {
       "letter": "ر",
       "file": "ر.json",
-      "roots": 374,
-      "entries": 1549,
-      "bytes": 1717482,
-      "sha256": "1db91b4cf93e947566ab2fc43f04ff3e8e1288f17a5c013b4bbdbddf282d10e1"
+      "roots": 377,
+      "entries": 1554,
+      "bytes": 1727365,
+      "sha256": "a3ca78549029b7286a27ee6c441e250f7207625973f61e49cf77972b2bb42868"
     },
     {
       "letter": "ز",
       "file": "ز.json",
-      "roots": 303,
-      "entries": 1099,
-      "bytes": 1258586,
-      "sha256": "d8785df18a9ed643aa575e7fa220ffacb2cfc206cad64969e61f5e36dea4b852"
+      "roots": 309,
+      "entries": 1111,
+      "bytes": 1273083,
+      "sha256": "5fd79295df02b6adc416555139633b7045008a771431dcc837fedaff359ce4d2"
     },
     {
       "letter": "س",
       "file": "س.json",
-      "roots": 439,
-      "entries": 1678,
-      "bytes": 2046636,
-      "sha256": "3e78c2ea1205a20c1192a4986bb9c028eb1befe9baf6cf36a3419e5eda0c646a"
+      "roots": 441,
+      "entries": 1682,
+      "bytes": 2054268,
+      "sha256": "ded4c9cf83f6ff29fe7a8c4f2b74b3157fb37070b37f8b3d7d88781db05f4d47"
     },
     {
       "letter": "ش",
       "file": "ش.json",
-      "roots": 418,
-      "entries": 1520,
-      "bytes": 1780561,
-      "sha256": "a991077b00f2b46eb55e0370211ded1b86b17f127e748af15aabdc2c803cd21f"
+      "roots": 419,
+      "entries": 1521,
+      "bytes": 1782308,
+      "sha256": "0b3b5b298cd1b66c43e6cb6175bef35819803cb40eab7317ea8712cbca7fa7ce"
     },
     {
       "letter": "ص",
       "file": "ص.json",
-      "roots": 264,
-      "entries": 995,
-      "bytes": 1182132,
-      "sha256": "a52a72e23266b3a7afc0ce7b64d19cc90ba8fbb34c60ecb927c924121ff3819e"
+      "roots": 265,
+      "entries": 997,
+      "bytes": 1184527,
+      "sha256": "f32aceaa3062e51df9223e48e600d704d67006b4284080034d977ded37ba8052"
     },
     {
       "letter": "ض",
@@ -663,50 +663,50 @@
     {
       "letter": "ظ",
       "file": "ظ.json",
-      "roots": 38,
-      "entries": 130,
-      "bytes": 192415,
-      "sha256": "561b9de103aff3ef8de68ed9e38ebffc540f8cedcb79e038a15ce088a1ce5263"
+      "roots": 39,
+      "entries": 131,
+      "bytes": 194172,
+      "sha256": "c58071cf901a6c1683d6fa56e0f4982c2d08d90925e6504f4049dbf45dfbbcfd"
     },
     {
       "letter": "ع",
       "file": "ع.json",
-      "roots": 602,
-      "entries": 2196,
-      "bytes": 2651672,
-      "sha256": "5eab1b14f8ad6ea1e06297555ef43a8993bb6c0c2ed6c9d2b58db2b15ae9d6a0"
+      "roots": 603,
+      "entries": 2197,
+      "bytes": 2653436,
+      "sha256": "78d86fde763552817c2dd7208058ffbe92d91ca5ee24d5906ee351c0c4762d00"
     },
     {
       "letter": "غ",
       "file": "غ.json",
-      "roots": 224,
-      "entries": 883,
-      "bytes": 1119622,
-      "sha256": "fd779469b1e325fe5c59e237d80d62e37363d9b6b608188c49b1c008970442a8"
+      "roots": 225,
+      "entries": 884,
+      "bytes": 1121349,
+      "sha256": "5d6d94cbd91f03748d41cc23fc202ef704f4ee1eaa17dcf35dec1d2a46282982"
     },
     {
       "letter": "ف",
       "file": "ف.json",
-      "roots": 364,
-      "entries": 1431,
-      "bytes": 1782294,
-      "sha256": "e918b49674b0923cb204526a5ee9db4bf416f6ff5ce9db3948d1f60b6719ba3b"
+      "roots": 365,
+      "entries": 1432,
+      "bytes": 1784019,
+      "sha256": "dc3720ea186a0542b06b343e96ea734a11ead77ec1d028522d54fa2f20d49ad8"
     },
     {
       "letter": "ق",
       "file": "ق.json",
-      "roots": 548,
-      "entries": 1940,
-      "bytes": 2389471,
-      "sha256": "8909805574256a3134141e10c2df7468fd3981cd221a2c1622a4222f59550f1f"
+      "roots": 552,
+      "entries": 1946,
+      "bytes": 2400616,
+      "sha256": "b224fd80dc5b14f5be4b0c62be8de2c9f4e99321af1cae86cf095601d38e3224"
     },
     {
       "letter": "ك",
       "file": "ك.json",
-      "roots": 405,
-      "entries": 1465,
-      "bytes": 1758505,
-      "sha256": "a75e1d5a2fd2db25a45af503045d66d4a29dabf8a727291398315948ee437944"
+      "roots": 408,
+      "entries": 1471,
+      "bytes": 1765171,
+      "sha256": "5215c9ebb21fc3ef583a799ca022a59c2ab2162210e7fc02dde70d2c1bef1759"
     },
     {
       "letter": "ل",
@@ -719,34 +719,34 @@
     {
       "letter": "م",
       "file": "م.json",
-      "roots": 343,
-      "entries": 1377,
-      "bytes": 1603248,
-      "sha256": "7c4053280956a876b2abb89634361aff7d630ebeba3c9dad58faed44704bbbb5"
+      "roots": 346,
+      "entries": 1382,
+      "bytes": 1612429,
+      "sha256": "3823cb78475a23735c14a502a47fe224007d0b78d078c8918130a913c7f50919"
     },
     {
       "letter": "ن",
       "file": "ن.json",
-      "roots": 439,
-      "entries": 1850,
-      "bytes": 2123799,
-      "sha256": "14f506f46a52ea626ae60125305a4ed283d7d23d0928eedd1ceec1078ef221b5"
+      "roots": 444,
+      "entries": 1857,
+      "bytes": 2139424,
+      "sha256": "bbc43865c7a209aef655b5013b8d0c0f8590c8ef8fcb4cd7367f503d0e89df37"
     },
     {
       "letter": "ه",
       "file": "ه.json",
-      "roots": 383,
-      "entries": 1399,
-      "bytes": 1671316,
-      "sha256": "77477efc1d8bb9cd46625ade12a7943a7a8871c55b02219ff3562e7f3615058e"
+      "roots": 387,
+      "entries": 1406,
+      "bytes": 1679740,
+      "sha256": "fb5a3296acbfd0fc3d0458973580ac5302ece2d477e5180cf285b6354f8f5468"
     },
     {
       "letter": "و",
       "file": "و.json",
-      "roots": 364,
-      "entries": 1542,
-      "bytes": 1794450,
-      "sha256": "6be0c985a24574305ebd8e73b171392cf2384e6ee2163a79c4557a9ea25ed673"
+      "roots": 367,
+      "entries": 1549,
+      "bytes": 1801704,
+      "sha256": "69b3bf3cbf12d379a0681bedd231c3dc365839d634f6026899490f92424bb0c6"
     },
     {
       "letter": "ي",
