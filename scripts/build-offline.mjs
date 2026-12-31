@@ -23,7 +23,7 @@ const records=roots.length+lexical.lemmas+lexical.forms;
 if(roots.length!==9302||Object.keys(quran.verses).length!==6236||mismatch||
  (quran.byRoot['ك-ت-ب']||[]).length!==279||
  (quran.byRoot['ع-ل-م']||[]).length!==728||records!==30215||
- coverage.analyzedDistinctPct!==98.54||
+ coverage.analyzedDistinctPct!==98.69||
  coverage.goldCorrectDistinct!==14529||coverage.goldCoveredDistinct!==14544)
  throw new Error('baseline differs');
 /* جرد precache من نص sw.js نفسه */
@@ -145,7 +145,8 @@ const meta={
   precacheOfflineIndex:block.includes('data/offline/index.json'),
   dataCachePreserved:sw.includes('arumah-data-v1')&&swA.includes('arumah-data-v1'),
   navStatusCheck:sw.includes('response.ok'),
-  noDuplicateRoot:!block.includes("appUrl('')")},
+  noDuplicateRoot:(block.match(/appUrl\(''\)/g)||[]).length===1&&
+   !block.includes("appUrl('index.html')")},
  limitations:[
   'precache أساسي فقط؛ أغلب الطبقات كسولة وغير محفوظة مسبقًا — معلن بالأرقام',
   'الحزم الكبيرة قد تتجاوز حصة تخزين المتصفح؛ الفشل يظهر ولا يُخفى',

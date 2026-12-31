@@ -46,8 +46,9 @@ const homepage={bytes:size('index.html'),gzipBytes:gz('index.html'),
  scriptBytes:sections.filter(x=>x.kind==='script').reduce((s,x)=>s+x.bytes,0)};
 /* جرد الحفظ المسبق من sw.js نفسه */
 const sw=raw('sw.js').toString('utf8');
-const precachePaths=[...sw.matchAll(/appUrl\('([^']*)'\)/g)].map(m=>m[1])
- .filter(p=>p&&p!=='assets/offline.html');
+const precachePaths=[...sw.matchAll(/appUrl\('([^']*)'\)/g)]
+ .map(m=>m[1]||'index.html')
+ .filter(p=>p!=='assets/offline.html');
 precachePaths.push('assets/offline.html');
 const precache=[...new Set(precachePaths)].map(p=>({path:p,bytes:size(p),
  gzipBytes:p.endsWith('.png')?size(p):gz(p)}));
@@ -144,7 +145,7 @@ const visitorBundle=(()=>{
  if(!fs.existsSync(distSw))return null;
  const dsw=fs.readFileSync(distSw,'utf8');
  const paths=[...new Set([...dsw.matchAll(/appUrl\('([^']*)'\)/g)]
-  .map(m=>m[1]).filter(Boolean))];
+  .map(m=>m[1]||'index.html'))];
  const files=paths.map(p=>{const full=path.join(root,'dist-public',p);
   const bytes=fs.statSync(full).size;
   return {path:p,bytes,

@@ -31,7 +31,7 @@ check('sections sum sane',meta.homepage.styleBytes>90000&&
  meta.homepage.scriptBytes>1000000&&
  meta.homepage.sections.length===16);
 const precachePaths=[...new Set([...sw.matchAll(/appUrl\('([^']*)'\)/g)]
- .map(m=>m[1]).filter(Boolean))];
+ .map(m=>m[1]||'index.html'))];
 check('precache inventory recomputed (offline index gzip self-referential declared)',
  meta.precache.length===precachePaths.length&&
  meta.precache.every(x=>precachePaths.includes(x.path)&&
@@ -69,7 +69,7 @@ check('visitor bundle recomputed',(()=>{
  if(!meta.visitorBundle)return false;
  const dsw=raw(distSw).toString('utf8');
  const paths=[...new Set([...dsw.matchAll(/appUrl\('([^']*)'\)/g)]
-  .map(m=>m[1]).filter(Boolean))];
+  .map(m=>m[1]||'index.html'))];
  return meta.visitorBundle.homepageBytes===size('dist-public/index.html')&&
   meta.visitorBundle.precacheFiles===paths.length&&
   meta.visitorBundle.precacheBytes===

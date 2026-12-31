@@ -32,8 +32,9 @@ if(roots.length!==9302||records!==30215||
 const homepage={bytes:size('index.html'),gzipBytes:gz('index.html'),
  lines:html.split('\n').length-1};
 const sw=raw('sw.js').toString('utf8');
-const precachePaths=[...sw.matchAll(/appUrl\('([^']*)'\)/g)].map(m=>m[1])
- .filter(p=>p&&p!=='assets/offline.html');
+const precachePaths=[...sw.matchAll(/appUrl\('([^']*)'\)/g)]
+ .map(m=>m[1]||'index.html')
+ .filter(p=>p!=='assets/offline.html');
 precachePaths.push('assets/offline.html');
 const precache=[...new Set(precachePaths)].map(p=>({path:p,bytes:size(p),
  gzipBytes:p.endsWith('.png')?size(p):gz(p)}));

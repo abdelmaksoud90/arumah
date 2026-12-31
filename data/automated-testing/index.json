@@ -2,7 +2,7 @@
  "meta": {
   "phase": 63,
   "name": "Automated Testing",
-  "builtAt": "2026-12-30T16:17:22.571Z",
+  "builtAt": "2026-12-31T02:26:42.728Z",
   "declaration": "مشغّل واحد محلي يشغّل كل الأجنحة والمدقق والتغطية الرسمية بترتيب حتمي، ويعيد تشغيل الفاشل مرة لكشف التذبذب، ويكتب تقرير JSON — بلا خادم CI ولا حساب ولا إرسال؛ رحلة E2E بنيوية من الكود لتعذر المتصفح الرسومي في الصندوق.",
   "publishState": {
    "liveVersion": "published-current",
@@ -36,8 +36,8 @@
   "summary": {
    "suites": 81,
    "categories": 9,
-   "staticCheckCalls": 2606,
-   "suiteBytes": 877167,
+   "staticCheckCalls": 2608,
+   "suiteBytes": 878434,
    "extraRunners": 2
   },
   "categories": [
@@ -263,9 +263,9 @@
     "name": "test-analyzer",
     "file": "scripts/test-analyzer.mjs",
     "category": "search",
-    "bytes": 66624,
-    "sha256": "6a7cfda725209369bf567bfe00c7bd8280d8e9558062b4bdc9d749a47d03efa1",
-    "staticCheckCalls": 191,
+    "bytes": 67882,
+    "sha256": "7ade478bec04747383865f5ccbf5530a0cd97ff1956d22fec028b08fd648fe00",
+    "staticCheckCalls": 193,
     "special": null
    },
    {
@@ -533,8 +533,8 @@
     "name": "test-final-performance",
     "file": "scripts/test-final-performance.mjs",
     "category": "performance",
-    "bytes": 8576,
-    "sha256": "d74358182a8204929caa822c5b73acfc43f84487f4474337eb907c6803ab7974",
+    "bytes": 8589,
+    "sha256": "2406d1dbf88e4c97101bebc03bc5232a20affd564f767ec90f285acb9055daf8",
     "staticCheckCalls": 23,
     "special": null
    },
@@ -713,8 +713,8 @@
     "name": "test-performance",
     "file": "scripts/test-performance.mjs",
     "category": "performance",
-    "bytes": 6280,
-    "sha256": "7d4eb74476b3a16058180f2aab2071ad91fd566d64f9a84267e96995571b96c4",
+    "bytes": 6276,
+    "sha256": "64b529462d0aaddb7d825cb343e39e6f9ba94f3aec30e8d04e960e249e1ab8d4",
     "staticCheckCalls": 22,
     "special": null
    },
