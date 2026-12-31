@@ -623,7 +623,7 @@ function copyData(p, dest = p) {
     delete data.meta.conflict;
     delete data.meta.sync;
     delete data.meta.markers;
-    const publicFile = f => /^(?:index\.html|about\.html|methodology\.html|lab\.html|tools\.html|assets\/|data\/(?:roots\.json|quran\.json|word-index\.json|analyzer-lemmas\.json|patterns\.json|pattern-counts\.json|hadith-inscription\.json|meanings\/|dictionary\/|lexicons\/|derivatives\/|derivation\/|semantic\/|evidence\/|evolution\/|comparison\/|corpus\/|literature\/|grammar\/|diacritization\/|advanced-search\/|lexical\/|rich-roots\/|word-finder\/|root-finder\/|sentence-analyzer\/|academic-export\/|research-workspace\/|offline\/))/.test(f);
+    const publicFile = f => /^(?:index\.html|about\.html|methodology\.html|lab\.html|tools\.html|assets\/|data\/(?:roots\.json|quran\.json|word-index\.json|analyzer-lemmas\.json|patterns\.json|pattern-counts\.json|hadith-inscription\.json|meanings\/|dictionary\/|lexicons\/|layers\/|derivatives\/|derivation\/|semantic\/|evidence\/|evolution\/|comparison\/|corpus\/|literature\/|grammar\/|diacritization\/|advanced-search\/|lexical\/|rich-roots\/|word-finder\/|root-finder\/|sentence-analyzer\/|academic-export\/|research-workspace\/|offline\/))/.test(f);
     for (const pack of data.meta.packs || []) {
       pack.files = (pack.files || []).filter(x => publicFile(x.file.replace('data/weights.json', 'data/pattern-counts.json')))
         .map(x => ({ ...x, file: x.file.replace('data/weights.json', 'data/pattern-counts.json') }));
@@ -1098,7 +1098,7 @@ for (const p of [
   'data/roots.json','data/quran.json','data/word-index.json',
   'data/analyzer-lemmas.json','data/patterns.json',
   'data/hadith-inscription.json',
-  'data/meanings','data/dictionary','data/lexicons','data/derivatives',
+  'data/meanings','data/dictionary','data/lexicons','data/layers','data/derivatives',
   'data/derivation','data/semantic','data/evidence','data/evolution',
   'data/comparison','data/corpus','data/literature','data/grammar',
   'data/diacritization','data/advanced-search','data/lexical','data/rich-roots',
@@ -1116,6 +1116,7 @@ write('LICENSES.txt', [
   'Lane, Arabic-English Lexicon: CC BY-SA 3.0 مع النسبة.',
   'الشواهد الأدبية من ويكي مصدر العربية: الأعمال الأصلية ملك عام والتفريغ CC BY-SA 4.0 مع النسبة.',
   'المواد القديمة مجهولة الترخيص مقيدة ولا يُعاد نشرها بلا إذن.',
+  'شواهد التكملة والعباب للصغاني والمحيط في اللغة لابن عباد: نصوص تراثية ملك عام منسوبة لمعاجمها ومؤلفيها؛ معجم الدوحة التاريخي إحالة فقط ولا يُنسخ نصه.',
   'كود أرومة وبياناتها الأصلية ملك مهندس أحمد عبد المقصود.',
   ''
 ].join('\n'));
